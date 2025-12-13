@@ -35599,7 +35599,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8c307d80-cbd5-4d7e-aae0-9a19587c6a1b")
-		(property "Reference" "R41"
+		(property "Reference" "R143"
 			(at 703.58 311.15 90)
 			(effects
 				(font
@@ -35651,7 +35651,7 @@
 		(instances
 			(project "Untitled"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "R41")
+					(reference "R143")
 					(unit 1)
 				)
 			)
