@@ -1291,6 +1291,131 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "sh-101:+14V"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "+14V"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+14V\""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "+14V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+14V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "ENV GEN"
 		(exclude_from_sim no)
@@ -1514,6 +1639,16 @@
 	)
 	(wire
 		(pts
+			(xy 715.01 354.33) (xy 734.06 354.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15685e3f-97a2-4056-b8d3-e25e2f64af3a")
+	)
+	(wire
+		(pts
 			(xy 796.29 330.2) (xy 736.6 330.2)
 		)
 		(stroke
@@ -1704,6 +1839,16 @@
 	)
 	(wire
 		(pts
+			(xy 646.43 405.13) (xy 646.43 467.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "423ec8ec-0396-49d8-a4cc-6a6f9b66f14c")
+	)
+	(wire
+		(pts
 			(xy 777.24 391.16) (xy 777.24 389.89)
 		)
 		(stroke
@@ -1711,6 +1856,16 @@
 			(type default)
 		)
 		(uuid "4e2016b2-a094-4e22-98e7-fdcd9d8313fc")
+	)
+	(wire
+		(pts
+			(xy 711.2 285.75) (xy 711.2 359.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "543240da-2705-434c-89e3-9d3bbc03aa78")
 	)
 	(wire
 		(pts
@@ -1871,6 +2026,16 @@
 			(type default)
 		)
 		(uuid "69dc385f-49d0-4e6b-ab0b-ed37afd3d825")
+	)
+	(wire
+		(pts
+			(xy 749.3 356.87) (xy 755.65 356.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6fa0b858-a588-4266-9497-7ce8813eb490")
 	)
 	(wire
 		(pts
@@ -2084,16 +2249,6 @@
 	)
 	(wire
 		(pts
-			(xy 749.3 356.87) (xy 755.65 356.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "baffa116-1ba5-4698-823f-6db9752074fd")
-	)
-	(wire
-		(pts
 			(xy 759.46 421.64) (xy 759.46 422.91)
 		)
 		(stroke
@@ -2254,16 +2409,6 @@
 	)
 	(wire
 		(pts
-			(xy 711.2 285.75) (xy 711.2 359.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d6effabb-f23e-44d0-88e7-51d84f4239e0")
-	)
-	(wire
-		(pts
 			(xy 703.58 361.95) (xy 703.58 364.49)
 		)
 		(stroke
@@ -2281,6 +2426,16 @@
 			(type default)
 		)
 		(uuid "da16d804-c3f3-40bc-bf21-c69f57e4f696")
+	)
+	(wire
+		(pts
+			(xy 680.72 405.13) (xy 646.43 405.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db30ba05-0bf9-48a4-8b7e-dfec2cd3d460")
 	)
 	(wire
 		(pts
@@ -2321,6 +2476,16 @@
 			(type default)
 		)
 		(uuid "e44d4276-1c36-4ae6-b659-7c77a85b8a18")
+	)
+	(wire
+		(pts
+			(xy 600.71 467.36) (xy 646.43 467.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e5575f0c-5c07-42f2-abd2-6fdbd6e0c75e")
 	)
 	(wire
 		(pts
@@ -2441,6 +2606,16 @@
 			(type default)
 		)
 		(uuid "f9820272-9f2c-4153-80f1-ff3b59b6d1c1")
+	)
+	(wire
+		(pts
+			(xy 715.01 285.75) (xy 715.01 354.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fad7ad3d-0e57-41eb-9a5c-3f866b0585f6")
 	)
 	(wire
 		(pts
@@ -33539,6 +33714,72 @@
 		)
 	)
 	(symbol
+		(lib_id "sh-101:+14V")
+		(at 703.58 361.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0c805853-bfdc-406b-b8e3-6fe29638672b")
+		(property "Reference" "#PWR013"
+			(at 703.58 365.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+14V"
+			(at 703.58 356.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 703.58 361.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 703.58 361.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+14V\""
+			(at 703.58 361.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3f262a1f-405b-4c0f-9d15-be1bb069e63b")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR013")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Transistor_BJT:2SA1015")
 		(at 782.32 393.7 270)
 		(mirror x)
@@ -33683,6 +33924,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GNDPWR")
+		(at 768.35 361.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1405f492-9b0b-4484-b7cd-df63ac7dcd00")
+		(property "Reference" "#PWR015"
+			(at 768.35 367.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 768.223 365.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 768.35 363.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 768.35 363.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 768.35 361.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "00f6412c-5185-4612-9cf2-477761232aad")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR015")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 697.23 377.19 180)
 		(unit 1)
@@ -33759,10 +34066,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "1bc46638-4fad-4cc8-ae28-c7dfe9ce4df7")
-		(property "Reference" "D?"
-			(at 736.6 405.1299 90)
+		(property "Reference" "D34"
+			(at 737.616 406.146 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -33777,6 +34083,7 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
@@ -33833,7 +34140,7 @@
 		(instances
 			(project ""
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "D?")
+					(reference "D34")
 					(unit 1)
 				)
 			)
@@ -33907,6 +34214,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GNDPWR")
+		(at 717.55 388.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2bc3e7fd-b49b-4d22-a87a-fc0b3cf25845")
+		(property "Reference" "#PWR016"
+			(at 717.55 393.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 717.423 392.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 717.55 389.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 717.55 389.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 717.55 388.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d5e8cddf-e5f3-4e3a-b7b8-8af39a0dfbf5")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR016")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 725.17 391.16 0)
 		(unit 1)
@@ -33970,6 +34343,72 @@
 			(project "Untitled"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "R158")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "sh-101:+14V")
+		(at 728.98 403.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "31d150f8-1f69-4f5f-b173-c6c17b0b5dea")
+		(property "Reference" "#PWR017"
+			(at 728.98 407.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+14V"
+			(at 728.98 398.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 728.98 403.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 728.98 403.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+14V\""
+			(at 728.98 403.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e5ae6fba-c4f6-405a-ba64-23f9cfe6cc3c")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -34203,10 +34642,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "3567dd37-ee4a-4597-bb13-85f647ff1578")
-		(property "Reference" "R?"
-			(at 731.52 406.3999 0)
+		(property "Reference" "R161"
+			(at 726.694 415.036 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34214,8 +34652,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "R"
-			(at 731.52 408.9399 0)
+		(property "Value" "33k"
+			(at 726.694 407.67 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34259,7 +34697,7 @@
 		(instances
 			(project "Untitled"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "R?")
+					(reference "R161")
 					(unit 1)
 				)
 			)
@@ -34405,16 +34843,16 @@
 	)
 	(symbol
 		(lib_id "Device:Opamp_Dual")
-		(at 765.81 354.33 180)
+		(at 765.81 354.33 0)
+		(mirror y)
 		(unit 3)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "4635e6d5-bcb8-4c4c-a6bb-94ba65cdf17a")
 		(property "Reference" "U16"
-			(at 769.62 353.0599 0)
+			(at 769.62 355.6001 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34423,7 +34861,7 @@
 			)
 		)
 		(property "Value" "Opamp_Dual"
-			(at 769.62 355.5999 0)
+			(at 769.62 353.0601 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34598,6 +35036,138 @@
 			(project ""
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "Q29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "sh-101:+14V")
+		(at 792.48 394.97 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4aec5425-2374-460a-bf2f-df419b59c5c0")
+		(property "Reference" "#PWR010"
+			(at 792.48 398.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+14V"
+			(at 792.48 389.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 792.48 394.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 792.48 394.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+14V\""
+			(at 792.48 394.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "afff0894-ad4f-4302-9b31-57d56fa9009d")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "sh-101:+14V")
+		(at 768.35 346.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "60d1b06d-4362-4c9f-bbb0-fece37c6d65f")
+		(property "Reference" "#PWR014"
+			(at 768.35 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+14V"
+			(at 768.35 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 768.35 346.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 768.35 346.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+14V\""
+			(at 768.35 346.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bca9f749-658c-429a-bbae-f56b3ca1faad")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -34958,10 +35528,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "8bbc2557-196c-4f91-8b1c-9178aa9ff5e6")
-		(property "Reference" "R?"
-			(at 711.2 355.5999 0)
+		(property "Reference" "R142"
+			(at 706.628 362.712 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -34969,8 +35538,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "R"
-			(at 711.2 358.1399 0)
+		(property "Value" "12k"
+			(at 706.628 353.06 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -35014,7 +35583,7 @@
 		(instances
 			(project "Untitled"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "R?")
+					(reference "R142")
 					(unit 1)
 				)
 			)
@@ -35030,7 +35599,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8c307d80-cbd5-4d7e-aae0-9a19587c6a1b")
-		(property "Reference" "R?"
+		(property "Reference" "R41"
 			(at 703.58 311.15 90)
 			(effects
 				(font
@@ -35038,7 +35607,7 @@
 				)
 			)
 		)
-		(property "Value" "R"
+		(property "Value" "33k"
 			(at 703.58 313.69 90)
 			(effects
 				(font
@@ -35082,7 +35651,7 @@
 		(instances
 			(project "Untitled"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "R?")
+					(reference "R41")
 					(unit 1)
 				)
 			)
@@ -35876,6 +36445,72 @@
 		)
 	)
 	(symbol
+		(lib_id "sh-101:+14V")
+		(at 759.46 374.65 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c3b182f2-a27c-4537-8b15-2820a86deae6")
+		(property "Reference" "#PWR08"
+			(at 759.46 378.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+14V"
+			(at 759.46 369.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 759.46 374.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 759.46 374.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+14V\""
+			(at 759.46 374.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ff6e72d3-fc1a-4ac4-a420-46ae41c82bf6")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Transistor_BJT:2SC1815")
 		(at 715.01 383.54 0)
 		(unit 1)
@@ -36015,6 +36650,72 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "R150")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "sh-101:+14V")
+		(at 697.23 358.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ccf643bb-e358-4d28-b073-5340b8741bb1")
+		(property "Reference" "#PWR012"
+			(at 697.23 361.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+14V"
+			(at 697.23 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 697.23 358.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 697.23 358.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+14V\""
+			(at 697.23 358.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c56e65a5-9ae7-4b70-a3bb-8f48e82d833a")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -36179,28 +36880,28 @@
 			)
 		)
 		(pin "3"
-			(uuid "ad043669-6d42-4d03-908b-b5be339bcbeb")
+			(uuid "ad043669-6d42-4d03-908b-b5be339bcbec")
 		)
 		(pin "4"
-			(uuid "1b45f213-9b5e-49ac-94e8-01a875a6f362")
+			(uuid "1b45f213-9b5e-49ac-94e8-01a875a6f363")
 		)
 		(pin "8"
-			(uuid "9e82d258-ef4c-4504-a3c2-864d8898cd19")
+			(uuid "9e82d258-ef4c-4504-a3c2-864d8898cd1a")
 		)
 		(pin "7"
-			(uuid "05ae0d0c-1606-4456-9b9b-466524f25735")
+			(uuid "05ae0d0c-1606-4456-9b9b-466524f25736")
 		)
 		(pin "6"
-			(uuid "13c323e6-dd08-4487-974d-05617a4567a6")
+			(uuid "13c323e6-dd08-4487-974d-05617a4567a7")
 		)
 		(pin "5"
-			(uuid "bc97bdae-ead6-460d-b1ad-6d5c75246d4d")
+			(uuid "bc97bdae-ead6-460d-b1ad-6d5c75246d4e")
 		)
 		(pin "1"
-			(uuid "9e5fd561-e6af-4ec2-aa52-f4743100f1a1")
+			(uuid "9e5fd561-e6af-4ec2-aa52-f4743100f1a2")
 		)
 		(pin "2"
-			(uuid "3962b1fd-910a-4ac4-8942-945e655cc9f8")
+			(uuid "3962b1fd-910a-4ac4-8942-945e655cc9f9")
 		)
 		(instances
 			(project ""
@@ -36273,6 +36974,72 @@
 			(project "Untitled"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "R159")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "sh-101:+14V")
+		(at 779.78 386.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "dfdfa855-5998-4da5-9a29-9e83c338c6d0")
+		(property "Reference" "#PWR09"
+			(at 779.78 389.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+14V"
+			(at 779.78 381 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 779.78 386.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 779.78 386.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+14V\""
+			(at 779.78 386.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0ca9b1fb-a22d-4304-b244-ee074171e01b")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR09")
 					(unit 1)
 				)
 			)
@@ -36505,33 +37272,165 @@
 			)
 		)
 		(pin "3"
-			(uuid "ad043669-6d42-4d03-908b-b5be339bcbeb")
+			(uuid "ad043669-6d42-4d03-908b-b5be339bcbed")
 		)
 		(pin "4"
-			(uuid "1b45f213-9b5e-49ac-94e8-01a875a6f362")
+			(uuid "1b45f213-9b5e-49ac-94e8-01a875a6f364")
 		)
 		(pin "8"
-			(uuid "9e82d258-ef4c-4504-a3c2-864d8898cd19")
+			(uuid "9e82d258-ef4c-4504-a3c2-864d8898cd1b")
 		)
 		(pin "7"
-			(uuid "05ae0d0c-1606-4456-9b9b-466524f25735")
+			(uuid "05ae0d0c-1606-4456-9b9b-466524f25737")
 		)
 		(pin "6"
-			(uuid "13c323e6-dd08-4487-974d-05617a4567a6")
+			(uuid "13c323e6-dd08-4487-974d-05617a4567a8")
 		)
 		(pin "5"
-			(uuid "bc97bdae-ead6-460d-b1ad-6d5c75246d4d")
+			(uuid "bc97bdae-ead6-460d-b1ad-6d5c75246d4f")
 		)
 		(pin "1"
-			(uuid "9e5fd561-e6af-4ec2-aa52-f4743100f1a1")
+			(uuid "9e5fd561-e6af-4ec2-aa52-f4743100f1a3")
 		)
 		(pin "2"
-			(uuid "3962b1fd-910a-4ac4-8942-945e655cc9f8")
+			(uuid "3962b1fd-910a-4ac4-8942-945e655cc9fa")
 		)
 		(instances
 			(project ""
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "U16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "sh-101:+14V")
+		(at 746.76 421.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e58c34cc-6642-460b-b866-c07cce4e5f52")
+		(property "Reference" "#PWR018"
+			(at 746.76 425.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+14V"
+			(at 746.76 416.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 746.76 421.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 746.76 421.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+14V\""
+			(at 746.76 421.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7953c129-158e-4a9c-8fbf-777835a22a0e")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR018")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "sh-101:+14V")
+		(at 751.84 369.57 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e676db02-2d01-4d5d-a368-bf7287bc5f29")
+		(property "Reference" "#PWR07"
+			(at 751.84 373.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+14V"
+			(at 751.84 364.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 751.84 369.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 751.84 369.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+14V\""
+			(at 751.84 369.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bf6dcfba-2f80-4f4a-a909-94600ab9c06e")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)
@@ -36756,6 +37655,72 @@
 			(project ""
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "D32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "sh-101:+14V")
+		(at 725.17 384.81 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f034c4f7-485f-485d-924c-a0d2688d3171")
+		(property "Reference" "#PWR011"
+			(at 725.17 388.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+14V"
+			(at 725.17 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 725.17 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 725.17 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+14V\""
+			(at 725.17 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7f8531ef-be15-446b-a576-24ca41fdd73e")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
