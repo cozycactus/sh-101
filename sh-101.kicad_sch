@@ -1384,7 +1384,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "R142 and r143 have to be swapped for correct routing on pcb"
+	(text "R142 and r143 have been swapped for correct routing on pcb"
 		(exclude_from_sim no)
 		(at 872.49 401.32 0)
 		(effects
