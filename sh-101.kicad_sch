@@ -35911,6 +35911,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GNDPWR")
+		(at 768.35 361.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a982b9a0-9f18-41c3-a2c8-781e33c35e16")
+		(property "Reference" "#PWR014"
+			(at 768.35 367.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 768.223 365.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 768.35 363.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 768.35 363.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 768.35 361.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f3c81a19-42e4-45e6-bfdf-27712377de0d")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Transistor_BJT:2SA1015")
 		(at 701.04 369.57 0)
 		(mirror x)
@@ -36542,6 +36608,72 @@
 		)
 	)
 	(symbol
+		(lib_id "sh-101:+14V")
+		(at 768.35 346.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d593eb95-e819-4bb5-b42d-9e5ccbe08955")
+		(property "Reference" "#PWR015"
+			(at 768.35 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+14V"
+			(at 768.35 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 768.35 346.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 768.35 346.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+14V\""
+			(at 768.35 346.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bfde6faa-f4a3-44fb-b0c9-6d2c07ea216b")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR015")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Amplifier_Operational:TL062")
 		(at 741.68 398.78 0)
 		(mirror x)
@@ -36595,28 +36727,28 @@
 			)
 		)
 		(pin "3"
-			(uuid "f61b818b-55f1-4cd9-b600-2956cad8d056")
+			(uuid "f61b818b-55f1-4cd9-b600-2956cad8d057")
 		)
 		(pin "2"
-			(uuid "5338a45c-1153-492a-bec0-77e0793251f1")
+			(uuid "5338a45c-1153-492a-bec0-77e0793251f2")
 		)
 		(pin "1"
-			(uuid "68f5c0f1-ef2f-4f1f-bd31-3ab194173cba")
+			(uuid "68f5c0f1-ef2f-4f1f-bd31-3ab194173cbb")
 		)
 		(pin "5"
-			(uuid "e20b6bb3-0a26-472b-bb1b-1182281804a4")
+			(uuid "e20b6bb3-0a26-472b-bb1b-1182281804a5")
 		)
 		(pin "6"
-			(uuid "454d0c50-8448-4635-8461-6a66c3683dca")
+			(uuid "454d0c50-8448-4635-8461-6a66c3683dcb")
 		)
 		(pin "7"
-			(uuid "4f340629-f9e4-40c5-b691-828a70b6acd9")
+			(uuid "4f340629-f9e4-40c5-b691-828a70b6acda")
 		)
 		(pin "8"
-			(uuid "f7138d20-2b04-4736-8ead-c8e1bcc365af")
+			(uuid "f7138d20-2b04-4736-8ead-c8e1bcc365b0")
 		)
 		(pin "4"
-			(uuid "c8af172a-11d7-4fdc-99da-65f73df7d8b5")
+			(uuid "c8af172a-11d7-4fdc-99da-65f73df7d8b6")
 		)
 		(instances
 			(project ""
@@ -37457,16 +37589,16 @@
 	)
 	(symbol
 		(lib_id "Amplifier_Operational:TL062")
-		(at 765.81 354.33 180)
+		(at 765.81 354.33 0)
+		(mirror y)
 		(unit 3)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "f3cf442f-24db-4fb1-ba50-2b763e0d01f6")
 		(property "Reference" "U16"
-			(at 769.62 353.0599 0)
+			(at 769.62 355.6001 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -37475,7 +37607,7 @@
 			)
 		)
 		(property "Value" "TL062"
-			(at 769.62 355.5999 0)
+			(at 769.62 353.0601 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -37511,28 +37643,28 @@
 			)
 		)
 		(pin "3"
-			(uuid "f61b818b-55f1-4cd9-b600-2956cad8d056")
+			(uuid "f61b818b-55f1-4cd9-b600-2956cad8d058")
 		)
 		(pin "2"
-			(uuid "5338a45c-1153-492a-bec0-77e0793251f1")
+			(uuid "5338a45c-1153-492a-bec0-77e0793251f3")
 		)
 		(pin "1"
-			(uuid "68f5c0f1-ef2f-4f1f-bd31-3ab194173cba")
+			(uuid "68f5c0f1-ef2f-4f1f-bd31-3ab194173cbc")
 		)
 		(pin "5"
-			(uuid "e20b6bb3-0a26-472b-bb1b-1182281804a4")
+			(uuid "e20b6bb3-0a26-472b-bb1b-1182281804a6")
 		)
 		(pin "6"
-			(uuid "454d0c50-8448-4635-8461-6a66c3683dca")
+			(uuid "454d0c50-8448-4635-8461-6a66c3683dcc")
 		)
 		(pin "7"
-			(uuid "4f340629-f9e4-40c5-b691-828a70b6acd9")
+			(uuid "4f340629-f9e4-40c5-b691-828a70b6acdb")
 		)
 		(pin "8"
-			(uuid "f7138d20-2b04-4736-8ead-c8e1bcc365af")
+			(uuid "f7138d20-2b04-4736-8ead-c8e1bcc365b1")
 		)
 		(pin "4"
-			(uuid "c8af172a-11d7-4fdc-99da-65f73df7d8b5")
+			(uuid "c8af172a-11d7-4fdc-99da-65f73df7d8b7")
 		)
 		(instances
 			(project ""
