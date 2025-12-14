@@ -1384,6 +1384,19 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "R142 and r143 have to be swapped for correct routing on pcb"
+		(exclude_from_sim no)
+		(at 872.49 401.32 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+				(color 255 6 10 1)
+			)
+		)
+		(uuid "2b65713e-ecc7-4b9d-aa27-0bcbb7640004")
+	)
 	(text "R162 founded only on board not on schematics!\ni'v found in forum it's 100k"
 		(exclude_from_sim no)
 		(at 858.52 393.7 0)
@@ -1976,6 +1989,16 @@
 			(type default)
 		)
 		(uuid "61e1cc43-00fd-4da4-aeae-0753686b4649")
+	)
+	(wire
+		(pts
+			(xy 699.77 317.5) (xy 699.77 321.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62be1cc7-eeef-49b8-ba80-22ae9cc5b5d9")
 	)
 	(wire
 		(pts
@@ -33567,6 +33590,16 @@
 			"64rjwCSdrQAAAABJRU5ErkJggg=="
 		)
 	)
+	(label "+5V"
+		(at 699.77 320.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b12e803e-b1a8-43e0-b047-9e101f6f1393")
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 684.53 405.13 90)
@@ -35349,7 +35382,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8bbc2557-196c-4f91-8b1c-9178aa9ff5e6")
-		(property "Reference" "R142"
+		(property "Reference" "R143"
 			(at 706.628 362.712 90)
 			(effects
 				(font
@@ -35403,7 +35436,7 @@
 		(instances
 			(project "Untitled"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "R142")
+					(reference "R143")
 					(unit 1)
 				)
 			)
@@ -35419,7 +35452,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8c307d80-cbd5-4d7e-aae0-9a19587c6a1b")
-		(property "Reference" "R143"
+		(property "Reference" "R142"
 			(at 703.58 311.15 90)
 			(effects
 				(font
@@ -35471,7 +35504,7 @@
 		(instances
 			(project "Untitled"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "R143")
+					(reference "R142")
 					(unit 1)
 				)
 			)
