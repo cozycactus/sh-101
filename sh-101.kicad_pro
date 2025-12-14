@@ -51,8 +51,83 @@
           "min_clearance": 0.5
         }
       },
-      "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "diff_pair_dimensions": [
+        {
+          "gap": 0.0,
+          "via_gap": 0.0,
+          "width": 0.0
+        }
+      ],
+      "drc_exclusions": [
+        [
+          "courtyards_overlap|146902588|104530000|cb7448df-f3db-4120-830e-2c79b2a9a732|f2ed24ea-c6be-43c9-863e-f8dc7e1e5443",
+          ""
+        ],
+        [
+          "courtyards_overlap|150930000|117920000|14dd2e8a-8ffe-46ad-bc69-396fe0fce470|ea83749c-fd2c-4b27-a5a4-143e53c2b66b",
+          ""
+        ],
+        [
+          "courtyards_overlap|152975000|117920000|8eee676f-bd9d-4202-ac53-0d4fec461d98|ea83749c-fd2c-4b27-a5a4-143e53c2b66b",
+          ""
+        ],
+        [
+          "courtyards_overlap|155727188|91295000|be3bcbc3-ce46-4aba-ae45-e89f03ef7ca7|e3166873-cc5a-45f0-9c59-82c37b57a944",
+          ""
+        ],
+        [
+          "courtyards_overlap|158020000|121605000|56fa819c-a7c5-468c-b507-7c53ce5d46cf|ea83749c-fd2c-4b27-a5a4-143e53c2b66b",
+          ""
+        ],
+        [
+          "courtyards_overlap|160545000|124305000|35a6ec18-e522-44a7-9480-8c057f8c63f3|56fa819c-a7c5-468c-b507-7c53ce5d46cf",
+          ""
+        ],
+        [
+          "courtyards_overlap|160625000|126955000|2f24a321-f746-4f87-a37c-14a445a7e99c|35a6ec18-e522-44a7-9480-8c057f8c63f3",
+          ""
+        ],
+        [
+          "courtyards_overlap|160887040|104685000|05ea1fa0-9e22-48ab-bbe6-3db31f1a34ac|74e06e54-a91f-48ca-a0c5-e5bead5902ce",
+          ""
+        ],
+        [
+          "courtyards_overlap|163825000|132505000|62c16174-05f8-4d9d-be0a-59b52cdd940a|84ebb49a-2845-4e84-903b-3be1d6cc4fe8",
+          ""
+        ],
+        [
+          "courtyards_overlap|170030000|105195000|6e5f236d-0a50-412b-ad50-1f0a7f4a9099|db7ee2e9-fcbd-457a-81b5-2737ed7956ab",
+          ""
+        ],
+        [
+          "courtyards_overlap|174827776|124505000|90d15a1d-a88c-4f86-80cd-521eb5793404|bf43bf19-ae48-4621-9931-bdbb867dc1e0",
+          ""
+        ],
+        [
+          "courtyards_overlap|176856271|127405000|61948060-e126-4c08-9be3-609d146511ef|bf43bf19-ae48-4621-9931-bdbb867dc1e0",
+          ""
+        ],
+        [
+          "courtyards_overlap|177205000|129905000|61948060-e126-4c08-9be3-609d146511ef|7b233aef-0855-4680-afac-cb2df7d9edcf",
+          ""
+        ],
+        [
+          "courtyards_overlap|183650000|92190000|18d457c0-01ec-42f2-b9a7-76b56a600425|41074033-e67b-42ba-8bcc-82a7ca40a7f0",
+          ""
+        ],
+        [
+          "courtyards_overlap|184895000|100190000|18d457c0-01ec-42f2-b9a7-76b56a600425|de2a5270-996b-43dd-966e-6453bdc92baa",
+          ""
+        ],
+        [
+          "courtyards_overlap|186575000|92190000|1c5f2a59-8f6c-4553-8514-d7732f1fe73f|41074033-e67b-42ba-8bcc-82a7ca40a7f0",
+          ""
+        ],
+        [
+          "courtyards_overlap|189116498|100190000|b61d1c10-cd65-4190-b175-128996533ed2|de2a5270-996b-43dd-966e-6453bdc92baa",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -180,7 +255,10 @@
           "td_width_to_size_filter_ratio": 0.9
         }
       ],
-      "track_widths": [],
+      "track_widths": [
+        0.0,
+        0.8
+      ],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
           "corner_radius_percentage": 80,
@@ -207,7 +285,12 @@
           "spacing": 0.6
         }
       },
-      "via_dimensions": [],
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        }
+      ],
       "zones_allow_external_fillets": false
     },
     "ipc2581": {
