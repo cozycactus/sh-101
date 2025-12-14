@@ -1371,6 +1371,273 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "sh-101:BA662"
+			(pin_names
+				(offset 0.127)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "BA662"
+				(at 3.556 4.064 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_SIP:SIP9_Housing_BigPads"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "BA662_0_1"
+				(polyline
+					(pts
+						(xy -2.54 -3.81) (xy -2.54 -3.556)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "BA662_1_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -2.54 -6.35 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 2.54 3.81 270)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 2.54 -3.81 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "BA662_2_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 3.81 0) (xy -5.08 -4.953) (xy -5.08 4.953)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -2.54 -6.35 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 6.35 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "R142 and r143 have been swapped for correct routing on pcb"
 		(exclude_from_sim no)
@@ -2020,6 +2287,26 @@
 	)
 	(wire
 		(pts
+			(xy 656.59 347.98) (xy 657.86 347.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69f8a30e-c0a7-4b9f-b22d-2d3252b6e771")
+	)
+	(wire
+		(pts
+			(xy 662.94 351.79) (xy 666.75 351.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e8b00cf-4adf-4271-83c3-54fe7ebc8a75")
+	)
+	(wire
+		(pts
 			(xy 749.3 356.87) (xy 755.65 356.87)
 		)
 		(stroke
@@ -2247,6 +2534,16 @@
 			(type default)
 		)
 		(uuid "b881a358-e68a-483d-95dd-03bcb4ad5d65")
+	)
+	(wire
+		(pts
+			(xy 656.59 339.09) (xy 656.59 347.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb9ca90c-7393-49cb-9463-ed73ed24ac53")
 	)
 	(wire
 		(pts
@@ -34031,7 +34328,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
 			(at 734.06 406.4 0)
 			(effects
 				(font
@@ -34873,6 +35170,95 @@
 		)
 	)
 	(symbol
+		(lib_id "sh-101:BA662")
+		(at 655.32 351.79 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "493d15fb-cf14-41f3-889a-68fdc33f51be")
+		(property "Reference" "U15"
+			(at 665.48 345.3698 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BA662"
+			(at 665.48 347.9098 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SIP:SIP9_Housing_BigPads"
+			(at 655.32 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 655.32 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 655.32 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "4"
+			(uuid "1729aa68-c38d-492e-8830-6a659c8b5e34")
+		)
+		(pin "3"
+			(uuid "d85d31db-26bf-4d89-b838-88f1f91734a5")
+		)
+		(pin "7"
+			(uuid "f670bb36-9cf7-4a63-bf7e-23b54dd07638")
+		)
+		(pin "5"
+			(uuid "c54b1811-d5d7-4514-9ae4-db07b95fbb28")
+		)
+		(pin "9"
+			(uuid "fd6d92f3-25d4-471b-91a9-c169c1104335")
+		)
+		(pin "2"
+			(uuid "8a8dfe61-5b20-4a52-bba1-37b2c2e1920c")
+		)
+		(pin "6"
+			(uuid "e1f9ff6d-478d-4bf7-8e09-8c188c64c09b")
+		)
+		(pin "1"
+			(uuid "bf2887b0-5fec-4060-8a04-c77c94f4b06d")
+		)
+		(pin "8"
+			(uuid "4da8ca8b-95d9-4d87-a6d8-2612cdbd08b2")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "U15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "sh-101:2SC1815")
 		(at 694.69 405.13 0)
 		(unit 1)
@@ -35499,6 +35885,95 @@
 		)
 	)
 	(symbol
+		(lib_id "sh-101:BA662")
+		(at 674.37 351.79 0)
+		(unit 2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "8e5c9112-2a2d-4c54-a398-ab575fa68d53")
+		(property "Reference" "U15"
+			(at 673.735 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BA662"
+			(at 673.735 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SIP:SIP9_Housing_BigPads"
+			(at 674.37 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 674.37 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 674.37 351.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "4"
+			(uuid "1729aa68-c38d-492e-8830-6a659c8b5e35")
+		)
+		(pin "3"
+			(uuid "d85d31db-26bf-4d89-b838-88f1f91734a6")
+		)
+		(pin "7"
+			(uuid "f670bb36-9cf7-4a63-bf7e-23b54dd07639")
+		)
+		(pin "5"
+			(uuid "c54b1811-d5d7-4514-9ae4-db07b95fbb29")
+		)
+		(pin "9"
+			(uuid "fd6d92f3-25d4-471b-91a9-c169c1104336")
+		)
+		(pin "2"
+			(uuid "8a8dfe61-5b20-4a52-bba1-37b2c2e1920d")
+		)
+		(pin "6"
+			(uuid "e1f9ff6d-478d-4bf7-8e09-8c188c64c09c")
+		)
+		(pin "1"
+			(uuid "bf2887b0-5fec-4060-8a04-c77c94f4b06e")
+		)
+		(pin "8"
+			(uuid "4da8ca8b-95d9-4d87-a6d8-2612cdbd08b3")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "U15")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 745.49 381 90)
 		(unit 1)
@@ -35728,7 +36203,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
 			(at 739.14 386.08 0)
 			(effects
 				(font
@@ -36850,6 +37325,72 @@
 		)
 	)
 	(symbol
+		(lib_id "sh-101:+14V")
+		(at 656.59 339.09 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "de1a556b-ec4d-499c-a5b8-30a81add813c")
+		(property "Reference" "#PWR019"
+			(at 656.59 342.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+14V"
+			(at 656.59 334.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 656.59 339.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 656.59 339.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+14V\""
+			(at 656.59 339.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "84955b2b-c142-4d59-b6f1-43e8be2d3411")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR019")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 754.38 412.75 90)
 		(unit 1)
@@ -37414,7 +37955,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
 			(at 759.46 393.7 0)
 			(effects
 				(font
@@ -37469,6 +38010,72 @@
 			(project ""
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "D32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 657.86 355.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "eaf885d2-66ba-46bd-9914-9163d1b398dc")
+		(property "Reference" "#PWR020"
+			(at 657.86 360.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 657.733 359.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 657.86 356.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 657.86 356.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 657.86 355.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "26b8a852-37bc-42c1-adc9-4083e959c106")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)
