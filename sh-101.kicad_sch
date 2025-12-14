@@ -1417,6 +1417,19 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "R162 founded only on board not on schematics!\ni'v found in forum it's 100k"
+		(exclude_from_sim no)
+		(at 858.52 393.7 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(thickness 0.508)
+				(bold yes)
+				(color 255 6 4 1)
+			)
+		)
+		(uuid "787facd6-9ad0-418a-8d17-80b2434907f7")
+	)
 	(text "ENV GEN"
 		(exclude_from_sim no)
 		(at 758.19 308.61 0)
@@ -1456,6 +1469,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6e094104-7aca-46d6-9988-ea30ab8abc6b")
+	)
+	(junction
+		(at 734.06 391.16)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "76c7c992-1c28-4db6-bb6f-387e7b25d14e")
 	)
 	(junction
 		(at 697.23 369.57)
@@ -1522,12 +1541,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e53e1143-a21f-49af-854c-a0181e2ca24b")
-	)
-	(junction
-		(at 734.06 391.16)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ebbc757d-40ad-44d2-a81d-4feac40c24fb")
 	)
 	(junction
 		(at 759.46 422.91)
@@ -1729,7 +1742,7 @@
 	)
 	(wire
 		(pts
-			(xy 739.14 391.16) (xy 734.06 391.16)
+			(xy 732.79 391.16) (xy 734.06 391.16)
 		)
 		(stroke
 			(width 0)
@@ -1859,6 +1872,16 @@
 	)
 	(wire
 		(pts
+			(xy 734.06 374.65) (xy 734.06 391.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ff31833-af82-4391-b670-e6a560371823")
+	)
+	(wire
+		(pts
 			(xy 711.2 285.75) (xy 711.2 359.41)
 		)
 		(stroke
@@ -1946,16 +1969,6 @@
 			(type default)
 		)
 		(uuid "5fdd78fe-9a3c-47a3-b24a-3e99549566a5")
-	)
-	(wire
-		(pts
-			(xy 734.06 354.33) (xy 734.06 391.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "603f9e00-5c9d-456a-9dfc-8dd717e85d20")
 	)
 	(wire
 		(pts
@@ -2079,16 +2092,6 @@
 	)
 	(wire
 		(pts
-			(xy 734.06 391.16) (xy 732.79 391.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "864ec1f5-e609-453b-a5b5-f128b5a84b20")
-	)
-	(wire
-		(pts
 			(xy 717.55 285.75) (xy 717.55 342.9)
 		)
 		(stroke
@@ -2126,6 +2129,16 @@
 			(type default)
 		)
 		(uuid "925659bd-a0ad-4709-92af-cef5a3f52366")
+	)
+	(wire
+		(pts
+			(xy 734.06 354.33) (xy 734.06 367.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96c0412d-afa2-4082-afe6-63bcb943c831")
 	)
 	(wire
 		(pts
@@ -2196,6 +2209,16 @@
 			(type default)
 		)
 		(uuid "a5491520-4c24-4a0b-b06d-c89b8e56595c")
+	)
+	(wire
+		(pts
+			(xy 734.06 391.16) (xy 739.14 391.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aaf7b975-1ba6-41bb-9cc3-c5de2ca0d9b1")
 	)
 	(wire
 		(pts
@@ -36748,7 +36771,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 			(at 750.062 433.07 90)
 			(effects
 				(font
@@ -37721,6 +37744,75 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "#PWR011")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 734.06 370.84 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f24815de-27cc-480f-a256-7f8f4dfe3ad6")
+		(property "Reference" "R162"
+			(at 731.52 372.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 736.6 372.1099 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 732.282 370.84 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 734.06 370.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 734.06 370.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "4df23083-b135-482e-8465-aa78c73299c3")
+		)
+		(pin "1"
+			(uuid "5d1795a4-8190-4756-b219-fe0c55f8a70f")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "R162")
 					(unit 1)
 				)
 			)
