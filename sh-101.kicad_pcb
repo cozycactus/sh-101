@@ -140,6 +140,8 @@
 	(net 33 "unconnected-(R151-Pad1)")
 	(net 34 "unconnected-(R164-Pad1)")
 	(net 35 "Net-(U16B--)")
+	(net 36 "unconnected-(U16C-V--Pad4)")
+	(net 37 "unconnected-(U16C-V+-Pad8)")
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "05ea1fa0-9e22-48ab-bbe6-3db31f1a34ac")
@@ -3496,7 +3498,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "not in schematic"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5204,7 +5206,7 @@
 	(footprint "Package_DIP:DIP-8_W7.62mm"
 		(layer "F.Cu")
 		(uuid "b72d33b7-5dcb-406b-a3ab-65357afb6a0d")
-		(at 174.69 116.405 90)
+		(at 174.715 116.58 90)
 		(descr "8-lead though-hole mounted DIP package, row spacing 7.62mm (300 mils)")
 		(tags "THT DIP DIL PDIP 2.54mm 7.62mm 300mil")
 		(property "Reference" "U16"
@@ -5218,7 +5220,7 @@
 				)
 			)
 		)
-		(property "Value" "Opamp_Dual"
+		(property "Value" "TL062"
 			(at 3.81 9.95 90)
 			(layer "F.Fab")
 			(uuid "cd4a653c-c90e-4ef7-a893-4836cb97c441")
@@ -5229,7 +5231,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl061.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5241,7 +5243,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual operational amplifier"
+		(property "Description" "Dual Low-Power JFET-Input Operational Amplifiers, DIP-8/SOIC-8/SSOP-8"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5305,8 +5307,8 @@
 				)
 			)
 		)
-		(property ki_fp_filters "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* MSOP*3x3mm*P0.65mm* SSOP*2.95x2.8mm*P0.65mm* TSSOP*3x3mm*P0.65mm* VSSOP*P0.5mm* TO?99*")
-		(path "/e278220b-1abf-446d-8a49-25f9b1cffbc5")
+		(property ki_fp_filters "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*")
+		(path "/d7dcbe1f-9b15-4b36-a7a1-d35c3c6c9a39")
 		(sheetname "/")
 		(sheetfile "sh-101.kicad_sch")
 		(attr through_hole)
@@ -5482,7 +5484,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 6 "GNDPWR")
+			(net 36 "unconnected-(U16C-V--Pad4)")
 			(pinfunction "V-")
 			(pintype "power_in")
 			(uuid "4006ce15-3d72-46a1-9c1b-e18994bf92c9")
@@ -5525,7 +5527,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 10 "+14V")
+			(net 37 "unconnected-(U16C-V+-Pad8)")
 			(pinfunction "V+")
 			(pintype "power_in")
 			(uuid "a046930f-23a9-4acd-aeb6-138ba6f12dd5")
