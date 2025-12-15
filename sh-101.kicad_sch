@@ -2130,16 +2130,6 @@
 	)
 	(wire
 		(pts
-			(xy 755.65 356.87) (xy 755.65 336.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "184ff1bb-03c5-4b6c-bf73-988b33c3d984")
-	)
-	(wire
-		(pts
 			(xy 739.14 381) (xy 741.68 381)
 		)
 		(stroke
@@ -2330,16 +2320,6 @@
 	)
 	(wire
 		(pts
-			(xy 796.29 363.22) (xy 796.29 330.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3912239b-a109-4a54-a021-ad87fdaefb92")
-	)
-	(wire
-		(pts
 			(xy 750.57 412.75) (xy 749.3 412.75)
 		)
 		(stroke
@@ -2367,6 +2347,16 @@
 			(type default)
 		)
 		(uuid "401f8795-898a-49a3-a8ba-bee75ca9868b")
+	)
+	(wire
+		(pts
+			(xy 796.29 330.2) (xy 796.29 363.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40f3bb13-2691-419d-a1d7-d133d5cd3428")
 	)
 	(wire
 		(pts
@@ -2907,6 +2897,16 @@
 			(type default)
 		)
 		(uuid "bd9feed6-14fb-490e-b3b2-850acd91600e")
+	)
+	(wire
+		(pts
+			(xy 755.65 336.55) (xy 755.65 356.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0dbe858-629e-48b0-9ec1-ba7a682d7609")
 	)
 	(wire
 		(pts
@@ -34288,6 +34288,18 @@
 			"64rjwCSdrQAAAABJRU5ErkJggg=="
 		)
 	)
+	(label "ENV_R"
+		(at 768.35 339.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "7de8f397-3cee-48c7-b021-f4688b7ba337")
+	)
 	(label "+5V"
 		(at 699.77 320.04 0)
 		(effects
@@ -34297,6 +34309,52 @@
 			(justify left bottom)
 		)
 		(uuid "b12e803e-b1a8-43e0-b047-9e101f6f1393")
+	)
+	(label "ENV_A_WIPER"
+		(at 781.05 342.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "bb26331b-6824-4862-97ec-23f9242eb527")
+	)
+	(label "ENV_S_WIPER"
+		(at 760.73 441.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dc0e8bf2-ae03-4095-bd1e-5955b95a87cf")
+	)
+	(label "ENV_D_R_WIPER"
+		(at 755.65 355.6 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "e0363a99-591a-4b90-a7ba-992e08dc9d5f")
+	)
+	(label "ENV_D"
+		(at 796.29 355.6 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "f63f10dd-e74c-4f43-871b-8176f24df70b")
 	)
 	(symbol
 		(lib_id "power:GNDPWR")
