@@ -1676,10 +1676,22 @@
 		(uuid "f151617a-fcb6-4a9a-899c-e8d190cc5c23")
 	)
 	(junction
+		(at 646.43 364.49)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0479e9e4-d866-40ca-824f-ff62acdc2a49")
+	)
+	(junction
 		(at 782.32 398.78)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "04b2c221-1239-4ab5-8d36-87f9020e0c00")
+	)
+	(junction
+		(at 665.48 364.49)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0a35c3ad-65ff-46d6-8e81-d85b5a14e0b0")
 	)
 	(junction
 		(at 689.61 405.13)
@@ -1752,6 +1764,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d02668f7-a2cd-49d2-88fd-be927e2210df")
+	)
+	(junction
+		(at 665.48 351.79)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d163c2c3-9e34-4beb-bf1f-e2b51ff0f3ab")
 	)
 	(junction
 		(at 708.66 317.5)
@@ -1907,6 +1925,16 @@
 	)
 	(wire
 		(pts
+			(xy 655.32 373.38) (xy 655.32 375.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1772cd34-590a-4be5-a532-e4da0e55bc35")
+	)
+	(wire
+		(pts
 			(xy 755.65 356.87) (xy 755.65 336.55)
 		)
 		(stroke
@@ -1957,6 +1985,16 @@
 	)
 	(wire
 		(pts
+			(xy 665.48 351.79) (xy 666.75 351.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2206d02e-82f8-4605-8748-53b98a0287fb")
+	)
+	(wire
+		(pts
 			(xy 759.46 386.08) (xy 760.73 386.08)
 		)
 		(stroke
@@ -1987,6 +2025,16 @@
 	)
 	(wire
 		(pts
+			(xy 665.48 351.79) (xy 665.48 355.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26fee39e-0990-463e-bc4a-2d93da4223ab")
+	)
+	(wire
+		(pts
 			(xy 767.08 407.67) (xy 768.35 407.67)
 		)
 		(stroke
@@ -1994,6 +2042,16 @@
 			(type default)
 		)
 		(uuid "2904e368-1ea5-47b9-901d-7258e12809e1")
+	)
+	(wire
+		(pts
+			(xy 652.78 373.38) (xy 655.32 373.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29c1c4bf-3c1e-4b8f-9386-8114f27b1276")
 	)
 	(wire
 		(pts
@@ -2057,6 +2115,16 @@
 	)
 	(wire
 		(pts
+			(xy 646.43 355.6) (xy 646.43 349.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "328675bb-d4d3-48c3-a0c5-0d1d3a7ddce7")
+	)
+	(wire
+		(pts
 			(xy 739.14 381) (xy 739.14 382.27)
 		)
 		(stroke
@@ -2084,6 +2152,16 @@
 			(type default)
 		)
 		(uuid "3b98de4d-d490-4973-8100-bc4866afb9e4")
+	)
+	(wire
+		(pts
+			(xy 646.43 363.22) (xy 646.43 364.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e1f084e-b20d-4698-b6c4-f5d2aab25cb6")
 	)
 	(wire
 		(pts
@@ -2277,6 +2355,16 @@
 	)
 	(wire
 		(pts
+			(xy 646.43 349.25) (xy 647.7 349.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67b8973a-dc51-4a3b-93fe-af68a05f6a61")
+	)
+	(wire
+		(pts
 			(xy 796.29 410.21) (xy 796.29 370.84)
 		)
 		(stroke
@@ -2297,7 +2385,7 @@
 	)
 	(wire
 		(pts
-			(xy 662.94 351.79) (xy 666.75 351.79)
+			(xy 662.94 351.79) (xy 665.48 351.79)
 		)
 		(stroke
 			(width 0)
@@ -2324,6 +2412,16 @@
 			(type default)
 		)
 		(uuid "73508c21-6ad2-4ccd-a20c-a860de9ec1b2")
+	)
+	(wire
+		(pts
+			(xy 641.35 364.49) (xy 646.43 364.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "735101ff-77f3-4550-a85a-c17f98fa1c0d")
 	)
 	(wire
 		(pts
@@ -2354,6 +2452,16 @@
 			(type default)
 		)
 		(uuid "82d8d0f0-b299-432a-9b7d-c721ccd00331")
+	)
+	(wire
+		(pts
+			(xy 647.7 354.33) (xy 641.35 354.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "88ccff87-2dd7-4b1b-9b4b-b35a9d30e58e")
 	)
 	(wire
 		(pts
@@ -2454,6 +2562,16 @@
 			(type default)
 		)
 		(uuid "9c843f83-386d-4216-a5d1-f3bc9669ea4f")
+	)
+	(wire
+		(pts
+			(xy 665.48 364.49) (xy 665.48 363.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0975b18-f149-4b32-84ce-aa56c8d0d85d")
 	)
 	(wire
 		(pts
@@ -2617,6 +2735,26 @@
 	)
 	(wire
 		(pts
+			(xy 641.35 354.33) (xy 641.35 355.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7c04b9a-f598-428f-b584-6676bdd0b3a5")
+	)
+	(wire
+		(pts
+			(xy 671.83 358.14) (xy 671.83 364.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca4e2086-6619-4b7e-bf9b-0f03c8aeaaf5")
+	)
+	(wire
+		(pts
 			(xy 699.77 383.54) (xy 697.23 383.54)
 		)
 		(stroke
@@ -2644,6 +2782,16 @@
 			(type default)
 		)
 		(uuid "ce5c52b6-a032-4f27-84ac-d8b2cec190bb")
+	)
+	(wire
+		(pts
+			(xy 652.78 358.14) (xy 652.78 373.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d149a0cf-5ef7-4ef2-8194-562b8cd8b1f6")
 	)
 	(wire
 		(pts
@@ -2734,6 +2882,16 @@
 			(type default)
 		)
 		(uuid "db30ba05-0bf9-48a4-8b7e-dfec2cd3d460")
+	)
+	(wire
+		(pts
+			(xy 641.35 363.22) (xy 641.35 364.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de00dc2a-9592-448f-9ae5-d5142222ecaa")
 	)
 	(wire
 		(pts
@@ -2847,6 +3005,16 @@
 	)
 	(wire
 		(pts
+			(xy 671.83 364.49) (xy 665.48 364.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1ceb852-e219-4e8a-b5db-d3e110a131cd")
+	)
+	(wire
+		(pts
 			(xy 725.17 396.24) (xy 730.25 396.24)
 		)
 		(stroke
@@ -2864,6 +3032,16 @@
 			(type default)
 		)
 		(uuid "f40f83fa-ea23-41ef-adbe-25da5a203558")
+	)
+	(wire
+		(pts
+			(xy 646.43 364.49) (xy 665.48 364.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4e0e7e5-6d86-47b7-b5f9-fb9dd3f63f3b")
 	)
 	(wire
 		(pts
@@ -35170,6 +35348,75 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 646.43 359.41 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "472cffac-b5c2-45ed-86f3-fef702b3e7db")
+		(property "Reference" "R?"
+			(at 643.89 363.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 643.89 355.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 648.208 359.41 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 646.43 359.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 646.43 359.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "85ad9ffa-91cc-4d80-9fc7-d5cf3bae5bd5")
+		)
+		(pin "1"
+			(uuid "02ff6b47-2302-4f3b-a9be-f79a8fe67f6f")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "R?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "sh-101:BA662")
 		(at 655.32 351.79 0)
 		(unit 1)
@@ -37104,6 +37351,75 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 665.48 359.41 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ce8367ae-6698-49cf-bb11-3d61cd16b1de")
+		(property "Reference" "R140"
+			(at 662.94 363.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "47k"
+			(at 662.94 355.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 667.258 359.41 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 665.48 359.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 665.48 359.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "b61250a3-2ef5-41ad-ae6a-f4e90da32f04")
+		)
+		(pin "1"
+			(uuid "dcc572eb-4038-405f-9efc-17c21ad95e75")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "R140")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "sh-101:+14V")
 		(at 768.35 346.71 0)
 		(unit 1)
@@ -38082,6 +38398,75 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 641.35 359.41 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ed917176-a748-4b78-96fa-13a8659bb26a")
+		(property "Reference" "R?"
+			(at 638.81 363.22 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 638.81 355.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 643.128 359.41 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 641.35 359.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 641.35 359.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "3f8f1482-bb9c-48fc-aca7-9d574693774a")
+		)
+		(pin "1"
+			(uuid "36bc4bf7-d4db-4228-bf55-179b0521a1d7")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "R?")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "sh-101:+14V")
 		(at 725.17 384.81 0)
 		(unit 1)
@@ -38365,6 +38750,83 @@
 			(project "Untitled"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "R155")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "sh-101:2SA1015")
+		(at 650.24 378.46 270)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f6d9f017-0034-493a-a488-0352305acc1f")
+		(property "Reference" "Q?"
+			(at 656.59 373.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2SA1015"
+			(at 651.5099 373.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "sh-101:TO-92_Inline_Wide"
+			(at 648.335 373.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.datasheetcatalog.org/datasheet/toshiba/905.pdf"
+			(at 650.24 378.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "-0.15A Ic, -50V Vce, Low Noise Audio PNP Transistor, TO-92"
+			(at 650.24 378.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "3"
+			(uuid "04c64b26-9669-47f3-b467-e19a6895dd5e")
+		)
+		(pin "2"
+			(uuid "f9bbcd8a-4404-4c5a-9bda-2aad1e530ced")
+		)
+		(pin "1"
+			(uuid "7d5e0f48-08f8-4601-bf18-cad05ad1db16")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "Q?")
 					(unit 1)
 				)
 			)
