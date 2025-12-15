@@ -2320,6 +2320,16 @@
 	)
 	(wire
 		(pts
+			(xy 679.45 354.33) (xy 679.45 359.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a3cd067-dcaa-48c9-b060-df2a04221017")
+	)
+	(wire
+		(pts
 			(xy 750.57 412.75) (xy 749.3 412.75)
 		)
 		(stroke
@@ -2770,6 +2780,16 @@
 	)
 	(wire
 		(pts
+			(xy 680.72 351.79) (xy 680.72 354.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a14fafc8-8a57-4a2a-babc-709101d2305f")
+	)
+	(wire
+		(pts
 			(xy 769.62 398.78) (xy 782.32 398.78)
 		)
 		(stroke
@@ -2907,6 +2927,16 @@
 			(type default)
 		)
 		(uuid "c0dbe858-629e-48b0-9ec1-ba7a682d7609")
+	)
+	(wire
+		(pts
+			(xy 680.72 354.33) (xy 679.45 354.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1ae90e2-b88f-40cc-981c-44473fde07ad")
 	)
 	(wire
 		(pts
@@ -34321,6 +34351,18 @@
 			(justify left bottom)
 		)
 		(uuid "bb26331b-6824-4862-97ec-23f9242eb527")
+	)
+	(label "VCA_OUT"
+		(at 679.45 356.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "cd18f81f-800f-405f-889e-b221fd817edd")
 	)
 	(label "ENV_S_WIPER"
 		(at 760.73 441.96 0)
