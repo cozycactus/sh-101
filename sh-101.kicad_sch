@@ -1895,6 +1895,12 @@
 		(uuid "6e094104-7aca-46d6-9988-ea30ab8abc6b")
 	)
 	(junction
+		(at 774.7 392.43)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "72113d7a-5bda-4446-9c14-bce7acc5670d")
+	)
+	(junction
 		(at 734.06 391.16)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1929,6 +1935,18 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9b589dba-d4e1-4b15-bcc8-c9ea81a2ab53")
+	)
+	(junction
+		(at 656.59 341.63)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c012b41e-1ccd-4d34-a581-e480c9f40466")
+	)
+	(junction
+		(at 699.77 317.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c1838b6a-8f61-4d38-bba9-a84814ee30a8")
 	)
 	(junction
 		(at 734.06 401.32)
@@ -2052,7 +2070,7 @@
 	)
 	(wire
 		(pts
-			(xy 774.7 391.16) (xy 774.7 400.05)
+			(xy 774.7 391.16) (xy 774.7 392.43)
 		)
 		(stroke
 			(width 0)
@@ -2342,6 +2360,16 @@
 	)
 	(wire
 		(pts
+			(xy 774.7 392.43) (xy 774.7 400.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "401f8795-898a-49a3-a8ba-bee75ca9868b")
+	)
+	(wire
+		(pts
 			(xy 646.43 405.13) (xy 646.43 467.36)
 		)
 		(stroke
@@ -2592,6 +2620,16 @@
 	)
 	(wire
 		(pts
+			(xy 656.59 341.63) (xy 656.59 347.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7da41079-3069-43f8-b734-11f4b3ad07b0")
+	)
+	(wire
+		(pts
 			(xy 767.08 422.91) (xy 759.46 422.91)
 		)
 		(stroke
@@ -2832,7 +2870,7 @@
 	)
 	(wire
 		(pts
-			(xy 656.59 339.09) (xy 656.59 347.98)
+			(xy 656.59 339.09) (xy 656.59 341.63)
 		)
 		(stroke
 			(width 0)
@@ -3089,6 +3127,16 @@
 			(type default)
 		)
 		(uuid "de00dc2a-9592-448f-9ae5-d5142222ecaa")
+	)
+	(wire
+		(pts
+			(xy 690.88 317.5) (xy 692.15 317.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e00c57a7-569a-4d8e-9354-9ae8f1a2fbeb")
 	)
 	(wire
 		(pts
@@ -34251,6 +34299,72 @@
 		(uuid "b12e803e-b1a8-43e0-b047-9e101f6f1393")
 	)
 	(symbol
+		(lib_id "power:GNDPWR")
+		(at 664.21 341.63 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "01d8c509-dfe3-4d9d-8339-cd16b0cad6ea")
+		(property "Reference" "#PWR027"
+			(at 664.21 346.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 672.846 335.788 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 664.21 342.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 664.21 342.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 664.21 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "52718e49-29a9-4fb7-86d2-991882b3c81f")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 684.53 405.13 90)
 		(unit 1)
@@ -34727,6 +34841,274 @@
 			(project "Untitled"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "R157")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 690.88 317.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "25aa8550-ffb1-4a1c-8802-5b3895ba3392")
+		(property "Reference" "#PWR025"
+			(at 690.88 322.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 693.166 320.548 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 690.88 318.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 690.88 318.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 690.88 317.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e323c5d5-84b1-4e08-a943-fbecac5d01f1")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR025")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 767.08 392.43 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2912d8a5-13f1-4b38-9a6d-0e4b3bbaa3dd")
+		(property "Reference" "#PWR026"
+			(at 767.08 397.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 766.953 396.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 767.08 393.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 767.08 393.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 767.08 392.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2153785b-91ad-422c-9d12-7e0c1cc4abfd")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 695.96 317.5 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2a43506a-8827-4231-af57-0325c43163c7")
+		(property "Reference" "C56"
+			(at 696.849 309.88 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10u 16v"
+			(at 696.849 312.42 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+			(at 692.15 318.4652 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 695.96 317.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 695.96 317.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "358fd90d-e69d-4d2e-aafc-daeae43572ff")
+		)
+		(pin "1"
+			(uuid "f16dd8e3-1b95-4d9a-9cb2-ce9176272b60")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "C56")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 660.4 341.63 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2bab0101-da3d-41a1-a572-0c0d69a84527")
+		(property "Reference" "C55"
+			(at 661.924 336.042 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "22u 16v"
+			(at 662.686 337.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+			(at 664.21 340.6648 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 660.4 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 660.4 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "630d027c-aa15-4a2f-a48e-a7bd8de899b7")
+		)
+		(pin "1"
+			(uuid "3d160229-456d-46d2-b178-7fd528fb8086")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "C55")
 					(unit 1)
 				)
 			)
@@ -35522,10 +35904,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "493d15fb-cf14-41f3-889a-68fdc33f51be")
 		(property "Reference" "U15"
-			(at 665.48 345.3698 0)
+			(at 651.51 343.154 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -35533,7 +35914,7 @@
 			)
 		)
 		(property "Value" "BA662"
-			(at 665.48 347.9098 0)
+			(at 651.51 345.186 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -35740,6 +36121,74 @@
 			(project ""
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "#PWR010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 770.89 392.43 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4d2f460f-58c8-4b44-ba79-7bc3d9156d46")
+		(property "Reference" "C58"
+			(at 771.779 384.81 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10u 16v"
+			(at 771.779 387.35 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+			(at 767.08 393.3952 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 770.89 392.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 770.89 392.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "7b0c29b5-b09c-4fcd-bb52-bfa1e92cdbb1")
+		)
+		(pin "1"
+			(uuid "5d3b5b19-0eba-4add-b771-3945e9c21e05")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "C58")
 					(unit 1)
 				)
 			)
@@ -36570,7 +37019,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8bbc2557-196c-4f91-8b1c-9178aa9ff5e6")
-		(property "Reference" "R143"
+		(property "Reference" "R142"
 			(at 706.628 362.712 90)
 			(effects
 				(font
@@ -36624,7 +37073,7 @@
 		(instances
 			(project "Untitled"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "R143")
+					(reference "R142")
 					(unit 1)
 				)
 			)
@@ -36640,7 +37089,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "8c307d80-cbd5-4d7e-aae0-9a19587c6a1b")
-		(property "Reference" "R142"
+		(property "Reference" "R143"
 			(at 703.58 311.15 90)
 			(effects
 				(font
@@ -36692,7 +37141,7 @@
 		(instances
 			(project "Untitled"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "R142")
+					(reference "R143")
 					(unit 1)
 				)
 			)
@@ -37568,7 +38017,7 @@
 				)
 			)
 		)
-		(property "Value" "R"
+		(property "Value" "47k"
 			(at 741.68 408.94 90)
 			(effects
 				(font
@@ -38194,7 +38643,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "de1a556b-ec4d-499c-a5b8-30a81add813c")
 		(property "Reference" "#PWR019"
 			(at 656.59 342.9 0)
@@ -38206,7 +38654,7 @@
 			)
 		)
 		(property "Value" "+14V"
-			(at 656.59 334.01 0)
+			(at 655.32 334.264 0)
 			(effects
 				(font
 					(size 1.27 1.27)
