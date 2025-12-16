@@ -259,6 +259,145 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C_Polarized"
 			(pin_numbers
 				(hide yes)
@@ -1979,6 +2118,12 @@
 		(uuid "d8bfc8a3-b208-4788-a9fb-68e0831b8752")
 	)
 	(junction
+		(at 708.66 327.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "da848501-62a7-49f4-a870-74d40fadcb26")
+	)
+	(junction
 		(at 751.84 427.99)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2077,6 +2222,16 @@
 			(type default)
 		)
 		(uuid "0fea5af8-ba96-4227-8a05-fe39a8ec28df")
+	)
+	(wire
+		(pts
+			(xy 707.39 327.66) (xy 708.66 327.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10a73208-1aea-4210-8eec-010900fc7296")
 	)
 	(wire
 		(pts
@@ -2597,6 +2752,16 @@
 			(type default)
 		)
 		(uuid "6fa0b858-a588-4266-9497-7ce8813eb490")
+	)
+	(wire
+		(pts
+			(xy 708.66 327.66) (xy 708.66 317.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70bc2135-7854-4c5a-adce-28fc06941184")
 	)
 	(wire
 		(pts
@@ -3150,6 +3315,16 @@
 	)
 	(wire
 		(pts
+			(xy 699.77 327.66) (xy 699.77 330.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc2c20f9-d067-4298-875d-86dc131789f3")
+	)
+	(wire
+		(pts
 			(xy 641.35 363.22) (xy 641.35 364.49)
 		)
 		(stroke
@@ -3170,7 +3345,7 @@
 	)
 	(wire
 		(pts
-			(xy 708.66 353.06) (xy 708.66 317.5)
+			(xy 708.66 353.06) (xy 708.66 327.66)
 		)
 		(stroke
 			(width 0)
@@ -34465,6 +34640,73 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 703.58 327.66 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "030a179e-96e8-42f8-84e3-090202f5f907")
+		(property "Reference" "C57"
+			(at 699.262 325.374 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "47n"
+			(at 705.866 324.104 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
+			(at 707.39 326.6948 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 703.58 327.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 703.58 327.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c7cca543-94fc-4c61-bcaa-ad85c6745b61")
+		)
+		(pin "2"
+			(uuid "f085662a-79c3-4441-bbe7-a6b04099f3f6")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "C57")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 684.53 405.13 90)
 		(unit 1)
@@ -37731,6 +37973,72 @@
 			(project ""
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "#PWR04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 699.77 330.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a6bbc062-8b26-4fa2-ad53-578fc8c94369")
+		(property "Reference" "#PWR028"
+			(at 699.77 335.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 702.056 333.248 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 699.77 331.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 699.77 331.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 699.77 330.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f30e9a6b-8535-43b4-977c-96cde24968da")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
