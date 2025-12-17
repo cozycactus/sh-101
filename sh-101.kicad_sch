@@ -683,6 +683,131 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:+15V"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "+15V"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+15V\""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "+15V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+15V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+9V"
 			(power)
 			(pin_numbers
@@ -3332,6 +3457,12 @@
 		(uuid "93f0eafc-3638-4c3c-a7e1-70ff3243e041")
 	)
 	(junction
+		(at 627.38 356.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "94917b6e-6686-40ee-ae3b-f0b575c961f9")
+	)
+	(junction
 		(at 739.14 381)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4023,6 +4154,16 @@
 	)
 	(wire
 		(pts
+			(xy 614.68 285.75) (xy 617.22 285.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ead547e-b7d5-4951-86fc-6665d1680983")
+	)
+	(wire
+		(pts
 			(xy 604.52 354.33) (xy 604.52 365.76)
 		)
 		(stroke
@@ -4060,16 +4201,6 @@
 			(type default)
 		)
 		(uuid "40f3bb13-2691-419d-a1d7-d133d5cd3428")
-	)
-	(wire
-		(pts
-			(xy 646.43 405.13) (xy 646.43 467.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "423ec8ec-0396-49d8-a4cc-6a6f9b66f14c")
 	)
 	(wire
 		(pts
@@ -4243,6 +4374,16 @@
 	)
 	(wire
 		(pts
+			(xy 610.87 293.37) (xy 614.68 293.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56e397d2-62e5-44ab-8e8d-f48c41662530")
+	)
+	(wire
+		(pts
 			(xy 749.3 431.8) (xy 749.3 427.99)
 		)
 		(stroke
@@ -4270,6 +4411,16 @@
 			(type default)
 		)
 		(uuid "5873eb7c-aeaa-4989-9a2f-e02b913de65c")
+	)
+	(wire
+		(pts
+			(xy 610.87 292.1) (xy 610.87 293.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59140fd9-f2f9-4c9e-b36d-06f84b4de232")
 	)
 	(wire
 		(pts
@@ -4513,6 +4664,16 @@
 	)
 	(wire
 		(pts
+			(xy 617.22 285.75) (xy 617.22 283.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71cdb0b3-75e9-4f7b-acc7-99f07f662a16")
+	)
+	(wire
+		(pts
 			(xy 758.19 398.78) (xy 759.46 398.78)
 		)
 		(stroke
@@ -4590,6 +4751,16 @@
 			(type default)
 		)
 		(uuid "8187462f-a664-47e1-b023-52cb36b48bdc")
+	)
+	(wire
+		(pts
+			(xy 614.68 293.37) (xy 614.68 285.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82653ae8-6617-4fa4-8c44-2c6fcdf7c884")
 	)
 	(wire
 		(pts
@@ -5000,6 +5171,16 @@
 			(type default)
 		)
 		(uuid "b67f7491-e00d-4457-a657-7fed2e70d8bf")
+	)
+	(wire
+		(pts
+			(xy 627.38 323.85) (xy 627.38 356.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b69c59f7-b311-4696-bdee-82311066c08f")
 	)
 	(wire
 		(pts
@@ -5530,16 +5711,6 @@
 			(type default)
 		)
 		(uuid "e44d4276-1c36-4ae6-b659-7c77a85b8a18")
-	)
-	(wire
-		(pts
-			(xy 600.71 467.36) (xy 646.43 467.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e5575f0c-5c07-42f2-abd2-6fdbd6e0c75e")
 	)
 	(wire
 		(pts
@@ -36803,6 +36974,16 @@
 		)
 		(uuid "7de8f397-3cee-48c7-b021-f4688b7ba337")
 	)
+	(label "GATE_IN"
+		(at 669.29 405.13 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9b0d53a1-a648-4499-8d4e-91ae26e801cb")
+	)
 	(label "+5V"
 		(at 699.77 320.04 0)
 		(effects
@@ -37366,6 +37547,72 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "#PWR013")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+15V")
+		(at 610.87 292.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0cdf51f2-5356-489f-a906-3f836c6fc77c")
+		(property "Reference" "#PWR043"
+			(at 610.87 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+15V"
+			(at 610.87 287.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 610.87 292.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 610.87 292.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+15V\""
+			(at 610.87 292.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "31a5a14c-9d2a-464a-a711-798455743292")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
