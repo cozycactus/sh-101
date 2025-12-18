@@ -5,260 +5,6 @@
 	(uuid "140495af-cc85-4d96-830c-24198e5d013d")
 	(paper "A1")
 	(lib_symbols
-		(symbol "Amplifier_Operational:TL062"
-			(pin_names
-				(offset 0.127)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "U"
-				(at 0 5.08 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "TL062"
-				(at 0 -5.08 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl061.pdf"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Dual Low-Power JFET-Input Operational Amplifiers, DIP-8/SOIC-8/SSOP-8"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_locked" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "dual opamp"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "TL062_1_1"
-				(polyline
-					(pts
-						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -7.62 2.54 0)
-					(length 2.54)
-					(name "+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -2.54 0)
-					(length 2.54)
-					(name "-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "TL062_2_1"
-				(polyline
-					(pts
-						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -7.62 2.54 0)
-					(length 2.54)
-					(name "+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -7.62 -2.54 0)
-					(length 2.54)
-					(name "-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "TL062_3_1"
-				(pin power_in line
-					(at -2.54 7.62 270)
-					(length 3.81)
-					(name "V+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -2.54 -7.62 90)
-					(length 3.81)
-					(name "V-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -4184,6 +3930,258 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "sh-101:TL022"
+			(pin_names
+				(offset 0.127)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "TL022"
+				(at 0 -5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl022.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Dual Low-Power Operational Amplifiers, DIP-8/SOIC-8"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "dual opamp"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "TL022_1_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "TL022_2_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 5.08 270)
+					(length 2.54)
+					(name "Vcc"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "R142 and r143 have been swapped for correct routing on pcb"
 		(exclude_from_sim no)
@@ -4261,7 +4259,7 @@
 		(at 524.51 354.33)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "0ec75eb0-7f53-4c47-b03d-7e1f107bb58d")
+		(uuid "0f5293c2-02f2-4662-a4b6-37828adc39a4")
 	)
 	(junction
 		(at 510.54 332.74)
@@ -4286,6 +4284,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1deb4e10-7640-41fb-93ce-72fa1e061922")
+	)
+	(junction
+		(at 749.3 398.78)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1fa7fdab-75de-40d4-beef-cf905668d16b")
 	)
 	(junction
 		(at 623.57 394.97)
@@ -4336,6 +4340,12 @@
 		(uuid "3dc8f766-cf1c-4383-8683-65b15464164b")
 	)
 	(junction
+		(at 734.06 401.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "40ca066e-ad5d-4cd7-a2f6-18b9f7dfb3ba")
+	)
+	(junction
 		(at 734.06 354.33)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4348,6 +4358,12 @@
 		(uuid "4397350f-6a25-45a1-89cf-2e35972989b4")
 	)
 	(junction
+		(at 474.98 336.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4a366634-1ea8-4f2a-9382-58e3f6cd19c2")
+	)
+	(junction
 		(at 245.11 410.21)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4358,6 +4374,18 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "567fa22a-c17a-40fb-b5e7-6494f541c0af")
+	)
+	(junction
+		(at 495.3 314.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5965aa96-0106-4eac-be3f-1ca50bf71e70")
+	)
+	(junction
+		(at 478.79 314.96)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "61c7ac0f-e9e4-4b8b-afc9-ea802abba634")
 	)
 	(junction
 		(at 589.28 444.5)
@@ -4552,16 +4580,16 @@
 		(uuid "c466cb46-085f-41f1-9f20-a1299a9f5d70")
 	)
 	(junction
-		(at 734.06 401.32)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c5476222-d131-499f-b915-511a4c8713cc")
-	)
-	(junction
 		(at 589.28 402.59)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c6048ae2-b69f-4a54-905c-705f769391d0")
+	)
+	(junction
+		(at 474.98 326.39)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c88ab9c5-68b2-435b-b98f-a1068e908e41")
 	)
 	(junction
 		(at 549.91 387.35)
@@ -4624,12 +4652,6 @@
 		(uuid "d8a8ec94-e6f4-4c59-8f8f-0f91420d1e0e")
 	)
 	(junction
-		(at 749.3 398.78)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d8bfc8a3-b208-4788-a9fb-68e0831b8752")
-	)
-	(junction
 		(at 623.57 402.59)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4682,6 +4704,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e8cc342a-e778-4565-990c-424982d23e84")
+	)
+	(junction
+		(at 478.79 321.31)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e9b0bf7c-521f-40b0-a4c8-63ac796f0cf7")
 	)
 	(junction
 		(at 623.57 411.48)
@@ -4764,6 +4792,16 @@
 			(type default)
 		)
 		(uuid "03a8f7cd-ff30-4196-905d-7f74ad835012")
+	)
+	(wire
+		(pts
+			(xy 483.87 309.88) (xy 478.79 309.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "03bccc74-139c-44ef-9784-f796ab604b7d")
 	)
 	(wire
 		(pts
@@ -4987,16 +5025,6 @@
 	)
 	(wire
 		(pts
-			(xy 524.51 354.33) (xy 524.51 361.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "14f89fb3-81e9-470e-8567-83d9999b00ad")
-	)
-	(wire
-		(pts
 			(xy 715.01 354.33) (xy 734.06 354.33)
 		)
 		(stroke
@@ -5204,6 +5232,16 @@
 			(type default)
 		)
 		(uuid "24805c1a-a86a-4465-8ba3-d78569b4efa9")
+	)
+	(wire
+		(pts
+			(xy 471.17 326.39) (xy 474.98 326.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25507b7b-4782-4ceb-bd3e-5f254706c225")
 	)
 	(wire
 		(pts
@@ -5827,6 +5865,26 @@
 	)
 	(wire
 		(pts
+			(xy 495.3 314.96) (xy 495.3 323.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4dd78ff1-0a2a-46f8-8374-76b15741a07d")
+	)
+	(wire
+		(pts
+			(xy 495.3 309.88) (xy 495.3 314.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4e0ce5ea-7cbb-4b71-8c46-e6a7429a1880")
+	)
+	(wire
+		(pts
 			(xy 777.24 391.16) (xy 777.24 389.89)
 		)
 		(stroke
@@ -6117,6 +6175,16 @@
 	)
 	(wire
 		(pts
+			(xy 474.98 326.39) (xy 474.98 327.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60ba4780-842e-44d2-ab60-73c588adaa13")
+	)
+	(wire
+		(pts
 			(xy 782.32 398.78) (xy 783.59 398.78)
 		)
 		(stroke
@@ -6274,16 +6342,6 @@
 			(type default)
 		)
 		(uuid "6beb7c7c-34bc-4533-ad3b-c237a879d22e")
-	)
-	(wire
-		(pts
-			(xy 491.49 342.9) (xy 491.49 345.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6e7c4e82-ef9d-411e-92a5-649b4cea60cf")
 	)
 	(wire
 		(pts
@@ -6447,6 +6505,16 @@
 	)
 	(wire
 		(pts
+			(xy 478.79 336.55) (xy 478.79 335.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79ea71c3-5a42-4b3f-b480-28d9c19f85fd")
+	)
+	(wire
+		(pts
 			(xy 576.58 435.61) (xy 576.58 436.88)
 		)
 		(stroke
@@ -6457,6 +6525,16 @@
 	)
 	(wire
 		(pts
+			(xy 478.79 327.66) (xy 478.79 321.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c4811e1-bf2c-455a-adbd-4c8f35dd1136")
+	)
+	(wire
+		(pts
 			(xy 551.18 312.42) (xy 551.18 287.02)
 		)
 		(stroke
@@ -6464,6 +6542,16 @@
 			(type default)
 		)
 		(uuid "7c492228-85b0-413a-b733-046417308e5e")
+	)
+	(wire
+		(pts
+			(xy 491.49 314.96) (xy 495.3 314.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d9fc64c-5f9f-4f03-9676-ec60839bb662")
 	)
 	(wire
 		(pts
@@ -6637,6 +6725,16 @@
 	)
 	(wire
 		(pts
+			(xy 474.98 336.55) (xy 478.79 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b10d1a9-382b-4d09-a7f9-d7b366b8245f")
+	)
+	(wire
+		(pts
 			(xy 629.92 283.21) (xy 629.92 300.99)
 		)
 		(stroke
@@ -6677,6 +6775,16 @@
 	)
 	(wire
 		(pts
+			(xy 471.17 327.66) (xy 471.17 326.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8cf0230e-2a13-496f-beb5-5bf3736ce430")
+	)
+	(wire
+		(pts
 			(xy 725.17 396.24) (xy 725.17 394.97)
 		)
 		(stroke
@@ -6704,6 +6812,16 @@
 			(type default)
 		)
 		(uuid "8dde83f0-7bf2-4e0b-a91e-5088174473ec")
+	)
+	(wire
+		(pts
+			(xy 478.79 314.96) (xy 483.87 314.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e8c2d03-5855-4b0c-8ed8-523d59a16cf0")
 	)
 	(wire
 		(pts
@@ -6967,6 +7085,26 @@
 	)
 	(wire
 		(pts
+			(xy 471.17 336.55) (xy 474.98 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a36a7fa6-3e01-401a-8975-4be6970d282f")
+	)
+	(wire
+		(pts
+			(xy 474.98 335.28) (xy 474.98 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3ec3d94-97ed-4493-a185-fee2a2fcaed2")
+	)
+	(wire
+		(pts
 			(xy 737.87 412.75) (xy 734.06 412.75)
 		)
 		(stroke
@@ -6994,6 +7132,16 @@
 			(type default)
 		)
 		(uuid "a789bc8a-be95-43cb-9d45-8c0d94388afe")
+	)
+	(wire
+		(pts
+			(xy 478.79 314.96) (xy 478.79 321.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7be83a4-f534-4e4d-bc76-c45ec425eee4")
 	)
 	(wire
 		(pts
@@ -7057,6 +7205,16 @@
 	)
 	(wire
 		(pts
+			(xy 491.49 309.88) (xy 495.3 309.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad536421-2bf3-4037-bbee-9174ae2b44be")
+	)
+	(wire
+		(pts
 			(xy 571.5 436.88) (xy 576.58 436.88)
 		)
 		(stroke
@@ -7084,6 +7242,16 @@
 			(type default)
 		)
 		(uuid "af959363-4a63-400f-ad51-ab2595920300")
+	)
+	(wire
+		(pts
+			(xy 480.06 326.39) (xy 474.98 326.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af9d60a3-7df8-4807-8ed8-fbd74323f36d")
 	)
 	(wire
 		(pts
@@ -7567,6 +7735,16 @@
 	)
 	(wire
 		(pts
+			(xy 478.79 321.31) (xy 480.06 321.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cff57366-e19d-4c97-8985-7e7e0be1ba80")
+	)
+	(wire
+		(pts
 			(xy 623.57 402.59) (xy 623.57 411.48)
 		)
 		(stroke
@@ -7644,6 +7822,26 @@
 			(type default)
 		)
 		(uuid "d4f78f55-2749-4646-8c53-3bf6efd88c77")
+	)
+	(wire
+		(pts
+			(xy 524.51 354.33) (xy 524.51 361.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d53dc176-7983-41cb-801f-c46ebea54eb1")
+	)
+	(wire
+		(pts
+			(xy 478.79 309.88) (xy 478.79 314.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d59a515d-0461-45cb-881f-98f87f03a7f2")
 	)
 	(wire
 		(pts
@@ -8044,6 +8242,16 @@
 			(type default)
 		)
 		(uuid "ef12cd3c-e567-4e6a-85fb-ae7478fb45b9")
+	)
+	(wire
+		(pts
+			(xy 471.17 335.28) (xy 471.17 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "efccd002-df25-4c57-b856-30dd2c6253ad")
 	)
 	(wire
 		(pts
@@ -39916,6 +40124,72 @@
 		)
 	)
 	(symbol
+		(lib_id "sh-101:+14V")
+		(at 741.68 349.25 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "089e7e4d-3f23-4b00-bb6f-c747f3b1b874")
+		(property "Reference" "#PWR066"
+			(at 741.68 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+14V"
+			(at 741.68 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 741.68 349.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 741.68 349.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+14V\""
+			(at 741.68 349.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2e29e771-2022-4918-b0ba-66d4dee7d316")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR066")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_Potentiometer_Trim")
 		(at 562.61 327.66 90)
 		(unit 1)
@@ -40253,93 +40527,6 @@
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "R147")
 					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Amplifier_Operational:TL062")
-		(at 494.03 353.06 0)
-		(unit 3)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "0c68e7bd-8a26-4246-b9aa-4477208ddbba")
-		(property "Reference" "U12"
-			(at 490.22 354.3301 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "TL062"
-			(at 490.22 351.7901 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
-			(at 494.03 353.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl061.pdf"
-			(at 494.03 353.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Dual Low-Power JFET-Input Operational Amplifiers, DIP-8/SOIC-8/SSOP-8"
-			(at 494.03 353.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "3"
-			(uuid "b0312da0-07ab-475e-adfa-000bde06508c")
-		)
-		(pin "2"
-			(uuid "540d1d5e-372a-4690-b43f-05bcd8947c00")
-		)
-		(pin "1"
-			(uuid "8f48511b-562c-427c-abbe-f87fb315e807")
-		)
-		(pin "5"
-			(uuid "a75cc7c7-5abf-4f99-870e-0417485348e7")
-		)
-		(pin "6"
-			(uuid "81a6730c-2914-4942-9adb-81de9570f08f")
-		)
-		(pin "7"
-			(uuid "2cfc593e-544f-4bad-8299-ab60a76bc9cc")
-		)
-		(pin "8"
-			(uuid "9aa097ea-109c-4d70-b84c-9bca1d3c2e5e")
-		)
-		(pin "4"
-			(uuid "e6632b44-78a3-469a-b9ad-ab136663b126")
-		)
-		(instances
-			(project ""
-				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "U12")
-					(unit 3)
 				)
 			)
 		)
@@ -41617,6 +41804,91 @@
 		)
 	)
 	(symbol
+		(lib_id "sh-101:TL022")
+		(at 516.89 354.33 0)
+		(unit 2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1d207c14-f0c4-41fa-abbf-a06fc846e21f")
+		(property "Reference" "U12"
+			(at 510.794 362.458 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TL022"
+			(at 511.302 364.744 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+			(at 516.89 354.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl022.pdf"
+			(at 516.89 354.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Dual Low-Power Operational Amplifiers, DIP-8/SOIC-8"
+			(at 516.89 354.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "72bbbc57-0154-497a-ad04-243860450935")
+		)
+		(pin "3"
+			(uuid "6ce6c16b-8b0f-4c8b-9754-530694d60ac7")
+		)
+		(pin "4"
+			(uuid "ed8c28ab-81d6-4270-a522-bd531996f4ce")
+		)
+		(pin "1"
+			(uuid "32265ba2-65b6-4035-818b-b5a1a2ffccdd")
+		)
+		(pin "6"
+			(uuid "9e872d6f-2694-48aa-8b53-88e1bde87cff")
+		)
+		(pin "5"
+			(uuid "f7b5f9ef-05f3-48ea-b129-e29203b97f10")
+		)
+		(pin "8"
+			(uuid "8e013153-2664-4207-a8cc-40f02f6d029c")
+		)
+		(pin "7"
+			(uuid "2c3b4bd1-4434-4085-9806-eaef7ced8706")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "U12")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 539.75 358.14 180)
 		(unit 1)
@@ -42761,92 +43033,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Amplifier_Operational:TL062")
-		(at 741.68 354.33 180)
-		(unit 2)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "2ec66a72-50f6-474a-ba40-231593022533")
-		(property "Reference" "U16"
-			(at 741.68 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TL062"
-			(at 741.68 346.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
-			(at 741.68 354.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl061.pdf"
-			(at 741.68 354.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Dual Low-Power JFET-Input Operational Amplifiers, DIP-8/SOIC-8/SSOP-8"
-			(at 741.68 354.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "3"
-			(uuid "f61b818b-55f1-4cd9-b600-2956cad8d056")
-		)
-		(pin "2"
-			(uuid "5338a45c-1153-492a-bec0-77e0793251f1")
-		)
-		(pin "1"
-			(uuid "68f5c0f1-ef2f-4f1f-bd31-3ab194173cba")
-		)
-		(pin "5"
-			(uuid "e20b6bb3-0a26-472b-bb1b-1182281804a4")
-		)
-		(pin "6"
-			(uuid "454d0c50-8448-4635-8461-6a66c3683dca")
-		)
-		(pin "7"
-			(uuid "4f340629-f9e4-40c5-b691-828a70b6acd9")
-		)
-		(pin "8"
-			(uuid "f7138d20-2b04-4736-8ead-c8e1bcc365af")
-		)
-		(pin "4"
-			(uuid "c8af172a-11d7-4fdc-99da-65f73df7d8b5")
-		)
-		(instances
-			(project ""
-				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "U16")
-					(unit 2)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 725.17 391.16 0)
 		(unit 1)
@@ -43537,6 +43723,73 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 471.17 331.47 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "37227495-062d-41ef-b538-be008a957415")
+		(property "Reference" "C31"
+			(at 468.63 334.01 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10n"
+			(at 472.44 323.85 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+			(at 470.2048 327.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 471.17 331.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 471.17 331.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "eb7fcccf-3338-472c-bf47-0a9e9c6eb059")
+		)
+		(pin "2"
+			(uuid "63ebf16a-98a6-46ae-80fb-1e73b18c23b6")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "C31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 575.31 364.49 270)
 		(unit 1)
@@ -44151,92 +44404,6 @@
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "#PWR029")
 					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Amplifier_Operational:TL062")
-		(at 516.89 354.33 0)
-		(mirror x)
-		(unit 2)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "470ae599-d568-41ec-b9b2-4085bbf5a6ee")
-		(property "Reference" "U12"
-			(at 510.032 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TL062"
-			(at 509.016 365.252 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
-			(at 516.89 354.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl061.pdf"
-			(at 516.89 354.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Dual Low-Power JFET-Input Operational Amplifiers, DIP-8/SOIC-8/SSOP-8"
-			(at 516.89 354.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "3"
-			(uuid "b0312da0-07ab-475e-adfa-000bde06508c")
-		)
-		(pin "2"
-			(uuid "540d1d5e-372a-4690-b43f-05bcd8947c00")
-		)
-		(pin "1"
-			(uuid "8f48511b-562c-427c-abbe-f87fb315e807")
-		)
-		(pin "5"
-			(uuid "a75cc7c7-5abf-4f99-870e-0417485348e7")
-		)
-		(pin "6"
-			(uuid "81a6730c-2914-4942-9adb-81de9570f08f")
-		)
-		(pin "7"
-			(uuid "2cfc593e-544f-4bad-8299-ab60a76bc9cc")
-		)
-		(pin "8"
-			(uuid "9aa097ea-109c-4d70-b84c-9bca1d3c2e5e")
-		)
-		(pin "4"
-			(uuid "e6632b44-78a3-469a-b9ad-ab136663b126")
-		)
-		(instances
-			(project ""
-				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "U12")
-					(unit 2)
 				)
 			)
 		)
@@ -45457,6 +45624,73 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 487.68 309.88 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5b718c49-e1dd-4b94-a8b2-b48a07581cbf")
+		(property "Reference" "C32"
+			(at 490.22 312.42 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "240p"
+			(at 480.06 308.61 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+			(at 483.87 310.8452 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 487.68 309.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 487.68 309.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ac962bc5-94de-416e-a289-d804528e445c")
+		)
+		(pin "2"
+			(uuid "657db637-14ed-4dd7-af4a-f01b44c944a2")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "C32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_Polarized")
 		(at 600.71 364.49 270)
 		(unit 1)
@@ -45518,92 +45752,6 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "C52")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Amplifier_Operational:TL062")
-		(at 487.68 323.85 0)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "5f5b325f-bfa1-4d34-994f-8ad44c60012c")
-		(property "Reference" "U12"
-			(at 493.522 333.502 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TL062"
-			(at 493.268 335.788 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
-			(at 487.68 323.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl061.pdf"
-			(at 487.68 323.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Dual Low-Power JFET-Input Operational Amplifiers, DIP-8/SOIC-8/SSOP-8"
-			(at 487.68 323.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "3"
-			(uuid "b0312da0-07ab-475e-adfa-000bde06508c")
-		)
-		(pin "2"
-			(uuid "540d1d5e-372a-4690-b43f-05bcd8947c00")
-		)
-		(pin "1"
-			(uuid "8f48511b-562c-427c-abbe-f87fb315e807")
-		)
-		(pin "5"
-			(uuid "a75cc7c7-5abf-4f99-870e-0417485348e7")
-		)
-		(pin "6"
-			(uuid "81a6730c-2914-4942-9adb-81de9570f08f")
-		)
-		(pin "7"
-			(uuid "2cfc593e-544f-4bad-8299-ab60a76bc9cc")
-		)
-		(pin "8"
-			(uuid "9aa097ea-109c-4d70-b84c-9bca1d3c2e5e")
-		)
-		(pin "4"
-			(uuid "e6632b44-78a3-469a-b9ad-ab136663b126")
-		)
-		(instances
-			(project ""
-				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "U12")
 					(unit 1)
 				)
 			)
@@ -46725,6 +46873,73 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GNDPWR")
+		(at 741.68 403.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "75f57365-d711-4397-b411-9322d17bbe20")
+		(property "Reference" "#PWR067"
+			(at 741.68 408.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 741.553 407.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 741.68 405.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 741.68 405.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 741.68 403.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "132bf3b4-4bf8-433f-8473-c246a81b5f46")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR067")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "sh-101:CEM3340")
 		(at 538.48 415.29 0)
 		(unit 1)
@@ -46827,6 +47042,72 @@
 			(project ""
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "U13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 487.68 328.93 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "76e6ff54-649d-412d-bdca-3dc72af1bc5b")
+		(property "Reference" "#PWR015"
+			(at 487.68 334.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 496.316 323.088 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 487.68 330.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 487.68 330.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 487.68 328.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "547f0622-c0f0-4eb8-b968-a2648b827995")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -46965,6 +47246,75 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "R121")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 474.98 331.47 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7a90b1e4-c518-48c0-90da-401391576bdc")
+		(property "Reference" "R87"
+			(at 472.694 332.994 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "47k"
+			(at 472.948 325.374 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 473.202 331.47 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 474.98 331.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 474.98 331.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "ba7a1bdf-318b-44ec-80d1-3cc6fe1cf643")
+		)
+		(pin "1"
+			(uuid "0609c14d-0887-43cf-8b27-35e5d0a7f43f")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "R87")
 					(unit 1)
 				)
 			)
@@ -47647,6 +47997,71 @@
 		)
 	)
 	(symbol
+		(lib_id "sh-101:+5V")
+		(at 474.98 336.55 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "89988378-f081-4f52-9eeb-2c02754fc8a2")
+		(property "Reference" "#PWR063"
+			(at 474.98 332.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+5V"
+			(at 480.06 339.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 474.98 336.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 474.98 336.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 474.98 336.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d10e012e-829f-4723-b150-194ce689ff7d")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR063")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 618.49 411.48 90)
 		(unit 1)
@@ -47940,72 +48355,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
-		(at 491.49 360.68 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "8f8eac13-7c7d-4447-982b-e2114c27aa76")
-		(property "Reference" "#PWR064"
-			(at 491.49 365.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GNDPWR"
-			(at 500.126 354.838 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 491.49 361.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 491.49 361.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
-			(at 491.49 360.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1f7a9ce9-0f01-4f49-89d9-34eee8ad8f5e")
-		)
-		(instances
-			(project "sh-101"
-				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "#PWR064")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "sh-101:+5V")
 		(at 665.48 367.03 180)
 		(unit 1)
@@ -48066,6 +48415,71 @@
 			(project ""
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "#PWR022")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "sh-101:+14V")
+		(at 516.89 349.25 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "910b5e0e-864f-4c1e-916b-56a6b5e28cb5")
+		(property "Reference" "#PWR014"
+			(at 516.89 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+14V"
+			(at 514.35 345.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 516.89 349.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 516.89 349.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+14V\""
+			(at 516.89 349.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9518bdc7-41f0-4d8b-867d-6d06b25a079a")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -48740,6 +49154,91 @@
 		)
 	)
 	(symbol
+		(lib_id "sh-101:TL022")
+		(at 487.68 323.85 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a7c07b74-cbd0-47aa-a645-a4d510f9d7fb")
+		(property "Reference" "U12"
+			(at 489.458 334.518 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TL022"
+			(at 489.458 337.058 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+			(at 487.68 323.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl022.pdf"
+			(at 487.68 323.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Dual Low-Power Operational Amplifiers, DIP-8/SOIC-8"
+			(at 487.68 323.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "6"
+			(uuid "024a286b-0f53-48f3-8a5c-42adca29f484")
+		)
+		(pin "5"
+			(uuid "82b7bbf6-1fdd-415b-af74-b68756bb23b4")
+		)
+		(pin "8"
+			(uuid "f8cc4ab3-869f-49c0-a861-e47d319dad39")
+		)
+		(pin "3"
+			(uuid "73c9eb19-8906-4fca-90a6-972853ebb89a")
+		)
+		(pin "4"
+			(uuid "14b54a2c-a30f-492c-8dde-6659f0b1481c")
+		)
+		(pin "1"
+			(uuid "7c062569-8ae9-48e2-87a8-112a58b6cddf")
+		)
+		(pin "7"
+			(uuid "8ca75f40-eede-4e0a-af2b-130b6b73c7b8")
+		)
+		(pin "2"
+			(uuid "6ce0278b-6599-408d-ba6a-76d667378a35")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "U12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "sh-101:2SA1015")
 		(at 756.92 427.99 0)
 		(mirror x)
@@ -48880,73 +49379,6 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "R107")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GNDPWR")
-		(at 768.35 361.95 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "a982b9a0-9f18-41c3-a2c8-781e33c35e16")
-		(property "Reference" "#PWR014"
-			(at 768.35 367.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GNDPWR"
-			(at 768.223 365.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" ""
-			(at 768.35 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 768.35 363.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
-			(at 768.35 361.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f3c81a19-42e4-45e6-bfdf-27712377de0d")
-		)
-		(instances
-			(project "sh-101"
-				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -49779,71 +50211,6 @@
 		)
 	)
 	(symbol
-		(lib_id "sh-101:+14V")
-		(at 491.49 342.9 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c3bccb04-c8cb-4e18-8310-f6ecf58cf653")
-		(property "Reference" "#PWR063"
-			(at 491.49 346.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+14V"
-			(at 490.22 338.074 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 491.49 342.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 491.49 342.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+14V\""
-			(at 491.49 342.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1b52bb5c-a0d0-437d-be64-80d758194a42")
-		)
-		(instances
-			(project "sh-101"
-				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "#PWR063")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "sh-101:2SC1815")
 		(at 715.01 383.54 0)
 		(unit 1)
@@ -50194,6 +50561,75 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "R92")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 487.68 314.96 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cab382d4-3fb4-4936-bb54-97b89f6e9136")
+		(property "Reference" "R86"
+			(at 489.204 317.246 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "220k"
+			(at 481.584 316.992 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 487.68 316.738 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 487.68 314.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 487.68 314.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "e5cebf64-b364-43ac-bbfa-8d684a152e3d")
+		)
+		(pin "1"
+			(uuid "8cf122e7-9122-4215-a149-e8670e2b4e9f")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "R86")
 					(unit 1)
 				)
 			)
@@ -50740,17 +51176,32 @@
 		)
 	)
 	(symbol
-		(lib_id "sh-101:+14V")
-		(at 768.35 346.71 0)
+		(lib_id "sh-101:TL022")
+		(at 741.68 398.78 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d593eb95-e819-4bb5-b42d-9e5ccbe08955")
-		(property "Reference" "#PWR015"
-			(at 768.35 350.52 0)
+		(uuid "d5ffedaf-7853-42d2-b1bd-4d906a364abe")
+		(property "Reference" "U16"
+			(at 743.458 392.938 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TL022"
+			(at 743.712 394.716 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+			(at 741.68 398.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -50758,16 +51209,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+14V"
-			(at 768.35 341.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 768.35 346.71 0)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl022.pdf"
+			(at 741.68 398.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -50775,8 +51218,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
-			(at 768.35 346.71 0)
+		(property "Description" "Dual Low-Power Operational Amplifiers, DIP-8/SOIC-8"
+			(at 741.68 398.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -50784,22 +51227,34 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+14V\""
-			(at 768.35 346.71 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
+		(pin "8"
+			(uuid "78ee8aa9-93d4-4b60-a884-d4fc9bbb9b9f")
 		)
 		(pin "1"
-			(uuid "bfde6faa-f4a3-44fb-b0c9-6d2c07ea216b")
+			(uuid "f7a44f55-7c70-4ccd-bf73-b9c7f6922a77")
+		)
+		(pin "6"
+			(uuid "1983ea14-8e14-4a26-be1c-b8f57564661f")
+		)
+		(pin "5"
+			(uuid "31deb167-9d97-471c-9fd6-dabb2f5ddaeb")
+		)
+		(pin "7"
+			(uuid "b4529041-e81e-4f19-9524-7e7c4b1271f7")
+		)
+		(pin "4"
+			(uuid "0d645404-7e0e-4434-91bb-4f576961c2e6")
+		)
+		(pin "3"
+			(uuid "04666913-196c-41ee-923e-a648dfe9c400")
+		)
+		(pin "2"
+			(uuid "c905b852-9e50-4b4f-8c39-d2f1c4019c20")
 		)
 		(instances
-			(project "sh-101"
+			(project ""
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "#PWR015")
+					(reference "U16")
 					(unit 1)
 				)
 			)
@@ -50888,92 +51343,6 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "D30")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Amplifier_Operational:TL062")
-		(at 741.68 398.78 0)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d7dcbe1f-9b15-4b36-a7a1-d35c3c6c9a39")
-		(property "Reference" "U16"
-			(at 744.22 392.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TL062"
-			(at 744.22 394.97 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
-			(at 741.68 398.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl061.pdf"
-			(at 741.68 398.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Dual Low-Power JFET-Input Operational Amplifiers, DIP-8/SOIC-8/SSOP-8"
-			(at 741.68 398.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "3"
-			(uuid "f61b818b-55f1-4cd9-b600-2956cad8d057")
-		)
-		(pin "2"
-			(uuid "5338a45c-1153-492a-bec0-77e0793251f2")
-		)
-		(pin "1"
-			(uuid "68f5c0f1-ef2f-4f1f-bd31-3ab194173cbb")
-		)
-		(pin "5"
-			(uuid "e20b6bb3-0a26-472b-bb1b-1182281804a5")
-		)
-		(pin "6"
-			(uuid "454d0c50-8448-4635-8461-6a66c3683dcb")
-		)
-		(pin "7"
-			(uuid "4f340629-f9e4-40c5-b691-828a70b6acda")
-		)
-		(pin "8"
-			(uuid "f7138d20-2b04-4736-8ead-c8e1bcc365b0")
-		)
-		(pin "4"
-			(uuid "c8af172a-11d7-4fdc-99da-65f73df7d8b6")
-		)
-		(instances
-			(project ""
-				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "U16")
 					(unit 1)
 				)
 			)
@@ -51674,6 +52043,93 @@
 		)
 	)
 	(symbol
+		(lib_id "sh-101:TL022")
+		(at 741.68 354.33 0)
+		(mirror y)
+		(unit 2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e14d3792-b0e3-445d-a287-ed1a2a60c632")
+		(property "Reference" "U16"
+			(at 741.68 361.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TL022"
+			(at 741.68 364.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
+			(at 741.68 354.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl022.pdf"
+			(at 741.68 354.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Dual Low-Power Operational Amplifiers, DIP-8/SOIC-8"
+			(at 741.68 354.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "8"
+			(uuid "78ee8aa9-93d4-4b60-a884-d4fc9bbb9b9f")
+		)
+		(pin "1"
+			(uuid "f7a44f55-7c70-4ccd-bf73-b9c7f6922a77")
+		)
+		(pin "6"
+			(uuid "1983ea14-8e14-4a26-be1c-b8f57564661f")
+		)
+		(pin "5"
+			(uuid "31deb167-9d97-471c-9fd6-dabb2f5ddaeb")
+		)
+		(pin "7"
+			(uuid "b4529041-e81e-4f19-9524-7e7c4b1271f7")
+		)
+		(pin "4"
+			(uuid "0d645404-7e0e-4434-91bb-4f576961c2e6")
+		)
+		(pin "3"
+			(uuid "04666913-196c-41ee-923e-a648dfe9c400")
+		)
+		(pin "2"
+			(uuid "c905b852-9e50-4b4f-8c39-d2f1c4019c20")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "U16")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 557.53 406.4 270)
 		(unit 1)
@@ -52005,6 +52461,75 @@
 			(project ""
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "#PWR07")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 478.79 331.47 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e7ed3cab-a6a8-4099-8d55-91878027902c")
+		(property "Reference" "R88"
+			(at 476.504 332.994 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 476.758 325.374 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 477.012 331.47 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 478.79 331.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 478.79 331.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "1b4d9a26-4c3f-442e-92bf-b2a98ae80140")
+		)
+		(pin "1"
+			(uuid "8f5080ba-aa84-452f-857a-fb5a096d076a")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "R88")
 					(unit 1)
 				)
 			)
@@ -52612,94 +53137,6 @@
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "R162")
 					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Amplifier_Operational:TL062")
-		(at 765.81 354.33 0)
-		(mirror y)
-		(unit 3)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f3cf442f-24db-4fb1-ba50-2b763e0d01f6")
-		(property "Reference" "U16"
-			(at 769.62 355.6001 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "TL062"
-			(at 769.62 353.0601 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-8_W7.62mm"
-			(at 765.81 354.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl061.pdf"
-			(at 765.81 354.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Dual Low-Power JFET-Input Operational Amplifiers, DIP-8/SOIC-8/SSOP-8"
-			(at 765.81 354.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "3"
-			(uuid "f61b818b-55f1-4cd9-b600-2956cad8d058")
-		)
-		(pin "2"
-			(uuid "5338a45c-1153-492a-bec0-77e0793251f3")
-		)
-		(pin "1"
-			(uuid "68f5c0f1-ef2f-4f1f-bd31-3ab194173cbc")
-		)
-		(pin "5"
-			(uuid "e20b6bb3-0a26-472b-bb1b-1182281804a6")
-		)
-		(pin "6"
-			(uuid "454d0c50-8448-4635-8461-6a66c3683dcc")
-		)
-		(pin "7"
-			(uuid "4f340629-f9e4-40c5-b691-828a70b6acdb")
-		)
-		(pin "8"
-			(uuid "f7138d20-2b04-4736-8ead-c8e1bcc365b1")
-		)
-		(pin "4"
-			(uuid "c8af172a-11d7-4fdc-99da-65f73df7d8b7")
-		)
-		(instances
-			(project ""
-				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "U16")
-					(unit 3)
 				)
 			)
 		)
