@@ -1,0 +1,166 @@
+(footprint "Potentiometer_Vishay_T7-YA_Single_Vertical"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Potentiometer, vertical, Vishay T7-YA Single, http://www.vishay.com/docs/51015/t7.pdf")
+	(tags "Potentiometer vertical Vishay T7-YA Single")
+	(property "Reference" "REF**"
+		(at -0.04 -7.29 0)
+		(layer "F.SilkS")
+		(uuid "08e70e38-4bd7-48cb-899c-7b36e5c1e841")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Potentiometer_Vishay_T7-YA_Single_Vertical"
+		(at -0.04 2.21 0)
+		(layer "F.Fab")
+		(uuid "5d90f34c-6e20-4f44-9b7c-5d073ed1cd58")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "aac169f8-0703-4148-b8f3-ae6325d69990")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7f462649-e6ff-41f7-b295-da9d33ddfba8")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_circle
+		(center -0.04 -2.54)
+		(end 3.57 -2.54)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "3c1dd0ee-0ede-41c4-a294-8e456844c0b1")
+	)
+	(fp_rect
+		(start -3.79 -6.29)
+		(end 3.71 1.21)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "dba7eac4-9153-4c54-be9c-592e82d00d62")
+	)
+	(fp_line
+		(start 1.265 -4.095)
+		(end -1.595 -1.235)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c2235407-bea1-4f3d-82b8-3b7ee15f9819")
+	)
+	(fp_line
+		(start 1.515 -3.845)
+		(end -1.345 -0.985)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d69b3d6a-81e6-4856-9d31-47d7df888fa5")
+	)
+	(fp_circle
+		(center -0.04 -2.54)
+		(end 2.01 -2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "8bd713e5-6f68-4bee-b8ba-5d64260bc39c")
+	)
+	(fp_circle
+		(center -0.04 -2.54)
+		(end 3.46 -2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "4a59e325-38cf-40bb-bb52-7342b7eeeff1")
+	)
+	(fp_text user "${REFERENCE}"
+		(at -2.664 -2.54 90)
+		(layer "F.Fab")
+		(uuid "4656dc0b-96e4-479c-bf76-e5dfd50c2a0b")
+		(effects
+			(font
+				(size 0.73 0.73)
+				(thickness 0.11)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.44 1.44)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c8bd5c74-cbe6-4da8-b64c-e62374c31964")
+	)
+	(pad "2" thru_hole circle
+		(at 2.54 -2.54)
+		(size 1.44 1.44)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "600b0222-d9c7-44f6-bab1-e378d9fd5e8f")
+	)
+	(pad "3" thru_hole circle
+		(at 0 -5.08)
+		(size 1.44 1.44)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a48848f0-6b24-4615-b8ee-ca0f3d4281a9")
+	)
+	(embedded_fonts no)
+	(model "${KICAD9_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Vishay_T7-YA_Single_Vertical.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

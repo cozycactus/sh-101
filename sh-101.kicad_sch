@@ -2543,6 +2543,177 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "sh-101:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "sh-101:PinHeader_1x03_P2.54mm_Vertical"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "109"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "110"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "111"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "sh-101:Conn_01x04"
 			(pin_names
 				(offset 1.016)
@@ -5550,6 +5721,16 @@
 	)
 	(wire
 		(pts
+			(xy 679.45 354.33) (xy 679.45 474.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13728eec-2f84-4a3e-95cc-57211a723b60")
+	)
+	(wire
+		(pts
 			(xy 734.06 345.44) (xy 734.06 354.33)
 		)
 		(stroke
@@ -6000,6 +6181,16 @@
 	)
 	(wire
 		(pts
+			(xy 670.56 467.36) (xy 670.56 464.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2fe6f20d-67d9-4ce7-a68d-aa3aa9c2a58b")
+	)
+	(wire
+		(pts
 			(xy 697.23 383.54) (xy 697.23 381)
 		)
 		(stroke
@@ -6100,6 +6291,16 @@
 	)
 	(wire
 		(pts
+			(xy 675.64 464.82) (xy 675.64 476.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3499f4b2-dd38-4e2d-bb00-18205c4089a8")
+	)
+	(wire
+		(pts
 			(xy 548.64 393.7) (xy 549.91 393.7)
 		)
 		(stroke
@@ -6157,16 +6358,6 @@
 			(type default)
 		)
 		(uuid "3a220470-aafd-42ca-9f88-3f1d55133bb1")
-	)
-	(wire
-		(pts
-			(xy 679.45 354.33) (xy 679.45 359.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3a3cd067-dcaa-48c9-b060-df2a04221017")
 	)
 	(wire
 		(pts
@@ -7640,6 +7831,16 @@
 	)
 	(wire
 		(pts
+			(xy 670.56 464.82) (xy 675.64 464.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f061b1a-ae39-4092-87a7-a51ef3ab171a")
+	)
+	(wire
+		(pts
 			(xy 557.53 387.35) (xy 558.8 387.35)
 		)
 		(stroke
@@ -7827,6 +8028,16 @@
 			(type default)
 		)
 		(uuid "9bd5788e-d5ec-4b39-87cf-97650fae4e0a")
+	)
+	(wire
+		(pts
+			(xy 678.18 474.98) (xy 678.18 476.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9be68dac-e517-4cf0-9c18-655b587c89f2")
 	)
 	(wire
 		(pts
@@ -9097,6 +9308,16 @@
 			(type default)
 		)
 		(uuid "e7873194-7778-4d1d-9a7c-2372b908cf3d")
+	)
+	(wire
+		(pts
+			(xy 679.45 474.98) (xy 678.18 474.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7e40814-5805-4764-ade1-f091ef7ed8e1")
 	)
 	(wire
 		(pts
@@ -41971,7 +42192,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0fda85bc-bf3c-4a04-96af-390da5da6ac4")
-		(property "Reference" "U1"
+		(property "Reference" "U14"
 			(at 605.155 378.46 0)
 			(effects
 				(font
@@ -42065,7 +42286,7 @@
 		(instances
 			(project ""
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
-					(reference "U1")
+					(reference "U14")
 					(unit 1)
 				)
 			)
@@ -42926,7 +43147,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3386F_Vertical"
 			(at 563.88 393.7 0)
 			(effects
 				(font
@@ -47290,7 +47511,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "sh-101:Potentiometer_Vishay_T7-YA_Single_Vertical"
 			(at 560.07 373.38 0)
 			(effects
 				(font
@@ -49294,6 +49515,72 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "#PWR06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 670.56 467.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7ea20296-fa15-4768-be19-9e42b8656f25")
+		(property "Reference" "#PWR078"
+			(at 670.56 472.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 670.433 471.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 670.56 468.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 670.56 468.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 670.56 467.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fc37d87b-ed4a-4536-9e1a-4e7e043ae67d")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR078")
 					(unit 1)
 				)
 			)
@@ -54791,6 +55078,80 @@
 			(project "Untitled"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "R149")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "sh-101:Conn_01x03")
+		(at 675.64 481.33 90)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e2ceeaf3-845d-4f5c-a349-e5aefa957040")
+		(property "Reference" "J6"
+			(at 680.72 480.0599 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "Conn_01x03"
+			(at 680.72 482.5999 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "sh-101:PinHeader_1x03_P2.54mm_Vertical"
+			(at 675.64 481.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 675.64 481.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 675.64 481.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "110"
+			(uuid "648eeb85-e664-4e50-8dc2-6b14bc98ae8c")
+		)
+		(pin "111"
+			(uuid "03bab246-9240-45d7-b520-357de12941b1")
+		)
+		(pin "109"
+			(uuid "3f61404c-c194-473a-b272-38ccea8de495")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "J6")
 					(unit 1)
 				)
 			)

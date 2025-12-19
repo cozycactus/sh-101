@@ -1,0 +1,206 @@
+(footprint "Potentiometer_Bourns_3386P_Vertical"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Potentiometer, vertical, Bourns 3386P, https://www.bourns.com/pdfs/3386.pdf")
+	(tags "Potentiometer vertical Bourns 3386P")
+	(property "Reference" "REF**"
+		(at -0.015 -8.555 0)
+		(layer "F.SilkS")
+		(uuid "ab6ba5d7-8472-43b8-89fb-01739a105f77")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Potentiometer_Bourns_3386P_Vertical"
+		(at -0.015 3.475 0)
+		(layer "F.Fab")
+		(uuid "18c41dae-5a80-4ada-91d6-fe44fd4fe801")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "02eb3146-4c69-4d5f-8b3e-bac6c73045e9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ca0566a8-2f0e-40a9-a635-890416cc4b35")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -4.89 -7.415)
+		(end 4.86 -7.415)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "549dbbaa-dc2d-40cb-ae90-b1f3c0ff3826")
+	)
+	(fp_line
+		(start -4.89 2.335)
+		(end -4.89 -7.415)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f99003dc-ea3a-43ba-9661-c2a3fef92bfb")
+	)
+	(fp_line
+		(start 4.86 -7.415)
+		(end 4.86 2.335)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8e6b599c-2c5f-4be6-9c5f-17fbf6189c85")
+	)
+	(fp_line
+		(start 4.86 2.335)
+		(end -4.89 2.335)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "506583d0-83af-4763-bc36-27d8a6a9b421")
+	)
+	(fp_rect
+		(start -5.03 -7.56)
+		(end 5 2.48)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "26b97cdd-b301-43d6-a83d-72cd2e8f5416")
+	)
+	(fp_line
+		(start 0.112 -3.734)
+		(end -2.084 -1.538)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f7b4f798-d3d2-4761-8e50-cf5e40e51be1")
+	)
+	(fp_line
+		(start 0.304 -3.542)
+		(end -1.892 -1.346)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a9185d62-ca84-4c7b-8a69-d11c1e9ad220")
+	)
+	(fp_rect
+		(start -4.78 -7.305)
+		(end 4.75 2.225)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "4f040496-c709-474d-9b60-f46d8a7eb511")
+	)
+	(fp_circle
+		(center -0.89 -2.54)
+		(end 0.685 -2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "6e7a2563-d33a-4ba3-a6b3-0f669130aa99")
+	)
+	(fp_text user "${REFERENCE}"
+		(at -3.78 -2.54 90)
+		(layer "F.Fab")
+		(uuid "e03fee65-0ed0-44c4-b0a9-4cc7990b8f8e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 0)
+		(size 1.44 1.44)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3dded19d-f5d6-4192-9a6e-d4aca77613f5")
+	)
+	(pad "2" thru_hole circle
+		(at 2.54 -2.54)
+		(size 1.44 1.44)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "9f386029-137d-4803-a4d4-0ed420c681e7")
+	)
+	(pad "3" thru_hole circle
+		(at 0 -5.08)
+		(size 1.44 1.44)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "dd027dfc-8805-494a-ab43-5a6ac62f60ec")
+	)
+	(embedded_fonts no)
+	(model "${KICAD9_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_3386P_Vertical.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(model "${KIPRJMOD}/3d/3386p-1-503lf.stp"
+		(offset
+			(xyz -4.8 7.3 5)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -0 -180 180)
+		)
+	)
+)
