@@ -28202,6 +28202,69 @@
 			)
 		)
 	)
+	(footprint ""
+		(layer "F.Cu")
+		(uuid "8f7ff6e1-4cf1-4183-be94-19ecd1ff19e4")
+		(at 205 143.4)
+		(property "Reference" ""
+			(at 0 -0.3 0)
+			(layer "F.SilkS")
+			(uuid "deb83fdb-0beb-4f3f-a33b-b8fab0f7585a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "c16fdd9b-3294-49bc-97c9-9afce193a321")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bdf981b4-eebe-4d40-9e21-24d83f76ad59")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6cdfec14-7819-4270-9dc3-fc46fdb86c7b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "2" thru_hole circle
+			(at 0 0 180)
+			(size 1.44 1.44)
+			(drill 0.8)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net 96 "Net-(R108-Pad2)")
+			(pinfunction "2")
+			(pintype "passive")
+			(uuid "9f8aa124-13e8-4146-8fdb-44eda70d1738")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "8fc0c6b8-7839-41df-ae02-415a241663ec")
@@ -29645,14 +29708,14 @@
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Vishay_T7-YA_Single_Vertical"
+	(footprint "sh-101:Potentiometer_Bourns_3296W_Vertical"
 		(layer "F.Cu")
 		(uuid "a039d405-8a2b-462e-aa9c-05af31d727b6")
-		(at 207.84 148.555 90)
-		(descr "Potentiometer, vertical, Vishay T7-YA Single, http://www.vishay.com/docs/51015/t7.pdf")
-		(tags "Potentiometer vertical Vishay T7-YA Single")
+		(at 207.64 148.7)
+		(descr "Potentiometer, vertical, Bourns 3296W, https://www.bourns.com/pdfs/3296.pdf")
+		(tags "Potentiometer vertical Bourns 3296W")
 		(property "Reference" "RV7"
-			(at -0.04 -7.29 90)
+			(at -2.44 4.7 0)
 			(layer "F.SilkS")
 			(uuid "5b8e65a6-1bc8-47d1-90d9-44668cf14222")
 			(effects
@@ -29663,7 +29726,7 @@
 			)
 		)
 		(property "Value" "100k  RVS0707V101-3-104 thermet(blue) 100ppm"
-			(at -0.04 2.21 90)
+			(at -2.54 3.67 0)
 			(layer "F.Fab")
 			(uuid "f9a3eead-95d7-4a8b-ba46-9ae4f3db8855")
 			(effects
@@ -29674,7 +29737,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4ed492b0-cf5e-4ac0-8af2-083f9330f082")
@@ -29686,7 +29749,7 @@
 			)
 		)
 		(property "Description" "Trim-potentiometer"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "96bda154-515a-406b-b274-8938a8425730")
@@ -29702,83 +29765,112 @@
 		(sheetname "/")
 		(sheetfile "sh-101.kicad_sch")
 		(attr through_hole)
-		(fp_circle
-			(center -0.04 -2.54)
-			(end 3.57 -2.54)
+		(fp_line
+			(start -7.415 -2.52)
+			(end 2.335 -2.52)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
-			(fill no)
 			(layer "F.SilkS")
-			(uuid "a49404c8-32ea-4557-b1ce-207af07d6d9e")
+			(uuid "f9aacd53-0b0b-4ba6-9de3-e0076bb05516")
+		)
+		(fp_line
+			(start -7.415 2.53)
+			(end -7.415 -2.52)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d4363d87-3cf3-47c5-8707-aa704517d534")
+		)
+		(fp_line
+			(start 2.335 -2.52)
+			(end 2.335 2.53)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "1d3bb96c-0ac2-4b1d-87b3-a9b575337f71")
+		)
+		(fp_line
+			(start 2.335 2.53)
+			(end -7.415 2.53)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "934b0515-93a5-40ee-ab9e-95db7b2a3f41")
 		)
 		(fp_rect
-			(start -3.79 -6.29)
-			(end 3.71 1.21)
+			(start -7.56 -2.66)
+			(end 2.48 2.67)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "384e4f8a-439a-4bb0-a43b-e9fffa9e3e48")
+			(uuid "736cd40a-5f90-4a71-a62b-a3fccae44dca")
 		)
 		(fp_line
-			(start 1.265 -4.095)
-			(end -1.595 -1.235)
+			(start 1.652 0.32)
+			(end 0.125 1.847)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "bf612e1a-2cb8-437d-b04c-4f7a39b12678")
+			(uuid "767b05c1-0e3f-4234-a2fe-22f2682666df")
 		)
 		(fp_line
-			(start 1.515 -3.845)
-			(end -1.345 -0.985)
+			(start 1.785 0.453)
+			(end 0.258 1.98)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "6dcad4d8-6407-41e4-87b6-56de262478a6")
+			(uuid "12e65021-7538-4ef8-aca9-4e4cab92b1a7")
 		)
-		(fp_circle
-			(center -0.04 -2.54)
-			(end 3.46 -2.54)
+		(fp_rect
+			(start -7.305 -2.41)
+			(end 2.225 2.42)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "51c2f4fa-b0f6-4353-8c77-951ba93cef3f")
+			(uuid "6f8dbafd-cc3b-4cf2-8b4e-ff8d88a45b4f")
 		)
 		(fp_circle
-			(center -0.04 -2.54)
-			(end 2.01 -2.54)
+			(center 0.955 1.15)
+			(end 2.05 1.15)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "dace6b96-cf31-4374-8053-2c4af9d17d8d")
+			(uuid "d50801b1-3a66-4677-b55b-eaa746348a05")
 		)
 		(fp_text user "${REFERENCE}"
-			(at -2.664 -2.54 180)
+			(at -3.175 0.005 0)
 			(layer "F.Fab")
 			(uuid "e07cdf92-3a32-4822-af32-d6880ea47391")
 			(effects
 				(font
-					(size 0.73 0.73)
-					(thickness 0.11)
+					(size 1 1)
+					(thickness 0.15)
 				)
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0 90)
+			(at 0 0)
 			(size 1.44 1.44)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -29789,7 +29881,7 @@
 			(uuid "9719c127-13dc-4ecb-8469-b9520e0d9d40")
 		)
 		(pad "2" thru_hole circle
-			(at 2.54 -2.54 90)
+			(at -2.54 0)
 			(size 1.44 1.44)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -29800,7 +29892,7 @@
 			(uuid "cc535b2e-9342-406f-957f-6c433448b49b")
 		)
 		(pad "3" thru_hole circle
-			(at 0 -5.08 90)
+			(at -5.08 0)
 			(size 1.44 1.44)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -29811,7 +29903,7 @@
 			(uuid "408117a0-3196-41a2-92a0-a6c435b4e61f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Vishay_T7-YA_Single_Vertical.step"
+		(model "${KICAD9_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_3296W_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -387448,6 +387540,14 @@
 		(layer "B.Cu")
 		(net 95)
 		(uuid "d0a6aa27-f3ea-456e-9430-5469b0324e20")
+	)
+	(segment
+		(start 205 143.4)
+		(end 205 148.505)
+		(width 0.8)
+		(layer "F.Cu")
+		(net 96)
+		(uuid "857cb803-b087-4c06-9cdb-cdd788b38f9c")
 	)
 	(segment
 		(start 206.2 133.2)
