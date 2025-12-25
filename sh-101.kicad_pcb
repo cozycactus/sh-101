@@ -12530,7 +12530,7 @@
 		(descr "40-lead though-hole mounted DIP package, row spacing 15.24mm (600 mils)")
 		(tags "THT DIP DIL PDIP 2.54mm 15.24mm 600mil")
 		(property "Reference" "U6"
-			(at 7.62 -2.33 90)
+			(at 7.14 51.66 90)
 			(layer "F.SilkS")
 			(uuid "5e3c898f-d9c7-489a-b47e-6f33c0a903be")
 			(effects
@@ -54568,7 +54568,7 @@
 		(descr "CP, Radial series, Radial, pin pitch=2.50mm, diameter=6.3mm, height=7mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 2.50mm diameter 6.3mm height 7mm Electrolytic Capacitor")
 		(property "Reference" "C25"
-			(at 1.25 -4.4 90)
+			(at 1.339765 -5.602801 180)
 			(layer "F.SilkS")
 			(uuid "62e8aaf5-80c5-4f46-a258-3aff8b8e30a6")
 			(effects
@@ -103063,7 +103063,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R67"
-			(at 5.96 0 90)
+			(at 8.18 2 90)
 			(layer "F.SilkS")
 			(uuid "f9aae0ff-874d-4d19-82ab-e90f5b03ed30")
 			(effects
@@ -114558,7 +114558,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R65"
-			(at 5.08 -2.37 90)
+			(at 8.78 1.6 90)
 			(layer "F.SilkS")
 			(uuid "e2b3acfa-5793-41cf-8e47-f921a72edb95")
 			(effects
@@ -497977,12 +497977,12 @@
 	)
 	(dimension
 		(type orthogonal)
-		(layer "F.Cu")
-		(uuid "5dfc4b1f-330a-4079-bc0d-4045394743aa")
+		(layer "Dwgs.User")
+		(uuid "07f6f9b0-c8c8-4822-92a7-7818529f3ef9")
 		(pts
-			(xy 524.792253 171.174424) (xy 524.792253 242.550259)
+			(xy 424.7 181.2) (xy 347.1 244.6)
 		)
-		(height 11.807747)
+		(height 18.6)
 		(orientation 1)
 		(format
 			(prefix "")
@@ -497993,7 +497993,7 @@
 			(suppress_zeroes yes)
 		)
 		(style
-			(thickness 0.2)
+			(thickness 0.1)
 			(arrow_length 1.27)
 			(text_position_mode 0)
 			(arrow_direction outward)
@@ -498001,14 +498001,394 @@
 			(extension_offset 0.5)
 			(keep_text_aligned yes)
 		)
-		(gr_text "71.3758"
-			(at 534.8 206.862342 90)
-			(layer "F.Cu")
-			(uuid "5dfc4b1f-330a-4079-bc0d-4045394743aa")
+		(gr_text "63.4"
+			(at 442.15 212.9 90)
+			(layer "Dwgs.User")
+			(uuid "07f6f9b0-c8c8-4822-92a7-7818529f3ef9")
 			(effects
 				(font
-					(size 1.5 1.5)
-					(thickness 0.3)
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "21df9337-85db-487b-8b36-e0a544ea5ce3")
+		(pts
+			(xy 424.7 181.2) (xy 504.1 233.1)
+		)
+		(height 76.4)
+		(orientation 0)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "79.4"
+			(at 464.4 256.45 0)
+			(layer "Dwgs.User")
+			(uuid "21df9337-85db-487b-8b36-e0a544ea5ce3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "297dc667-2386-49bf-b093-83b65a6bab6e")
+		(pts
+			(xy 135.8 247.6) (xy 271.4 180.5)
+		)
+		(height 22.7)
+		(orientation 0)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "135.6"
+			(at 203.6 269.15 0)
+			(layer "Dwgs.User")
+			(uuid "297dc667-2386-49bf-b093-83b65a6bab6e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "2b6dff35-e867-47a2-a31b-166da7d8f4cb")
+		(pts
+			(xy 271.4 180.5) (xy 347.1 244.6)
+		)
+		(height 78)
+		(orientation 0)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "75.7"
+			(at 309.25 257.35 0)
+			(layer "Dwgs.User")
+			(uuid "2b6dff35-e867-47a2-a31b-166da7d8f4cb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "30732f5d-b554-496d-a75a-7323aa90fde5")
+		(pts
+			(xy 121.1 180.6) (xy 42.8 226.8)
+		)
+		(height -11.4)
+		(orientation 0)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "78.3"
+			(at 81.95 168.05 0)
+			(layer "Dwgs.User")
+			(uuid "30732f5d-b554-496d-a75a-7323aa90fde5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "32cc3edb-5ef2-4b24-8909-740127f6c30c")
+		(pts
+			(xy 121.1 180.6) (xy 42.8 226.8)
+		)
+		(height -115.8)
+		(orientation 1)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "46.2"
+			(at 4.15 203.7 90)
+			(layer "Dwgs.User")
+			(uuid "32cc3edb-5ef2-4b24-8909-740127f6c30c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "3f2adddb-eaa8-4707-863a-cc203e3853fb")
+		(pts
+			(xy 523.792199 171.150235) (xy 523.792199 268.150235)
+		)
+		(height 17.307801)
+		(orientation 1)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "97"
+			(at 539.95 219.650235 90)
+			(layer "Dwgs.User")
+			(uuid "3f2adddb-eaa8-4707-863a-cc203e3853fb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "4cbf6727-4ad0-418d-892f-662ae0fca395")
+		(pts
+			(xy 13.992199 171.150235) (xy 13.992199 268.150235)
+		)
+		(height -21.792199)
+		(orientation 1)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "97"
+			(at -8.95 219.650235 90)
+			(layer "Dwgs.User")
+			(uuid "4cbf6727-4ad0-418d-892f-662ae0fca395")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "802fd13f-3342-43e9-899d-2aa84755819a")
+		(pts
+			(xy 347.1 244.6) (xy 424.7 181.2)
+		)
+		(height 13.5)
+		(orientation 0)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "77.6"
+			(at 385.9 256.95 0)
+			(layer "Dwgs.User")
+			(uuid "802fd13f-3342-43e9-899d-2aa84755819a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "86975782-0a82-4ae5-9612-f2cd0f9c5d5b")
+		(pts
+			(xy 121.1 180.6) (xy 271.4 180.5)
+		)
+		(height -15.8)
+		(orientation 0)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "150.3"
+			(at 196.25 163.65 0)
+			(layer "Dwgs.User")
+			(uuid "86975782-0a82-4ae5-9612-f2cd0f9c5d5b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "87ff67e4-b2f6-4885-8d91-c46a80d7b81a")
+		(pts
+			(xy 42.8 226.8) (xy 135.8 247.6)
+		)
+		(height 43.7)
+		(orientation 0)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "93"
+			(at 89.3 269.35 0)
+			(layer "Dwgs.User")
+			(uuid "87ff67e4-b2f6-4885-8d91-c46a80d7b81a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -498043,6 +498423,120 @@
 			(at 268.892199 272.45 0)
 			(layer "Dwgs.User")
 			(uuid "90cea9bd-bf97-44b0-a329-d100026ad384")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "ae5c58ca-1223-4b84-aac3-7afd88bbe5f3")
+		(pts
+			(xy 424.7 181.2) (xy 504.1 233.1)
+		)
+		(height 124.9)
+		(orientation 1)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "51.9"
+			(at 548.45 207.15 90)
+			(layer "Dwgs.User")
+			(uuid "ae5c58ca-1223-4b84-aac3-7afd88bbe5f3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "beb70bc4-e86d-4598-9195-33975d91d237")
+		(pts
+			(xy 42.8 226.8) (xy 135.8 247.6)
+		)
+		(height -37.6)
+		(orientation 1)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "20.8"
+			(at 4.05 237.2 90)
+			(layer "Dwgs.User")
+			(uuid "beb70bc4-e86d-4598-9195-33975d91d237")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "c464135f-194b-498e-84e4-f78fedbe700b")
+		(pts
+			(xy 271.4 180.5) (xy 355 244.6)
+		)
+		(height 86.3)
+		(orientation 1)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "64.1"
+			(at 356.55 212.55 90)
+			(layer "Dwgs.User")
+			(uuid "c464135f-194b-498e-84e4-f78fedbe700b")
 			(effects
 				(font
 					(size 1 1)
