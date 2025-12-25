@@ -2484,6 +2484,192 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Jumper:SolderJumper_2_Open"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(property "Reference" "JP"
+				(at 0 2.032 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SolderJumper_2_Open"
+				(at 0 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Solder Jumper, 2-pole, open"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "solder jumper SPST"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SolderJumper*Open*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SolderJumper_2_Open_0_1"
+				(polyline
+					(pts
+						(xy -0.254 1.016) (xy -0.254 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.254 -1.016)
+					(mid -1.2656 0)
+					(end -0.254 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.254 -1.016)
+					(mid -1.2656 0)
+					(end -0.254 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start 0.254 1.016)
+					(mid 1.2656 0)
+					(end 0.254 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 0.254 1.016)
+					(mid 1.2656 0)
+					(end 0.254 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 1.016) (xy 0.254 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Open_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Mechanical:MountingHole"
 			(pin_names
 				(offset 1.016)
@@ -3086,6 +3272,107 @@
 								(size 1.27 1.27)
 							)
 						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:PWR_FLAG"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
 					)
 				)
 			)
@@ -4407,8 +4694,8 @@
 					)
 				)
 			)
-			(property "Value" ""
-				(at 0 0 0)
+			(property "Value" "80C49"
+				(at 39.37 0.254 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -10239,6 +10526,12 @@
 		(uuid "835c5bf7-c029-45a9-ab31-b42b9a61ee66")
 	)
 	(junction
+		(at 144.78 449.58)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "83650e74-2970-4d28-bc88-d6965baa4186")
+	)
+	(junction
 		(at 345.44 415.29)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -10603,6 +10896,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c7b331da-d016-4efc-8aa5-b8cfb77397c3")
+	)
+	(junction
+		(at 121.92 358.14)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c8290f2c-396b-44a1-ba63-3dff4e48b47a")
 	)
 	(junction
 		(at 474.98 326.39)
@@ -13046,7 +13345,7 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 449.58) (xy 148.59 449.58)
+			(xy 125.73 449.58) (xy 144.78 449.58)
 		)
 		(stroke
 			(width 0)
@@ -13076,7 +13375,7 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 358.14) (xy 134.62 358.14)
+			(xy 107.95 358.14) (xy 121.92 358.14)
 		)
 		(stroke
 			(width 0)
@@ -14346,6 +14645,16 @@
 	)
 	(wire
 		(pts
+			(xy 121.92 358.14) (xy 134.62 358.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c54fa16-88bd-4ed0-97d3-2d3e297fbd16")
+	)
+	(wire
+		(pts
 			(xy 349.25 411.48) (xy 367.03 411.48)
 		)
 		(stroke
@@ -15543,6 +15852,16 @@
 			(type default)
 		)
 		(uuid "6beb7c7c-34bc-4533-ad3b-c237a879d22e")
+	)
+	(wire
+		(pts
+			(xy 534.67 346.71) (xy 534.67 349.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c19f7b2-279b-4878-8f2f-64ef721a89d5")
 	)
 	(wire
 		(pts
@@ -17436,6 +17755,16 @@
 	)
 	(wire
 		(pts
+			(xy 144.78 449.58) (xy 148.59 449.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98af7674-f315-4891-bee5-6f53903d3ec4")
+	)
+	(wire
+		(pts
 			(xy 134.62 426.72) (xy 134.62 434.34)
 		)
 		(stroke
@@ -18613,6 +18942,16 @@
 			(type default)
 		)
 		(uuid "b45828ae-e038-409a-879f-215a4c125c48")
+	)
+	(wire
+		(pts
+			(xy 534.67 356.87) (xy 534.67 361.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b471d2d4-0b22-49e2-9165-bfaeb06aed7e")
 	)
 	(wire
 		(pts
@@ -55804,6 +56143,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 121.92 358.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0a727082-6823-4444-8f33-e1c4e494c488")
+		(property "Reference" "#FLG01"
+			(at 121.92 356.235 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 121.92 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 358.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 121.92 358.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 121.92 358.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7fca153d-58b3-49c1-927c-f351711bf074")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_Potentiometer_Trim")
 		(at 562.61 327.66 270)
 		(mirror x)
@@ -58805,7 +59210,7 @@
 		(dnp no)
 		(uuid "1e57e67b-e2ff-45ea-9845-b3a13fed4f8e")
 		(property "Reference" "C44"
-			(at 537.21 360.68 90)
+			(at 537.718 353.568 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -64205,6 +64610,71 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "#PWR052")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 144.78 449.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3cf25689-e927-4512-a585-93096c1d15fe")
+		(property "Reference" "#FLG02"
+			(at 144.78 447.675 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 144.78 445.516 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 449.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 144.78 449.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 144.78 449.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2db6e299-ad0b-4f90-b29d-25ce57233664")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#FLG02")
 					(unit 1)
 				)
 			)
@@ -78870,6 +79340,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+15V")
+		(at 534.67 346.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a6c967ac-9bef-422d-a03f-54561870a023")
+		(property "Reference" "#PWR0190"
+			(at 534.67 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+15V"
+			(at 534.67 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 534.67 346.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 534.67 346.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+15V\""
+			(at 534.67 346.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "63e048ca-327f-40d3-85bd-1cb5dfcd109c")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR0190")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 245.11 406.4 180)
 		(unit 1)
@@ -79320,7 +79856,7 @@
 		(dnp no)
 		(uuid "a8ee08f2-e4aa-49ac-a895-5d4c4e35c0a8")
 		(property "Reference" "R107"
-			(at 537.21 367.03 90)
+			(at 537.21 372.11 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -79329,7 +79865,7 @@
 			)
 		)
 		(property "Value" "560"
-			(at 542.29 367.03 90)
+			(at 537.464 364.236 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -81301,6 +81837,75 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 534.67 353.06 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "b6dc200c-7052-4f34-ae1f-8e51cd3620f8")
+		(property "Reference" "JP1"
+			(at 535.686 349.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SolderJumper_2_Open"
+			(at 535.94 347.218 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+			(at 534.67 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 534.67 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Solder Jumper, 2-pole, open"
+			(at 534.67 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3e543b91-9cda-4a7e-a34d-6db778a1ae0a")
+		)
+		(pin "2"
+			(uuid "4a5a8f6e-a7a4-4f0f-9732-283a13e0d70e")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "JP1")
 					(unit 1)
 				)
 			)
