@@ -2730,7 +2730,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R149"
-			(at 2.485 -0.89 0)
+			(at 1.787801 -2.150235 0)
 			(layer "F.SilkS")
 			(uuid "adf5298f-9533-4730-9da1-1ef9eb47d63c")
 			(effects
@@ -4760,9 +4760,9 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D33"
-			(at 2.31 -0.865 0)
+			(at 1.412801 -0.825235 0)
 			(layer "F.SilkS")
-			(uuid "ace705c0-d01a-4f7a-94c2-1b7ddf7a2861")
+			(uuid "3aca0c99-c821-4abd-a206-2184cf960aff")
 			(effects
 				(font
 					(size 1 1)
@@ -4773,7 +4773,7 @@
 		(property "Value" "1N4148"
 			(at 5.08 2.12 0)
 			(layer "F.Fab")
-			(uuid "cedd6d41-dcbe-492d-b18c-68b2ff8e9480")
+			(uuid "a55bbeae-558b-4568-901b-9f59b88ca14d")
 			(effects
 				(font
 					(size 1 1)
@@ -4785,7 +4785,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "05c0c9be-b6ca-4808-b3de-c633cb2ad2ef")
+			(uuid "dbf4cfb2-f419-4bc1-9752-0c6962be94b1")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4797,7 +4797,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a23c47e5-5add-4c11-b2d9-f379c61df6d5")
+			(uuid "4e996da7-94cb-46ba-9d10-168ec09ce876")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4968,17 +4968,6 @@
 			(fill no)
 			(layer "F.Fab")
 			(uuid "e132c549-bff1-4d1b-8fea-b4d0b07d85dd")
-		)
-		(fp_text user "K"
-			(at 0 -1.8 0)
-			(layer "F.SilkS")
-			(uuid "c2ac0f59-10fe-45de-8429-2bdebff82306")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
 		)
 		(fp_text user "K"
 			(at 0 -1.8 0)
@@ -7767,7 +7756,7 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D18"
-			(at 8.18 1.3 90)
+			(at 8.68 1.2 90)
 			(layer "F.SilkS")
 			(uuid "90829335-72d2-424c-8117-d8de78bf6cf0")
 			(effects
@@ -8041,7 +8030,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R12"
-			(at 7.78 1.9 0)
+			(at 9.18 2.1 0)
 			(layer "F.SilkS")
 			(uuid "90f8d41e-1ba4-4288-af8a-3841953c717c")
 			(effects
@@ -8820,7 +8809,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R28"
-			(at 8.78 -1.1 90)
+			(at 9.98 -1.4 90)
 			(layer "F.SilkS")
 			(uuid "53a756d6-0d4d-4a49-b802-afd30f440f11")
 			(effects
@@ -10243,7 +10232,7 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D23"
-			(at 8.28 1.4 90)
+			(at 8.88 1.5 90)
 			(layer "F.SilkS")
 			(uuid "5af8a99d-1f78-4fcb-a8a8-1a228c0156a4")
 			(effects
@@ -10578,7 +10567,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R10"
-			(at 7.08 1.5 0)
+			(at 9.78 1.8 0)
 			(layer "F.SilkS")
 			(uuid "ce882414-7a39-498c-90de-dc5a93473b63")
 			(effects
@@ -12966,7 +12955,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R139"
-			(at 0.330235 -1.292199 90)
+			(at -0.169765 -1.292199 90)
 			(layer "F.SilkS")
 			(uuid "2f227981-0190-4738-bdd3-a559cd30c038")
 			(effects
@@ -14438,7 +14427,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R2"
-			(at 8.18 1.4 90)
+			(at 9.48 1.3 90)
 			(layer "F.SilkS")
 			(uuid "5169aa3a-f083-48a0-ab1d-617553c2cb63")
 			(effects
@@ -16888,17 +16877,6 @@
 		)
 		(fp_text user "K"
 			(at 0 -1.8 180)
-			(layer "F.SilkS")
-			(uuid "6ffdf874-8921-4177-a53a-3bc7bd171abd")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(fp_text user "K"
-			(at 0 -1.8 180)
 			(layer "F.Fab")
 			(uuid "535fc3f1-aaca-4d00-9d58-7157b2bd8510")
 			(effects
@@ -17730,7 +17708,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R47"
-			(at 7.58 -1.5 90)
+			(at 7.78 -2.1 90)
 			(layer "F.SilkS")
 			(uuid "e597aece-4005-4d73-922d-0c525e771347")
 			(effects
@@ -19296,7 +19274,7 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D25"
-			(at 7.88 1 90)
+			(at 8.88 1.2 90)
 			(layer "F.SilkS")
 			(uuid "8e8557fd-8080-49f5-b6a0-84e7b5169a05")
 			(effects
@@ -21259,7 +21237,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R148"
-			(at 7.09 1.295 90)
+			(at 7.829765 1.992199 90)
 			(layer "F.SilkS")
 			(uuid "5d2c7216-7836-409e-9e20-8677183e0f1d")
 			(effects
@@ -21731,7 +21709,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R124"
-			(at 13.88 -0.6 90)
+			(at 13.529765 -0.107801 90)
 			(layer "F.SilkS")
 			(uuid "b6de847e-f75e-4012-a4c2-1938c3534d1f")
 			(effects
@@ -22027,7 +22005,7 @@
 		(descr "TO-92 leads in-line, wide, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "Q5"
-			(at 7.34 1.64 90)
+			(at 6.44 1.14 90)
 			(layer "F.SilkS")
 			(uuid "5dc2b256-270a-46ae-873b-6ae0ed47239c")
 			(effects
@@ -24212,7 +24190,7 @@
 		(descr "CP, Radial series, Radial, pin pitch=2.50mm, diameter=8mm, height=10mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 2.50mm diameter 8mm height 10mm Electrolytic Capacitor")
 		(property "Reference" "C16"
-			(at 6.152651 2.3 180)
+			(at 6.552651 2.4 180)
 			(layer "F.SilkS")
 			(uuid "44358d28-0ec8-46dc-ac17-a81780b16e54")
 			(effects
@@ -26246,7 +26224,7 @@
 		(descr "TO-92 leads in-line, wide, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "Q36"
-			(at 2.125235 5.132801 90)
+			(at 2.525235 3.432801 90)
 			(layer "F.SilkS")
 			(uuid "65799c57-fc8d-4dab-b0ca-4cf2485cb60b")
 			(effects
@@ -26662,7 +26640,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R166"
-			(at 4.66 -2.275 90)
+			(at 4.309765 -2.275 90)
 			(layer "F.SilkS")
 			(uuid "626874b1-0597-4732-b5b2-eb9cf6f5e3a8")
 			(effects
@@ -26836,7 +26814,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R48"
-			(at 1.88 1.3 90)
+			(at 0.28 1.9 90)
 			(layer "F.SilkS")
 			(uuid "00b3122d-638b-4892-85d5-2d19c867fa35")
 			(effects
@@ -27184,7 +27162,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R3"
-			(at 2.18 -1.2 90)
+			(at 0.68 -1.3 90)
 			(layer "F.SilkS")
 			(uuid "16ff9dec-ebb8-4918-886c-ffa2d005091f")
 			(effects
@@ -27887,7 +27865,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R49"
-			(at 1.68 1.6 90)
+			(at 0.28 1.9 90)
 			(layer "F.SilkS")
 			(uuid "ba974968-3308-460e-a84a-957005f9273e")
 			(effects
@@ -28303,7 +28281,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R142"
-			(at 7.57 -1.295 90)
+			(at 6.630235 -2.192199 90)
 			(layer "F.SilkS")
 			(uuid "744eb558-faff-4ac9-a786-075f23f2fa19")
 			(effects
@@ -28686,17 +28664,6 @@
 			(layer "F.Fab")
 			(uuid "3a2c40e3-4877-4148-a582-8119cc4423bc")
 		)
-		(fp_text user "K"
-			(at 0 -1.8 90)
-			(layer "F.SilkS")
-			(uuid "525af66a-57ab-4570-9345-fc7beb94c5d0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
 		(fp_text user "${REFERENCE}"
 			(at 5.38 0 90)
 			(layer "F.Fab")
@@ -28824,7 +28791,7 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D12"
-			(at 8.48 -1.2 0)
+			(at 8.78 -1.4 0)
 			(layer "F.SilkS")
 			(uuid "bf6690a2-d698-43bc-9c57-0ba54e320ae8")
 			(effects
@@ -29557,7 +29524,7 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D11"
-			(at 0.48 1.4 0)
+			(at 1.58 1.4 0)
 			(layer "F.SilkS")
 			(uuid "948e10e4-a5b4-4054-86c4-6ba4c7ccfcda")
 			(effects
@@ -33667,7 +33634,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R23"
-			(at 8.35 -1.37 90)
+			(at 9.78 -1.6 90)
 			(layer "F.SilkS")
 			(uuid "9c96a023-d0b6-42a5-91de-04ed4c9d9b8e")
 			(effects
@@ -34665,7 +34632,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R163"
-			(at 10.755 1.075 0)
+			(at 10.372199 1.350235 0)
 			(layer "F.SilkS")
 			(uuid "49cbba37-7e50-4a0a-bc62-f546be835301")
 			(effects
@@ -37053,7 +37020,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R26"
-			(at 5.08 -2.37 90)
+			(at 5.88 -2.1 90)
 			(layer "F.SilkS")
 			(uuid "a1b42136-1bac-4670-a05a-3e50a342c297")
 			(effects
@@ -37288,7 +37255,7 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D14"
-			(at 8.08 1.4 0)
+			(at 8.68 1.3 0)
 			(layer "F.SilkS")
 			(uuid "9c48b8ff-e5cb-46e6-9b61-e4cdc2caf33d")
 			(effects
@@ -38814,7 +38781,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R20"
-			(at 7.98 1.1 90)
+			(at 9.88 1.3 90)
 			(layer "F.SilkS")
 			(uuid "a05173ff-5a82-4abd-badb-b0b5b7380f32")
 			(effects
@@ -38988,7 +38955,7 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D9"
-			(at 6.98 1.5 90)
+			(at 7.58 2 90)
 			(layer "F.SilkS")
 			(uuid "a17a52b6-9469-4e3f-9965-9afde55692a5")
 			(effects
@@ -41824,7 +41791,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R160"
-			(at 9.952199 1.250235 0)
+			(at 10.252199 1.450235 0)
 			(layer "F.SilkS")
 			(uuid "b264070a-8e58-4b31-b87d-c6a8a406dc98")
 			(effects
@@ -43812,7 +43779,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R155"
-			(at 8.35 1.03 0)
+			(at 10.372199 1.150235 0)
 			(layer "F.SilkS")
 			(uuid "eb1eff05-4e44-4948-a67e-b0261210b9d5")
 			(effects
@@ -43986,7 +43953,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R146"
-			(at 5.08 -2.37 90)
+			(at 4.430235 -2.192199 90)
 			(layer "F.SilkS")
 			(uuid "c7f1face-3a60-44af-afe6-7a97c9882de2")
 			(effects
@@ -46585,7 +46552,7 @@
 		(descr "C, Disc series, Radial, pin pitch=5.00mm, diameter*width=4.3*1.9mm^2, Capacitor, http://www.vishay.com/docs/45233/krseries.pdf")
 		(tags "C Disc series Radial pin pitch 5.00mm diameter 4.3mm width 1.9mm Capacitor")
 		(property "Reference" "C13"
-			(at 2.5 -2.2 90)
+			(at 4.8 -1.8 90)
 			(layer "F.SilkS")
 			(uuid "7ed03b44-71b7-4a02-bbcd-f5ad863a4d5d")
 			(effects
@@ -49316,7 +49283,7 @@
 		(descr "C, Disc series, Radial, pin pitch=7.50mm, diameter*width=7.5*5.0mm^2, Capacitor, http://www.vishay.com/docs/28535/vy2series.pdf")
 		(tags "C Disc series Radial pin pitch 7.50mm diameter 7.5mm width 5.0mm Capacitor")
 		(property "Reference" "C9"
-			(at 1.25 -1.9 270)
+			(at 1.65 -1.3 270)
 			(layer "F.SilkS")
 			(uuid "c6edc84c-8bdb-4b7b-a812-108b2ad62077")
 			(effects
@@ -49735,7 +49702,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R162"
-			(at 9.835 1.925 90)
+			(at 10.109765 2.117199 90)
 			(layer "F.SilkS")
 			(uuid "ed71e297-a8de-45f7-98db-b2dca6653371")
 			(effects
@@ -50338,7 +50305,7 @@
 		(descr "TO-92 leads in-line, wide, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "Q6"
-			(at -3.26 0.64 90)
+			(at -2.36 0.34 90)
 			(layer "F.SilkS")
 			(uuid "ba3ebc30-96a2-47f1-8d8c-09ecd68ac8cc")
 			(effects
@@ -57120,7 +57087,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R37"
-			(at 8.38 1.5 0)
+			(at 8.88 2.1 0)
 			(layer "F.SilkS")
 			(uuid "a038d966-190f-4ee3-99ef-18834cef1487")
 			(effects
@@ -57294,7 +57261,7 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D17"
-			(at 8.58 1.3 90)
+			(at 8.88 1.6 90)
 			(layer "F.SilkS")
 			(uuid "d1a66355-abea-4ff8-a17f-4e61b96ac95a")
 			(effects
@@ -57568,7 +57535,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R129"
-			(at 5.38 1.7 0)
+			(at 5.38 2.160235 0)
 			(layer "F.SilkS")
 			(uuid "6df03be7-bfbd-4752-867e-d6b53f2650a4")
 			(effects
@@ -57927,7 +57894,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R131"
-			(at -3.82 0.3 90)
+			(at -3.169765 0.007801 90)
 			(layer "F.SilkS")
 			(uuid "87c1bdb2-caac-4b08-b226-095390665bc6")
 			(effects
@@ -58284,7 +58251,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R15"
-			(at 9.08 1.8 90)
+			(at 8.98 2.1 90)
 			(layer "F.SilkS")
 			(uuid "5f79077b-ec45-4a15-830d-78b94c4d5bdb")
 			(effects
@@ -60208,7 +60175,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R161"
-			(at 0.487801 -1.050235 0)
+			(at -0.012199 -1.350235 0)
 			(layer "F.SilkS")
 			(uuid "01342f3e-e63f-4625-8940-5fb45208e3af")
 			(effects
@@ -61212,7 +61179,7 @@
 		(descr "TO-92 leads in-line, wide, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "Q9"
-			(at -2.76 0.34 90)
+			(at -2.56 0.34 90)
 			(layer "F.SilkS")
 			(uuid "86cb526c-59b1-4a5b-a33f-94b4910b8adf")
 			(effects
@@ -61994,7 +61961,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R127"
-			(at 4.88 2.1 0)
+			(at 4.887801 2.249765 0)
 			(layer "F.SilkS")
 			(uuid "5929d6de-bbac-433a-ac24-26701eb10173")
 			(effects
@@ -63766,7 +63733,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R154"
-			(at 8.35 1.37 0)
+			(at 10.272199 1.450235 0)
 			(layer "F.SilkS")
 			(uuid "4d2354ff-7863-4960-b082-c9da4bbaa20f")
 			(effects
@@ -68119,7 +68086,7 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D6"
-			(at 1.98 1.3 0)
+			(at 1.88 1.2 0)
 			(layer "F.SilkS")
 			(uuid "a935a7e9-cd3f-4788-9cb7-2df5be083d9f")
 			(effects
@@ -68639,7 +68606,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R36"
-			(at 8.58 1.6 0)
+			(at 8.88 2.1 0)
 			(layer "F.SilkS")
 			(uuid "cfd895ca-9043-4256-b093-c6a8088842db")
 			(effects
@@ -68987,7 +68954,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R7"
-			(at 1.58 -1 0)
+			(at 0.58 -1.3 0)
 			(layer "F.SilkS")
 			(uuid "b89a54b3-be9f-4152-9f5a-5d2bedd7a809")
 			(effects
@@ -69161,7 +69128,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R63"
-			(at 8.98 1.7 90)
+			(at 9.68 2.2 90)
 			(layer "F.SilkS")
 			(uuid "e592537d-e864-4db7-96d3-3559cbb1a195")
 			(effects
@@ -69397,9 +69364,9 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R157"
-			(at 6.885 -0.89 0)
+			(at 7.087801 -2.150235 0)
 			(layer "F.SilkS")
-			(uuid "3ee27b90-0521-477f-a1e5-3e455e01f332")
+			(uuid "bdf9d904-8ae4-4287-b950-e7d6b828f3b6")
 			(effects
 				(font
 					(size 1 1)
@@ -69410,7 +69377,7 @@
 		(property "Value" "47k"
 			(at 5.08 2.37 0)
 			(layer "F.Fab")
-			(uuid "c0c38f3e-a23a-45f0-8f9d-2d7378fdbf96")
+			(uuid "2a5867a3-2ddf-47b9-8ef3-ae967ac6c69c")
 			(effects
 				(font
 					(size 1 1)
@@ -69422,7 +69389,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b345638a-d04b-43f5-b1af-8c20816c423a")
+			(uuid "096f5cfd-1164-4464-9c25-75c5d370c773")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -69434,7 +69401,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3b942d69-e495-4ade-9125-1479a2a852cb")
+			(uuid "153183f9-af5c-41da-9751-e8879f1abb3a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -71831,7 +71798,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R38"
-			(at 0.68 -1.3 0)
+			(at 0.18 -1 0)
 			(layer "F.SilkS")
 			(uuid "c373f123-cf43-40e5-802c-2403e82a365a")
 			(effects
@@ -72482,7 +72449,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R158"
-			(at 1.81 -1.37 0)
+			(at -0.232199 -1.37 0)
 			(layer "F.SilkS")
 			(uuid "b8a252d4-baf5-4692-ba0e-82a315cbaa92")
 			(effects
@@ -72830,7 +72797,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R30"
-			(at 7.58 1.6 0)
+			(at 8.18 2.1 0)
 			(layer "F.SilkS")
 			(uuid "5353defb-f1af-4ed6-b242-110de0939cf7")
 			(effects
@@ -73526,7 +73493,7 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D21"
-			(at 5.08 -2.12 90)
+			(at 8.78 1.2 90)
 			(layer "F.SilkS")
 			(uuid "18cc9a46-cdf1-4c14-91d2-98a9cb4968f6")
 			(effects
@@ -76735,7 +76702,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R29"
-			(at 5.08 -2.37 90)
+			(at 9.88 -1.4 90)
 			(layer "F.SilkS")
 			(uuid "94e00df3-1448-4734-9683-db475024181c")
 			(effects
@@ -79026,7 +78993,7 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D20"
-			(at 8.08 1.5 90)
+			(at 8.68 1.5 90)
 			(layer "F.SilkS")
 			(uuid "8fd89b9d-223e-42d7-94b4-d0fc1e68b67d")
 			(effects
@@ -80303,7 +80270,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R132"
-			(at 10.529765 1.392199 90)
+			(at 10.329765 1.492199 90)
 			(layer "F.SilkS")
 			(uuid "3cc071b7-e344-45cf-aa9f-385d972f6c7a")
 			(effects
@@ -82304,17 +82271,6 @@
 		)
 		(fp_text user "K"
 			(at 0 -1.8 270)
-			(layer "F.SilkS")
-			(uuid "aaca1c55-0623-466c-a5de-44bc7f220b9f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(fp_text user "K"
-			(at 0 -1.8 270)
 			(layer "F.Fab")
 			(uuid "cb255702-48d5-4a24-84a6-eddaf6b95a0e")
 			(effects
@@ -82552,7 +82508,7 @@
 		(descr "C, Disc series, Radial, pin pitch=2.50mm, diameter*width=5*2.5mm^2, Capacitor, http://cdn-reichelt.de/documents/datenblatt/B300/DS_KERKO_TC.pdf")
 		(tags "C Disc series Radial pin pitch 2.50mm diameter 5mm width 2.5mm Capacitor")
 		(property "Reference" "C50"
-			(at 6.389765 -0.102801 270)
+			(at 5.789765 0.297199 270)
 			(layer "F.SilkS")
 			(uuid "37b1fff3-d73b-4f31-b18d-424a82417803")
 			(effects
@@ -83549,7 +83505,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R165"
-			(at 4.730235 1.807801 90)
+			(at -0.269765 1.207801 90)
 			(layer "F.SilkS")
 			(uuid "d6cce62c-4929-4225-b9a4-06cedf50fadc")
 			(effects
@@ -83723,7 +83679,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R123"
-			(at 0.28 -1.3 90)
+			(at -0.169765 -1.492199 90)
 			(layer "F.SilkS")
 			(uuid "99ae3831-1b9a-496c-ad3a-ec81b367ef83")
 			(effects
@@ -83897,7 +83853,7 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D19"
-			(at 8.28 1.1 90)
+			(at 8.78 1.2 90)
 			(layer "F.SilkS")
 			(uuid "eaa78b80-858b-4a0e-99e8-a63d2815666b")
 			(effects
@@ -86238,7 +86194,7 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D22"
-			(at 8.38 3.7 90)
+			(at 8.88 1.1 90)
 			(layer "F.SilkS")
 			(uuid "bcbafbf3-d03a-4cd9-9713-d0f699ffe4d6")
 			(effects
@@ -86747,7 +86703,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R39"
-			(at 9.18 1.2 0)
+			(at 9.88 1.1 0)
 			(layer "F.SilkS")
 			(uuid "b755963c-6312-4eea-9a33-07611f4527f7")
 			(effects
@@ -87163,7 +87119,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R121"
-			(at 4.49 0.995 90)
+			(at 4.529765 0.692199 90)
 			(layer "F.SilkS")
 			(uuid "3610a645-14fc-4c86-9af5-b9c486e06cc1")
 			(effects
@@ -88309,7 +88265,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R159"
-			(at 0.187801 -0.950235 0)
+			(at -0.112199 -1.150235 0)
 			(layer "F.SilkS")
 			(uuid "de1f0ba7-5b6b-4c8f-ada4-9b6999d0a52e")
 			(effects
@@ -88483,7 +88439,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R143"
-			(at 5.19 1.795 90)
+			(at 4.829765 2.192199 90)
 			(layer "F.SilkS")
 			(uuid "4e207d4a-2d4a-4007-b4db-173f5b8a5ed8")
 			(effects
@@ -91958,7 +91914,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R138"
-			(at 0.130235 -0.992199 90)
+			(at -0.169765 -1.292199 90)
 			(layer "F.SilkS")
 			(uuid "108bb79e-dadb-45a5-b7ea-8c8833cb8ffb")
 			(effects
@@ -92315,7 +92271,7 @@
 		(descr "Diode, DO-35_SOD27 series, Axial, Horizontal, pin pitch=10.16mm, length*diameter=4*2mm^2, http://www.diodes.com/_files/packages/DO-35.pdf")
 		(tags "Diode DO-35_SOD27 series Axial Horizontal pin pitch 10.16mm  length 4mm diameter 2mm")
 		(property "Reference" "D24"
-			(at 7.78 1 90)
+			(at 8.88 1.3 90)
 			(layer "F.SilkS")
 			(uuid "11e373eb-c549-4cf5-b920-18555b236cb2")
 			(effects
@@ -104865,7 +104821,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R35"
-			(at 1.48 -1.9 0)
+			(at 1.38 -2.1 0)
 			(layer "F.SilkS")
 			(uuid "6329dddb-098f-4a39-822d-588a28f35666")
 			(effects
@@ -105345,7 +105301,7 @@
 		(descr "C, Rect series, Radial, pin pitch=5.00mm, length*width=7.2*2.5mm^2, Capacitor, http://www.wima.com/EN/WIMA_FKS_2.pdf")
 		(tags "C Rect series Radial pin pitch 5.00mm length 7.2mm width 2.5mm Capacitor")
 		(property "Reference" "C57"
-			(at 2.5 -2.5 90)
+			(at 1.050235 -2.192199 90)
 			(layer "F.SilkS")
 			(uuid "2312329e-83da-4729-9cb7-4816a7c45a32")
 			(effects
@@ -105508,7 +105464,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R50"
-			(at 8.48 -1.1 90)
+			(at 9.88 -1.2 90)
 			(layer "F.SilkS")
 			(uuid "f37eee73-22e2-4906-8d7b-d4022bf2320e")
 			(effects
@@ -105745,7 +105701,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R11"
-			(at 7.58 1.5 0)
+			(at 10.08 1.5 0)
 			(layer "F.SilkS")
 			(uuid "c00635aa-80d5-4491-a43c-5e33f6caa102")
 			(effects
@@ -106154,7 +106110,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R19"
-			(at 8.78 2.1 90)
+			(at 9.48 2.1 90)
 			(layer "F.SilkS")
 			(uuid "0b33a54b-72ee-4789-b302-5dbffc26ab0d")
 			(effects
@@ -108848,7 +108804,7 @@
 		(descr "TO-92 leads in-line, wide, drill 0.75mm (see NXP sot054_po.pdf)")
 		(tags "to-92 sc-43 sc-43a sot54 PA33 transistor")
 		(property "Reference" "Q35"
-			(at 3.154765 2.467199 270)
+			(at 2.454765 2.767199 270)
 			(layer "F.SilkS")
 			(uuid "a011a812-85df-4e9a-84e4-11f520db61d7")
 			(effects
@@ -109090,7 +109046,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R122"
-			(at 9.88 1.3 90)
+			(at 10.329765 1.592199 90)
 			(layer "F.SilkS")
 			(uuid "31352002-d45e-40af-b342-4143f8bfb9b0")
 			(effects
@@ -110269,7 +110225,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R135"
-			(at 1.587801 -1.250235 0)
+			(at 1.187801 -2.150235 0)
 			(layer "F.SilkS")
 			(uuid "be548d0f-99b8-4034-9bdd-6f4647860563")
 			(effects
@@ -110761,7 +110717,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R147"
-			(at 3.27 2.105 90)
+			(at 2.430235 2.107801 90)
 			(layer "F.SilkS")
 			(uuid "23c5d676-dfa1-4cbe-9d23-4e55ef6f6f24")
 			(effects
@@ -111109,7 +111065,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R24"
-			(at 9.18 1.3 0)
+			(at 9.88 1.7 0)
 			(layer "F.SilkS")
 			(uuid "afe717d3-a1d9-4767-9e8e-a9c64e29de51")
 			(effects
@@ -111490,7 +111446,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R141"
-			(at 5.105 2.025 90)
+			(at 5.029765 2.392199 90)
 			(layer "F.SilkS")
 			(uuid "403ee2e6-06d7-45d7-8be3-0d3606b95914")
 			(effects
@@ -114391,7 +114347,7 @@
 		(descr "CP, Radial series, Radial, pin pitch=3.80mm, diameter=8mm, height=14mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 3.80mm diameter 8mm height 14mm Electrolytic Capacitor")
 		(property "Reference" "C18"
-			(at 1.9 -5.25 90)
+			(at -3.3 -1.6 180)
 			(layer "F.SilkS")
 			(uuid "306c11ac-0ec6-4d7c-9480-d90c38b8758c")
 			(effects
@@ -116419,7 +116375,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R72"
-			(at 7.68 1.9 0)
+			(at 8.477199 2.060235 0)
 			(layer "F.SilkS")
 			(uuid "ec15c51d-794f-4a46-a4fc-0a3da7163259")
 			(effects
@@ -116767,7 +116723,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R25"
-			(at 0.58 -1.2 90)
+			(at 0.28 -1.5 90)
 			(layer "F.SilkS")
 			(uuid "0731971d-e0e2-4064-93cd-b65c600709a9")
 			(effects
@@ -118520,7 +118476,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R130"
-			(at -3.32 -0.3 90)
+			(at -3.369765 0.107801 90)
 			(layer "F.SilkS")
 			(uuid "a4014173-d064-45ab-add4-0251184ad39f")
 			(effects
@@ -118694,7 +118650,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R144"
-			(at 6.58 2.2 90)
+			(at 5.730235 2.307801 90)
 			(layer "F.SilkS")
 			(uuid "1134b260-8cc1-40e6-8fe4-37211e183e2a")
 			(effects
@@ -122255,7 +122211,7 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=10.16mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 10.16mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R65"
-			(at 8.78 1.6 90)
+			(at 9.78 1.7 90)
 			(layer "F.SilkS")
 			(uuid "e2b3acfa-5793-41cf-8e47-f921a72edb95")
 			(effects
@@ -507580,7 +507536,7 @@
 		)
 	)
 	(gr_text "34"
-		(at 143.6 203.08 0)
+		(at 143.3 202.5 0)
 		(layer "F.SilkS")
 		(uuid "0c34f7bc-6d27-4a2d-8e3b-9079e22c7204")
 		(effects
@@ -507592,7 +507548,7 @@
 		)
 	)
 	(gr_text "25"
-		(at 138.28 176.42 0)
+		(at 137.8 176 0)
 		(layer "F.SilkS")
 		(uuid "11bb886b-c457-4505-b33e-a03d369dd114")
 		(effects
@@ -507724,7 +507680,7 @@
 		)
 	)
 	(gr_text "41"
-		(at 167.9 203.08 0)
+		(at 167.6 202.3 0)
 		(layer "F.SilkS")
 		(uuid "522c20c8-20de-4d89-8a2c-a3b63d5bdc9b")
 		(effects
@@ -510280,14 +510236,6 @@
 		(uuid "008e6566-b6c8-4e85-899c-6f591fb82aa0")
 	)
 	(segment
-		(start 466.892199 195.450235)
-		(end 467.092199 195.650235)
-		(width 0.8)
-		(layer "B.Cu")
-		(net 6)
-		(uuid "00b287c9-f6dc-46a9-9646-ae2ce6103542")
-	)
-	(segment
 		(start 370.179578 233.860235)
 		(end 369.897199 233.577856)
 		(width 2)
@@ -510446,14 +510394,6 @@
 		(layer "B.Cu")
 		(net 6)
 		(uuid "0429037d-d47e-4e0e-8777-933fec7bd819")
-	)
-	(segment
-		(start 466.992199 195.750235)
-		(end 466.992199 198.585235)
-		(width 0.8)
-		(layer "B.Cu")
-		(net 6)
-		(uuid "0434be4a-65e9-4bf7-9329-31ca0dc94f2c")
 	)
 	(segment
 		(start 249.597199 221.660235)
@@ -510854,6 +510794,14 @@
 		(layer "B.Cu")
 		(net 6)
 		(uuid "099dafb0-2baa-4051-9732-9c210bf4846d")
+	)
+	(segment
+		(start 466.592199 198.185235)
+		(end 466.592199 193.350235)
+		(width 1.5)
+		(layer "B.Cu")
+		(net 6)
+		(uuid "09abe0cc-bc30-4453-8284-71862e9e9cf5")
 	)
 	(segment
 		(start 355.497199 233.660235)
@@ -511398,6 +511346,14 @@
 		(layer "B.Cu")
 		(net 6)
 		(uuid "1152c7a2-35a1-42de-acb3-0dbf8c902a7b")
+	)
+	(segment
+		(start 466.657199 198.250235)
+		(end 466.992199 198.585235)
+		(width 1.5)
+		(layer "B.Cu")
+		(net 6)
+		(uuid "115d9a19-ac3b-4041-8dbe-af11257001f1")
 	)
 	(segment
 		(start 239.697199 238.760235)
@@ -514064,14 +514020,6 @@
 		(uuid "3bbc5ea0-b3ce-4909-b260-0d2cbf2d6473")
 	)
 	(segment
-		(start 467.092199 195.650235)
-		(end 466.992199 195.750235)
-		(width 0.8)
-		(layer "B.Cu")
-		(net 6)
-		(uuid "3bc32c6a-fb25-4940-97d7-dad354e6b92b")
-	)
-	(segment
 		(start 264.1 206.6)
 		(end 263.5 207.2)
 		(width 0.8)
@@ -514528,14 +514476,6 @@
 		(uuid "434633c1-b985-4a31-a74f-52a720683ade")
 	)
 	(segment
-		(start 466.592199 194.850235)
-		(end 466.892199 195.150235)
-		(width 0.8)
-		(layer "B.Cu")
-		(net 6)
-		(uuid "43ad64b2-2f5a-4c58-bfbc-7ebb05f30b70")
-	)
-	(segment
 		(start 406.397199 233.860235)
 		(end 406.397199 232.660235)
 		(width 1.5)
@@ -514654,14 +514594,6 @@
 		(layer "B.Cu")
 		(net 6)
 		(uuid "464d8237-84f5-434b-a48b-dc5e0860b53a")
-	)
-	(segment
-		(start 463.192199 198.250235)
-		(end 466.657199 198.250235)
-		(width 0.8)
-		(layer "B.Cu")
-		(net 6)
-		(uuid "468d97f4-3daf-4dd4-8c4f-82e0c6eeabc3")
 	)
 	(segment
 		(start 292.197199 231.760235)
@@ -515462,14 +515394,6 @@
 		(layer "B.Cu")
 		(net 6)
 		(uuid "5492814c-8e47-4f24-812f-78ce75ee968e")
-	)
-	(segment
-		(start 466.892199 195.150235)
-		(end 466.892199 195.450235)
-		(width 0.8)
-		(layer "B.Cu")
-		(net 6)
-		(uuid "54bbf1bc-7bb6-4856-a3a3-9e6d8d4976b5")
 	)
 	(segment
 		(start 351.897199 221.360235)
@@ -524144,14 +524068,6 @@
 		(uuid "dca2d2b5-6882-49d7-9dab-a0b99e3e4b30")
 	)
 	(segment
-		(start 466.657199 198.250235)
-		(end 466.992199 198.585235)
-		(width 0.8)
-		(layer "B.Cu")
-		(net 6)
-		(uuid "dca71704-b8b9-4ad5-824c-cc55333abb8c")
-	)
-	(segment
 		(start 337.697199 227.560235)
 		(end 337.197199 227.560235)
 		(width 1.5)
@@ -524616,6 +524532,14 @@
 		(uuid "e574588f-6ff1-4fad-b4f5-f80e74d91a6a")
 	)
 	(segment
+		(start 466.992199 198.585235)
+		(end 466.592199 198.185235)
+		(width 1.5)
+		(layer "B.Cu")
+		(net 6)
+		(uuid "e5872e9c-ddcf-47d1-9edf-172b06564fdd")
+	)
+	(segment
 		(start 30.66 242.76)
 		(end 29.1 241.2)
 		(width 2)
@@ -525040,14 +524964,6 @@
 		(uuid "ecf5abc1-365d-4bab-94a0-b6906fa3c184")
 	)
 	(segment
-		(start 466.592199 193.350235)
-		(end 466.592199 194.850235)
-		(width 0.8)
-		(layer "B.Cu")
-		(net 6)
-		(uuid "ed7a5917-c33d-464f-a98e-dde9d94a2cb3")
-	)
-	(segment
 		(start 358.297199 227.060235)
 		(end 358.297199 226.660235)
 		(width 1.5)
@@ -525294,6 +525210,14 @@
 		(layer "B.Cu")
 		(net 6)
 		(uuid "f0d63eef-2fc5-476a-91f4-d31682922d15")
+	)
+	(segment
+		(start 463.192199 198.250235)
+		(end 466.657199 198.250235)
+		(width 1.5)
+		(layer "B.Cu")
+		(net 6)
+		(uuid "f0db8c90-7b0e-44e8-9b87-8cbb99b133f8")
 	)
 	(segment
 		(start 297.097199 233.660235)
