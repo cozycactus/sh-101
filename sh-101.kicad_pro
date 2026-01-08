@@ -58,7 +58,16 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "clearance|153949000|224640000|3cf1979c-c864-4656-803b-31a0979ece41|889bfcf0-f64b-4faa-9d8a-eba51b7b1c64",
+          ""
+        ],
+        [
+          "clearance|153949000|224640000|3cf1979c-c864-4656-803b-31a0979ece41|a0715ae9-7c10-4731-b28e-3f2cb6df624f",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -123,7 +132,7 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.3,
+        "min_clearance": 0.4,
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
@@ -190,6 +199,7 @@
         0.0,
         0.3,
         0.4,
+        0.7,
         0.8,
         1.0,
         1.2,
