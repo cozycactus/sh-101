@@ -2621,6 +2621,173 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Diode:1N4007"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "1N4007"
+				(at 0 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+				(at 0 -4.445 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://www.vishay.com/docs/88503/1n4001.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "1000V 1A General Purpose Rectifier Diode, DO-41"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Device" "D"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Pins" "1=K 2=A"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "diode"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "D*DO?41*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "1N4007_0_1"
+				(polyline
+					(pts
+						(xy -1.27 1.27) (xy -1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "1N4007_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Jumper:SolderJumper_2_Open"
 			(pin_numbers
 				(hide yes)
@@ -10465,6 +10632,12 @@
 		(uuid "5adf2e82-5059-4ea8-b82e-89cdcfe630e8")
 	)
 	(junction
+		(at 133.35 302.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5c85a858-fc58-4b72-9adf-f37cf24d8ddc")
+	)
+	(junction
 		(at 293.37 411.48)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -10631,6 +10804,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "78c746e1-d09e-407d-9bf6-537e63ef3fb5")
+	)
+	(junction
+		(at 128.27 313.69)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7aa3e87c-168e-4195-9afb-7a28db0a357d")
 	)
 	(junction
 		(at 697.23 369.57)
@@ -14562,6 +14741,16 @@
 	)
 	(wire
 		(pts
+			(xy 128.27 313.69) (xy 133.35 313.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46327ed7-d880-4f83-8ac6-63b7e4365dc0")
+	)
+	(wire
+		(pts
 			(xy 238.76 321.31) (xy 238.76 316.23)
 		)
 		(stroke
@@ -15999,6 +16188,16 @@
 			(type default)
 		)
 		(uuid "6c227957-0c86-458d-957f-ff35f062b7d2")
+	)
+	(wire
+		(pts
+			(xy 124.46 313.69) (xy 128.27 313.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c2de8d3-0865-4342-bc7a-22663a91bbd9")
 	)
 	(wire
 		(pts
@@ -22529,6 +22728,16 @@
 			(type default)
 		)
 		(uuid "fda667ab-a9d3-45d2-acb4-fb2ba76a4878")
+	)
+	(wire
+		(pts
+			(xy 133.35 313.69) (xy 133.35 302.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fddc31aa-d8c5-40eb-8065-28c0b692bab8")
 	)
 	(wire
 		(pts
@@ -66158,6 +66367,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GNDPWR")
+		(at 124.46 321.31 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "497ca3fc-4773-4a71-94f5-7a234c60eabc")
+		(property "Reference" "#PWR0191"
+			(at 124.46 326.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 133.096 315.468 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 124.46 322.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 124.46 322.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 124.46 321.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "07a5d098-a3c4-4fc6-a304-312dd6c761a1")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR0191")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "sh-101:2SC1815")
 		(at 694.69 405.13 0)
 		(unit 1)
@@ -69363,6 +69638,94 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "R81")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:1N4007")
+		(at 128.27 317.5 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5b459aef-e933-4bb2-9347-46268e32e125")
+		(property "Reference" "D8"
+			(at 130.81 316.2299 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1N4007"
+			(at 130.81 318.7699 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-41_SOD81_P12.70mm_Horizontal"
+			(at 123.825 317.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.vishay.com/docs/88503/1n4001.pdf"
+			(at 128.27 317.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "1000V 1A General Purpose Rectifier Diode, DO-41"
+			(at 128.27 317.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 128.27 317.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 128.27 317.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "09f32b8c-ed8e-43e0-acfd-2a79f5ecb864")
+		)
+		(pin "2"
+			(uuid "2aab3ad2-2324-4a34-bec8-1956375c1307")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "D8")
 					(unit 1)
 				)
 			)
@@ -77353,6 +77716,72 @@
 			(project ""
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "#PWR022")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 128.27 321.31 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "901e77ad-51e0-4528-8dca-aa1454cca9e1")
+		(property "Reference" "#PWR0192"
+			(at 128.27 326.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 136.906 315.468 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 128.27 322.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 128.27 322.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 128.27 321.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "350020ee-e80c-45f8-8113-830fc93e6f1c")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "#PWR0192")
 					(unit 1)
 				)
 			)
@@ -88342,6 +88771,75 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "#PWR0104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized")
+		(at 124.46 317.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "debc18ea-0f73-456b-bc14-288474a87f8b")
+		(property "Reference" "C4"
+			(at 118.872 315.214 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100u 16v"
+			(at 116.078 321.056 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+			(at 125.4252 321.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 124.46 317.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 124.46 317.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "1d4b2c31-a661-4ad0-9c04-253f428d483a")
+		)
+		(pin "1"
+			(uuid "7d800a80-b6fa-46cf-8e85-728fcb12b025")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "C4")
 					(unit 1)
 				)
 			)
