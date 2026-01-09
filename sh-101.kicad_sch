@@ -2484,6 +2484,143 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:Thermistor"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "TH"
+				(at 2.54 1.27 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Thermistor"
+				(at -2.54 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Temperature dependent resistor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "R res thermistor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Thermistor_0_1"
+				(polyline
+					(pts
+						(xy -1.905 3.175) (xy -1.905 1.905) (xy 1.905 -1.905) (xy 1.905 -3.175) (xy 1.905 -3.175)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.016 2.54)
+					(end 1.016 -2.54)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Thermistor_1_1"
+				(pin passive line
+					(at 0 5.08 270)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Jumper:SolderJumper_2_Open"
 			(pin_numbers
 				(hide yes)
@@ -10208,12 +10345,6 @@
 		(uuid "42d8228e-ef33-445c-b210-f5a741cbf9e3")
 	)
 	(junction
-		(at 554.99 327.66)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4397350f-6a25-45a1-89cf-2e35972989b4")
-	)
-	(junction
 		(at 492.76 373.38)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -11016,6 +11147,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d8a8ec94-e6f4-4c59-8f8f-0f91420d1e0e")
+	)
+	(junction
+		(at 627.38 375.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d97fa66f-3f64-4ad4-bae2-85c14f989666")
 	)
 	(junction
 		(at 623.57 402.59)
@@ -11892,16 +12029,6 @@
 			(type default)
 		)
 		(uuid "0c93aa5a-91ae-4a20-a2f1-cee75430141c")
-	)
-	(wire
-		(pts
-			(xy 574.04 327.66) (xy 566.42 327.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0cfad57d-e316-4705-88fd-8ee00fcc886f")
 	)
 	(wire
 		(pts
@@ -14285,16 +14412,6 @@
 	)
 	(wire
 		(pts
-			(xy 554.99 323.85) (xy 554.99 327.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "435ce2b9-68c2-4e82-a4e9-b354939c1b7f")
-	)
-	(wire
-		(pts
 			(xy 180.34 313.69) (xy 180.34 308.61)
 		)
 		(stroke
@@ -14995,6 +15112,16 @@
 	)
 	(wire
 		(pts
+			(xy 562.61 323.85) (xy 567.69 323.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55c87a12-67a8-4413-84d3-236b96816c54")
+	)
+	(wire
+		(pts
 			(xy 111.76 389.89) (xy 111.76 391.16)
 		)
 		(stroke
@@ -15315,7 +15442,7 @@
 	)
 	(wire
 		(pts
-			(xy 529.59 327.66) (xy 554.99 327.66)
+			(xy 529.59 327.66) (xy 558.8 327.66)
 		)
 		(stroke
 			(width 0)
@@ -18015,6 +18142,16 @@
 	)
 	(wire
 		(pts
+			(xy 567.69 327.66) (xy 574.04 327.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d4a6e07-0e01-4725-816b-4d3706a8c8bb")
+	)
+	(wire
+		(pts
 			(xy 154.94 294.64) (xy 154.94 293.37)
 		)
 		(stroke
@@ -18832,16 +18969,6 @@
 			(type default)
 		)
 		(uuid "b0348d7c-3a3a-4cc9-9e98-e6e07ca4262e")
-	)
-	(wire
-		(pts
-			(xy 554.99 327.66) (xy 558.8 327.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b0415616-a406-44f3-859f-e143e078dfee")
 	)
 	(wire
 		(pts
@@ -20212,6 +20339,16 @@
 			(type default)
 		)
 		(uuid "cf5a468a-feb6-4570-84b3-5b75639ad51e")
+	)
+	(wire
+		(pts
+			(xy 567.69 323.85) (xy 567.69 327.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf6ed13e-f4fa-4735-b275-0441cb28ee98")
 	)
 	(wire
 		(pts
@@ -22302,16 +22439,6 @@
 			(type default)
 		)
 		(uuid "fad7ad3d-0e57-41eb-9a5c-3f866b0585f6")
-	)
-	(wire
-		(pts
-			(xy 562.61 323.85) (xy 554.99 323.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fb372423-00f9-4869-a6ec-2c0b48d69c0e")
 	)
 	(wire
 		(pts
@@ -56210,8 +56337,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Potentiometer_Trim")
-		(at 562.61 327.66 270)
-		(mirror x)
+		(at 562.61 327.66 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -56227,14 +56353,14 @@
 			)
 		)
 		(property "Value" "47k RVF8P01 CARBON 25%"
-			(at 565.15 321.31 90)
+			(at 560.07 321.31 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_Universal"
 			(at 562.61 327.66 0)
 			(effects
 				(font
@@ -57788,7 +57914,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_3296W_Vertical"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_Universal"
 			(at 520.7 439.42 0)
 			(effects
 				(font
@@ -58466,7 +58592,8 @@
 	)
 	(symbol
 		(lib_id "Device:R_Potentiometer_Trim")
-		(at 563.88 393.7 90)
+		(at 563.88 393.7 270)
+		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -58474,7 +58601,7 @@
 		(dnp no)
 		(uuid "17f46167-7360-48bb-8fe0-060afd1f7bba")
 		(property "Reference" "RV6"
-			(at 563.118 396.24 0)
+			(at 564.642 396.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -58483,7 +58610,7 @@
 			)
 		)
 		(property "Value" "300  RVS0707V101-3-301 thermet(blue) 100ppm"
-			(at 553.974 386.842 0)
+			(at 573.786 386.842 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -58491,7 +58618,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:TRIM_3362P-1-102"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_Universal"
 			(at 563.88 393.7 0)
 			(effects
 				(font
@@ -62547,8 +62674,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Potentiometer_Trim")
-		(at 383.54 400.05 90)
-		(mirror x)
+		(at 383.54 400.05 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -62556,7 +62682,7 @@
 		(dnp no)
 		(uuid "32876165-5d6f-4b9a-b96e-44b9c40d0d47")
 		(property "Reference" "RV3"
-			(at 382.778 397.51 0)
+			(at 384.302 397.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -62565,7 +62691,7 @@
 			)
 		)
 		(property "Value" "2k  RVS0707V101-3-104 thermet(blue) 100ppm"
-			(at 386.842 398.018 0)
+			(at 380.238 398.018 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -62573,7 +62699,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_3296W_Vertical"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_Universal"
 			(at 383.54 400.05 0)
 			(effects
 				(font
@@ -65340,7 +65466,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_3296W_Vertical"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_Universal"
 			(at 487.68 411.48 0)
 			(effects
 				(font
@@ -68086,7 +68212,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_3296W_Vertical"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_Universal"
 			(at 560.07 373.38 0)
 			(effects
 				(font
@@ -68423,7 +68549,6 @@
 	(symbol
 		(lib_id "Device:R_Potentiometer_Trim")
 		(at 115.57 403.86 0)
-		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -68431,7 +68556,7 @@
 		(dnp no)
 		(uuid "5757bf97-906a-4711-b2e6-59b08a6af559")
 		(property "Reference" "RV1"
-			(at 113.03 404.622 0)
+			(at 113.03 403.098 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -68440,7 +68565,7 @@
 			)
 		)
 		(property "Value" "2k  RVS0707V101-3-104 thermet(blue) 100ppm"
-			(at 113.538 400.558 0)
+			(at 113.538 407.162 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -68448,7 +68573,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_3296W_Vertical"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_Universal"
 			(at 115.57 403.86 0)
 			(effects
 				(font
@@ -68521,7 +68646,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_3296W_Vertical"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_Universal"
 			(at 397.51 436.88 0)
 			(effects
 				(font
@@ -84926,6 +85051,76 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "C18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:Thermistor")
+		(at 627.38 370.84 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c9ee2f78-78a7-4fe0-8f3e-94d891a97aa5")
+		(property "Reference" "TH1"
+			(at 631.19 369.5699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Thermistor"
+			(at 631.19 372.1099 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P2.54mm_Vertical"
+			(at 627.38 370.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 627.38 370.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Temperature dependent resistor"
+			(at 627.38 370.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "2e4e8fb1-ec87-4a8e-97f8-49849252e82a")
+		)
+		(pin "1"
+			(uuid "28358549-8b00-4432-aeb1-2dd507451fff")
+		)
+		(instances
+			(project ""
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "TH1")
 					(unit 1)
 				)
 			)
