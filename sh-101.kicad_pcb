@@ -512137,6 +512137,44 @@
 			)
 		)
 	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
+		(uuid "ff211d53-6055-4e97-bf4f-445790361051")
+		(pts
+			(xy 135.8 247.6) (xy 271.4 180.5)
+		)
+		(height 35.4)
+		(orientation 0)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "135.6"
+			(at 203.6 281.85 0)
+			(layer "Dwgs.User")
+			(uuid "ff211d53-6055-4e97-bf4f-445790361051")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
 	(segment
 		(start 483.697199 227.260235)
 		(end 483.897199 227.260235)
