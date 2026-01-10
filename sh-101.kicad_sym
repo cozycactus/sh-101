@@ -1267,6 +1267,24 @@
 			)
 		)
 		(symbol "4050_7_1"
+			(pin no_connect line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 0.254 0.254)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 			(pin power_in line
 				(at 0 3.81 270)
 				(length 2.54)
@@ -1296,6 +1314,24 @@
 					)
 				)
 				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+						(font
+							(size 0.254 0.254)
+						)
+					)
+				)
+				(number "16"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2067,6 +2103,24 @@
 					)
 				)
 				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 5.08 -17.78 90)
+				(length 2.54)
+				(name "TRI"
+					(effects
+						(font
+							(size 1.016 1.016)
+						)
+					)
+				)
+				(number "10"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4733,7 +4787,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U"
-			(at 0 0 0)
+			(at -0.762 -1.524 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4741,7 +4795,7 @@
 			)
 		)
 		(property "Value" "HD14556B"
-			(at 0 0 0)
+			(at -0.762 -3.302 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4825,6 +4879,24 @@
 					)
 				)
 			)
+			(pin output inverted
+				(at 1.27 6.35 270)
+				(length 2.54)
+				(name "Q2b"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
 			(pin input line
 				(at 2.54 -11.43 90)
 				(length 2.54)
@@ -4872,6 +4944,24 @@
 					)
 				)
 				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output inverted
+				(at 8.89 6.35 270)
+				(length 2.54)
+				(name "Q0b"
+					(effects
+						(font
+							(size 0.254 0.254)
+						)
+					)
+				)
+				(number "12"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -4944,6 +5034,24 @@
 					)
 				)
 				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output inverted
+				(at 26.67 6.35 270)
+				(length 2.54)
+				(name "Q0a"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5383,7 +5491,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U"
-			(at 0 4.064 0)
+			(at 1.016 0.254 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5439,10 +5547,10 @@
 			)
 		)
 		(symbol "MCU_80C49_1_1"
-			(pin input line
+			(pin power_in line
 				(at 0 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "Vcc"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5478,7 +5586,7 @@
 			(pin input line
 				(at 5.08 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "T1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5493,7 +5601,7 @@
 					)
 				)
 			)
-			(pin bidirectional line
+			(pin passive line
 				(at 5.08 -12.7 90)
 				(length 2.54)
 				(name "XTAL1"
@@ -5511,10 +5619,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 8.89 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P27"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5529,7 +5637,7 @@
 					)
 				)
 			)
-			(pin input line
+			(pin passive line
 				(at 12.7 -12.7 90)
 				(length 2.54)
 				(name "XTAL2"
@@ -5547,10 +5655,10 @@
 					)
 				)
 			)
-			(pin input inverted
+			(pin input input_low
 				(at 19.05 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "PS"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5565,7 +5673,7 @@
 					)
 				)
 			)
-			(pin input inverted
+			(pin input input_low
 				(at 20.32 -12.7 90)
 				(length 2.54)
 				(name "RESET"
@@ -5583,10 +5691,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 24.13 -12.7 90)
 				(length 2.54)
-				(name ""
+				(name "P24"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5601,10 +5709,10 @@
 					)
 				)
 			)
-			(pin input inverted
+			(pin input input_low
 				(at 27.94 -12.7 90)
 				(length 2.54)
-				(name ""
+				(name "SS"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5619,10 +5727,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 29.21 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P17"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5637,10 +5745,10 @@
 					)
 				)
 			)
-			(pin input inverted
+			(pin input input_low
 				(at 31.75 -12.7 90)
 				(length 2.54)
-				(name ""
+				(name "INT"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5655,10 +5763,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 33.02 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P16"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5673,10 +5781,28 @@
 					)
 				)
 			)
-			(pin input line
+			(pin output output_low
+				(at 34.29 -12.7 90)
+				(length 2.54)
+				(name "PSEN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
 				(at 35.56 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P15"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5694,7 +5820,7 @@
 			(pin input line
 				(at 36.83 -12.7 90)
 				(length 2.54)
-				(name ""
+				(name "EA"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5709,10 +5835,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 39.37 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P14"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5727,10 +5853,28 @@
 					)
 				)
 			)
-			(pin input line
+			(pin output line
+				(at 39.37 -12.7 90)
+				(length 2.54)
+				(name "ALE"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
 				(at 41.91 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P13"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5745,10 +5889,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin tri_state line
 				(at 41.91 -12.7 90)
 				(length 2.54)
-				(name ""
+				(name "DB0"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5763,10 +5907,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 45.72 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P12"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5781,10 +5925,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin tri_state line
 				(at 45.72 -12.7 90)
 				(length 2.54)
-				(name ""
+				(name "DB1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5799,10 +5943,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin tri_state line
 				(at 48.26 -12.7 90)
 				(length 2.54)
-				(name ""
+				(name "DB2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5817,10 +5961,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 49.53 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P11"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5835,10 +5979,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 52.07 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P10"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5853,10 +5997,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin tri_state line
 				(at 52.07 -12.7 90)
 				(length 2.54)
-				(name ""
+				(name "DB3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5871,17 +6015,17 @@
 					)
 				)
 			)
-			(pin input line
-				(at 54.61 -12.7 90)
+			(pin output line
+				(at 55.88 -12.7 90)
 				(length 2.54)
-				(name ""
+				(name "PROG"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "16"
+				(number "25"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5889,10 +6033,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 58.42 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P23"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5907,28 +6051,10 @@
 					)
 				)
 			)
-			(pin input line
-				(at 58.42 -12.7 90)
-				(length 2.54)
-				(name ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "17"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
+			(pin tri_state line
 				(at 60.96 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "DB5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5943,10 +6069,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin tri_state line
 				(at 60.96 -12.7 90)
 				(length 2.54)
-				(name ""
+				(name "DB6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5961,10 +6087,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin tri_state line
 				(at 63.5 -12.7 90)
 				(length 2.54)
-				(name ""
+				(name "DB7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5979,10 +6105,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin tri_state line
 				(at 64.77 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "DB4"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -5997,10 +6123,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 67.31 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P26"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -6015,10 +6141,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 69.85 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P25"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -6033,10 +6159,28 @@
 					)
 				)
 			)
-			(pin input line
+			(pin output output_low
+				(at 69.85 -12.7 90)
+				(length 2.54)
+				(name "WR"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
 				(at 72.39 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P22"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -6051,10 +6195,28 @@
 					)
 				)
 			)
-			(pin input line
+			(pin output output_low
+				(at 73.66 -12.7 90)
+				(length 2.54)
+				(name "RD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
 				(at 76.2 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P21"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -6069,10 +6231,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin power_in line
 				(at 77.47 -12.7 90)
 				(length 2.54)
-				(name ""
+				(name "Vss"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -6087,10 +6249,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at 78.74 12.7 270)
 				(length 2.54)
-				(name ""
+				(name "P20"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7245,7 +7407,7 @@
 			(pin input line
 				(at -10.16 -7.62 0)
 				(length 2.54)
-				(name ""
+				(name "Y-COM"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7263,7 +7425,7 @@
 			(pin input line
 				(at -10.16 -11.43 0)
 				(length 2.54)
-				(name ""
+				(name "3X"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7281,7 +7443,7 @@
 			(pin input line
 				(at -10.16 -13.97 0)
 				(length 2.54)
-				(name ""
+				(name "0X"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7299,7 +7461,7 @@
 			(pin input line
 				(at -10.16 -16.51 0)
 				(length 2.54)
-				(name ""
+				(name "X-COM"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7317,7 +7479,7 @@
 			(pin input line
 				(at -10.16 -19.05 0)
 				(length 2.54)
-				(name ""
+				(name "1X"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7335,7 +7497,7 @@
 			(pin input line
 				(at -10.16 -21.59 0)
 				(length 2.54)
-				(name ""
+				(name "2X"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7353,7 +7515,7 @@
 			(pin input inverted
 				(at -5.08 10.16 270)
 				(length 2.54)
-				(name ""
+				(name "INH"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7368,13 +7530,13 @@
 					)
 				)
 			)
-			(pin input line
+			(pin power_out line
 				(at -5.08 -26.67 90)
 				(length 2.54)
-				(name ""
+				(name "Vee"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.508 0.508)
 						)
 					)
 				)
@@ -7389,7 +7551,7 @@
 			(pin input line
 				(at 0 10.16 270)
 				(length 2.54)
-				(name ""
+				(name "A"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7404,10 +7566,10 @@
 					)
 				)
 			)
-			(pin input line
+			(pin power_in line
 				(at 0 -26.67 90)
 				(length 2.54)
-				(name ""
+				(name "Vss"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7425,7 +7587,7 @@
 			(pin input line
 				(at 3.81 10.16 270)
 				(length 2.54)
-				(name ""
+				(name "B"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7440,13 +7602,13 @@
 					)
 				)
 			)
-			(pin input line
+			(pin power_in line
 				(at 3.81 -26.67 90)
 				(length 2.54)
-				(name ""
+				(name "Vdd"
 					(effects
 						(font
-							(size 1.27 1.27)
+							(size 0.508 0.508)
 						)
 					)
 				)
@@ -7461,7 +7623,7 @@
 			(pin output line
 				(at 8.89 2.54 180)
 				(length 2.54)
-				(name ""
+				(name "2Y"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7479,7 +7641,7 @@
 			(pin output line
 				(at 8.89 -7.62 180)
 				(length 2.54)
-				(name ""
+				(name "1Y"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7497,7 +7659,7 @@
 			(pin output line
 				(at 8.89 -17.78 180)
 				(length 2.54)
-				(name ""
+				(name "0Y"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -7505,6 +7667,24 @@
 					)
 				)
 				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 8.89 -22.86 180)
+				(length 2.54)
+				(name "3Y"
+					(effects
+						(font
+							(size 0.762 0.762)
+						)
+					)
+				)
+				(number "4"
 					(effects
 						(font
 							(size 1.27 1.27)
