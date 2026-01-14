@@ -15865,7 +15865,7 @@
 			(net 250 "Net-(R4-Pad2)")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "bc4692b0-7d13-4691-a42b-1fff4d7ff38c")
+			(uuid "555acff8-99c6-4493-8981-38acb38c5af2")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 180)
@@ -15887,7 +15887,7 @@
 			(net 6 "GNDPWR")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "044796c3-7378-469f-96ce-8225a1f6e8e1")
+			(uuid "a8855955-1041-4afb-b4fb-8db0f15125e7")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 180)
@@ -15909,7 +15909,7 @@
 			(net 6 "GNDPWR")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "24f1185a-f105-4126-91be-7b336343bbfc")
+			(uuid "1a11044e-0e36-4afa-82f3-d26b410efc28")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/3d/3386p-1-503lf.stp"
@@ -39767,7 +39767,7 @@
 			(net 153 "Net-(R62-Pad1)")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "93aea88a-8411-44e9-ba53-d00db154368a")
+			(uuid "234bab9e-6d0e-48f3-9faf-e720e74d066e")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 90)
@@ -39789,7 +39789,7 @@
 			(net 153 "Net-(R62-Pad1)")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "d74abaa4-aa20-419d-9a0f-72cdfb6c52d0")
+			(uuid "01e4691e-e01c-4f65-9db4-3d108dc2a346")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 90)
@@ -39811,7 +39811,7 @@
 			(net 59 "-5V")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "532ecadc-83df-4fba-a848-0f0cea5bec33")
+			(uuid "1544d631-8bc7-40ee-ac8a-cf4d81365079")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/3d/3386p-1-503lf.stp"
@@ -77066,7 +77066,7 @@
 			(net 6 "GNDPWR")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "9719c127-13dc-4ecb-8469-b9520e0d9d40")
+			(uuid "728968c0-1130-4ae4-8f54-4a57620c6388")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 90)
@@ -77088,7 +77088,7 @@
 			(net 93 "Net-(R108-Pad2)")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "cc535b2e-9342-406f-957f-6c433448b49b")
+			(uuid "a2ebdcdf-5906-432c-81d8-23ace942b197")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 90)
@@ -77110,7 +77110,7 @@
 			(net 59 "-5V")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "408117a0-3196-41a2-92a0-a6c435b4e61f")
+			(uuid "b0114649-cb54-44a7-89db-949a6f90857e")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/3d/3386p-1-503lf.stp"
@@ -79679,7 +79679,7 @@
 			(net 154 "Net-(R70-Pad2)")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "928d1759-16af-47ad-b479-b2785f4ba9d0")
+			(uuid "8c497d6a-759b-41fa-b6cb-5eb42ce06ffc")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 90)
@@ -79701,7 +79701,7 @@
 			(net 253 "Net-(RV3-Pad2)")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "b8b3b8b1-6131-4581-abb0-346e2cda6a9b")
+			(uuid "5cd21344-b4f7-4d85-909c-f10d6e1f2921")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 90)
@@ -79723,7 +79723,7 @@
 			(net 253 "Net-(RV3-Pad2)")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "1a8d87d9-55b3-47dc-9a27-d1da605d6e47")
+			(uuid "cd342601-a923-4fb8-9967-925d458ba6ba")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/3d/3386p-1-503lf.stp"
@@ -81991,7 +81991,7 @@
 			(net 115 "Net-(R99-Pad2)")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "fab6c1f6-294e-4dd7-b8be-4e442d76c0c9")
+			(uuid "4a4bb0d5-3f30-4814-b1f4-5e946add7e44")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 90)
@@ -82013,7 +82013,7 @@
 			(net 112 "Net-(U11B--)")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "3a979b6a-c64f-4aad-9f11-8d9bdfd99232")
+			(uuid "c484c58f-e0cb-482e-a931-f5836e757376")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 90)
@@ -82035,7 +82035,7 @@
 			(net 112 "Net-(U11B--)")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "d3ed75f1-8106-4309-8dc8-0eefce0caec0")
+			(uuid "a294ed19-bd8a-4d29-894b-89769f89ea24")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/3d/3386p-1-503lf.stp"
@@ -93996,7 +93996,7 @@
 			(net 91 "Net-(J4-Pin_4)")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "c5da114b-ee82-4473-8738-d83bc4212d5c")
+			(uuid "b82143db-d3f0-411e-b0d6-80fac452cb3a")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 90)
@@ -94018,7 +94018,7 @@
 			(net 53 "Net-(J2-Pin_6)")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "272f6605-2b50-48c0-b098-b8409ea2bb20")
+			(uuid "69edfe1a-6b56-4a8d-94ce-2907d9b0d035")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 90)
@@ -94040,7 +94040,7 @@
 			(net 254 "unconnected-(RV8-Pad3)")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "70e0ede6-1e65-4fad-b74b-722ca54fb673")
+			(uuid "642c030d-0395-46b7-9696-750de726ba96")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/3d/3386p-1-503lf.stp"
@@ -111598,7 +111598,7 @@
 			(net 6 "GNDPWR")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "581de012-59a0-4f97-b23a-1f9c5371fed9")
+			(uuid "20ea396d-6d53-4262-a27d-dc8da541b9aa")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 90)
@@ -111620,7 +111620,7 @@
 			(net 6 "GNDPWR")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "a9543685-6114-4829-a9da-9e8275ccb7ce")
+			(uuid "672fa004-b6a0-4610-9adf-34c503960e88")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 90)
@@ -111642,7 +111642,7 @@
 			(net 97 "Net-(R106-Pad1)")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "6ac4a0a7-8c9b-4a61-b90a-7ef5c2322f0f")
+			(uuid "a4e6bb80-6f10-4a25-8a7e-0a2df08fe188")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/3d/3386p-1-503lf.stp"
@@ -112485,7 +112485,7 @@
 			(net 66 "Net-(R94-Pad2)")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "f4c2a761-2923-48c0-b1bf-1873bf7d8fe7")
+			(uuid "b422b658-4bd3-41a3-8e7d-58473c5974fc")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 90)
@@ -112507,7 +112507,7 @@
 			(net 6 "GNDPWR")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "5842a8ab-8d5d-4f96-a30e-ff616c3675a8")
+			(uuid "da0a09ac-0a3f-488a-921f-3d2bc5ec5e0d")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 90)
@@ -112529,7 +112529,7 @@
 			(net 6 "GNDPWR")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "09086679-85d8-453f-91b2-1995ebf67ea9")
+			(uuid "37e7c233-cddc-49e9-a8e2-80acfe6fc433")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/3d/3386p-1-503lf.stp"
@@ -510506,6 +510506,18 @@
 		(effects
 			(font
 				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "RM-101 PCB • Rev A\n\n© 2026 Ruslan Migirov"
+		(at 434.9 252.6 0)
+		(layer "F.SilkS")
+		(uuid "2bf10a09-4e7a-46a7-9ddf-bc38146ae698")
+		(effects
+			(font
+				(size 2 2)
 				(thickness 0.1)
 			)
 			(justify left bottom)
