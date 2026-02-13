@@ -267,15 +267,15 @@
 		(uuid "3f5c13fb-0ced-49fe-8953-f452b86a5487")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/3d/3386p-1-503lf.stp"
+	(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/3386p-1-503lf.stp"
 		(offset
-			(xyz 2.2 -7.3 5)
+			(xyz -7.3 2.3 5)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz 180 -0 -180)
+			(xyz 180 -0 -0)
 		)
 	)
 )

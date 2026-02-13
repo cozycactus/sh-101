@@ -275,15 +275,15 @@
 		(uuid "32aa5b1f-6a3a-483a-afdb-b5531f1a4806")
 	)
 	(embedded_fonts no)
-	(model "OS203012MU5QP1.stp"
+	(model "${KIPRJMOD}/../lib/3dmodels/Button_Switch_THT.3dshapes/OS203012MU5QP1.stp"
 		(offset
-			(xyz 3.99999994 -1.249999981 8.499999872)
+			(xyz 0 6.5 0)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz -90 0 0)
+			(xyz -90 -0 -180)
 		)
 	)
 )

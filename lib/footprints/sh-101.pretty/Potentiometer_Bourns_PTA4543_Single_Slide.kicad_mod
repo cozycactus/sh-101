@@ -138,9 +138,9 @@
 		(members "96fd95e0-c80b-4b91-a902-a5b7421e0183" "b5bc2c1c-ad59-42aa-8790-f07f50426c91")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/3d/PTA4543-2210CIB104.stp"
+	(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA4543-2210CIB104.stp"
 		(offset
-			(xyz 29.2 -1.7 0)
+			(xyz 29.3 -1.7 0)
 		)
 		(scale
 			(xyz 1 1 1)

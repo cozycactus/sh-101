@@ -442,20 +442,9 @@
 		(uuid "f980ae38-a13e-43e8-9605-f9e9bb1e649f")
 	)
 	(embedded_fonts no)
-	(model "${KICAD9_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTA3043_Single_Slide.step"
+	(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP"
 		(offset
-			(xyz 0 0 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
-	)
-	(model "${KIPRJMOD}/3d/PTA3043-2010CIB104.STEP"
-		(offset
-			(xyz 22 -1.7 0)
+			(xyz 21.8 -1.7 0)
 		)
 		(scale
 			(xyz 1 1 1)

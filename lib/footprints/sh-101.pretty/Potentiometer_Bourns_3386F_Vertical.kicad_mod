@@ -181,15 +181,15 @@
 		(uuid "84ec6d97-09d7-4359-9c53-1fe9912c0e9b")
 	)
 	(embedded_fonts no)
-	(model "${KICAD9_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_3386F_Vertical.step"
+	(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/3386F-1-103.STEP"
 		(offset
-			(xyz 0 0 0)
+			(xyz 2.7 2.5 0)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz 0 0 0)
+			(xyz -90 -0 -90)
 		)
 	)
 )

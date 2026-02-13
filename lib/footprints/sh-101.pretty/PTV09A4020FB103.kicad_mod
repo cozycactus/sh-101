@@ -297,9 +297,9 @@
 		(uuid "76a09fb5-92d8-4313-bc68-aa5226d64867")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/3d/PTV09A-4225F-B104--3DModel-STEP-1.STEP"
+	(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTV09A-4225F-B104--3DModel-STEP-1.STEP"
 		(offset
-			(xyz 0 1.42 0.13)
+			(xyz 0 1.5 0)
 		)
 		(scale
 			(xyz 1 1 1)

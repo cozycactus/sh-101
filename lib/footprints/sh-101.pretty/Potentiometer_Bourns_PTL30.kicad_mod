@@ -127,9 +127,9 @@
 		(uuid "6382d57a-c2a2-4a25-bc57-f7a58251f1e4")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/3d/PTL30-15O0-105A2.STEP"
+	(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTL30-15O0-105A2.STEP"
 		(offset
-			(xyz 20 -1.25 0)
+			(xyz 20 -1.3 0)
 		)
 		(scale
 			(xyz 1 1 1)
