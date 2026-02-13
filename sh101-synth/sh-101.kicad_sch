@@ -2547,7 +2547,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "R_*"
+			(property "ki_fp_filters" "R_* RV_*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -2559,7 +2559,7 @@
 			(symbol "Thermistor_0_1"
 				(polyline
 					(pts
-						(xy -1.905 3.175) (xy -1.905 1.905) (xy 1.905 -1.905) (xy 1.905 -3.175) (xy 1.905 -3.175)
+						(xy -1.905 3.175) (xy -1.905 1.905) (xy 1.905 -1.905) (xy 1.905 -3.175)
 					)
 					(stroke
 						(width 0.254)
@@ -2569,19 +2569,19 @@
 						(type none)
 					)
 				)
+			)
+			(symbol "Thermistor_1_1"
 				(rectangle
 					(start -1.016 2.54)
 					(end 1.016 -2.54)
 					(stroke
-						(width 0.2032)
-						(type default)
+						(width 0.254)
+						(type solid)
 					)
 					(fill
 						(type none)
 					)
 				)
-			)
-			(symbol "Thermistor_1_1"
 				(pin passive line
 					(at 0 5.08 270)
 					(length 2.54)
