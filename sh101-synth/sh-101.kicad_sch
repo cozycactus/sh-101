@@ -11312,6 +11312,12 @@
 		(uuid "a9beb200-1885-4096-9c8b-6a523562d4b4")
 	)
 	(junction
+		(at 124.46 321.31)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ae0d9c5e-5d72-4932-a905-3688834df943")
+	)
+	(junction
 		(at 551.18 400.05)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -18741,6 +18747,16 @@
 	)
 	(wire
 		(pts
+			(xy 124.46 320.04) (xy 124.46 321.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9f7cb211-0c0e-4e1f-ade4-3bd7e3929101")
+	)
+	(wire
+		(pts
 			(xy 482.6 393.7) (xy 482.6 401.32)
 		)
 		(stroke
@@ -20098,6 +20114,16 @@
 			(type default)
 		)
 		(uuid "bd33a387-dbce-44d2-af0d-99faae2cf795")
+	)
+	(wire
+		(pts
+			(xy 115.57 320.04) (xy 124.46 320.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd7451f3-5ccb-4215-b401-2ef8d72d1011")
 	)
 	(wire
 		(pts
@@ -59349,6 +59375,71 @@
 			(project "sh-101"
 				(path "/140495af-cc85-4d96-830c-24198e5d013d"
 					(reference "D6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Conn_01x01_Pin")
+		(at 110.49 320.04 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "191dd070-332e-43b6-a01b-897cf2e7769b")
+		(property "Reference" "J19"
+			(at 111.125 314.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x01_Pin"
+			(at 111.125 317.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Wire:SolderWire-0.75sqmm_1x01_D1.25mm_OD2.3mm"
+			(at 110.49 320.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 110.49 320.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated"
+			(at 110.49 320.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3b731746-8903-472a-8030-dde34702efd6")
+		)
+		(instances
+			(project "sh-101"
+				(path "/140495af-cc85-4d96-830c-24198e5d013d"
+					(reference "J19")
 					(unit 1)
 				)
 			)

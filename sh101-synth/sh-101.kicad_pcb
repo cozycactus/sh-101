@@ -12938,7 +12938,7 @@
 			(net 250 "Net-(R4-Pad2)")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "bc4692b0-7d13-4691-a42b-1fff4d7ff38c")
+			(uuid "ed730503-961e-4be7-89fe-36c1a9f899b4")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 180)
@@ -12960,7 +12960,7 @@
 			(net 6 "GNDPWR")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "044796c3-7378-469f-96ce-8225a1f6e8e1")
+			(uuid "0628ea4a-aded-4c96-bec4-7fa966be88c0")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 180)
@@ -12982,7 +12982,7 @@
 			(net 6 "GNDPWR")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "24f1185a-f105-4126-91be-7b336343bbfc")
+			(uuid "d1395c22-91a9-4b0d-bfc0-05250e9de06d")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/3386p-1-503lf.stp"
@@ -14388,7 +14388,7 @@
 				)
 			)
 		)
-		(path "/efb4eb8d-befb-40bf-939f-1393f5420d69")
+		(path "/c98cd005-0dd2-4f73-83cd-9b49daab46c1")
 		(sheetname "/")
 		(sheetfile "sh-101.kicad_sch")
 		(attr through_hole)
@@ -34031,7 +34031,7 @@
 			(net 153 "Net-(R62-Pad1)")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "93aea88a-8411-44e9-ba53-d00db154368a")
+			(uuid "0cc93665-f58c-48ea-a0da-a9158727c0ce")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 90)
@@ -34053,7 +34053,7 @@
 			(net 153 "Net-(R62-Pad1)")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "d74abaa4-aa20-419d-9a0f-72cdfb6c52d0")
+			(uuid "7e757591-7db2-481f-9f84-a64f08895b78")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 90)
@@ -34075,7 +34075,7 @@
 			(net 59 "-5V")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "532ecadc-83df-4fba-a848-0f0cea5bec33")
+			(uuid "0c098011-b45d-49d3-a249-7577df0ad54a")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/3386p-1-503lf.stp"
@@ -67486,7 +67486,7 @@
 			(net 6 "GNDPWR")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "9719c127-13dc-4ecb-8469-b9520e0d9d40")
+			(uuid "1be34e70-1391-48f7-9b64-b46b050b604f")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 90)
@@ -67508,7 +67508,7 @@
 			(net 93 "Net-(R108-Pad2)")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "cc535b2e-9342-406f-957f-6c433448b49b")
+			(uuid "cc2a573d-5b64-4042-86d3-18861e5a40b9")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 90)
@@ -67530,7 +67530,7 @@
 			(net 59 "-5V")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "408117a0-3196-41a2-92a0-a6c435b4e61f")
+			(uuid "0c805a20-bbf8-42cd-bd6f-5f58b99c0c7e")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/3386p-1-503lf.stp"
@@ -69730,7 +69730,7 @@
 			(net 154 "Net-(R70-Pad2)")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "928d1759-16af-47ad-b479-b2785f4ba9d0")
+			(uuid "78398bf6-c8a0-4eaa-85ad-6458f8a4692b")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 90)
@@ -69752,7 +69752,7 @@
 			(net 253 "Net-(RV3-Pad2)")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "b8b3b8b1-6131-4581-abb0-346e2cda6a9b")
+			(uuid "6bd751fb-f735-4892-be39-e2cddcc9248f")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 90)
@@ -69774,7 +69774,7 @@
 			(net 253 "Net-(RV3-Pad2)")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "1a8d87d9-55b3-47dc-9a27-d1da605d6e47")
+			(uuid "e3a58b88-c1bc-42c0-803a-1d73f06ddcee")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/3386p-1-503lf.stp"
@@ -71798,7 +71798,7 @@
 			(net 115 "Net-(R99-Pad2)")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "fab6c1f6-294e-4dd7-b8be-4e442d76c0c9")
+			(uuid "73dd04ef-0369-4df3-b8c8-30933e6cacc7")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 90)
@@ -71820,7 +71820,7 @@
 			(net 112 "Net-(U11B--)")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "3a979b6a-c64f-4aad-9f11-8d9bdfd99232")
+			(uuid "e471265a-626d-4ccc-885d-39beaf361f08")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 90)
@@ -71842,7 +71842,7 @@
 			(net 112 "Net-(U11B--)")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "d3ed75f1-8106-4309-8dc8-0eefce0caec0")
+			(uuid "79ede702-7a71-4a95-942e-bd76916cfb0c")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/3386p-1-503lf.stp"
@@ -72020,6 +72020,121 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD9_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Connector_Wire:SolderWire-0.75sqmm_1x01_D1.25mm_OD2.3mm"
+		(layer "F.Cu")
+		(uuid "af5845af-3020-4548-ad30-d5d31f53c083")
+		(at 32 225.5)
+		(descr "Soldered wire connection, for a single 0.75 mm² wire, basic insulation, conductor diameter 1.25mm, outer diameter 2.3mm, size source Multi-Contact FLEXI-E 0.75 (https://www.staubli.com/content/dam/ecs/catalogs-brochures/TM/CAB-Main-11014119-en.pdf#page=9), bend radius 3 times outer diameter, generated with kicad-footprint-generator")
+		(tags "connector wire 0.75sqmm")
+		(property "Reference" "J19"
+			(at 0 -2.5 0)
+			(layer "F.SilkS")
+			(uuid "95e74fab-1200-4c58-bec0-b9d1a5047c92")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Conn_01x01_Pin"
+			(at 0 2.5 0)
+			(layer "F.Fab")
+			(uuid "6d87c440-3558-495c-9a53-c77b485cf713")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b8e5a681-d878-40e8-a9ba-1d9b17904700")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f6ab5a19-6bef-4622-88a6-458a1cd87189")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
+		(path "/191dd070-332e-43b6-a01b-897cf2e7769b")
+		(sheetname "/")
+		(sheetfile "sh-101.kicad_sch")
+		(attr exclude_from_pos_files)
+		(fp_rect
+			(start -1.9 -1.8)
+			(end 1.9 1.8)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "8594ed03-20f6-4288-ad09-ad1e5096eb3e")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1.15 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "04fd8072-7592-4342-8e3a-e0f48ad2ab7a")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "0a42846a-0a31-4a03-9805-4b806681ac66")
+			(effects
+				(font
+					(size 0.57 0.57)
+					(thickness 0.09)
+				)
+			)
+		)
+		(pad "1" thru_hole roundrect
+			(at 0 0)
+			(size 2.6 2.6)
+			(drill 1.6)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(roundrect_rratio 0.096154)
+			(net 6 "GNDPWR")
+			(pinfunction "Pin_1")
+			(pintype "passive")
+			(uuid "f5a9c95a-ff21-43fa-a698-c1e2b3f9217b")
+		)
+		(embedded_fonts no)
+		(model "${KICAD9_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-0.75sqmm_1x01_D1.25mm_OD2.3mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -82236,7 +82351,7 @@
 			(net 91 "Net-(J4-Pin_4)")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "c5da114b-ee82-4473-8738-d83bc4212d5c")
+			(uuid "3f72b9aa-a744-4c04-9f6d-4221b95e3705")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 90)
@@ -82258,7 +82373,7 @@
 			(net 53 "Net-(J2-Pin_6)")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "272f6605-2b50-48c0-b098-b8409ea2bb20")
+			(uuid "ecf61c6c-1acf-4b4b-bf98-352f6d0d4c2a")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 90)
@@ -82280,7 +82395,7 @@
 			(net 254 "unconnected-(RV8-Pad3)")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "70e0ede6-1e65-4fad-b74b-722ca54fb673")
+			(uuid "16fefd88-b875-40b6-babf-03aea66b3804")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/3386p-1-503lf.stp"
@@ -98386,7 +98501,7 @@
 			(net 6 "GNDPWR")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "581de012-59a0-4f97-b23a-1f9c5371fed9")
+			(uuid "0b0b09b2-5a1c-4ded-94e5-06c7fd298bec")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 90)
@@ -98408,7 +98523,7 @@
 			(net 6 "GNDPWR")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "a9543685-6114-4829-a9da-9e8275ccb7ce")
+			(uuid "91653eb9-0fd3-4eb3-84c2-8bc20b1d06ea")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 90)
@@ -98430,7 +98545,7 @@
 			(net 97 "Net-(R106-Pad1)")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "6ac4a0a7-8c9b-4a61-b90a-7ef5c2322f0f")
+			(uuid "6888e627-1e97-4a3c-bbf0-29bd7a1c15dd")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/3386p-1-503lf.stp"
@@ -99210,7 +99325,7 @@
 			(net 66 "Net-(R94-Pad2)")
 			(pinfunction "1")
 			(pintype "passive")
-			(uuid "f4c2a761-2923-48c0-b1bf-1873bf7d8fe7")
+			(uuid "d8eec2a5-37ba-4a70-9cdf-6d7f023590e3")
 		)
 		(pad "2" thru_hole circle
 			(at -5.08 2.54 90)
@@ -99232,7 +99347,7 @@
 			(net 6 "GNDPWR")
 			(pinfunction "2")
 			(pintype "passive")
-			(uuid "5842a8ab-8d5d-4f96-a30e-ff616c3675a8")
+			(uuid "48babce5-a303-459e-9ac8-e7f978fb7ece")
 		)
 		(pad "3" thru_hole circle
 			(at -2.54 5.08 90)
@@ -99254,7 +99369,7 @@
 			(net 6 "GNDPWR")
 			(pinfunction "3")
 			(pintype "passive")
-			(uuid "09086679-85d8-453f-91b2-1995ebf67ea9")
+			(uuid "17a62329-2c90-4ceb-9bfe-1b4362e7e719")
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/3386p-1-503lf.stp"
