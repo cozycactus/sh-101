@@ -55197,7 +55197,7 @@
 		)
 		(uuid "095d74ce-53b1-44b7-93bc-3664a7fdf790")
 	)
-	(label "+18V MAXIMUM"
+	(label "+20V"
 		(at 105.41 358.14 0)
 		(effects
 			(font
@@ -55393,7 +55393,7 @@
 		)
 		(uuid "cd18f81f-800f-405f-889e-b221fd817edd")
 	)
-	(label "-18V MAXIMUM"
+	(label "-9V"
 		(at 127 449.58 0)
 		(effects
 			(font
