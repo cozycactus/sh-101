@@ -496015,6 +496015,44 @@
 	(dimension
 		(type orthogonal)
 		(layer "Dwgs.User")
+		(uuid "12eb1fed-7ec1-43fd-a715-86524ba32554")
+		(pts
+			(xy 121.1 180.6) (xy 135.7 247.6)
+		)
+		(height -9.6)
+		(orientation 1)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "67"
+			(at 110.35 214.1 90)
+			(layer "Dwgs.User")
+			(uuid "12eb1fed-7ec1-43fd-a715-86524ba32554")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
 		(uuid "20f466d5-82e7-49de-9811-e0e4b438d49b")
 		(pts
 			(xy 469.3 163.7) (xy 424.7 181.2)
@@ -496547,6 +496585,44 @@
 	(dimension
 		(type orthogonal)
 		(layer "Dwgs.User")
+		(uuid "8059cfbc-38b3-447a-a03d-bacdd96f1f2d")
+		(pts
+			(xy 56.5 178) (xy 121.1 180.6)
+		)
+		(height -6.5)
+		(orientation 1)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "2.6"
+			(at 48.85 179.3 90)
+			(layer "Dwgs.User")
+			(uuid "8059cfbc-38b3-447a-a03d-bacdd96f1f2d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
 		(uuid "86975782-0a82-4ae5-9612-f2cd0f9c5d5b")
 		(pts
 			(xy 121.1 180.6) (xy 271.4 180.5)
@@ -496927,6 +497003,44 @@
 	(dimension
 		(type orthogonal)
 		(layer "Dwgs.User")
+		(uuid "cf8265a4-fd02-4826-b3a6-f9edbf10a218")
+		(pts
+			(xy 135.7 247.6) (xy 121.1 180.6)
+		)
+		(height -101.1)
+		(orientation 0)
+		(format
+			(prefix "")
+			(suffix "")
+			(units 3)
+			(units_format 0)
+			(precision 4)
+			(suppress_zeroes yes)
+		)
+		(style
+			(thickness 0.1)
+			(arrow_length 1.27)
+			(text_position_mode 0)
+			(arrow_direction outward)
+			(extension_height 0.58642)
+			(extension_offset 0.5)
+			(keep_text_aligned yes)
+		)
+		(gr_text "14.6"
+			(at 128.4 145.35 0)
+			(layer "Dwgs.User")
+			(uuid "cf8265a4-fd02-4826-b3a6-f9edbf10a218")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+	)
+	(dimension
+		(type orthogonal)
+		(layer "Dwgs.User")
 		(uuid "d28e17f1-cdec-47dd-80ea-94fab9fa16f6")
 		(pts
 			(xy 93.02 178.6) (xy 56.5 178)
@@ -497030,82 +497144,6 @@
 			(at 51.85 178.3 90)
 			(layer "Dwgs.User")
 			(uuid "f756536f-adae-4ebf-a17f-518e24add220")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-	)
-	(dimension
-		(type orthogonal)
-		(layer "Dwgs.User")
-		(uuid "feacaae0-f8cf-430a-816f-659dc47cb03e")
-		(pts
-			(xy 42.8 226.8) (xy 135.8 247.6)
-		)
-		(height 51.2)
-		(orientation 0)
-		(format
-			(prefix "")
-			(suffix "")
-			(units 3)
-			(units_format 0)
-			(precision 4)
-			(suppress_zeroes yes)
-		)
-		(style
-			(thickness 0.1)
-			(arrow_length 1.27)
-			(text_position_mode 0)
-			(arrow_direction outward)
-			(extension_height 0.58642)
-			(extension_offset 0.5)
-			(keep_text_aligned yes)
-		)
-		(gr_text "93"
-			(at 89.3 276.85 0)
-			(layer "Dwgs.User")
-			(uuid "feacaae0-f8cf-430a-816f-659dc47cb03e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-	)
-	(dimension
-		(type orthogonal)
-		(layer "Dwgs.User")
-		(uuid "ff211d53-6055-4e97-bf4f-445790361051")
-		(pts
-			(xy 135.7 247.6) (xy 271.3 180.5)
-		)
-		(height 35.4)
-		(orientation 0)
-		(format
-			(prefix "")
-			(suffix "")
-			(units 3)
-			(units_format 0)
-			(precision 4)
-			(suppress_zeroes yes)
-		)
-		(style
-			(thickness 0.1)
-			(arrow_length 1.27)
-			(text_position_mode 0)
-			(arrow_direction outward)
-			(extension_height 0.58642)
-			(extension_offset 0.5)
-			(keep_text_aligned yes)
-		)
-		(gr_text "135.6"
-			(at 203.5 281.85 0)
-			(layer "Dwgs.User")
-			(uuid "ff211d53-6055-4e97-bf4f-445790361051")
 			(effects
 				(font
 					(size 1 1)

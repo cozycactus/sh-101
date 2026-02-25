@@ -4728,284 +4728,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "sh-101:B3F-4050"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "S"
-				(at -2.54 2.54 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left bottom)
-				)
-			)
-			(property "Value" "B3F-4050"
-				(at -2.54 -2.54 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left top)
-				)
-			)
-			(property "Footprint" "B3F-4050:SW_B3F-4050"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "DigiKey_Part_Number" "SW413-ND"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "MF" "Omron Electronics"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "Mouser-Purchase-URL" "https://snapeda.com/shop?store=Mouser&id=256901"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "Description_1" "Switch, Tactile, STD, Projected Plunger, 130G, General Purp, w/o Ground Terminal | Omron Electronic Components B3F-4050"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "Package" "None"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "SnapEDA_Link" "https://www.snapeda.com/parts/B3F-4050/Omron/view-part/?ref=snap"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "MP" "B3F-4050"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "DigiKey-Purchase-URL" "https://snapeda.com/shop?store=DigiKey&id=256901"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "Digi-Key_Part_Number" "SW414-ND"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(property "Check_prices" "https://www.snapeda.com/parts/B3F-4050/Omron/view-part/?ref=eda"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-					(hide yes)
-				)
-			)
-			(symbol "B3F-4050_0_0"
-				(polyline
-					(pts
-						(xy -2.54 0) (xy -5.08 0)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.54 0) (xy 2.794 2.1336)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 2.54 0)
-					(radius 0.3302)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 5.08 0) (xy 2.921 0)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -7.62 0 0)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -7.62 0 0)
-					(length 2.54)
-					(hide yes)
-					(name "~"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 0 180)
-					(length 2.54)
-					(name "~"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 0 180)
-					(length 2.54)
-					(hide yes)
-					(name "~"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "sh-101:Conn_01x08_SW_BOARD"
 			(pin_names
 				(offset 1.016)
@@ -6705,12 +6427,6 @@
 		(uuid "0c45eca0-c5b7-4746-ae87-30fa64dab125")
 	)
 	(junction
-		(at 316.23 336.55)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0d4e11f4-94e4-4fa6-bcd9-adc1780d2e79")
-	)
-	(junction
 		(at 414.02 273.05)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6727,6 +6443,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "24d0136e-187a-4f15-8e00-4e1bb2d775fb")
+	)
+	(junction
+		(at 316.23 336.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "270dabef-c0bd-4384-a572-55a4dbd0a799")
 	)
 	(junction
 		(at 363.22 290.83)
@@ -6759,6 +6481,12 @@
 		(uuid "3b8c672b-2e26-420b-802b-03fb3c0a732a")
 	)
 	(junction
+		(at 327.66 336.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3ebb2ba2-074e-4ab9-ab55-fdc2f85d9d6c")
+	)
+	(junction
 		(at 307.34 281.94)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6769,12 +6497,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "41328ce8-73ec-4a25-8637-50b00c5156da")
-	)
-	(junction
-		(at 321.31 336.55)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "429a20c2-5d13-4d6f-9a2c-99dcce82efb0")
 	)
 	(junction
 		(at 105.41 260.35)
@@ -6885,12 +6607,6 @@
 		(uuid "6df989c2-2c34-47c5-9a15-6a292c3f05af")
 	)
 	(junction
-		(at 340.36 336.55)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "72cf1583-1cbb-4832-acb0-1f4678475caf")
-	)
-	(junction
 		(at 490.22 281.94)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6915,6 +6631,12 @@
 		(uuid "84f85b03-4857-41c7-9c1e-d1ce139d4a27")
 	)
 	(junction
+		(at 322.58 336.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "85cc6c23-a409-4c09-ada5-9e01688ef94a")
+	)
+	(junction
 		(at 326.39 271.78)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6925,6 +6647,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "91600293-24aa-456d-a7ad-626489a74b55")
+	)
+	(junction
+		(at 340.36 336.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "939f2773-6a50-4bdc-80b8-2c650c41a18a")
 	)
 	(junction
 		(at 396.24 339.09)
@@ -6957,12 +6685,6 @@
 		(uuid "b8254c7a-e060-4f04-9751-5cbc46c8bf95")
 	)
 	(junction
-		(at 335.28 336.55)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bc21742b-d09f-4bac-bee7-b932dda7b8ba")
-	)
-	(junction
 		(at 455.93 267.97)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6987,16 +6709,16 @@
 		(uuid "d00ae40f-0a1d-41c4-b0fe-746434b61177")
 	)
 	(junction
+		(at 335.28 336.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d0c18f76-b925-4283-90e3-21515424b58f")
+	)
+	(junction
 		(at 388.62 339.09)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "d194c33b-83d1-48a4-9dfa-f55d48b6126f")
-	)
-	(junction
-		(at 327.66 336.55)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d4f26750-4df7-4264-add4-e647227dc290")
 	)
 	(junction
 		(at 563.88 293.37)
@@ -7526,6 +7248,16 @@
 	)
 	(wire
 		(pts
+			(xy 340.36 336.55) (xy 345.44 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e374427-0fa9-4ef6-8fa0-a1402c9ea0a0")
+	)
+	(wire
+		(pts
 			(xy 180.34 313.69) (xy 180.34 314.96)
 		)
 		(stroke
@@ -7846,6 +7578,16 @@
 	)
 	(wire
 		(pts
+			(xy 340.36 336.55) (xy 340.36 339.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c7adf83-34ce-4e08-aa79-59605f3858aa")
+	)
+	(wire
+		(pts
 			(xy 665.48 269.24) (xy 665.48 276.86)
 		)
 		(stroke
@@ -7893,6 +7635,16 @@
 			(type default)
 		)
 		(uuid "2f2d68a8-d9d6-4d8d-8803-c0683025814e")
+	)
+	(wire
+		(pts
+			(xy 316.23 336.55) (xy 316.23 339.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3073b0f7-cd50-4646-a534-13f4f1364a33")
 	)
 	(wire
 		(pts
@@ -8536,6 +8288,16 @@
 	)
 	(wire
 		(pts
+			(xy 327.66 336.55) (xy 327.66 339.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5399ea5e-10e5-4293-8fb9-d31bca754ca0")
+	)
+	(wire
+		(pts
 			(xy 627.38 316.23) (xy 694.69 316.23)
 		)
 		(stroke
@@ -8553,6 +8315,16 @@
 			(type default)
 		)
 		(uuid "54886b7e-472b-4bfa-9f9b-69ab8569c8a3")
+	)
+	(wire
+		(pts
+			(xy 322.58 336.55) (xy 327.66 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "560e031f-6bbb-4b55-8a43-3e9a0125ae34")
 	)
 	(wire
 		(pts
@@ -8846,7 +8618,7 @@
 	)
 	(wire
 		(pts
-			(xy 316.23 336.55) (xy 321.31 336.55)
+			(xy 311.15 336.55) (xy 316.23 336.55)
 		)
 		(stroke
 			(width 0)
@@ -9166,16 +8938,6 @@
 	)
 	(wire
 		(pts
-			(xy 311.15 336.55) (xy 316.23 336.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "77d9c755-beb5-4b58-8872-c8070666f0a6")
-	)
-	(wire
-		(pts
 			(xy 694.69 293.37) (xy 694.69 316.23)
 		)
 		(stroke
@@ -9386,6 +9148,16 @@
 	)
 	(wire
 		(pts
+			(xy 345.44 336.55) (xy 345.44 339.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8319fea9-de16-4175-b54d-e7ba85eeef10")
+	)
+	(wire
+		(pts
 			(xy 358.14 297.18) (xy 358.14 314.96)
 		)
 		(stroke
@@ -9463,6 +9235,16 @@
 			(type default)
 		)
 		(uuid "86e5b0da-1ab6-44f1-a409-b02cf42800c0")
+	)
+	(wire
+		(pts
+			(xy 327.66 336.55) (xy 335.28 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8702557a-a0ba-47e9-b04e-d4f428d604d0")
 	)
 	(wire
 		(pts
@@ -9563,16 +9345,6 @@
 			(type default)
 		)
 		(uuid "8f2cc4db-25f2-4007-89e4-772c9d88f6ae")
-	)
-	(wire
-		(pts
-			(xy 335.28 336.55) (xy 340.36 336.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8f914251-e9db-4de4-945a-19fc8ed61fb9")
 	)
 	(wire
 		(pts
@@ -9756,16 +9528,6 @@
 	)
 	(wire
 		(pts
-			(xy 327.66 336.55) (xy 335.28 336.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9b99350d-7ce9-43a1-9c85-17a33af88841")
-	)
-	(wire
-		(pts
 			(xy 618.49 256.54) (xy 604.52 256.54)
 		)
 		(stroke
@@ -9776,7 +9538,7 @@
 	)
 	(wire
 		(pts
-			(xy 340.36 336.55) (xy 345.44 336.55)
+			(xy 335.28 336.55) (xy 340.36 336.55)
 		)
 		(stroke
 			(width 0)
@@ -10236,7 +9998,7 @@
 	)
 	(wire
 		(pts
-			(xy 321.31 336.55) (xy 327.66 336.55)
+			(xy 316.23 336.55) (xy 322.58 336.55)
 		)
 		(stroke
 			(width 0)
@@ -10653,6 +10415,16 @@
 			(type default)
 		)
 		(uuid "c484e4c1-9de4-440e-8565-651e0a3ca9d1")
+	)
+	(wire
+		(pts
+			(xy 335.28 336.55) (xy 335.28 339.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c538a573-6ed0-4b2a-a8fd-ba696870ec3d")
 	)
 	(wire
 		(pts
@@ -11673,6 +11445,16 @@
 			(type default)
 		)
 		(uuid "f6fa4720-bf52-4370-bba4-19efc2b14846")
+	)
+	(wire
+		(pts
+			(xy 322.58 336.55) (xy 322.58 339.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f75450a0-9fec-4e94-8f8a-bf6771d8bcae")
 	)
 	(wire
 		(pts
@@ -146709,6 +146491,76 @@
 		)
 	)
 	(symbol
+		(lib_id "Switch:SW_SPST")
+		(at 345.44 344.17 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "04ce00f9-69e5-40ed-bfca-5dcb3ddb7713")
+		(property "Reference" "SW14"
+			(at 342.392 341.376 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SW_SPST"
+			(at 346.71 345.4399 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+			(at 345.44 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 345.44 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Single Pole Single Throw (SPST) switch"
+			(at 345.44 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "cf29fbd5-7ff1-4690-9ed2-32558dfc7d02")
+		)
+		(pin "2"
+			(uuid "7afbbc63-7f38-4119-9643-60a5d112286a")
+		)
+		(instances
+			(project "sh-101_control_board"
+				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
+					(reference "SW14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "sh-101:SR1712F-0204-20F0A-N9-N-027")
 		(at 237.49 289.56 270)
 		(mirror x)
@@ -146990,6 +146842,76 @@
 			(project "sh-101_control_board"
 				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
 					(reference "R177")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_SPST")
+		(at 322.58 344.17 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0762ca0b-936b-4058-a9df-f0208781f4eb")
+		(property "Reference" "SW10"
+			(at 319.532 341.122 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SW_SPST"
+			(at 323.85 345.4399 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+			(at 322.58 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 322.58 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Single Pole Single Throw (SPST) switch"
+			(at 322.58 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b9d5f47b-80ed-4dde-8f94-60a8210b5298")
+		)
+		(pin "2"
+			(uuid "c8560d43-4ccc-4a9a-91fc-62b7ba400076")
+		)
+		(instances
+			(project "sh-101_control_board"
+				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
+					(reference "SW10")
 					(unit 1)
 				)
 			)
@@ -148135,183 +148057,6 @@
 		)
 	)
 	(symbol
-		(lib_id "sh-101:B3F-4050")
-		(at 327.66 344.17 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "238b23f7-8742-4880-b741-d550103a1916")
-		(property "Reference" "S11"
-			(at 328.93 342.8999 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "B3F-4050"
-			(at 328.93 345.4399 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
-			(at 327.66 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 327.66 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 327.66 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey_Part_Number" "SW413-ND"
-			(at 327.66 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MF" "Omron Electronics"
-			(at 327.66 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Mouser-Purchase-URL" "https://snapeda.com/shop?store=Mouser&id=256901"
-			(at 327.66 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Description_1" "Switch, Tactile, STD, Projected Plunger, 130G, General Purp, w/o Ground Terminal | Omron Electronic Components B3F-4050"
-			(at 327.66 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Package" "None"
-			(at 327.66 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "SnapEDA_Link" "https://www.snapeda.com/parts/B3F-4050/Omron/view-part/?ref=snap"
-			(at 327.66 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MP" "B3F-4050"
-			(at 327.66 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "DigiKey-Purchase-URL" "https://snapeda.com/shop?store=DigiKey&id=256901"
-			(at 327.66 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Digi-Key_Part_Number" "SW414-ND"
-			(at 327.66 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Check_prices" "https://www.snapeda.com/parts/B3F-4050/Omron/view-part/?ref=eda"
-			(at 327.66 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5375a8e1-ee64-4ba8-b890-16adba1c14a7")
-		)
-		(pin "2"
-			(uuid "f2a3be95-4256-462e-8585-a0ffc3972b68")
-		)
-		(pin "3"
-			(uuid "3c72d093-9b9c-4bb3-997c-c300429d7d01")
-		)
-		(pin "4"
-			(uuid "95ec8ba7-52be-4200-8c3e-c81be35b49df")
-		)
-		(instances
-			(project "sh-101_control_board"
-				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
-					(reference "S11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector_Generic:Conn_01x09")
 		(at 617.22 321.31 90)
 		(mirror x)
@@ -148867,6 +148612,76 @@
 			(project "sh-101_control_board"
 				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
 					(reference "RV21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_SPST")
+		(at 335.28 344.17 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2e8870a7-f09e-4804-8735-45b6924d9345")
+		(property "Reference" "SW12"
+			(at 332.232 341.122 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SW_SPST"
+			(at 336.55 345.4399 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+			(at 335.28 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 335.28 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Single Pole Single Throw (SPST) switch"
+			(at 335.28 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9098ce74-8bcc-47da-8423-2534a768c99f")
+		)
+		(pin "2"
+			(uuid "36e3924a-e1ee-40a4-8417-4685ff6b5ad3")
+		)
+		(instances
+			(project "sh-101_control_board"
+				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
+					(reference "SW12")
 					(unit 1)
 				)
 			)
@@ -150473,183 +150288,6 @@
 		)
 	)
 	(symbol
-		(lib_id "sh-101:B3F-4050")
-		(at 335.28 344.17 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "55870e57-7ed2-4ef7-84c9-67e4269f4d26")
-		(property "Reference" "S12"
-			(at 336.55 342.8999 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "B3F-4050"
-			(at 336.55 345.4399 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
-			(at 335.28 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 335.28 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 335.28 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey_Part_Number" "SW413-ND"
-			(at 335.28 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MF" "Omron Electronics"
-			(at 335.28 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Mouser-Purchase-URL" "https://snapeda.com/shop?store=Mouser&id=256901"
-			(at 335.28 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Description_1" "Switch, Tactile, STD, Projected Plunger, 130G, General Purp, w/o Ground Terminal | Omron Electronic Components B3F-4050"
-			(at 335.28 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Package" "None"
-			(at 335.28 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "SnapEDA_Link" "https://www.snapeda.com/parts/B3F-4050/Omron/view-part/?ref=snap"
-			(at 335.28 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MP" "B3F-4050"
-			(at 335.28 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "DigiKey-Purchase-URL" "https://snapeda.com/shop?store=DigiKey&id=256901"
-			(at 335.28 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Digi-Key_Part_Number" "SW414-ND"
-			(at 335.28 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Check_prices" "https://www.snapeda.com/parts/B3F-4050/Omron/view-part/?ref=eda"
-			(at 335.28 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7193f3fe-a218-456b-bbf3-0702d1ca3fdd")
-		)
-		(pin "2"
-			(uuid "5fba0819-bacc-45cd-bda2-7753c6f0cc89")
-		)
-		(pin "3"
-			(uuid "31523674-0c8f-4736-8f2f-c416058dd6e2")
-		)
-		(pin "4"
-			(uuid "32c769c1-b5c6-4477-868e-108d957bfd19")
-		)
-		(instances
-			(project "sh-101_control_board"
-				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
-					(reference "S12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GNDPWR")
 		(at 281.94 275.59 0)
 		(unit 1)
@@ -150937,10 +150575,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "6398af25-51b8-4a96-ace3-e56ba0e945c4")
 		(property "Reference" "SW8"
-			(at 312.42 342.8999 90)
+			(at 307.848 341.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -150949,12 +150586,13 @@
 			)
 		)
 		(property "Value" "SW_SPST"
-			(at 312.42 345.4399 90)
+			(at 308.864 347.472 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
@@ -151204,360 +150842,6 @@
 			(project "sh-101_control_board"
 				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
 					(reference "#PWR026")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "sh-101:B3F-4050")
-		(at 345.44 344.17 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "6771ffb8-9a8b-4811-8fa1-ff612d3cbf4c")
-		(property "Reference" "S14"
-			(at 346.71 342.8999 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "B3F-4050"
-			(at 346.71 345.4399 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
-			(at 345.44 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 345.44 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 345.44 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey_Part_Number" "SW413-ND"
-			(at 345.44 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MF" "Omron Electronics"
-			(at 345.44 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Mouser-Purchase-URL" "https://snapeda.com/shop?store=Mouser&id=256901"
-			(at 345.44 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Description_1" "Switch, Tactile, STD, Projected Plunger, 130G, General Purp, w/o Ground Terminal | Omron Electronic Components B3F-4050"
-			(at 345.44 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Package" "None"
-			(at 345.44 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "SnapEDA_Link" "https://www.snapeda.com/parts/B3F-4050/Omron/view-part/?ref=snap"
-			(at 345.44 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MP" "B3F-4050"
-			(at 345.44 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "DigiKey-Purchase-URL" "https://snapeda.com/shop?store=DigiKey&id=256901"
-			(at 345.44 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Digi-Key_Part_Number" "SW414-ND"
-			(at 345.44 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Check_prices" "https://www.snapeda.com/parts/B3F-4050/Omron/view-part/?ref=eda"
-			(at 345.44 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "2e7315c1-8037-4e62-abe2-310817832faa")
-		)
-		(pin "2"
-			(uuid "355877e3-ff22-475b-a83c-2504654e7cd3")
-		)
-		(pin "3"
-			(uuid "8e062ab3-740b-4393-87be-eba4ca56969c")
-		)
-		(pin "4"
-			(uuid "cccee768-38db-49e0-b74d-04f61e813710")
-		)
-		(instances
-			(project "sh-101_control_board"
-				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
-					(reference "S14")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "sh-101:B3F-4050")
-		(at 340.36 344.17 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "6814fe63-4195-49af-8291-6dfe2dc44d7c")
-		(property "Reference" "S13"
-			(at 341.63 342.8999 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "B3F-4050"
-			(at 341.63 345.4399 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
-			(at 340.36 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 340.36 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 340.36 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey_Part_Number" "SW413-ND"
-			(at 340.36 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MF" "Omron Electronics"
-			(at 340.36 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Mouser-Purchase-URL" "https://snapeda.com/shop?store=Mouser&id=256901"
-			(at 340.36 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Description_1" "Switch, Tactile, STD, Projected Plunger, 130G, General Purp, w/o Ground Terminal | Omron Electronic Components B3F-4050"
-			(at 340.36 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Package" "None"
-			(at 340.36 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "SnapEDA_Link" "https://www.snapeda.com/parts/B3F-4050/Omron/view-part/?ref=snap"
-			(at 340.36 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MP" "B3F-4050"
-			(at 340.36 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "DigiKey-Purchase-URL" "https://snapeda.com/shop?store=DigiKey&id=256901"
-			(at 340.36 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Digi-Key_Part_Number" "SW414-ND"
-			(at 340.36 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Check_prices" "https://www.snapeda.com/parts/B3F-4050/Omron/view-part/?ref=eda"
-			(at 340.36 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "6acca105-ce7e-47d5-be59-587d319513cc")
-		)
-		(pin "2"
-			(uuid "c0422049-940c-49af-b8d3-e0b3bb494b6d")
-		)
-		(pin "3"
-			(uuid "365611e8-6fc3-405d-a8ff-c87a5c510ed1")
-		)
-		(pin "4"
-			(uuid "e5b7430e-d2e3-49c4-bc96-4ce48f02614e")
-		)
-		(instances
-			(project "sh-101_control_board"
-				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
-					(reference "S13")
 					(unit 1)
 				)
 			)
@@ -151970,183 +151254,6 @@
 			(project "sh-101_control_board"
 				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
 					(reference "#PWR012")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "sh-101:B3F-4050")
-		(at 321.31 344.17 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "73c41f11-7027-4042-b559-056f96dcad44")
-		(property "Reference" "S10"
-			(at 322.58 342.8999 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "B3F-4050"
-			(at 322.58 345.4399 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
-			(at 321.31 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 321.31 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 321.31 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey_Part_Number" "SW413-ND"
-			(at 321.31 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MF" "Omron Electronics"
-			(at 321.31 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Mouser-Purchase-URL" "https://snapeda.com/shop?store=Mouser&id=256901"
-			(at 321.31 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Description_1" "Switch, Tactile, STD, Projected Plunger, 130G, General Purp, w/o Ground Terminal | Omron Electronic Components B3F-4050"
-			(at 321.31 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Package" "None"
-			(at 321.31 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "SnapEDA_Link" "https://www.snapeda.com/parts/B3F-4050/Omron/view-part/?ref=snap"
-			(at 321.31 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MP" "B3F-4050"
-			(at 321.31 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "DigiKey-Purchase-URL" "https://snapeda.com/shop?store=DigiKey&id=256901"
-			(at 321.31 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Digi-Key_Part_Number" "SW414-ND"
-			(at 321.31 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Check_prices" "https://www.snapeda.com/parts/B3F-4050/Omron/view-part/?ref=eda"
-			(at 321.31 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "96c00cce-3b20-4841-a58c-cc7bd80d063b")
-		)
-		(pin "2"
-			(uuid "56535c93-75dc-4aca-8a5d-2b25e41ab199")
-		)
-		(pin "3"
-			(uuid "3e92863a-b1cd-4b7c-bb22-053ffecf09e4")
-		)
-		(pin "4"
-			(uuid "996bd486-2390-4935-9e17-9ce425291d07")
-		)
-		(instances
-			(project "sh-101_control_board"
-				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
-					(reference "S10")
 					(unit 1)
 				)
 			)
@@ -154103,6 +153210,76 @@
 		)
 	)
 	(symbol
+		(lib_id "Switch:SW_SPST")
+		(at 327.66 344.17 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a37b2da0-4ef6-4f74-a27d-21528cf72880")
+		(property "Reference" "SW11"
+			(at 324.612 341.122 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SW_SPST"
+			(at 328.93 345.4399 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+			(at 327.66 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 327.66 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Single Pole Single Throw (SPST) switch"
+			(at 327.66 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e7df4a21-4377-4403-9190-ceb5c9accd63")
+		)
+		(pin "2"
+			(uuid "65c7ffa4-17c5-4588-ae1f-4351cf9bc30b")
+		)
+		(instances
+			(project "sh-101_control_board"
+				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
+					(reference "SW11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "sh-101:+5V")
 		(at 295.91 284.48 180)
 		(unit 1)
@@ -154960,17 +154137,16 @@
 		)
 	)
 	(symbol
-		(lib_id "sh-101:B3F-4050")
-		(at 316.23 344.17 90)
+		(lib_id "Switch:SW_SPST")
+		(at 340.36 344.17 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c32df3bb-b10a-4e7f-b6ca-ffbfae16ffb7")
-		(property "Reference" "S9"
-			(at 317.5 342.8999 90)
+		(uuid "c530b60c-a0c3-4498-99d4-0d67c7e8cbd7")
+		(property "Reference" "SW13"
+			(at 337.312 341.376 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -154978,27 +154154,18 @@
 				(justify right)
 			)
 		)
-		(property "Value" "B3F-4050"
-			(at 317.5 345.4399 90)
+		(property "Value" "SW_SPST"
+			(at 341.63 345.4399 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
 			)
 		)
 		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
-			(at 316.23 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 316.23 344.17 0)
+			(at 340.36 344.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -155006,8 +154173,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" ""
-			(at 316.23 344.17 0)
+		(property "Datasheet" "~"
+			(at 340.36 344.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -155015,122 +154182,25 @@
 				(hide yes)
 			)
 		)
-		(property "DigiKey_Part_Number" "SW413-ND"
-			(at 316.23 344.17 0)
+		(property "Description" "Single Pole Single Throw (SPST) switch"
+			(at 340.36 344.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MF" "Omron Electronics"
-			(at 316.23 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Mouser-Purchase-URL" "https://snapeda.com/shop?store=Mouser&id=256901"
-			(at 316.23 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Description_1" "Switch, Tactile, STD, Projected Plunger, 130G, General Purp, w/o Ground Terminal | Omron Electronic Components B3F-4050"
-			(at 316.23 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Package" "None"
-			(at 316.23 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "SnapEDA_Link" "https://www.snapeda.com/parts/B3F-4050/Omron/view-part/?ref=snap"
-			(at 316.23 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "MP" "B3F-4050"
-			(at 316.23 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "DigiKey-Purchase-URL" "https://snapeda.com/shop?store=DigiKey&id=256901"
-			(at 316.23 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Digi-Key_Part_Number" "SW414-ND"
-			(at 316.23 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
-				(hide yes)
-			)
-		)
-		(property "Check_prices" "https://www.snapeda.com/parts/B3F-4050/Omron/view-part/?ref=eda"
-			(at 316.23 344.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify bottom)
 				(hide yes)
 			)
 		)
 		(pin "1"
-			(uuid "02519dfb-b5b2-4843-b432-e5c8fdc32e52")
+			(uuid "8ac5dab8-12f7-4c7f-a64f-7cebf7900c7f")
 		)
 		(pin "2"
-			(uuid "2894c1fd-2273-485f-8d86-ba7f6b691ec6")
-		)
-		(pin "3"
-			(uuid "a3f2ed59-faf0-454c-89e4-bc22a6e0eb0f")
-		)
-		(pin "4"
-			(uuid "e9abf3a8-d938-4262-b55c-8d60796ea00e")
+			(uuid "d5a31f1d-93af-4cb3-96a0-43313c7e5e75")
 		)
 		(instances
 			(project "sh-101_control_board"
 				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
-					(reference "S9")
+					(reference "SW13")
 					(unit 1)
 				)
 			)
@@ -155198,6 +154268,70 @@
 			(project "sh-101_control_board"
 				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
 					(reference "#PWR06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 309.88 393.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c66123b1-30ff-418f-9aba-f639b60948eb")
+		(property "Reference" "H8"
+			(at 312.42 392.4299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 312.42 394.9699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 309.88 393.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 309.88 393.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 309.88 393.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "sh-101_control_board"
+				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
+					(reference "H8")
 					(unit 1)
 				)
 			)
@@ -155985,6 +155119,76 @@
 			(project ""
 				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
 					(reference "S6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_SPST")
+		(at 316.23 344.17 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "de3930ab-3b69-4ba2-97e0-b507777c6422")
+		(property "Reference" "SW9"
+			(at 313.944 341.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SW_SPST"
+			(at 317.5 345.4399 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+			(at 316.23 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 316.23 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Single Pole Single Throw (SPST) switch"
+			(at 316.23 344.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5d353ea5-331c-4516-afc8-c6782e307b36")
+		)
+		(pin "2"
+			(uuid "6fc672cb-1ddf-425b-9a06-590ee273e1e4")
+		)
+		(instances
+			(project "sh-101_control_board"
+				(path "/47f03fb7-9faf-4abc-9055-01713f354a2f"
+					(reference "SW9")
 					(unit 1)
 				)
 			)
