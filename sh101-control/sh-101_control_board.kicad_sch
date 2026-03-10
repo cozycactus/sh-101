@@ -3828,6 +3828,24 @@
 					(hide yes)
 				)
 			)
+			(property "Sim.Device" "NPN"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Sim.Pins" "1=E 2=C 3=B"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
 			(property "ki_keywords" "Low Noise Audio NPN Transistor"
 				(at 0 0 0)
 				(effects
@@ -146804,7 +146822,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:SR1712F020420F0AN9N027"
+		(property "Footprint" "SR1712F020420F0AN9N027"
 			(at 155.27 267.97 0)
 			(effects
 				(font
@@ -150100,6 +150118,24 @@
 				(hide yes)
 			)
 		)
+		(property "Sim.Device" "NPN"
+			(at 473.71 257.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=E 2=C 3=B"
+			(at 473.71 257.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "6f69821a-7af2-40c1-9bd8-1e9e79e41989")
 		)
@@ -150167,6 +150203,24 @@
 			)
 		)
 		(property "Description" "0.15A Ic, 50V Vce, Low Noise Audio NPN Transistor, TO-92"
+			(at 107.95 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Device" "NPN"
+			(at 107.95 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=E 2=C 3=B"
 			(at 107.95 265.43 0)
 			(effects
 				(font
@@ -152283,7 +152337,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:SR1712F020420F0AN9N027"
+		(property "Footprint" "SR1712F020420F0AN9N027"
 			(at 245.44 267.97 0)
 			(effects
 				(font
@@ -152856,6 +152910,24 @@
 			)
 		)
 		(property "Description" "0.15A Ic, 50V Vce, Low Noise Audio NPN Transistor, TO-92"
+			(at 199.39 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Device" "NPN"
+			(at 199.39 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=E 2=C 3=B"
 			(at 199.39 260.35 0)
 			(effects
 				(font
