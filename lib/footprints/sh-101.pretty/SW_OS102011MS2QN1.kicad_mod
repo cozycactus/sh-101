@@ -334,9 +334,9 @@
 		(uuid "886f9057-c6a7-4d9a-aed2-b7610ec1658a")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/3d/OS102011MS2QN1.step"
+	(model "${KIPRJMOD}/../lib/3dmodels/Button_Switch_THT.3dshapes/OS102011MS2QN1.step"
 		(offset
-			(xyz 0 0 4)
+			(xyz 0 0 4.3)
 		)
 		(scale
 			(xyz 1 1 1)

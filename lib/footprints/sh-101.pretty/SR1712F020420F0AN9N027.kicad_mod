@@ -544,20 +544,9 @@
 		(uuid "80ea694e-f38d-47be-b79b-019f62ae146d")
 	)
 	(embedded_fonts no)
-	(model "SR1712F-0204-20F0A-N9-N-027.stp"
+	(model "${KIPRJMOD}/../lib/3dmodels/SR1712F-0204-20F0A-N9-N-027.stp"
 		(offset
-			(xyz -4.999999925 10.19999966 -4.329999859)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 90)
-		)
-	)
-	(model "/Users/cozy/Downloads/LIB_SR1712F-0204-20F0A-N9-N-027/SR1712F-0204-20F0A-N9-N-027/3D/SR1712F-0204-20F0A-N9-N-027.stp"
-		(offset
-			(xyz -5 10 -4.5)
+			(xyz -5 10 -4)
 		)
 		(scale
 			(xyz 1 1 1)
