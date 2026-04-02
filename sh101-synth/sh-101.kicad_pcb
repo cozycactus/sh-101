@@ -11519,6 +11519,7 @@
 		)
 	)
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "21a53ded-b239-4c2b-ab09-c32786e2d62d")
 		(at 445.484398 242.95047 -90)
@@ -111770,6 +111771,7 @@
 		)
 	)
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "c77d6d3c-4323-407a-87d3-43f396734354")
 		(at 482.004398 243.55047 90)
