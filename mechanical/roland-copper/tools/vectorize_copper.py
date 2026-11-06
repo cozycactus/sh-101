@@ -1,7 +1,15 @@
 """Task 8 run: copper mask of the full drawing -> work/copper_geom.json (tracks + zones, board mm).
 
-Also prints counts / width histogram / runtime, checks the result against the mask and renders
-overlays to work/vec/:
+Task 8b step after the vectorisation: track ends cut apart by silk are re-joined (rc.join).  The
+vectoriser's own output is kept as work/copper_geom.prejoin.json; work/copper_geom.json is the joined
+copper, its meta gains "joins" (one dict per joint: a, b, gap, silk, angle, width, components =
+original ids, target, lateral, score), "component_map" (old id -> new id, only the ids that change)
+and "join" (constants and counts).  meta["components"] stays the per-source-component table of the
+vectoriser (original ids).
+
+Also prints counts / width histogram / runtime, checks the vectoriser's result (pre-join: the
+joints deliberately cross silk, off the copper mask) against the mask and renders overlays to
+work/vec/:
   vec_<window>.png  left: drawing mapped to board mm with zones (blue) and tracks (orange, drawn at
                     their width with round caps), centre-lines dark red, centre-line points more
                     than OFF_MM from copper magenta;
@@ -19,17 +27,20 @@ from shapely.geometry import LineString, Polygon
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from rc import join as JN  # noqa: E402
 from rc import vectorize as V  # noqa: E402
 from rc.geom import IMG_H, IMG_W, load_ref_gray  # noqa: E402
 from rc.register import REG_JSON, Warp  # noqa: E402
 from rc.segment import segment  # noqa: E402
 
 OUT = ROOT / "work" / "copper_geom.json"
+PREJOIN = ROOT / "work" / "copper_geom.prejoin.json"
 VEC = ROOT / "work" / "vec"
 WINDOWS = {"VR12-15": (200, 155, 270, 215), "S2": (105, 160, 135, 205), "IC17": (311, 185, 323, 204)}
 RES = 20.0          # overlay px per mm
 OFF_MM = 0.12       # a centre-line point farther than this from copper is "off copper" (~2 px)
 CAP_MM = 0.1        # an end cap sticking out of the copper by more than this is counted
+JN_BINS = (0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0)   # join gap histogram, mm
 
 
 def inverse_affine(warp):
@@ -124,7 +135,8 @@ def main():
     VEC.mkdir(parents=True, exist_ok=True)
     gray = load_ref_gray()
     t = time.time()
-    cu = segment(gray).copper
+    masks = segment(gray)
+    cu = masks.copper
     t_seg = time.time() - t
     warp = Warp.load(REG_JSON)
     stats = {}
@@ -196,7 +208,26 @@ def main():
                 "HOLE_FILL_MM2", "ZONE_HOLE_MIN_MM2", "ZONE_CLOSE_PX", "ZONE_MIN_MM2", "SPUR_K", "SPUR_PX",
                 "SPLIT_DW_MM", "SPLIT_MIN_MM", "SMOOTH_MM", "CHUNK_MM", "TIP_TOL_PX")},
             "components": comps}
-    V.save(c, OUT, meta)
+    V.save(c, PREJOIN, meta)
+    jstats = {}
+    t = time.time()
+    cj, joins = JN.join_silk_cuts(c, masks, warp, jstats)
+    cmap = jstats.pop("component_map")
+    gaps = np.array([j["gap"] for j in joins])
+    report["join"] = {"runtime_s": round(time.time() - t, 2), **jstats,
+                      "by_target": {k: sum(1 for j in joins if j["target"] == k) for k in ("end", "track", "zone")},
+                      "gap_hist_mm": {f"{a:.2f}-{b:.2f}": int(((gaps > a) & (gaps <= b)).sum())
+                                      for a, b in zip(JN_BINS[:-1], JN_BINS[1:])},
+                      "components_after": len({tk.component for tk in cj.tracks} | {z.component for z in cj.zones})}
+    # joint end points rounded as V.save rounds the track points, so they match the file exactly
+    joins_out = [{**j, "a": [round(v, 5) for v in j["a"]], "b": [round(v, 5) for v in j["b"]]} for j in joins]
+    jmeta = {**meta, "joins": joins_out, "component_map": {str(k): v for k, v in sorted(cmap.items())},
+             "join": {"source": "rc.join.join_silk_cuts on the vectoriser output (copper_geom.prejoin.json)",
+                      "constants": {k: getattr(JN, k) for k in (
+                          "GAP_MAX_MM", "ANGLE_MIN_DEG", "SILK_MIN", "DW_MAX_MM", "TAN_NEAR_MM", "TAN_FAR_MM",
+                          "SIDE_MIN_LEN_MM", "SILK_RIM_PX", "HOLE_PX")},
+                      "stats": report["join"]}}
+    V.save(cj, OUT, jmeta)
     (VEC / "summary.json").write_text(json.dumps(report, indent=1))
     print(json.dumps({k: v for k, v in report.items() if k != "zone_components"}, indent=1))
 

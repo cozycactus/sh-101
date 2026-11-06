@@ -1,0 +1,199 @@
+"""Task 8b: track ends cut apart by silkscreen on the drawing are re-joined (rc.join)."""
+import pathlib
+import sys
+
+import cv2
+import numpy as np
+import pytest
+from shapely.geometry import Point, Polygon
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from rc.geom import K  # noqa: E402
+from rc.join import component_map, join_silk_cuts, match  # noqa: E402
+from rc.register import Warp  # noqa: E402
+from rc.segment import Masks  # noqa: E402
+from rc.vectorize import vectorize  # noqa: E402
+
+
+def mm(v):
+    return int(round(v / K))
+
+
+SRC = np.array([[0.0, 0.0], [1000.0, 0.0], [0.0, 1000.0], [1000.0, 1000.0]])
+ident = Warp(SRC, SRC * K, np.zeros(4), model="affine")     # drawing pixels -> mm at the scale K
+
+
+def canvas(w=30, h=20):
+    return np.zeros((mm(h), mm(w)), bool)
+
+
+def rect(c, x0, x1, y0, y1):
+    c[mm(y0):mm(y1), mm(x0):mm(x1)] = True
+
+
+def hbar(c, x0, x1, y, w):
+    c[mm(y - w / 2):mm(y - w / 2) + mm(w), mm(x0):mm(x1)] = True
+
+
+def vbar(c, x, y0, y1, w):
+    c[mm(y0):mm(y1), mm(x - w / 2):mm(x - w / 2) + mm(w)] = True
+
+
+def masks(track, silk, holes=None, jumper=None):
+    """The drawing as rc.segment leaves it: silk plus its 1 px anti-aliased rim is cut out of the copper."""
+    rim = cv2.dilate(silk.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    z = np.zeros_like(track)
+    return Masks(track & ~rim, silk, z if holes is None else holes, z if jumper is None else jumper)
+
+
+def run(m):
+    cu = vectorize(m.copper, ident)
+    out, joins = join_silk_cuts(cu, m, ident)
+    return cu, out, joins
+
+
+def comp_at(c, x, y, tol=0.6):
+    """Component of the track whose centre-line passes within tol mm of (x, y)."""
+    from shapely.geometry import LineString
+    p = Point(x, y)
+    ids = {t.component for t in c.tracks if len(t.pts) > 1 and LineString(t.pts).distance(p) < tol}
+    assert len(ids) == 1, ids
+    return ids.pop()
+
+
+def test_cut_pair_is_joined():
+    tr, sk = canvas(), canvas()
+    hbar(tr, 5, 25, 10, 0.8)
+    rect(sk, 14.7, 15.3, 8, 12)              # a black stroke across the track
+    cu, out, joins = run(masks(tr, sk))
+    assert len({t.component for t in cu.tracks}) == 2       # cut on the drawing
+    assert len(joins) == 1
+    j = joins[0]
+    assert 0.6 < j["gap"] <= 3.0 and j["silk"] >= 0.6 and j["angle"] >= 150
+    assert j["width"] == pytest.approx(0.8, abs=0.1)
+    assert sorted(j["components"]) == sorted({t.component for t in cu.tracks})
+    assert len({t.component for t in out.tracks}) == 1      # one piece again
+    # the joint is a track from end to end, sharing both end points exactly
+    ends = {tuple(p) for t in cu.tracks for p in (t.pts[0], t.pts[-1])}
+    joint = [t for t in out.tracks if {tuple(t.pts[0]), tuple(t.pts[-1])} == {tuple(j["a"]), tuple(j["b"])}]
+    assert len(joint) == 1 and {tuple(j["a"]), tuple(j["b"])} <= ends
+    assert joint[0].width == j["width"]
+
+
+def test_parallel_neighbour_buses_not_joined():
+    # two buses 0.6 mm apart, both cut by one stroke: each bus is re-joined to itself only
+    tr, sk = canvas(), canvas()
+    hbar(tr, 3, 27, 9.0, 0.6)
+    hbar(tr, 3, 27, 10.2, 0.6)
+    rect(sk, 14.75, 15.25, 8, 11.2)
+    cu, out, joins = run(masks(tr, sk))
+    assert len({t.component for t in cu.tracks}) == 4
+    assert len(joins) == 2
+    a, b = comp_at(out, 6, 9.0), comp_at(out, 6, 10.2)
+    assert a != b and comp_at(out, 24, 9.0) == a and comp_at(out, 24, 10.2) == b
+
+
+def test_staggered_neighbour_bus_ends_facing_across_silk_not_joined():
+    # bus A ends at x=15, the neighbouring bus B starts at x=16, 1.2 mm aside; the ends face each
+    # other across a silk block, but they are on different buses (lateral offset >> half width)
+    tr, sk = canvas(), canvas()
+    hbar(tr, 3, 15, 9.0, 0.6)
+    hbar(tr, 16, 27, 10.2, 0.6)
+    rect(sk, 15.1, 15.9, 8.5, 10.7)
+    cu, out, joins = run(masks(tr, sk))
+    assert not joins
+    assert comp_at(out, 6, 9.0) != comp_at(out, 24, 10.2)
+
+
+def test_ends_without_silk_between_not_joined():
+    tr, sk = canvas(), canvas()
+    hbar(tr, 5, 14.5, 10, 0.8)
+    hbar(tr, 15.5, 25, 10, 0.8)              # 1 mm of bare paper between the ends
+    cu, out, joins = run(masks(tr, sk))
+    assert not joins and len({t.component for t in out.tracks}) == 2
+
+
+def test_jumper_dash_across_track_is_joined():
+    tr, sk = canvas(), canvas()
+    hbar(tr, 5, 25, 10, 0.6)
+    for y0, y1 in ((6.8, 8.4), (9.1, 10.9), (11.6, 13.2)):     # dashed J line across the track
+        vbar(sk, 15, y0, y1, 0.25)
+    cu, out, joins = run(masks(tr, sk, jumper=sk.copy()))
+    assert len({t.component for t in cu.tracks}) == 2
+    assert len(joins) == 1 and len({t.component for t in out.tracks}) == 1
+
+
+def test_end_joined_to_zone_edge():
+    # a label stroke cuts a track just before it enters a pour
+    tr, sk = canvas(), canvas()
+    hbar(tr, 2, 13, 10, 0.6)
+    rect(tr, 12, 22, 6, 14)
+    rect(sk, 11.4, 11.8, 8.5, 11.5)
+    cu, out, joins = run(masks(tr, sk))
+    assert len(cu.zones) == 1 and cu.zones[0].component != cu.tracks[0].component
+    assert len(joins) == 1 and joins[0]["target"] == "zone"
+    assert len({t.component for t in out.tracks} | {z.component for z in out.zones}) == 1
+    z = out.zones[0]
+    assert Polygon(z.polygon, z.holes).contains(Point(joins[0]["b"]))      # the joint ends inside the pour
+
+
+def test_end_joined_to_middle_of_a_track():
+    # T: a track cut by silk just before it meets the side of another track
+    tr, sk = canvas(), canvas()
+    vbar(tr, 15, 3, 17, 0.8)
+    hbar(tr, 3, 15, 10, 0.6)
+    rect(sk, 13.9, 14.3, 8.8, 11.2)
+    cu, out, joins = run(masks(tr, sk))
+    assert len({t.component for t in cu.tracks}) == 2
+    assert len(joins) == 1 and joins[0]["target"] == "track"
+    assert len({t.component for t in out.tracks}) == 1
+    # the target track is split at the joint's far end: the junction is an exact shared point
+    b = tuple(joins[0]["b"])
+    assert sum(b in (tuple(t.pts[0]), tuple(t.pts[-1])) for t in out.tracks) == 3
+    assert abs(b[0] - 15) < 0.15 and abs(b[1] - 10) < 0.3
+
+
+def test_pad_ends_not_joined():
+    # two pads 2.5 mm apart with tracks leaving outward and silk between: pad terminations, not a cut
+    tr, sk, ho = canvas(), canvas(), canvas()
+    for x in (13.75, 16.25):
+        cv2.circle(tr.view(np.uint8), (mm(x), mm(10)), mm(0.8), 1, -1)
+        cv2.circle(ho.view(np.uint8), (mm(x), mm(10)), mm(0.4), 1, -1)
+    hbar(tr, 4, 13.75, 10, 0.6)
+    hbar(tr, 16.25, 26, 10, 0.6)
+    tr &= ~ho
+    rect(sk, 14.6, 15.4, 8.5, 11.5)
+    cu, out, joins = run(masks(tr, sk, holes=ho))
+    assert not joins
+
+
+def test_ends_across_a_third_track_not_joined():
+    # the cut ends face each other across silk, but another track crosses the gap (at 35 deg, so it
+    # is no side target either): the joint would short it
+    tr, sk, th = canvas(), canvas(), canvas()
+    hbar(tr, 5, 14, 10, 0.6)
+    hbar(tr, 16, 25, 10, 0.6)
+    u = np.array([np.cos(np.radians(35)), np.sin(np.radians(35))])
+    a, b = np.array([15.0, 10.0]) - 4 * u, np.array([15.0, 10.0]) + 4 * u
+    cv2.line(th.view(np.uint8), (mm(a[0]), mm(a[1])), (mm(b[0]), mm(b[1])), 1, mm(0.4))
+    rect(sk, 14, 16, 9.0, 11.0)
+    sk &= ~cv2.dilate(th.view(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    m = masks(tr | th, sk)
+    cu = vectorize(m.copper, ident)
+    st = {}
+    out, joins = join_silk_cuts(cu, m, ident, st)
+    assert len({t.component for t in cu.tracks}) == 3
+    assert not joins and st["end_end_rejected"].get("crosses") == 1
+
+
+def test_match_is_global_not_greedy():
+    # greedy would take the best pair (a, b) and leave c, d unmatched
+    cands = [{"a": "a", "b": "b", "score": 10.0}, {"a": "a", "b": "c", "score": 9.0},
+             {"a": "b", "b": "d", "score": 9.0}]
+    got = match(cands)
+    assert sorted((c["a"], c["b"]) for c in got) == [("a", "c"), ("b", "d")]
+
+
+def test_component_map_merges_to_smallest_id():
+    joins = [{"components": [7, 3]}, {"components": [9, 7]}, {"components": [12, 15]}]
+    assert component_map(joins) == {7: 3, 9: 3, 15: 12}
