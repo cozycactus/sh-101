@@ -92,9 +92,12 @@ def test_resistor_zigzag_in_grey_is_not_copper(monkeypatch):
     assert segment(img).copper.sum() > 0
 
 
-def test_thin_smooth_arc_without_hole_survives():
+def test_thin_smooth_arc_without_hole_survives(monkeypatch):
+    import rc.segment as S
     img = blank(30, 12)
-    # arc of radius 9 mm, 0.6 mm wide, ~ 6.5 mm long -> ~ 4 mm2
-    cv2.ellipse(img, (mm(3), mm(6)), (mm(9), mm(9)), 0, -20, 20, 150, mm(0.6))
+    # C-shaped arc, radius 2.6 mm, 0.6 mm wide, ~ 9 mm long (~ 4 mm2); hull fill < 0.45 like the real stub
+    cv2.ellipse(img, (mm(10), mm(6)), (mm(2.6), mm(2.6)), 0, -20, 150, 150, mm(0.6))
     cop = segment(img).copper
-    assert cop.sum() * K * K > 3.0
+    assert 3.0 < cop.sum() * K * K < 5.0
+    monkeypatch.setattr(S, "ZIG_DEFECTS", 0)              # without the defect evidence the fill rule alone drops it
+    assert segment(img).copper.sum() == 0
