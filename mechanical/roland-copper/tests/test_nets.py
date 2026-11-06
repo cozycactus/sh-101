@@ -105,3 +105,62 @@ def test_zero_length_reported():
     z = Track([[1.0, 1.0]], 0.5, 9)
     cu, art, zero = drop_artefacts(Copper([z, Track([[0.0, 0.0], [5.0, 0.0]], 0.5, 1)], []), PADS)
     assert len(zero) == 1 and len(cu.tracks) == 1
+
+
+# ---------------------------------------------------------------- Task 9b: unions, contacts, connection points
+from rc.nets import assign_unions, summarize  # noqa: E402
+
+
+def contact(name, x, y, net):
+    return {"ref": "P", "num": name, "x": x, "y": y, "net": net, "w": 1.6, "h": 1.6, "shape": "circle"}
+
+
+def test_virtual_contact_gives_net():
+    cu = Copper([Track([[100.0, 50.0], [104.0, 50.0]], 0.5, 1)], [])
+    r = assign_unions(cu, PADS, contacts=[contact("42", 104.0, 50.5, "NX")])
+    assert [a["net"] for a in r["assigned"]] == ["NX"] and not r["conflicts"]
+    assert r["unions"][0]["net"] == "NX" and r["unions"][0]["kind"] == "assigned"
+
+
+def test_replaced_pad_gives_no_net_but_is_connection_point():
+    cu = Copper([Track([[100.0, 50.0], [104.0, 50.0]], 0.5, 1)], [])
+    pins = {"RV9": [[102.0, 50.0], [150.0, 50.0]]}
+    old_pad = {"ref": "RV9", "num": "1", "x": 103.0, "y": 50.6, "net": "N9", "w": 1.6, "h": 1.6}
+    r = assign_unions(cu, PADS, pins=pins, replaced_pads=[old_pad])
+    assert not r["assigned"] and [c["kind"] for c in r["conflicts"]] == ["floating"]
+    u = r["unions"][0]
+    assert u["kind"] == "floating" and u["net"] is None
+    assert [(p["ref"], p["x"], p["y"]) for p in u["connection_points"]] == [("RV9", 102.0, 50.0)]
+    assert [(p["ref"], p["num"]) for p in u["today_pads"]] == [("RV9", "1")]
+
+
+def test_jumper_unions_two_components():
+    cu = Copper([Track([[0.0, 0.0], [3.0, 0.0]], 0.5, 1), Track([[100.0, 50.0], [104.0, 50.0]], 0.5, 2)], [])
+    jumpers = [{"id": 0, "comp_a": 1, "comp_b": 2}]
+    r = assign_unions(cu, PADS, jumpers=jumpers)
+    assert sorted(a["net"] for a in r["assigned"]) == ["N1", "N1"]       # comp 2 touches no pad itself
+    assert sorted(a["component"] for a in r["assigned"]) == [1, 2]
+    assert len(r["unions"]) == 1 and r["unions"][0]["components"] == [1, 2]
+    r2 = assign_unions(cu, PADS)
+    assert len(r2["assigned"]) == 1 and len(r2["unions"]) == 2
+
+
+def test_jumper_joining_two_nets_is_multi_net():
+    cu = Copper([Track([[0.0, 0.0], [3.0, 0.0]], 0.5, 1), Track([[30.0, 0.0], [33.0, 0.0]], 0.5, 2)], [])
+    r = assign_unions(cu, PADS, jumpers=[{"id": 0, "comp_a": 1, "comp_b": 2}])
+    assert not r["assigned"] and r["conflicts"][0]["kind"] == "multi_net"
+    assert r["conflicts"][0]["components"] == [1, 2]
+
+
+def test_summary_covers_all_components():
+    cu = Copper([Track([[0.0, 0.0], [3.0, 0.0]], 0.5, 1),            # assigned
+                 Track([[100.0, 50.0], [104.0, 50.0]], 0.5, 2),       # floating
+                 Track([[0.0, 10.0], [30.0, 10.0]], 0.5, 3),          # multi (10 mm above: use pads below)
+                 Track([[40.0, 0.0], [43.0, 0.0]], 0.5, 4)], [])      # only a no-net pad
+    r = assign_unions(cu, PADS)
+    s = summarize(cu, r)
+    assert s["components"] == 4 and sum(s["component_classes"].values()) == 4
+    assert s["component_classes"]["assigned"] == 1 and s["component_classes"]["floating"] == 2
+    assert s["component_classes"]["only_no_net_pad"] == 1
+    assert s["union_classes"]["only_no_net_pad"] == 1
+    assert abs(s["assigned_share"] - s["area_assigned_mm2"] / s["area_total_mm2"]) < 1e-3
