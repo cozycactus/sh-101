@@ -1,0 +1,139 @@
+"""Value / BOM fields of the parts replaced in Task 5 (Task 5a, review fix d).
+
+usage: bom_fields.py <control.kicad_sch> <control.kicad_pcb>
+
+Text level, stdlib only; edits both files IN PLACE (run it on candidate/, never on sh101-control/).
+For every ref in FIELDS, in the schematic symbol and in the PCB footprint alike:
+  - Value = the function value (pots as today, e.g. 100kB; RV22/23/25 are the approved 1M LINEAR part,
+    so 1MB; switches by contact function);
+  - Description = a generic description (no "mounting pin");
+  - Datasheet = the approved part's datasheet (candidates.json);
+  - MPN = the approved part number (task-5-decisions.md), added after Description;
+  - the vendor fields that named the replaced part (STALE) are removed.
+The PCB footprint carries the same fields, so schematic parity stays clean.
+"""
+import pathlib
+import re
+import sys
+import uuid
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from splice import blocks_by_ref  # noqa: E402
+
+DS_PTA = "https://www.bourns.com/docs/Product-Datasheets/pta.pdf"
+DS_PTL = "https://www.bourns.com/docs/Product-Datasheets/PTL.pdf"
+DS_PTV = "https://www.bourns.com/docs/product-datasheets/PTV09.pdf"
+DS_KC = "https://www.e-switch.com/wp-content/uploads/2022/06/KC.pdf"
+DS_CK_L = "https://datasheet.lcsc.com/datasheet/pdf/adaca51e1938492bb666534a0c6bd29d.pdf?productCode=C2817536"
+SLIDE_POT = "Slide potentiometer, 20 mm travel"
+
+FIELDS = {"RV9": dict(Value="100kB", Description="Potentiometer, rotary", MPN="PTV09A-4020F-B104", Datasheet=DS_PTV)}
+for _r in (10, 11, 20):
+    FIELDS[f"RV{_r}"] = dict(Value="100kA", Description=SLIDE_POT, MPN="PTA2043-2010CIA104", Datasheet=DS_PTA)
+for _r in (12, 13, 14, 15, 16, 17, 18, 19, 21, 24):
+    FIELDS[f"RV{_r}"] = dict(Value="100kB", Description=SLIDE_POT, MPN="PTA2043-2010CIB104", Datasheet=DS_PTA)
+for _r in (22, 23, 25):
+    FIELDS[f"RV{_r}"] = dict(Value="1MB", Description=SLIDE_POT + " (built-in LED not used)",
+                             MPN="PTL20-10O0-105B2", Datasheet=DS_PTL)
+for _r in ("S2", "S3"):
+    FIELDS[_r] = dict(Value="2P4T", Description="Rotary switch, 2 poles x 4 positions used (3P4T part, pole B unused)",
+                      MPN="KC34A30.001NPS", Datasheet=DS_KC)
+for _r in ("SW4", "SW5"):
+    FIELDS[_r] = dict(Value="SP3T", Description="Slide switch, single pole three positions (both poles of a DP3T "
+                      "part wired as one SP3T)", MPN="L203011MS02Q", Datasheet=DS_CK_L)
+FIELDS["S6"] = dict(Value="SPDT", Description="Slide switch, single pole double throw", MPN="L102011MS02Q",
+                    Datasheet=DS_CK_L)
+FIELDS["S7"] = dict(Value="DP3T", Description="Slide switch, double pole three positions, middle position open",
+                    MPN="L203011MS02Q", Datasheet=DS_CK_L)
+
+# vendor fields that named the replaced parts (Alpha SR1712F on S2/S3, SnapEDA E-Switch EG2301B on S7,
+# C&K OS102011 on S6)
+STALE = ("Height", "Mouser Part Number", "Mouser Price/Stock", "Manufacturer_Name", "Manufacturer_Part_Number",
+         "DigiKey_Part_Number", "SnapEDA_Link", "MAXIMUM_PACKAGE_HEIGHT", "Package", "Check_prices", "STANDARD",
+         "PARTREV", "MF", "MP", "Description_1", "SNAPEDA_PN", "MANUFACTURER")
+NS = uuid.UUID("5a0d6c2e-1b0f-4e0a-9a4b-5ab1e1015a0b")
+
+
+def prop_re(name, ind):
+    """A property block at indent ind (multi-line, closing at the same indent)."""
+    return re.compile(r"\n" + ind + r'\(property "' + re.escape(name) + r'" "((?:[^"\\]|\\.)*)"\n'
+                      r"(?:" + ind + r"\t[^\n]*\n)*?" + ind + r"\)")
+
+
+def set_fields(block, fields, ind, key):
+    """Set / add / drop the fields of one symbol or footprint block; returns (block, changes)."""
+    changes = []
+    for name in STALE:
+        m = prop_re(name, ind).search(block)
+        if m:
+            block = block[:m.start()] + block[m.end():]
+            changes.append(f"-{name}")
+    for name in ("Value", "Description", "Datasheet"):
+        m = prop_re(name, ind).search(block)
+        if not m:
+            raise ValueError(f"{key}: no {name} property")
+        if m.group(1) != fields[name]:
+            changes.append(f"{name} {m.group(1)!r} -> {fields[name]!r}")
+            s = m.start(1)
+            block = block[:s] + fields[name] + block[m.end(1):]
+    m = prop_re("MPN", ind).search(block)
+    if m:
+        if m.group(1) != fields["MPN"]:
+            s = m.start(1)
+            block = block[:s] + fields["MPN"] + block[m.end(1):]
+            changes.append(f"MPN -> {fields['MPN']}")
+    else:
+        d = prop_re("Description", ind).search(block)
+        mpn = d.group(0).replace('(property "Description" "' + fields["Description"] + '"',
+                                 '(property "MPN" "' + fields["MPN"] + '"', 1)
+        mpn = re.sub(r'\(uuid "[^"]*"\)', f'(uuid "{uuid.uuid5(NS, key + "/MPN")}")', mpn)
+        block = block[:d.end()] + mpn + block[d.end():]
+        changes.append(f"+MPN {fields['MPN']}")
+    return block, changes
+
+
+def sym_block_spans(text):
+    out = {}
+    for m in re.finditer(r"\n\t\(symbol\n", text):
+        i = m.start()
+        j = text.find("\n\t)", i + 1) + 3
+        r = re.search(r'\n\t\t\(property "Reference" "([^"]*)"', text[i:j])
+        out[r.group(1)] = (i, j)
+    return out
+
+
+def apply(sch_text, pcb_text):
+    log = []
+    spans = sym_block_spans(sch_text)
+    for ref in sorted(FIELDS, key=lambda r: -spans[r][0]):
+        i, j = spans[ref]
+        blk, ch = set_fields(sch_text[i:j], FIELDS[ref], "\t\t", "sch/" + ref)
+        sch_text = sch_text[:i] + blk + sch_text[j:]
+        log.append(f"sch {ref}: {'; '.join(ch)}")
+    fps = blocks_by_ref(pcb_text, set(FIELDS))
+    for ref in sorted(FIELDS):
+        old = fps[ref]
+        new, ch = set_fields(old, FIELDS[ref], "\t\t", "pcb/" + ref)
+        if pcb_text.count(old) != 1:
+            raise ValueError(f"{ref}: footprint block not unique")
+        pcb_text = pcb_text.replace(old, new)
+        log.append(f"pcb {ref}: {'; '.join(ch)}")
+    return sch_text, pcb_text, log
+
+
+def main():
+    if len(sys.argv) != 3:
+        raise SystemExit(__doc__)
+    sch, pcb = map(pathlib.Path, sys.argv[1:3])
+    work = (pathlib.Path(__file__).resolve().parents[3] / "sh101-control").resolve()
+    for f in (sch, pcb):
+        if f.resolve().parent == work:
+            raise SystemExit(f"refusing to edit the working project in place: {f}")
+    s, p, log = apply(sch.read_text(), pcb.read_text())
+    sch.write_text(s)
+    pcb.write_text(p)
+    print("\n".join(log))
+
+
+if __name__ == "__main__":
+    main()

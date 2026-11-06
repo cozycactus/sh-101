@@ -8,7 +8,7 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT))
-from splice import block_uuid, blocks_by_ref, insert_after_last, remove_blocks  # noqa: E402
+from splice import block_uuid, blocks_by_ref, drop_unit_pins, insert_after_last, remove_blocks  # noqa: E402
 from rc.targets import BOM_REFS  # noqa: E402
 
 BEFORE_PCB = ROOT / "before" / "sh-101_control_board.kicad_pcb"            # before Task 5
@@ -72,6 +72,16 @@ def test_iter_blocks_one_line_item():
     from splice import iter_blocks
     t = '(kicad_pcb\n\t(paper "A2")\n\t(paper_x\n\t\t(a 1)\n\t)' + A + '\n)\n'
     assert [t[i:j] for i, j in iter_blocks(t, "paper")] == ['\n\t(paper "A2")']
+
+
+def test_drop_unit_pins():
+    """Review fix (a): the S7 footprint's units list must not name the symbol pins 1 and 5 any more."""
+    units = '\n\t\t(units\n\t\t\t(unit\n\t\t\t\t(name "A")\n\t\t\t\t(pins "3" "7" "2" "1" "4" "6" "5" "8")\n\t\t\t)\n\t\t)'
+    assert drop_unit_pins(units, ("1", "5")) == units.replace(' "1"', "").replace(' "5"', "")
+    assert drop_unit_pins(units, ("3",)) == units.replace('"3" ', "")
+    assert drop_unit_pins(units, ("MP",)) == units
+    rv = '(pins "1" "3" "2" "MP")'
+    assert drop_unit_pins(rv, ("MP",)) == '(pins "1" "3" "2")'
 
 
 def test_insert_without_existing_kind_raises():

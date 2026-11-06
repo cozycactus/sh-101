@@ -124,3 +124,13 @@ def insert_after_last(text, kind, blocks):
         if not (b.startswith("\n\t(") and b.endswith("\n\t)")):
             raise ValueError("a block must start with '\\n\\t(' and end with '\\n\\t)'")
     return text[:last] + "".join(blocks) + text[last:]
+
+
+def drop_unit_pins(text, pins):
+    """Remove the given pin numbers from every (pins "a" "b" ...) list in text (a footprint's units)."""
+    drop = set(pins)
+
+    def fix(m):
+        keep = [p for p in re.findall(r'"([^"]*)"', m.group(1)) if p not in drop]
+        return "(pins " + " ".join(f'"{p}"' for p in keep) + ")"
+    return re.sub(r"\(pins ((?:\"[^\"]*\"\s*)+)\)", fix, text)

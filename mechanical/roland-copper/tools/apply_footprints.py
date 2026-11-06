@@ -37,7 +37,7 @@ ROOT = HERE.parent
 REPO = ROOT.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
-from splice import block_uuid, blocks_by_ref, insert_after_last, remove_blocks  # noqa: E402
+from splice import block_uuid, blocks_by_ref, drop_unit_pins, insert_after_last, remove_blocks  # noqa: E402
 import s7_symbol  # noqa: E402
 from rc.axes import axis_for, kicad_rotate, place_on_axis  # noqa: E402
 from rc.deviation import best_fit  # noqa: E402
@@ -161,13 +161,12 @@ def copy_props(old_blk, new_blk, angle):
     return new_blk[:vm.end()] + keep + new_blk[vm.end():]
 
 
-def copy_units(old_blk, new_blk, drop_mp):
+def copy_units(old_blk, new_blk, drop):
+    """Copy the old block's units list into the new block, without the symbol pins in drop."""
     um = re.search(r"\n\t\t\(units\n(?:\t\t\t[^\n]*\n)*\t\t\)", old_blk)
     if not um:
         return new_blk
-    units = um.group(0)
-    if drop_mp:
-        units = units.replace('"MP" ', "").replace(' "MP"', "")
+    units = drop_unit_pins(um.group(0), drop)
     if "\n\t\t(units" in new_blk:
         raise SystemExit("new block already has units")
     sm = re.search(r'\n\t\t\(sheetfile "[^"]*"\)', new_blk)
@@ -259,7 +258,8 @@ def apply_pcb(pcb, targets, report):
         nb = nb.replace(f'(uuid "{block_uuid(nb)}")', f'(uuid "{block_uuid(ob)}")', 1)
         angle = placed[ref]["kicad_rot"]
         nb = copy_props(ob, nb, angle)
-        nb = copy_units(ob, nb, drop_mp=ref in RV_MP)
+        drop = ("MP",) if ref in RV_MP else s7_symbol.DROP_PINS if ref == "S7" else ()
+        nb = copy_units(ob, nb, drop)      # S7: pins 1 and 5 left the symbol (R16), Task 5a review fix a
         out_blocks.append(nb)
     text2 = remove_blocks(text, {block_uuid(b) for b in old_blocks.values()})
     text2 = insert_after_last(text2, "footprint", out_blocks)

@@ -1,10 +1,13 @@
 #!/bin/bash
 # usage: tools/verify.sh <proj_dir> <part1|final>
 #        tools/verify.sh --init-baseline <proj_dir>     (writes baseline/erc.json from the project's ERC set)
-# Prints ERC / DRC / FIT / COMPARE lines.
+# Prints ERC / ERC tile / DRC / FIT / COMPARE lines.
 # Exit codes: 0 = criteria met, 1 = criteria not met, 2 = could not evaluate (tool failure, missing baseline, bad args).
-# part1: ERC set == baseline/erc.json, parity=0, FIT 67/7/0.000, COMPARE split=2 merged=0 missing=['S1']
+# part1: ERC set == baseline/erc.json, tile ERC errors=0, parity=0, FIT 67/7/0.000,
+#        COMPARE split=2 merged=0 missing=['S1']
 # final: part1 + DRC errors=0 and unconnected=0
+# The SW-board tile project (Task 5a) is the sibling folder sh101-sw-1u of <proj_dir> (override: SW1U=<dir>).
+# COMPARE runs on one netlist of both projects: control J20 pin k and tile J1 pin k are one net.
 # The project is never saved: kicad-cli writes only into a temp dir.
 set -u
 INIT=0
@@ -26,6 +29,8 @@ SMC="$REPO/mechanical/service-manual-check"
 BASE="$RC/baseline/erc.json"
 SCH="$PROJ/sh-101_control_board.kicad_sch"
 PCB="$PROJ/sh-101_control_board.kicad_pcb"
+TILE_DIR=${SW1U:-$(dirname "$PROJ")/sh101-sw-1u}
+TILE_SCH="$TILE_DIR/sh101-sw-1u.kicad_sch"
 SWAPS='{"26":"J8.1","27":"J8.2","28":"J8.3","29":"J8.4","30":"J8.5","31":"J8.6","32":"J8.7","33":"J8.8"}'
 
 if [ $INIT = 0 ] && [ ! -f "$BASE" ]; then
@@ -64,6 +69,14 @@ if [ $INIT = 1 ]; then
 fi
 cmp -s "$T/erc-set.json" "$BASE" || { echo "FAIL: ERC violation set differs from $BASE"; fail=1; }
 
+# --- ERC of the 1U tile (SW board) ---
+[ -f "$TILE_SCH" ] || { echo "ERROR: tile schematic not found: $TILE_SCH" >&2; exit 2; }
+run "kicad-cli sch erc (tile)" "$T/erct.log" "$CLI" sch erc --severity-all --format json -o "$T/erct.json" "$TILE_SCH"
+need "$T/erct.json" "kicad-cli sch erc (tile)"
+run "ERC tile summary" "$T/erct.sum" python3 "$HERE/verify_summary.py" erc "$T/erct.json"
+ERCT=$(sed 's/^ERC /ERC tile /' "$T/erct.sum"); echo "$ERCT"
+echo "$ERCT" | grep -q "ERC tile errors=0 " || { echo "FAIL: tile ERC errors != 0"; fail=1; }
+
 # --- DRC ---
 run "kicad-cli pcb drc" "$T/drc.log" "$CLI" pcb drc --refill-zones --schematic-parity --all-track-errors \
   --severity-all --format json -o "$T/drc.json" "$PCB"
@@ -94,7 +107,11 @@ FIT=$(cat "$T/fit.sum"); echo "$FIT"
 mkdir -p "$T/cmp" && cp "$SMC/cmp/compare.py" "$T/cmp/" && ln -s "$SMC/scan" "$T/scan" || { echo "ERROR: cannot set up compare scratch dir" >&2; exit 2; }
 run "kicad-cli sch export netlist" "$T/net.log" "$CLI" sch export netlist --format kicadxml -o "$T/net.xml" "$SCH"
 need "$T/net.xml" "kicad-cli sch export netlist"
-run "netlist conversion" "$T/nl.log" python3 "$HERE/verify_summary.py" netlist "$T/net.xml" "$T/cmp/control.json"
+run "kicad-cli sch export netlist (tile)" "$T/nett.log" "$CLI" sch export netlist --format kicadxml -o "$T/nett.xml" "$TILE_SCH"
+need "$T/nett.xml" "kicad-cli sch export netlist (tile)"
+run "netlist conversion" "$T/nl.log" python3 "$HERE/verify_summary.py" netlist "$T/net.xml" "$T/ctl.json"
+run "netlist conversion (tile)" "$T/nlt.log" python3 "$HERE/verify_summary.py" netlist "$T/nett.xml" "$T/tile.json"
+run "netlist merge (J20 <-> tile J1)" "$T/mg.log" python3 "$HERE/verify_summary.py" merge "$T/ctl.json" "$T/tile.json" "$T/cmp/control.json"
 cd "$T/cmp" || { echo "ERROR: cannot cd $T/cmp" >&2; exit 2; }
 run "compare.py" "$T/cmp.out" python3 compare.py "$SWAPS" --swap17 .
 cd "$HERE" || exit 2
