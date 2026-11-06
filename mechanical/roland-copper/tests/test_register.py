@@ -37,11 +37,23 @@ def test_recovers_synthetic_warp():   # sinusoidal ~1.3 mm warp over 500 x 75 mm
 
 
 def test_outside_hull_uses_affine():
+    from rc.register import _affine_apply, _affine_fit
     px, mm = _synth()
     w = fit_warp(px, mm)
-    far = np.array([[-5000.0, -300.0], [20000.0, 3000.0], [5000.0, 9000.0]])
+    assert w.model == "tps" and w.smoothing < 1.0       # a real (non-degenerate) spline
+    far = np.array([[-5000.0, -300.0], [20000.0, 3000.0], [5000.0, 9000.0], [11500.0, 750.0],
+                    [-1500.0, 750.0], [11500.0, 2900.0], [-1500.0, -1500.0]])   # >= 1400 px outside
     out = w.apply(far)
     assert np.all(np.isfinite(out))
+    aff = _affine_apply(_affine_fit(px, mm), far)
+    assert np.max(np.hypot(*(out - aff).T)) < 1.0   # within 1 mm of the global affine fitted to the same pairs
+
+
+def test_degenerate_tps_is_labelled_affine():
+    rng = np.random.default_rng(3)
+    px = np.c_[rng.uniform(0, 10000, 60), rng.uniform(0, 1500, 60)]
+    mm = np.c_[0.05 * px[:, 0] + 10, 0.05 * px[:, 1] + 100] + rng.normal(0, 0.1, (60, 2))
+    assert fit_warp(px, mm).model == "affine"
 
 
 def test_outliers_dropped_and_roundtrip(tmp_path):

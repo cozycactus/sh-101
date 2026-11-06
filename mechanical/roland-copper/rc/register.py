@@ -62,13 +62,15 @@ def _predict(src, dst, M, q):
     return out
 
 
-SMOOTHINGS = (0.0, 1e-3, 1e-2, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 100.0)   # TPS, coords in 1000 px
+SMOOTHINGS = (0.0, 1e-3, 1e-2, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 100.0, 300.0, 1000.0, 1e4)   # TPS, coords in 1000 px
+TAPER_PX = 400.0   # TPS correction fades out (gaussian) with distance outside the pair hull
 TIE = 0.005                                                                 # p95 tie band, mm
 
 
 def _predict_model(model, smooth, src, dst, q):
     """model: 'affine' | 'pw' (piecewise inside hull, affine outside) | 'tps' (affine + smoothing
-    thin-plate spline of the remaining displacement; smooth everywhere, no hull seam)."""
+    thin-plate spline of the remaining displacement; continuous at the hull, and outside it the
+    correction is tapered to zero by Warp.apply so the far field is the global affine)."""
     M = _affine_fit(src, dst)
     if model == "affine":
         return _affine_apply(M, q)
@@ -102,10 +104,13 @@ def compare_models(src, dst):
 
 
 def _choose(table):
-    """Lowest LOO p95; within TIE of it prefer tps (smooth), then lower median."""
+    """Lowest LOO p95.  Within TIE of the best: prefer the simplest truthful model, affine, then
+    tps, then pw.  So a TPS whose p95 is within TIE of the affine's is reported as "affine"
+    (a heavily smoothed TPS is a degenerate affine)."""
     best = min(t["p95_mm"] for t in table)
     near = [t for t in table if t["p95_mm"] <= best + TIE]
-    near.sort(key=lambda t: (t["model"] != "tps", t["p95_mm"], t["median_mm"]))
+    order = {"affine": 0, "tps": 1, "pw": 2}
+    near.sort(key=lambda t: (order[t["model"]], t["p95_mm"], t["median_mm"]))
     return near[0]
 
 
@@ -125,6 +130,9 @@ class Warp:
             self._tri = Delaunay(self.src)
         elif model == "tps":
             from scipy.interpolate import RBFInterpolator
+            from shapely.geometry import MultiPoint
+            self._tri = Delaunay(self.src)
+            self._hull = MultiPoint(self.src.tolist()).convex_hull
             self._rbf = RBFInterpolator(self.src / 1000.0, self.dst - _affine_apply(self.affine, self.src),
                                         kernel="thin_plate_spline", smoothing=smoothing)
 
@@ -132,7 +140,13 @@ class Warp:
         q = np.atleast_2d(np.asarray(px, float))
         out = _affine_apply(self.affine, q)
         if self.model == "tps":
-            out = out + self._rbf(q / 1000.0)
+            corr = self._rbf(q / 1000.0)
+            ins = self._tri.find_simplex(q) >= 0
+            if not ins.all():
+                import shapely
+                d = shapely.distance(self._hull, shapely.points(q[~ins]))
+                corr[~ins] *= np.exp(-(d / TAPER_PX) ** 2)[:, None]    # far field -> global affine
+            out = out + corr
         elif self.model == "pw":
             ins = self._tri.find_simplex(q) >= 0
             if ins.any():
@@ -158,8 +172,9 @@ class Warp:
                 "coverage": self.coverage, "notes": getattr(self, "notes", None),
                 "pairs": [{"ref": f, "src_px": s.tolist(), "dst_mm": d.tolist(), "loo_mm": float(r)}
                           for f, s, d, r in zip(refs, self.src, self.dst, self.residuals)],
-                "dropped": [{"src_px": s.tolist(), "dst_mm": d.tolist(), "loo_mm": r}
-                            for s, d, r in self.dropped]}
+                "dropped": [{"ref": (getattr(self, "dropped_refs", None) or [None] * len(self.dropped))[k],
+                             "src_px": s.tolist(), "dst_mm": d.tolist(), "loo_mm": r}
+                            for k, (s, d, r) in enumerate(self.dropped)]}
 
     def save(self, path=REG_JSON):
         pathlib.Path(path).write_text(json.dumps(self.to_dict(), indent=1))
@@ -255,6 +270,7 @@ def build_registration(out=REG_JSON):
     w = fit_warp(src, dst)
     refmap = {tuple(np.round(a, 6)): r for a, r in zip(src, info['refs'])}
     w.refs = [refmap[tuple(np.round(a, 6))] for a in w.src]
+    w.dropped_refs = [refmap.get(tuple(np.round(a, 6))) for a, _, _ in w.dropped]
     w.coverage = coverage(w.dst, *info["x_range"])
     w.coverage["n_pairs_found"] = int(len(src))
     w.coverage["n_holes"] = info["n_holes"]
