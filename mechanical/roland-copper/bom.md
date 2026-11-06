@@ -51,8 +51,8 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | main | RV10, RV11, RV20 | 100k A | [PTA2043-2010CIA104](https://www.digikey.com/en/products/detail/bourns-inc/PTA2043-2010CIA104/3781170) | Bourns | DigiKey | 1 069 | Active (DigiKey part status) | 2.72 | 90 | +0 / −0 | 3.37 |
 | main | RV12, RV13, RV14, RV15, RV16, RV17, RV18, RV19, RV21, RV24 | 100k B | [PTA2043-2010CIB104](https://www.digikey.com/en/products/detail/bourns-inc/PTA2043-2010CIB104/3781172) | Bourns | DigiKey | 2 147 | Active (DigiKey part status) | 2.77 | 90 | +0 / −0 | 3.33 |
-| alt | RV10, RV11, RV20 | 100k A | [RA2043F-20-10EB1-A100K](https://www.mouser.com/c/?q=RA2043F-20-10EB1-A100K) | Alpha (Taiwan) | Mouser | 295 | no EOL/NRND flag (Mouser listing) | 6.80 | 90 | +0 / −0 | нет лапок (у ориг. 2) |
-| alt | RV12, RV13, RV14, RV15, RV16, RV17, RV18, RV19, RV21, RV24 | 100k B | [RA2043F-20-10EB1-B100K](https://www.mouser.com/c/?q=RA2043F-20-10EB1-B100K) | Alpha (Taiwan) | Mouser | 1 046 | no EOL/NRND flag (Mouser listing) | 6.91 | 90 | +0 / −0 | нет лапок (у ориг. 2) |
+| alt | RV10, RV11, RV20 | 100k A | RA2043F-20-10EB1-A100K ([поиск Mouser](https://www.mouser.com/c/?q=RA2043F-20-10EB1-A100K)) | Alpha (Taiwan) | Mouser | не проверено (в списке поиска: 295) | no EOL/NRND flag (Mouser listing) | 6.80 | 90 | +0 / −0 | нет лапок (у ориг. 2) |
+| alt | RV12, RV13, RV14, RV15, RV16, RV17, RV18, RV19, RV21, RV24 | 100k B | RA2043F-20-10EB1-B100K ([поиск Mouser](https://www.mouser.com/c/?q=RA2043F-20-10EB1-B100K)) | Alpha (Taiwan) | Mouser | не проверено (в списке поиска: 1 046) | no EOL/NRND flag (Mouser listing) | 6.91 | 90 | +0 / −0 | нет лапок (у ориг. 2) |
 | main | RV22, RV23, RV25 | 1M B2 (linear) | [PTL20-10O0-105B2](https://www.digikey.com/en/products/detail/bourns-inc/PTL20-10O0-105B2/4699460) | Bourns | DigiKey | 310 | Active (DigiKey part status) | 3.51 | 90 | +0 / −0 | нет лапок (у ориг. 2) |
 | alt | RV22, RV23, RV25 | 1M A | [PTL30-15O0-105A2](https://www.digikey.com/en/products/detail/bourns-inc/PTL30-15O0-105A2/7314942) | Bourns | DigiKey | 1 118 | Active (DigiKey part status) | 3.40 | 90 | +0 / −0 | нет лапок (у ориг. 2) |
 
@@ -71,11 +71,12 @@
 
 ## Галетные переключатели S2 (WAVEFORM), S3 (RANGE)
 
-Оригинал — 3P4T: 12 выводов по кольцу ⌀19,2 мм и 3 общих на ⌀13 мм, общие стоят между выводами кольца. На складе есть 3P4T с той же топологией: E-Switch KC34 (кольцо ⌀22,0, общие ⌀8,0) и C&K A304 (⌀22,2 / ⌀7,7). Число выводов совпадает (15 из 15), но кольцо больше на 2,8 мм, а общие ближе к центру на 2,5 мм. Поворот на произвольный угол почти не помогает: лучший — 6°, 2,52 мм. Сегодняшний SR1712F (10 выводов в два ряда) отличается сильнее (~5 мм).
+Оригинал — 3P4T: 12 выводов по кольцу ⌀19,2 мм и 3 общих на ⌀13 мм, общие стоят между выводами кольца. На складе есть 3P4T с той же топологией: E-Switch KC34 (кольцо ⌀22,0, общие ⌀8,0) и C&K A304 (⌀22,2 / ⌀7,7). Число выводов совпадает (15 из 15), но кольцо больше на 2,8 мм, а общие ближе к центру на 2,5 мм. Поворот на произвольный угол почти не помогает: лучший — 6°, 2,52 мм. Сегодняшний SR1712F (10 выводов в два ряда) отличается сильнее (~5 мм). Наличие KC34A30.001NPS перепроверено: на странице DigiKey 801 шт. в основной панели цены ($7,40); число 76 на той же странице относится к замене A30415RNCQ. На Mouser этот номер под заказ (~11 недель), но там есть на складе KC-34-A-9.5-01-N-P-S — тот же KC34 с валом 9,5 мм.
 
 | Ранг | Позиции | Номинал | MPN | Производитель | Дистрибьютор | Склад | Статус | откл., мм | kicad_rot | +лишн / −недост. | лапки, мм |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | main | S2, S3 | 3P4T (2 poles used) | [KC34A30.001NPS](https://www.digikey.com/en/products/detail/e-switch/KC34A30-001NPS/101800) | E-Switch | DigiKey | 801 | Active (DigiKey part status) | 2.58 | 0 | +0 / −0 | — |
+| alt | S2, S3 | 3P4T (2 poles used) | KC-34-A-9.5-01-N-P-S ([поиск Mouser](https://www.mouser.com/c/?q=KC-34-A-9.5-01-N-P-S)) | E-Switch | Mouser | не проверено (в списке поиска: 772) | no EOL/NRND flag (Mouser listing) | 2.58 | 0 | +0 / −0 | — |
 | alt | S2, S3 | 3P4T (2 poles used) | [A30405RNCQ](https://www.digikey.com/en/products/detail/c-k/A30405RNCQ/2055103) | C&K | DigiKey | 248 | Active (DigiKey part status) | 2.73 | 0 | +0 / −0 | — |
 
 ## Движковые переключатели SW4 (PULSE WIDTH), SW5 (SUB)
@@ -123,7 +124,7 @@ TI CD4013BE активен. Запасной — CD4013BEE4: тот же кри�
 | Ранг | Позиции | Номинал | MPN | Производитель | Дистрибьютор | Склад | Статус | откл., мм | kicad_rot | +лишн / −недост. | лапки, мм |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | main | U17 | CD4013 dual D-FF | [CD4013BE](https://www.digikey.com/en/products/detail/texas-instruments/CD4013BE/67245) | Texas Instruments | DigiKey | 9 886 | Active (DigiKey part status) | 0.16 | 0 | +0 / −3 | — |
-| alt | U17 | CD4013 dual D-FF | [CD4013BEE4](https://www.mouser.com/c/?q=CD4013BEE4) | Texas Instruments | Mouser | 1 890 | no EOL/NRND flag (Mouser listing) | 0.16 | 0 | +0 / −3 | — |
+| alt | U17 | CD4013 dual D-FF | CD4013BEE4 ([поиск Mouser](https://www.mouser.com/c/?q=CD4013BEE4)) | Texas Instruments | Mouser | не проверено (в списке поиска: 1 890) | no EOL/NRND flag (Mouser listing) | 0.16 | 0 | +0 / −3 | — |
 
 ## U18 — TL022
 
@@ -131,7 +132,7 @@ TL022 у TI в статусе ACTIVE (NRND только у TL022M). TL022CP на
 
 | Ранг | Позиции | Номинал | MPN | Производитель | Дистрибьютор | Склад | Статус | откл., мм | kicad_rot | +лишн / −недост. | лапки, мм |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| main | U18 | TL022 dual low-power op-amp | [TL022CP](https://www.mouser.com/c/?q=TL022CP) | Texas Instruments | Mouser | 2 391 | Active (TI product page TL022; Mouser listing no EOL/NRND flag) | 1.65 | 270 | +6 / −0 | — |
+| main | U18 | TL022 dual low-power op-amp | TL022CP ([поиск Mouser](https://www.mouser.com/c/?q=TL022CP)) | Texas Instruments | Mouser | не проверено (в списке поиска: 2 391) | Active (TI product page TL022; Mouser listing no EOL/NRND flag) | 1.65 | 270 | +6 / −0 | — |
 | alt | U18 | dual op-amp, standard pinout | [TL062CP](https://www.digikey.com/en/products/detail/texas-instruments/TL062CP/277417) | Texas Instruments | DigiKey | 1 482 | Active (DigiKey part status) | 1.65 | 270 | +6 / −0 | — |
 
 ## Диоды D35, D38, D39
@@ -149,8 +150,8 @@ TL022 у TI в статусе ACTIVE (NRND только у TL022M). TL022CP на
 
 | Ранг | Позиции | Номинал | MPN | Производитель | Дистрибьютор | Склад | Статус | откл., мм | kicad_rot | +лишн / −недост. | лапки, мм |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| main | D36, D37, D40, D41, D42, D43, D44, D45, D46 | red 2x5 mm rectangular | [WP113IDT](https://www.mouser.com/c/?q=WP113IDT) | Kingbright | Mouser | 4 998 | no EOL/NRND flag (Mouser listing) | 0.18 | 0 | +0 / −1 | — |
-| alt | D36, D37, D40, D41, D42, D43, D44, D45, D46 | red 2x5 mm rectangular | [SSL-LX2573SID](https://www.mouser.com/c/?q=SSL-LX2573SID) | Lumex | Mouser | 10 642 | no EOL/NRND flag (Mouser listing) | 0.18 | 0 | +0 / −1 | — |
+| main | D36, D37, D40, D41, D42, D43, D44, D45, D46 | red 2x5 mm rectangular | [WP113IDT](https://www.mouser.com/en/ProductDetail/Kingbright/WP113IDT?qs=58z0TXQGVSSYC9ESc8gjkQ%3D%3D) | Kingbright | Mouser | 4 998 | no EOL/NRND flag (Mouser listing) | 0.18 | 0 | +0 / −1 | — |
+| alt | D36, D37, D40, D41, D42, D43, D44, D45, D46 | red 2x5 mm rectangular | SSL-LX2573SID ([поиск Mouser](https://www.mouser.com/c/?q=SSL-LX2573SID)) | Lumex | Mouser | не проверено (в списке поиска: 10 642) | no EOL/NRND flag (Mouser listing) | 0.18 | 0 | +0 / −1 | — |
 
 ## Резисторы (33 шт.)
 
@@ -161,16 +162,16 @@ TL022 у TI в статусе ACTIVE (NRND только у TL022M). TL022CP на
 | main | R168 | 220R | [MFR-25FBF52-220R](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-220R/9138097) | Yageo | DigiKey | 16 288 | Active (DigiKey part status) | 1.94 | 270 | +0 / −0 | — |
 | alt | R168 | 220R | [MFR0W4F2200A50](https://www.lcsc.com/product-detail/C57439.html) | UNI-ROYAL | LCSC | 10 550 | no EOL/NRND flag (LCSC listing) | 1.94 | 270 | +0 / −0 | — |
 | main | R14 | 270R | [MFR-25FBF52-270R](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-270R/9138105) | Yageo | DigiKey | 6 776 | Active (DigiKey part status) | 0.00 | 0 | +1 / −0 | — |
-| alt | R14 | 270R | [CFR-25JB-52-270R](https://www.mouser.com/c/?q=CFR-25JB-52-270R) | Yageo | Mouser | 8 445 | no EOL/NRND flag (Mouser listing) | 0.00 | 0 | +1 / −0 | — |
+| alt | R14 | 270R | CFR-25JB-52-270R ([поиск Mouser](https://www.mouser.com/c/?q=CFR-25JB-52-270R)) | Yageo | Mouser | не проверено (в списке поиска: 8 445) | no EOL/NRND flag (Mouser listing) | 0.00 | 0 | +1 / −0 | — |
 | main | R172 | 1K | [MFR-25FBF52-1K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-1K/13011) | Yageo | DigiKey | 39 488 | Active (DigiKey part status) | 0.07 | 270 | +0 / −1 | — |
 | alt | R172 | 1K | [MFR0W4F1001A50](https://www.lcsc.com/product-detail/C57435.html) | UNI-ROYAL | LCSC | 650 | no EOL/NRND flag (LCSC listing) | 0.07 | 270 | +0 / −1 | — |
 | main | R197 | 3K3 | [MFR-25FBF52-3K3](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-3K3/9138148) | Yageo | DigiKey | 24 859 | Active (DigiKey part status) | — | — | 2 выв., нет отверстий | — |
 | alt | R197 | 3K3 | [MFR0W4F3301A50](https://www.lcsc.com/product-detail/C58610.html) | UNI-ROYAL | LCSC | 6 850 | no EOL/NRND flag (LCSC listing) | — | — | 2 выв., нет отверстий | — |
 | main | R190 | 18K | [MFR-25FBF52-18K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-18K/9138059) | Yageo | DigiKey | 5 490 | Active (DigiKey part status) | — | — | 2 выв., нет отверстий | — |
-| alt | R190 | 18K | [CFR-25JB-52-18K](https://www.mouser.com/c/?q=CFR-25JB-52-18K) | Yageo | Mouser | 10 520 | no EOL/NRND flag (Mouser listing) | — | — | 2 выв., нет отверстий | — |
+| alt | R190 | 18K | CFR-25JB-52-18K ([поиск Mouser](https://www.mouser.com/c/?q=CFR-25JB-52-18K)) | Yageo | Mouser | не проверено (в списке поиска: 10 520) | no EOL/NRND flag (Mouser listing) | — | — | 2 выв., нет отверстий | — |
 | main | R175, R180, R192, R195 | 33K | [MFR-25FBF52-33K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-33K/9138137) | Yageo | DigiKey | 11 315 | Active (DigiKey part status) | 0.07 | 0/270 | +1 / −1 | — |
-| alt | R175, R180, R192, R195 | 33K | [CFR-25JB-52-33K](https://www.mouser.com/c/?q=CFR-25JB-52-33K) | Yageo | Mouser | 47 899 | no EOL/NRND flag (Mouser listing) | 0.07 | 0/270 | +1 / −1 | — |
-| main | R13, R169, R170, R181, R182, R188 | 47K | [MFR-25FBF52-47K](https://www.mouser.com/c/?q=MFR-25FBF52-47K) | Yageo | Mouser | 9 016 | no EOL/NRND flag (Mouser listing) | 0.87 | 0/270 | +1 / −1 | — |
+| alt | R175, R180, R192, R195 | 33K | CFR-25JB-52-33K ([поиск Mouser](https://www.mouser.com/c/?q=CFR-25JB-52-33K)) | Yageo | Mouser | не проверено (в списке поиска: 47 899) | no EOL/NRND flag (Mouser listing) | 0.07 | 0/270 | +1 / −1 | — |
+| main | R13, R169, R170, R181, R182, R188 | 47K | MFR-25FBF52-47K ([поиск Mouser](https://www.mouser.com/c/?q=MFR-25FBF52-47K)) | Yageo | Mouser | не проверено (в списке поиска: 9 016) | no EOL/NRND flag (Mouser listing) | 0.87 | 0/270 | +1 / −1 | — |
 | alt | R13, R169, R170, R181, R182, R188 | 47K | [MFR0W4F4702A50](https://www.lcsc.com/product-detail/C58605.html) | UNI-ROYAL | LCSC | 1 050 | no EOL/NRND flag (LCSC listing) | 0.87 | 0/270 | +1 / −1 | — |
 | main | R183 | 68K | [MFR-25FBF52-68K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-68K/9138202) | Yageo | DigiKey | 9 980 | Active (DigiKey part status) | 0.00 | 0 | +1 / −0 | — |
 | alt | R183 | 68K | [MFR0W4F6802A50](https://www.lcsc.com/product-detail/C58630.html) | UNI-ROYAL | LCSC | 2 600 | no EOL/NRND flag (LCSC listing) | 0.00 | 0 | +1 / −0 | — |
@@ -188,8 +189,8 @@ TL022 у TI в статусе ACTIVE (NRND только у TL022M). TL022CP на
 | alt | R167, R179, R184 | 220K | [MFR0W4F2203A50](https://www.lcsc.com/product-detail/C58662.html) | UNI-ROYAL | LCSC | 350 | no EOL/NRND flag (LCSC listing) | 2.43 | 0/270 | +1 / −0 | — |
 | main | R187 | 680K | [MFR-25FBF52-680K](https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-680K/9138200) | Yageo | DigiKey | 8 991 | Active (DigiKey part status) | 2.42 | 270 | +0 / −0 | — |
 | alt | R187 | 680K | [MFR0W4F6803A50](https://www.lcsc.com/product-detail/C58631.html) | UNI-ROYAL | LCSC | 5 000 | no EOL/NRND flag (LCSC listing) | 2.42 | 270 | +0 / −0 | — |
-| main | R174 | 2M2 | [MFR-25FBF52-2M2](https://www.mouser.com/c/?q=MFR-25FBF52-2M2) | Yageo | Mouser | 11 230 | no EOL/NRND flag (Mouser listing) | 0.12 | 270 | +0 / −1 | — |
-| alt | R174 | 2M2 | [CFR-25JB-52-2M2](https://www.mouser.com/c/?q=CFR-25JB-52-2M2) | Yageo | Mouser | 13 389 | no EOL/NRND flag (Mouser listing) | 0.12 | 270 | +0 / −1 | — |
+| main | R174 | 2M2 | MFR-25FBF52-2M2 ([поиск Mouser](https://www.mouser.com/c/?q=MFR-25FBF52-2M2)) | Yageo | Mouser | не проверено (в списке поиска: 11 230) | no EOL/NRND flag (Mouser listing) | 0.12 | 270 | +0 / −1 | — |
+| alt | R174 | 2M2 | CFR-25JB-52-2M2 ([поиск Mouser](https://www.mouser.com/c/?q=CFR-25JB-52-2M2)) | Yageo | Mouser | не проверено (в списке поиска: 13 389) | no EOL/NRND flag (Mouser listing) | 0.12 | 270 | +0 / −1 | — |
 
 ## Конденсаторы C60, C61, C63, C64, C162
 
@@ -197,16 +198,16 @@ C60 — 10 нФ с шагом 5 мм, C162 — 10 нФ с шагом 2,5 мм (�
 
 | Ранг | Позиции | Номинал | MPN | Производитель | Дистрибьютор | Склад | Статус | откл., мм | kicad_rot | +лишн / −недост. | лапки, мм |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| main | C60 | 10n ceramic, 5 mm | [FG28X7R1H103KNT06](https://www.mouser.com/c/?q=FG28X7R1H103KNT06) | TDK | Mouser | 13 833 | no EOL/NRND flag (Mouser listing) | 0.08 | 270 | +0 / −0 | — |
-| alt | C60 | 10n ceramic, 5 mm | [K103K10X7RF5UH5](https://www.mouser.com/c/?q=K103K10X7RF5UH5) | Vishay | Mouser | 22 384 | no EOL/NRND flag (Mouser listing) | 0.08 | 270 | +0 / −0 | — |
-| main | C162 | 10n ceramic, 2.5 mm | [K103K15X7RF5TL2](https://www.mouser.com/c/?q=K103K15X7RF5TL2) | Vishay | Mouser | 64 934 | no EOL/NRND flag (Mouser listing) | 0.34 | 270 | +0 / −0 | — |
-| alt | C162 | 10n ceramic, 2.5 mm | [FG18X7R1H103KNT06](https://www.mouser.com/c/?q=FG18X7R1H103KNT06) | TDK | Mouser | 10 861 | no EOL/NRND flag (Mouser listing) | 0.34 | 270 | +0 / −0 | — |
-| main | C61 | 10u bipolar | [ECE-A1HN100U](https://www.mouser.com/c/?q=ECE-A1HN100U) | Panasonic | Mouser | 11 552 | no EOL/NRND flag (Mouser listing) | 0.00 | 0 | +1 / −0 | — |
-| alt | C61 | 10u bipolar | [ECE-A1CN100U](https://www.mouser.com/c/?q=ECE-A1CN100U) | Panasonic | Mouser | 1 586 | no EOL/NRND flag (Mouser listing) | 0.00 | 0 | +1 / −0 | — |
-| main | C63 | 2.2u 50V | [ECA-1HM2R2](https://www.mouser.com/c/?q=ECA-1HM2R2) | Panasonic | Mouser | 7 403 | no EOL/NRND flag (Mouser listing) | 0.00 | 0 | +1 / −0 | — |
-| alt | C63 | 2.2u 50V | [ESK225M050AC3AA](https://www.mouser.com/c/?q=ESK225M050AC3AA) | KEMET | Mouser | 5 627 | no EOL/NRND flag (Mouser listing) | 0.00 | 0 | +1 / −0 | — |
-| main | C64 | 1u 50V | [ESK105M050AC3AA](https://www.mouser.com/c/?q=ESK105M050AC3AA) | KEMET | Mouser | 35 513 | no EOL/NRND flag (Mouser listing) | — | — | 2 выв., нет отверстий | — |
-| alt | C64 | 1u 50V | [ESH105M050AC3AA](https://www.mouser.com/c/?q=ESH105M050AC3AA) | KEMET | Mouser | 15 076 | no EOL/NRND flag (Mouser listing) | — | — | 2 выв., нет отверстий | — |
+| main | C60 | 10n ceramic, 5 mm | FG28X7R1H103KNT06 ([поиск Mouser](https://www.mouser.com/c/?q=FG28X7R1H103KNT06)) | TDK | Mouser | не проверено (в списке поиска: 13 833) | no EOL/NRND flag (Mouser listing) | 0.08 | 270 | +0 / −0 | — |
+| alt | C60 | 10n ceramic, 5 mm | K103K10X7RF5UH5 ([поиск Mouser](https://www.mouser.com/c/?q=K103K10X7RF5UH5)) | Vishay | Mouser | не проверено (в списке поиска: 22 384) | no EOL/NRND flag (Mouser listing) | 0.08 | 270 | +0 / −0 | — |
+| main | C162 | 10n ceramic, 2.5 mm | K103K15X7RF5TL2 ([поиск Mouser](https://www.mouser.com/c/?q=K103K15X7RF5TL2)) | Vishay | Mouser | не проверено (в списке поиска: 64 934) | no EOL/NRND flag (Mouser listing) | 0.34 | 270 | +0 / −0 | — |
+| alt | C162 | 10n ceramic, 2.5 mm | FG18X7R1H103KNT06 ([поиск Mouser](https://www.mouser.com/c/?q=FG18X7R1H103KNT06)) | TDK | Mouser | не проверено (в списке поиска: 10 861) | no EOL/NRND flag (Mouser listing) | 0.34 | 270 | +0 / −0 | — |
+| main | C61 | 10u bipolar | ECE-A1HN100U ([поиск Mouser](https://www.mouser.com/c/?q=ECE-A1HN100U)) | Panasonic | Mouser | не проверено (в списке поиска: 11 552) | no EOL/NRND flag (Mouser listing) | 0.00 | 0 | +1 / −0 | — |
+| alt | C61 | 10u bipolar | ECE-A1CN100U ([поиск Mouser](https://www.mouser.com/c/?q=ECE-A1CN100U)) | Panasonic | Mouser | не проверено (в списке поиска: 1 586) | no EOL/NRND flag (Mouser listing) | 0.00 | 0 | +1 / −0 | — |
+| main | C63 | 2.2u 50V | ECA-1HM2R2 ([поиск Mouser](https://www.mouser.com/c/?q=ECA-1HM2R2)) | Panasonic | Mouser | не проверено (в списке поиска: 7 403) | no EOL/NRND flag (Mouser listing) | 0.00 | 0 | +1 / −0 | — |
+| alt | C63 | 2.2u 50V | ESK225M050AC3AA ([поиск Mouser](https://www.mouser.com/c/?q=ESK225M050AC3AA)) | KEMET | Mouser | не проверено (в списке поиска: 5 627) | no EOL/NRND flag (Mouser listing) | 0.00 | 0 | +1 / −0 | — |
+| main | C64 | 1u 50V | ESK105M050AC3AA ([поиск Mouser](https://www.mouser.com/c/?q=ESK105M050AC3AA)) | KEMET | Mouser | не проверено (в списке поиска: 35 513) | no EOL/NRND flag (Mouser listing) | — | — | 2 выв., нет отверстий | — |
+| alt | C64 | 1u 50V | ESH105M050AC3AA ([поиск Mouser](https://www.mouser.com/c/?q=ESH105M050AC3AA)) | KEMET | Mouser | не проверено (в списке поиска: 15 076) | no EOL/NRND flag (Mouser listing) | — | — | 2 выв., нет отверстий | — |
 
 ## STEP-модели
 
@@ -225,4 +226,5 @@ C60 — 10 нФ с шагом 5 мм, C162 — 10 нФ с шагом 2,5 мм (�
 5. **S2/S3: 2.58 мм при совпадающем числе выводов (15/15).** Кольцо KC34 больше оригинала, а общие выводы ближе к центру. Принять с переделкой площадок по кольцу (запасной C&K A30405RNCQ — 2.73 мм)?
 6. **SW4/SW5 и S7: 1.77 / 1.71 мм, лапок нет** (4 отверстия оригинала остаются пустыми). Варианты: G-Switch SS-23H06 (LCSC, переключение с перекрытием) или C&K L203011MS02Q (2.33 мм, 4 А).
 7. **S6:** L102011MS02Q (0.52 мм, занимает 3 из 6 выводов) или L202011MS02Q (1.15 мм, все 6 выводов, столбцы 5,7 мм вместо 4,0).
-8. **К сведению, решение не нужно.** Отклонения > 1 мм у R (R168, R179, R187), Q42 и U18 — артефакты автоматического поиска отверстий, проверено на кропах. Сами детали стандартные.
+8. **К сведению, решение не нужно.** Отклонения > 1 мм у R (R168, R179, R187), Q42 и U18 — артефакты автоматического поиска отверстий, проверено на кропах. R167 и R184 из той же строки 220K — тоже артефакт: у них найдено по одному отверстию. Сами детали стандартные.
+9. **К сведению: несовпадение числа выводов у остальных групп** (U17 −3, светодиоды −1, C61/C63 +1, R ±1) объясняется неполным автоматическим поиском отверстий, а не деталями. «+1» — детектор нашёл только одно отверстие из двух (C61, C63, R14, R167, R169, R171, R173, R178, R183, R184, R186, R188, R191, R192, R193, R196). «−1» / «−3» — к детали приписаны чужие или ложные отверстия. У U17 на кропе найдены все 14 отверстий DIP-14, ни одно не пропущено. Три лишних: (316,05; 204,63) и (318,64; 204,78) — ложные срабатывания на надписи «IC17», (313,78; 205,59) — отверстие соседней площадки ниже корпуса. Лишнее отверстие у D36 (104,23; 156,61) — от соседа (на кропе не проверялось). У R170, R172, R174, R180, R182, R198 — по одному отверстию соседа.

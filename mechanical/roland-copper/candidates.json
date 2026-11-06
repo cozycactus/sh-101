@@ -29,7 +29,8 @@
   "step_note": "Bourns offers a 3D model on the PTA product page (no direct STEP link verified)",
   "note": "Lever 'CI' insulated, L=10 mm (datasheet p.1); housing 6.5 mm above PCB (p.2). Layout as drawn is the mirror image of the original (pin 3 sits above pin 1 instead of the outer pin); if the drawing were a bottom view the deviation would be ~1.25 mm.",
   "checked": "2026-11-06",
-  "step_url": "none"
+  "step_url": "none",
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "RV10-25",
@@ -61,7 +62,8 @@
   "step_note": "Bourns offers a 3D model on the PTA product page (no direct STEP link verified)",
   "note": "Lever 'CI' insulated, L=10 mm (datasheet p.1); housing 6.5 mm above PCB (p.2). Layout as drawn is the mirror image of the original (pin 3 sits above pin 1 instead of the outer pin); if the drawing were a bottom view the deviation would be ~1.25 mm.",
   "checked": "2026-11-06",
-  "step_url": "none"
+  "step_url": "none",
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "RV10-25",
@@ -88,7 +90,8 @@
   "note": "Mounting height 7 mm + EB lever L=10 mm (datasheet p.2-3).",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "RV10-25",
@@ -115,7 +118,8 @@
   "note": "Mounting height 7 mm + EB lever L=10 mm (datasheet p.2-3).",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "RV10-25",
@@ -148,7 +152,8 @@
   "note": "Body 7.0 mm + lever L=10 mm.",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "RV10-25",
@@ -181,7 +186,8 @@
   "note": "Body 7.0 mm + lever L=15 mm.",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "RV9",
@@ -208,7 +214,8 @@
   "step_note": "none found",
   "note": "Shaft 20 mm, flatted (F). Fixes today's 10k (B103) mismatch: B104 = 100k linear.",
   "checked": "2026-11-06",
-  "step_url": "none"
+  "step_url": "none",
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "RV9",
@@ -235,7 +242,8 @@
   "step_note": "none found",
   "note": "Shaft 25 mm, flatted (F). Fixes today's 10k (B103) mismatch: B104 = 100k linear.",
   "checked": "2026-11-06",
-  "step_url": "none"
+  "step_url": "none",
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "S2/S3",
@@ -269,6 +277,44 @@
   ],
   "step_note": "none found",
   "note": "Flatted 6.35 mm shaft, 30 mm long (A30.0), 3/8-32 bushing; body d26 mm. Ring d22.0 vs original d19.2, commons d8.0 vs d13.0.",
+  "stock_source": "DigiKey product page, main price panel (data-testid in-stock-title: 'In-Stock: 801', price $7.40) and page JSON priceQuantity.qtyAvailable = 801, re-checked 2026-11-06 in fix round 1. The page also shows substitute A30415RNCQ (C&K, Quantity Available 76) and associated part G200000 (quantityAvailable 0). Mouser lists KC34A30.001NPS as Non-Stocked, lead time 11 weeks.",
+  "checked": "2026-11-06",
+  "step_url": "none",
+  "lugs_mm": []
+ },
+ {
+  "group": "S2/S3",
+  "refs": ["S2", "S3"],
+  "value": "3P4T (2 poles used)",
+  "rank": "alt",
+  "mpn": "KC-34-A-9.5-01-N-P-S",
+  "maker": "E-Switch",
+  "distributor": "Mouser",
+  "url": "https://www.mouser.com/c/?q=KC-34-A-9.5-01-N-P-S",
+  "stock": 772,
+  "lifecycle": "no EOL/NRND flag (Mouser listing)",
+  "datasheet": "https://www.e-switch.com/wp-content/uploads/2022/06/KC.pdf",
+  "pins_source": "Same KC 3P4T PC layout as KC34A30.001NPS (KC catalog p.234); only the shaft is 9.5 mm.",
+  "pins_mm": [
+   [-2.847, 10.6252],
+   [2.847, 10.6252],
+   [7.7782, 7.7782],
+   [10.6252, 2.847],
+   [10.6252, -2.847],
+   [7.7782, -7.7782],
+   [2.847, -10.6252],
+   [-2.847, -10.6252],
+   [-7.7782, -7.7782],
+   [-10.6252, -2.847],
+   [-10.6252, 2.847],
+   [-7.7782, 7.7782],
+   [0.0, -4.0],
+   [-3.4641, 2.0],
+   [3.4641, 2.0]
+  ],
+  "step_note": "none found",
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)",
+  "note": "Second in-stock source of the KC34 3P4T (PC pin 'P', non-shorting 'N'); flatted shaft 9.5 mm instead of 30 mm.",
   "checked": "2026-11-06",
   "step_url": "none",
   "lugs_mm": []
@@ -307,7 +353,8 @@
   "note": "Actuator .500 in flatted, 3/8-32 bushing, terminal 9 is a support pin on SP/DP models only.",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "SW4/SW5",
@@ -336,7 +383,8 @@
   "note": "Lever height 6.0 mm (G060); datasheet states TIMING: SHORTING (make-before-break).",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "SW4/SW5",
@@ -365,7 +413,8 @@
   "note": "4 A rated, body 10.8 x 23.9 mm, travel .160 in per position.",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "S7",
@@ -394,7 +443,8 @@
   "note": "Lever height 6.0 mm (G060); datasheet states TIMING: SHORTING (make-before-break).",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "S7",
@@ -423,7 +473,8 @@
   "note": "4 A rated, body 10.8 x 23.9 mm, travel .160 in per position.",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "S6",
@@ -447,7 +498,8 @@
   "note": "Covers 3 of the 6 original pin holes (one pole); no lugs.",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "S6",
@@ -474,7 +526,8 @@
   "note": "Uses all 6 original pin positions but 5.7 mm column spacing vs 4.0 mm.",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "Q",
@@ -497,7 +550,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Package_TO_SOT_THT.3dshapes/TO-92_Inline_Wide.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "Q",
@@ -520,7 +574,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Package_TO_SOT_THT.3dshapes/TO-92_Inline_Wide.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "Q",
@@ -543,7 +598,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Package_TO_SOT_THT.3dshapes/TO-92_Inline_Wide.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "Q",
@@ -566,7 +622,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Package_TO_SOT_THT.3dshapes/TO-92_Inline_Wide.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "U17",
@@ -600,7 +657,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Package_DIP.3dshapes/DIP-14_W7.62mm.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "U17",
@@ -635,7 +693,8 @@
   "note": "Same TI die, different finish code; onsemi MC14013BCPG and Nexperia HEF4013BP are Obsolete (DigiKey).",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "U18",
@@ -664,7 +723,8 @@
   "note": "TL022 is ACTIVE at TI (only TL022M is NRND). DigiKey shows 0 in stock, Mouser 2,391.",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "U18",
@@ -693,7 +753,8 @@
   "note": "JFET inputs (Ib 200 pA max vs TL022 100 nA) but higher supply current (200 uA/ch typ vs 65 uA/ch); TLC27L2CP (DigiKey 906, 10 uA/ch) is a lower-current but much slower option.",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "D35/38/39",
@@ -715,7 +776,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Diode_THT.3dshapes/D_DO-35_SOD27_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "D35/38/39",
@@ -737,7 +799,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Diode_THT.3dshapes/D_DO-35_SOD27_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "LED",
@@ -747,9 +810,10 @@
   "mpn": "WP113IDT",
   "maker": "Kingbright",
   "distributor": "Mouser",
-  "url": "https://www.mouser.com/c/?q=WP113IDT",
+  "url": "https://www.mouser.com/en/ProductDetail/Kingbright/WP113IDT?qs=58z0TXQGVSSYC9ESc8gjkQ%3D%3D",
   "stock": 4998,
   "lifecycle": "no EOL/NRND flag (Mouser listing)",
+  "stock_source": "Mouser product page (In Stock: 4,998)",
   "datasheet": "https://www.kingbrightusa.com/images/catalog/SPEC/WP113IDT.pdf",
   "pins_source": "Kingbright WP113IDT datasheet p.1 'Package dimensions': 2 x 5 mm body, lead spacing 2.54 mm.",
   "pins_mm": [
@@ -782,7 +846,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): LED_THT.3dshapes/LED_Rectangular_W5.0mm_H2.0mm.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "R",
@@ -805,7 +870,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "R",
@@ -828,7 +894,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "R",
@@ -851,7 +918,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "R",
@@ -874,7 +942,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "R",
@@ -897,7 +966,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "R",
@@ -920,7 +990,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "R",
@@ -943,7 +1014,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "R",
@@ -966,7 +1038,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "R",
@@ -989,7 +1062,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "R",
@@ -1012,7 +1086,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "R",
@@ -1035,7 +1110,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "R",
@@ -1058,7 +1134,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "R",
@@ -1081,7 +1158,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "R",
@@ -1104,7 +1182,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "R",
@@ -1127,7 +1206,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "R",
@@ -1150,7 +1230,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "R",
@@ -1173,7 +1254,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "R",
@@ -1196,7 +1278,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "R",
@@ -1224,7 +1307,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "R",
@@ -1252,7 +1336,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "R",
@@ -1275,7 +1360,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "R",
@@ -1298,7 +1384,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "R",
@@ -1321,7 +1408,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "R",
@@ -1344,7 +1432,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "R",
@@ -1367,7 +1456,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "R",
@@ -1390,7 +1480,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "R",
@@ -1413,7 +1504,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "R",
@@ -1436,7 +1528,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "R",
@@ -1459,7 +1552,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "DigiKey product page"
  },
  {
   "group": "R",
@@ -1482,7 +1576,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "LCSC search list, exact-MPN row"
  },
  {
   "group": "R",
@@ -1505,7 +1600,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "R",
@@ -1528,7 +1624,8 @@
   "step_note": "KiCad standard library 3D model (local, not manufacturer): Resistor_THT.3dshapes/R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "C",
@@ -1551,7 +1648,8 @@
   "note": "50 V X7R radial MLCC (dipped)",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "C",
@@ -1574,7 +1672,8 @@
   "note": "50 V X7R radial MLCC (dipped)",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "C",
@@ -1597,7 +1696,8 @@
   "note": "50 V X7R radial MLCC (dipped)",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "C",
@@ -1620,7 +1720,8 @@
   "note": "50 V X7R radial MLCC (dipped)",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "C",
@@ -1643,7 +1744,8 @@
   "note": "10 uF 50 V bi-polar, d6.3 x 11.2 mm, 2.5 mm leads = today's footprint (16 V needed)",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "C",
@@ -1666,7 +1768,8 @@
   "note": "10 uF 16 V bi-polar, d5 x 11 mm",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "C",
@@ -1689,7 +1792,8 @@
   "note": "d5 x 11 mm",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "C",
@@ -1712,7 +1816,8 @@
   "note": "d5 x 11 mm",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "C",
@@ -1735,7 +1840,8 @@
   "note": "d5 x 11 mm",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  },
  {
   "group": "C",
@@ -1758,6 +1864,7 @@
   "note": "d5 x 11 mm, 105 C series",
   "checked": "2026-11-06",
   "step_url": "none",
-  "lugs_mm": []
+  "lugs_mm": [],
+  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
  }
 ]

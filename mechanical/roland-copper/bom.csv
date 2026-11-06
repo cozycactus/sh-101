@@ -8,6 +8,7 @@ RV10-25,RV22 RV23 RV25,alt,PTL30-15O0-105A2,Bourns,DigiKey,https://www.digikey.c
 RV9,RV9,main,PTV09A-4020F-B104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTV09A-4020F-B104/3781124,674,2026-11-06,Active (DigiKey part status),8.114,none
 RV9,RV9,alt,PTV09A-4025F-B104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTV09A-4025F-B104/3820577,1700,2026-11-06,Active (DigiKey part status),8.114,none
 S2/S3,S2 S3,main,KC34A30.001NPS,E-Switch,DigiKey,https://www.digikey.com/en/products/detail/e-switch/KC34A30-001NPS/101800,801,2026-11-06,Active (DigiKey part status),2.584,none
+S2/S3,S2 S3,alt,KC-34-A-9.5-01-N-P-S,E-Switch,Mouser,https://www.mouser.com/c/?q=KC-34-A-9.5-01-N-P-S,772,2026-11-06,no EOL/NRND flag (Mouser listing),2.584,none
 S2/S3,S2 S3,alt,A30405RNCQ,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/A30405RNCQ/2055103,248,2026-11-06,Active (DigiKey part status),2.728,none
 SW4/SW5,SW4 SW5,main,SS-23H06-G060,G-Switch,LCSC,https://www.lcsc.com/product-detail/C2848912.html,210,2026-11-06,no EOL/NRND flag (LCSC listing),1.770,none
 SW4/SW5,SW4 SW5,alt,L203011MS02Q,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/L203011MS02Q/308392,3948,2026-11-06,Active (DigiKey part status),2.328,none
@@ -25,7 +26,7 @@ U18,U18,main,TL022CP,Texas Instruments,Mouser,https://www.mouser.com/c/?q=TL022C
 U18,U18,alt,TL062CP,Texas Instruments,DigiKey,https://www.digikey.com/en/products/detail/texas-instruments/TL062CP/277417,1482,2026-11-06,Active (DigiKey part status),1.649,none
 D35/38/39,D35 D38 D39,main,1N4148TR,onsemi,DigiKey,https://www.digikey.com/en/products/detail/onsemi/1N4148TR/458811,817540,2026-11-06,Active (DigiKey part status),0.168,none
 D35/38/39,D35 D38 D39,alt,1N4148-TAP,Vishay,DigiKey,https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/1N4148-TAP/3104053,17609,2026-11-06,Active (DigiKey part status),0.168,none
-LED,D36 D37 D40 D41 D42 D43 D44 D45 D46,main,WP113IDT,Kingbright,Mouser,https://www.mouser.com/c/?q=WP113IDT,4998,2026-11-06,no EOL/NRND flag (Mouser listing),0.178,none
+LED,D36 D37 D40 D41 D42 D43 D44 D45 D46,main,WP113IDT,Kingbright,Mouser,https://www.mouser.com/en/ProductDetail/Kingbright/WP113IDT?qs=58z0TXQGVSSYC9ESc8gjkQ%3D%3D,4998,2026-11-06,no EOL/NRND flag (Mouser listing),0.178,none
 LED,D36 D37 D40 D41 D42 D43 D44 D45 D46,alt,SSL-LX2573SID,Lumex,Mouser,https://www.mouser.com/c/?q=SSL-LX2573SID,10642,2026-11-06,no EOL/NRND flag (Mouser listing),0.178,none
 R,R168,main,MFR-25FBF52-220R,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-220R/9138097,16288,2026-11-06,Active (DigiKey part status),1.939,none
 R,R168,alt,MFR0W4F2200A50,UNI-ROYAL,LCSC,https://www.lcsc.com/product-detail/C57439.html,10550,2026-11-06,no EOL/NRND flag (LCSC listing),1.939,none
