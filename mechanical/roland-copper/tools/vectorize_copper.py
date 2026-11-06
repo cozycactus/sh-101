@@ -3,7 +3,7 @@
 Task 8b step after the vectorisation: track ends cut apart by silk are re-joined (rc.join).  The
 vectoriser's own output is kept as work/copper_geom.prejoin.json; work/copper_geom.json is the joined
 copper, its meta gains "joins" (one dict per joint: a, b, gap, silk, angle, width, components =
-original ids, target, lateral, score), "component_map" (old id -> new id, only the ids that change)
+original ids, target, lateral, score, fill, weak), "component_map" (old id -> new id, only the ids that change)
 and "join" (constants and counts).  meta["components"] stays the per-source-component table of the
 vectoriser (original ids).
 
@@ -225,7 +225,7 @@ def main():
              "join": {"source": "rc.join.join_silk_cuts on the vectoriser output (copper_geom.prejoin.json)",
                       "constants": {k: getattr(JN, k) for k in (
                           "GAP_MAX_MM", "ANGLE_MIN_DEG", "SILK_MIN", "DW_MAX_MM", "TAN_NEAR_MM", "TAN_FAR_MM",
-                          "SIDE_MIN_LEN_MM", "SILK_RIM_PX", "HOLE_PX")},
+                          "SIDE_MIN_LEN_MM", "EVIDENCE_FRAC", "WEAK_FILL", "SILK_RIM_PX", "HOLE_PX")},
                       "stats": report["join"]}}
     V.save(cj, OUT, jmeta)
     (VEC / "summary.json").write_text(json.dumps(report, indent=1))

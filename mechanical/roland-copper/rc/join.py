@@ -33,6 +33,15 @@ end - side   a free end a whose track is >= SIDE_MIN_LEN_MM long (a shorter spur
              the copper rather than running past it; it is reported as angle = 180 - that angle,
              comparable with end - end.  The band a-entry crosses no third copper and
              silk(a, entry) >= SILK_MIN.  No width rule: a branch may be narrower than what it meets.
+             Copper evidence (a solid silk body reads silk = 1.0 whatever lies behind it, so silk
+             alone says nothing about WHERE the track went): at the joint's end inside the target,
+             depth d = min(w/2, chord/2) past the entry along the ray, the target's copper must
+             extend >= EVIDENCE_FRAC * min(w, c) to BOTH sides of the continued centre-line (c = the
+             target's width across the ray there).  The continued track then enters the copper at
+             the projected entry point instead of grazing its edge or a corner beside it: a target
+             offset sideways fails, a narrower target must hold the centre-line in its middle half,
+             and a ray meeting a wide target's edge at less than ~27 deg (tan = 0.5 at d = w/2) fails,
+             so the tangent must be consistent with entering the target there.
 silk(p, q)   on the drawing (through the inverse warp): the band of half-width w/2 (w = the
              narrower track width; the end's width for a side) around the segment p-q is cut into
              1 px stations along the segment.  A station whose pixels are at least half copper of
@@ -43,6 +52,9 @@ silk(p, q)   on the drawing (through the inverse warp): the band of half-width w
              count against; a gap station that is mostly third copper rejects the candidate.  (Per
              station rather than per pixel: the ragged copper edge beside a cap would otherwise
              count as paper and a 0.25 mm J dash across a 0.6 mm track reads ~0.45.)
+weak         every join whose gap is more than WEAK_FILL raw silk (fill = share of raw, not grown,
+             silk among the non-own pixels of the gap stations) is marked "weak": a thin stroke with
+             its rim reads 0.5-0.85, a solid symbol body or a silk line along the track > 0.9.
 assignment   score = 1 + (silk - SILK_MIN) / (1 - SILK_MIN) + (1 - gap / GAP_MAX_MM)
              + (angle - ANGLE_MIN_DEG) / (180 - ANGLE_MIN_DEG); every free end takes part in at
              most one join; the joins are a maximum-weight matching (networkx) on the ends, the best
@@ -58,7 +70,8 @@ components   joined components merge into the smallest original id (component_ma
 
 Precondition: `copper` is rc.vectorize.vectorize(masks.copper, warp) output, i.e. component ids are
 the 8-connected labels of masks.copper (used to leave the joined components' own copper out of the
-band); join_silk_cuts checks it at the free ends and raises ValueError otherwise.
+band); join_silk_cuts checks it at the free ends (>= 90 % on their own label) and raises
+ValueError otherwise, e.g. for copper that was already joined.
 """
 import math
 from collections import Counter, defaultdict, namedtuple
@@ -80,6 +93,8 @@ DW_MAX_MM = 0.3           # brief
 TAN_NEAR_MM = 0.4         # tangent chord: from TAN_FAR_MM back to TAN_NEAR_MM back from the end
 TAN_FAR_MM = 1.5
 SIDE_MIN_LEN_MM = 1.0     # an end - side join needs an end track at least this long (spurs, slivers)
+EVIDENCE_FRAC = 0.25      # copper evidence: target copper >= this * min(w, its width) to both sides
+WEAK_FILL = 0.9           # a join whose gap is more than this share raw silk is marked weak
 SILK_RIM_PX = 1           # rc.segment cuts silk grown by 1 px out of the copper
 HOLE_PX = 2               # an end within this of a drill-hole pixel is a pad end
 KEY_NDIGITS = 4           # as rc.nets
@@ -146,6 +161,7 @@ class _Drawing:
         cu = np.asarray(masks.copper, bool)
         _, self.lab, _, _ = cv2.connectedComponentsWithStats(cu.astype(np.uint8), connectivity=8)
         k = 2 * SILK_RIM_PX + 1
+        self.silk_raw = np.asarray(masks.silk, bool)
         self.silk = cv2.dilate(np.asarray(masks.silk, np.uint8), np.ones((k, k), np.uint8)).astype(bool)
         self.holes = cv2.dilate(np.asarray(masks.holes, np.uint8),
                                 np.ones((2 * HOLE_PX + 1, 2 * HOLE_PX + 1), np.uint8)).astype(bool)
@@ -171,12 +187,13 @@ class _Drawing:
         copper of the components `own` is their own copper (a cap) and is left out; every other
         station is a gap station, closed by silk when at least half of its non-own pixels are silk
         (+ rim).  Paper and copper of a third component count against.
-        -> (closed / gap stations, gap stations, gap stations whose majority is third-component copper)."""
+        -> (closed / gap stations, gap stations, gap stations whose majority is third-component copper,
+            fill = share of raw (not grown) silk among the non-own pixels of the gap stations)."""
         a, b = self.to_px(np.array([p, q], float))
         d = b - a
         L = math.hypot(*d)
         if L < EPS:
-            return 0.0, 0, 0
+            return 0.0, 0, 0, 0.0
         u = d / L
         n = np.array([-u[1], u[0]])
         hw = max(w / 2 * self.px_per_mm((a + b)[None] / 2), 0.5)
@@ -185,7 +202,7 @@ class _Drawing:
         x1, y1 = np.ceil(corners.max(0)).astype(int)
         x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, self.W - 1), min(y1, self.H - 1)
         if x1 < x0 or y1 < y0:
-            return 0.0, 0, 0
+            return 0.0, 0, 0, 0.0
         ys, xs = np.mgrid[y0:y1 + 1, x0:x1 + 1]
         rx, ry = xs - a[0], ys - a[1]
         tt, ss = rx * u[0] + ry * u[1], rx * n[0] + ry * n[1]
@@ -194,6 +211,7 @@ class _Drawing:
         lab = self.lab[y0:y1 + 1, x0:x1 + 1][inb]
         own_m = np.isin(lab, list(own))
         silk_m = self.silk[y0:y1 + 1, x0:x1 + 1][inb] & ~own_m
+        raw_m = self.silk_raw[y0:y1 + 1, x0:x1 + 1][inb] & ~own_m
         third_m = (lab > 0) & ~own_m
         m = int(np.floor(L)) + 1
         tot = np.bincount(k, minlength=m)
@@ -201,10 +219,12 @@ class _Drawing:
         non = tot - own_c
         gap = (tot > 0) & (own_c < tot / 2)
         if not gap.any():
-            return 0.0, 0, 0
+            return 0.0, 0, 0, 0.0
         closed = gap & (np.bincount(k, silk_m, m) >= non / 2)
         third = gap & (np.bincount(k, third_m, m) >= non / 2)
-        return float(closed.sum() / gap.sum()), int(gap.sum()), int(third.sum())
+        ing = gap[k] & ~own_m                       # non-own pixels of the gap stations
+        fill = float(raw_m[ing].mean()) if ing.any() else 0.0
+        return float(closed.sum() / gap.sum()), int(gap.sum()), int(third.sum()), fill
 
 
 def free_ends(copper):
@@ -274,7 +294,7 @@ def end_end_candidates(ends, drawing, stats=None):
             if abs(e.w - f.w) > DW_MAX_MM + 1e-6:
                 rej["width"] += 1
                 continue
-            silk, npx, third = drawing.silk_frac(e.p, f.p, w, {e.comp, f.comp})
+            silk, npx, third, fill = drawing.silk_frac(e.p, f.p, w, {e.comp, f.comp})
             if third:
                 rej["crosses"] += 1
                 continue
@@ -282,7 +302,7 @@ def end_end_candidates(ends, drawing, stats=None):
                 rej["silk"] += 1
                 continue
             out.append({"a": e.id, "b": f.id, "target": "end", "gap": gap, "angle": ang, "lateral": lateral,
-                        "silk": silk, "gap_px": npx, "third_px": third, "width": w, "score": _score(silk, gap, ang)})
+                        "silk": silk, "fill": fill, "gap_px": npx, "third_px": third, "width": w, "score": _score(silk, gap, ang)})
     if stats is not None:
         stats["end_end_rejected"] = dict(rej)
     return out
@@ -299,6 +319,23 @@ def _first_entry(ray, geom):
             continue
         pts.extend(g.coords)
     return min(ray.project(Point(c)) for c in pts) if pts else None
+
+
+def _cross_section(g, c, t, w):
+    """Copper of g across the direction t through the point c (inside g): -> (margin, width), margin =
+    how far g extends to the nearer side of c, width = the extent of the piece holding c (both
+    capped at w + 1 mm); (0, 0) if c is not on g."""
+    n = np.array([-t[1], t[0]])
+    L = w + 1.0
+    seg = LineString([c - n * L, c + n * L]).intersection(g)
+    for part in getattr(seg, "geoms", [seg]):
+        if part.is_empty or part.geom_type != "LineString":
+            continue
+        o = (np.asarray(part.coords) - c) @ n
+        lo, hi = float(o.min()), float(o.max())
+        if lo <= 1e-9 and hi >= -1e-9:
+            return min(-lo, hi), hi - lo
+    return 0.0, 0.0
 
 
 def end_side_candidates(copper, ends, drawing, stats=None):
@@ -350,20 +387,22 @@ def end_side_candidates(copper, ends, drawing, stats=None):
             if ang < ANGLE_MIN_DEG:
                 rej["facing"] += 1
                 continue
-            silk, npx, third = drawing.silk_frac(e.p, hit, e.w, {e.comp, obj.component})
+            silk, npx, third, fill = drawing.silk_frac(e.p, hit, e.w, {e.comp, obj.component})
             if third:
                 rej["crosses"] += 1
                 continue
             if silk < SILK_MIN:
                 rej["silk"] += 1
                 continue
-            if kind == "zone":
-                chord = LineString([hit, hit + e.t * (e.w + 1.0)]).intersection(g).length
-                b = hit + e.t * min(e.w / 2, chord / 2)
-            else:
-                b = foot
+            chord = LineString([hit, hit + e.t * (e.w + 1.0)]).intersection(g).length
+            inside = hit + e.t * min(e.w / 2, chord / 2)
+            margin, across = _cross_section(g, inside, e.t, e.w)
+            if margin < EVIDENCE_FRAC * min(e.w, across):
+                rej["no_copper_evidence"] += 1
+                continue
+            b = inside if kind == "zone" else foot
             c = {"a": e.id, "b": ("side", e.id), "target": kind, "target_index": idx,
-                 "target_component": obj.component, "gap": s, "angle": ang, "lateral": 0.0, "silk": silk,
+                 "target_component": obj.component, "gap": s, "angle": ang, "lateral": 0.0, "silk": silk, "fill": fill,
                  "gap_px": npx, "third_px": third, "width": e.w, "b_pt": b, "score": _score(silk, s, ang)}
             if e.id not in best or c["score"] > best[e.id]["score"]:
                 best[e.id] = c
@@ -427,15 +466,16 @@ def _split(pts, at):
 def join_silk_cuts(copper, masks, warp, stats=None):
     """-> (Copper with the joints added and the components merged, joins).  joins: one dict per
     joint {"a", "b" (board mm), "gap", "silk", "angle", "width", "components": [i, j] (original ids),
-    "target": "end" | "track" | "zone", "lateral", "score"}.  `stats`, if a dict, gets counts."""
+    "target": "end" | "track" | "zone", "lateral", "score", "fill", "weak"}.  `stats`, if a dict, gets counts."""
     stats = {} if stats is None else stats
     drawing = _Drawing(masks, warp)
     ends = free_ends(copper)
     stats["free_ends"] = len(ends)
     labs = [(drawing.label_at(e.p), e.comp) for e in ends]
     labs = [(lab, c) for lab, c in labs if lab]
-    if labs and sum(lab == c for lab, c in labs) < len(labs) / 2:
-        raise ValueError("track component ids are not the 8-connected labels of masks.copper")
+    if labs and sum(lab == c for lab, c in labs) < 0.9 * len(labs):     # 682/682 on the drawing
+        raise ValueError("track component ids are not the 8-connected labels of masks.copper "
+                         "(already joined copper?)")
     stats["ends_on_own_label"] = f"{sum(lab == c for lab, c in labs)}/{len(labs)}"
     pad = [e for e in ends if drawing.on_hole(e.p)]
     ends = [e._replace(id=k) for k, e in enumerate(e for e in ends if not drawing.on_hole(e.p))]
@@ -457,7 +497,8 @@ def join_silk_cuts(copper, masks, warp, stats=None):
         joins.append({"a": [float(a[0]), float(a[1])], "b": [float(b[0]), float(b[1])],
                       "gap": round(c["gap"], 4), "silk": round(c["silk"], 4), "angle": round(c["angle"], 2),
                       "width": c["width"], "components": [int(x) for x in comps], "target": c["target"],
-                      "lateral": round(c["lateral"], 4), "score": round(c["score"], 4)})
+                      "lateral": round(c["lateral"], 4), "score": round(c["score"], 4),
+                      "fill": round(c["fill"], 4), "weak": bool(c["fill"] > WEAK_FILL)})
         new_tracks.append(([joins[-1]["a"], joins[-1]["b"]], c["width"], comps[0]))
     cmap = component_map(joins)
     tracks = []
@@ -468,5 +509,6 @@ def join_silk_cuts(copper, masks, warp, stats=None):
     tracks.extend(Track(p, w, cmap.get(c, c)) for p, w, c in new_tracks)
     zones = [Zone(z.polygon, z.holes, cmap.get(z.component, z.component)) for z in copper.zones]
     stats["joins"] = len(joins)
+    stats["weak"] = sum(j["weak"] for j in joins)
     stats["component_map"] = cmap
     return Copper(tracks, zones), joins

@@ -80,6 +80,33 @@ def test_cut_pair_is_joined():
     assert joint[0].width == j["width"]
 
 
+def test_join_across_solid_silk_is_weak():
+    # a 2 mm solid silk body between collinear ends: joined, but the silk test says little
+    tr, sk = canvas(), canvas()
+    hbar(tr, 5, 25, 10, 0.6)
+    rect(sk, 14, 16, 7, 13)
+    cu, out, joins = run(masks(tr, sk))
+    assert len(joins) == 1 and joins[0]["weak"] is True and joins[0]["fill"] > 0.9
+
+
+@pytest.mark.parametrize("kind", ["track", "zone"])
+def test_side_join_needs_copper_at_the_entry_point(kind):
+    # a free end faces a solid silk blob; ~2.5 mm beyond it lies copper offset sideways, so the
+    # continued track would only graze its edge (no copper across the track's width at the entry):
+    # silk is 1.0 whatever lies behind the blob, so this must not be joined
+    tr, sk = canvas(), canvas()
+    hbar(tr, 3, 11, 10, 0.6)
+    rect(sk, 10.4, 12.4, 7.5, 12.5)
+    if kind == "track":                      # an L whose corner is the near end (no free end there)
+        hbar(tr, 12.6, 25, 10.5, 1.2)
+        vbar(tr, 13.2, 10.5, 17, 1.2)
+    else:                                    # a pour whose top edge only grazes the track's line
+        rect(tr, 12.6, 20, 9.9, 16)
+    cu, out, joins = run(masks(tr, sk))
+    assert len({t.component for t in cu.tracks} | {z.component for z in cu.zones}) == 2
+    assert not joins
+
+
 def test_parallel_neighbour_buses_not_joined():
     # two buses 0.6 mm apart, both cut by one stroke: each bus is re-joined to itself only
     tr, sk = canvas(), canvas()
@@ -121,6 +148,7 @@ def test_jumper_dash_across_track_is_joined():
     cu, out, joins = run(masks(tr, sk, jumper=sk.copy()))
     assert len({t.component for t in cu.tracks}) == 2
     assert len(joins) == 1 and len({t.component for t in out.tracks}) == 1
+    assert joins[0]["weak"] is False and joins[0]["fill"] < 0.9    # a thin stroke and its rims
 
 
 def test_end_joined_to_zone_edge():
@@ -197,3 +225,15 @@ def test_match_is_global_not_greedy():
 def test_component_map_merges_to_smallest_id():
     joins = [{"components": [7, 3]}, {"components": [9, 7]}, {"components": [12, 15]}]
     assert component_map(joins) == {7: 3, 9: 3, 15: 12}
+
+
+def test_joined_copper_is_refused():
+    # component ids must be the labels of masks.copper; already joined copper (ids merged) is refused
+    tr, sk = canvas(), canvas()
+    hbar(tr, 5, 25, 10, 0.8)
+    rect(sk, 14.7, 15.3, 8, 12)
+    m = masks(tr, sk)
+    out, joins = join_silk_cuts(vectorize(m.copper, ident), m, ident)
+    assert len(joins) == 1
+    with pytest.raises(ValueError):
+        join_silk_cuts(out, m, ident)

@@ -7,7 +7,9 @@ nets       rc.nets.drop_artefacts + assign on both versions (rc.nets / tools/ass
 per join   the nets each source component touches (pads of work/board.json met by its copper):
            same_net, floating (one side touches no net pad), different_nets (both one net, not the
            same: a bad join or a pad moved since the drawing), with_multi_net (a side already touches
-           2+ nets: inconclusive).
+           2+ nets: inconclusive).  Only joins whose two sides BOTH touch a net ("net_checkable")
+           are tested by nets at all; the others rest on the geometry alone.
+weak       joins marked weak by rc.join (gap > WEAK_FILL raw silk), for review in Task 12.
 examples   the free ends of the components named in the Task 9 diagnosis, joined or not.
 crops      named windows (R176, R18x/R189/R191, J dash at x~194.7) and sheets of every join: the
            drawing with silk (red) and J dashes (magenta) tinted, pre-join centre-lines (blue; the
@@ -185,6 +187,10 @@ def main():
               "silk_min": min(j["silk"] for j in joins), "angle_min": min(j["angle"] for j in joins),
               "nets_before": before, "nets_after": after, "new_multi_net_components": new_multi,
               "join_net_classes": dict(classes),
+              "net_checkable": sum(1 for p in per_join if p["nets"][0] and p["nets"][1]),
+              "weak": [{"join": k, "components": j["components"], "target": j["target"], "gap": j["gap"],
+                        "fill": j["fill"], "at": [round(v, 2) for v in j["a"]]}
+                       for k, j in enumerate(joins) if j.get("weak")],
               "joint_clearance_mm": {"lt_0.4": sum(1 for d, _ in clear if d < 0.4),
                                      "overlap": sum(1 for d, _ in clear if d <= 0),
                                      "worst": [{"join": k, "mm": d} for d, k in sorted(clear)[:8]]},
@@ -206,8 +212,9 @@ def main():
         cv2.rectangle(img, (0, 0), (TILE, 30), (255, 255, 255), -1)
         cv2.putText(img, f"#{k} {j['target']} g{j['gap']:.2f} s{j['silk']:.2f} a{j['angle']:.0f} w{j['width']}",
                     (3, 12), cv2.FONT_HERSHEY_SIMPLEX, 0.38, (0, 0, 0), 1)
-        cv2.putText(img, f"{j['components']} {pj['class']}", (3, 26), cv2.FONT_HERSHEY_SIMPLEX, 0.36,
-                    (0, 0, 200) if pj["class"] == "different_nets" else (0, 0, 0), 1)
+        cv2.putText(img, f"{j['components']} {pj['class']}{' WEAK' if j.get('weak') else ''}", (3, 26),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.36,
+                    (0, 0, 200) if pj["class"] == "different_nets" or j.get("weak") else (0, 0, 0), 1)
         tiles.append(img)
     per = PER_ROW * ROWS
     for s in range(0, len(tiles), per):
