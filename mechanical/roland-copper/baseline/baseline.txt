@@ -1,0 +1,7 @@
+ERC errors=35 warnings=21
+DRC errors=154 shorts=37 unconnected=191 parity=2
+FAIL: parity != 0
+FIT contacts=67 holes=7 max=0.000
+COMPARE split=2 merged=0 missing=['S1']
+FAIL (part1)
+# exit code 1 expected (part1 requires parity=0; baseline parity=2)
