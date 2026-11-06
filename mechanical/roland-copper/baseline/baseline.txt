@@ -1,7 +1,15 @@
-ERC errors=35 warnings=21
-DRC errors=154 shorts=37 unconnected=191 parity=2
-FAIL: parity != 0
+ERC errors=17 warnings=19
+DRC errors=241 shorts=70 unconnected=164 parity=0
 FIT contacts=67 holes=7 max=0.000
 COMPARE split=2 merged=0 missing=['S1']
-FAIL (part1)
-# exit code 1 expected (part1 requires parity=0; baseline parity=2)
+PASS (part1)
+# exit code 0 after Task 5 (new footprints placed by actuator axis, rulings R13-R17).
+# erc.json re-initialised from that project (verify.sh --init-baseline); difference from the
+# previous baseline (35 errors / 21 warnings):
+#   - 16 error pin_not_connected: RV10-RV25 pin MP (R13 symbol swap to Device:R_Potentiometer)
+#   - 16 warning lib_symbol_mismatch 'R_Potentiometer_MountingPin' -> 16 'R_Potentiometer' (same parts)
+#   - 2 warning footprint_link_issues (library ''): S2, S3 Footprint field now sh-101:...
+#   - 2 error pin_not_connected: S7 pins 1 and 5 (R16: symbol without the open middle position)
+# Previous baseline output (before Task 5): ERC 35/21, DRC errors=154 shorts=37 unconnected=191
+# parity=2 (S2/S3 footprint_symbol_mismatch), FAIL (part1).
+# DRC errors / shorts / unconnected are judged only in 'final' (old copper still on the board).
