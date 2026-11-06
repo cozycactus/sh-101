@@ -68,3 +68,14 @@ def test_lugs_separate_from_pins():
     assert len(c["parts"]["RV13"]) == 3 and len(lugs_for(c, "RV13")) == 2
     assert len(c["parts"]["S7"]) == 8 and len(lugs_for(c, "S7")) == 4
     assert "RV9" in c["slots"] and "RV9" in c["notes"] and "S3" in c["notes"]
+
+
+def test_rotation_direction_conventions():
+    """Asymmetric L of 3 pins; target = L rotated 90 deg clockwise on screen (y down)."""
+    L = np.array([[0.0, 0.0], [2.0, 0.0], [0.0, 3.0]])
+    target = np.array([[-y, x] for x, y in L])       # x'=-y, y'=x : (2,0)->(0,2)
+    f = best_fit(L, target)
+    assert f.rot == 90 and f.kicad_rot == 270
+    assert f.max_dev == pytest.approx(0, abs=1e-9)
+    f = best_fit(L, np.array([[y, -x] for x, y in L]))   # the opposite turn
+    assert f.rot == 270 and f.kicad_rot == 90

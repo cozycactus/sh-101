@@ -4,7 +4,7 @@ from collections import namedtuple
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
-Fit = namedtuple("Fit", "rot dx dy max_dev pairs extra_pads missing_targets")
+Fit = namedtuple("Fit", "rot dx dy max_dev pairs extra_pads missing_targets kicad_rot")
 
 ITERATIONS = 3
 
@@ -39,13 +39,20 @@ def _fit_rot(pts, target, rot):
 
 
 def best_fit(pads, target, rotations=(0, 90, 180, 270)):
-    """pads, target: (n,2) / (m,2) arrays in mm.  Rotation is applied about the origin of the
-    given coordinates, then a shift.  Convention: x right, y down, positive angle = clockwise
-    on screen (as seen in KiCad), rotation about the origin (0, 0)."""
+    """pads, target: (n,2) / (m,2) arrays in mm, y down (KiCad board coordinates).
+
+    rot (degrees): pads are rotated about the origin (0, 0) of the given coordinates as
+        x' = x*cos(t) - y*sin(t),  y' = x*sin(t) + y*cos(t)
+    which is visually CLOCKWISE on screen (y down), then shifted by (dx, dy).
+    kicad_rot = (-rot) % 360: the angle to pass to FOOTPRINT.SetOrientationDegrees (KiCad's
+    positive angle is visually counter-clockwise) so that the footprint's LOCAL pad
+    coordinates (relative to the footprint origin) land on the targets before the shift
+    (dx, dy), which then is the footprint position offset.  Pass local coordinates if you
+    want kicad_rot / dx,dy to be used directly as orientation / position."""
     pads = np.asarray(pads, float).reshape(-1, 2)
     target = np.asarray(target, float).reshape(-1, 2)
     if len(pads) == 0 or len(target) == 0:
-        return Fit(0, 0.0, 0.0, float("nan"), [], list(range(len(pads))), list(range(len(target))))
+        return Fit(0, 0.0, 0.0, float("nan"), [], list(range(len(pads))), list(range(len(target))), 0)
     best = None
     for rot in rotations:
         md, shift, r, c = _fit_rot(pads, target, rot)
@@ -55,4 +62,4 @@ def best_fit(pads, target, rotations=(0, 90, 180, 270)):
     pairs = sorted((int(a), int(b)) for a, b in zip(r, c))
     extra = [i for i in range(len(pads)) if i not in set(r.tolist())]
     missing = [j for j in range(len(target)) if j not in set(c.tolist())]
-    return Fit(rot, float(shift[0]), float(shift[1]), md, pairs, extra, missing)
+    return Fit(rot, float(shift[0]), float(shift[1]), md, pairs, extra, missing, (-rot) % 360)
