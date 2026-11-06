@@ -17,6 +17,7 @@ jumper  silk components that are dashes (long side JUMP_LEN_MM, short side <= JU
         collinear dash neighbour within JUMP_GAP_MM (a dashed line, not a letter stroke).
 """
 import math
+import warnings
 from collections import namedtuple
 
 import cv2
@@ -33,7 +34,9 @@ MEDIAN = 5                       # px, brief
 BRIDGE_MM = 0.6                  # brief: copper on both sides within 0.6 mm
 RIM_OPEN_MM = 0.3                # leftover anti-aliased rim of silk on paper is <= 4 px wide; tracks >= 0.5 mm
 MIN_AREA_MM2 = 0.5               # brief
-NORMAL_SLACK = 1.4               # direction counts as the stroke normal if its silk run <= 1.4 x the shortest
+NORMAL_TIE = 1.05                # a second direction is also the normal only if its silk run is within 5% of the shortest
+ZIG_MAX_MM2 = 5.0                # hole-less components smaller than this are checked for zigzag shape
+ZIG_FILL = 0.45                  # synthetic zigzags fill 0.37-0.42; hole-less real track fragments in the VR13 window fill >= 0.67
 ADD_R_MM = 0.3                   # holes-curated "add" has no radius; typical hole r 0.17-0.45 mm
 JUMP_LEN_MM = (0.8, 3.0)         # brief
 JUMP_W_MM = 0.45                 # dash stroke thickness seen on VR13/S2 crops (~0.25 mm)
@@ -76,7 +79,7 @@ def _run(mask, d, cap):
 def _bridge(copper, silk, solid):
     """Silk (+rim) pixels with copper on both sides, within BRIDGE_MM, along the NORMAL of the stroke,
     with no paper between the pixel and the copper on either side.  The normal at a pixel is the
-    direction (of 4) in which the silk run is shortest (within NORMAL_SLACK of the minimum), so a letter
+    direction (of 4) in which the silk run is shortest (ties within NORMAL_TIE), so a letter
     stroke running between two tracks is not bridged across its own length."""
     L = max(1, int(round(BRIDGE_MM / K)))
     dirs = ((1, 0), (0, 1), (1, 1), (1, -1))
@@ -85,7 +88,7 @@ def _bridge(copper, silk, solid):
     out = np.zeros_like(copper)
     for d, run in zip(dirs, runs):
         n = L if 0 in d else max(1, int(round(L / math.sqrt(2))))
-        ok = run <= rmin * NORMAL_SLACK + 1
+        ok = run <= rmin * NORMAL_TIE
         out |= ok & _reach(copper, solid, d, n) & _reach(copper, solid, (-d[0], -d[1]), n)
     return out & silk
 
@@ -104,6 +107,25 @@ def _drop_small(mask):
     big = st[:, 4] * K * K >= MIN_AREA_MM2
     big[0] = False
     return big[lab]
+
+
+def _drop_zigzags(copper, holes):
+    """Remove resistor-symbol remnants: components with no hole, area < ZIG_MAX_MM2 and
+    area / convex-hull area < ZIG_FILL."""
+    n, lab, st, _ = cv2.connectedComponentsWithStats(copper.astype(np.uint8), connectivity=8)
+    has_hole = np.zeros(n, bool)
+    has_hole[np.unique(lab[holes & copper])] = True
+    drop = np.zeros(n, bool)
+    for i in range(1, n):
+        if has_hole[i] or st[i][4] * K * K >= ZIG_MAX_MM2:
+            continue
+        x, y, w, h = st[i][:4]
+        cnts, _ = cv2.findContours((lab[y:y + h, x:x + w] == i).astype(np.uint8),
+                                   cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        hull = cv2.contourArea(cv2.convexHull(np.vstack(cnts)))
+        if hull > 0 and st[i][4] / hull < ZIG_FILL:
+            drop[i] = True
+    return copper & ~drop[lab]
 
 
 def _jumpers(silk):
@@ -158,11 +180,16 @@ def segment(gray, holes=None):
                               cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))).astype(bool)
     copper = _drop_small(copper)          # clean copper first: rims of text must not count as sides
     copper |= _bridge(copper, rim, (sm <= COPPER_HI) | rim)
+    copper = _drop_small(copper)          # bridging can leave / create small pieces
     if holes is None:
         if gray.shape == (1296, 8573):
             from .holes import find_holes
             from .targets import apply_curation, load_curated
             holes = apply_curation(find_holes(gray), load_curated())
         else:
+            warnings.warn("segment(): holes not given for a crop, holes mask is empty and "
+                          "the zigzag filter sees no holes")
             holes = []
-    return Masks(copper, silk, draw_holes(gray.shape, holes), _jumpers(silk))
+    hm = draw_holes(gray.shape, holes)
+    copper = _drop_zigzags(copper, hm)
+    return Masks(copper, silk, hm, _jumpers(silk))

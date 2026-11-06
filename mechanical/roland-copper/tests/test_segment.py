@@ -68,3 +68,25 @@ def test_label_stroke_between_tracks_does_not_merge_them():
     img[mm(4.5):mm(6), mm(2):mm(18)] = 150
     img[mm(3.2):mm(4.8), mm(9.85):mm(9.85) + 5] = 0   # 0.3 mm vertical stroke touching both
     assert components(segment(img).copper) == 2
+
+
+def test_stroke_across_narrow_gap_does_not_join_tracks():
+    img = blank()
+    g0 = mm(4)
+    img[mm(2):g0, mm(2):mm(18)] = 150                 # two 2 mm tracks, 5 px white gap
+    img[g0 + 5:g0 + 5 + mm(2), mm(2):mm(18)] = 150
+    img[mm(1):mm(7) + 5, mm(9.85):mm(9.85) + 4] = 0   # 4 px black stroke crossing both
+    assert components(segment(img).copper) == 2
+
+
+def test_resistor_zigzag_in_grey_is_not_copper(monkeypatch):
+    import rc.segment as S
+    img = blank()
+    pts = [(mm(2), mm(5))]
+    for i in range(4):
+        pts.append((mm(3.0 + i * 1.2), mm(5 + (1.3 if i % 2 else -1.3))))
+    pts.append((mm(8.0), mm(5)))
+    cv2.polylines(img, [np.array(pts, np.int32)], False, 150, 5)
+    assert segment(img).copper.sum() == 0
+    monkeypatch.setattr(S, "_drop_zigzags", lambda c, h: c)    # the shape filter is what removes it
+    assert segment(img).copper.sum() > 0
