@@ -9,7 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from rc.deviation import best_fit  # noqa: E402
 from rc.holes import Hole  # noqa: E402
-from rc.targets import BOM_REFS, apply_curation, load_curated, targets_for  # noqa: E402
+from rc.targets import BOM_REFS, apply_curation, load_curated, lugs_for, targets_for  # noqa: E402
 
 BOARD = ROOT / "work" / "board.json"
 P = np.array([[0, 0], [2.5, 0], [0, 7.5], [5.0, 5.0], [1.0, 12.0]])
@@ -61,3 +61,10 @@ def test_current_pta3043_far_from_rv13_original():   # documents today's mismatc
     board = json.loads(BOARD.read_text())
     targets = targets_for(board, [])
     assert best_fit(pads_of(board, "RV13"), np.array(targets["RV13"])).max_dev > 2.0
+
+
+def test_lugs_separate_from_pins():
+    c = load_curated()
+    assert len(c["parts"]["RV13"]) == 3 and len(lugs_for(c, "RV13")) == 2
+    assert len(c["parts"]["S7"]) == 8 and len(lugs_for(c, "S7")) == 4
+    assert "RV9" in c["slots"] and "RV9" in c["notes"] and "S3" in c["notes"]

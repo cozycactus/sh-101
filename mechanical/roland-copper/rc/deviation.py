@@ -40,7 +40,8 @@ def _fit_rot(pts, target, rot):
 
 def best_fit(pads, target, rotations=(0, 90, 180, 270)):
     """pads, target: (n,2) / (m,2) arrays in mm.  Rotation is applied about the origin of the
-    given coordinates (x right, y down, positive = clockwise on screen), then a shift."""
+    given coordinates, then a shift.  Convention: x right, y down, positive angle = clockwise
+    on screen (as seen in KiCad), rotation about the origin (0, 0)."""
     pads = np.asarray(pads, float).reshape(-1, 2)
     target = np.asarray(target, float).reshape(-1, 2)
     if len(pads) == 0 or len(target) == 0:

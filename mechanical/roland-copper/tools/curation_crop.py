@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 from rc.geom import K, load_ref_gray, mm_to_px  # noqa: E402
 
 
-def crop(ref, x0, y0, x1, y1, scale=3, curated=None, out=None):
+def crop(ref, x0, y0, x1, y1, scale=3, curated=None, out=None, lugs=None):
     g = load_ref_gray()
     holes = json.loads((ROOT / "work" / "holes.json").read_text())
     px0, py0 = mm_to_px(x0, y0)
@@ -28,6 +28,10 @@ def crop(ref, x0, y0, x1, y1, scale=3, curated=None, out=None):
         c = (round((px - px0) * scale), round((py - py0) * scale))
         cv2.drawMarker(im, c, (0, 200, 0), cv2.MARKER_CROSS, 24, 2)
         cv2.putText(im, str(i), (c[0] + 8, c[1] - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 140, 0), 2)
+    for x, y in lugs or []:
+        px, py = mm_to_px(x, y)
+        c = (round((px - px0) * scale), round((py - py0) * scale))
+        cv2.drawMarker(im, c, (0, 140, 255), cv2.MARKER_DIAMOND, 24, 2)
     # mm ticks every 5 mm
     import math
     for xm in range(math.ceil(x0 / 5) * 5, int(x1) + 1, 5):
@@ -49,8 +53,9 @@ if __name__ == "__main__":
     ref = sys.argv[1]
     x0, y0, x1, y1 = map(float, sys.argv[2:6])
     scale = float(sys.argv[6]) if len(sys.argv) > 6 else 3
-    cur = None
+    cur = lug = None
     cf = ROOT / "holes-curated.json"
     if cf.exists():
-        cur = json.loads(cf.read_text()).get("parts", {}).get(ref)
-    print(crop(ref, x0, y0, x1, y1, scale, cur))
+        d = json.loads(cf.read_text())
+        cur, lug = d.get("parts", {}).get(ref), d.get("lugs", {}).get(ref)
+    print(crop(ref, x0, y0, x1, y1, scale, cur, lugs=lug))

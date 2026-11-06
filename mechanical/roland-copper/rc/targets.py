@@ -20,8 +20,16 @@ AUTO_RE = re.compile(r"^(R|C|D|Q|U)\d+$")
 
 def load_curated(path=CURATED):
     d = json.loads(pathlib.Path(path).read_text())
-    d.setdefault("add", []), d.setdefault("remove", []), d.setdefault("parts", {})
+    for k in ("add", "remove"):
+        d.setdefault(k, [])
+    for k in ("parts", "lugs", "slots", "notes"):
+        d.setdefault(k, {})
     return d
+
+
+def lugs_for(curated, ref):
+    """Mounting / lug / frame holes of a BOM part (not electrical pins)."""
+    return [tuple(p) for p in curated.get("lugs", {}).get(ref, [])]
 
 
 def apply_curation(holes, curated):
