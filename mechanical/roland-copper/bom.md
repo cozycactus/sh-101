@@ -21,7 +21,7 @@
 | SW4/SW5 | SW4, SW5 | SS-23H06-G060 (G-Switch) | 1.77 | 270 | +0 / −0 |
 | S6 | S6 | L102011MS02Q (C&K) | 0.52 | 270 | +0 / −3 |
 | S7 | S7 | SS-23H06-G060 (G-Switch) | 1.71 | 270 | +0 / −0 |
-| Q | Q38, Q40, Q41 | 2SC1815(RANGE:200-400) (JSCJ) | 0.06 | 0/270 | +1 / −0 |
+| Q | Q38, Q40, Q41 | 2SC1815(RANGE:200-400) (JSCJ) | 0.11 | 0/270 | +0 / −0 |
 | Q | Q39, Q42 | 2SA1015(RANGE:200-400) (JSCJ) | 2.89 | 270 | +0 / −0 |
 | U17 | U17 | CD4013BE (Texas Instruments) | 0.16 | 0 | +0 / −3 |
 | U18 | U18 | TL022CP (Texas Instruments) | 1.65 | 270 | +6 / −0 |
@@ -112,8 +112,8 @@ Toshiba 2SC1815 и 2SA1015 сняты с производства. На LCSC е�
 
 | Ранг | Позиции | Номинал | MPN | Производитель | Дистрибьютор | Склад | Статус | откл., мм | kicad_rot | +лишн / −недост. | лапки, мм |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| main | Q38, Q40, Q41 | 2SC1815 NPN | [2SC1815(RANGE:200-400)](https://www.lcsc.com/product-detail/C23895.html) | JSCJ | LCSC | 4 860 | no EOL/NRND flag (LCSC listing) | 0.06 | 0/270 | +1 / −0 | — |
-| alt | Q38, Q40, Q41 | 2SC1815 NPN | [2SC1815L-GR-T92-B](https://www.lcsc.com/product-detail/C73309.html) | UTC | LCSC | 2 020 | no EOL/NRND flag (LCSC listing) | 0.06 | 0/270 | +1 / −0 | — |
+| main | Q38, Q40, Q41 | 2SC1815 NPN | [2SC1815(RANGE:200-400)](https://www.lcsc.com/product-detail/C23895.html) | JSCJ | LCSC | 4 860 | no EOL/NRND flag (LCSC listing) | 0.11 | 0/270 | +0 / −0 | — |
+| alt | Q38, Q40, Q41 | 2SC1815 NPN | [2SC1815L-GR-T92-B](https://www.lcsc.com/product-detail/C73309.html) | UTC | LCSC | 2 020 | no EOL/NRND flag (LCSC listing) | 0.11 | 0/270 | +0 / −0 | — |
 | main | Q39, Q42 | 2SA1015 PNP | [2SA1015(RANGE:200-400)](https://www.lcsc.com/product-detail/C168617.html) | JSCJ | LCSC | 7 960 | no EOL/NRND flag (LCSC listing) | 2.89 | 270 | +0 / −0 | — |
 | alt | Q39, Q42 | 2SA1015 PNP | [2SA1015-GR](https://www.lcsc.com/product-detail/C22391908.html) | YFW | LCSC | 1 070 | no EOL/NRND flag (LCSC listing) | 2.89 | 270 | +0 / −0 | — |
 

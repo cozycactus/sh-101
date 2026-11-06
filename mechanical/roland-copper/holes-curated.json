@@ -491,6 +491,48 @@
     481.209,
     193.386
    ]
+  ],
+  "Q38": [
+   [
+    77.696,
+    200.018
+   ],
+   [
+    77.662,
+    202.612
+   ],
+   [
+    77.74,
+    205.143
+   ]
+  ],
+  "Q40": [
+   [
+    105.206,
+    161.904
+   ],
+   [
+    107.855,
+    161.934
+   ],
+   [
+    110.504,
+    161.93
+   ]
+  ],
+  "Q41": [
+   [
+    308.318,
+    201.764
+   ],
+   [
+    308.389,
+    204.387
+   ],
+   [
+    308.299,
+    206.931
+   ]
   ]
  },
  "lugs": {
@@ -765,7 +807,8 @@
   "SW5": "8 pins (4 rows x 2) + 4 corner lugs. Left lugs (300.10,173.29), (300.06,197.31) are faint, hand-measured, +-0.3 mm.",
   "RV10-RV25": "3 pins (2 at the lower end, 1 at the upper end) + 2 lugs, from an RV13 template snapped to holes/bright peaks; each crop viewed. RV23 pin 1 hand-corrected.",
   "RV9-axis": "Task 5 / ruling R17: RV9 shaft axis = centre of the original pot body circle on the drawing, least-squares fit to the outline at 111 of 120 radial samples (3 deg steps, outliers > 0.15 mm dropped at the terminal box): centre (65.065, 185.509), r 7.26 mm, median residual 0.04 mm. The inner shaft circle gives (65.23, 185.30) by Hough. Axes of the other panel parts are derived in rc/axes.py (lug line / lug centroid / ring-circle fit), not stored.",
-  "D37": "Task 5a: NOT FOUND on the 052H398-1 drawing, so no parts.D37. No D37 label, LED outline or unused 2.54 mm hole pair is printed anywhere on it (whole strip viewed; work/curation/D37left.png, D37tr38.png, D36area.png). The only LED outline at the left end is D36's box near TR40 (D36 + LED arrows): 3 holes, (104.35,154.65) and (104.23,156.61) on one pad, (107.12,154.92). D37's two nets (anode = TR38 C = TR39 C; cathode = TR38 E = D36 A) leave TR38 (holes (77.6,200.0) / (77.6,202.6)) as two traces that run left and down off the drawing's bottom edge (y 221.9) at x 64-70, so D37 sat on board area that the drawing does not show. D37 left at (55.33,230.6) pending a ruling."
+  "D37": "Task 5a: NOT FOUND on the 052H398-1 drawing, so no parts.D37. No D37 label, LED outline or unused 2.54 mm hole pair is printed anywhere on it (whole strip viewed; work/curation/D37left.png, D37tr38.png, D36area.png). The only LED outline at the left end is D36's box near TR40 (D36 + LED arrows): 3 holes, (104.35,154.65) and (104.23,156.61) on one pad, (107.12,154.92). D37's two nets (anode = TR38 C = TR39 C; cathode = TR38 E = D36 A) leave TR38 (holes (77.6,200.0) / (77.6,202.6)) as two traces that run left and down off the drawing's bottom edge (y 221.9) at x 64-70, so D37 sat on board area that the drawing does not show. D37 left at (55.33,230.6) pending a ruling.",
+  "Q38-Q40-Q41": "Task 5b: 3 holes each at 2.54 mm pitch (E, C, B in that order along the line), read on 8x crops (work/curation/Q38.png, Q40.png, Q41.png). Q38 and Q41 are three auto holes each. Q40: holes 1-2 are auto holes; hole 3 (110.504,161.93) is INFERRED (pitch 2.649 mm from hole 2): the drawing prints the TR40 outline ring over it, no white hole is visible; the auto hole at (112.97,161.91) belongs to the neighbouring resistor pad."
  },
  "axes": {
   "RV9": [

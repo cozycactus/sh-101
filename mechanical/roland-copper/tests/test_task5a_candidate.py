@@ -18,6 +18,7 @@ from swboard_split import RIBBON, label_name  # noqa: E402
 OLD_PCB = ROOT / "before" / "task5a" / "sh-101_control_board.kicad_pcb"
 CAND_PCB = ROOT / "candidate" / "sh101-control" / "sh-101_control_board.kicad_pcb"
 PROP = re.compile(r'\n\t\t\(property "[^"]*" "(?:[^"\\]|\\.)*"\n(?:\t\t\t[^\n]*\n)*?\t\t\)')
+Q5B = ("Q38", "Q40", "Q41")      # replaced by Task 5b (tools/apply_q_wide.py)
 UNITS = re.compile(r"\n\t\t\(units\n(?:\t\t\t[^\n]*\n)*?\t\t\)")
 
 
@@ -47,5 +48,10 @@ def test_candidate_changes_only_what_task5a_changes():
         assert UNITS.sub("", PROP.sub("", ob[ref])) == UNITS.sub("", PROP.sub("", nb[ref])), ref
         old = old.replace(ob[ref], f"<{ref}>")
         new = new.replace(nb[ref], f"<{ref}>")
+    q_old, q_new = blocks_by_ref(old, set(Q5B)), blocks_by_ref(new, set(Q5B))   # 5. Task 5b: wide TO-92
+    for ref in Q5B:
+        assert 'TO-92_Inline"' in q_old[ref] and "TO-92_Inline_Wide" in q_new[ref], ref
+        old = old.replace(q_old[ref], "")   # 5b moves the block to after the last footprint
+        new = new.replace(q_new[ref], "")
     assert old == new                                         # every other byte as before
     assert '(pins "3" "7" "2" "4" "6" "8")' in nb["S7"]
