@@ -36,6 +36,8 @@ RIM_OPEN_MM = 0.3                # leftover anti-aliased rim of silk on paper is
 MIN_AREA_MM2 = 0.5               # brief
 NORMAL_TIE = 1.05                # a second direction is also the normal only if its silk run is within 5% of the shortest
 ZIG_MAX_MM2 = 5.0                # hole-less components smaller than this are checked for zigzag shape
+ZIG_DEFECTS = 4                  # zigzag evidence: >= 4 convexity defects deeper than ZIG_DEPTH_MM (a smooth arc/L has <= 2)
+ZIG_DEPTH_MM = 0.25
 ZIG_FILL = 0.45                  # synthetic zigzags fill 0.37-0.42; hole-less real track fragments in the VR13 window fill >= 0.67
 ADD_R_MM = 0.3                   # holes-curated "add" has no radius; typical hole r 0.17-0.45 mm
 JUMP_LEN_MM = (0.8, 3.0)         # brief
@@ -111,7 +113,8 @@ def _drop_small(mask):
 
 def _drop_zigzags(copper, holes):
     """Remove resistor-symbol remnants: components with no hole, area < ZIG_MAX_MM2 and
-    area / convex-hull area < ZIG_FILL."""
+    area / convex-hull area < ZIG_FILL and at least ZIG_DEFECTS deep convexity defects
+    (a zigzag has many, a smooth arc or L-shaped track stub has at most 1-2)."""
     n, lab, st, _ = cv2.connectedComponentsWithStats(copper.astype(np.uint8), connectivity=8)
     has_hole = np.zeros(n, bool)
     has_hole[np.unique(lab[holes & copper])] = True
@@ -122,8 +125,17 @@ def _drop_zigzags(copper, holes):
         x, y, w, h = st[i][:4]
         cnts, _ = cv2.findContours((lab[y:y + h, x:x + w] == i).astype(np.uint8),
                                    cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        hull = cv2.contourArea(cv2.convexHull(np.vstack(cnts)))
-        if hull > 0 and st[i][4] / hull < ZIG_FILL:
+        cnt = max(cnts, key=cv2.contourArea)
+        hull = cv2.contourArea(cv2.convexHull(cnt))
+        if not (hull > 0 and st[i][4] / hull < ZIG_FILL) or len(cnt) < 5:
+            continue
+        hi = cv2.convexHull(cnt, returnPoints=False)
+        try:
+            defects = cv2.convexityDefects(cnt, hi)
+        except cv2.error:
+            defects = None
+        deep = 0 if defects is None else int((np.asarray(defects).reshape(-1, 4)[:, 3] / 256.0 > ZIG_DEPTH_MM / K).sum())
+        if deep >= ZIG_DEFECTS:
             drop[i] = True
     return copper & ~drop[lab]
 
