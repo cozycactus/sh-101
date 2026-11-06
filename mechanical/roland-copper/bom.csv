@@ -1,0 +1,71 @@
+group,refs,rank,mpn,maker,distributor,url,stock,checked,lifecycle,max_dev_mm,step_url
+RV10-25,RV10 RV11 RV20,main,PTA2043-2010CIA104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTA2043-2010CIA104/3781170,1069,2026-11-06,Active (DigiKey part status),2.721,none
+RV10-25,RV12 RV13 RV14 RV15 RV16 RV17 RV18 RV19 RV21 RV24,main,PTA2043-2010CIB104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTA2043-2010CIB104/3781172,2147,2026-11-06,Active (DigiKey part status),2.772,none
+RV10-25,RV10 RV11 RV20,alt,RA2043F-20-10EB1-A100K,Alpha (Taiwan),Mouser,https://www.mouser.com/c/?q=RA2043F-20-10EB1-A100K,295,2026-11-06,no EOL/NRND flag (Mouser listing),6.805,none
+RV10-25,RV12 RV13 RV14 RV15 RV16 RV17 RV18 RV19 RV21 RV24,alt,RA2043F-20-10EB1-B100K,Alpha (Taiwan),Mouser,https://www.mouser.com/c/?q=RA2043F-20-10EB1-B100K,1046,2026-11-06,no EOL/NRND flag (Mouser listing),6.907,none
+RV10-25,RV22 RV23 RV25,main,PTL20-10O0-105B2,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTL20-10O0-105B2/4699460,310,2026-11-06,Active (DigiKey part status),3.505,none
+RV10-25,RV22 RV23 RV25,alt,PTL30-15O0-105A2,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTL30-15O0-105A2/7314942,1118,2026-11-06,Active (DigiKey part status),3.399,none
+RV9,RV9,main,PTV09A-4020F-B104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTV09A-4020F-B104/3781124,674,2026-11-06,Active (DigiKey part status),8.114,none
+RV9,RV9,alt,PTV09A-4025F-B104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTV09A-4025F-B104/3820577,1700,2026-11-06,Active (DigiKey part status),8.114,none
+S2/S3,S2 S3,main,KC34A30.001NPS,E-Switch,DigiKey,https://www.digikey.com/en/products/detail/e-switch/KC34A30-001NPS/101800,801,2026-11-06,Active (DigiKey part status),2.584,none
+S2/S3,S2 S3,alt,A30405RNCQ,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/A30405RNCQ/2055103,248,2026-11-06,Active (DigiKey part status),2.728,none
+SW4/SW5,SW4 SW5,main,SS-23H06-G060,G-Switch,LCSC,https://www.lcsc.com/product-detail/C2848912.html,210,2026-11-06,no EOL/NRND flag (LCSC listing),1.770,none
+SW4/SW5,SW4 SW5,alt,L203011MS02Q,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/L203011MS02Q/308392,3948,2026-11-06,Active (DigiKey part status),2.328,none
+S7,S7,main,SS-23H06-G060,G-Switch,LCSC,https://www.lcsc.com/product-detail/C2848912.html,210,2026-11-06,no EOL/NRND flag (LCSC listing),1.710,none
+S7,S7,alt,L203011MS02Q,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/L203011MS02Q/308392,3948,2026-11-06,Active (DigiKey part status),2.290,none
+S6,S6,main,L102011MS02Q,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/L102011MS02Q/484143,1016,2026-11-06,Active (DigiKey part status),0.524,none
+S6,S6,alt,L202011MS02Q,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/L202011MS02Q/13853,4401,2026-11-06,Active (DigiKey part status),1.148,none
+Q,Q38 Q40 Q41,main,2SC1815(RANGE:200-400),JSCJ,LCSC,https://www.lcsc.com/product-detail/C23895.html,4860,2026-11-06,no EOL/NRND flag (LCSC listing),0.060,none
+Q,Q38 Q40 Q41,alt,2SC1815L-GR-T92-B,UTC,LCSC,https://www.lcsc.com/product-detail/C73309.html,2020,2026-11-06,no EOL/NRND flag (LCSC listing),0.060,none
+Q,Q39 Q42,main,2SA1015(RANGE:200-400),JSCJ,LCSC,https://www.lcsc.com/product-detail/C168617.html,7960,2026-11-06,no EOL/NRND flag (LCSC listing),2.889,none
+Q,Q39 Q42,alt,2SA1015-GR,YFW,LCSC,https://www.lcsc.com/product-detail/C22391908.html,1070,2026-11-06,no EOL/NRND flag (LCSC listing),2.889,none
+U17,U17,main,CD4013BE,Texas Instruments,DigiKey,https://www.digikey.com/en/products/detail/texas-instruments/CD4013BE/67245,9886,2026-11-06,Active (DigiKey part status),0.158,none
+U17,U17,alt,CD4013BEE4,Texas Instruments,Mouser,https://www.mouser.com/c/?q=CD4013BEE4,1890,2026-11-06,no EOL/NRND flag (Mouser listing),0.158,none
+U18,U18,main,TL022CP,Texas Instruments,Mouser,https://www.mouser.com/c/?q=TL022CP,2391,2026-11-06,Active (TI product page TL022; Mouser listing no EOL/NRND flag),1.649,none
+U18,U18,alt,TL062CP,Texas Instruments,DigiKey,https://www.digikey.com/en/products/detail/texas-instruments/TL062CP/277417,1482,2026-11-06,Active (DigiKey part status),1.649,none
+D35/38/39,D35 D38 D39,main,1N4148TR,onsemi,DigiKey,https://www.digikey.com/en/products/detail/onsemi/1N4148TR/458811,817540,2026-11-06,Active (DigiKey part status),0.168,none
+D35/38/39,D35 D38 D39,alt,1N4148-TAP,Vishay,DigiKey,https://www.digikey.com/en/products/detail/vishay-general-semiconductor-diodes-division/1N4148-TAP/3104053,17609,2026-11-06,Active (DigiKey part status),0.168,none
+LED,D36 D37 D40 D41 D42 D43 D44 D45 D46,main,WP113IDT,Kingbright,Mouser,https://www.mouser.com/c/?q=WP113IDT,4998,2026-11-06,no EOL/NRND flag (Mouser listing),0.178,none
+LED,D36 D37 D40 D41 D42 D43 D44 D45 D46,alt,SSL-LX2573SID,Lumex,Mouser,https://www.mouser.com/c/?q=SSL-LX2573SID,10642,2026-11-06,no EOL/NRND flag (Mouser listing),0.178,none
+R,R168,main,MFR-25FBF52-220R,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-220R/9138097,16288,2026-11-06,Active (DigiKey part status),1.939,none
+R,R168,alt,MFR0W4F2200A50,UNI-ROYAL,LCSC,https://www.lcsc.com/product-detail/C57439.html,10550,2026-11-06,no EOL/NRND flag (LCSC listing),1.939,none
+R,R14,main,MFR-25FBF52-270R,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-270R/9138105,6776,2026-11-06,Active (DigiKey part status),0.000,none
+R,R14,alt,CFR-25JB-52-270R,Yageo,Mouser,https://www.mouser.com/c/?q=CFR-25JB-52-270R,8445,2026-11-06,no EOL/NRND flag (Mouser listing),0.000,none
+R,R172,main,MFR-25FBF52-1K,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-1K/13011,39488,2026-11-06,Active (DigiKey part status),0.067,none
+R,R172,alt,MFR0W4F1001A50,UNI-ROYAL,LCSC,https://www.lcsc.com/product-detail/C57435.html,650,2026-11-06,no EOL/NRND flag (LCSC listing),0.067,none
+R,R197,main,MFR-25FBF52-3K3,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-3K3/9138148,24859,2026-11-06,Active (DigiKey part status),,none
+R,R197,alt,MFR0W4F3301A50,UNI-ROYAL,LCSC,https://www.lcsc.com/product-detail/C58610.html,6850,2026-11-06,no EOL/NRND flag (LCSC listing),,none
+R,R190,main,MFR-25FBF52-18K,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-18K/9138059,5490,2026-11-06,Active (DigiKey part status),,none
+R,R190,alt,CFR-25JB-52-18K,Yageo,Mouser,https://www.mouser.com/c/?q=CFR-25JB-52-18K,10520,2026-11-06,no EOL/NRND flag (Mouser listing),,none
+R,R175 R180 R192 R195,main,MFR-25FBF52-33K,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-33K/9138137,11315,2026-11-06,Active (DigiKey part status),0.072,none
+R,R175 R180 R192 R195,alt,CFR-25JB-52-33K,Yageo,Mouser,https://www.mouser.com/c/?q=CFR-25JB-52-33K,47899,2026-11-06,no EOL/NRND flag (Mouser listing),0.072,none
+R,R13 R169 R170 R181 R182 R188,main,MFR-25FBF52-47K,Yageo,Mouser,https://www.mouser.com/c/?q=MFR-25FBF52-47K,9016,2026-11-06,no EOL/NRND flag (Mouser listing),0.866,none
+R,R13 R169 R170 R181 R182 R188,alt,MFR0W4F4702A50,UNI-ROYAL,LCSC,https://www.lcsc.com/product-detail/C58605.html,1050,2026-11-06,no EOL/NRND flag (LCSC listing),0.866,none
+R,R183,main,MFR-25FBF52-68K,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-68K/9138202,9980,2026-11-06,Active (DigiKey part status),0.000,none
+R,R183,alt,MFR0W4F6802A50,UNI-ROYAL,LCSC,https://www.lcsc.com/product-detail/C58630.html,2600,2026-11-06,no EOL/NRND flag (LCSC listing),0.000,none
+R,R176,main,MFR-25FBF52-82K,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-82K/9138208,11855,2026-11-06,Active (DigiKey part status),,none
+R,R176,alt,MFR0W4F8202A50,UNI-ROYAL,LCSC,https://www.lcsc.com/product-detail/C58623.html,8800,2026-11-06,no EOL/NRND flag (LCSC listing),,none
+R,R173 R185 R189 R191,main,MFR-25FBF52-100K,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-100K/13473,2988,2026-11-06,Active (DigiKey part status),0.517,none
+R,R173 R185 R189 R191,alt,MFR0W4F1003A50,UNI-ROYAL,LCSC,https://www.lcsc.com/product-detail/C58597.html,850,2026-11-06,no EOL/NRND flag (LCSC listing),0.517,none
+R,R171 R178 R196 R198,main,MFR-25FBF52-120K,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-120K/9138049,3926,2026-11-06,Active (DigiKey part status),0.099,none
+R,R171 R178 R196 R198,alt,MFR0W4F1203A50,UNI-ROYAL,LCSC,https://www.lcsc.com/product-detail/C58671.html,3600,2026-11-06,no EOL/NRND flag (LCSC listing),0.099,none
+R,R177 R193,main,MFR-25FBF52-150K,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-150K/13508,7052,2026-11-06,Active (DigiKey part status),0.146,none
+R,R177 R193,alt,MFR0W4F1503A50,UNI-ROYAL,LCSC,https://www.lcsc.com/product-detail/C58618.html,11450,2026-11-06,no EOL/NRND flag (LCSC listing),0.146,none
+R,R186,main,MFR-25FBF52-200K,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-200K/13547,10728,2026-11-06,Active (DigiKey part status),0.000,none
+R,R186,alt,MFR0W4F2003A50,UNI-ROYAL,LCSC,https://www.lcsc.com/product-detail/C58614.html,7450,2026-11-06,no EOL/NRND flag (LCSC listing),0.000,none
+R,R167 R179 R184,main,MFR-25FBF52-220K,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-220K/9138096,6863,2026-11-06,Active (DigiKey part status),2.430,none
+R,R167 R179 R184,alt,MFR0W4F2203A50,UNI-ROYAL,LCSC,https://www.lcsc.com/product-detail/C58662.html,350,2026-11-06,no EOL/NRND flag (LCSC listing),2.430,none
+R,R187,main,MFR-25FBF52-680K,Yageo,DigiKey,https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-680K/9138200,8991,2026-11-06,Active (DigiKey part status),2.421,none
+R,R187,alt,MFR0W4F6803A50,UNI-ROYAL,LCSC,https://www.lcsc.com/product-detail/C58631.html,5000,2026-11-06,no EOL/NRND flag (LCSC listing),2.421,none
+R,R174,main,MFR-25FBF52-2M2,Yageo,Mouser,https://www.mouser.com/c/?q=MFR-25FBF52-2M2,11230,2026-11-06,no EOL/NRND flag (Mouser listing),0.123,none
+R,R174,alt,CFR-25JB-52-2M2,Yageo,Mouser,https://www.mouser.com/c/?q=CFR-25JB-52-2M2,13389,2026-11-06,no EOL/NRND flag (Mouser listing),0.123,none
+C,C60,main,FG28X7R1H103KNT06,TDK,Mouser,https://www.mouser.com/c/?q=FG28X7R1H103KNT06,13833,2026-11-06,no EOL/NRND flag (Mouser listing),0.079,none
+C,C60,alt,K103K10X7RF5UH5,Vishay,Mouser,https://www.mouser.com/c/?q=K103K10X7RF5UH5,22384,2026-11-06,no EOL/NRND flag (Mouser listing),0.079,none
+C,C162,main,K103K15X7RF5TL2,Vishay,Mouser,https://www.mouser.com/c/?q=K103K15X7RF5TL2,64934,2026-11-06,no EOL/NRND flag (Mouser listing),0.335,none
+C,C162,alt,FG18X7R1H103KNT06,TDK,Mouser,https://www.mouser.com/c/?q=FG18X7R1H103KNT06,10861,2026-11-06,no EOL/NRND flag (Mouser listing),0.335,none
+C,C61,main,ECE-A1HN100U,Panasonic,Mouser,https://www.mouser.com/c/?q=ECE-A1HN100U,11552,2026-11-06,no EOL/NRND flag (Mouser listing),0.000,none
+C,C61,alt,ECE-A1CN100U,Panasonic,Mouser,https://www.mouser.com/c/?q=ECE-A1CN100U,1586,2026-11-06,no EOL/NRND flag (Mouser listing),0.000,none
+C,C63,main,ECA-1HM2R2,Panasonic,Mouser,https://www.mouser.com/c/?q=ECA-1HM2R2,7403,2026-11-06,no EOL/NRND flag (Mouser listing),0.000,none
+C,C63,alt,ESK225M050AC3AA,KEMET,Mouser,https://www.mouser.com/c/?q=ESK225M050AC3AA,5627,2026-11-06,no EOL/NRND flag (Mouser listing),0.000,none
+C,C64,main,ESK105M050AC3AA,KEMET,Mouser,https://www.mouser.com/c/?q=ESK105M050AC3AA,35513,2026-11-06,no EOL/NRND flag (Mouser listing),,none
+C,C64,alt,ESH105M050AC3AA,KEMET,Mouser,https://www.mouser.com/c/?q=ESH105M050AC3AA,15076,2026-11-06,no EOL/NRND flag (Mouser listing),,none
