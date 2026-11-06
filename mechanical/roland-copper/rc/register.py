@@ -67,19 +67,50 @@ TAPER_PX = 400.0   # TPS correction fades out (gaussian) with distance outside t
 TIE = 0.005                                                                 # p95 tie band, mm
 
 
-def _predict_model(model, smooth, src, dst, q):
-    """model: 'affine' | 'pw' (piecewise inside hull, affine outside) | 'tps' (affine + smoothing
-    thin-plate spline of the remaining displacement; continuous at the hull, and outside it the
-    correction is tapered to zero by Warp.apply so the far field is the global affine)."""
+def make_predictor(model, smooth, src, dst, fast_pw=False):
+    """The one prediction function used both by the LOO selection and by Warp.apply.
+
+    'affine'; 'pw' = skimage PiecewiseAffineTransform inside hull(src), affine outside;
+    'tps' = affine + smoothing thin-plate spline of the remaining displacement, continuous at
+    the hull and tapered to zero outside it (gaussian, TAPER_PX) so the far field is the affine.
+    Returns f(q (M,2)) -> (M,2) mm."""
     M = _affine_fit(src, dst)
     if model == "affine":
-        return _affine_apply(M, q)
+        return lambda q: _affine_apply(M, np.atleast_2d(q))
+    tri = Delaunay(src)
+    if model == "pw" and fast_pw:        # LOO only: barycentric interpolation, identical to skimage's
+        return lambda q: _predict(src, dst, M, np.atleast_2d(q))
     if model == "pw":
-        return _predict(src, dst, M, q)
+        pw = PiecewiseAffineTransform()
+        pw.estimate(src, dst)
+
+        def f_pw(q):
+            q = np.atleast_2d(q)
+            out = _affine_apply(M, q)
+            ins = tri.find_simplex(q) >= 0
+            if ins.any():
+                out[ins] = pw(q[ins])
+            return out
+        return f_pw
     from scipy.interpolate import RBFInterpolator
-    k = RBFInterpolator(src / 1000.0, dst - _affine_apply(M, src), kernel="thin_plate_spline",
-                        smoothing=smooth)
-    return _affine_apply(M, q) + k(q / 1000.0)
+    import shapely
+    hull = shapely.MultiPoint(src).convex_hull
+    rbf = RBFInterpolator(src / 1000.0, dst - _affine_apply(M, src), kernel="thin_plate_spline",
+                          smoothing=smooth)
+
+    def f_tps(q):
+        q = np.atleast_2d(q)
+        corr = rbf(q / 1000.0)
+        ins = tri.find_simplex(q) >= 0
+        if not ins.all():
+            d = shapely.distance(hull, shapely.points(q[~ins]))
+            corr[~ins] *= np.exp(-(d / TAPER_PX) ** 2)[:, None]
+        return _affine_apply(M, q) + corr
+    return f_tps
+
+
+def _predict_model(model, smooth, src, dst, q):
+    return make_predictor(model, smooth, src, dst, fast_pw=True)(q)
 
 
 def _loo(src, dst, model="pw", smooth=0.0):
@@ -124,34 +155,10 @@ class Warp:
         self.coverage = coverage
         self.model, self.smoothing, self.models = model, smoothing, models
         self.affine = _affine_fit(self.src, self.dst)
-        if model == "pw":
-            self._pw = PiecewiseAffineTransform()
-            self._pw.estimate(self.src, self.dst)
-            self._tri = Delaunay(self.src)
-        elif model == "tps":
-            from scipy.interpolate import RBFInterpolator
-            from shapely.geometry import MultiPoint
-            self._tri = Delaunay(self.src)
-            self._hull = MultiPoint(self.src.tolist()).convex_hull
-            self._rbf = RBFInterpolator(self.src / 1000.0, self.dst - _affine_apply(self.affine, self.src),
-                                        kernel="thin_plate_spline", smoothing=smoothing)
+        self._f = make_predictor(model, smoothing, self.src, self.dst)
 
     def apply(self, px):
-        q = np.atleast_2d(np.asarray(px, float))
-        out = _affine_apply(self.affine, q)
-        if self.model == "tps":
-            corr = self._rbf(q / 1000.0)
-            ins = self._tri.find_simplex(q) >= 0
-            if not ins.all():
-                import shapely
-                d = shapely.distance(self._hull, shapely.points(q[~ins]))
-                corr[~ins] *= np.exp(-(d / TAPER_PX) ** 2)[:, None]    # far field -> global affine
-            out = out + corr
-        elif self.model == "pw":
-            ins = self._tri.find_simplex(q) >= 0
-            if ins.any():
-                out[ins] = self._pw(q[ins])
-        return out
+        return self._f(np.asarray(px, float))
 
     def worst(self, k=5):
         return [{"src_px": self.src[i].tolist(), "dst_mm": self.dst[i].tolist(),

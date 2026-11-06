@@ -5,6 +5,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+import rc.register as R  # noqa: E402
 from rc.register import Warp, fit_warp, real_pairs  # noqa: E402
 
 
@@ -74,3 +75,26 @@ def test_real_residuals():
     w = fit_warp(*real_pairs())   # residuals are leave-one-out residuals of the kept pairs (R27)
     r = w.residuals
     assert np.median(r) < 0.3 and np.percentile(r, 95) < 0.6
+
+
+def test_loo_prediction_equals_shipped_warp():
+    from scipy.spatial import ConvexHull
+    from rc.register import _predict_model
+    px, mm = _synth()
+    w = fit_warp(px, mm)
+    assert w.model == "tps"
+    i = int(ConvexHull(w.src).vertices[0])            # hull vertex: outside the hull of the rest
+    m = np.arange(len(w.src)) != i
+    loo = _predict_model("tps", w.smoothing, w.src[m], w.dst[m], w.src[i:i + 1])
+    shipped = Warp(w.src[m], w.dst[m], np.zeros(m.sum()), model="tps", smoothing=w.smoothing)
+    assert np.allclose(loo, shipped.apply(w.src[i:i + 1]), atol=1e-12)
+    assert np.isclose(np.hypot(*(loo[0] - w.dst[i])), R._loo(w.src, w.dst, "tps", w.smoothing)[i])
+
+
+def test_fast_pw_equals_skimage():
+    from rc.register import make_predictor
+    px, mm = _synth()
+    q = np.c_[np.random.default_rng(5).uniform(0, 10000, 300), np.random.default_rng(6).uniform(0, 1500, 300)]
+    a = make_predictor("pw", 0.0, px, mm)(q)
+    b = make_predictor("pw", 0.0, px, mm, fast_pw=True)(q)
+    assert np.allclose(a, b, atol=1e-6)
