@@ -45,45 +45,72 @@ def track(p, q, comp, w=1.0):
     return {"pts": [list(shift(p)), list(shift(q))], "width": w, "component": comp}
 
 
+def zone(cx, cy, half, comp):
+    x, y = shift((cx, cy))
+    return {"polygon": [[x - half, y - half], [x + half, y - half], [x + half, y + half], [x - half, y + half]],
+            "holes": [], "component": comp}
+
+
+def both(j):
+    return {j["comp_a"], j["comp_b"]}
+
+
 def test_dashed_line_between_two_copper_pieces():
     cu = {"tracks": [track((0, 0), (0, 4), 1), track((10, 0), (10, 4), 2)], "zones": []}
     j = find(dashes((0, 0), (10, 0)), ident, holes_at((0, 0), (10, 0)), cu)
-    assert len(j) == 1
-    assert {j[0]["comp_a"], j[0]["comp_b"]} == {1, 2}
-    assert j[0]["flag_a"] is None and j[0]["flag_b"] is None
-    assert abs(j[0]["length"] - 10) < 0.2
+    assert len(j) == 1 and both(j[0]) == {1, 2}
+    assert j[0]["flag_a"] == "hole" and j[0]["flag_b"] == "hole" and not j[0]["suspect"]
 
 
 def test_ambiguous_end():
     cu = {"tracks": [track((0, 0), (0, 4), 1), track((10, 0), (10, 4), 2)], "zones": []}
     j = find(dashes((0, 0), (10, 0)), ident, holes_at((0, 0.4), (0, -0.5), (10, 0)), cu)
-    assert len(j) == 1
-    assert "ambiguous" in (j[0]["flag_a"], j[0]["flag_b"])
+    assert len(j) == 1 and (j[0]["ambiguous_a"] or j[0]["ambiguous_b"])
 
 
-def test_dash_crossing_track_without_holes_is_no_jumper():
+def test_dash_crossing_track_without_ends_is_no_jumper():
     cu = {"tracks": [track((5, -3), (5, 3), 7)], "zones": []}
     assert find(dashes((2, 0), (8, 0)), ident, holes_at((5, 3)), cu) == []
+    assert find(dashes((0, 0), (10, 0)), ident, [], cu) == []      # long line, ends on bare paper
 
 
 def test_partial_line_extended_to_hole():
     cu = {"tracks": [track((0, 0), (0, 4), 1), track((10, 0), (10, 4), 2)], "zones": []}
-    # only the first 7.3 mm of the 10 mm jumper are detected; the end hole lies 2.7 mm beyond
     j = find(dashes((0, 0), (7.3, 0)), ident, holes_at((0, 0), (10, 0)), cu)
-    assert len(j) == 1
-    assert "extended" in (j[0]["flag_a"], j[0]["flag_b"])
-    assert {j[0]["comp_a"], j[0]["comp_b"]} == {1, 2}
-    assert abs(j[0]["length"] - 10) < 0.05
+    assert len(j) == 1 and "extended" in (j[0]["flag_a"], j[0]["flag_b"])
+    assert both(j[0]) == {1, 2} and abs(j[0]["length"] - 10) < 0.05 and not j[0]["suspect"]
 
 
-def test_no_copper_flag():
-    cu = {"tracks": [track((0, 0), (0, 4), 1)], "zones": []}
-    j = find(dashes((0, 0), (10, 0)), ident, holes_at((0, 0), (10, 0)), cu)
-    assert j[0]["comp_b"] is None and "no_copper" in (j[0]["flag_a"] or j[0]["flag_b"])
-
-
-def test_long_holeless_line_on_copper_is_kept_and_short_one_is_not():
-    cu = {"tracks": [track((0, 0), (0, 4), 1), track((10, 0), (10, 4), 2)], "zones": []}
+def test_ends_on_pads_without_holes():
+    cu = {"tracks": [], "zones": [zone(0, 0, 1.5, 1), zone(10, 0, 1.5, 2)]}
     j = find(dashes((0, 0), (10, 0)), ident, [], cu)
-    assert len(j) == 1 and j[0]["flag_a"] == "no_hole" and {j[0]["comp_a"], j[0]["comp_b"]} == {1, 2}
-    assert find(dashes((0, 0), (3, 0)), ident, [], cu) == []
+    assert len(j) == 1 and both(j[0]) == {1, 2}
+    assert j[0]["flag_a"] == "dash_on_pad" and j[0]["flag_b"] == "dash_on_pad"
+
+
+def test_j01_pattern_truncated_line_resolves_to_pad_not_crossed_track():
+    # line cut short (6.5 mm of 10) just past a track it crosses; the real pad lies at 10 mm
+    cu = {"tracks": [track((5.5, -3), (5.5, 3), 99, w=1.0), track((0, 0), (0, 3), 1)],
+          "zones": [zone(10, 0, 1.5, 2)]}
+    j = find(dashes((0, 0), (6.5, 0)), ident, holes_at((0, 0)), cu)
+    assert len(j) == 1 and both(j[0]) == {1, 2}
+    assert 99 not in both(j[0]) and j[0]["flag_b"] == "extended" and abs(j[0]["length"] - 9.3) < 0.8
+
+
+def test_two_dash_line_over_crossing_tracks_with_lands_is_kept():
+    # rej00 pattern: only 3 dashes survive between tracks; lands at both ends 10 mm apart
+    cu = {"tracks": [track((4, -3), (4, 3), 91), track((6, -3), (6, 3), 92)],
+          "zones": [zone(0, 0, 1.5, 1), zone(10, 0, 1.5, 2)]}
+    j = find(dashes((2, 0), (8, 0), on=1.5, off=1.0), ident, [], cu)
+    assert len(j) == 1 and both(j[0]) == {1, 2}
+
+
+def test_curated_override_wins():
+    cu = {"tracks": [track((0, 0), (0, 4), 1), track((10, 0), (10, 4), 2), track((10.4, 0), (10.4, 4), 3)],
+          "zones": []}
+    cur = [{"id": "x", "a": list(shift((0, 0))), "b": list(shift((10, 0))), "comp_b": 3}]
+    j = find(dashes((0, 0), (10, 0)), ident, holes_at((0, 0), (10, 0)), cu, curated=cur)
+    assert len(j) == 1 and j[0]["comp_b"] == 3 and j[0]["flag_a"] == "curated" == j[0]["flag_b"]
+    cur2 = [{"id": "y", "a": [50.0, 50.0], "b": [60.0, 50.0], "comp_a": 8, "comp_b": 9}]
+    j = find(dashes((0, 0), (10, 0)), ident, holes_at((0, 0), (10, 0)), cu, curated=cur2)
+    assert len(j) == 2 and any(r["comp_a"] == 8 for r in j)

@@ -1,25 +1,29 @@
 """Task 10: wire jumpers ("J") of the original board from the dashed lines of the drawing.
 
-A jumper is a dashed line whose ends are original holes (R34).  The result links COPPER
-COMPONENTS (work/copper_geom.json) rather than pads: today's board has no footprint pads at the
-original jumper holes.  A dash that merely crosses a track is a silkscreen cut (Task 8b, R32),
-never a jumper: a line is kept only when at least one end resolves to a hole.
+A jumper is a ~10 mm dashed line whose ends are original holes or lands (R34).  The result links
+COPPER COMPONENTS (work/copper_geom.json), not pads.  A dash line that merely crosses a track is a
+silkscreen cut (Task 8b, R32), never a jumper: an end is only accepted at a hole or a LAND (a place
+that is wider than a track: a pad or a pour, never a 0.7-1.0 mm track).
 
-find(jumper_mask, warp, holes, copper) -> [{"a","b","comp_a","comp_b","length","flag_a","flag_b",
-"extended"}], a/b in board mm (hole centres where a hole was found).
-flag_x: None | "ambiguous" (two holes within END_TOL of the end) | "no_hole" | "no_copper"
-        | "extended" (the end was not at a hole: the line was prolonged to the next hole on it).
-"no_hole": the last dash is printed over the pad's hole, so the hole was not detected; the end is
-the dash end and comp_x is the copper component under it (within END_COPPER_TOL), if any.
-Lines broken by a gap up to MERGE_GAP are merged when neither facing end is at a hole.
-A line with no hole at either end is kept only when it is long and both ends lie on copper, or
-very long with 4+ dashes (otherwise it is a silkscreen cut crossing a track, R32).
+find(jumper_mask, warp, holes, copper, rejected=None, curated=()) ->
+  [{"a","b","comp_a","comp_b","length","flag_a","flag_b","ambiguous_a","ambiguous_b","suspect",
+    "n_dashes"}]   a/b in board mm.
+flag_x says how the end was resolved:
+  "hole"        a detected hole within END_TOL of the dash-line end (ambiguous_x: two holes there);
+  "dash_on_pad" the last dash lies on a land (its hole is hidden under the dash): end = dash end;
+  "extended"    the line is shorter than SHORT_LEN: prolonged along its direction to the hole, or
+                else the land, that brings it nearest to the standard length STD_LEN (<= MAX_LEN);
+  "curated"     end taken from holes-curated.json "jumpers" (hand-checked on a crop);
+  None          unresolved (comp_x None).
+suspect: length < SHORT_LEN.
 """
+
 import math
 
 import cv2
 import numpy as np
 from shapely.geometry import LineString, Point, Polygon
+from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
 END_TOL = 1.0        # mm, a dash-line end is at a hole within this
@@ -28,13 +32,20 @@ PERP_MAX = 0.35      # mm, sideways offset of a dash from the line
 ANG_MAX = 12.0       # deg, orientation difference of dashes of one line
 EXT_MAX = 3.0        # mm, how far past the last dash a hole may lie to prolong the line
 EXT_PERP = 0.4       # mm, sideways distance of that hole from the line
+HOLE_TOL = 0.6       # mm, copper this close to a hole centre (the drill cut-out is part of the pad)
 COPPER_TOL = 0.3     # mm, hole centre this close to copper counts as on it
-MIN_LEN = 1.5        # mm, shorter lines are not jumpers
+MIN_LEN = 7.0        # mm, shorter lines are not jumpers (the standard one is ~10 mm)
+LAND_ERODE = 0.52    # mm, a land survives shrinking by this (tracks are <= 1.0 wide)
+LAND_NEAR = 0.35     # mm, a point this close to a land core is on the land
+SHORT_LEN = 9.5      # mm, shorter lines are extended / flagged suspect
+STD_LEN = 10.0       # mm, standard jumper length
+MAX_LEN = 11.3       # mm, longest accepted after extension
+MIN_DASHES = 3       # a dashed line has at least this many dashes (two are a pair of symbol bars)
+STEP = 0.1           # mm, walking step of the land search
+CURATE_TOL = 1.5     # mm, curated end matches an automatic end within this
 MIN_AREA_PX = 4
 END_COPPER_TOL = 0.5  # mm, copper under a dash end where no hole was detected
 MERGE_GAP = 3.5      # mm, fragments of one line (no hole between them) are merged across this
-MIN_LEN_NOHOLE = 6.0  # mm, line without any hole at its ends: at least this long and on copper at both ends
-LONG_NOHOLE = 8.0     # mm, ... or at least this long with >= 4 dashes (a jumper is ~10 mm)
 
 
 def _dashes(mask, warp):
@@ -101,17 +112,6 @@ def _holes_near(p, holes, tol):
     return sorted((d, h) for d, h in out if d <= tol)
 
 
-def _extend(p, u, holes):
-    """Hole on the line within EXT_MAX beyond the end p (u points away from the line)."""
-    best = None
-    for h in holes:
-        v = np.array([h.x - p[0], h.y - p[1]])
-        along, perp = v @ u, abs(v[0] * u[1] - v[1] * u[0])
-        if 0 < along <= EXT_MAX and perp <= EXT_PERP and (best is None or along < best[0]):
-            best = (along, h)
-    return best[1] if best else None
-
-
 class _Copper:
     def __init__(self, copper):
         self.geoms, self.comps = [], []
@@ -123,6 +123,12 @@ class _Copper:
             self.geoms.append(Polygon(z["polygon"], [list(h) for h in z.get("holes", [])]).buffer(0))
             self.comps.append(z["component"])
         self.tree = STRtree(self.geoms)
+        self._core = {}
+
+    def core(self, i):
+        if i not in self._core:
+            self._core[i] = self.geoms[i].buffer(-LAND_ERODE)
+        return self._core[i]
 
     def at(self, x, y, tol=COPPER_TOL):
         pt = Point(x, y)
@@ -134,25 +140,91 @@ class _Copper:
         return best[1] if best else None
 
 
-def _end(p, u, holes, cu):
-    """Resolve one line end -> (xy, comp, flag)."""
+def _land(cu, p):
+    """(comp, 1.0) when p is within LAND_NEAR of the core of a copper piece that stays non-empty
+    after shrinking by LAND_ERODE (so a pad or a pour; a track of width <= 2*LAND_ERODE vanishes)."""
+    pt = Point(float(p[0]), float(p[1]))
+    best = None
+    for i in cu.tree.query(pt.buffer(LAND_NEAR + LAND_ERODE + 0.1)):
+        core = cu.core(i)
+        if core.is_empty:
+            continue
+        d = core.distance(pt)
+        if d <= LAND_NEAR and (best is None or d < best[0]):
+            best = (d, cu.comps[i])
+    return (best[1], 1.0) if best else None
+
+
+def _land_comp(cu, x, y):
+    """Component under a hole: a land if there is one, else copper within HOLE_TOL."""
+    r = _land(cu, (x, y))
+    return r[0] if r else cu.at(x, y, HOLE_TOL)
+
+
+def _hole_end(p, holes, cu):
     near = _holes_near(p, holes, END_TOL)
-    flag = None
-    if near:
-        h = near[0][1]
-        if len(near) > 1:
-            flag = "ambiguous"
-    else:
-        h = _extend(p, u, holes)
-        flag = "extended" if h else "no_hole"
-    if h is None:
-        return [round(float(p[0]), 3), round(float(p[1]), 3)], cu.at(p[0], p[1], END_COPPER_TOL), flag
-    comp = cu.at(h.x, h.y)
-    if comp is None and flag in (None, "extended"):
-        flag = "no_copper"
-    elif comp is None:
-        flag = flag + "+no_copper"
-    return [h.x, h.y], comp, flag
+    if not near:
+        return None
+    h = near[0][1]
+    return [h.x, h.y], _land_comp(cu, h.x, h.y), len(near) > 1
+
+
+def _land_end(p, u, cu):
+    for s in (0.4, 0.2, 0.0, -0.2, -0.4, -0.6, -0.8, -1.0):
+        q = p + u * s
+        r = _land(cu, q)
+        if r:
+            return [round(float(p[0]), 3), round(float(p[1]), 3)], r[0]
+    return None
+
+
+def _extend_end(p, u, budget, length, holes, cu):
+    """Walk from end p along u (<= budget mm): holes on the line first, then lands; choose the
+    candidate whose total length is nearest STD_LEN."""
+    best = None
+    for h in holes:
+        v = np.array([h.x - p[0], h.y - p[1]])
+        s, perp = v @ u, abs(v[0] * u[1] - v[1] * u[0])
+        if 0 < s <= budget and perp <= EXT_PERP:
+            c = (abs(length + s - STD_LEN), [h.x, h.y], cu.at(h.x, h.y))
+            if best is None or c[0] < best[0]:
+                best = c
+    if best and best[0] <= 1.2:
+        return best[1], best[2]
+    cand, prev = None, False
+    for k in range(1, int(budget / STEP) + 1):
+        q = p + u * (k * STEP)
+        r = _land(cu, q)
+        if r and not prev:                       # first point of each land run
+            c = (abs(length + k * STEP - STD_LEN), [round(float(q[0]), 3), round(float(q[1]), 3)], r[0])
+            if cand is None or c[0] < cand[0]:
+                cand = c
+        prev = bool(r)
+    if cand:
+        return cand[1], cand[2]
+    return (best[1], best[2]) if best else None
+
+
+def _resolve(a, b, u, length, holes, cu):
+    out = []
+    for p, d in ((a, -u), (b, u)):
+        r = None
+        if length >= SHORT_LEN - 0.5:
+            h = _hole_end(p, holes, cu)
+            if h:
+                r = (h[0], h[1], "hole", h[2])
+            else:
+                le = _land_end(p, d, cu)
+                if le:
+                    r = (le[0], le[1], "dash_on_pad", False)
+        out.append(r)
+    for k, (p, d) in enumerate(((a, -u), (b, u))):
+        if out[k] is None and length < SHORT_LEN:
+            budget = MAX_LEN - length
+            e = _extend_end(p, d, budget, length, holes, cu)
+            if e:
+                out[k] = (e[0], e[1], "extended", False)
+    return out
 
 
 def _merge(groups, dashes, holes):
@@ -186,25 +258,80 @@ def _merge(groups, dashes, holes):
     return groups
 
 
-def find(jumper_mask, warp, holes, copper, rejected=None):
-    """rejected: optional list that receives the dash lines dropped as not being jumpers."""
+def _curate(res, curated, cu):
+    """Hand-checked ends (holes-curated.json "jumpers": [{"id","a":[x,y],"b":[x,y]}]) replace the
+    ends of the automatic jumper whose two ends are within CURATE_TOL of them (either way round);
+    a curated jumper without an automatic one is added."""
+    for c in curated:
+        ca, cb = c["a"], c["b"]
+        hit = None
+        for r in res:
+            for flip in (False, True):
+                x, y = (r["b"], r["a"]) if flip else (r["a"], r["b"])
+                if math.dist(x, ca) <= CURATE_TOL * 2 and math.dist(y, cb) <= CURATE_TOL * 2:
+                    hit = r
+        item = {"a": list(ca), "b": list(cb), "n_dashes": 0, "ambiguous_a": False, "ambiguous_b": False}
+        for k in "ab":
+            p = item[k]
+            comp = c.get("comp_" + k)
+            if comp is None:
+                r = _land(cu, p)
+                comp = r[0] if r else cu.at(p[0], p[1], END_COPPER_TOL)
+            item["comp_" + k], item["flag_" + k] = comp, "curated"
+        item["length"] = round(math.dist(ca, cb), 3)
+        item["suspect"] = item["length"] < SHORT_LEN
+        item["curated_id"] = c.get("id")
+        if hit is not None:
+            item["n_dashes"] = hit["n_dashes"]
+            res[res.index(hit)] = item
+        else:
+            res.append(item)
+    return res
+
+
+def find(jumper_mask, warp, holes, copper, rejected=None, curated=()):
+    """rejected: optional list that receives dash lines dropped as not being jumpers."""
     dashes = _dashes(jumper_mask, warp)
     cu = _Copper(copper)
     res = []
     for members in _merge(_group(dashes), dashes, holes):
         a, b, u, nd = _line_ends(members, dashes)
-        pa, ca, fa = _end(a, -u, holes, cu)
-        pb, cb, fb = _end(b, u, holes, cu)
-        length = math.hypot(pb[0] - pa[0], pb[1] - pa[1])
-        item = {"a": pa, "b": pb, "comp_a": ca, "comp_b": cb, "length": round(length, 3),
-                "flag_a": fa, "flag_b": fb, "n_dashes": nd}
-        holeless = fa == "no_hole" and fb == "no_hole"
-        if length < MIN_LEN or (holeless and not (
-                (length >= MIN_LEN_NOHOLE and ca is not None and cb is not None)
-                or (length >= LONG_NOHOLE and nd >= 4))):
-            if rejected is not None:
+        if nd < MIN_DASHES:
+            continue
+        length = float(np.hypot(*(b - a)))
+        ea, eb = _resolve(a, b, u, length, holes, cu)
+        pa, ca, fa, aa = ea if ea else ([round(float(a[0]), 3), round(float(a[1]), 3)], None, None, False)
+        pb, cb, fb, ab = eb if eb else ([round(float(b[0]), 3), round(float(b[1]), 3)], None, None, False)
+        L = math.dist(pa, pb)
+        item = {"a": pa, "b": pb, "comp_a": ca, "comp_b": cb, "length": round(L, 3),
+                "flag_a": fa, "flag_b": fb, "ambiguous_a": aa, "ambiguous_b": ab,
+                "suspect": L < SHORT_LEN, "n_dashes": nd}
+        if L < MIN_LEN or L > MAX_LEN + 0.7 or (fa is None and fb is None):
+            if rejected is not None and nd >= 2:
                 rejected.append(item)
             continue
         res.append(item)
+    res = _curate(res, curated, cu)
     res.sort(key=lambda r: (r["a"][0], r["a"][1]))
     return res
+
+
+def dash_mask(silk):
+    """Dash strokes straight from the black strokes of the drawing (masks.silk, itself the
+    median-3 threshold of the grey image): rc.segment's own jumper mask drops dashes printed over
+    white paper and over pads, which truncates the lines.  A dash is a straight stroke 0.6-3.6 mm
+    long and <= 0.7 mm thick; only dashes with a collinear neighbour are kept (see find())."""
+    from .geom import K
+    n, lab, st, _ = cv2.connectedComponentsWithStats(silk.astype(np.uint8), connectivity=8)
+    keep = np.zeros(n, bool)
+    lmin, lmax, wmax = 0.6 / K, 3.6 / K, 0.7 / K
+    for i in range(1, n):
+        x, y, w, h, area = st[i]
+        if area < 6 or max(w, h) > lmax * 1.4 or max(w, h) < lmin * 0.7:
+            continue
+        ys, xs = np.nonzero(lab[y:y + h, x:x + w] == i)
+        (_, _), (rw, rh), _ = cv2.minAreaRect(np.column_stack([xs + x, ys + y]).astype(np.float32))
+        ln, wd = max(rw, rh), min(rw, rh) + 1
+        if lmin <= ln <= lmax and wd <= wmax and area >= 0.55 * ln * wd:
+            keep[i] = True
+    return keep[lab]

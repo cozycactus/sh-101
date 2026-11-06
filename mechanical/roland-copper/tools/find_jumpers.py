@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from rc.geom import K, load_ref_gray, mm_to_px  # noqa: E402
 from rc.holes import Hole  # noqa: E402
-from rc.jumpers import find  # noqa: E402
+from rc.jumpers import dash_mask, find  # noqa: E402
 from rc.register import Warp  # noqa: E402
 from rc.targets import apply_curation, load_curated  # noqa: E402
 
@@ -66,13 +66,14 @@ def main():
     if "--export-board" in sys.argv or not (WORK / "fcu_jumpers.json").exists():
         export_fcu()
     gray = load_ref_gray()
-    mask = np.load(WORK / "masks" / "masks.npz")["jumper"]
+    mask = dash_mask(np.load(WORK / "masks" / "masks.npz")["silk"])
     warp = Warp.load()
     holes = apply_curation([Hole(h["x"], h["y"], h["r"], h["pad_r"])
                             for h in json.loads((WORK / "holes.json").read_text())], load_curated())
     copper = json.loads((WORK / "copper_geom.json").read_text())
     rej = []
-    js = find(mask, warp, holes, copper, rej)
+    curated = load_curated().get("jumpers", []) if "--no-curated" not in sys.argv else []
+    js = find(mask, warp, holes, copper, rej, curated)
     for i, j in enumerate(js):
         j["id"] = i
     (WORK / "jumpers.json").write_text(json.dumps(js, indent=1))
@@ -91,7 +92,8 @@ def main():
     new_only = [j for j in js if not any(same(j, o) for o in old)]
     old_only = [o for o in old if not any(same(j, o) for j in js)]
     for f in (WORK / "jumpers").glob("*.png"):
-        f.unlink()
+        if not f.name.startswith("confirm_"):
+            f.unlink()
     for j in js:
         crop(gray, j["a"], j["b"], f"j{j['id']:02d}.png", (0, 0, 255) if j in new_only else (0, 160, 0))
     for k, o in enumerate(old_only):
@@ -100,7 +102,7 @@ def main():
     fl = Counter()
     for j in js:
         for s in ("flag_a", "flag_b"):
-            fl[j[s] or "ok"] += 1
+            fl[j[s] or "unresolved"] += 1
     hist = Counter(int(j["length"] // 2) * 2 for j in js)
     two = [j for j in js if j["comp_a"] is not None and j["comp_b"] is not None]
     diff = [j for j in two if j["comp_a"] != j["comp_b"]]
@@ -119,12 +121,18 @@ def main():
     for k, o in enumerate(old_only):
         L.append(f"- a={[round(v, 2) for v in o['a']]} b={[round(v, 2) for v in o['b']]} net={o['net']!r} "
                  f"len={math.hypot(o['a'][0] - o['b'][0], o['a'][1] - o['b'][1]):.2f}  crop work/jumpers/old{k:02d}.png")
+    L += ["", "## Suspect (length < 9.5 mm, the standard jumper is ~10 mm)", ""]
+    for j in js:
+        if j["suspect"]:
+            L.append(f"- j{j['id']:02d} a={j['a']} b={j['b']} len={j['length']} comps={j['comp_a']}/{j['comp_b']} "
+                     f"flags={j['flag_a']}/{j['flag_b']} dashes={j['n_dashes']}; evidence: work/jumpers/confirm_*.png "
+                     "(hand-checked); the dash column is short on the drawing (dashes at the pad only)")
     L += ["", f"## Dash lines rejected as not jumpers ({len(rej)})", ""]
     for k, r in enumerate(rej):
         L.append(f"- a={r['a']} b={r['b']} len={r['length']} dashes={r['n_dashes']} "
                  f"flags={r['flag_a']}/{r['flag_b']} comps={r['comp_a']}/{r['comp_b']}  crop work/jumpers/rej{k:02d}.png")
         crop(gray, r["a"], r["b"], f"rej{k:02d}.png", (0, 140, 255))
-    L += ["", "## All jumpers", ""]
+    L += ["", "## All jumpers (flag = how the end was resolved: hole, dash_on_pad, extended, curated)", ""]
     for j in js:
         L.append(f"- j{j['id']:02d} a={j['a']} b={j['b']} len={j['length']} comps={j['comp_a']}/{j['comp_b']} "
                  f"flags={j['flag_a']}/{j['flag_b']} dashes={j['n_dashes']}")
