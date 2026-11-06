@@ -30,3 +30,10 @@ fp-info-cache
 *.xml
 *.csv
 .DS_Store
+
+# Local work folders (not part of the design)
+.superpowers/
+mechanical/roland-copper/.venv/
+mechanical/roland-copper/work/
+mechanical/roland-copper/candidate/
+mechanical/service-manual-check/before/

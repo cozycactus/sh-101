@@ -1,0 +1,1152 @@
+{
+ "region": "B x3500-6700 + SW BOARD",
+ "parts": [
+  {
+   "ref": "S3",
+   "value": "RANGE 2'/4'/8'/16'",
+   "type": "switch",
+   "note": "2-pole 4-position (positions 2',4',8',16', labels printed only beside pole 1). Pole1 (left): common S3.C1 at ~(3662,815); contacts S3.P1_2 (NC), S3.P1_4 (NC), S3.P1_8 + S3.P1_16 tied -> P44. Pole2 (right): common S3.C2 at ~(3920,817); contacts S3.P2_2 (NC), S3.P2_4 + S3.P2_16 tied -> P45, S3.P2_8 (NC). Both commons tied -> P46 (binary code: 2'=none, 4'=P45, 8'=P44, 16'=both). Drawn at x 3480-3990, so it may also be covered by region A."
+  },
+  {
+   "ref": "C63",
+   "value": "2.2/50",
+   "type": "capacitor_electrolytic",
+   "note": "+ mark at top (C63.+ to the +5v bar-dot symbol), C63.- to GND. Isolated decoupling cap at ~(4318,830-930)."
+  },
+  {
+   "ref": "C162",
+   "value": ".01c",
+   "type": "capacitor",
+   "note": "Top to the TUNE-wiper wire (dot at ~(4460,1042)), bottom to GND."
+  },
+  {
+   "ref": "VR12",
+   "value": "100kB",
+   "type": "potentiometer",
+   "note": "PULSE WIDTH. Drawn vertically: END_TOP -> S4 common, W (arrow from left) -> P59, END_BOTTOM -> +5v."
+  },
+  {
+   "ref": "S4",
+   "value": "PULSE WIDTH source LFO/MAN/ENV",
+   "type": "switch",
+   "note": "1-pole 3-position. Common S4.C at ~(4845,827) wired to VR12.END_TOP. Contacts (top to bottom): S4.P_LFO (printed 'LFO', arm drawn on it), S4.P_MAN ('MAN'), S4.P_ENV ('ENV'). No unconnected contacts."
+  },
+  {
+   "ref": "R176",
+   "value": "82k",
+   "type": "resistor",
+   "note": "Vertical; bottom end on S4 LFO node, top end on the wire at y~515 running left to R170/P10."
+  },
+  {
+   "ref": "R177",
+   "value": "150k",
+   "type": "resistor",
+   "note": "Left end S4 LFO node, right end on filled-triangle supply (unannotated)."
+  },
+  {
+   "ref": "R178",
+   "value": "120k",
+   "type": "resistor",
+   "note": "Left end S4 MAN contact, right end joined to R177 right end (dot) and the filled triangle."
+  },
+  {
+   "ref": "R190",
+   "value": "18k",
+   "type": "resistor",
+   "note": "Left end S4 ENV contact, right end -> vertical x~5190 -> top bus y~372 -> ENV."
+  },
+  {
+   "ref": "VR13",
+   "value": "100kB",
+   "type": "potentiometer",
+   "note": "Mixer level, printed symbol = pulse/square waveform. END_TOP -> P58, W -> P67, END_BOTTOM -> +5v."
+  },
+  {
+   "ref": "VR14",
+   "value": "100kB",
+   "type": "potentiometer",
+   "note": "Mixer level, printed symbol = sawtooth. END_TOP -> P57 and R179, W -> P66, END_BOTTOM -> +5v."
+  },
+  {
+   "ref": "VR15",
+   "value": "100kB",
+   "type": "potentiometer",
+   "note": "Mixer level, printed 'SUB'. END_TOP -> S5 common, W -> P65, END_BOTTOM -> +5v."
+  },
+  {
+   "ref": "R179",
+   "value": "220k",
+   "type": "resistor",
+   "note": "VR14 top/P57 node to TR41 base node."
+  },
+  {
+   "ref": "R180",
+   "value": "33k",
+   "type": "resistor",
+   "note": "TR41 base node to GND."
+  },
+  {
+   "ref": "TR41",
+   "value": "(no type printed)",
+   "type": "transistor_NPN",
+   "note": "Emitter arrow points outward -> NPN. B = R179/R180 node, E = GND, C -> wire y~505 -> R183 / IC17 clock pin."
+  },
+  {
+   "ref": "S5",
+   "value": "SUB osc mode",
+   "type": "switch",
+   "note": "1-pole 3-position. Common S5.C at ~(5895,832) wired to VR15.END_TOP. Contacts: S5.P_1OCT_DOWN_SQ (printed '1OCT DOWN' + square-wave icon, arm drawn on it), S5.P_2OCT_DOWN_SQ (middle, '2OCT DOWN' + square icon), S5.P_2OCT_DOWN_PULSE (bottom, '2OCT DOWN' + narrow-pulse icon). No unconnected contacts."
+  },
+  {
+   "ref": "D38",
+   "value": "",
+   "type": "diode",
+   "note": "Bar on the left, triangle points left: K = left (2OCT pulse node), A = right (1OCT node)."
+  },
+  {
+   "ref": "D39",
+   "value": "",
+   "type": "diode",
+   "note": "Bar on the left, triangle points left: K = left (2OCT pulse node), A = right (2OCT square node / R182)."
+  },
+  {
+   "ref": "R181",
+   "value": "47k",
+   "type": "resistor",
+   "note": "Left end 1OCT node (S5 / D38.A), right end IC17 top-left pin (Q of first flip-flop) which also feeds the second clock."
+  },
+  {
+   "ref": "R182",
+   "value": "47k",
+   "type": "resistor",
+   "note": "Left end 2OCT square node (S5 / D39.A), right end IC17 bottom-left pin (Q of second flip-flop)."
+  },
+  {
+   "ref": "R183",
+   "value": "68k",
+   "type": "resistor",
+   "note": "Collector pull-up: left end TR41.C / IC17 clock node (dot at ~(6435,565)), right end filled triangle with red '+14v'."
+  },
+  {
+   "ref": "IC17",
+   "value": "4013",
+   "type": "IC_CD4013",
+   "note": "NO PIN NUMBERS ARE PRINTED on IC17 (checked at 300%). Box has 6 pins on top, 6 on bottom, 2 on the right. Pin numbers used here are INFERRED from function with top row = FF1 and bottom row = FF2. Top row left->right: T1(x6372)=Q1 ->IC17.1, T2(x6435)=CLK1 ->IC17.3, T3(x6495)+T4(x6555) tied together = /Q1+D1 ->IC17.2,IC17.5, T5(x6615)+T6(x6680) tied to GND = R1+S1 ->IC17.4,IC17.6. Bottom row left->right: B1(x6372)=Q2 ->IC17.13, B2(x6435)=CLK2 ->IC17.11, B3+B4 tied = /Q2+D2 ->IC17.12,IC17.9, B5+B6 tied to GND = R2+S2 ->IC17.10,IC17.8. Right upper pin -> filled triangle red '+14v' = VDD IC17.14; right lower pin -> GND = VSS IC17.7. If the real board uses the halves the other way round (first stage = FF2), swap 1<->13, 3<->11, {2,5}<->{12,9}, {4,6}<->{10,8}."
+  },
+  {
+   "ref": "S8",
+   "value": "KEY TRANSP.",
+   "type": "pushbutton",
+   "note": "SW BOARD OPH177-3. S8.1 = upper contact (common bus), S8.2 = lower contact -> P112."
+  },
+  {
+   "ref": "S9",
+   "value": "HOLD",
+   "type": "pushbutton",
+   "note": "SW BOARD. S9.1 common bus, S9.2 -> P113."
+  },
+  {
+   "ref": "S10",
+   "value": "UP",
+   "type": "pushbutton",
+   "note": "SW BOARD. S10.1 common bus, S10.2 -> P114."
+  },
+  {
+   "ref": "S11",
+   "value": "U&D",
+   "type": "pushbutton",
+   "note": "SW BOARD. Label read as 'U&D' (small print). S11.1 common bus, S11.2 -> P115."
+  },
+  {
+   "ref": "S12",
+   "value": "DOWN",
+   "type": "pushbutton",
+   "note": "SW BOARD. S12.1 common bus, S12.2 -> P125."
+  },
+  {
+   "ref": "S13",
+   "value": "PLAY",
+   "type": "pushbutton",
+   "note": "SW BOARD. S13.1 common bus, S13.2 -> P126."
+  },
+  {
+   "ref": "S14",
+   "value": "LOAD",
+   "type": "pushbutton",
+   "note": "SW BOARD. S14.1 common bus, S14.2 -> P127."
+  },
+  {
+   "ref": "D40",
+   "value": "LED",
+   "type": "led",
+   "note": "SW BOARD. Series string D40..D46, all drawn anode left / cathode right; every node brought out to a contact."
+  },
+  {
+   "ref": "D41",
+   "value": "LED",
+   "type": "led",
+   "note": "SW BOARD"
+  },
+  {
+   "ref": "D42",
+   "value": "LED",
+   "type": "led",
+   "note": "SW BOARD"
+  },
+  {
+   "ref": "D43",
+   "value": "LED",
+   "type": "led",
+   "note": "SW BOARD"
+  },
+  {
+   "ref": "D44",
+   "value": "LED",
+   "type": "led",
+   "note": "SW BOARD"
+  },
+  {
+   "ref": "D45",
+   "value": "LED",
+   "type": "led",
+   "note": "SW BOARD"
+  },
+  {
+   "ref": "D46",
+   "value": "LED",
+   "type": "led",
+   "note": "SW BOARD"
+  }
+ ],
+ "nets": [
+  {
+   "name": "SW_COMMON_S3_S7 (top bus y~250)",
+   "pins": [
+    "S3.C1",
+    "S3.C2",
+    "P46",
+    "S7.C1"
+   ],
+   "uncertain": false,
+   "note": "S3 pole1 common -> x3708 down -> y~1013 right; dot with pole2 common (x3966); dot at x4238 onto vertical that runs from P46 (contact x4238) up to the top bus line y~244-262, which runs right (no dots, checked x3950-8900) to x9081, down to S7 pole-1 common (the arm pivot, beside 'GATE+TRIG'). S7 is region C."
+  },
+  {
+   "name": "P42 bus (top bus y~290)",
+   "pins": [
+    "P42",
+    "S7.P1_GATE+TRIG"
+   ],
+   "uncertain": false,
+   "note": "P42 contact x4083 straight up to y~283, top bus right to x8940, down to S7 pole-1 contact printed 'GATE +TRIG' (region C). No dots on the way."
+  },
+  {
+   "name": "P43 bus (top bus y~330)",
+   "pins": [
+    "P43",
+    "S7.P1_LFO"
+   ],
+   "uncertain": false,
+   "note": "P43 contact x4125 up to y~322, top bus right to x8894, down to S7 pole-1 contact printed 'LFO' (region C). S7 pole-1 contact 'GATE' has no wire. No dots on the way."
+  },
+  {
+   "name": "RANGE bit (S3 8'/16')",
+   "pins": [
+    "S3.P1_8",
+    "S3.P1_16",
+    "P44"
+   ],
+   "uncertain": false,
+   "note": "Pole-1 8' and 16' joined by dot at x~3525, down to y~1105, right to x4155, down to P44."
+  },
+  {
+   "name": "RANGE bit (S3 4'/16')",
+   "pins": [
+    "S3.P2_4",
+    "S3.P2_16",
+    "P45"
+   ],
+   "uncertain": false,
+   "note": "Pole-2 4' and 16' joined (dot at x~3786), down to y~1059, right to x4192, down to P45."
+  },
+  {
+   "name": null,
+   "pins": [
+    "P47",
+    "TR40.E",
+    "D36.K"
+   ],
+   "uncertain": false,
+   "note": "P47 contact x4274 up to y~1285, wire left (no dots) to x2020, up to the TR40-emitter / D36-cathode dot at ~(2022,660) (region A)."
+  },
+  {
+   "name": null,
+   "pins": [
+    "P48",
+    "R175"
+   ],
+   "uncertain": false,
+   "note": "P48 contact x4318 up to y~1150, wire left (no dots) to x2737 = bottom end of R175 33k (region A). Note: the R170 node wire at the same height ends at x2688 and is NOT joined (gap checked at 250%)."
+  },
+  {
+   "name": "TUNE wiper",
+   "pins": [
+    "VR9.W",
+    "C162",
+    "P62"
+   ],
+   "uncertain": false,
+   "note": "VR9 (TUNE) wiper wire runs right along y~464-477 (no dots) to x4464, down to C162 top (dot ~(4460,1042)), then right along y~1044-1052 to x6332, down to y~1300, right to x6641, down to P62."
+  },
+  {
+   "name": null,
+   "pins": [
+    "R176",
+    "R170",
+    "P10"
+   ],
+   "uncertain": false,
+   "note": "R176 top end -> wire y~515 left (no dots) to x2688, down to y~1146, left to dot at R170 bottom (~(2504,1146)), continuing left to x1630 and down to left-connector contact P10 (region A)."
+  },
+  {
+   "name": "PW LFO",
+   "pins": [
+    "S4.P_LFO",
+    "R176",
+    "R177"
+   ],
+   "uncertain": false,
+   "note": "Dot at ~(4975,770)."
+  },
+  {
+   "name": "+14V?",
+   "pins": [
+    "R177",
+    "R178"
+   ],
+   "uncertain": true,
+   "note": "R177/R178 right ends joined (dot ~(5137,770)) to a FILLED triangle supply symbol with NO red annotation. Same symbol as the triangles marked '+14v' (R183, IC17, R196, TR42, C64), so probably +14V; open triangle is used for +15v elsewhere."
+  },
+  {
+   "name": "PW MAN",
+   "pins": [
+    "S4.P_MAN",
+    "R178"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": "PW ENV",
+   "pins": [
+    "S4.P_ENV",
+    "R190"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": "ENV",
+   "pins": [
+    "R190",
+    "VR19.END_TOP",
+    "R196",
+    "R197",
+    "P85"
+   ],
+   "uncertain": false,
+   "note": "R190 right end up x~5190 to top bus y~372, right (no dots) to dot at x8155 where the printed 'ENV' vertical drops to the top end of the pot printed 'VP19' (=VR19, 100kB); bus continues to x8766, down to y~633, dot at R196(120k)/R197(3.3k) junction, continues right to x9335, down to y~1122, left to x9145, down to contact P85 (connector 83-92). All region C beyond x6700."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR12.END_TOP",
+    "S4.C"
+   ],
+   "uncertain": false,
+   "note": "VR12 top lead up to y~692, right to x4800, down to S4 common."
+  },
+  {
+   "name": "PW CV (VR12 wiper)",
+   "pins": [
+    "VR12.W",
+    "P59"
+   ],
+   "uncertain": false,
+   "note": "Wiper wire x4606 down to y~1252, right (no dots) to x6136, down to P59."
+  },
+  {
+   "name": "+5V",
+   "pins": [
+    "VR12.END_BOTTOM",
+    "VR13.END_BOTTOM",
+    "VR14.END_BOTTOM",
+    "VR15.END_BOTTOM",
+    "C63.+",
+    "P61"
+   ],
+   "uncertain": false,
+   "note": "Black print: short bar with dot symbol, no text. Red '+5v' annotation beside VR12, VR13, VR14, VR15 and C63. P61 (contact x6230) goes up to the SAME bar-dot symbol at ~(6230,1302) but has NO red annotation - assigned +5V by symbol only."
+  },
+  {
+   "name": "GND",
+   "pins": [
+    "C63.-",
+    "C162",
+    "R180",
+    "TR41.E",
+    "IC17.7",
+    "IC17.4",
+    "IC17.6",
+    "IC17.8",
+    "IC17.10",
+    "P69"
+   ],
+   "uncertain": false,
+   "note": "Ground symbols. IC17 top-right pair (T5/T6) joined to ground symbol at ~(6826,690); bottom-right pair (B5/B6) and right-lower pin joined by dots to ground at ~(6772,1000). P69 (x6960) up to y~1384, right to x7051, ground symbol."
+  },
+  {
+   "name": "pulse/square source (VR13 top)",
+   "pins": [
+    "VR13.END_TOP",
+    "P58"
+   ],
+   "uncertain": false,
+   "note": "VR13 top lead left to x5290, down to y~1297, right to x6088, down to P58."
+  },
+  {
+   "name": "VR13 wiper (pulse level)",
+   "pins": [
+    "VR13.W",
+    "P67"
+   ],
+   "uncertain": false,
+   "note": "Wiper right to x5442, down to y~1132, right to x6865, down to P67."
+  },
+  {
+   "name": "saw source (VR14 top)",
+   "pins": [
+    "VR14.END_TOP",
+    "R179",
+    "P57"
+   ],
+   "uncertain": false,
+   "note": "Dot ~(5580,697): VR14 top, R179 left end (via vertical up to y~530), wire left to x5504, down to y~1384, right to x6046, down to P57."
+  },
+  {
+   "name": "VR14 wiper (saw level)",
+   "pins": [
+    "VR14.W",
+    "P66"
+   ],
+   "uncertain": false,
+   "note": "Wiper right to x5652, down to y~1175, right to x6821, down to P66."
+  },
+  {
+   "name": "VR15 wiper (sub level)",
+   "pins": [
+    "VR15.W",
+    "P65"
+   ],
+   "uncertain": false,
+   "note": "Wiper left to x5699, down to y~1218, right to x6776, down to P65."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR15.END_TOP",
+    "S5.C"
+   ],
+   "uncertain": false,
+   "note": "VR15 top lead up to y~697, right to x5850, down to y~832, right to S5 common."
+  },
+  {
+   "name": "TR41 base",
+   "pins": [
+    "R179",
+    "R180",
+    "TR41.B"
+   ],
+   "uncertain": false,
+   "note": "Dot ~(5732,530)."
+  },
+  {
+   "name": "CLK1 (TR41 collector)",
+   "pins": [
+    "TR41.C",
+    "R183",
+    "IC17.3"
+   ],
+   "uncertain": true,
+   "note": "Collector wire y~505 right to x6435, dot with R183 at y~565, down to IC17 top pin T2. Pin number inferred (no printed numbers)."
+  },
+  {
+   "name": "+14V",
+   "pins": [
+    "R183",
+    "IC17.14"
+   ],
+   "uncertain": false,
+   "note": "Filled triangles with red '+14v'. IC17 right-upper pin = VDD (pin number inferred)."
+  },
+  {
+   "name": "1OCT DOWN",
+   "pins": [
+    "S5.P_1OCT_DOWN_SQ",
+    "D38.A",
+    "R181"
+   ],
+   "uncertain": false,
+   "note": "Dot ~(6208,672): from S5 1OCT contact, up to R181 left end, down to D38 anode."
+  },
+  {
+   "name": "Q1 / CLK2",
+   "pins": [
+    "R181",
+    "IC17.1",
+    "IC17.11"
+   ],
+   "uncertain": true,
+   "note": "Dot ~(6372,672): R181 right end and IC17 top-left pin T1; wire left to x6270, down to y~952, right to x6435, up to bottom pin B2. Crossing with B1 wire at (6372,952) has no dot. Pin numbers inferred."
+  },
+  {
+   "name": "2OCT DOWN square",
+   "pins": [
+    "S5.P_2OCT_DOWN_SQ",
+    "D39.A",
+    "R182"
+   ],
+   "uncertain": false,
+   "note": "S5 middle contact wire y~834 right to x6204, down through dot with D39 anode (~(6204,895)) to y~1000, right to R182 left end. Crosses the D38.K/D39.K vertical at x6070 without a dot."
+  },
+  {
+   "name": "Q2",
+   "pins": [
+    "R182",
+    "IC17.13"
+   ],
+   "uncertain": true,
+   "note": "R182 right end x6372 up to IC17 bottom-left pin B1. Pin number inferred."
+  },
+  {
+   "name": "2OCT DOWN pulse",
+   "pins": [
+    "S5.P_2OCT_DOWN_PULSE",
+    "D38.K",
+    "D39.K"
+   ],
+   "uncertain": false,
+   "note": "S5 bottom contact, dot ~(6068,896) with D39 cathode; vertical x6070 up to D38 cathode. Nothing else."
+  },
+  {
+   "name": "IC17 FF1 toggle (/Q1-D1)",
+   "pins": [
+    "IC17.2",
+    "IC17.5"
+   ],
+   "uncertain": true,
+   "note": "Top pins T3 and T4 joined by a U-shaped link only. Pin numbers inferred."
+  },
+  {
+   "name": "IC17 FF2 toggle (/Q2-D2)",
+   "pins": [
+    "IC17.12",
+    "IC17.9"
+   ],
+   "uncertain": true,
+   "note": "Bottom pins B3 and B4 joined by a U-shaped link only. Pin numbers inferred."
+  },
+  {
+   "name": "NOISE (C61 -> VR16 top)",
+   "pins": [
+    "C61",
+    "P60",
+    "VR16.END_TOP"
+   ],
+   "uncertain": false,
+   "note": "C61 (10/16BP, region A) right-hand terminal: wire y~638 right (no dots; crosses x3267, 4083, 4125, 4238 without dots) to x4418, down to y~1086, right; dot at x6186 drops to P60; continues to x6900, up to VR16 (NOISE, region C) top lead."
+  },
+  {
+   "name": null,
+   "pins": [
+    "P63",
+    "R185"
+   ],
+   "uncertain": false,
+   "note": "P63 (x6692) up to y~1250, right to x7125, up to bottom end of R185 100k (region C)."
+  },
+  {
+   "name": null,
+   "pins": [
+    "P64",
+    "R184"
+   ],
+   "uncertain": false,
+   "note": "P64 (x6733) up to y~1300, right to x7200, up to bottom end of R184 220k (region C)."
+  },
+  {
+   "name": "VR16 wiper (noise level)",
+   "pins": [
+    "P68",
+    "VR16.W"
+   ],
+   "uncertain": false,
+   "note": "P68 (x6911) up to y~1134, right to x7052, up to VR16 wiper arrow (region C)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "S3.P1_2"
+   ],
+   "uncertain": false,
+   "note": "S3 pole-1 2' contact: no wire."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "S3.P1_4"
+   ],
+   "uncertain": false,
+   "note": "S3 pole-1 4' contact: no wire."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "S3.P2_2"
+   ],
+   "uncertain": false,
+   "note": "S3 pole-2 2' contact: no wire."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "S3.P2_8"
+   ],
+   "uncertain": false,
+   "note": "S3 pole-2 8' contact: no wire."
+  },
+  {
+   "name": "SW BOARD key common",
+   "pins": [
+    "S8.1",
+    "S9.1",
+    "S10.1",
+    "S11.1",
+    "S12.1",
+    "S13.1",
+    "S14.1",
+    "P124",
+    "P30"
+   ],
+   "uncertain": false,
+   "note": "Horizontal bus y~1687 over all 7 buttons (dots at S9..S13, corners at S8/S14, extra dot at x3760) -> x3760 down to y~1865, right to x3805, down to SW-board contact P124, then straight to control-sheet contact P30."
+  },
+  {
+   "name": "KEY TRANSP.",
+   "pins": [
+    "S8.2",
+    "P112",
+    "P26"
+   ],
+   "uncertain": false,
+   "note": "P112 -> jog -> P26."
+  },
+  {
+   "name": "HOLD",
+   "pins": [
+    "S9.2",
+    "P113",
+    "P27"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": "UP",
+   "pins": [
+    "S10.2",
+    "P114",
+    "P28"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": "U&D",
+   "pins": [
+    "S11.2",
+    "P115",
+    "P29"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": "DOWN",
+   "pins": [
+    "S12.2",
+    "P125",
+    "P31"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": "PLAY",
+   "pins": [
+    "S13.2",
+    "P126",
+    "P32"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": "LOAD",
+   "pins": [
+    "S14.2",
+    "P127",
+    "P33"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": null,
+   "pins": [
+    "D40.A",
+    "P116",
+    "P49"
+   ],
+   "uncertain": false,
+   "note": "D40 left end down x4491, right to x4672, down to P116 and straight on to P49."
+  },
+  {
+   "name": null,
+   "pins": [
+    "D40.K",
+    "D41.A",
+    "P117",
+    "P50"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": null,
+   "pins": [
+    "D41.K",
+    "D42.A",
+    "P118",
+    "P51"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": null,
+   "pins": [
+    "D42.K",
+    "D43.A",
+    "P119",
+    "P52"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": null,
+   "pins": [
+    "D43.K",
+    "D44.A",
+    "P120",
+    "P53"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": null,
+   "pins": [
+    "D44.K",
+    "D45.A",
+    "P121",
+    "P54"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": null,
+   "pins": [
+    "D45.K",
+    "D46.A",
+    "P122",
+    "P55"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": null,
+   "pins": [
+    "D46.K",
+    "P123",
+    "P56"
+   ],
+   "uncertain": false,
+   "note": "D46 right end down x5230, left to x4992, down to P123 / P56."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P13"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P14"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P15"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P16"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P17"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P18"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P19"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P20"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P21"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P22"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P23"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P24"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P25"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P34"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P35"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P36"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P37"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P38"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P39"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P40"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P41"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P70"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P71"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P72"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P73"
+   ],
+   "uncertain": false,
+   "note": "Bottom-row contact with printed label only; no wire drawn to it on this sheet (pass-through to another board)."
+  }
+ ],
+ "connector_labels": {
+  "P13": "to BENDER BOARD: VCO MOD IN",
+  "P14": "to BENDER BOARD: LFO",
+  "P15": "to BENDER BOARD: +9V",
+  "P16": "to BENDER BOARD: +5V",
+  "P17": "to BENDER BOARD: GND",
+  "P18": "to BENDER BOARD: PORTA IN",
+  "P19": "to BENDER BOARD: +15V",
+  "P20": "to BENDER BOARD: GATE IN",
+  "P21": "to BENDER BOARD: +14V",
+  "P22": "to BENDER BOARD: OCT UP",
+  "P23": "to BENDER BOARD: OCT DOWN",
+  "P24": "to BENDER BOARD: PORTA OFF",
+  "P25": "to BENDER BOARD: OCT COM",
+  "P34": "to KEYBOARD (no per-pin label)",
+  "P35": "to KEYBOARD",
+  "P36": "to KEYBOARD",
+  "P37": "to KEYBOARD",
+  "P38": "to KEYBOARD",
+  "P39": "to KEYBOARD",
+  "P40": "to KEYBOARD",
+  "P41": "to KEYBOARD",
+  "P70": "to BENDER BOARD: VCF BEND",
+  "P71": "to BENDER BOARD: VCF LFO",
+  "P72": "to BENDER BOARD: VCO MOD",
+  "P73": "to BENDER BOARD: CV",
+  "P26": "bottom-row group 26-33 (no printed group label); fed directly from SW BOARD contacts 112-115 / 124-127",
+  "P27": "bottom-row group 26-33 (no printed group label); fed directly from SW BOARD contacts 112-115 / 124-127",
+  "P28": "bottom-row group 26-33 (no printed group label); fed directly from SW BOARD contacts 112-115 / 124-127",
+  "P29": "bottom-row group 26-33 (no printed group label); fed directly from SW BOARD contacts 112-115 / 124-127",
+  "P30": "bottom-row group 26-33 (no printed group label); fed directly from SW BOARD contacts 112-115 / 124-127",
+  "P31": "bottom-row group 26-33 (no printed group label); fed directly from SW BOARD contacts 112-115 / 124-127",
+  "P32": "bottom-row group 26-33 (no printed group label); fed directly from SW BOARD contacts 112-115 / 124-127",
+  "P33": "bottom-row group 26-33 (no printed group label); fed directly from SW BOARD contacts 112-115 / 124-127",
+  "P42": "CONTROL BOARD ribbon group 42-48 (upper row x4078-4320, no printed label)",
+  "P43": "CONTROL BOARD ribbon group 42-48 (upper row x4078-4320, no printed label)",
+  "P44": "CONTROL BOARD ribbon group 42-48 (upper row x4078-4320, no printed label)",
+  "P45": "CONTROL BOARD ribbon group 42-48 (upper row x4078-4320, no printed label)",
+  "P46": "CONTROL BOARD ribbon group 42-48 (upper row x4078-4320, no printed label)",
+  "P47": "CONTROL BOARD ribbon group 42-48 (upper row x4078-4320, no printed label)",
+  "P48": "CONTROL BOARD ribbon group 42-48 (upper row x4078-4320, no printed label)",
+  "P49": "bottom-row group 49-56 (no printed label); fed directly from SW BOARD contacts 116-123",
+  "P50": "bottom-row group 49-56 (no printed label); fed directly from SW BOARD contacts 116-123",
+  "P51": "bottom-row group 49-56 (no printed label); fed directly from SW BOARD contacts 116-123",
+  "P52": "bottom-row group 49-56 (no printed label); fed directly from SW BOARD contacts 116-123",
+  "P53": "bottom-row group 49-56 (no printed label); fed directly from SW BOARD contacts 116-123",
+  "P54": "bottom-row group 49-56 (no printed label); fed directly from SW BOARD contacts 116-123",
+  "P55": "bottom-row group 49-56 (no printed label); fed directly from SW BOARD contacts 116-123",
+  "P56": "bottom-row group 49-56 (no printed label); fed directly from SW BOARD contacts 116-123",
+  "P57": "CONTROL BOARD ribbon group 57-61 (upper row x6046-6230, no printed label)",
+  "P58": "CONTROL BOARD ribbon group 57-61 (upper row x6046-6230, no printed label)",
+  "P59": "CONTROL BOARD ribbon group 57-61 (upper row x6046-6230, no printed label)",
+  "P60": "CONTROL BOARD ribbon group 57-61 (upper row x6046-6230, no printed label)",
+  "P61": "CONTROL BOARD ribbon group 57-61 (upper row x6046-6230, no printed label)",
+  "P62": "CONTROL BOARD ribbon group 62-69 (upper row x6642-6960, straddles the x6700 boundary, no printed label)",
+  "P63": "CONTROL BOARD ribbon group 62-69 (upper row x6642-6960, straddles the x6700 boundary, no printed label)",
+  "P64": "CONTROL BOARD ribbon group 62-69 (upper row x6642-6960, straddles the x6700 boundary, no printed label)",
+  "P65": "CONTROL BOARD ribbon group 62-69 (upper row x6642-6960, straddles the x6700 boundary, no printed label)",
+  "P66": "CONTROL BOARD ribbon group 62-69 (upper row x6642-6960, straddles the x6700 boundary, no printed label)",
+  "P67": "CONTROL BOARD ribbon group 62-69 (upper row x6642-6960, straddles the x6700 boundary, no printed label)",
+  "P68": "CONTROL BOARD ribbon group 62-69 (upper row x6642-6960, straddles the x6700 boundary, no printed label)",
+  "P69": "CONTROL BOARD ribbon group 62-69 (upper row x6642-6960, straddles the x6700 boundary, no printed label)",
+  "P112": "SW BOARD OPH177-3 own contact (switch group 112-115)",
+  "P113": "SW BOARD OPH177-3 own contact (switch group 112-115)",
+  "P114": "SW BOARD OPH177-3 own contact (switch group 112-115)",
+  "P115": "SW BOARD OPH177-3 own contact (switch group 112-115)",
+  "P116": "SW BOARD OPH177-3 own contact (LED group 116-123)",
+  "P117": "SW BOARD OPH177-3 own contact (LED group 116-123)",
+  "P118": "SW BOARD OPH177-3 own contact (LED group 116-123)",
+  "P119": "SW BOARD OPH177-3 own contact (LED group 116-123)",
+  "P120": "SW BOARD OPH177-3 own contact (LED group 116-123)",
+  "P121": "SW BOARD OPH177-3 own contact (LED group 116-123)",
+  "P122": "SW BOARD OPH177-3 own contact (LED group 116-123)",
+  "P123": "SW BOARD OPH177-3 own contact (LED group 116-123)",
+  "P124": "SW BOARD OPH177-3 own contact (switch group 124-127)",
+  "P125": "SW BOARD OPH177-3 own contact (switch group 124-127)",
+  "P126": "SW BOARD OPH177-3 own contact (switch group 124-127)",
+  "P127": "SW BOARD OPH177-3 own contact (switch group 124-127)",
+  "P10": "left CONTROL BOARD ribbon group 1-12 (region A); only listed because R176's wire ends there",
+  "P85": "right CONTROL BOARD ribbon group 83-92 (region C); only listed because the ENV wire ends there"
+ },
+ "unclear": [
+  {
+   "what": "IC17 has no printed pin numbers; all IC17.<n> numbers are inferred from function (Q/CLK/toggle/S-R/VDD/VSS) and from assuming the top row is flip-flop 1. Connectivity by position is certain.",
+   "crop": [
+    6150,
+    520,
+    600,
+    500
+   ]
+  },
+  {
+   "what": "R177/R178 right ends go to a filled-triangle supply with no red annotation; recorded as '+14V?' (same symbol as the '+14v' triangles).",
+   "crop": [
+    5080,
+    680,
+    140,
+    120
+   ]
+  },
+  {
+   "what": "P61 goes to a bar-with-dot supply symbol with no red annotation; recorded as +5V by symbol only.",
+   "crop": [
+    6180,
+    1270,
+    110,
+    60
+   ]
+  },
+  {
+   "what": "Pot printed 'VP19' on the ENV line (region C) - recorded as VR19.",
+   "crop": [
+    8100,
+    780,
+    140,
+    320
+   ]
+  },
+  {
+   "what": "S11 label read as 'U&D' (tiny vertical print).",
+   "crop": [
+    3690,
+    1460,
+    60,
+    120
+   ]
+  },
+  {
+   "what": "No part labelled 'C62' exists in x3500-6700; the only capacitors are C63 (2.2/50) and C162 (.01c).",
+   "crop": [
+    4250,
+    780,
+    300,
+    450
+   ]
+  }
+ ],
+ "pass_through_wires": [
+  {
+   "what": "top bus y~400 from x3264 (VR11 area, region A) to x7720 (region C)",
+   "connects_in_region_B": false
+  },
+  {
+   "what": "top bus y~440 from x2640 (S2 pole-2 common, region A) to x7610 (region C)",
+   "connects_in_region_B": false
+  },
+  {
+   "what": "long wire y~1325-1348 from left contact P7 (x1487) to x8973 (region C); crosses connectors 42-48, 57-61, 62-69 with no dots",
+   "connects_in_region_B": false
+  }
+ ],
+ "rail_annotation_check": "All red rail texts sit beside black symbols that carry no text: '+5v' beside bar-with-dot symbols, '+14v' beside filled triangles. Nothing in the black print contradicts them. Unannotated symbols: R177/R178 triangle and the P61 bar-dot."
+}

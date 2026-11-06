@@ -1,0 +1,665 @@
+{
+ "region": "C x6700-10303",
+ "parts": [
+  {
+   "ref": "VR16",
+   "value": "100kB",
+   "type": "potentiometer",
+   "note": "NOISE (mixer level). Drawn vertical. x~6975,y~760-880"
+  },
+  {
+   "ref": "VR17",
+   "value": "100kB",
+   "type": "potentiometer",
+   "note": "FREQ (VCF cutoff). Drawn vertical. x~7280"
+  },
+  {
+   "ref": "VR18",
+   "value": "100kB",
+   "type": "potentiometer",
+   "note": "RES (VCF resonance). Drawn vertical. x~7445"
+  },
+  {
+   "ref": "VR19",
+   "value": "100kB",
+   "type": "potentiometer",
+   "note": "ENV (VCF env depth). Printed label reads 'VP19' (print typo for VR19). x~8150"
+  },
+  {
+   "ref": "VR20",
+   "value": "100kA",
+   "type": "potentiometer",
+   "note": "MOD (VCF mod depth). x~8310"
+  },
+  {
+   "ref": "VR21",
+   "value": "100kB",
+   "type": "potentiometer",
+   "note": "KYBD (VCF keyboard follow). x~8520"
+  },
+  {
+   "ref": "VR22",
+   "value": "1MA",
+   "type": "potentiometer",
+   "note": "A (attack). Wired as rheostat: wiper tied to its top end."
+  },
+  {
+   "ref": "VR23",
+   "value": "1MA",
+   "type": "potentiometer",
+   "note": "D (decay). Wired as rheostat: wiper tied to its top end."
+  },
+  {
+   "ref": "VR24",
+   "value": "100kB",
+   "type": "potentiometer",
+   "note": "S (sustain). All three terminals go to separate connector contacts."
+  },
+  {
+   "ref": "VR25",
+   "value": "1MA",
+   "type": "potentiometer",
+   "note": "R (release). Wired as rheostat: wiper tied to its top end."
+  },
+  {
+   "ref": "R184",
+   "value": "220k",
+   "type": "resistor",
+   "note": "VCF summing input from P64"
+  },
+  {
+   "ref": "R185",
+   "value": "100k",
+   "type": "resistor",
+   "note": "VCF summing input from P63"
+  },
+  {
+   "ref": "R186",
+   "value": "200k",
+   "type": "resistor",
+   "note": "VCF summing input from FREQ wiper"
+  },
+  {
+   "ref": "R187",
+   "value": "680k",
+   "type": "resistor",
+   "note": "VCF summing input from +15V (offset)"
+  },
+  {
+   "ref": "R188",
+   "value": "47k",
+   "type": "resistor",
+   "note": "IC18 pin 3 to +5V terminal"
+  },
+  {
+   "ref": "R189",
+   "value": "100k",
+   "type": "resistor",
+   "note": "VR19 (ENV) wiper to summing node"
+  },
+  {
+   "ref": "R191",
+   "value": "100k",
+   "type": "resistor",
+   "note": "VR20 (MOD) wiper to summing node"
+  },
+  {
+   "ref": "R192",
+   "value": "33k",
+   "type": "resistor",
+   "note": "IC18b feedback, pin 6 to pin 7"
+  },
+  {
+   "ref": "R193",
+   "value": "150k",
+   "type": "resistor",
+   "note": "TR42 emitter (KYBD) to summing node"
+  },
+  {
+   "ref": "R196",
+   "value": "120k",
+   "type": "resistor",
+   "note": "+14V to ENV junction"
+  },
+  {
+   "ref": "R197",
+   "value": "3.3k",
+   "type": "resistor",
+   "note": "ENV junction to S6 ENV contact"
+  },
+  {
+   "ref": "R_TR42E",
+   "value": "(not printed)",
+   "type": "resistor",
+   "note": "UNLABELED resistor between +14V (filled triangle) and TR42 emitter, at x~8400,y~520-620. No reference designator or value printed anywhere near it; name is a placeholder."
+  },
+  {
+   "ref": "IC18",
+   "value": "(type not printed)",
+   "type": "dual op-amp",
+   "note": "Two triangles labelled '18a' and '18b'. 18a: pins 2 (upper input), 3 (lower input), 1 (output), 8 (supply, filled triangle). 18b: pins 6 (upper input), 5 (lower input), 7 (output), 4 (to GND). No +/- signs printed on the inputs; by the standard 8-pin dual op-amp pinout 2/6 are inverting and 3/5 non-inverting, consistent with the drawn feedback (18a is a follower 1->2, 18b has R192 from 7 to 6)."
+  },
+  {
+   "ref": "TR42",
+   "value": "(type not printed)",
+   "type": "transistor PNP",
+   "note": "Emitter arrow is on the upper lead (to +14V pull-up and R193); collector (lower lead) to GND; base to VR21 wiper. PNP emitter follower. The arrowhead direction itself is not clearly resolvable at scan resolution; PNP is also the only polarity that works with emitter pulled up to +14V and collector at GND."
+  },
+  {
+   "ref": "C64",
+   "value": "1/50 (1uF 50V)",
+   "type": "electrolytic capacitor",
+   "note": "'+' printed on the side joined to +14V/P81; other side to GND"
+  },
+  {
+   "ref": "S6",
+   "value": "",
+   "type": "switch SPDT",
+   "note": "1 pole, 2 positions: common S6.C (left), throws ENV (upper) and GATE (lower). Lever drawn on ENV."
+  },
+  {
+   "ref": "S7",
+   "value": "",
+   "type": "switch 2P3T",
+   "note": "2 poles ganged (dashed link), 3 positions printed on pole 1: GATE+TRIG (top), GATE (middle), LFO (bottom). Pole 2 contacts are at the same three positions (unlabelled; named here by the pole-1 position names). Commons: S7.C1 (pole 1, right of its throws), S7.C2 (pole 2, right). Both middle (GATE) contacts are unconnected. Levers drawn on GATE+TRIG."
+  },
+  {
+   "ref": "CN P62-P69",
+   "value": "8-way ribbon",
+   "type": "connector",
+   "note": "Contacts 62..69 left to right, upper-row columns x~6641,6688,6731,6775,6820,6865,6910,6957. P62 and P63 columns sit just left of x=6700 but are part of this connector. Separate 4 contacts 70-73 (x~6370-6505, bottom row only, labelled 'to BENDER BOARD': 70 VCF BEND, 71 VCF LFO, 72 VCO MOD, 73 CV) are NOT part of this connector and are outside this region."
+  },
+  {
+   "ref": "CN P74-P82",
+   "value": "9-way ribbon",
+   "type": "connector",
+   "note": "Contacts 74..82, columns x~7730,7775,7823,7867,7911,7957,8002,8047,8091. No printed labels beside it."
+  },
+  {
+   "ref": "CN P83-P92",
+   "value": "10-way ribbon",
+   "type": "connector",
+   "note": "Contacts 83..92, columns x~9053,9098,9145,9190,9235,9277,9320,9360,9403,9447. Label of contact 88 is smudged but the sequence 83..92 is unambiguous. No printed labels beside it."
+  }
+ ],
+ "nets": [
+  {
+   "name": "GND",
+   "pins": [
+    "VR17.END_BOTTOM",
+    "VR18.END_BOTTOM",
+    "IC18.4",
+    "TR42.C",
+    "VR21.END_BOTTOM",
+    "C64.-",
+    "P69"
+   ],
+   "uncertain": false,
+   "note": "Separate ground symbols, joined as the GND rail. P69 goes up and right to its own ground symbol at x~7050,y~1400."
+  },
+  {
+   "name": "+5V",
+   "pins": [
+    "VR16.END_BOTTOM",
+    "R188",
+    "IC18.5",
+    "VR19.END_BOTTOM",
+    "VR20.END_BOTTOM",
+    "P77"
+   ],
+   "uncertain": true,
+   "note": "Original black print has no voltage text on supply symbols; the red text is a later annotation. In this region the red labels map one-to-one onto three distinct printed symbols: dot-with-short-bar terminal = red '+5v'. These six terminals are printed as that unlabelled dot-bar symbol; joined here as one rail by that interpretation."
+  },
+  {
+   "name": "+15V",
+   "pins": [
+    "VR17.END_TOP",
+    "R187",
+    "P74"
+   ],
+   "uncertain": true,
+   "note": "Original black print has no voltage text on supply symbols; the red text is a later annotation. In this region the red labels map one-to-one onto three distinct printed symbols: half-filled triangle (left half black, right half white) = red '+15v'. VR17 top dot (x~7280,y~703) carries the symbol and also feeds R187 via a horizontal; P74 has its own half-filled triangle."
+  },
+  {
+   "name": "+14V",
+   "pins": [
+    "IC18.8",
+    "R_TR42E",
+    "R196",
+    "C64.+",
+    "P81"
+   ],
+   "uncertain": true,
+   "note": "Original black print has no voltage text on supply symbols; the red text is a later annotation. In this region the red labels map one-to-one onto three distinct printed symbols: fully filled triangle = red '+14v'. IC18 pin 8, the unlabeled TR42 emitter resistor top, R196 top and the C64+/P81 node each carry their own filled triangle."
+  },
+  {
+   "name": "NOISE",
+   "pins": [
+    "VR16.END_TOP",
+    "P60",
+    "C61"
+   ],
+   "uncertain": false,
+   "note": "VR16 top end up to y~705, left to x~6903, down to y~1090, then left along y~1090: dot at x~6186 down to P60 (connector 57-61, contact numbers read from lower row); line continues left (plain crossings at x 6331,5697,5651,5502,5443,5289,4605,4457) to x~4416, up to y~640, left (crossings at 4237,4124,4082,3267) to the right plate of C61 (10/16BP, bipolar) at x~3157. Label 'NOISE' is the panel name above VR16."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR16.W",
+    "P68"
+   ],
+   "uncertain": false,
+   "note": "VR16 wiper right to x~7050, down to y~1133, left to x~6910, down to P68."
+  },
+  {
+   "name": "VCF_SUM (IC18 pin 6)",
+   "pins": [
+    "IC18.6",
+    "R192",
+    "R187",
+    "R185",
+    "R186",
+    "R184",
+    "R193",
+    "R191",
+    "R189"
+   ],
+   "uncertain": false,
+   "note": "Dots at R187/R185 junction (x~7127,y~1057) and R186/R184 junction (x~7200,y~1057); horizontal y~1057 right (plain crossings at x 7369,7519) to x~7673, up through dot at pin 6 (y~958) and dot at R192 left end (y~877) to y~805, right to dot x~7958 which joins R193 left (y~637), R191 left (dot y~714) and R189 left (y~846)."
+  },
+  {
+   "name": null,
+   "pins": [
+    "R185",
+    "P63"
+   ],
+   "uncertain": false,
+   "note": "R185 bottom down to y~1252, left (crossing P64..P68 verticals, no dots) to x~6690, down to P63."
+  },
+  {
+   "name": null,
+   "pins": [
+    "R184",
+    "P64"
+   ],
+   "uncertain": false,
+   "note": "R184 bottom down to y~1300, left (crossings, no dots) to x~6731, down to P64."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR17.W",
+    "R186"
+   ],
+   "uncertain": false,
+   "note": "R186 top goes up and right into VR17 wiper arrow."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR18.END_TOP",
+    "P75"
+   ],
+   "uncertain": false,
+   "note": "VR18 top up to y~707, left to x~7370, down (crossing y~1057 without dot) to y~1220, right to x~7777, down to P75."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR18.W",
+    "P76"
+   ],
+   "uncertain": false,
+   "note": "VR18 wiper right to x~7520, down (crossing y~1057, no dot) to y~1180, right to x~7823, down to P76."
+  },
+  {
+   "name": "LFO (to IC18a in)",
+   "pins": [
+    "IC18.3",
+    "R188",
+    "S2.C2"
+   ],
+   "uncertain": false,
+   "note": "Dot at R188 top / pin 3 (x~7610,y~697) up to top bus line 6 (y~450 at right end, ~431 at left), which runs left (plain crossings at x 5191,4237,4124,4082,3265) to x~2638, then down to the common of the RIGHT-hand pole of S2 (WAVEFORM) at x~2615,y~814. 'S2.C2' = right pole common of S2 (outside region; naming is mine)."
+  },
+  {
+   "name": "MOD (IC18a out)",
+   "pins": [
+    "IC18.1",
+    "IC18.2",
+    "VR20.END_TOP",
+    "VR11.END_TOP"
+   ],
+   "uncertain": false,
+   "note": "IC18a follower: pin 1 right to x~7913, up to dot y~515; dot x~7720,y~513 joins pin 2. From the 7720 dot a wire goes up to top bus line 5 (y~413 at right, ~397 at left), which runs left (plain crossings at 5190,4237,4124,4082) to x~3265 and straight down to the top end of VR11 (100kA, outside region). From the 7913 dot the y~515 line runs right (crossing ENV vertical x~8156, no dot) to x~8311 and down to VR20 top."
+  },
+  {
+   "name": null,
+   "pins": [
+    "IC18.7",
+    "R192",
+    "P78"
+   ],
+   "uncertain": false,
+   "note": "Dot at pin 7 (x~7913,y~999) joins R192 right end (from above) and goes straight down to P78 (crossing the y~1347 line, no dot)."
+  },
+  {
+   "name": "ENV",
+   "pins": [
+    "VR19.END_TOP",
+    "R196",
+    "R197",
+    "P85",
+    "R190"
+   ],
+   "uncertain": false,
+   "note": "Top bus line 4 (y~375). Dot at x~8157 down to VR19 top (plain crossings at y 516,637,714). Right end x~8767 down to y~633, right to dot x~8840 (R196 bottom / R197 top), continues right (plain crossings at x 8892,8939,9079) to x~9335, down to y~1122, left to x~9145, down to P85. Left end of bus: x~5190, down (crossings 408,444) to y~887, left into R190 (18k) whose other end is the ENV contact of S4 (outside region)."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR19.W",
+    "R189"
+   ],
+   "uncertain": false,
+   "note": "R189 right end into VR19 wiper arrow."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR20.W",
+    "R191"
+   ],
+   "uncertain": false,
+   "note": "R191 right end to x~8233, down to y~846, right into VR20 wiper arrow."
+  },
+  {
+   "name": "KYBD (TR42 emitter)",
+   "pins": [
+    "TR42.E",
+    "R_TR42E",
+    "R193"
+   ],
+   "uncertain": false,
+   "note": "Dot at x~8400,y~639: unlabeled resistor from +14V above, R193 right end from the left, TR42 emitter below."
+  },
+  {
+   "name": null,
+   "pins": [
+    "TR42.B",
+    "VR21.W"
+   ],
+   "uncertain": false,
+   "note": "TR42 base lead goes right into VR21 wiper arrow."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR21.END_TOP",
+    "P79"
+   ],
+   "uncertain": false,
+   "note": "VR21 top up to y~713, right to x~8595, down to y~1057, left to x~7957, down to P79."
+  },
+  {
+   "name": null,
+   "pins": [
+    "S6.C",
+    "P80"
+   ],
+   "uncertain": false,
+   "note": "S6 common left to x~8676, down to y~1103, left to x~8003, down to P80."
+  },
+  {
+   "name": null,
+   "pins": [
+    "S6.ENV",
+    "R197"
+   ],
+   "uncertain": false,
+   "note": "S6 ENV contact right and up into R197 bottom."
+  },
+  {
+   "name": null,
+   "pins": [
+    "S6.GATE",
+    "P83"
+   ],
+   "uncertain": false,
+   "note": "S6 GATE contact right to x~8842, down to y~1260, right (plain crossings at x 8973,9018) to x~9055, down to P83."
+  },
+  {
+   "name": null,
+   "pins": [
+    "S7.C1",
+    "P46",
+    "S3.C1",
+    "S3.C2"
+   ],
+   "uncertain": false,
+   "note": "S7 pole-1 common right to x~9080, up to top bus line 1 (y~260 right, ~245 left), which runs left with no branches to x~4235, then down (plain crossings at y 284,321,400,437,476,514,643) to a dot at y~1015 and on (crossings 1150,1288,1336) to P46 (connector 42-48, numbers read from lower row). The y~1015 line from that dot runs left through a dot at x~3966 (up to the common of the RIGHT pole of S3 RANGE at x~3920,y~818) to x~3705 and up to the common of the LEFT pole of S3 (x~3665,y~818). 'S3.C1' = left pole common, 'S3.C2' = right pole common (outside region; naming is mine)."
+  },
+  {
+   "name": null,
+   "pins": [
+    "S7.P1_GATE+TRIG",
+    "P42"
+   ],
+   "uncertain": false,
+   "note": "Contact left to x~8940, up to top bus line 2 (y~300 right, ~284 left), left with no branches (one crossing x~4237) to x~4080, straight down (all crossings without dots) to P42."
+  },
+  {
+   "name": null,
+   "pins": [
+    "S7.P1_LFO",
+    "P43"
+   ],
+   "uncertain": false,
+   "note": "Contact left to x~8893, up to top bus line 3 (y~337 right, ~322 left), left (crossing x~4236) to x~4123, straight down (crossings without dots) to P43."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "S7.P1_GATE"
+   ],
+   "uncertain": false,
+   "note": "Middle contact of pole 1 (labelled GATE) has no wire; the 'GATE' text touches the circle but no line leaves it."
+  },
+  {
+   "name": null,
+   "pins": [
+    "S7.C2",
+    "P84"
+   ],
+   "uncertain": false,
+   "note": "Pole-2 common right to x~9291, down to y~1083, left to x~9098, down to P84."
+  },
+  {
+   "name": null,
+   "pins": [
+    "S7.P2_GATE+TRIG",
+    "P7"
+   ],
+   "uncertain": false,
+   "note": "Pole-2 top contact left to x~9125, down to y~1010, left to x~8972, down (crossing y~1261, no dot) to y~1347, then a long line left across the sheet (plain crossings over every connector column it passes: 74-81, 62-68, 57-61, x~5500, 42-48, and contacts 8-12) to x~1487, down to P7 (left-most connector 1-12, numbers read from lower row)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "S7.P2_GATE"
+   ],
+   "uncertain": false,
+   "note": "Middle contact of pole 2 has no wire."
+  },
+  {
+   "name": null,
+   "pins": [
+    "S7.P2_LFO",
+    "P82"
+   ],
+   "uncertain": false,
+   "note": "Pole-2 bottom contact down to y~1046, left to x~9018, down (crossing y~1261) to y~1388, left to x~8091, down to P82."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR22.W",
+    "VR22.END_TOP",
+    "P86"
+   ],
+   "uncertain": false,
+   "note": "VR22 top up to y~712, left to x~9377, down through the wiper dot (y~845) to y~1160, left to x~9189, down to P86."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR22.END_BOTTOM",
+    "VR23.W",
+    "VR23.END_TOP",
+    "VR25.W",
+    "VR25.END_TOP",
+    "P88"
+   ],
+   "uncertain": false,
+   "note": "Vertical x~9522: from the top horizontal y~665 (dots at VR23 top x~9600 and VR25 wiper tap x~9905, corner at VR25 top x~9982) down through dot at VR23 wiper (y~845) and dot at VR22 bottom (y~981), crossing y~1200 without dot, to y~1232, left to x~9277, down to P88. The 'VR23' text touches the y~665 line below it (not a wire)."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR23.END_BOTTOM",
+    "P92"
+   ],
+   "uncertain": false,
+   "note": "VR23 bottom down x~9597 (crossings at 1200,1277,1315,1352 without dots) to y~1390, left to x~9445, down to P92."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR24.END_TOP",
+    "P90"
+   ],
+   "uncertain": false,
+   "note": "VR24 top up to y~712, right to x~9825, down (crossing y~1202) to y~1315, left to x~9360, down to P90."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR24.W",
+    "P91"
+   ],
+   "uncertain": false,
+   "note": "Wiper from x~9675 down (crossings without dots) to y~1352, left to x~9404, down to P91."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR24.END_BOTTOM",
+    "P89"
+   ],
+   "uncertain": false,
+   "note": "VR24 bottom down x~9747 (crossing y~1201) to y~1276, left to x~9318, down to P89."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR25.END_BOTTOM",
+    "P87"
+   ],
+   "uncertain": false,
+   "note": "VR25 bottom down x~9982 to y~1200, left (crossings at 9824,9748,9674,9597,9523 without dots) to x~9234, down to P87."
+  },
+  {
+   "name": "TUNE wiper",
+   "pins": [
+    "P62",
+    "C162",
+    "VR9.W"
+   ],
+   "uncertain": false,
+   "note": "P62 up to y~1301, left to x~6331, up to y~1052 (the 6331 vertical is NOT R182; R182's right end goes up to IC17 at x~6372), left along y~1052 (plain crossings) to a dot at x~4457 on the C162 (.01) vertical; that vertical goes down to C162 (other end GND) and up (crossing y~514) to y~476, then left along y~476 (plain crossings at 4237,4124,4082,3266,2642) to x~1137 and down to the wiper of VR9 (TUNE, 100kB) at y~732."
+  },
+  {
+   "name": null,
+   "pins": [
+    "P65",
+    "VR15.W"
+   ],
+   "uncertain": false,
+   "note": "P65 up to y~1220, left (crossings at 6331,6186) to x~5697, up to VR15 (SUB) wiper arrow."
+  },
+  {
+   "name": null,
+   "pins": [
+    "P66",
+    "VR14.W"
+   ],
+   "uncertain": false,
+   "note": "P66 up to y~1177, left to x~5651, up to VR14 (saw) wiper arrow."
+  },
+  {
+   "name": null,
+   "pins": [
+    "P67",
+    "VR13.W"
+   ],
+   "uncertain": false,
+   "note": "P67 up to y~1134, left to x~5443, up to VR13 (pulse) wiper arrow."
+  }
+ ],
+ "unclear": [
+  {
+   "what": "TR42 polarity: emitter-arrow lead identified (upper lead) but the arrowhead's pointing direction is not clearly resolvable; PNP is inferred from topology (emitter pulled to +14V, collector to GND).",
+   "crop": [
+    8360,
+    780,
+    130,
+    130
+   ]
+  },
+  {
+   "what": "Resistor between +14V and TR42 emitter has no printed reference or value (placeholder name R_TR42E).",
+   "crop": [
+    8370,
+    450,
+    120,
+    200
+   ]
+  },
+  {
+   "what": "Supply rails are only symbols in the original (filled triangle, half-filled triangle, dot-with-bar); voltages come solely from the later red annotations (+14v, +15v, +5v respectively).",
+   "crop": [
+    7230,
+    600,
+    120,
+    110
+   ]
+  },
+  {
+   "what": "IC18 input polarity (+/-) not printed; pins 2/6 assumed inverting, 3/5 non-inverting from standard pinout and feedback topology.",
+   "crop": [
+    7580,
+    480,
+    450,
+    630
+   ]
+  },
+  {
+   "what": "IC17 (4013) body ends at x~6723; its supply/ground stubs reach into x 6700-6830 (+14V filled triangle at x~6767, GND symbols at x~6830 and ~6770). They belong to IC17 (other region) and are not transcribed here; IC17 pin numbers are not printed near those stubs.",
+   "crop": [
+    6600,
+    600,
+    250,
+    400
+   ]
+  },
+  {
+   "what": "Lower-row label of contact 88 is smudged; read as 88 from the 83..92 sequence.",
+   "crop": [
+    9250,
+    2230,
+    60,
+    120
+   ]
+  }
+ ]
+}

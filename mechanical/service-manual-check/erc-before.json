@@ -1,0 +1,878 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-06T17:32:17",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.7",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/47f03fb7-9faf-4abc-9055-01713f354a2f",
+            "violations": [
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 1 [Pin_1, Passive, Line]",
+                            "pos": {
+                                "x": 157.48,
+                                "y": 314.96
+                            },
+                            "uuid": "924a6051-2725-40bd-bca6-67a13d5d5c7e"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 2 [Pin_2, Passive, Line]",
+                            "pos": {
+                                "x": 160.02,
+                                "y": 314.96
+                            },
+                            "uuid": "a38b99fb-fdaa-480e-af3d-718dc068f3d4"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 5 [Pin_5, Passive, Line]",
+                            "pos": {
+                                "x": 167.64,
+                                "y": 314.96
+                            },
+                            "uuid": "e1374ed7-9af9-48ef-8491-d9a0f3c29286"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 6 [Pin_6, Passive, Line]",
+                            "pos": {
+                                "x": 170.18,
+                                "y": 314.96
+                            },
+                            "uuid": "260e94bf-db1e-4524-beb4-1b369ee67152"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV10 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 179.07,
+                                "y": 271.78
+                            },
+                            "uuid": "3f165511-8515-4e53-a2dc-b16b65f419ed"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol S2 Pin 4 [NO_2, Passive, Line]",
+                            "pos": {
+                                "x": 217.17,
+                                "y": 279.4
+                            },
+                            "uuid": "7ecbe0cf-99d0-44e6-977f-bdb6ff195a64"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol S2 Pin MH1 [MH1, Passive, Line]",
+                            "pos": {
+                                "x": 237.49,
+                                "y": 264.16
+                            },
+                            "uuid": "6914b797-ba19-48a3-974a-d96d4c879d56"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol S2 Pin MH2 [MH2, Passive, Line]",
+                            "pos": {
+                                "x": 237.49,
+                                "y": 289.56
+                            },
+                            "uuid": "c3e15d4d-72c8-4027-ac2d-f9a77479f712"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV11 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 300.99,
+                                "y": 276.86
+                            },
+                            "uuid": "00ec2b28-29f0-4887-9150-3958a02007ed"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol S3 Pin 2 [NC_1, Passive, Line]",
+                            "pos": {
+                                "x": 307.34,
+                                "y": 274.32
+                            },
+                            "uuid": "3b29246f-a634-490a-b91d-71c93a769b92"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol S3 Pin 3 [NO_1, Passive, Line]",
+                            "pos": {
+                                "x": 307.34,
+                                "y": 276.86
+                            },
+                            "uuid": "590aa5a5-e324-4fdb-8bd9-f2c3dbd44d80"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol S3 Pin MH1 [MH1, Passive, Line]",
+                            "pos": {
+                                "x": 327.66,
+                                "y": 264.16
+                            },
+                            "uuid": "57a1852e-c921-4245-80c1-86c0047fe87c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol S3 Pin MH2 [MH2, Passive, Line]",
+                            "pos": {
+                                "x": 327.66,
+                                "y": 289.56
+                            },
+                            "uuid": "44335df4-8e47-4675-9e3f-fba752d9b665"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol S3 Pin 8 [NO_5, Passive, Line]",
+                            "pos": {
+                                "x": 347.98,
+                                "y": 276.86
+                            },
+                            "uuid": "ed631cec-d884-4eb1-a332-f98576ed71f7"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol S3 Pin 6 [NC_2, Passive, Line]",
+                            "pos": {
+                                "x": 347.98,
+                                "y": 281.94
+                            },
+                            "uuid": "95cf428e-2d07-46d5-9836-9a7a172bb5a1"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV12 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 398.78,
+                                "y": 278.13
+                            },
+                            "uuid": "e25767ff-4a63-4322-ad9b-82f224ae8f21"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV13 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 436.88,
+                                "y": 278.13
+                            },
+                            "uuid": "91864322-a623-42db-bcb8-577131c4c800"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV14 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 450.85,
+                                "y": 278.13
+                            },
+                            "uuid": "6882fc82-e201-4fbf-a7bb-3a04a0a99f90"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV15 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 474.98,
+                                "y": 278.13
+                            },
+                            "uuid": "0317dabd-54e9-490c-9b0e-c5989151faf1"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV16 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 548.64,
+                                "y": 278.13
+                            },
+                            "uuid": "6c8cba08-d025-4464-9611-c017b736441a"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR028 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 574.04,
+                                "y": 266.7
+                            },
+                            "uuid": "27f10adc-4d27-4796-b8d7-5c6c6c901c1f"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV17 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 579.12,
+                                "y": 278.13
+                            },
+                            "uuid": "f067040d-e254-4c1e-8d78-0c431a39a15b"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV18 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 581.66,
+                                "y": 279.4
+                            },
+                            "uuid": "12c646cf-b456-46c7-aec7-75512aa65bfd"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR03 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 596.9,
+                                "y": 276.86
+                            },
+                            "uuid": "d59b13d2-0fca-4a1f-b64d-a5cce4767ac1"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR01 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 610.87,
+                                "y": 270.51
+                            },
+                            "uuid": "6df230f7-40c4-40ea-9074-c22172e3bcba"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol #PWR02 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 610.87,
+                                "y": 284.48
+                            },
+                            "uuid": "055b103a-35d3-4b3f-b2fe-11214b26ebd7"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV19 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 638.81,
+                                "y": 279.4
+                            },
+                            "uuid": "1a91d82e-66fe-4bb9-a3c7-f4660c7f755c"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV20 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 650.24,
+                                "y": 279.4
+                            },
+                            "uuid": "bc0c8fc2-2ca6-46fd-8ed5-293ce1774806"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV21 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 665.48,
+                                "y": 279.4
+                            },
+                            "uuid": "a85f61e2-db9a-4825-9656-080096cba6be"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol S7 Pin 1 [Passive, Line]",
+                            "pos": {
+                                "x": 697.23,
+                                "y": 273.05
+                            },
+                            "uuid": "b936c37e-8b7d-4ee9-b4d5-0311342cb4c7"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol S7 Pin 5 [Passive, Line]",
+                            "pos": {
+                                "x": 697.23,
+                                "y": 288.29
+                            },
+                            "uuid": "c963f45c-de24-4207-8f61-e2ea5686c029"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV22 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 727.71,
+                                "y": 279.4
+                            },
+                            "uuid": "cb3a2a72-147e-476d-95b9-fdd3bb07aedb"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV23 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 737.87,
+                                "y": 279.4
+                            },
+                            "uuid": "eb9002e2-9914-45f1-a6bc-cefb8b1a7483"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV24 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 749.3,
+                                "y": 279.4
+                            },
+                            "uuid": "2403d74e-b7f7-4b03-ba4b-a6da89826be3"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Pin not connected",
+                    "items": [
+                        {
+                            "description": "Symbol RV25 Pin MP [MountPin, Passive, Line]",
+                            "pos": {
+                                "x": 765.81,
+                                "y": 279.4
+                            },
+                            "uuid": "67962bbd-e7e9-486d-90ac-569e60176159"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_connected"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Vertical Wire, length 1.27 mm",
+                            "pos": {
+                                "x": 87.63,
+                                "y": 311.15
+                            },
+                            "uuid": "1c7737a6-68c1-4715-8b81-15932e044894"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Unconnected wire endpoint",
+                    "items": [
+                        {
+                            "description": "Horizontal Wire, length 64.77 mm",
+                            "pos": {
+                                "x": 102.87,
+                                "y": 306.07
+                            },
+                            "uuid": "f9bf793b-fee6-403d-a674-d67db31661db"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "unconnected_wire_endpoint"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV9 [R_Potentiometer]",
+                            "pos": {
+                                "x": 143.51,
+                                "y": 270.51
+                            },
+                            "uuid": "f53e88f8-a98e-426a-9851-779214711f81"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV10 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 173.99,
+                                "y": 271.78
+                            },
+                            "uuid": "f30ff36c-bbc1-4261-a71b-05051072e73f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library ''",
+                    "items": [
+                        {
+                            "description": "Symbol S2 [SR1712F-0204-20F0A-N9-N-027]",
+                            "pos": {
+                                "x": 237.49,
+                                "y": 289.56
+                            },
+                            "uuid": "05298c2e-40be-433f-850a-de9dadd96632"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV11 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 295.91,
+                                "y": 276.86
+                            },
+                            "uuid": "0b391dd1-493c-4119-8a3d-27c3ece7b073"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library ''",
+                    "items": [
+                        {
+                            "description": "Symbol S3 [SR1712F-0204-20F0A-N9-N-027]",
+                            "pos": {
+                                "x": 327.66,
+                                "y": 289.56
+                            },
+                            "uuid": "873ba1e6-9f25-41df-bc57-52d461284fd5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV12 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 393.7,
+                                "y": 278.13
+                            },
+                            "uuid": "ef1a9f2a-fab9-4127-aa94-e1d5fa0faf08"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV13 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 441.96,
+                                "y": 278.13
+                            },
+                            "uuid": "f11ba21d-f71a-41ba-99c4-6d0d7dcf483b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV14 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 455.93,
+                                "y": 278.13
+                            },
+                            "uuid": "e2377f75-95b2-479e-88f2-66e3e710d01d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV15 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 469.9,
+                                "y": 278.13
+                            },
+                            "uuid": "46800e58-cf69-4b4a-a54b-32e6cf2bada0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV16 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 553.72,
+                                "y": 278.13
+                            },
+                            "uuid": "66bc9404-0473-4e96-9700-f281f8a9843a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV17 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 574.04,
+                                "y": 278.13
+                            },
+                            "uuid": "df2524ca-60af-4b50-959b-587157c8ded0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV18 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 586.74,
+                                "y": 279.4
+                            },
+                            "uuid": "60ba71ca-406c-4baa-b721-67509a805621"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV19 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 633.73,
+                                "y": 279.4
+                            },
+                            "uuid": "c97c014b-9f76-4706-94de-5631bf766942"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV20 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 645.16,
+                                "y": 279.4
+                            },
+                            "uuid": "ece1acd3-4cfe-49e5-87b5-de2e6cfaaa56"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV21 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 660.4,
+                                "y": 279.4
+                            },
+                            "uuid": "2ca2e4e8-92f7-480a-8e7e-deec2416a615"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV22 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 722.63,
+                                "y": 279.4
+                            },
+                            "uuid": "e7be1ebf-6dce-4f5e-9ae7-08de906f4d2d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV23 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 732.79,
+                                "y": 279.4
+                            },
+                            "uuid": "07a1ed81-fd55-426e-93a0-990bc23bfc96"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV24 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 744.22,
+                                "y": 279.4
+                            },
+                            "uuid": "babbd6f6-e3a4-42b8-aebc-b72fa9c31c39"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                },
+                {
+                    "description": "Symbol 'R_Potentiometer_MountingPin' doesn't match copy in library 'Device'",
+                    "items": [
+                        {
+                            "description": "Symbol RV25 [R_Potentiometer_MountingPin]",
+                            "pos": {
+                                "x": 760.73,
+                                "y": 279.4
+                            },
+                            "uuid": "d5d2dbc4-a69d-4180-bf29-a670e637ddf4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_mismatch"
+                }
+            ]
+        }
+    ],
+    "source": "sh-101_control_board.kicad_sch"
+}

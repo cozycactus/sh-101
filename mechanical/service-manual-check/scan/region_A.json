@@ -1,0 +1,867 @@
+{
+ "region": "A x0-3500",
+ "source": "/Users/ruslanmigirov/cozycactus/sh-101/mechanical/routing/kicad_sch-reference-1.png",
+ "parts": [
+  {
+   "ref": "S1",
+   "value": "",
+   "type": "switch",
+   "note": "POWER. Drawn as 3 ganged poles (dashed link), each a changeover with common on the right and throws on the left (upper/lower). Pole 1: upper throw NC, lower throw -> P2, common -> P1. Pole 2: upper throw NC, lower throw -> P6, common -> P5. Pole 3: NO upper throw circle drawn (lever arrow points at nothing), lower throw -> P6, common -> P5. Poles 2 and 3 are therefore paralleled. All levers drawn toward the upper throws (presumably OFF). Location ~x200-560,y880-1340."
+  },
+  {
+   "ref": "TR38",
+   "value": "",
+   "type": "transistor NPN",
+   "note": "No type printed. Emitter = upper lead (arrow on it, pointing away from base bar, same drawing style as TR40/TR41), collector = lower lead, base = right. NPN also matches D37 being an LED shunted C->E. ~x535,y640."
+  },
+  {
+   "ref": "D37",
+   "value": "",
+   "type": "LED",
+   "note": "LED (arrows outward). Triangle points UP: anode = bottom (TR38.C node), cathode = top (TR38.E node). ~x395,y655."
+  },
+  {
+   "ref": "R198",
+   "value": "120k",
+   "type": "resistor",
+   "note": "Vertical, top to TR38 base, bottom to P4."
+  },
+  {
+   "ref": "TR39",
+   "value": "",
+   "type": "transistor PNP",
+   "note": "Only drawn inside the FIG-A / FIG-B detail boxes at bottom-left (x100-950,y1580-1990); the main drawing shows a dashed placeholder box 'FIG-A SER.NO.~233199 / FIG-B SER.No.243200~'. Arrow on upper lead points INTO the base bar -> PNP; upper lead = emitter, lower lead = collector."
+  },
+  {
+   "ref": "R13",
+   "value": "47k",
+   "type": "resistor",
+   "note": "FIG-B (SER.No.243200~) only. TR39 base node to the emitter-supply node (P3)."
+  },
+  {
+   "ref": "R14",
+   "value": "270",
+   "type": "resistor",
+   "note": "FIG-B (SER.No.243200~) only. TR39 emitter to the supply node (P3)."
+  },
+  {
+   "ref": "R167",
+   "value": "FIG-B: 220k; FIG-A: 680k (or 820k)",
+   "type": "resistor",
+   "note": "TR39 base to GND in both variants. Value printed '680k (OR 820k)' in FIG-A and '220k' in FIG-B."
+  },
+  {
+   "ref": "VR9",
+   "value": "100kB",
+   "type": "pot",
+   "note": "TUNE. Vertical: top end -> +5V T-bar, bottom end -> GND, wiper (from right) -> long wire to C162 and P62. ~x1065,y730."
+  },
+  {
+   "ref": "VR10",
+   "value": "100kA",
+   "type": "pot",
+   "note": "RATE. Vertical: top end -> D35 anode / P9, bottom end -> R168, wiper (arrow from left) -> P8. ~x1490,y740."
+  },
+  {
+   "ref": "R168",
+   "value": "220",
+   "type": "resistor",
+   "note": "Between VR10 bottom end and +5V T-bar."
+  },
+  {
+   "ref": "D35",
+   "value": "",
+   "type": "diode",
+   "note": "Horizontal, triangle points right: anode left (VR10 top/P9), cathode right (R171)."
+  },
+  {
+   "ref": "R171",
+   "value": "120k",
+   "type": "resistor",
+   "note": "D35 cathode to TR40 base."
+  },
+  {
+   "ref": "TR40",
+   "value": "",
+   "type": "transistor NPN",
+   "note": "No type printed. Base from left (R171), collector = top lead, emitter = bottom lead with outward arrow -> NPN. ~x1890,y590."
+  },
+  {
+   "ref": "D36",
+   "value": "",
+   "type": "LED",
+   "note": "LED (arrows outward). Triangle points DOWN: anode = top (TR40.C node), cathode = bottom (TR40.E node). ~x2020,y590."
+  },
+  {
+   "ref": "S2",
+   "value": "",
+   "type": "switch",
+   "note": "WAVEFORM. 2 poles ganged (dashed), 4 positions each, common on the right of each pole, positions top-to-bottom: NOISE, RANDOM, SQUARE (printed square-wave symbol), TRIANGLE (printed triangle-wave symbol). Labels are printed only beside pole 1; pole 2 contacts taken in the same order. Levers drawn at NOISE. Pole 1: NOISE+RANDOM+TRIANGLE tied together to R169; SQUARE contact NC; common -> P11 and to pole-2 SQUARE contact. Pole 2: NOISE -> C60/R172; RANDOM -> R175; SQUARE -> pole-1 common/P11; TRIANGLE -> R170; common -> long top wire to IC18 pin 3 / R188. Pole 1 ~x2260-2360, pole 2 ~x2520-2615, y735-885."
+  },
+  {
+   "ref": "R169",
+   "value": "47k",
+   "type": "resistor",
+   "note": "Vertical, top to S2 pole-1 NOISE/RANDOM/TRIANGLE contacts, bottom to +5V T-bar."
+  },
+  {
+   "ref": "R170",
+   "value": "47k",
+   "type": "resistor",
+   "note": "Vertical, top to S2 pole-2 TRIANGLE contact, bottom to junction on the P10 wire."
+  },
+  {
+   "ref": "R172",
+   "value": "1k",
+   "type": "resistor",
+   "note": "Horizontal, left = C60/S2 pole-2 NOISE node, right = R173/R174/C61 node."
+  },
+  {
+   "ref": "C60",
+   "value": ".01c (printed '.01c', presumably 0.01uF)",
+   "type": "capacitor",
+   "note": "From R172 left node to GND."
+  },
+  {
+   "ref": "R173",
+   "value": "100k",
+   "type": "resistor",
+   "note": "From R172 right node to +5V T-bar."
+  },
+  {
+   "ref": "R174",
+   "value": "2.2M",
+   "type": "resistor",
+   "note": "From R172 right node to GND."
+  },
+  {
+   "ref": "C61",
+   "value": "10/16BP (10uF 16V bipolar electrolytic)",
+   "type": "capacitor",
+   "note": "Non-polar (BP). Left = R172/R173/R174 node, right = long wire to P60 and VR16 top."
+  },
+  {
+   "ref": "R175",
+   "value": "33k",
+   "type": "resistor",
+   "note": "Vertical, top to S2 pole-2 RANDOM contact, bottom to P48."
+  },
+  {
+   "ref": "VR11",
+   "value": "100kA",
+   "type": "pot",
+   "note": "No function label printed next to it. Vertical: top end -> long top wire to IC18 pins 1/2 and VR20 top, bottom end -> +5V T-bar, wiper (arrow from left) -> P12. ~x3265,y800."
+  },
+  {
+   "ref": "S3",
+   "value": "",
+   "type": "switch",
+   "note": "RANGE. 2 poles ganged (dashed), 4 positions each, positions top-to-bottom 2', 4', 8', 16' (printed beside pole 1; pole 2 same order). Levers drawn at 2'. Pole 1: 2' NC, 4' NC, 8'+16' tied -> P44, common -> P46. Pole 2: 2' NC, 4'+16' tied -> P45, 8' NC, common -> P46. Both commons joined. (Binary code: 2'=none, 4'=P45, 8'=P44, 16'=both.) ~x3500-3970,y740-1015."
+  },
+  {
+   "ref": "P1-P12",
+   "value": "",
+   "type": "connector",
+   "note": "First ribbon connector (upper ovals x1216..1717 at y~1440; lower row numbered 1..12 left to right at y~2290). No printed signal labels beside 1-12."
+  },
+  {
+   "ref": "P13-P25,P34-P41",
+   "value": "",
+   "type": "connector",
+   "note": "Lower-row-only contacts at x~2330-3450, y~2290, with no wire on this sheet (only short stubs running off the bottom edge of the scan). Labels: under 'to BENDER BOARD': 13 VCO MOD IN, 14 LFO, 15 +9V, 16 +5V, 17 GND, 18 PORTA IN, 19 +15V, 20 GATE IN, 21 +14V, 22 OCT UP, 23 OCT DOWN, 24 PORTA OFF, 25 OCT COM. Contacts 34-41 under 'to KEYBOARD' (no per-contact labels)."
+  }
+ ],
+ "nets": [
+  {
+   "name": "+5V",
+   "pins": [
+    "VR9.END_TOP",
+    "R168",
+    "R169",
+    "R173",
+    "VR11.END_BOTTOM"
+   ],
+   "uncertain": false,
+   "note": "All five are the same black T-bar-with-dot supply symbol; the original print carries NO voltage text next to them, the '+5v' is the red later annotation. Black print shows nothing contradicting +5V."
+  },
+  {
+   "name": "GND",
+   "pins": [
+    "VR9.END_BOTTOM",
+    "C60",
+    "R174",
+    "R167"
+   ],
+   "uncertain": false,
+   "note": "Ground symbols (hatched). Only this region's pins listed. R167 goes to GND in both FIG-A and FIG-B."
+  },
+  {
+   "name": null,
+   "pins": [
+    "TR38.E",
+    "D37.K",
+    "TR40.C",
+    "D36.A"
+   ],
+   "uncertain": false,
+   "note": "TR38 emitter junction (x515,y575) rises to a horizontal at y~500 running right to TR40 collector junction (x1903,y507) and D36 top (x2020). Crosses VR9 wiper riser at x1137 without dot."
+  },
+  {
+   "name": null,
+   "pins": [
+    "TR38.C",
+    "D37.A",
+    "TR39.C"
+   ],
+   "uncertain": false,
+   "note": "TR38 collector junction (x517,y727) runs right into the left side of the dashed FIG box; in both FIG-A and FIG-B details that left exit is TR39's lower lead (collector). R198 crosses this wire at x605 with no dot."
+  },
+  {
+   "name": null,
+   "pins": [
+    "TR38.B",
+    "R198"
+   ],
+   "uncertain": false,
+   "note": "TR38 base lead goes right to x605 and down into R198."
+  },
+  {
+   "name": "P4",
+   "pins": [
+    "R198",
+    "P4"
+   ],
+   "uncertain": false,
+   "note": "R198 bottom -> down to y~1093 -> right -> P4 (x1351)."
+  },
+  {
+   "name": "P3",
+   "pins": [
+    "P3",
+    "R14",
+    "R13"
+   ],
+   "uncertain": false,
+   "note": "FIG-B (SER.No.243200~): bottom exit of FIG box (x835) -> down to y~1047 -> right -> P3 (x1305). Inside FIG-B the bottom exit is a vertical that R14 (corner) and R13 (T) both join. Presumably the LED-chain supply, but no voltage printed.",
+   "variant": "FIG-B"
+  },
+  {
+   "name": null,
+   "pins": [
+    "TR39.E",
+    "R14"
+   ],
+   "uncertain": false,
+   "note": "FIG-B: TR39 upper lead (emitter) -> R14 270.",
+   "variant": "FIG-B"
+  },
+  {
+   "name": null,
+   "pins": [
+    "TR39.B",
+    "R13",
+    "R167"
+   ],
+   "uncertain": false,
+   "note": "FIG-B: base junction dot; R13 47k to supply vertical, R167 220k to GND.",
+   "variant": "FIG-B"
+  },
+  {
+   "name": "P3",
+   "pins": [
+    "P3",
+    "TR39.E"
+   ],
+   "uncertain": false,
+   "note": "FIG-A (SER.NO.~233199): TR39 emitter goes straight to the bottom exit -> P3. R13/R14 absent.",
+   "variant": "FIG-A"
+  },
+  {
+   "name": null,
+   "pins": [
+    "TR39.B",
+    "R167"
+   ],
+   "uncertain": false,
+   "note": "FIG-A: base -> R167 680k (or 820k) -> GND.",
+   "variant": "FIG-A"
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "R13"
+   ],
+   "uncertain": false,
+   "note": "R13 not fitted in FIG-A (listed so the pin is accounted for).",
+   "variant": "FIG-A"
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "R14"
+   ],
+   "uncertain": false,
+   "note": "R14 not fitted in FIG-A.",
+   "variant": "FIG-A"
+  },
+  {
+   "name": "TUNE (VR9 wiper)",
+   "pins": [
+    "VR9.W",
+    "C162",
+    "P62"
+   ],
+   "uncertain": false,
+   "note": "VR9 wiper goes right to x1137, up to y~462, then right along the top bus (y 462->478 with scan skew) to x4465, down to junction (x4462,y1043): C162 (.01c) to GND below it; from the junction right along y~1045-1050 to x6330, down to y~1301, right to x6642 -> contact 62 (connector 62-69). Checked crossings with no dots at x4082/4125/4237 (top), x4462/y1083, x4605..5700/y1050, x6330 crossings."
+  },
+  {
+   "name": "P1",
+   "pins": [
+    "S1.C1",
+    "P1"
+   ],
+   "uncertain": false,
+   "note": "Pole-1 common -> right to x500 -> down to y~1182 -> right -> P1 (x1216)."
+  },
+  {
+   "name": "P2",
+   "pins": [
+    "S1.P1_LOWER",
+    "P2"
+   ],
+   "uncertain": false,
+   "note": "Pole-1 lower throw -> left to x240, up to y~818, right to x547, down to y~1135, right -> P2 (x1262)."
+  },
+  {
+   "name": "P5",
+   "pins": [
+    "S1.C2",
+    "S1.C3",
+    "P5"
+   ],
+   "uncertain": false,
+   "note": "Pole-2 common joins pole-3 common at a dot (x460,y1228); -> right -> P5 (x1400)."
+  },
+  {
+   "name": "P6",
+   "pins": [
+    "S1.P2_LOWER",
+    "S1.P3_LOWER",
+    "P6"
+   ],
+   "uncertain": false,
+   "note": "Pole-2 lower throw down the left side to a dot at pole-3 lower throw (x240,y1255), continues down to y~1330, right -> P6 (x1442)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "S1.P1_UPPER"
+   ],
+   "uncertain": false,
+   "note": "Upper throw of pole 1: circle drawn, no wire."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "S1.P2_UPPER"
+   ],
+   "uncertain": false,
+   "note": "Upper throw of pole 2: circle drawn, no wire. (Pole 3 has no upper-throw circle at all.)"
+  },
+  {
+   "name": "P8",
+   "pins": [
+    "VR10.W",
+    "P8"
+   ],
+   "uncertain": false,
+   "note": "VR10 wiper -> left to x1416 -> down to y~1047 -> right to x1534 -> P8."
+  },
+  {
+   "name": "P9",
+   "pins": [
+    "VR10.END_TOP",
+    "D35.A",
+    "P9"
+   ],
+   "uncertain": false,
+   "note": "VR10 top -> junction dot (x1583,y580) at D35 anode -> straight down -> P9 (x1582)."
+  },
+  {
+   "name": null,
+   "pins": [
+    "VR10.END_BOTTOM",
+    "R168"
+   ],
+   "uncertain": false,
+   "note": "VR10 bottom end in series with R168 220 to +5V."
+  },
+  {
+   "name": null,
+   "pins": [
+    "D35.K",
+    "R171"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": null,
+   "pins": [
+    "R171",
+    "TR40.B"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": "P47",
+   "pins": [
+    "TR40.E",
+    "D36.K",
+    "P47"
+   ],
+   "uncertain": false,
+   "note": "TR40 emitter + D36 cathode dot (x2019,y659) -> down x2018 to y~1281 -> right along y~1285 to x4275 -> contact 47 (connector 42-48). Crossings with P10/P11/P12 wires and connector-2 risers have no dots."
+  },
+  {
+   "name": "P11",
+   "pins": [
+    "S2.C1",
+    "S2.P2_SQUARE",
+    "P11"
+   ],
+   "uncertain": false,
+   "note": "Pole-1 common -> right to dot (x2400,y845) -> right to pole-2 SQUARE contact; dot also goes down x2400 to y~1190 -> left -> P11 (x1674). Crosses the y1147 P10 wire with no dot."
+  },
+  {
+   "name": null,
+   "pins": [
+    "S2.P1_NOISE",
+    "S2.P1_RANDOM",
+    "S2.P1_TRIANGLE",
+    "R169"
+   ],
+   "uncertain": false,
+   "note": "NOISE contact wire goes left then down x2205 through dot at RANDOM (y782) and dot at TRIANGLE (y885) into R169 top."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "S2.P1_SQUARE"
+   ],
+   "uncertain": false,
+   "note": "Pole-1 SQUARE contact has no wire."
+  },
+  {
+   "name": null,
+   "pins": [
+    "S2.P2_NOISE",
+    "C60",
+    "R172"
+   ],
+   "uncertain": false,
+   "note": "Pole-2 NOISE contact -> left x2510 -> up y~637 -> right to dot at C60/R172 (x2795). Crosses x2642/2689/2737 risers without dots."
+  },
+  {
+   "name": null,
+   "pins": [
+    "S2.P2_RANDOM",
+    "R175"
+   ],
+   "uncertain": false,
+   "note": "Pole-2 RANDOM contact -> left x2465 -> up y~590 -> right x2740 -> down into R175 top."
+  },
+  {
+   "name": "P48",
+   "pins": [
+    "R175",
+    "P48"
+   ],
+   "uncertain": false,
+   "note": "R175 bottom -> y~1150 -> right to x4320 -> contact 48. Separate from the R170/P10 wire (gap between x2687 and x2734). Crosses VR11 wiper riser x3193 without dot."
+  },
+  {
+   "name": null,
+   "pins": [
+    "S2.P2_TRIANGLE",
+    "R170"
+   ],
+   "uncertain": false,
+   "note": ""
+  },
+  {
+   "name": "P10",
+   "pins": [
+    "R170",
+    "P10",
+    "R176"
+   ],
+   "uncertain": false,
+   "note": "R170 bottom dot (x2520,y1147): left along y~1145 -> P10 (x1627); right to x2687 -> up to y~511 -> right along the top bus (y511->515) to x4977 -> down into R176 (82k, PULSE WIDTH section, other end at S4 'LFO' contact / R177 junction)."
+  },
+  {
+   "name": "S2 common (LFO wave out)",
+   "pins": [
+    "S2.C2",
+    "IC18.3",
+    "R188"
+   ],
+   "uncertain": false,
+   "note": "Pole-2 common -> right x2642 -> up to y~427 -> right along the top bus (6th line from top at x>5200, y427->455 with skew) to x7610 -> down to dot (x7610,y697): IC18a pin 3 (+in) and R188 47k (R188 other end to a +5V T-bar)."
+  },
+  {
+   "name": null,
+   "pins": [
+    "R172",
+    "R173",
+    "R174",
+    "C61"
+   ],
+   "uncertain": false,
+   "note": "Single horizontal y~637 with dots at R173 (x2983) and R174 (x3057) tops."
+  },
+  {
+   "name": "C61 out",
+   "pins": [
+    "C61",
+    "P60",
+    "VR16.END_TOP"
+   ],
+   "uncertain": false,
+   "note": "C61 right -> along y~637-643 to x4417 (crosses VR11 riser x3265 and connector-2 risers without dots) -> down to y~1083 -> right; dot at x6186 drops to contact 60 (connector 57-61); continues right to x6900 -> up to y~704 -> right -> down into VR16 top (NOISE level pot, 100kB)."
+  },
+  {
+   "name": "VR11 top (buffered LFO)",
+   "pins": [
+    "VR11.END_TOP",
+    "IC18.1",
+    "IC18.2",
+    "VR20.END_TOP"
+   ],
+   "uncertain": false,
+   "note": "VR11 top -> up to y~395 -> right along top bus (5th line at x>5200) to x7720 -> down to dot (x7720,y515): IC18a pin 2; dot right to (x7915,y515) which is IC18a output pin 1; continues right to x8312 and down into VR20 top end (VR20 100kA). Crosses x8158 (ENV riser to VR19) without dot."
+  },
+  {
+   "name": "P12",
+   "pins": [
+    "VR11.W",
+    "P12"
+   ],
+   "uncertain": false,
+   "note": "VR11 wiper -> left x3193 -> down to y~1240 -> left -> P12 (x1717)."
+  },
+  {
+   "name": "P44",
+   "pins": [
+    "S3.P1_8'",
+    "S3.P1_16'",
+    "P44"
+   ],
+   "uncertain": false,
+   "note": "Pole-1 8' contact joins 16' at dot (x3523,y895), down to y~1105, right -> contact 44 (x4155)."
+  },
+  {
+   "name": "P45",
+   "pins": [
+    "S3.P2_4'",
+    "S3.P2_16'",
+    "P45"
+   ],
+   "uncertain": false,
+   "note": "Pole-2 4' contact joins 16' at dot (x3785,y895), down to y~1058 (crossing the commons wire at y1012 with no dot), right -> contact 45 (x4192)."
+  },
+  {
+   "name": "P46 (switch common)",
+   "pins": [
+    "S3.C1",
+    "S3.C2",
+    "P46",
+    "S7.C1"
+   ],
+   "uncertain": false,
+   "note": "Pole-1 common -> x3705 -> down to y~1012 -> right to dot at pole-2 common riser (x3965) -> right to dot on the x4237 riser: down to contact 46, up to y~242 = the TOPMOST bus line, which runs uninterrupted right to x9080 and down to S7 pole-1 common (S7 = GATE+TRIG/GATE/LFO selector). Long trace; verified it stays the top line with no dots."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "S3.P1_2'"
+   ],
+   "uncertain": false,
+   "note": "Contact circle drawn, no wire."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "S3.P1_4'"
+   ],
+   "uncertain": false,
+   "note": "Contact circle drawn, no wire."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "S3.P2_2'"
+   ],
+   "uncertain": false,
+   "note": "Contact circle drawn, no wire."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "S3.P2_8'"
+   ],
+   "uncertain": false,
+   "note": "Contact circle drawn, no wire."
+  },
+  {
+   "name": "P7",
+   "pins": [
+    "P7",
+    "S7.P2_GATE+TRIG"
+   ],
+   "uncertain": false,
+   "note": "P7 rises to y~1325 then runs right along y~1328-1348 (the long low bus line) across connectors 42-48, 57-61, 62-69 and the next group without dots, to x8973, up to y~1012, right to x9123, up to the top contact of S7 pole 2 (the GATE+TRIG-position row; S7 pole-2 middle contact is NC)."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P13"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to BENDER BOARD', printed label 'VCO MOD IN'."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P14"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to BENDER BOARD', printed label 'LFO'."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P15"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to BENDER BOARD', printed label '+9V'."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P16"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to BENDER BOARD', printed label '+5V'."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P17"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to BENDER BOARD', printed label 'GND'."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P18"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to BENDER BOARD', printed label 'PORTA IN'."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P19"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to BENDER BOARD', printed label '+15V'."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P20"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to BENDER BOARD', printed label 'GATE IN'."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P21"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to BENDER BOARD', printed label '+14V'."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P22"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to BENDER BOARD', printed label 'OCT UP'."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P23"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to BENDER BOARD', printed label 'OCT DOWN'."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P24"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to BENDER BOARD', printed label 'PORTA OFF'."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P25"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to BENDER BOARD', printed label 'OCT COM'."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P34"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to KEYBOARD', no individual label."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P35"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to KEYBOARD', no individual label."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P36"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to KEYBOARD', no individual label."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P37"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to KEYBOARD', no individual label."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P38"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to KEYBOARD', no individual label."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P39"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to KEYBOARD', no individual label."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P40"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to KEYBOARD', no individual label."
+  },
+  {
+   "name": "NC",
+   "pins": [
+    "P41"
+   ],
+   "uncertain": false,
+   "note": "No wire on this sheet (stub runs off bottom edge of scan). Group 'to KEYBOARD', no individual label."
+  }
+ ],
+ "variants": "Main drawing: dashed box at x~680-975,y~568-885 labelled 'FIG-A SER.NO.~233199' and 'FIG-B SER.No.243200~'. It has exactly two connections: LEFT edge (y~727) = wire from TR38 collector/D37 anode junction; BOTTOM edge (x~835) = wire down to y~1047 and right to P3. Detail drawings at bottom-left: each has a LEFT exit = TR39 lower lead (collector) and a BOTTOM exit = right-hand vertical (emitter side). FIG-A (serials up to 233199): TR39 PNP, emitter -> bottom exit (P3) directly, base -> R167 680k (or 820k) -> GND, collector -> left exit (TR38.C). No R13/R14. FIG-B (serials 243200 on): TR39 PNP, emitter -> R14 270 -> bottom exit (P3); base dot -> R13 47k -> bottom exit (P3) and -> R167 220k -> GND; collector -> left exit (TR38.C). So TR39 is a current source feeding the LED string P3 -> TR39 -> D37 -> D36 -> P47, with TR38 and TR40 (NPN) shunting D37 and D36 respectively. Nets tagged \"variant\" apply only to that FIG; untagged nets are common to both.",
+ "unclear": [
+  {
+   "what": "TR38 polarity: arrow is small; read as NPN (outward arrow, emitter = upper lead) by comparing arrow placement with TR40/TR41 (outward, NPN) and TR39 (arrow at bar, PNP), and because D37 is an LED shunted C->E. Moderate-high confidence.",
+   "crop": [
+    490,
+    590,
+    120,
+    120
+   ]
+  },
+  {
+   "what": "TR39 polarity (PNP) read from the FIG detail drawings; arrow touches the base bar on the upper lead. Consistent with a high-side current source.",
+   "crop": [
+    215,
+    1690,
+    110,
+    110
+   ]
+  },
+  {
+   "what": "S1 pole 3 has no upper-throw contact drawn (lever arrow points at empty space). Recorded as absent rather than NC.",
+   "crop": [
+    200,
+    1150,
+    300,
+    250
+   ]
+  },
+  {
+   "what": "Supply rails: every '+5v' in this region is a red later annotation on an unlabeled black T-bar symbol; the black print gives no voltage. P3 (FIG box supply) has no printed voltage either.",
+   "crop": [
+    980,
+    550,
+    200,
+    140
+   ]
+  },
+  {
+   "what": "C60 value printed '.01c' (suffix letter, probably capacitor-type code); R167 FIG-A value printed '680k (OR 820k)'.",
+   "crop": [
+    2770,
+    600,
+    150,
+    240
+   ]
+  },
+  {
+   "what": "S2 pole-2 position names are inferred from pole-1 labels (NOISE/RANDOM/square/triangle printed only beside pole 1). Same for S3 pole 2 (2'/4'/8'/16').",
+   "crop": [
+    2150,
+    690,
+    520,
+    250
+   ]
+  },
+  {
+   "what": "Far endpoints outside region (C162, P62, P60, VR16, R176, IC18 pins 1/2/3, R188, VR20, S7 contacts, P44-P48) were traced along long bus wires with scan skew of ~20 px; each was checked at 150-200% for line order and junction dots, but they belong to other regions and should be cross-checked there.",
+   "crop": [
+    3900,
+    220,
+    5300,
+    1200
+   ]
+  }
+ ],
+ "notes": [
+  "Coordinates in notes are full-resolution pixels of the scan (approximate).",
+  "Connector 1 contact columns (upper/lower aligned by the red lines): P1 x1216, P2 1262, P3 1305, P4 1351, P5 1400, P6 1442, P7 1489, P8 1534, P9 1582, P10 1627, P11 1674, P12 1717.",
+  "Connector 42-48 columns: 42 x4080, 43 x4120, 44 x4155, 45 x4192, 46 x4237, 47 x4275, 48 x4320 (42/43 carry S7 GATE+TRIG/LFO, not this region).",
+  "SW BOARD OPH177-3 (S8 at x~3485 onward, contacts 112-115...) starts at the right edge of this region and is not transcribed here."
+ ]
+}

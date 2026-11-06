@@ -1,0 +1,152 @@
+(footprint "Potentiometer_Bourns_PTA4543_Single_Slide"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at -1 2.25 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "a1ce92c7-7842-471d-b7ea-a233907373cb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "Potentiometer_Bourns_PTA4543_Single_Slide"
+		(at 0 5.25 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "1e8497aa-8f32-4829-9725-3a58a6b32001")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 4.25 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d2479add-ce4d-4957-9c1c-37d9ca39a23e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 4.25 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "07ef3c08-3345-455c-934e-ae6a00a13537")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -1 -3.5)
+		(end 59.5 7)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "68853e33-2ac7-44a2-aab9-3dc1a785b799")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 6.75 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "7f292cf5-09a6-46c3-b0a3-259ead8c3cac")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.75 1.75)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3d7456aa-e904-49b5-808a-86e1bf24f98a")
+	)
+	(pad "2" thru_hole circle
+		(at 0 3.5)
+		(size 1.75 1.75)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "eecccfcd-04c7-4752-9ed1-a5332b6a0112")
+	)
+	(pad "3" thru_hole circle
+		(at 58.5 0)
+		(size 1.75 1.75)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a36277b8-3b92-4074-be29-218d4eb22a52")
+	)
+	(pad "MP" thru_hole circle
+		(at 4.15 6)
+		(size 2.7 2.7)
+		(drill 1.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e4e7d633-d1ef-4354-aff0-6f3f395091b6")
+	)
+	(pad "MP" thru_hole circle
+		(at 5.35 -2.5)
+		(size 2.7 2.7)
+		(drill 1.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b5bc2c1c-ad59-42aa-8790-f07f50426c91")
+	)
+	(pad "MP" thru_hole circle
+		(at 53.15 -2.5)
+		(size 2.7 2.7)
+		(drill 1.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "96fd95e0-c80b-4b91-a902-a5b7421e0183")
+	)
+	(pad "MP" thru_hole circle
+		(at 54.35 6)
+		(size 2.7 2.7)
+		(drill 1.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "16f5d218-7c1f-4400-a103-00e42fe176a6")
+	)
+	(group ""
+		(uuid "80cb2536-8200-4fd1-9e27-76ff6304bf31")
+		(members "96fd95e0-c80b-4b91-a902-a5b7421e0183" "b5bc2c1c-ad59-42aa-8790-f07f50426c91")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA4543-2210CIB104.stp"
+		(offset
+			(xyz 29.3 -1.7 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 -0 -0)
+		)
+	)
+)

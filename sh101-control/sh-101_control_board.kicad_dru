@@ -1,0 +1,7 @@
+(version 1)
+
+# Approved exception: only pad-to-pad spacing inside these three TO-92 parts.
+# All other copper clearances retain the project's 0.4 mm minimum.
+(rule "TO92 internal pad spacing Q38 Q40 Q41"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.memberOfFootprint('Q38') && B.memberOfFootprint('Q38')) || (A.memberOfFootprint('Q40') && B.memberOfFootprint('Q40')) || (A.memberOfFootprint('Q41') && B.memberOfFootprint('Q41')))")
+  (constraint clearance (min 0.2mm)))
