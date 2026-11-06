@@ -1,0 +1,107 @@
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from rc.nets import assign, drop_artefacts  # noqa: E402
+from rc.vectorize import Copper, Track, Zone  # noqa: E402
+
+# pads laid out 10 mm apart on y = 0; "ref.num:net" -> pad at x = 10 * index
+PADS = [{"ref": r, "num": "1", "x": 10.0 * i, "y": 0.0, "net": n, "w": 1.6, "h": 1.6, "shape": "circle"}
+        for i, (r, n) in enumerate([("R1", "N1"), ("U1", "N1"), ("R2", "N1"), ("R3", "N2"), ("L1", "")])]
+X = {"R1.1:N1": 0, "U1.1:N1": 10, "R2.1:N1": 20, "R3.1:N2": 30, "L1.1:": 40}
+
+
+def cu_touching(names, comp=1, y=0.0):
+    """One component: a track through the named pads (or, with none, a track far from every pad)."""
+    if not names:
+        return Copper([Track([[100.0, 50.0], [104.0, 50.0]], 0.5, comp)], [])
+    xs = [X[n] for n in names]
+    pts = []
+    for x in xs:
+        pts.append([float(x), y])
+    if len(pts) == 1:
+        pts.append([pts[0][0] + 0.2, y])
+    return Copper([Track(pts, 0.5, comp)], [])
+
+
+def test_single_net():
+    a, c = assign(cu_touching(["R1.1:N1", "U1.1:N1"]), PADS)
+    assert a[0]["net"] == "N1" and not c
+
+
+def test_two_nets_is_conflict():   # never "majority wins"
+    a, c = assign(cu_touching(["R1.1:N1", "R2.1:N1", "R3.1:N2"]), PADS)
+    assert not a and c[0]["nets"] == ["N1", "N2"] and c[0]["kind"] == "multi_net"
+
+
+def test_floating_copper_is_conflict():
+    a, c = assign(cu_touching([]), PADS)
+    assert not a and c[0]["nets"] == [] and c[0]["kind"] == "floating"
+
+
+def test_zone_assigned_with_hole():
+    ring = [[-2, -2], [12, -2], [12, 2], [-2, 2]]
+    hole = [[-1, -1], [1, -1], [1, 1], [-1, 1]]      # R1 pad (radius 0.8) sits inside the hole
+    a, c = assign(Copper([], [Zone(ring, [hole], 1)]), PADS)
+    assert a[0]["kind"] == "zone" and a[0]["net"] == "N1"      # the U1 pad at x=10 is under the zone
+
+
+def test_zone_hole_avoids_pad():
+    ring = [[-2, -2], [4, -2], [4, 2], [-2, 2]]
+    hole = [[-1.5, -1.5], [1.5, -1.5], [1.5, 1.5], [-1.5, 1.5]]
+    a, c = assign(Copper([], [Zone(ring, [hole], 1)]), PADS)
+    assert not a and c[0]["kind"] == "floating"
+
+
+def test_component_is_one_piece():
+    # two tracks of one component, each on a different net -> the whole component is a conflict
+    cu = Copper([Track([[0.0, 0.0], [5.0, 0.0]], 0.5, 7), Track([[5.0, 0.0], [30.0, 0.0]], 0.5, 7)], [])
+    a, c = assign(cu, PADS)
+    assert not a and c[0]["component"] == 7 and c[0]["nets"] == ["N1", "N2"]
+
+
+def test_touches_no_net_pad():
+    a, c = assign(cu_touching(["R3.1:N2", "L1.1:"]), PADS)
+    kinds = {e["kind"] for e in c}
+    assert kinds == {"touches_no_net_pad"} and a[0]["net"] == "N2"
+    assert c[0]["pads"] == ["L1.1"]
+
+
+def test_overlap_between_components():
+    cu = Copper([Track([[0.0, 0.0], [10.0, 0.0]], 0.5, 1), Track([[5.0, -3.0], [5.0, 3.0]], 0.5, 2)], [])
+    a, c = assign(cu, PADS)
+    ov = [e for e in c if e["kind"] == "overlap"]
+    assert sorted((e["component"], e["with"]) for e in ov) == [(1, 2), (2, 1)]
+    assert ov[0]["bbox"] and "x" in ov[0]
+
+
+def test_abutting_components_do_not_overlap():
+    cu = Copper([Track([[0.0, 0.0], [4.0, 0.0]], 0.5, 1), Track([[4.5, 0.0], [10.0, 0.0]], 0.5, 2)], [])
+    a, c = assign(cu, PADS)
+    assert not [e for e in c if e["kind"] == "overlap"]
+
+
+def test_artefact_dropped():
+    sliver = Track([[50.0, 20.0], [51.5, 20.0]], 0.3, 1)               # short, thin, free ends, no pad
+    near = Track([[0.0, 0.5], [1.5, 0.5]], 0.3, 2)                      # same but within 1 mm of a pad
+    long_ = Track([[50.0, 30.0], [56.0, 30.0]], 0.3, 3)                 # too long
+    wide = Track([[50.0, 40.0], [51.5, 40.0]], 0.6, 4)                  # too wide
+    cu, art, zero = drop_artefacts(Copper([sliver, near, long_, wide], []), PADS)
+    assert [a["component"] for a in art] == [1] and art[0]["reason"]
+    assert sorted(t.component for t in cu.tracks) == [2, 3, 4] and not zero
+
+
+def test_attached_short_track_is_kept():
+    # a short thin stub joined to a longer track of its component has no free end at the joint,
+    # but its other end is free -> still artefact; with both ends shared it is kept
+    a = Track([[50.0, 20.0], [55.0, 20.0]], 0.3, 1)
+    b = Track([[55.0, 20.0], [55.0, 21.5]], 0.3, 1)
+    c = Track([[55.0, 21.5], [50.0, 21.5]], 0.3, 1)
+    cu, art, zero = drop_artefacts(Copper([a, b, c], []), PADS)
+    assert len(cu.tracks) == 3 and not art                              # b has both ends shared
+
+
+def test_zero_length_reported():
+    z = Track([[1.0, 1.0]], 0.5, 9)
+    cu, art, zero = drop_artefacts(Copper([z, Track([[0.0, 0.0], [5.0, 0.0]], 0.5, 1)], []), PADS)
+    assert len(zero) == 1 and len(cu.tracks) == 1
