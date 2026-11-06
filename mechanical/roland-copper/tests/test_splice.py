@@ -11,8 +11,9 @@ sys.path.insert(0, str(ROOT))
 from splice import block_uuid, blocks_by_ref, insert_after_last, remove_blocks  # noqa: E402
 from rc.targets import BOM_REFS  # noqa: E402
 
-BEFORE_PCB = ROOT / "before" / "sh-101_control_board.kicad_pcb"
-CAND_PCB = ROOT / "candidate" / "sh101-control" / "sh-101_control_board.kicad_pcb"
+BEFORE_PCB = ROOT / "before" / "sh-101_control_board.kicad_pcb"            # before Task 5
+# Task 5's result = the working PCB before Task 5a (before/task5a/); candidate/ moved on in Task 5a
+CAND_PCB = ROOT / "before" / "task5a" / "sh-101_control_board.kicad_pcb"
 
 
 def fp(ref, uuid, body="\t\t(at 1 2 0)"):
@@ -56,6 +57,23 @@ def test_remove_unknown_uuid_raises():
         remove_blocks(T, {"nope"})
 
 
+def test_remove_keeps_one_line_item_before_block():
+    """A one-line top-level item (paper, generator, uuid ...) ends on its own line; it must not run on
+    to the next block's closing line and be removed with it (or make that block's uuid match twice)."""
+    t = '(kicad_pcb\n\t(version 20260206)\n\t(paper "A2")' + A + Bk + '\n\t(embedded_fonts no)\n)\n'
+    out = remove_blocks(t, {"uuid-a"})
+    assert out == t.replace(A, "")
+    assert '\n\t(paper "A2")' in out and Bk in out
+    out2 = remove_blocks(t, {U})
+    assert out2 == t.replace(Bk, "") and out2.endswith('\n\t(embedded_fonts no)\n)\n')
+
+
+def test_iter_blocks_one_line_item():
+    from splice import iter_blocks
+    t = '(kicad_pcb\n\t(paper "A2")\n\t(paper_x\n\t\t(a 1)\n\t)' + A + '\n)\n'
+    assert [t[i:j] for i, j in iter_blocks(t, "paper")] == ['\n\t(paper "A2")']
+
+
 def test_insert_without_existing_kind_raises():
     with pytest.raises(ValueError):
         insert_after_last(T, "zone", [B])
@@ -87,7 +105,7 @@ def moved_only(old, new):
 
 
 @pytest.mark.skipif(not (BEFORE_PCB.exists() and CAND_PCB.exists()),
-                    reason="needs before/ and candidate/ PCB copies (Task 5 working dirs, not in git)")
+                    reason="needs the before/ and before/task5a/ PCB copies (working dirs, not in git)")
 def test_other_bytes_untouched():
     """Real PCB: the footprint blocks of the BOM refs are replaced (uuids kept); other footprints
     may only have moved (ruling R17: at most a few colliding non-panel parts); no other byte differs."""
