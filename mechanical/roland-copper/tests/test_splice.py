@@ -1,5 +1,6 @@
 """tools/splice.py: remove / insert top-level PCB blocks without touching any other byte."""
 import pathlib
+import re
 import sys
 
 import pytest
@@ -64,15 +65,48 @@ def strip_blocks(text, refs):
     return remove_blocks(text, {block_uuid(b) for b in blocks_by_ref(text, refs).values()})
 
 
+AT_LINE = re.compile(r"^\t\t\(at [-\d.]+ [-\d.]+(?P<rot> [-\d.]+)?\)$")
+
+
+def moved_only(old, new):
+    """Refs of the footprints that differ only in their own (at x y [rot]) line, rotation equal.
+    Fails on any other differing line."""
+    a, b = old.split("\n"), new.split("\n")
+    assert len(a) == len(b)
+    moved, head = [], None
+    for la, lb in zip(a, b):
+        if la.startswith("\t(") and not la.startswith("\t\t"):
+            head = la
+        if la == lb:
+            continue
+        ma, mb = AT_LINE.match(la), AT_LINE.match(lb)
+        assert head and head.startswith("\t(footprint ") and ma and mb, (head, la, lb)
+        assert ma.group("rot") == mb.group("rot"), (la, lb)
+        moved.append(head)
+    return moved
+
+
 @pytest.mark.skipif(not (BEFORE_PCB.exists() and CAND_PCB.exists()),
                     reason="needs before/ and candidate/ PCB copies (Task 5 working dirs, not in git)")
 def test_other_bytes_untouched():
-    """Real PCB: only the footprint blocks of the BOM refs differ; their uuids are kept."""
+    """Real PCB: the footprint blocks of the BOM refs are replaced (uuids kept); other footprints
+    may only have moved (ruling R17: at most a few colliding non-panel parts); no other byte differs."""
     old_text, new_text = BEFORE_PCB.read_text(), CAND_PCB.read_text()
     refs = set(BOM_REFS)
-    assert strip_blocks(new_text, refs) == strip_blocks(old_text, refs)
+    moved = moved_only(strip_blocks(old_text, refs), strip_blocks(new_text, refs))
+    assert len(moved) <= 5, moved
     old_b, new_b = blocks_by_ref(old_text, refs), blocks_by_ref(new_text, refs)
     assert set(old_b) == set(new_b) == refs
     for r in refs:
         assert block_uuid(new_b[r]) == block_uuid(old_b[r]), r
         assert new_b[r] != old_b[r], f"{r}: footprint block not replaced"
+
+
+def test_moved_only_accepts_footprint_moves_only():
+    a = T
+    b = T.replace(A, A.replace("\t\t(at 1 2 0)", "\t\t(at 1.5 2 0)"))
+    assert len(moved_only(a, b)) == 1
+    with pytest.raises(AssertionError):     # rotation changed
+        moved_only(a, T.replace(A, A.replace("\t\t(at 1 2 0)", "\t\t(at 1 2 90)")))
+    with pytest.raises(AssertionError):     # a non-footprint block changed
+        moved_only(a, T.replace('(start 0 0)', '(start 0 1)'))

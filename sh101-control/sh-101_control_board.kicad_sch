@@ -3514,224 +3514,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:R_Potentiometer_MountingPin"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "RV"
-				(at -8.255 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "R_Potentiometer_MountingPin"
-				(at -6.35 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Potentiometer with a mounting pin"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "resistor variable"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Potentiometer*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "R_Potentiometer_MountingPin_0_1"
-				(rectangle
-					(start 1.016 2.54)
-					(end -1.016 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.143 0) (xy 2.286 0.508) (xy 2.286 -0.508)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 0) (xy 1.524 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "R_Potentiometer_MountingPin_1_1"
-				(polyline
-					(pts
-						(xy -2.032 1.016) (xy -2.032 -1.016)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(text "Mounting"
-					(at -1.651 0 900)
-					(effects
-						(font
-							(size 0.381 0.381)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 0 180)
-					(length 1.27)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.048)
-					(name "MountPin"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "MP"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Mechanical:MountingHole"
 			(pin_names
 				(offset 1.016)
@@ -5609,7 +5391,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "sh-101:EG2301B"
+		(symbol "sh-101:SW_DP3T_CenterOpen_CK_L203"
 			(pin_names
 				(offset 1.016)
 			)
@@ -5629,7 +5411,7 @@
 					(justify left bottom)
 				)
 			)
-			(property "Value" "EG2301B"
+			(property "Value" "L203011MS02Q"
 				(at -2.54 -15.24 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5640,7 +5422,7 @@
 					(justify left top)
 				)
 			)
-			(property "Footprint" "EG2301B:SW_EG2301B"
+			(property "Footprint" "sh-101:SW_Slide_CK_L203011MS02Q_DP3T_EG2301B-pinmap"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5652,7 +5434,7 @@
 					(justify bottom)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/adaca51e1938492bb666534a0c6bd29d.pdf?productCode=C2817536"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5663,7 +5445,7 @@
 					)
 				)
 			)
-			(property "Description" ""
+			(property "Description" "Slide switch, 2 poles x (common, position 1, position 3), middle position open. C&K L203011MS02Q (DP3T, bridging contacts 1-2/2-3/3-4 per pole) with each pole's two middle terminals as the common: pins 3/7 common, 2/6 position 1, 4/8 position 3. Pin numbers kept from the EG2301B symbol it replaces."
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -5674,151 +5456,7 @@
 					)
 				)
 			)
-			(property "DigiKey_Part_Number" "EG2301B-ND"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "SnapEDA_Link" "https://www.snapeda.com/parts/EG2301B/E-Switch/view-part/?ref=snap"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "MAXIMUM_PACKAGE_HEIGHT" "11 mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "Package" "None"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "Check_prices" "https://www.snapeda.com/parts/EG2301B/E-Switch/view-part/?ref=eda"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "STANDARD" "Manufacturer Recommendations"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "PARTREV" "C"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "MF" "E-Switch"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "MP" "EG2301B"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "Description_1" "Slide Switch, EG Series, DP3T, ON-ON-ON, 9mm Actuator, 200mA DC, 30VDC, PC | E-Switch EG2301B"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "SNAPEDA_PN" "EG2301"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(property "MANUFACTURER" "E-Switch"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify bottom)
-				)
-			)
-			(symbol "EG2301B_0_0"
+			(symbol "SW_DP3T_CenterOpen_CK_L203_0_0"
 				(polyline
 					(pts
 						(xy -2.54 10.16) (xy -5.08 10.16)
@@ -5947,18 +5585,6 @@
 				)
 				(polyline
 					(pts
-						(xy 5.08 7.62) (xy 2.921 7.62)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
 						(xy 5.08 2.54) (xy 2.921 2.54)
 					)
 					(stroke
@@ -5983,18 +5609,6 @@
 				)
 				(polyline
 					(pts
-						(xy 5.08 -7.62) (xy 2.921 -7.62)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
 						(xy 5.08 -12.7) (xy 2.921 -12.7)
 					)
 					(stroke
@@ -6003,24 +5617,6 @@
 					)
 					(fill
 						(type none)
-					)
-				)
-				(pin passive line
-					(at 7.62 7.62 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
 					)
 				)
 				(pin passive line
@@ -6070,24 +5666,6 @@
 						)
 					)
 					(number "4"
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -7.62 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.016 1.016)
-							)
-						)
-					)
-					(number "5"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -147622,7 +147200,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "SR1712F020420F0AN9N027"
+		(property "Footprint" "sh-101:SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap"
 			(at 155.27 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -148004,7 +147582,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 732.79 279.4 180)
 		(unit 1)
 		(body_style 1)
@@ -148034,7 +147612,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTL20_Single_Slide_LED"
 			(at 732.79 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -148072,9 +147650,6 @@
 		)
 		(pin "1"
 			(uuid "5fa5733c-2516-489d-8375-407c69922f39")
-		)
-		(pin "MP"
-			(uuid "eb9002e2-9914-45f1-a6bc-cefb8b1a7483")
 		)
 		(pin "3"
 			(uuid "6d0c31a7-a297-4545-9c70-c291db2d2c1e")
@@ -148260,7 +147835,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 295.91 276.86 180)
 		(unit 1)
 		(body_style 1)
@@ -148290,7 +147865,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
 			(at 295.91 276.86 0)
 			(hide yes)
 			(show_name no)
@@ -148328,9 +147903,6 @@
 		)
 		(pin "1"
 			(uuid "69dca65c-5497-466f-969f-769a188c5607")
-		)
-		(pin "MP"
-			(uuid "00ec2b28-29f0-4887-9150-3958a02007ed")
 		)
 		(pin "3"
 			(uuid "834983fa-d43b-4b85-be09-542a88bd9322")
@@ -149913,7 +149485,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 660.4 279.4 180)
 		(unit 1)
 		(body_style 1)
@@ -149943,7 +149515,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
 			(at 660.4 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -149981,9 +149553,6 @@
 		)
 		(pin "1"
 			(uuid "384947c8-6715-4d3c-8595-e2b892397554")
-		)
-		(pin "MP"
-			(uuid "a85f61e2-db9a-4825-9656-080096cba6be")
 		)
 		(pin "3"
 			(uuid "d2c7bd47-cd43-4276-9763-e08970990866")
@@ -150926,7 +150495,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 469.9 278.13 180)
 		(unit 1)
 		(body_style 1)
@@ -150956,7 +150525,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
 			(at 469.9 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -150994,9 +150563,6 @@
 		)
 		(pin "1"
 			(uuid "8a977169-868b-4f6d-9ba6-7614f1a3d099")
-		)
-		(pin "MP"
-			(uuid "0317dabd-54e9-490c-9b0e-c5989151faf1")
 		)
 		(pin "3"
 			(uuid "e106d815-8c57-44ef-9ddc-ac08fbb88ecc")
@@ -152226,7 +151792,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 586.74 279.4 0)
 		(mirror x)
 		(unit 1)
@@ -152257,7 +151823,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
 			(at 586.74 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -152295,9 +151861,6 @@
 		)
 		(pin "1"
 			(uuid "ed85e1a1-8b16-4491-a012-1de3b2a29fcc")
-		)
-		(pin "MP"
-			(uuid "12c646cf-b456-46c7-aec7-75512aa65bfd")
 		)
 		(pin "3"
 			(uuid "372017dd-6fc3-4f77-8615-92d23ae1c378")
@@ -152475,7 +152038,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 553.72 278.13 0)
 		(mirror x)
 		(unit 1)
@@ -152506,7 +152069,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
 			(at 553.72 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -152544,9 +152107,6 @@
 		)
 		(pin "1"
 			(uuid "c4fd4d27-84b1-43a6-a5e3-b2818ca6f158")
-		)
-		(pin "MP"
-			(uuid "6c8cba08-d025-4464-9611-c017b736441a")
 		)
 		(pin "3"
 			(uuid "3dbf378c-ff65-4ab1-8fc0-e30f8e55164d")
@@ -153500,7 +153060,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:SW_Slide_SP3T_Straight_CK_OS103012MU1QP1"
+		(property "Footprint" "sh-101:SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T"
 			(at 389.255 273.685 0)
 			(hide yes)
 			(show_name no)
@@ -153717,7 +153277,7 @@
 		)
 	)
 	(symbol
-		(lib_id "sh-101:EG2301B")
+		(lib_id "sh-101:SW_DP3T_CenterOpen_CK_L203")
 		(at 704.85 280.67 0)
 		(mirror y)
 		(unit 1)
@@ -153748,7 +153308,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:SW_Slide_DP3T_EG2301B"
+		(property "Footprint" "sh-101:SW_Slide_CK_L203011MS02Q_DP3T_EG2301B-pinmap"
 			(at 704.85 280.67 0)
 			(hide yes)
 			(show_name no)
@@ -153941,14 +153501,8 @@
 		(pin "7"
 			(uuid "ad147e34-00ff-4398-9ea6-06419574b15c")
 		)
-		(pin "1"
-			(uuid "b936c37e-8b7d-4ee9-b4d5-0311342cb4c7")
-		)
 		(pin "3"
 			(uuid "3f2e2ca4-eaa3-44b2-9d3f-c13c6118d87e")
-		)
-		(pin "5"
-			(uuid "c963f45c-de24-4207-8f61-e2ea5686c029")
 		)
 		(instances
 			(project "sh-101_control_board"
@@ -154075,7 +153629,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "SR1712F020420F0AN9N027"
+		(property "Footprint" "sh-101:SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap"
 			(at 245.44 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -154540,7 +154094,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:SW_Slide_SP3T_Straight_CK_OS103012MU1QP1"
+		(property "Footprint" "sh-101:SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T"
 			(at 465.455 273.685 0)
 			(hide yes)
 			(show_name no)
@@ -156113,7 +155667,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 744.22 279.4 180)
 		(unit 1)
 		(body_style 1)
@@ -156143,7 +155697,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
 			(at 744.22 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -156181,9 +155735,6 @@
 		)
 		(pin "1"
 			(uuid "fa8eca92-0d13-4d8c-be5d-21ca1c5df8bd")
-		)
-		(pin "MP"
-			(uuid "2403d74e-b7f7-4b03-ba4b-a6da89826be3")
 		)
 		(pin "3"
 			(uuid "7613f75a-e6f0-4a20-9276-23dbf95d7d24")
@@ -157008,7 +156559,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 633.73 279.4 180)
 		(unit 1)
 		(body_style 1)
@@ -157038,7 +156589,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
 			(at 633.73 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -157077,9 +156628,6 @@
 		(pin "1"
 			(uuid "35a07f12-f75e-4696-b65d-e918f9068c44")
 		)
-		(pin "MP"
-			(uuid "1a91d82e-66fe-4bb9-a3c7-f4660c7f755c")
-		)
 		(pin "3"
 			(uuid "29d8b77e-30a0-433c-9870-a581582aeaf6")
 		)
@@ -157093,7 +156641,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 760.73 279.4 180)
 		(unit 1)
 		(body_style 1)
@@ -157123,7 +156671,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTL20_Single_Slide_LED"
 			(at 760.73 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -157161,9 +156709,6 @@
 		)
 		(pin "1"
 			(uuid "706ffc9a-0d16-449c-bd88-4f16a38de4e8")
-		)
-		(pin "MP"
-			(uuid "67962bbd-e7e9-486d-90ac-569e60176159")
 		)
 		(pin "3"
 			(uuid "d509ba72-fc0a-4d83-b5f6-e230c33d5c5a")
@@ -157617,7 +157162,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:SW_OS102011MS2QN1"
+		(property "Footprint" "sh-101:SW_Slide_CK_L102011MS02Q_SPDT"
 			(at 678.18 280.67 0)
 			(hide yes)
 			(show_name no)
@@ -157860,7 +157405,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 574.04 278.13 180)
 		(unit 1)
 		(body_style 1)
@@ -157890,7 +157435,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
 			(at 574.04 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -157928,9 +157473,6 @@
 		)
 		(pin "1"
 			(uuid "e23d7e9e-688a-4722-bdc5-97a2f9624206")
-		)
-		(pin "MP"
-			(uuid "f067040d-e254-4c1e-8d78-0c431a39a15b")
 		)
 		(pin "3"
 			(uuid "8c859b25-d1dd-4779-b1cc-c693191bb250")
@@ -158208,7 +157750,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 455.93 278.13 0)
 		(mirror x)
 		(unit 1)
@@ -158239,7 +157781,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
 			(at 455.93 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -158277,9 +157819,6 @@
 		)
 		(pin "1"
 			(uuid "ea5d0e7c-b292-489e-aa5f-715f1d92836f")
-		)
-		(pin "MP"
-			(uuid "6882fc82-e201-4fbf-a7bb-3a04a0a99f90")
 		)
 		(pin "3"
 			(uuid "ce14b1cc-409e-459a-bcdf-95da6eaee1c7")
@@ -158370,7 +157909,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 722.63 279.4 180)
 		(unit 1)
 		(body_style 1)
@@ -158400,7 +157939,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTL20_Single_Slide_LED"
 			(at 722.63 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -158438,9 +157977,6 @@
 		)
 		(pin "1"
 			(uuid "27743837-acc8-4038-a56e-ef0586b5d5fd")
-		)
-		(pin "MP"
-			(uuid "cb3a2a72-147e-476d-95b9-fdd3bb07aedb")
 		)
 		(pin "3"
 			(uuid "2491aa48-af0f-4802-b6d5-d517e118b06a")
@@ -158613,7 +158149,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 645.16 279.4 180)
 		(unit 1)
 		(body_style 1)
@@ -158643,7 +158179,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
 			(at 645.16 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -158681,9 +158217,6 @@
 		)
 		(pin "1"
 			(uuid "a205ac49-5819-4832-94ac-550d6c5060fb")
-		)
-		(pin "MP"
-			(uuid "bc0c8fc2-2ca6-46fd-8ed5-293ce1774806")
 		)
 		(pin "3"
 			(uuid "e75c2885-bc21-4f2e-bad3-7572e6f28b65")
@@ -158777,7 +158310,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 393.7 278.13 180)
 		(unit 1)
 		(body_style 1)
@@ -158807,7 +158340,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
 			(at 393.7 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -158846,9 +158379,6 @@
 		(pin "1"
 			(uuid "2d3931e0-ddc9-4672-a827-0e090aaeba0a")
 		)
-		(pin "MP"
-			(uuid "e25767ff-4a63-4322-ad9b-82f224ae8f21")
-		)
 		(pin "3"
 			(uuid "98403d4b-9009-47d5-9fbd-23c0d8042f27")
 		)
@@ -158862,7 +158392,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 441.96 278.13 0)
 		(mirror x)
 		(unit 1)
@@ -158893,7 +158423,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
 			(at 441.96 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -158931,9 +158461,6 @@
 		)
 		(pin "1"
 			(uuid "5a529ed1-4d29-4270-b40c-65e7e76b154a")
-		)
-		(pin "MP"
-			(uuid "91864322-a623-42db-bcb8-577131c4c800")
 		)
 		(pin "3"
 			(uuid "c0d45d34-9e75-4706-896f-6bc5d2182233")
@@ -159108,7 +158635,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R_Potentiometer_MountingPin")
+		(lib_id "Device:R_Potentiometer")
 		(at 173.99 271.78 180)
 		(unit 1)
 		(body_style 1)
@@ -159138,7 +158665,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
 			(at 173.99 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -159176,9 +158703,6 @@
 		)
 		(pin "1"
 			(uuid "05d067c3-8fa9-472b-af06-17078a140586")
-		)
-		(pin "MP"
-			(uuid "3f165511-8515-4e53-a2dc-b16b65f419ed")
 		)
 		(pin "3"
 			(uuid "7d07af51-4dc8-484b-af33-2a14fe5cb527")
@@ -159388,7 +158912,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:PTV09A4020FB103"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTV09A-4_Single_RearMount"
 			(at 143.51 270.51 0)
 			(hide yes)
 			(show_name no)

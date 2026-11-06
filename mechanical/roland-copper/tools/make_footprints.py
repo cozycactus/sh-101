@@ -317,11 +317,12 @@ def l203_as_sp3t():
 
 def l203_as_eg2301b():
     m = {8: "2", 7: "3", 6: "3", 5: "4", 4: "6", 3: "7", 2: "7", 1: "8"}
-    extra = ("Pad numbers for symbol sh-101:EG2301B (pole A: common 3, throws 2,1,4; pole B: common 7, throws "
-             "6,5,8; the middle throws 1 and 5 are unconnected in the schematic): left column = pole A, C&K 8->2, "
+    extra = ("Pad numbers for symbol sh-101:SW_DP3T_CenterOpen_CK_L203 (ruling R16; the EG2301B pin numbers "
+             "kept: pole A common 3, position 1 = 2, position 3 = 4; pole B common 7, 6, 8; the open middle "
+             "position has no pin): left column = pole A, C&K 8->2, "
              "7->3, 6->3, 5->4; right column = pole B, C&K 4->6, 3->7, 2->7, 1->8. The two middle terminals of "
              "each pole are the common (top position 8-7 = 2-3, middle 7-6 = common only = open throw, bottom "
-             "6-5 = 3-4). Symbol pins 1 and 5 have no pad. Duplicate pad numbers 3 and 7 must be joined by copper.")
+             "6-5 = 3-4). Duplicate pad numbers 3 and 7 must be joined by copper.")
     return l203("SW_Slide_CK_L203011MS02Q_DP3T_EG2301B-pinmap", m, extra)
 
 

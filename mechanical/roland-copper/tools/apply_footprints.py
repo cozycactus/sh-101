@@ -4,18 +4,22 @@ usage: apply_footprints.py <pcb> <sch> <bom.csv> <targets.json> [report.json]
 
 Edits <pcb> and <sch> IN PLACE (run it on fresh copies in candidate/, never on sh101-control/).
 PCB: for every replaced ref the new footprint is loaded from lib/footprints/sh-101.pretty, placed
-by rc.deviation.best_fit (kicad_rot + dx, dy on the footprint's LOCAL fit pads), given the old
-footprint's nets by pad number and saved on an empty scratch board (pcbnew's Save of the real
+on its actuator axis (below), given the old footprint's nets by pad number and saved on an empty scratch board (pcbnew's Save of the real
 board rewrites thousands of unrelated lines); then only the footprint blocks are spliced into the
 original text (tools/splice.py) with the old uuid, path, symbol fields and unit pin list.
 The mechanical report (body / lever / shaft centre against the original) is written to [report.json].
 SCH (text level): Footprint field of the replaced refs; RV10-RV25 lib_id
 Device:R_Potentiometer_MountingPin -> Device:R_Potentiometer (pins 1-3 unchanged, MP removed,
-ruling R13); the now unused MountingPin lib symbol is dropped from lib_symbols.
+ruling R13); the now unused MountingPin and EG2301B lib symbols are dropped from lib_symbols.
 
-Choice among rotations: best_fit is run per rotation; rotations whose pairing breaks the pin
-function (FUNC) are dropped; the smallest max_dev wins.  FUNC only breaks geometric ties /
-near-ties for the symmetric switches and checks the others (see the Task 5 report).
+Placement (ruling R17): every part's actuator point (lever / body centre of a slide pot, shaft of
+RV9 and the rotaries, body centre of a slide switch) is put on its original axis (rc/axes.py); only
+the rotation is free.  Among {0, 90, 180, 270} (a slide pot's lever must run along its lug line)
+the rotation with the smallest pin max_dev that keeps the pin function (FUNC) wins.  The old
+pin-only best_fit is reported for comparison.
+S7 (ruling R16) moves to the project symbol sh-101:SW_DP3T_CenterOpen_CK_L203 (tools/s7_symbol.py,
+must already be in lib/symbols/sh-101.kicad_sym): pins 1 and 5 removed, the cached copy added.
+Colliding non-panel parts are moved afterwards by tools/plan_moves.py.
 """
 import csv
 import json
@@ -34,6 +38,8 @@ REPO = ROOT.parents[1]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
 from splice import block_uuid, blocks_by_ref, insert_after_last, remove_blocks  # noqa: E402
+import s7_symbol  # noqa: E402
+from rc.axes import axis_for, kicad_rotate, place_on_axis  # noqa: E402
 from rc.deviation import best_fit  # noqa: E402
 
 CURATED = ROOT / "holes-curated.json"   # read directly: rc.targets needs OpenCV, absent in KiCad's Python
@@ -80,25 +86,14 @@ FUNC["S2"] = FUNC["S3"] = {"1": {13}, "10": {14}, "2": {7}, "3": {8}, "4": {9}, 
 FUNC["SW4"] = FUNC["SW5"] = {"1": {0, 1}, "4": {6, 7}}      # T1 on the top row, T3 on the bottom row
 FUNC["S7"] = {"2": {0}, "4": {3}, "6": {4}, "8": {7}}        # pole A = left column, throw 2 on top
 FUNC["S6"] = {"3": {0, 1}, "2": {2, 3}, "1": {4, 5}}         # pin 3 on top as today, 2 = middle common
-# target subsets (indices into the curated list) - see report
-TARGET_SUBSET = {"S6": [1, 3, 5]}   # right column: centres the L102 body on the original actuator
-
-# body / lever / shaft centre in the footprint's local frame (for the mechanical check only)
+# actuator point in the footprint's local frame (ruling R17): lever / body centre of the slide pots,
+# shaft of RV9 and the rotaries, body centre (= actuator) of the slide switches
 CENTRE = {PTA: (33.5 / 2, 3.5 / 2), PTL: (15.0, 1.25), PTV: (0.0, 0.0), KC: (0.0, 0.0),
           L203_SP3T: (0.0, 0.0), L203_EG: (0.0, 0.0), L102: (0.0, 0.0)}
-RV9_SHAFT = (65.14, 185.39)   # original TUNE shaft: centre of the shaft circle on the drawing (+-0.3)
+LEVER = {PTA: (1.0, 0.0), PTL: (1.0, 0.0)}     # lever travel direction, local
 
 RV_MP = [f"RV{r}" for r in range(10, 26)]
 ROTS = (0, 90, 180, 270)
-
-
-def orig_centre(ref, tg, lug):
-    """Original body centre: slide pots = midpoint of the two centreline lugs; RV9 = shaft circle;
-    rotary = mean of the 12 ring pins; slide switches = mean of the 4 corner lugs."""
-    if ref == "RV9":
-        return RV9_SHAFT
-    pts = tg[:12] if ref in ("S2", "S3") else lug
-    return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
 
 
 def mm(v):
@@ -132,28 +127,17 @@ def fit_pads(fp, mode):
     return out
 
 
-def choose_fit(ref, pads, targets):
-    """Best fit over the rotations that keep the pin function; also the unconstrained best.
-    Target indices in the returned pairs refer to the full curated list of the ref."""
-    sub = TARGET_SUBSET.get(ref)
-    tsel = [targets[i] for i in sub] if sub else list(targets)
+def choose_fit(ref, pads, targets, axis, name):
+    """Placement with the actuator on its original axis (R17); the rotation is the one with the
+    smallest pin max_dev that also keeps the pin function (FUNC).  Also returned: the same without
+    FUNC, and the old pin-only best_fit (Task 5 first pass) for comparison."""
     xy = [(x, y) for _, x, y in pads]
-    func = FUNC.get(ref, {})
-    fits = []
-    for r in ROTS:
-        f = best_fit(xy, tsel, rotations=(r,))
-        if sub:
-            f = f._replace(pairs=[(i, sub[j]) for i, j in f.pairs])
-        fits.append(f)
-    free = min(fits, key=lambda f: f.max_dev)
-
-    def ok(f):
-        return all(j in func[pads[i][0]] for i, j in f.pairs if pads[i][0] in func)
-
-    good = [f for f in fits if ok(f)]
-    if not good:
-        raise SystemExit(f"{ref}: no rotation keeps the pin function {func}")
-    return min(good, key=lambda f: f.max_dev), free
+    func = {i: FUNC[ref][num] for i, (num, _, _) in enumerate(pads) if num in FUNC.get(ref, {})}
+    kw = dict(lever_local=LEVER.get(name))
+    fit = place_on_axis(xy, targets, CENTRE[name], axis, func=func, **kw)
+    nofunc = place_on_axis(xy, targets, CENTRE[name], axis, **kw)
+    pinfit = min((best_fit(xy, targets, rotations=(r,)) for r in ROTS), key=lambda f: f.max_dev)
+    return fit, nofunc, pinfit
 
 
 def copy_props(old_blk, new_blk, angle):
@@ -225,12 +209,16 @@ def apply_pcb(pcb, targets, report):
         pads = fit_pads(new, FIT_PADS[name])
         lug = lugs_for(cur, ref)
         tg = targets[ref]
-        fit, free = choose_fit(ref, pads, tg)
+        axis = axis_for(ref, cur, targets)
+        fit, nofunc, pinfit = choose_fit(ref, pads, tg, axis, name)
         placed[ref] = dict(mpn=mpn, footprint=f"{LIB}:{name}", kicad_rot=fit.kicad_rot, dx=fit.dx, dy=fit.dy,
-                           max_dev=fit.max_dev, free_max_dev=free.max_dev, free_kicad_rot=free.kicad_rot,
+                           max_dev=fit.max_dev, axis=axis, axis_err=fit.axis_err,
+                           nofunc_kicad_rot=nofunc.kicad_rot, nofunc_max_dev=nofunc.max_dev,
+                           pinfit_kicad_rot=pinfit.kicad_rot, pinfit_max_dev=pinfit.max_dev,
+                           pinfit_pos=[pinfit.dx, pinfit.dy],
                            pairs=[[i, pads[i][0], j] for i, j in fit.pairs], fit_mode=FIT_PADS[name],
-                           local_pads=pads, centre_local=CENTRE[name], centre_orig=orig_centre(ref, tg, lug),
-                           target_subset=TARGET_SUBSET.get(ref), n_targets=len(tg), lugs=lug)
+                           local_pads=pads, centre_local=CENTRE[name], centre_orig=list(axis["centre"]),
+                           n_targets=len(tg), lugs=lug)
     # 3. new footprints on an empty scratch board that only carries their nets
     nb = pcbnew.BOARD()
     nets = {}
@@ -345,6 +333,15 @@ def apply_sch(sch, report):
             new, k = re.subn(r'\n\t\t\(pin "MP"\n\t\t\t\(uuid "[^"]*"\)\n\t\t\)', "", new)
             if k != 1:
                 raise SystemExit(f"{ref}: MP pin entry not found exactly once")
+        if ref == "S7":                                   # ruling R16: L203 project symbol, no pins 1 / 5
+            old_id = f'(lib_id "{s7_symbol.LIB_NICK}:{s7_symbol.OLD}")'
+            if old_id not in new:
+                raise SystemExit("S7: not an EG2301B symbol")
+            new = new.replace(old_id, f'(lib_id "{s7_symbol.LIB_NICK}:{s7_symbol.NEW}")', 1)
+            for num in s7_symbol.DROP_PINS:
+                new, k = re.subn(r'\n\t\t\(pin "' + num + r'"\n\t\t\t\(uuid "[^"]*"\)\n\t\t\)', "", new)
+                if k != 1:
+                    raise SystemExit(f"S7: pin {num} entry not found exactly once")
         if new == blk:
             raise SystemExit(f"{ref}: nothing changed")
         text = text[:i] + new + text[j:]
@@ -357,6 +354,13 @@ def apply_sch(sch, report):
             changes.append("lib_symbols: removed Device:R_Potentiometer_MountingPin")
     if '\n\t\t(symbol "Device:R_Potentiometer"\n' not in text:
         raise SystemExit("Device:R_Potentiometer missing from lib_symbols")
+    # S7: cache the new symbol next to EG2301B, then drop EG2301B if nothing uses it any more
+    i, j = s7_symbol.find_symbol(text, f"{s7_symbol.LIB_NICK}:{s7_symbol.OLD}", "\t\t")
+    text = text[:j] + s7_symbol.cache_block(text) + text[j:]
+    changes.append(f"lib_symbols: added {s7_symbol.LIB_NICK}:{s7_symbol.NEW}")
+    if f'(lib_id "{s7_symbol.LIB_NICK}:{s7_symbol.OLD}")' not in text:
+        text = text[:i] + text[j:]
+        changes.append(f"lib_symbols: removed {s7_symbol.LIB_NICK}:{s7_symbol.OLD}")
     pathlib.Path(sch).write_text(text)
     report["schematic"] = changes
 
@@ -381,7 +385,9 @@ def main():
     for ref, d in sorted(report["placement"].items()):
         m = report["measured"][ref]
         print(f"{ref:5s} {d['footprint']:60s} rot={d['kicad_rot']:3d} pos=({d['dx']:.3f},{d['dy']:.3f}) "
-              f"fit={d['max_dev']:.3f} measured={m['measured_max']:.3f} free={d['free_max_dev']:.3f}")
+              f"pins={d['max_dev']:.3f} measured={m['measured_max']:.3f} axis_err={d['axis_err']:.4f} "
+              f"(no-func rot {d['nofunc_kicad_rot']} {d['nofunc_max_dev']:.3f}; old pin fit rot "
+              f"{d['pinfit_kicad_rot']} {d['pinfit_max_dev']:.3f})")
 
 
 if __name__ == "__main__":
