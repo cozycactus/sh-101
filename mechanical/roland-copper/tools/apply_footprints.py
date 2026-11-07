@@ -78,7 +78,10 @@ FIT_PADS = {PTA: "numbered", PTL: "numbered", PTV: "numbered",
             KC: "terminals", L203_SP3T: "terminals", L203_EG: "terminals", L102: "terminals"}
 
 # pin function: pad number -> allowed target indices (holes-curated.json order)
-_POT = {"1": {0}, "2": {1}, "3": {2}}            # as today: 1 lower-left, 2 lower-right (wiper), 3 top
+# Task 5 map, kept as it was (it fixed the 20 mm parts' rotation only).  NB (Task 5d fix 1): the copper evidence
+# says the original pin 1 is the LOWER-RIGHT hole (index 1, in line with pin 3) and the wiper the LOWER-LEFT
+# one (index 0); this map assigns them the other way round.  See tools/apply_sliders30.py ORIG_HOLE.
+_POT = {"1": {0}, "2": {1}, "3": {2}}
 FUNC = {f"RV{r}": _POT for r in (10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24)}
 FUNC.update({f"RV{r}": {"3": {2}} for r in (22, 23, 25)})   # PTL20: pin 3 top; 1/2 order fixed by part
 FUNC["S2"] = FUNC["S3"] = {"1": {13}, "10": {14}, "2": {7}, "3": {8}, "4": {9}, "5": {10},

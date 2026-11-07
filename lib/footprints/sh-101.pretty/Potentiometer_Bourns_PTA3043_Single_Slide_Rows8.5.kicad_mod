@@ -2,7 +2,7 @@
 	(version 20260206)
 	(generator "sh101_make_footprints")
 	(layer "F.Cu")
-	(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+	(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount; land 2.5 = 0.4 mm ring, the datasheet gives no land size), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (lib file PTA3043-2010CIB104.STEP, internally PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
 	(tags "Bourns PTA3043 slide potentiometer 30mm")
 	(property "Reference" "REF**"
 		(at 21.75 -4 0)
@@ -28,7 +28,7 @@
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start 44.37 -2.87)
-		(end 39.7168 -2.87)
+		(end 39.6139 -2.87)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -36,8 +36,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 36.5832 -2.87)
-		(end 6.9168 -2.87)
+		(start 36.6861 -2.87)
+		(end 6.8139 -2.87)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -45,7 +45,7 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 3.7832 -2.87)
+		(start 3.8861 -2.87)
 		(end -0.87 -2.87)
 		(stroke
 			(width 0.12)
@@ -82,7 +82,7 @@
 	)
 	(fp_line
 		(start -0.87 6.37)
-		(end 2.5832 6.37)
+		(end 2.6861 6.37)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -90,8 +90,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 5.7168 6.37)
-		(end 37.7832 6.37)
+		(start 5.6139 6.37)
+		(end 37.8861 6.37)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -99,7 +99,7 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 40.9168 6.37)
+		(start 40.8139 6.37)
 		(end 44.37 6.37)
 		(stroke
 			(width 0.12)
@@ -224,7 +224,7 @@
 	)
 	(pad "" thru_hole circle
 		(at 5.35 -2.5)
-		(size 2.7 2.7)
+		(size 2.5 2.5)
 		(drill 1.7)
 		(property pad_prop_mechanical)
 		(layers "*.Cu" "*.Mask")
@@ -232,7 +232,7 @@
 	)
 	(pad "" thru_hole circle
 		(at 38.15 -2.5)
-		(size 2.7 2.7)
+		(size 2.5 2.5)
 		(drill 1.7)
 		(property pad_prop_mechanical)
 		(layers "*.Cu" "*.Mask")
@@ -240,7 +240,7 @@
 	)
 	(pad "" thru_hole circle
 		(at 4.15 6)
-		(size 2.7 2.7)
+		(size 2.5 2.5)
 		(drill 1.7)
 		(property pad_prop_mechanical)
 		(layers "*.Cu" "*.Mask")
@@ -248,7 +248,7 @@
 	)
 	(pad "" thru_hole circle
 		(at 39.35 6)
-		(size 2.7 2.7)
+		(size 2.5 2.5)
 		(drill 1.7)
 		(property pad_prop_mechanical)
 		(layers "*.Cu" "*.Mask")

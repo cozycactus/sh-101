@@ -220,7 +220,11 @@ def write_md(cands, evals, path):
         L += [f"## {GROUP_TITLE[g]}", "", GROUP_TEXT[g], ""]
         if g == "RV10-25":
             L += ["| MPN | Номинал | Ход, мм | Высота рычага над платой, мм | Крепёжные выводы |", "|---|---|---|---|---|"]
+            seen = set()
             for c, _ in by_group[g]:
+                if c["mpn"] in seen:            # main and alt can be the same part from two distributors
+                    continue
+                seen.add(c["mpn"])
                 L.append(f"| {c['mpn']} | {c['value']} | {c['travel_mm']} | ≈{c['lever_height_mm']} | "
                          f"{'есть, 4 лапки' if c['has_mount_pins'] else 'нет'} |")
             L.append("")

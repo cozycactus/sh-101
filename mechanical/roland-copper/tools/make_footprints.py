@@ -225,10 +225,11 @@ def pta3043():
     cy = 3.5 / 2                      # body centreline: between pin 1 and pin 2
     cx = E / 2                        # body / lever mid-travel: midway pin column .. pin 3
     pads = [Pad("1", 0, 0, 2.0, 1.2, "rect"), Pad("2", 0, 3.5, 2.0, 1.2), Pad("3", E, 0, 2.0, 1.2)]
+    LUG = 2.5                         # land: 0.4 mm ring on the 1.7 mm hole (Task 5d fix 1; 2.7 was 0.32 mm from R184/R190)
     for x in (cx - C / 2, cx + C / 2):
-        pads.append(Pad("", x, cy - ROWS / 2, 2.7, 1.7, mech=True, lead=(1.5, 0.5)))
+        pads.append(Pad("", x, cy - ROWS / 2, LUG, 1.7, mech=True, lead=(1.5, 0.5)))
     for x in (cx - D / 2, cx + D / 2):
-        pads.append(Pad("", x, cy + ROWS / 2, 2.7, 1.7, mech=True, lead=(1.5, 0.5)))
+        pads.append(Pad("", x, cy + ROWS / 2, LUG, 1.7, mech=True, lead=(1.5, 0.5)))
     body = box(cx - A / 2, cy - W / 2, cx + A / 2, cy + W / 2)
     mark = line(-1.6, -1.6, -0.6, -1.6, "F.SilkS", SILK_W) + line(-1.6, -1.6, -1.6, -0.6, "F.SilkS", SILK_W)
     descr = ("Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, "
@@ -236,8 +237,9 @@ def pta3043():
              "Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / "
              "D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 "
              "centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min "
-             "(pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the "
-             "manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. "
+             "(pins), 1.7 min (mount; land 2.5 = 0.4 mm ring, the datasheet gives no land size), mount tabs 1.5 x 0.5. "
+             "Layout read as the component-side view: the manufacturer STEP (lib file PTA3043-2010CIB104.STEP, "
+             "internally PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. "
              "KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 "
              "rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). "
              "Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer "

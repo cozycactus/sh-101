@@ -73,12 +73,23 @@ def axis_for(ref, curated, targets):
     raise ValueError(f"{ref}: no actuator axis rule")
 
 
+# The one exception to R48 (user decision 2026-11-07, Task 5d fix 1): the placed mid-travel point of these
+# sliders is moved along the original axis by this many mm (+ = towards pin 3, - = towards pin 1).
+# RV24: 1.14 mm towards pin 1 so that its courtyard clears the courtyard (r 3.45) of the fixed M3 hole H6.
+SLIDER_SHIFT = {"RV24": -1.14}
+
+
 def slider_axis(ref, curated):
     """Lever axis of an original 30 mm slide pot (Task 5d, ruling R48): holes-curated "bodies" (written by
-    tools/slider_bodies.py): the line through the 2 lug holes, mid-point = original body centre on it."""
+    tools/slider_bodies.py): the line through the 2 lug holes, mid-point = original body centre on it.
+    'target' = where the new part's mid-travel point goes: the centre, moved by SLIDER_SHIFT along the axis."""
     b = curated["bodies"]["parts"][ref]
     lugs = [tuple(p) for p in curated["lugs"][ref]]
+    shift = SLIDER_SHIFT.get(ref, 0.0)
+    a = math.radians(b["direction_deg"])
+    target = (b["centre"][0] + shift * math.cos(a), b["centre"][1] + shift * math.sin(a))
     return {"kind": "lever", "centre": tuple(b["centre"]), "direction": b["direction_deg"], "lugs": lugs,
+            "shift": shift, "target": target,
             "source": "holes-curated bodies: lug line, body centre from the drawn outline (Task 5d)"}
 
 

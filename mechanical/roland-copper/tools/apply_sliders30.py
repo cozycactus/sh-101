@@ -1,11 +1,15 @@
 """KiCad Python: Task 5d - RV10-RV25 become the 30 mm Bourns parts of spec Amendment 2, placed with the lever
 mid-travel point and travel axis on the original body's (ruling R48, holes-curated "bodies").
 
-usage: apply_sliders30.py <pcb> <sch> [report.json]      (edits <pcb> and <sch> IN PLACE: candidate copies only)
+usage: apply_sliders30.py <pcb> <sch> [report.json] [--update REF,REF,...]
+       (edits <pcb> and <sch> IN PLACE: candidate copies only)
+       --update: the listed blocks already carry the 30 mm footprints and are regenerated from the library
+       (Task 5d fix 1: new lug land, RV24 shift); every other block stays byte-identical.
 
 PCB: each new footprint is loaded from lib/footprints/sh-101.pretty, rotated (0/90/180/270, lever along the
 original axis, pin 3 at the original pin-3 end) and moved so that its mid-travel point (the footprint's F.Fab
-tick, CENTRE below) sits on the original body centre.  The pads get the old footprint's nets / pin functions by
+tick, CENTRE below) sits on the original body centre - moved along the axis for the one R48 exception,
+rc.axes.SLIDER_SHIFT (RV24, user decision 2026-11-07, clears the H6 courtyard).  The pads get the old footprint's nets / pin functions by
 pad number (read from the old block text, the board is never loaded for this); the footprints are saved on an
 empty scratch board and each old block is replaced IN PLACE by the new one (same uuid, path, sheet, unit pins,
 field properties), so every byte outside the 16 blocks stays as it was.  Never Board.Save() on the original.
@@ -46,8 +50,16 @@ for _r in (22, 23, 25):
 CENTRE = {PTA: (21.75, 1.75), PTL: (20.0, 1.25)}      # mid-travel point, local (the footprints' F.Fab tick)
 LEVER = (1.0, 0.0)                                     # lever travel direction, local
 HALF_TRAVEL = 15.0
-# pad number -> allowed original pin index (holes-curated parts order: 0 lower-left, 1 lower-right, 2 top)
-FUNC = {PTA: {"1": {0}, "2": {1}, "3": {2}}, PTL: {"3": {2}}}
+# Original hole of each pin function (holes-curated parts order: 0 lower-left, 1 lower-right, 2 top).  Copper
+# evidence (work/nets/pots.json: the nets reaching each original hole vs the schematic pin nets; 7 pots tie hole 1
+# to pin 1, 2 tie hole 0 to the wiper, 3 tie hole 2 to pin 3): pin 1 = LOWER-RIGHT (in line with pin 3),
+# wiper = LOWER-LEFT.  Used for the report (pin -> its original hole), not for the fit.
+ORIG_HOLE = {"1": 1, "2": 0, "3": 2}
+# Rotation constraint: pin 3 at the original pin-3 end (lever up = towards pin 3, as on the original).  The pin
+# 1/2 order cannot be kept on the PTA3043: its pin 3 is in line with pin 1 on the other side of the axis (mirror
+# image of the original), so pin 1 and the wiper cross over (Task 5d report, "Pin-1/wiper crossing").  The PTL30
+# order matches the original.
+FUNC = {PTA: {"3": {2}}, PTL: {"3": {2}}}
 
 _PAD = re.compile(r'\n\t\t\(pad "([^"]*)" [^\n]*\n((?:\t\t\t[^\n]*\n)*?)\t\t\)')
 
@@ -78,7 +90,7 @@ def lib_dir(pcb):
 
 
 def plan(cur, loaded):
-    """Rotation and position of every new footprint (mid-travel on the original body centre)."""
+    """Rotation and position of every new footprint (mid-travel on the original body centre + SLIDER_SHIFT)."""
     out = {}
     for ref, (mpn, name) in sorted(PART.items()):
         fp = loaded[ref]
@@ -86,17 +98,20 @@ def plan(cur, loaded):
                 for p in fp.Pads() if p.GetNumber()]
         axis = slider_axis(ref, cur)
         func = {i: FUNC[name][n] for i, (n, _, _) in enumerate(pads) if n in FUNC[name]}
-        fit = place_on_axis([(x, y) for _, x, y in pads], cur["parts"][ref], CENTRE[name], axis,
-                            lever_local=LEVER, func=func)
+        fit = place_on_axis([(x, y) for _, x, y in pads], cur["parts"][ref], CENTRE[name],
+                            dict(axis, centre=axis["target"]), lever_local=LEVER, func=func)
         out[ref] = dict(mpn=mpn, footprint=f"{LIB}:{name}", kicad_rot=fit.kicad_rot, pos=[fit.dx, fit.dy],
                         centre_local=list(CENTRE[name]), axis_centre=list(axis["centre"]),
-                        axis_direction=axis["direction"], pin_fit_max=fit.max_dev, lug_line_err=fit.axis_err,
-                        pairs=[[pads[i][0], j] for i, j in fit.pairs])
+                        axis_shift=axis["shift"], axis_target=list(axis["target"]),
+                        axis_direction=axis["direction"], lug_line_err=fit.axis_err,
+                        pairs=[[n, ORIG_HOLE[n]] for n in ("1", "2", "3")])
     return out
 
 
-def build_blocks(pcb, text, placed):
-    """New footprint blocks (scratch board text), keyed by ref, before the old-block properties are copied."""
+def build_blocks(pcb, text, placed, refs=None, update=False):
+    """New footprint blocks (scratch board text) for refs (default all), before the old-block properties are
+    copied.  update: the old blocks must already use the new footprint (regenerate); else they must not."""
+    refs = sorted(refs or PART)
     lib = str(lib_dir(pcb))
     old = blocks_by_ref(text, set(PART))
     loaded = {}
@@ -109,15 +124,17 @@ def build_blocks(pcb, text, placed):
         return old, loaded, None
     nb = pcbnew.BOARD()
     nets = {}
-    for ref in sorted(PART):
+    for ref in refs:
         for num, (net, _, _) in old_pads(old[ref]).items():
             if net and net not in nets:
                 nets[net] = pcbnew.NETINFO_ITEM(nb, net)
                 nb.Add(nets[net])
-    for ref, (_, name) in sorted(PART.items()):
+    for ref in refs:
+        name = PART[ref][1]
         fp, ob, pl = loaded[ref], old[ref], placed[ref]
-        if ob.startswith(f'\n\t(footprint "{LIB}:{name}"'):
-            raise SystemExit(f"{ref}: already uses {name} (run on fresh copies)")
+        if ob.startswith(f'\n\t(footprint "{LIB}:{name}"') != update:
+            raise SystemExit(f"{ref}: {'does not use' if update else 'already uses'} {name} "
+                             f"({'--update needs the Task 5d board' if update else 'run on fresh copies'})")
         op = old_pads(ob)
         fp.SetFPIDAsString(f"{LIB}:{name}")
         fp.SetReference(ref)
@@ -148,13 +165,13 @@ def build_blocks(pcb, text, placed):
     return old, loaded, new
 
 
-def apply_pcb(pcb, report):
+def apply_pcb(pcb, report, refs=None, update=False):
     cur = json.loads(CURATED.read_text())
     text = pathlib.Path(pcb).read_text()
     _, loaded, _ = build_blocks(pcb, text, None)
     placed = plan(cur, loaded)
-    old, _, new = build_blocks(pcb, text, placed)
-    for ref in sorted(PART):
+    old, _, new = build_blocks(pcb, text, placed, refs, update)
+    for ref in sorted(refs or PART):
         ob, nb = old[ref], new[ref]
         nb = nb.replace(f'(uuid "{block_uuid(nb)}")', f'(uuid "{block_uuid(ob)}")', 1)
         nb = copy_props(ob, nb, placed[ref]["kicad_rot"])
@@ -164,10 +181,12 @@ def apply_pcb(pcb, report):
         text = text.replace(ob, nb)                     # in place: nothing outside the block moves
     pathlib.Path(pcb).write_text(text)
     report["placement"] = placed
+    report["replaced"] = sorted(refs or PART)
 
 
-def apply_fields(pcb, sch, report):
-    """bom_fields FIELDS on both files, then the schematic Footprint field of RV10-RV25 (text level)."""
+def apply_fields(pcb, sch, report, update=False):
+    """bom_fields FIELDS on both files, then the schematic Footprint field of RV10-RV25 (text level).
+    update: everything is expected to be set already (no change allowed)."""
     s, p, log = bom_fields.apply(pathlib.Path(sch).read_text(), pathlib.Path(pcb).read_text())
     log = [ln for ln in log if not ln.endswith(": ")]
     spans = {r: (i, j) for i, j, r in sym_blocks(s) if r in PART}
@@ -175,10 +194,13 @@ def apply_fields(pcb, sch, report):
         i, j = spans[ref]
         blk = s[i:j]
         new, k = re.subn(r'(\n\t\t\(property "Footprint" )"[^"]*"', r'\1"' + f"{LIB}:{PART[ref][1]}" + '"', blk, 1)
-        if k != 1 or new == blk:
-            raise SystemExit(f"{ref}: Footprint field not changed")
+        if k != 1 or (new == blk) != update:
+            raise SystemExit(f"{ref}: Footprint field {'changed' if update else 'not changed'}")
         s = s[:i] + new + s[j:]
-        log.append(f"sch {ref}: Footprint -> {LIB}:{PART[ref][1]}")
+        if not update:
+            log.append(f"sch {ref}: Footprint -> {LIB}:{PART[ref][1]}")
+    if update and log:
+        raise SystemExit(f"--update: fields would change: {log}")
     pathlib.Path(sch).write_text(s)
     pathlib.Path(pcb).write_text(p)
     report["fields"] = log
@@ -201,8 +223,8 @@ def measure(pcb, report):
         b = (mm(lines[0].GetEnd().x), mm(lines[0].GetEnd().y))
         mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
         body = [(mm(c.x), mm(c.y)) for c in rects[0].GetRectCorners()]
-        c = d["axis_centre"]
-        err = axis_line_err(c, d["axis_direction"], mid, (b[0] - a[0], b[1] - a[1]), HALF_TRAVEL)
+        c = d["axis_target"]          # original centre, moved by SLIDER_SHIFT (RV24 only)
+        err = axis_line_err(d["axis_centre"], d["axis_direction"], mid, (b[0] - a[0], b[1] - a[1]), HALF_TRAVEL)
         pads = [[p.GetNumber(), mm(p.GetPosition().x), mm(p.GetPosition().y)] for p in fp.Pads()]
         orig = cur["parts"][ref]
         pin_dev = {n: math.dist((x, y), orig[j]) for n, j in d["pairs"]
@@ -213,7 +235,7 @@ def measure(pcb, report):
             raise SystemExit(f"{ref}: F.Fab mid-travel {mid} != planned {exp}")
         out[ref] = dict(pos=[mm(fp.GetPosition().x), mm(fp.GetPosition().y)], rot=fp.GetOrientationDegrees(),
                         mid=list(mid), travel=[list(a), list(b)], mid_offset=[mid[0] - c[0], mid[1] - c[1]],
-                        mid_dist=math.dist(mid, c), axis_err=err, body=body, pads=pads, pin_dev=pin_dev,
+                        mid_dist=math.dist(mid, c), mid_from_original=math.dist(mid, d["axis_centre"]), axis_err=err, body=body, pads=pads, pin_dev=pin_dev,
                         nets={p.GetNumber(): p.GetNetname() for p in fp.Pads() if p.GetNumber()},
                         unnumbered_nets=sorted({p.GetNetname() for p in fp.Pads() if not p.GetNumber()}))
         if any(out[ref]["unnumbered_nets"]):
@@ -222,17 +244,25 @@ def measure(pcb, report):
 
 
 def main():
-    if len(sys.argv) < 3:
+    args = sys.argv[1:]
+    refs, update = None, False
+    if "--update" in args:
+        k = args.index("--update")
+        refs, update = args[k + 1].split(","), True
+        if not set(refs) <= set(PART):
+            raise SystemExit(f"unknown refs: {sorted(set(refs) - set(PART))}")
+        del args[k:k + 2]
+    if len(args) < 2:
         raise SystemExit(__doc__)
-    pcb, sch = map(pathlib.Path, sys.argv[1:3])
-    rep_path = pathlib.Path(sys.argv[3]) if len(sys.argv) > 3 else None
+    pcb, sch = map(pathlib.Path, args[:2])
+    rep_path = pathlib.Path(args[2]) if len(args) > 2 else None
     work = (REPO / "sh101-control").resolve()
     for f in (pcb, sch):
         if f.resolve().parent == work:
             raise SystemExit(f"refusing to edit the working project in place: {f}")
     report = {}
-    apply_pcb(pcb, report)
-    apply_fields(pcb, sch, report)
+    apply_pcb(pcb, report, refs, update)
+    apply_fields(pcb, sch, report, update)
     measure(pcb, report)
     if rep_path:
         rep_path.write_text(json.dumps(report, indent=1))
@@ -240,7 +270,7 @@ def main():
         d, m = report["placement"][ref], report["measured"][ref]
         print(f"{ref:5s} {d['footprint'].split(':')[1]:52s} rot={d['kicad_rot']:3d} pos=({m['pos'][0]:.3f},"
               f"{m['pos'][1]:.3f}) mid=({m['mid'][0]:.3f},{m['mid'][1]:.3f}) off=({m['mid_offset'][0]:+.4f},"
-              f"{m['mid_offset'][1]:+.4f}) axis_err={m['axis_err']:.4f} pins="
+              f"{m['mid_offset'][1]:+.4f}) from_orig={m['mid_from_original']:.3f} axis_err={m['axis_err']:.4f} pins="
               + " ".join(f"{n}:{v:.2f}" for n, v in sorted(m["pin_dev"].items())))
     print("\n".join(report["fields"]))
 

@@ -4,10 +4,12 @@ Checked here:
   * the original axis / mid-point recorded in holes-curated "bodies" follows from the lug holes and the drawn
     outline (re-measured on the drawing when OpenCV is available);
   * the new library footprints match the datasheets (pads, lugs, body, 30 mm travel, mid-travel point);
+  * the footprints' pads match the manufacturer STEP pin tips under a proper rotation (chirality);
   * on the board (T5D_PROJ, default sh101-control) every RV10-RV25 lever mid-travel point and axis is within
-    0.2 mm of the original's, with the Amendment 2 part, footprint, value and MPN in schematic and PCB;
-  * outside the RV10-RV25 blocks the PCB and the schematic are byte-identical to the copy before Task 5d
-    (T5D_BEFORE, default before/task5d; skipped when missing), and the pads keep their nets;
+    0.2 mm of the original's (RV24: of the original moved by its recorded R48 exception, rc.axes.SLIDER_SHIFT),
+    with the Amendment 2 part, footprint, value and MPN in schematic and PCB; RV24 clears H6;
+  * outside the RV10-RV25 blocks the PCB and the schematic are byte-identical to the last commit before Task 5d
+    (git BASE_REV), and the pads keep their nets;
   * candidates.json / bom.csv / bom.md carry the three MPNs with product-page stock of 2026-11-07.
 """
 import csv
@@ -16,6 +18,7 @@ import math
 import os
 import pathlib
 import re
+import subprocess
 import sys
 
 import numpy as np
@@ -25,11 +28,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
-from rc.axes import axis_line_err, kicad_rotate, slider_axis  # noqa: E402
+from rc.axes import SLIDER_SHIFT, axis_line_err, kicad_rotate, slider_axis  # noqa: E402
 from splice import blocks_by_ref  # noqa: E402
 
 PROJ = pathlib.Path(os.environ.get("T5D_PROJ", REPO / "sh101-control"))
-BEFORE = pathlib.Path(os.environ.get("T5D_BEFORE", ROOT / "before" / "task5d"))
+BASE_REV = "573bb85"              # last commit before Task 5d (plan amendment); its board is the 5d starting point
 PCB, SCH = "sh-101_control_board.kicad_pcb", "sh-101_control_board.kicad_sch"
 LIBFP = REPO / "lib" / "footprints" / "sh-101.pretty"
 CURATED = json.loads((ROOT / "holes-curated.json").read_text())
@@ -45,6 +48,7 @@ for _r in (10, 11, 20):
 for _r in (22, 23, 25):
     PART[f"RV{_r}"] = ("PTL30-15O0-105A2", PTL_FP, "1MA")
 TOL = 0.2
+PTA_RV = [r for r in REFS if PART[r][1] == PTA_FP]
 
 
 # ------------------------------------------------------------------------------------- text helpers
@@ -110,6 +114,27 @@ def prop(block, name):
     return m.group(1) if m else None
 
 
+def base(name):
+    """The working project file at BASE_REV (git show), or None without git / the commit."""
+    try:
+        return subprocess.run(["git", "show", f"{BASE_REV}:sh101-control/{name}"], cwd=ROOT, check=True,
+                              capture_output=True, text=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def crtyd(block, ind):
+    """F.CrtYd shapes of a footprint: [('rect', x0, y0, x1, y1) | ('circle', cx, cy, r)] (local)."""
+    out = []
+    for m in re.finditer(r"\n" + ind + r"\(fp_(rect|circle)\n" + ind + r"\t\((?:start|center) (-?[\d.]+) (-?[\d.]+)\)\n"
+                         + ind + r"\t\(end (-?[\d.]+) (-?[\d.]+)\)\n((?:" + ind + r"\t[^\n]*\n)*?)" + ind + r"\)", block):
+        if '(layer "F.CrtYd")' not in m.group(6):
+            continue
+        a, b, c, d = (float(m.group(k)) for k in (2, 3, 4, 5))
+        out.append(("rect", a, b, c, d) if m.group(1) == "rect" else ("circle", a, b, math.dist((a, b), (c, d))))
+    return out
+
+
 @pytest.fixture(scope="module")
 def pcb_blocks():
     return blocks_by_ref((PROJ / PCB).read_text(), set(REFS))
@@ -153,6 +178,21 @@ def test_bodies_follow_the_drawing():
         assert np.allclose(p["centre"], rec["centre"], atol=0.003), ref
 
 
+def test_centre_near_pin_span_midpoint(pcb_blocks):
+    """Independent of the silk outline: the original mid-point and the placed mid-travel point (less the
+    recorded R48 exception shift) are within 0.4 mm, along the axis, of the original pin-span midpoint
+    (pin 1/2 pair centre .. pin 3)."""
+    for ref in REFS:
+        pins = np.array(CURATED["parts"][ref])
+        span_mid = (pins[:2].mean(0) + pins[2]) / 2
+        ax = slider_axis(ref, CURATED)
+        u = np.array([math.cos(math.radians(ax["direction"])), math.sin(math.radians(ax["direction"]))])
+        assert abs(np.dot(np.array(ax["centre"]) - span_mid, u)) <= 0.4, ref
+        a, b, mid = travel_line(pcb_blocks[ref], "\t\t")
+        M = to_board(fp_at(pcb_blocks[ref]), [mid])[0] - ax["shift"] * u
+        assert abs(np.dot(M - span_mid, u)) <= 0.4, ref
+
+
 # ------------------------------------------------------------------------------- library footprints
 def test_pta3043_footprint_matches_datasheet():
     text = (LIBFP / f"{PTA_FP}.kicad_mod").read_text()
@@ -178,6 +218,44 @@ def test_ptl30_footprint_matches_datasheet():
     assert "PTL30-15O0-105A2.STEP" in text
 
 
+# Pin tips of the manufacturer STEP models in lib/3dmodels/Potentiometer_THT.3dshapes, model frame (x along the
+# body, z across it; y = up, pins point to -y).  Measured by listing the CARTESIAN_POINTs at the pin-tip levels
+# (PTA y = -3.7, tabs y = -2.5; PTL y = -4.0 / -3.85) and taking each pin's (x, z) box centre:
+# PTA pins x -22.0..-21.5 / 21.5..22.0, z -2.15..-1.35 / 1.35..2.15; tabs z -4.5..-4.0 / 4.0..4.5.
+STEP_TIPS = {
+    PTA_FP: ("PTA3043-2010CIB104.STEP", -3.7,
+             [(-21.75, -1.75), (-21.75, 1.75), (21.75, -1.75)],
+             [(-16.4, -4.25), (16.4, -4.25), (-17.6, 4.25), (17.6, 4.25)]),
+    PTL_FP: ("PTL30-15O0-105A2.STEP", -3.85,
+             [(-20.0, -3.75), (-20.0, -1.25), (-20.0, 1.25), (-20.0, 3.75), (20.0, -1.25), (20.0, 3.75)], []),
+}
+
+
+@pytest.mark.parametrize("fp", [PTA_FP, PTL_FP])
+def test_footprint_chirality_matches_step(fp):
+    """The model offset/rotate of the footprint (rotate -90 about x: model y -> board up, model z -> board +y,
+    a proper rotation, checked in the Task 5d renders) puts the STEP pin tips on the pads; the mirror image does
+    not.  The hard-coded tips are re-checked against the STEP points."""
+    step, ytip, tips, tabs = STEP_TIPS[fp]
+    pts = np.array([[float(v) for v in m.group(1).split(",")] for m in
+                    re.finditer(r"CARTESIAN_POINT \( 'NONE',\s*\(([^)]*)\)",
+                                (REPO / "lib/3dmodels/Potentiometer_THT.3dshapes" / step).read_text(errors="ignore"))])
+    low = pts[pts[:, 1] < -1.0]
+    for x, z in tips + tabs:
+        near = low[(np.abs(low[:, 0] - x) <= 0.3) & (np.abs(low[:, 2] - z) <= 0.45)]
+        assert len(near) >= 2 and near[:, 1].min() <= (ytip if (x, z) in tips else -2.5) + 1e-6, (step, x, z)
+    text = (LIBFP / f"{fp}.kicad_mod").read_text()
+    m = re.search(r"\(offset\n\t\t\t\(xyz (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)\)", text)
+    assert "(rotate\n\t\t\t(xyz -90 0 0)" in text
+    ox, oy = float(m.group(1)), -float(m.group(2))          # KiCad model offset y is "up" = -footprint y
+    holes = sorted((round(x, 3), round(y, 3)) for n, x, y, _, mech in pads(text, "\t") if n or not mech)
+    lugs = sorted((round(x, 3), round(y, 3)) for n, x, y, _, mech in pads(text, "\t") if mech)
+    proper = sorted((round(ox + x, 3), round(oy + z, 3)) for x, z in tips)
+    mirror = sorted((round(ox + x, 3), round(oy - z, 3)) for x, z in tips)
+    assert proper == holes and mirror != holes
+    assert sorted((round(ox + x, 3), round(oy + z, 3)) for x, z in tabs) == lugs
+
+
 # ------------------------------------------------------------------------------- board placement
 def test_placed_on_original_axis(pcb_blocks):
     for ref in REFS:
@@ -188,12 +266,69 @@ def test_placed_on_original_axis(pcb_blocks):
         a, b, mid = travel_line(blk, "\t\t")
         A, B, M = to_board(at, [a, b, mid])
         ax = slider_axis(ref, CURATED)
-        assert math.dist(M, ax["centre"]) <= TOL, (ref, M, ax["centre"])
+        assert math.dist(M, ax["target"]) <= TOL, (ref, M, ax["target"])
         assert axis_line_err(ax["centre"], ax["direction"], M, B - A) <= TOL, ref
         # pin 3 at the original pin-3 end (lever "up" = towards pin 3, as on the original)
         P = {n: to_board(at, [(x, y)])[0] for n, x, y, *_ in pads(blk, "\t\t") if n}
         orig3 = np.array(CURATED["parts"][ref][2])
         assert np.linalg.norm(P["3"] - orig3) < np.linalg.norm(P["1"] - orig3), ref
+        # pin 1 / wiper order: original pin 1 lower-RIGHT, wiper lower-LEFT (copper evidence, ORIG_HOLE in
+        # tools/apply_sliders30.py); the PTA3043 is the mirror image (crossing), the PTL30 keeps the order
+        if fp == PTA_FP:
+            assert P["1"][0] < P["2"][0], ref
+        else:
+            assert P["2"][0] < P["1"][0], ref
+
+
+def test_r48_exception_is_rv24_only():
+    """User decision 2026-11-07: RV24 1.14 mm towards pin 1 (clears H6); no other slider leaves R48."""
+    assert SLIDER_SHIFT == {"RV24": -1.14}
+    ax = slider_axis("RV24", CURATED)
+    pins = np.array(CURATED["parts"]["RV24"])
+    to3 = np.dot(np.array(ax["target"]) - ax["centre"], pins[2] - pins[:2].mean(0))
+    assert math.dist(ax["target"], ax["centre"]) == pytest.approx(1.14, abs=1e-9) and to3 < 0
+
+
+def test_rv_courtyards_clear_mounting_holes(pcb_blocks):
+    """No RV10-RV25 courtyard overlaps a courtyard of the fixed mounting holes H1-H7 (RV24 vs H6 in particular)."""
+    text = (PROJ / PCB).read_text()
+    holes = blocks_by_ref(text, {f"H{i}" for i in range(1, 8)})
+    circles = []
+    for h, blk in holes.items():
+        hx, hy, _ = fp_at(blk)
+        for kind, cx, cy, r in crtyd(blk, "\t\t"):
+            circles.append((h, hx + cx, hy + cy, r))
+    assert any(h == "H6" for h, *_ in circles)
+    for ref in REFS:
+        at = fp_at(pcb_blocks[ref])
+        (kind, *rect), = crtyd(pcb_blocks[ref], "\t\t")
+        corners = to_board(at, [(rect[0], rect[1]), (rect[2], rect[3])])
+        x0, y0 = corners.min(0)
+        x1, y1 = corners.max(0)
+        for h, cx, cy, r in circles:
+            d = math.hypot(max(x0 - cx, 0, cx - x1), max(y0 - cy, 0, cy - y1))
+            assert d > r, (ref, h, d, r)
+
+
+def test_lug_lands_clear_resistor_pads(pcb_blocks):
+    """PTA3043 lug land 2.5 mm (0.4 mm ring on 1.7): >= 0.4 mm from the R184 / R185 / R190 pads (Task 5d fix 1)."""
+    text = (PROJ / PCB).read_text()
+    res = blocks_by_ref(text, {"R184", "R185", "R190"})
+    rpads = []
+    for r, blk in res.items():
+        at = fp_at(blk)
+        for n, x, y, *_ in pads(blk, "\t\t"):
+            assert '(size 1.6 1.6)' in blk
+            rpads.append(to_board(at, [(x, y)])[0])
+    for ref in PTA_RV:
+        blk = pcb_blocks[ref]
+        assert blk.count("(size 2.5 2.5)\n\t\t\t(drill 1.7)") == 4 and "(size 2.7 2.7)" not in blk, ref
+        at = fp_at(blk)
+        for n, x, y, _, mech in pads(blk, "\t\t"):
+            if mech:
+                q = to_board(at, [(x, y)])[0]
+                gap = min(np.linalg.norm(q - rp) for rp in rpads) - 1.25 - 0.8
+                assert gap >= 0.4, (ref, gap)
 
 
 def test_fields_schematic_and_pcb(pcb_blocks):
@@ -210,12 +345,12 @@ def test_fields_schematic_and_pcb(pcb_blocks):
 
 
 # ------------------------------------------------------------------------------- nothing else changed
-needs_before = pytest.mark.skipif(not (BEFORE / PCB).exists(), reason=f"needs {BEFORE}")
+needs_base = pytest.mark.skipif(base(PCB) is None, reason=f"needs git and commit {BASE_REV}")
 
 
-@needs_before
+@needs_base
 def test_pcb_identical_outside_rv_blocks(pcb_blocks):
-    old, new = (BEFORE / PCB).read_text(), (PROJ / PCB).read_text()
+    old, new = base(PCB), (PROJ / PCB).read_text()
     ob = blocks_by_ref(old, set(REFS))
     for ref in REFS:
         assert old.count(ob[ref]) == 1 and new.count(pcb_blocks[ref]) == 1
@@ -223,9 +358,9 @@ def test_pcb_identical_outside_rv_blocks(pcb_blocks):
     assert old == new
 
 
-@needs_before
+@needs_base
 def test_pads_keep_their_nets(pcb_blocks):
-    ob = blocks_by_ref((BEFORE / PCB).read_text(), set(REFS))
+    ob = blocks_by_ref(base(PCB), set(REFS))
     for ref in REFS:
         before = {n: net for n, _, _, net, _ in pads(ob[ref], "\t\t") if n}
         after = pads(pcb_blocks[ref], "\t\t")
@@ -237,10 +372,10 @@ def test_pads_keep_their_nets(pcb_blocks):
         assert re.search(r'\n\t\t\(uuid "[^"]*"\)', ob[ref]).group(0) in pcb_blocks[ref], ref
 
 
-@needs_before
+@needs_base
 def test_schematic_changes_only_rv_fields():
-    old, new = sym_blocks((BEFORE / SCH).read_text()), sym_blocks((PROJ / SCH).read_text())
-    o_text, n_text = (BEFORE / SCH).read_text(), (PROJ / SCH).read_text()
+    o_text, n_text = base(SCH), (PROJ / SCH).read_text()
+    old, new = sym_blocks(o_text), sym_blocks(n_text)
     for ref in REFS:
         o_text, n_text = o_text.replace(old[ref], f"<{ref}>"), n_text.replace(new[ref], f"<{ref}>")
         blank = lambda t: re.sub(r'(\n\t\t\(property "(?:Footprint|Value|Description|Datasheet|MPN)" )"[^"]*"',  # noqa: E731
