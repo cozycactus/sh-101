@@ -40,13 +40,14 @@ def test_read_controls_finds_all_panel_parts():
     for c in found:
         assert c.parts is PARTS.get(c.mpn) or c.parts == PARTS[c.mpn]
         assert c.kind == c.parts["kind"]
-    # RV10: mid-travel point and axis as placed by apply_sliders30 (work/t5d-apply-report.json axis_centre)
+    # RV10: mid-travel point and axis as placed by apply_sliders30 (work/t5d-apply-report.json axis_centre), moved
+    # along its own axis to RV24's level by control-board Task 5h (y = 186.70199)
     rv10 = by["RV10"]
     assert rv10.kind == "slider"
-    assert math.dist(rv10.mid, (95.845, 185.08)) < 1e-3
+    assert math.dist(rv10.mid, (95.841348, 186.70199)) < 1e-3
     assert math.dist(rv10.axis_dir, (0.0, -1.0)) < 1e-6
-    # PTL30 (other centre_local) and the RV24 shift
-    assert math.dist(by["RV22"].mid, (497.122, 185.732)) < 1e-3
+    # PTL30 (other centre_local), also at RV24's level after Task 5h
+    assert math.dist(by["RV22"].mid, (497.122507, 186.70199)) < 1e-3
     # rotaries: shaft centre = footprint origin, no travel axis
     assert by["S3"].axis_dir is None and math.dist(by["S3"].mid, (182.220862, 185.184907)) < 1e-6
     # slide switches travel along the long body side (vertical on this board)

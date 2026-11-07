@@ -159,7 +159,9 @@ def test_panel_not_mirrored(tmp_path, outline, ctl, opens):
     r48 = (527.294, 185.562)
     want = (r48[0] - 1.14 * rv24.axis_dir[0], r48[1] - 1.14 * rv24.axis_dir[1])
     assert math.dist((opens["RV24"].cx, opens["RV24"].cy), want) < TOL
-    assert abs(opens["RV24"].cy - opens["RV25"].cy) > 1.0
+    # control-board Task 5h moved every slider to RV24's level, so RV24 and RV25 are now level (Task 8,
+    # test_slider_alignment.py); this test still checks that the openings follow the parts, not a mirrored panel
+    assert abs(opens["RV24"].cy - opens["RV25"].cy) <= TOL
     # and the written file keeps them there (no flip in the writer)
     pnl = check_panel.read_panel(_write(tmp_path, outline, ctl))
     circles = [h for h in pnl.holes]
