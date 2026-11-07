@@ -1,9 +1,12 @@
 """Task 5a candidate PCB against the working PCB before Task 5a: nothing changed but what 5a changes.
 
-Needs the working copies before/task5a/ and candidate/ (not in git); skipped without them.
+The candidate is the committed state after Tasks 5a + 5b (commit CAND_REV, read with git show), not the
+mutable candidate/ copy, which later tasks edit (Ruling R39).  Needs the working copy before/task5a/
+(not in git); skipped without it.
 """
 import pathlib
 import re
+import subprocess
 import sys
 
 import pytest
@@ -16,7 +19,8 @@ from splice import block_uuid, blocks_by_ref, remove_blocks  # noqa: E402
 from swboard_split import RIBBON, label_name  # noqa: E402
 
 OLD_PCB = ROOT / "before" / "task5a" / "sh-101_control_board.kicad_pcb"
-CAND_PCB = ROOT / "candidate" / "sh101-control" / "sh-101_control_board.kicad_pcb"
+CAND_REV = "d8ebea9"              # Task 5b commit: the board after Tasks 5a + 5b
+CAND_PCB = "sh101-control/sh-101_control_board.kicad_pcb"
 PROP = re.compile(r'\n\t\t\(property "[^"]*" "(?:[^"\\]|\\.)*"\n(?:\t\t\t[^\n]*\n)*?\t\t\)')
 Q5B = ("Q38", "Q40", "Q41")      # replaced by Task 5b (tools/apply_q_wide.py)
 UNITS = re.compile(r"\n\t\t\(units\n(?:\t\t\t[^\n]*\n)*?\t\t\)")
@@ -32,9 +36,14 @@ def ribbon_renames(old):
     return out
 
 
-@pytest.mark.skipif(not (OLD_PCB.exists() and CAND_PCB.exists()), reason="needs before/task5a/ and candidate/")
+def candidate_pcb():
+    return subprocess.run(["git", "show", f"{CAND_REV}:{CAND_PCB}"], cwd=ROOT, check=True,
+                          capture_output=True, text=True).stdout
+
+
+@pytest.mark.skipif(not OLD_PCB.exists(), reason="needs before/task5a/")
 def test_candidate_changes_only_what_task5a_changes():
-    old, new = OLD_PCB.read_text(), CAND_PCB.read_text()
+    old, new = OLD_PCB.read_text(), candidate_pcb()
     y = outline_rect(new)[5]
     old, _ = cut(old, y)                                      # 1. cut: parts, copper below, outline
     for a, b in ribbon_renames(OLD_PCB.read_text()).items():  # 2. ribbon nets renamed
