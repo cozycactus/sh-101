@@ -1,0 +1,27 @@
+{
+  "note": "Candidate BOM changes for controls whose top is below the panel face (or whose shaft is too short for a knob). Keyed by the MPN on the board. top = new top above the PCB seat (mm); above_face = fixed height above the panel face (front-mount light pipe). Stock read on the product page in the browser, 2026-11-07. NOT approved - the user decides (Task 2 stop).",
+  "fixes": {
+    "L203011MS02Q": [
+      {"mpn": "L203031MS02Q", "maker": "C&K", "what": "same L series DP3T MS PC thru-hole switch with actuator 03 = .375 in (9.53 mm), the tallest actuator of the series (catalogue p.I-19/I-20: 01 .200, 02 .335, 03 .375, 05 .312, 11 .100); same housing, pinout and footprint", "top": 18.62, "top_basis": "9.09 housing face above the PCB seat (p.I-21 .358) + 9.53 (DigiKey 'Actuator Length 9.53mm')", "same_footprint": true,
+       "distributor": "Mouser", "distributor_pn": "611-L203031MS02Q", "url": "https://www.mouser.com/ProductDetail/CK/L203031MS02Q", "stock": 699, "price_1": "USD 5.60", "date": "2026-11-07",
+       "other_distributors": "DigiKey L203031MS02Q-ND: not stocked (15 weeks, MOQ 1000)"}
+    ],
+    "L102011MS02Q": [
+      {"mpn": "L102021MS02Q", "maker": "C&K", "what": "same L series SPDT MS switch with actuator 02 = .335 in (8.51 mm): the tallest L102 actuator in stock; same housing, pinout and footprint", "top": 17.60, "top_basis": "9.09 + 8.51 (DigiKey 'Actuator Length 8.51mm')", "same_footprint": true,
+       "distributor": "DigiKey", "distributor_pn": "L102021MS02Q-ND", "url": "https://www.digikey.com/en/products/detail/c-k/L102021MS02Q/3753567", "stock": 1157, "price_1": "USD 4.16", "date": "2026-11-07",
+       "other_distributors": "L102031MS02Q (03, 9.53 mm) is not stocked: DigiKey 15 weeks MOQ 1000, Mouser non-stocked MOQ 1000, LCSC C2817095 0 in stock"},
+      {"mpn": "L202031MS02Q", "maker": "C&K", "what": "L series DPDT 2-position MS switch, same .425 x .752 housing, actuator 03 (9.53 mm); 6 terminals (2 columns) - the S6 footprint needs the second terminal column (3 unconnected holes): footprint change on the control board", "top": 18.62, "top_basis": "9.09 + 9.53", "same_footprint": false,
+       "distributor": "Mouser", "distributor_pn": "611-L202031MS02Q", "url": "https://www.mouser.com/ProductDetail/CK/L202031MS02Q", "stock": 33, "price_1": "USD 7.09", "date": "2026-11-07"}
+    ],
+    "WP113IDT": [
+      {"mpn": "PLP2-350", "maker": "Bivar", "what": "rigid clear polycarbonate light pipe, front press-fit panel mount: rod 2.8 mm, dome 3.3 mm standing 0.8 mm proud of the panel face, body X = 8.9 mm below the face, panel 0.047-0.093 in (1.19-2.36 mm, our 2.0 fits), panel hole 0.115 +0.003/-0.002 in (2.92 mm). Sits over the 5 x 2 mm lens; the LED stays on the board", "above_face": 0.8, "length_below_face": 8.9, "panel_hole_d": 2.92, "same_footprint": true,
+       "distributor": "Mouser", "distributor_pn": "749-PLP2-350", "url": "https://www.mouser.com/ProductDetail/Bivar/PLP2-350", "stock": 44871, "price_1": "USD 0.70", "date": "2026-11-07",
+       "datasheet": "Bivar PLP2-XXX rev Y (bivar.com/parts_content/Datasheets/PLP2-XXX.pdf)"}
+    ],
+    "PTV09A-4020F-B104": [
+      {"mpn": "PTV09A-4025F-B104", "maker": "Bourns", "what": "same PTV09A-4 rear-mount bushingless pot, 100k linear, F (flatted) shaft L = 25 mm instead of 20; same footprint (already the BOM alternative in mechanical/roland-copper/bom.md)", "top": 25.0, "top_basis": "L = 25 +-0.5 from the seating plane (PTV09 datasheet p.2; Bourns STEP PTV09A-4225F tip 25.5)", "same_footprint": true,
+       "distributor": "DigiKey", "distributor_pn": "PTV09A-4025F-B104-ND", "url": "https://www.digikey.com/en/products/detail/bourns-inc/PTV09A-4025F-B104/3820577", "stock": 1700, "price_1": "USD 1.18", "date": "2026-11-07",
+       "other_distributors": "PTV09A-4030F-B104 (30 mm) not listed at DigiKey"}
+    ]
+  }
+}

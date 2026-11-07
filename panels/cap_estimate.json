@@ -1,0 +1,8 @@
+{
+  "insert_depth": 7.0,
+  "knob_depth": 8.0,
+  "status": "ESTIMATE (Task 2) - replaced by panels/knobs.json once Task 3 picks the caps and knobs",
+  "insert_depth_basis": "Slider cap on the Bourns PTA DP metal lever (4.0 wide x 0.9 thick; the 4.0 mm-wide blade is H = 10 mm long on the L = 15 lever, PTA datasheet p.1). Typical friction-fit caps for 4 mm flat metal levers grip about 6-8 mm of the blade; 7.0 mm assumed for both PTA and PTL30 (PTL30 lever 6.0 x 2.05). Not taken from a cap datasheet.",
+  "knob_depth_basis": "Minimum shaft above the panel face for a typical knob on a 6 mm shaft (set-screw or D-bore knobs need about 8-12 mm); 8.0 mm assumed. Advisory only (knob_short decisions).",
+  "date": "2026-11-07"
+}

@@ -1,0 +1,458 @@
+[
+ {
+  "id": "SO1",
+  "x": 60.1,
+  "y": 140.6,
+  "d": 3.2,
+  "why": "left end, top row (panel support spread over the 523 mm board); clear of courtyards (nearest RV10 37.85 mm from the hole centre), H H7 hole-to-hole edge 25.14 mm, J J1 75.04 mm, opening RV9 40.38 mm",
+  "copper_clearance": 15.783,
+  "copper_clearance_B": 15.783,
+  "copper_clearance_F": 37.157,
+  "needs_copper_fitting": false,
+  "body_head_over_copper": false,
+  "nearest_courtyards": [
+   [
+    "RV10",
+    37.85
+   ],
+   [
+    "RV9",
+    38.96
+   ],
+   [
+    "D36",
+    45.1
+   ]
+  ],
+  "nearest_H_edge_to_edge": [
+   [
+    "H7",
+    25.14
+   ],
+   [
+    "H4",
+    100.64
+   ]
+  ],
+  "nearest_J_courtyard": [
+   [
+    "J1",
+    75.04
+   ],
+   [
+    "J8",
+    132.55
+   ]
+  ],
+  "nearest_opening": [
+   [
+    "RV9",
+    40.38
+   ],
+   [
+    "RV10",
+    42.59
+   ]
+  ],
+  "synth_facing_parts_near_head": []
+ },
+ {
+  "id": "SO2",
+  "x": 61.1,
+  "y": 226.1,
+  "d": 3.2,
+  "why": "left end, bottom row (panel support spread over the 523 mm board); clear of courtyards (nearest D37 3.61 mm from the hole centre), H H7 hole-to-hole edge 56.90 mm, J J1 21.80 mm, opening D37 1.76 mm",
+  "copper_clearance": 2.657,
+  "copper_clearance_B": 2.657,
+  "copper_clearance_F": 2.667,
+  "needs_copper_fitting": false,
+  "body_head_over_copper": false,
+  "nearest_courtyards": [
+   [
+    "D37",
+    3.61
+   ],
+   [
+    "R198",
+    22.98
+   ],
+   [
+    "J1",
+    23.4
+   ]
+  ],
+  "nearest_H_edge_to_edge": [
+   [
+    "H7",
+    56.9
+   ],
+   [
+    "H2",
+    85.87
+   ]
+  ],
+  "nearest_J_courtyard": [
+   [
+    "J1",
+    21.8
+   ],
+   [
+    "J8",
+    113.24
+   ]
+  ],
+  "nearest_opening": [
+   [
+    "D37",
+    1.76
+   ],
+   [
+    "RV9",
+    35.98
+   ]
+  ],
+  "synth_facing_parts_near_head": []
+ },
+ {
+  "id": "SO3",
+  "x": 222.6,
+  "y": 140.6,
+  "d": 3.2,
+  "why": "35 % of the width, top row (panel support spread over the 523 mm board); clear of courtyards (nearest R176 16.58 mm from the hole centre), H H4 hole-to-hole edge 55.85 mm, J J11 71.30 mm, opening RV12 28.28 mm",
+  "copper_clearance": 10.821,
+  "copper_clearance_B": 10.821,
+  "copper_clearance_F": 15.165,
+  "needs_copper_fitting": false,
+  "body_head_over_copper": false,
+  "nearest_courtyards": [
+   [
+    "R176",
+    16.58
+   ],
+   [
+    "RV12",
+    23.51
+   ],
+   [
+    "SW4",
+    32.35
+   ]
+  ],
+  "nearest_H_edge_to_edge": [
+   [
+    "H4",
+    55.85
+   ],
+   [
+    "H2",
+    99.9
+   ]
+  ],
+  "nearest_J_courtyard": [
+   [
+    "J11",
+    71.3
+   ],
+   [
+    "J8",
+    72.06
+   ]
+  ],
+  "nearest_opening": [
+   [
+    "RV12",
+    28.28
+   ],
+   [
+    "SW4",
+    36.39
+   ]
+  ],
+  "synth_facing_parts_near_head": []
+ },
+ {
+  "id": "SO4",
+  "x": 237.1,
+  "y": 226.6,
+  "d": 3.2,
+  "why": "35 % of the width, bottom row (panel support spread over the 523 mm board); clear of courtyards (nearest J20 6.02 mm from the hole centre), H H3 hole-to-hole edge 60.64 mm, J J20 4.42 mm, opening RV13 28.44 mm",
+  "copper_clearance": 7.852,
+  "copper_clearance_B": 7.852,
+  "copper_clearance_F": 8.944,
+  "needs_copper_fitting": false,
+  "body_head_over_copper": false,
+  "nearest_courtyards": [
+   [
+    "J20",
+    6.02
+   ],
+   [
+    "J7",
+    9.89
+   ],
+   [
+    "J11",
+    16.13
+   ]
+  ],
+  "nearest_H_edge_to_edge": [
+   [
+    "H3",
+    60.64
+   ],
+   [
+    "H2",
+    85.75
+   ]
+  ],
+  "nearest_J_courtyard": [
+   [
+    "J20",
+    4.42
+   ],
+   [
+    "J7",
+    8.29
+   ]
+  ],
+  "nearest_opening": [
+   [
+    "RV13",
+    28.44
+   ],
+   [
+    "SW4",
+    33.55
+   ]
+  ],
+  "synth_facing_parts_near_head": []
+ },
+ {
+  "id": "SO5",
+  "x": 379.1,
+  "y": 140.6,
+  "d": 3.2,
+  "why": "65 % of the width, top row (panel support spread over the 523 mm board); clear of courtyards (nearest R190 17.27 mm from the hole centre), H H5 hole-to-hole edge 6.06 mm, J J4 79.41 mm, opening RV18 26.84 mm",
+  "copper_clearance": 8.635,
+  "copper_clearance_B": 8.635,
+  "copper_clearance_F": 16.043,
+  "needs_copper_fitting": false,
+  "body_head_over_copper": false,
+  "nearest_courtyards": [
+   [
+    "R190",
+    17.27
+   ],
+   [
+    "RV18",
+    22.5
+   ],
+   [
+    "RV19",
+    23.85
+   ]
+  ],
+  "nearest_H_edge_to_edge": [
+   [
+    "H5",
+    6.06
+   ],
+   [
+    "H1",
+    99.69
+   ]
+  ],
+  "nearest_J_courtyard": [
+   [
+    "J4",
+    79.41
+   ],
+   [
+    "J5",
+    80.27
+   ]
+  ],
+  "nearest_opening": [
+   [
+    "RV18",
+    26.84
+   ],
+   [
+    "RV19",
+    28.65
+   ]
+  ],
+  "synth_facing_parts_near_head": []
+ },
+ {
+  "id": "SO6",
+  "x": 379.1,
+  "y": 226.6,
+  "d": 3.2,
+  "why": "65 % of the width, bottom row (panel support spread over the 523 mm board); clear of courtyards (nearest R185 17.80 mm from the hole centre), H H1 hole-to-hole edge 71.86 mm, J J4 35.35 mm, opening RV18 22.94 mm",
+  "copper_clearance": 6.821,
+  "copper_clearance_B": 6.821,
+  "copper_clearance_F": 16.885,
+  "needs_copper_fitting": false,
+  "body_head_over_copper": false,
+  "nearest_courtyards": [
+   [
+    "R185",
+    17.8
+   ],
+   [
+    "RV18",
+    18.5
+   ],
+   [
+    "R184",
+    19.96
+   ]
+  ],
+  "nearest_H_edge_to_edge": [
+   [
+    "H1",
+    71.86
+   ],
+   [
+    "H5",
+    74.5
+   ]
+  ],
+  "nearest_J_courtyard": [
+   [
+    "J4",
+    35.35
+   ],
+   [
+    "J5",
+    38.64
+   ]
+  ],
+  "nearest_opening": [
+   [
+    "RV18",
+    22.94
+   ],
+   [
+    "RV19",
+    25.23
+   ]
+  ],
+  "synth_facing_parts_near_head": []
+ },
+ {
+  "id": "SO7",
+  "x": 541.6,
+  "y": 140.6,
+  "d": 3.2,
+  "why": "right end, top row (panel support spread over the 523 mm board); clear of courtyards (nearest RV25 22.19 mm from the hole centre), H H6 hole-to-hole edge 18.81 mm, J J6 71.49 mm, opening RV25 24.84 mm",
+  "copper_clearance": 10.442,
+  "copper_clearance_B": 10.442,
+  "copper_clearance_F": 21.934,
+  "needs_copper_fitting": false,
+  "body_head_over_copper": false,
+  "nearest_courtyards": [
+   [
+    "RV25",
+    22.19
+   ],
+   [
+    "RV24",
+    25.23
+   ],
+   [
+    "RV23",
+    33.24
+   ]
+  ],
+  "nearest_H_edge_to_edge": [
+   [
+    "H6",
+    18.81
+   ],
+   [
+    "H1",
+    111.0
+   ]
+  ],
+  "nearest_J_courtyard": [
+   [
+    "J6",
+    71.49
+   ],
+   [
+    "J5",
+    121.43
+   ]
+  ],
+  "nearest_opening": [
+   [
+    "RV25",
+    24.84
+   ],
+   [
+    "RV24",
+    30.05
+   ]
+  ],
+  "synth_facing_parts_near_head": []
+ },
+ {
+  "id": "SO8",
+  "x": 541.6,
+  "y": 226.6,
+  "d": 3.2,
+  "why": "right end, bottom row (panel support spread over the 523 mm board); clear of courtyards (nearest J6 15.56 mm from the hole centre), H H6 hole-to-hole edge 63.57 mm, J J6 13.96 mm, opening RV25 20.96 mm",
+  "copper_clearance": 6.615,
+  "copper_clearance_B": 6.615,
+  "copper_clearance_F": 15.226,
+  "needs_copper_fitting": false,
+  "body_head_over_copper": false,
+  "nearest_courtyards": [
+   [
+    "J6",
+    15.56
+   ],
+   [
+    "RV25",
+    18.31
+   ],
+   [
+    "RV24",
+    19.63
+   ]
+  ],
+  "nearest_H_edge_to_edge": [
+   [
+    "H6",
+    63.57
+   ],
+   [
+    "H1",
+    86.73
+   ]
+  ],
+  "nearest_J_courtyard": [
+   [
+    "J6",
+    13.96
+   ],
+   [
+    "J5",
+    98.67
+   ]
+  ],
+  "nearest_opening": [
+   [
+    "RV25",
+    20.96
+   ],
+   [
+    "RV24",
+    24.58
+   ]
+  ],
+  "synth_facing_parts_near_head": []
+ }
+]
