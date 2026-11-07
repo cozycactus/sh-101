@@ -1,0 +1,21 @@
+{
+  "note": "Planned control-board BOM for the 3U panel (USER decision 2026-11-07, Ruling P5): the MPN each reference will carry once the control-board tasks (5f, 5g) land. panels/tools/stack.py and panels/tools/clearance.py use these instead of the MPN fields on the working board, so the panel stack can be computed now. Remove an entry once the board carries the same MPN.",
+  "mpn": {
+    "S2": "56DP30-01-2-AJN",
+    "S3": "56DP30-01-2-AJN",
+    "SW4": "L203031MS02Q",
+    "SW5": "L203031MS02Q",
+    "S7": "L203031MS02Q",
+    "S6": "L102021MS02Q",
+    "RV9": "PTV09A-4025F-B104"
+  },
+  "light_pipe": {
+    "D36": "PLP2-125",
+    "D37": "PLP2-125"
+  },
+  "component": {
+    "C63": "CAP-ELEC-D5x7",
+    "C64": "CAP-ELEC-D5x7"
+  },
+  "standoff": "970100321"
+}

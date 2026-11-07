@@ -1,0 +1,757 @@
+{
+ "generated_by": "panels/tools/clearance.py",
+ "pcb": "sh101-control/sh-101_control_board.kicad_pcb",
+ "bom_plan": "panels/bom_plan.json",
+ "underside": 10.0,
+ "min_clearance": 0.5,
+ "collisions": [],
+ "parts": [
+  {
+   "ref": "S2",
+   "fpid": "SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap",
+   "status": "passes_panel",
+   "mpn": "56DP30-01-2-AJN",
+   "top": 9.58,
+   "source": "parts.json 56DP30-01-2-AJN mount_face",
+   "why": "panel-mounted: mounting face 0.42 below the underside (lockwasher), bushing and shaft pass the 6.45 panel hole",
+   "clearance": 0.42
+  },
+  {
+   "ref": "S3",
+   "fpid": "SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap",
+   "status": "passes_panel",
+   "mpn": "56DP30-01-2-AJN",
+   "top": 9.58,
+   "source": "parts.json 56DP30-01-2-AJN mount_face",
+   "why": "panel-mounted: mounting face 0.42 below the underside (lockwasher), bushing and shaft pass the 6.45 panel hole",
+   "clearance": 0.42
+  },
+  {
+   "ref": "S6",
+   "fpid": "SW_Slide_CK_L102011MS02Q_SPDT",
+   "status": "checked",
+   "mpn": "L102021MS02Q",
+   "top": 9.09,
+   "source": "parts.json L102021MS02Q body_top",
+   "why": "housing; the actuator passes the panel slot",
+   "clearance": 0.91
+  },
+  {
+   "ref": "S7",
+   "fpid": "SW_Slide_CK_L203011MS02Q_DP3T_EG2301B-pinmap",
+   "status": "checked",
+   "mpn": "L203031MS02Q",
+   "top": 9.09,
+   "source": "parts.json L203031MS02Q body_top",
+   "why": "housing; the actuator passes the panel slot",
+   "clearance": 0.91
+  },
+  {
+   "ref": "SW4",
+   "fpid": "SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T",
+   "status": "checked",
+   "mpn": "L203031MS02Q",
+   "top": 9.09,
+   "source": "parts.json L203031MS02Q body_top",
+   "why": "housing; the actuator passes the panel slot",
+   "clearance": 0.91
+  },
+  {
+   "ref": "SW5",
+   "fpid": "SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T",
+   "status": "checked",
+   "mpn": "L203031MS02Q",
+   "top": 9.09,
+   "source": "parts.json L203031MS02Q body_top",
+   "why": "housing; the actuator passes the panel slot",
+   "clearance": 0.91
+  },
+  {
+   "ref": "C63",
+   "fpid": "CP_Radial_D5.0mm_P2.00mm",
+   "status": "checked",
+   "mpn": "CAP-ELEC-D5x7",
+   "top": 8.0,
+   "source": "bom_plan: CAP-ELEC-D5x7 h_max (parts.json)",
+   "why": "planned replacement (Ruling P5) of the bom.md 5 x 11 mm part (about 11-11.5 above the board: it would hit the panel); note the footprint's generic 3D model (CP_Radial_D5.0mm_P2.00mm.step) is only 5.00 tall, so model heights alone would have missed this",
+   "clearance": 2.0
+  },
+  {
+   "ref": "C64",
+   "fpid": "CP_Radial_D5.0mm_P2.00mm",
+   "status": "checked",
+   "mpn": "CAP-ELEC-D5x7",
+   "top": 8.0,
+   "source": "bom_plan: CAP-ELEC-D5x7 h_max (parts.json)",
+   "why": "planned replacement (Ruling P5) of the bom.md 5 x 11 mm part (about 11-11.5 above the board: it would hit the panel); note the footprint's generic 3D model (CP_Radial_D5.0mm_P2.00mm.step) is only 5.00 tall, so model heights alone would have missed this",
+   "clearance": 2.0
+  },
+  {
+   "ref": "D36",
+   "fpid": "LED_Rectangular_W5.0mm_H2.0mm",
+   "status": "checked",
+   "mpn": "WP113IDT",
+   "top": 8.0,
+   "source": "parts.json WP113IDT top_max",
+   "why": "lens under the PLP2-125 light pipe",
+   "clearance": 2.0
+  },
+  {
+   "ref": "D37",
+   "fpid": "LED_Rectangular_W5.0mm_H2.0mm",
+   "status": "checked",
+   "mpn": "WP113IDT",
+   "top": 8.0,
+   "source": "parts.json WP113IDT top_max",
+   "why": "lens under the PLP2-125 light pipe",
+   "clearance": 2.0
+  },
+  {
+   "ref": "RV9",
+   "fpid": "Potentiometer_Bourns_PTV09A-4_Single_RearMount",
+   "status": "checked",
+   "mpn": "PTV09A-4025F-B104",
+   "top": 8.0,
+   "source": "parts.json PTV09A-4025F-B104 body_top",
+   "why": "housing and collar; the shaft passes the panel hole",
+   "clearance": 2.0
+  },
+  {
+   "ref": "Q38",
+   "fpid": "TO-92_Inline_Wide",
+   "status": "checked",
+   "top": 7.3,
+   "source": "3D model: TO-92_Inline_Wide.step",
+   "why": "KiCad model seats the body low; a TO-92 standing on its formed leads must keep its top <= 9.5 (assembly note)",
+   "clearance": 2.7
+  },
+  {
+   "ref": "Q39",
+   "fpid": "TO-92_Inline_Wide",
+   "status": "checked",
+   "top": 7.3,
+   "source": "3D model: TO-92_Inline_Wide.step",
+   "why": "KiCad model seats the body low; a TO-92 standing on its formed leads must keep its top <= 9.5 (assembly note)",
+   "clearance": 2.7
+  },
+  {
+   "ref": "Q40",
+   "fpid": "TO-92_Inline_Wide",
+   "status": "checked",
+   "top": 7.3,
+   "source": "3D model: TO-92_Inline_Wide.step",
+   "why": "KiCad model seats the body low; a TO-92 standing on its formed leads must keep its top <= 9.5 (assembly note)",
+   "clearance": 2.7
+  },
+  {
+   "ref": "Q41",
+   "fpid": "TO-92_Inline_Wide",
+   "status": "checked",
+   "top": 7.3,
+   "source": "3D model: TO-92_Inline_Wide.step",
+   "why": "KiCad model seats the body low; a TO-92 standing on its formed leads must keep its top <= 9.5 (assembly note)",
+   "clearance": 2.7
+  },
+  {
+   "ref": "Q42",
+   "fpid": "TO-92_Inline_Wide",
+   "status": "checked",
+   "top": 7.3,
+   "source": "3D model: TO-92_Inline_Wide.step",
+   "why": "KiCad model seats the body low; a TO-92 standing on its formed leads must keep its top <= 9.5 (assembly note)",
+   "clearance": 2.7
+  },
+  {
+   "ref": "C61",
+   "fpid": "C_Radial_D6.3mm_H7.0mm_P2.50mm",
+   "status": "checked",
+   "top": 7.0,
+   "source": "3D model: C_Radial_D6.3mm_H7.0mm_P2.50mm.step",
+   "why": "",
+   "clearance": 3.0
+  },
+  {
+   "ref": "RV22",
+   "fpid": "Potentiometer_Bourns_PTL30_Single_Slide_LED",
+   "status": "checked",
+   "mpn": "PTL30-15O0-105A2",
+   "top": 7.0,
+   "source": "parts.json PTL30-15O0-105A2 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.0
+  },
+  {
+   "ref": "RV23",
+   "fpid": "Potentiometer_Bourns_PTL30_Single_Slide_LED",
+   "status": "checked",
+   "mpn": "PTL30-15O0-105A2",
+   "top": 7.0,
+   "source": "parts.json PTL30-15O0-105A2 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.0
+  },
+  {
+   "ref": "RV25",
+   "fpid": "Potentiometer_Bourns_PTL30_Single_Slide_LED",
+   "status": "checked",
+   "mpn": "PTL30-15O0-105A2",
+   "top": 7.0,
+   "source": "parts.json PTL30-15O0-105A2 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.0
+  },
+  {
+   "ref": "RV10",
+   "fpid": "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5",
+   "status": "checked",
+   "mpn": "PTA3043-2015DPA104",
+   "top": 6.5,
+   "source": "parts.json PTA3043-2015DPA104 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.5
+  },
+  {
+   "ref": "RV11",
+   "fpid": "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5",
+   "status": "checked",
+   "mpn": "PTA3043-2015DPA104",
+   "top": 6.5,
+   "source": "parts.json PTA3043-2015DPA104 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.5
+  },
+  {
+   "ref": "RV12",
+   "fpid": "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5",
+   "status": "checked",
+   "mpn": "PTA3043-2015DPB104",
+   "top": 6.5,
+   "source": "parts.json PTA3043-2015DPB104 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.5
+  },
+  {
+   "ref": "RV13",
+   "fpid": "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5",
+   "status": "checked",
+   "mpn": "PTA3043-2015DPB104",
+   "top": 6.5,
+   "source": "parts.json PTA3043-2015DPB104 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.5
+  },
+  {
+   "ref": "RV14",
+   "fpid": "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5",
+   "status": "checked",
+   "mpn": "PTA3043-2015DPB104",
+   "top": 6.5,
+   "source": "parts.json PTA3043-2015DPB104 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.5
+  },
+  {
+   "ref": "RV15",
+   "fpid": "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5",
+   "status": "checked",
+   "mpn": "PTA3043-2015DPB104",
+   "top": 6.5,
+   "source": "parts.json PTA3043-2015DPB104 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.5
+  },
+  {
+   "ref": "RV16",
+   "fpid": "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5",
+   "status": "checked",
+   "mpn": "PTA3043-2015DPB104",
+   "top": 6.5,
+   "source": "parts.json PTA3043-2015DPB104 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.5
+  },
+  {
+   "ref": "RV17",
+   "fpid": "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5",
+   "status": "checked",
+   "mpn": "PTA3043-2015DPB104",
+   "top": 6.5,
+   "source": "parts.json PTA3043-2015DPB104 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.5
+  },
+  {
+   "ref": "RV18",
+   "fpid": "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5",
+   "status": "checked",
+   "mpn": "PTA3043-2015DPB104",
+   "top": 6.5,
+   "source": "parts.json PTA3043-2015DPB104 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.5
+  },
+  {
+   "ref": "RV19",
+   "fpid": "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5",
+   "status": "checked",
+   "mpn": "PTA3043-2015DPB104",
+   "top": 6.5,
+   "source": "parts.json PTA3043-2015DPB104 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.5
+  },
+  {
+   "ref": "RV20",
+   "fpid": "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5",
+   "status": "checked",
+   "mpn": "PTA3043-2015DPA104",
+   "top": 6.5,
+   "source": "parts.json PTA3043-2015DPA104 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.5
+  },
+  {
+   "ref": "RV21",
+   "fpid": "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5",
+   "status": "checked",
+   "mpn": "PTA3043-2015DPB104",
+   "top": 6.5,
+   "source": "parts.json PTA3043-2015DPB104 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.5
+  },
+  {
+   "ref": "RV24",
+   "fpid": "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5",
+   "status": "checked",
+   "mpn": "PTA3043-2015DPB104",
+   "top": 6.5,
+   "source": "parts.json PTA3043-2015DPB104 body_top",
+   "why": "housing; the lever passes the panel slot",
+   "clearance": 3.5
+  },
+  {
+   "ref": "C60",
+   "fpid": "C_Disc_D4.3mm_W1.9mm_P5.00mm",
+   "status": "checked",
+   "top": 4.4,
+   "source": "3D model: C_Disc_D4.3mm_W1.9mm_P5.00mm.step",
+   "why": "",
+   "clearance": 5.6
+  },
+  {
+   "ref": "C162",
+   "fpid": "C_Disc_D3.8mm_W2.6mm_P2.50mm",
+   "status": "checked",
+   "top": 3.9,
+   "source": "3D model: C_Disc_D3.8mm_W2.6mm_P2.50mm.step",
+   "why": "",
+   "clearance": 6.1
+  },
+  {
+   "ref": "U17",
+   "fpid": "DIP-14_W7.62mm",
+   "status": "checked",
+   "top": 3.68,
+   "source": "3D model: DIP-14_W7.62mm.step",
+   "why": "",
+   "clearance": 6.32
+  },
+  {
+   "ref": "U18",
+   "fpid": "DIP-8_W7.62mm",
+   "status": "checked",
+   "top": 3.68,
+   "source": "3D model: DIP-8_W7.62mm.step",
+   "why": "",
+   "clearance": 6.32
+  },
+  {
+   "ref": "D35",
+   "fpid": "D_DO-35_SOD27_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.51,
+   "source": "3D model: D_DO-35_SOD27_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.49
+  },
+  {
+   "ref": "D38",
+   "fpid": "D_DO-35_SOD27_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.51,
+   "source": "3D model: D_DO-35_SOD27_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.49
+  },
+  {
+   "ref": "D39",
+   "fpid": "D_DO-35_SOD27_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.51,
+   "source": "3D model: D_DO-35_SOD27_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.49
+  },
+  {
+   "ref": "R13",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R14",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R167",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R168",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R169",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R170",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R171",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R172",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R173",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R174",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R175",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R176",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R177",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R178",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R179",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R180",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R181",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R182",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R183",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R184",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R185",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R186",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R187",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R188",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R189",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R190",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R191",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R192",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R193",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R195",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R196",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R197",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "R198",
+   "fpid": "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "status": "checked",
+   "top": 2.5,
+   "source": "3D model: R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal.step",
+   "why": "",
+   "clearance": 7.5
+  },
+  {
+   "ref": "H1",
+   "fpid": "MountingHole_3.2mm_M3",
+   "status": "checked",
+   "top": 2.4,
+   "source": "assumed M3 pan-head screw head, ISO 7045 k = 2.4",
+   "why": "H1-H7 fasten the synth board below; nothing else stands on the top side",
+   "clearance": 7.6
+  },
+  {
+   "ref": "H2",
+   "fpid": "MountingHole_3.2mm_M3",
+   "status": "checked",
+   "top": 2.4,
+   "source": "assumed M3 pan-head screw head, ISO 7045 k = 2.4",
+   "why": "H1-H7 fasten the synth board below; nothing else stands on the top side",
+   "clearance": 7.6
+  },
+  {
+   "ref": "H3",
+   "fpid": "MountingHole_3.2mm_M3",
+   "status": "checked",
+   "top": 2.4,
+   "source": "assumed M3 pan-head screw head, ISO 7045 k = 2.4",
+   "why": "H1-H7 fasten the synth board below; nothing else stands on the top side",
+   "clearance": 7.6
+  },
+  {
+   "ref": "H4",
+   "fpid": "MountingHole_3.2mm_M3",
+   "status": "checked",
+   "top": 2.4,
+   "source": "assumed M3 pan-head screw head, ISO 7045 k = 2.4",
+   "why": "H1-H7 fasten the synth board below; nothing else stands on the top side",
+   "clearance": 7.6
+  },
+  {
+   "ref": "H5",
+   "fpid": "MountingHole_3.2mm_M3",
+   "status": "checked",
+   "top": 2.4,
+   "source": "assumed M3 pan-head screw head, ISO 7045 k = 2.4",
+   "why": "H1-H7 fasten the synth board below; nothing else stands on the top side",
+   "clearance": 7.6
+  },
+  {
+   "ref": "H6",
+   "fpid": "MountingHole_3.2mm_M3",
+   "status": "checked",
+   "top": 2.4,
+   "source": "assumed M3 pan-head screw head, ISO 7045 k = 2.4",
+   "why": "H1-H7 fasten the synth board below; nothing else stands on the top side",
+   "clearance": 7.6
+  },
+  {
+   "ref": "H7",
+   "fpid": "MountingHole_3.2mm_M3",
+   "status": "checked",
+   "top": 2.4,
+   "source": "assumed M3 pan-head screw head, ISO 7045 k = 2.4",
+   "why": "H1-H7 fasten the synth board below; nothing else stands on the top side",
+   "clearance": 7.6
+  }
+ ]
+}

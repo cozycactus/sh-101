@@ -11,6 +11,11 @@ compute(controls, cap) -> Stack
     cap: {"insert_depth": mm} for every slider, or the Task 3 knobs.json layout ({"slider_cap": {...},
     "slider_cap_ptl": {...} | None, "knob_rotary"/"knob_tune": {...}}), optional "knob_depth" (shaft needed by a
     rotary knob, advisory "knob_short" decision).
+    LEDs with a light pipe (Control.pipe, panels/bom_plan.json): protrusion = the pipe dome above the face; the pipe's
+    lower end must stay above the LED (top_max) -> else a "pipe_hits_led" decision.
+    knobs.json "knob_rotary" (rotary) / "knob_tune" (pot_rotary): knob_seat[ref] = height of the knob underside above the
+    face, within the range where the knob clears the nut / bushing (counterbore), the shaft tip stays inside the bore,
+    the set screw lands on the shaft flat and >= KNOB_ENGAGE of shaft is held; an empty range -> "knob_fit" decision.
 
 place_standoffs(...) -> [{"id", "x", "y", "d": 3.2, "why", ...}]: 6-8 places, see RULES below.
 
@@ -45,9 +50,12 @@ STANDOFF_STOCK = {10: 25860, 11: 23444, 12: 1119, 13: 9621, 14: 1293, 15: 8607, 
 
 
 def standoff_mpn(h):
-    return f"9701{int(round(h)):02d}0321"
+    """Wurth WA-SSTII M3 female-female steel standoff: 970 + length (2 digits) + 0321, e.g. 970100321 = 10 mm."""
+    return f"970{int(round(h)):02d}0321"
 
 
+KNOB_GAP = 0.5          # knob underside above the panel face / above the nut
+KNOB_ENGAGE = 5.0       # shaft length held in the knob bore above its counterbore
 TOP_KEY = {"slider": "lever_top", "slide_switch": "act_top", "pot_rotary": "shaft_top", "rotary": "shaft_top",
            "led": "top"}
 EPS = 1e-9
@@ -66,6 +74,8 @@ class Stack:
     cap: dict = field(default_factory=dict)
     bushing_above_face: dict = field(default_factory=dict)
     insert_window: dict = field(default_factory=dict)
+    knob_seat: dict = field(default_factory=dict)
+    pipe: dict = field(default_factory=dict)
 
 
 def _cap_entry(c, cap):
@@ -115,15 +125,35 @@ def compute(controls, cap, series=STANDOFF_SERIES, fixes=None):
         h = min(cands, key=lambda s: (_violation(_gaps(sliders, cap, s + PANEL_T)), s))
     face = h + PANEL_T
     gaps = {r: round(g, 3) for r, g in _gaps(sliders, cap, face).items()}
-    prot = {c.ref: round(top(c) - face, 3) for c in controls}
+    prot = {c.ref: round((c.pipe["above_face"] if c.pipe else top(c) - face), 3) for c in controls}
+    pipes = {}
+    for c in controls:
+        if c.pipe:
+            low = face - c.pipe["length_below_face"]
+            pipes[c.ref] = {"mpn": c.pipe_mpn, "dome_above_face": c.pipe["above_face"], "lower_end_above_pcb": round(low, 3),
+                            "led_top_max": c.parts.get("top_max", top(c)),
+                            "clear_of_led": round(low - c.parts.get("top_max", top(c)), 3)}
     bush = {c.ref: round(c.parts["bushing_top"] - face, 3) for c in controls
             if c.kind == "rotary" and c.parts.get("bushing_top")}
     window = {c.ref: [round(top(c) - face - GAP[1], 3), round(top(c) - face - GAP[0], 3)] for c in sliders}
     decisions = []
+    seats = {}
     for c in controls:
         fix = fixes.get(c.mpn)
         if prot[c.ref] < 0:
             decisions.append(_decision(c, "below_panel", prot[c.ref], fix, face))
+        if c.ref in pipes and pipes[c.ref]["clear_of_led"] < 0:
+            d = _decision(c, "pipe_hits_led", prot[c.ref], None, face)
+            d.update(pipes[c.ref])
+            decisions.append(d)
+        knob_e = _knob_entry(c, cap)
+        if knob_e:
+            s = knob_seat(c, knob_e, face)
+            seats[c.ref] = s
+            if s["range"][0] > s["range"][1] + EPS:
+                d = _decision(c, "knob_fit", prot[c.ref], None, face)
+                d["knob"] = s
+                decisions.append(d)
         if c.ref in gaps and not (GAP[0] - EPS <= gaps[c.ref] <= GAP[1] + EPS):
             d = _decision(c, "cap_gap", prot[c.ref], None, face)
             d.update(gap=gaps[c.ref], insert_depth=insert_depth(c, cap), insert_window=window[c.ref])
@@ -133,9 +163,46 @@ def compute(controls, cap, series=STANDOFF_SERIES, fixes=None):
             d = _decision(c, "knob_short", prot[c.ref], fix, face)
             d["knob_depth"] = knob
             decisions.append(d)
-    ok = bool(feasible) and not any(d["issue"] == "below_panel" for d in decisions)
+    ok = bool(feasible) and not any(d["issue"] in ("below_panel", "pipe_hits_led", "knob_fit") for d in decisions)
     return Stack(standoff_h=h, face=face, protrusion=prot, cap_gap=gaps, floor=floor, floor_ref=floor_ref,
-                 decisions=decisions, ok=ok, cap=dict(cap), bushing_above_face=bush, insert_window=window)
+                 decisions=decisions, ok=ok, cap=dict(cap), bushing_above_face=bush, insert_window=window,
+                 knob_seat=seats, pipe=pipes)
+
+
+def _knob_entry(c, cap):
+    if c.kind == "rotary":
+        return cap.get("knob_rotary")
+    if c.kind == "pot_rotary":
+        return cap.get("knob_tune")
+    return None
+
+
+def knob_seat(c, k, face):
+    """Height range (above the face) of a set-screw knob's underside on a rotary control, and the chosen seat."""
+    e = c.parts
+    shaft = e["shaft_top"] - face                                   # shaft tip above the face
+    flat_lo = shaft - e.get("flat_len", shaft)                      # flat runs from the tip down
+    r = k["setscrew_d"] / 2
+    lo = [KNOB_GAP, shaft - k["bore_depth"], flat_lo + r - k["setscrew_h"]]
+    why = ["panel gap", "shaft tip inside the bore", "set screw on the flat (lower end)"]
+    if e.get("bushing_top"):
+        bush = e["bushing_top"] - face
+        lo.append(e.get("nut_t", 0.0) + KNOB_GAP)
+        why.append("above the nut")
+        if e["bushing_d"] <= k["cb_d"] - 0.5:
+            lo.append(bush - k["cb_depth"] + 0.0)
+            why.append("bushing end inside the counterbore")
+        else:
+            lo.append(bush + KNOB_GAP)
+            why.append("above the bushing end")
+    hi = [shaft - r - k["setscrew_h"], shaft - k["cb_depth"] - KNOB_ENGAGE]
+    lo_v, hi_v = max(lo), min(hi)
+    seat = k.get("seat_h")
+    seat = seat if seat is not None and lo_v - EPS <= seat <= hi_v + EPS else lo_v
+    return {"h": round(seat, 3), "range": [round(lo_v, 3), round(hi_v, 3)], "limit": why[lo.index(lo_v)],
+            "knob_top": round(seat + k["h"], 3), "setscrew_at": round(seat + k["setscrew_h"], 3),
+            "shaft_above_face": round(shaft, 3), "flat": [round(max(flat_lo, 0.0), 3), round(shaft, 3)],
+            "engaged": round(shaft - seat - k["cb_depth"], 3)}
 
 
 def _decision(c, issue, prot, fix, face):
@@ -275,13 +342,18 @@ def openings(controls):
     return out
 
 
-def cap_sweeps(controls):
+def cap_sweeps(controls, cap=None):
+    """Panel area each slider cap covers over its travel: the chosen caps (knobs.json layout) or the CAP_SWEEP estimate."""
     shapely, LineString, Point, Polygon, box, unary_union = _shapely()
     out = {}
     for c in controls:
         if c.kind != "slider":
             continue
-        ln, wd = c.parts["travel"] + CAP_SWEEP[0], CAP_SWEEP[1]
+        if cap and "slider_cap" in cap:
+            k = _cap_entry(c, cap)
+            ln, wd = c.parts["travel"] + k["body_l"], k["body_w"]
+        else:
+            ln, wd = c.parts["travel"] + CAP_SWEEP[0], CAP_SWEEP[1]
         ax = c.axis_dir
         n = (-ax[1], ax[0])
         out[c.ref] = Polygon([(c.mid[0] + sa * ax[0] * ln / 2 + sb * n[0] * wd / 2,
@@ -290,7 +362,24 @@ def cap_sweeps(controls):
     return out
 
 
-def place_standoffs(pcb_text, controls, copper, synth_text=None, step=0.5):
+def check_standoffs(standoffs, controls, cap):
+    """Existing standoff places against the current openings and cap sweeps (Task 2 rules): hole edge >= OPEN_CLEAR
+    from every opening, pan-head screw (R_HEAD) + 0.5 clear of every cap sweep. [] = all fine."""
+    shapely, LineString, Point, Polygon, box, unary_union = _shapely()
+    opens, sweeps = openings(controls), cap_sweeps(controls, cap)
+    bad = []
+    for s in standoffs:
+        p = Point(s["x"], s["y"])
+        for r, g in opens.items():
+            if p.distance(g) - R_HOLE < OPEN_CLEAR - 1e-9:
+                bad.append(f"{s['id']}: hole edge {p.distance(g) - R_HOLE:.2f} mm from the {r} opening")
+        for r, g in sweeps.items():
+            if p.distance(g) < R_HEAD + 0.5 - 1e-9:
+                bad.append(f"{s['id']}: screw head {p.distance(g) - R_HEAD:.2f} mm from the {r} cap sweep")
+    return bad
+
+
+def place_standoffs(pcb_text, controls, copper, synth_text=None, step=0.5, cap=None):
     """6-8 M3 standoff places. Hard rules: inside the board, standoff body (F) and screw head (B) outside every
     courtyard, hole edge >= 4 mm from H1-H7 holes and J courtyards, panel hole edge >= 1.5 mm from the panel openings
     and the screw head outside the slider cap sweeps.  Preferred: hole edge >= 0.4 mm from the Roland copper
@@ -307,7 +396,7 @@ def place_standoffs(pcb_text, controls, copper, synth_text=None, step=0.5):
     allB = unary_union([g for g in cyB.values() if g is not None])
     opens = openings(controls)
     open_u = unary_union(list(opens.values()))
-    sweep_u = unary_union(list(cap_sweeps(controls).values()))
+    sweep_u = unary_union(list(cap_sweeps(controls, cap).values()))
     cu = copper_geometry(copper, fps)
     jall = unary_union(list(jcy.values()))
 
@@ -403,31 +492,47 @@ def _synth_courtyards(text):
 def _ser(c):
     d = asdict(c)
     d.pop("parts")
+    d.pop("pipe", None)
     return d
 
 
-def main():
+def main(argv=None):
+    """Writes panels/stack.json with the planned BOM (panels/bom_plan.json) and the chosen caps/knobs
+    (panels/knobs.json, else cap_estimate.json). The standoff places (panels/standoffs.json, already requested from the
+    control board) are only re-checked; pass --standoffs to place them again."""
+    argv = sys.argv[1:] if argv is None else argv
     parts = ctl_mod.load_parts()
     cap = json.loads((PANELS / "cap_estimate.json").read_text())
     fixes = json.loads((PANELS / "fixes.json").read_text())
     knobs = PANELS / "knobs.json"
     if knobs.exists():                                      # Task 3 onwards: the chosen caps
         cap = json.loads(knobs.read_text())
+    plan = ctl_mod.load_plan() if ctl_mod.PLAN.exists() else None
     text = PCB.read_text()
-    controls = ctl_mod.read_controls(PCB, parts)
+    controls = ctl_mod.read_controls(PCB, parts, plan)
     st = compute(controls, cap, fixes=fixes.get("fixes", fixes))
-    so = place_standoffs(text, controls, json.loads(COPPER.read_text()),
-                         SYNTH.read_text() if SYNTH.exists() else None)
+    so_path = PANELS / "standoffs.json"
+    if "--standoffs" in argv or not so_path.exists():
+        so = place_standoffs(text, controls, json.loads(COPPER.read_text()),
+                             SYNTH.read_text() if SYNTH.exists() else None, cap=cap)
+        so_path.write_text(json.dumps(so, indent=1, ensure_ascii=False) + "\n")
+    so = json.loads(so_path.read_text())
+    so_bad = check_standoffs(so, controls, cap)
+    std_mpn = standoff_mpn(st.standoff_h)
+    std_part = parts.get(std_mpn, {})
     out = {
         "generated_by": "panels/tools/stack.py",
         "pcb": str(PCB.relative_to(ROOT)),
+        "bom_plan": "panels/bom_plan.json" if plan else None,
         "panel_t": PANEL_T,
         "gap_range": list(GAP),
-        "standoff": {"h": st.standoff_h, "mpn": standoff_mpn(st.standoff_h), "maker": "Wurth Elektronik",
+        "standoff": {"h": st.standoff_h, "mpn": std_mpn, "maker": "Wurth Elektronik",
                      "series": "WA-SSTII M3 female-female steel hex 5.5 AF", "distributor": "DigiKey",
-                     "stock": STANDOFF_STOCK.get(int(st.standoff_h)), "date": "2026-11-07",
+                     "distributor_pn": std_part.get("distributor_pn"),
+                     "stock": std_part.get("stock", STANDOFF_STOCK.get(int(st.standoff_h))), "date": "2026-11-07",
                      "series_lengths": list(STANDOFF_SERIES)},
         "face": st.face,
+        "underside": st.standoff_h,
         "floor": st.floor, "floor_ref": st.floor_ref,
         "floor_gap_to_panel": round(st.standoff_h - st.floor, 3),
         "cap": st.cap,
@@ -436,20 +541,20 @@ def main():
         "cap_gap": st.cap_gap,
         "insert_window": st.insert_window,
         "bushing_above_face": st.bushing_above_face,
+        "knob_seat": st.knob_seat,
+        "light_pipe": st.pipe,
+        "standoff_check": so_bad,
         "decisions": st.decisions,
         "controls": [_ser(c) for c in controls],
     }
     (PANELS / "stack.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
-    (PANELS / "standoffs.json").write_text(json.dumps(so, indent=1, ensure_ascii=False) + "\n")
-    print(f"standoff {st.standoff_h} mm ({standoff_mpn(st.standoff_h)}), face {st.face}, floor {st.floor} "
-          f"({st.floor_ref}), ok={st.ok}")
+    print(f"standoff {st.standoff_h} mm ({std_mpn}), face {st.face}, floor {st.floor} ({st.floor_ref}), ok={st.ok}")
     for r, v in st.protrusion.items():
-        print(f"  {r:5s} {v:+7.2f}" + (f"  cap gap {st.cap_gap[r]:+.2f}" if r in st.cap_gap else ""))
+        print(f"  {r:5s} {v:+7.2f}" + (f"  cap gap {st.cap_gap[r]:+.2f}" if r in st.cap_gap else "")
+              + (f"  knob seat {st.knob_seat[r]['h']:.2f} {st.knob_seat[r]['range']}" if r in st.knob_seat else ""))
     for d in st.decisions:
         print("  DECISION", d["ref"], d["issue"], d["protrusion"], (d["fix"] or [{}])[0].get("mpn"))
-    for s in so:
-        print(f"  {s['id']} ({s['x']:.2f}, {s['y']:.2f}) cu {s['copper_clearance']:+.2f}"
-              f"{' NEEDS COPPER FITTING' if s['needs_copper_fitting'] else ''} | {s['why']}")
+    print("  standoff check:", so_bad or "ok")
 
 
 if __name__ == "__main__":

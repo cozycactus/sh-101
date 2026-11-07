@@ -1,18 +1,20 @@
 {
  "generated_by": "panels/tools/stack.py",
  "pcb": "sh101-control/sh-101_control_board.kicad_pcb",
+ "bom_plan": "panels/bom_plan.json",
  "panel_t": 2.0,
  "gap_range": [
   0.5,
   1.5
  ],
  "standoff": {
-  "h": 15.0,
-  "mpn": "9701150321",
+  "h": 10.0,
+  "mpn": "970100321",
   "maker": "Wurth Elektronik",
   "series": "WA-SSTII M3 female-female steel hex 5.5 AF",
   "distributor": "DigiKey",
-  "stock": 8607,
+  "distributor_pn": "732-10541-ND",
+  "stock": 25860,
   "date": "2026-11-07",
   "series_lengths": [
    10.0,
@@ -26,557 +28,300 @@
    18.0
   ]
  },
- "face": 17.0,
- "floor": 14.2,
+ "face": 12.0,
+ "underside": 10.0,
+ "floor": 9.58,
  "floor_ref": "S3",
- "floor_gap_to_panel": 0.8,
+ "floor_gap_to_panel": 0.42,
  "cap": {
-  "insert_depth": 7.0,
-  "knob_depth": 8.0,
-  "status": "ESTIMATE (Task 2) - replaced by panels/knobs.json once Task 3 picks the caps and knobs",
-  "insert_depth_basis": "Slider cap on the Bourns PTA DP metal lever (4.0 wide x 0.9 thick; the 4.0 mm-wide blade is H = 10 mm long on the L = 15 lever, PTA datasheet p.1). Typical friction-fit caps for 4 mm flat metal levers grip about 6-8 mm of the blade; 7.0 mm assumed for both PTA and PTL30 (PTL30 lever 6.0 x 2.05). Not taken from a cap datasheet.",
-  "knob_depth_basis": "Minimum shaft above the panel face for a typical knob on a 6 mm shaft (set-screw or D-bore knobs need about 8-12 mm); 8.0 mm assumed. Advisory only (knob_short decisions).",
-  "date": "2026-11-07"
+  "note": "Panel Task 3 (USER decision 2026-11-07, Ruling P5): slider caps and knobs for the 3U panel, face 12.0 mm above the control board (Wurth 970100321 10 mm standoffs). Stock read on the distributor product page in the browser, 2026-11-07. Dimensions from the manufacturer drawings (links in 'drawing'); insert_depth = lever tip to the lowest point of the cap when seated (caps) / bore depth from the knob underside (knobs). Knob seat heights are computed by panels/tools/stack.py (stack.json 'knob_seat'). STEP models: built from the drawings (no manufacturer STEP found), compared in mechanical/roland-copper/work/models3d/knobs/ and in panels/knobs.md.",
+  "slider_cap": {
+   "mpn": "1300-F",
+   "maker": "Davies Molding",
+   "distributor": "DigiKey",
+   "distributor_pn": "1722-1330-ND",
+   "url": "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417",
+   "stock": 477,
+   "date": "2026-11-07",
+   "qty": 13,
+   "for": "RV10-RV21, RV24 (Bourns PTA3043-2015DP)",
+   "fits": "Bourns PTA3043 DP metal lever (blade 3.0 wide at the tip, 4.0 wide 10 mm below it, 0.9 thick): molded slot 3.8 x 1.6, 8 deep from the boss bottom (DigiKey shaft size 3.80 x 1.60 mm). The blade is 3.8 wide 8.0 below its tip, so it wedges in the slot mouth exactly when the tip reaches the slot bottom: seat 8.0. Across the blade the slot is 0.7 mm wider than the 0.9 mm lever (see knobs.md).",
+   "look": "black nylon, white paint-filled indicator line on top; saddle top with a raised centre rib",
+   "body_w": 10.0,
+   "body_l": 16.0,
+   "h": 11.0,
+   "boss_h": 3.0,
+   "insert_depth": 8.0,
+   "slot_len": 3.8,
+   "slot_w": 1.6,
+   "slot_depth": 8.0,
+   "drawing": "Davies Molding drawing 1300-F, 9/19/17 (https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/42/1300-F.pdf): 16 x 10, 11 overall = 8 body + 3 boss, molded slot 3.8 x 1.6, section A-A 8",
+   "step": "lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+  },
+  "slider_cap_ptl": {
+   "mpn": "1300-A",
+   "maker": "Davies Molding",
+   "distributor": "DigiKey",
+   "distributor_pn": "1722-1325-ND",
+   "url": "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-A/7908412",
+   "stock": 68,
+   "date": "2026-11-07",
+   "qty": 3,
+   "for": "RV22, RV23, RV25 (Bourns PTL30-15O0-105A2)",
+   "fits": "Bourns PTL30 lever (head 6.0 x 2.05, 5.5 long, PTL datasheet p.1): shaft approx. 6 x 2.2 with 6 interference ribs, 9 deep (DigiKey shaft size 6.00 x 2.20 mm); the 15 mm lever bottoms in the 9 mm bore: seat 9.0.",
+   "look": "black nylon, white paint-filled line on top and on both sides; tapered block 11 at the base, 4 at the top",
+   "body_w": 11.0,
+   "body_l": 14.0,
+   "h": 10.0,
+   "top_w": 4.0,
+   "insert_depth": 9.0,
+   "slot_len": 6.0,
+   "slot_w": 2.2,
+   "slot_depth": 9.0,
+   "drawing": "Davies Molding drawing 1300-A, 9/19/17 (https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/42/1300-A.pdf): 14 x 11 x 10 (4 wide at the top), shaft approx. 6 x 2.2, section A-A 9, interference ribs (6)",
+   "step": "lib/3dmodels/sh101_made/knobs/Davies_1300-A.step"
+  },
+  "knob_rotary": {
+   "mpn": "OEJL-50-4-6",
+   "maker": "Kilo International",
+   "distributor": "DigiKey",
+   "distributor_pn": "226-4084-ND",
+   "url": "https://www.digikey.com/en/products/detail/kilo-international/OEJL-50-4-6/710646",
+   "stock": 825,
+   "date": "2026-11-07",
+   "qty": 2,
+   "for": "S2, S3 (Grayhill 56DP30-01-2-AJN, shaft dia .125 with a .250 flat)",
+   "fits": "Bore .125 (shaft code 6), 6-32 set screw 7.24 above the knob underside - lands on the Grayhill shaft flat (the last 6.35 mm of the shaft); counterbore dia .375 x .157 deep takes the 1/4-28 bushing end (dia 6.35) but not the .375 AF nut, so the knob sits 0.5 above the nut.",
+   "look": "black matte anodised aluminium, diamond knurl, white line on top (Kilo photo)",
+   "body_w": 12.7,
+   "body_l": 12.7,
+   "h": 15.88,
+   "d": 12.7,
+   "insert_depth": 12.95,
+   "bore": 3.175,
+   "bore_depth": 12.95,
+   "setscrew": "6-32",
+   "setscrew_d": 3.5,
+   "setscrew_h": 7.24,
+   "cb_d": 9.53,
+   "cb_depth": 3.99,
+   "seat_h": 2.8,
+   "drawing": "Kilo International OEJ series part number break down (https://static1.squarespace.com/static/54efb6f4e4b0d7862a93d7f5/t/57b3bb009de4bb23fd59bfd2/1471396609443/OEJ_PNB_fv3_v.png): L = line, 50 = .500 dia, 4 = black matte, 6 = .125 shaft; height .625, bore .510 deep, set screw .285 from the underside, counterbore .375 x .157 for the 50 size",
+   "step": "lib/3dmodels/sh101_made/knobs/Kilo_OEJL-50-4-6.step"
+  },
+  "knob_tune": {
+   "mpn": "OEJL-50-4-7",
+   "maker": "Kilo International",
+   "distributor": "DigiKey",
+   "distributor_pn": "226-4092-ND",
+   "url": "https://www.digikey.com/en/products/detail/kilo-international/OEJL-50-4-7/710650",
+   "stock": 1266,
+   "date": "2026-11-07",
+   "qty": 1,
+   "for": "RV9 (Bourns PTV09A-4025F-B104, dia 6.0 D shaft, flat 4.5 over the last 12 mm)",
+   "fits": "Bore .2375 (6 mm, shaft code 7), 6-32 set screw 7.24 above the underside on the PTV09 F-type flat (12 mm long for L = 25); same knob as S2/S3 apart from the bore.",
+   "look": "black matte anodised aluminium, diamond knurl, white line on top",
+   "body_w": 12.7,
+   "body_l": 12.7,
+   "h": 15.88,
+   "d": 12.7,
+   "insert_depth": 12.95,
+   "bore": 6.03,
+   "bore_depth": 12.95,
+   "setscrew": "6-32",
+   "setscrew_d": 3.5,
+   "setscrew_h": 7.24,
+   "cb_d": 9.53,
+   "cb_depth": 3.99,
+   "seat_h": 2.8,
+   "drawing": "Kilo International OEJ series part number break down (as knob_rotary), shaft code 7 = .2375 (6 mm)",
+   "step": "lib/3dmodels/sh101_made/knobs/Kilo_OEJL-50-4-7.step"
+  }
  },
- "ok": false,
+ "ok": true,
  "protrusion": {
-  "D36": -10.0,
-  "D37": -10.0,
-  "RV9": 3.0,
-  "RV10": 4.0,
-  "RV11": 4.0,
-  "RV12": 4.0,
-  "RV13": 4.0,
-  "RV14": 4.0,
-  "RV15": 4.0,
-  "RV16": 4.0,
-  "RV17": 4.0,
-  "RV18": 4.0,
-  "RV19": 4.0,
-  "RV20": 4.0,
-  "RV21": 4.0,
-  "RV22": 5.0,
-  "RV23": 5.0,
-  "RV24": 4.0,
-  "RV25": 5.0,
-  "S2": 35.1,
-  "S3": 35.1,
-  "S6": -2.83,
-  "S7": -2.83,
-  "SW4": -2.83,
-  "SW5": -2.83
+  "D36": 0.8,
+  "D37": 0.8,
+  "RV9": 13.0,
+  "RV10": 9.0,
+  "RV11": 9.0,
+  "RV12": 9.0,
+  "RV13": 9.0,
+  "RV14": 9.0,
+  "RV15": 9.0,
+  "RV16": 9.0,
+  "RV17": 9.0,
+  "RV18": 9.0,
+  "RV19": 9.0,
+  "RV20": 9.0,
+  "RV21": 9.0,
+  "RV22": 10.0,
+  "RV23": 10.0,
+  "RV24": 9.0,
+  "RV25": 10.0,
+  "S2": 13.46,
+  "S3": 13.46,
+  "S6": 5.6,
+  "S7": 6.62,
+  "SW4": 6.62,
+  "SW5": 6.62
  },
  "cap_gap": {
-  "RV10": -3.0,
-  "RV11": -3.0,
-  "RV12": -3.0,
-  "RV13": -3.0,
-  "RV14": -3.0,
-  "RV15": -3.0,
-  "RV16": -3.0,
-  "RV17": -3.0,
-  "RV18": -3.0,
-  "RV19": -3.0,
-  "RV20": -3.0,
-  "RV21": -3.0,
-  "RV22": -2.0,
-  "RV23": -2.0,
-  "RV24": -3.0,
-  "RV25": -2.0
+  "RV10": 1.0,
+  "RV11": 1.0,
+  "RV12": 1.0,
+  "RV13": 1.0,
+  "RV14": 1.0,
+  "RV15": 1.0,
+  "RV16": 1.0,
+  "RV17": 1.0,
+  "RV18": 1.0,
+  "RV19": 1.0,
+  "RV20": 1.0,
+  "RV21": 1.0,
+  "RV22": 1.0,
+  "RV23": 1.0,
+  "RV24": 1.0,
+  "RV25": 1.0
  },
  "insert_window": {
   "RV10": [
-   2.5,
-   3.5
+   7.5,
+   8.5
   ],
   "RV11": [
-   2.5,
-   3.5
+   7.5,
+   8.5
   ],
   "RV12": [
-   2.5,
-   3.5
+   7.5,
+   8.5
   ],
   "RV13": [
-   2.5,
-   3.5
+   7.5,
+   8.5
   ],
   "RV14": [
-   2.5,
-   3.5
+   7.5,
+   8.5
   ],
   "RV15": [
-   2.5,
-   3.5
+   7.5,
+   8.5
   ],
   "RV16": [
-   2.5,
-   3.5
+   7.5,
+   8.5
   ],
   "RV17": [
-   2.5,
-   3.5
+   7.5,
+   8.5
   ],
   "RV18": [
-   2.5,
-   3.5
+   7.5,
+   8.5
   ],
   "RV19": [
-   2.5,
-   3.5
+   7.5,
+   8.5
   ],
   "RV20": [
-   2.5,
-   3.5
+   7.5,
+   8.5
   ],
   "RV21": [
-   2.5,
-   3.5
+   7.5,
+   8.5
   ],
   "RV22": [
-   3.5,
-   4.5
+   8.5,
+   9.5
   ],
   "RV23": [
-   3.5,
-   4.5
+   8.5,
+   9.5
   ],
   "RV24": [
-   2.5,
-   3.5
+   7.5,
+   8.5
   ],
   "RV25": [
-   3.5,
-   4.5
+   8.5,
+   9.5
   ]
  },
  "bushing_above_face": {
-  "S2": 5.1,
-  "S3": 5.1
+  "S2": 3.93,
+  "S3": 3.93
  },
- "decisions": [
-  {
-   "ref": "D36",
-   "mpn": "WP113IDT",
-   "kind": "led",
-   "issue": "below_panel",
-   "protrusion": -10.0,
-   "fix": [
-    {
-     "mpn": "PLP2-350",
-     "maker": "Bivar",
-     "what": "rigid clear polycarbonate light pipe, front press-fit panel mount: rod 2.8 mm, dome 3.3 mm standing 0.8 mm proud of the panel face, body X = 8.9 mm below the face, panel 0.047-0.093 in (1.19-2.36 mm, our 2.0 fits), panel hole 0.115 +0.003/-0.002 in (2.92 mm). Sits over the 5 x 2 mm lens; the LED stays on the board",
-     "above_face": 0.8,
-     "length_below_face": 8.9,
-     "panel_hole_d": 2.92,
-     "same_footprint": true,
-     "distributor": "Mouser",
-     "distributor_pn": "749-PLP2-350",
-     "url": "https://www.mouser.com/ProductDetail/Bivar/PLP2-350",
-     "stock": 44871,
-     "price_1": "USD 0.70",
-     "date": "2026-11-07",
-     "datasheet": "Bivar PLP2-XXX rev Y (bivar.com/parts_content/Datasheets/PLP2-XXX.pdf)",
-     "protrusion_after": 0.8,
-     "bottom_above_pcb": 8.1,
-     "clear_of_part": true
-    }
-   ]
-  },
-  {
-   "ref": "D37",
-   "mpn": "WP113IDT",
-   "kind": "led",
-   "issue": "below_panel",
-   "protrusion": -10.0,
-   "fix": [
-    {
-     "mpn": "PLP2-350",
-     "maker": "Bivar",
-     "what": "rigid clear polycarbonate light pipe, front press-fit panel mount: rod 2.8 mm, dome 3.3 mm standing 0.8 mm proud of the panel face, body X = 8.9 mm below the face, panel 0.047-0.093 in (1.19-2.36 mm, our 2.0 fits), panel hole 0.115 +0.003/-0.002 in (2.92 mm). Sits over the 5 x 2 mm lens; the LED stays on the board",
-     "above_face": 0.8,
-     "length_below_face": 8.9,
-     "panel_hole_d": 2.92,
-     "same_footprint": true,
-     "distributor": "Mouser",
-     "distributor_pn": "749-PLP2-350",
-     "url": "https://www.mouser.com/ProductDetail/Bivar/PLP2-350",
-     "stock": 44871,
-     "price_1": "USD 0.70",
-     "date": "2026-11-07",
-     "datasheet": "Bivar PLP2-XXX rev Y (bivar.com/parts_content/Datasheets/PLP2-XXX.pdf)",
-     "protrusion_after": 0.8,
-     "bottom_above_pcb": 8.1,
-     "clear_of_part": true
-    }
-   ]
-  },
-  {
-   "ref": "RV9",
-   "mpn": "PTV09A-4020F-B104",
-   "kind": "pot_rotary",
-   "issue": "knob_short",
-   "protrusion": 3.0,
-   "fix": [
-    {
-     "mpn": "PTV09A-4025F-B104",
-     "maker": "Bourns",
-     "what": "same PTV09A-4 rear-mount bushingless pot, 100k linear, F (flatted) shaft L = 25 mm instead of 20; same footprint (already the BOM alternative in mechanical/roland-copper/bom.md)",
-     "top": 25.0,
-     "top_basis": "L = 25 +-0.5 from the seating plane (PTV09 datasheet p.2; Bourns STEP PTV09A-4225F tip 25.5)",
-     "same_footprint": true,
-     "distributor": "DigiKey",
-     "distributor_pn": "PTV09A-4025F-B104-ND",
-     "url": "https://www.digikey.com/en/products/detail/bourns-inc/PTV09A-4025F-B104/3820577",
-     "stock": 1700,
-     "price_1": "USD 1.18",
-     "date": "2026-11-07",
-     "other_distributors": "PTV09A-4030F-B104 (30 mm) not listed at DigiKey",
-     "protrusion_after": 8.0
-    }
+ "knob_seat": {
+  "RV9": {
+   "h": 2.8,
+   "range": [
+    0.5,
+    4.01
    ],
-   "knob_depth": 8.0
+   "limit": "panel gap",
+   "knob_top": 18.68,
+   "setscrew_at": 10.04,
+   "shaft_above_face": 13.0,
+   "flat": [
+    1.0,
+    13.0
+   ],
+   "engaged": 6.21
   },
-  {
-   "ref": "RV10",
-   "mpn": "PTA3043-2015DPA104",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 4.0,
-   "fix": null,
-   "gap": -3.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    2.5,
-    3.5
-   ]
+  "S2": {
+   "h": 2.8,
+   "range": [
+    2.76,
+    4.47
+   ],
+   "limit": "above the nut",
+   "knob_top": 18.68,
+   "setscrew_at": 10.04,
+   "shaft_above_face": 13.46,
+   "flat": [
+    7.11,
+    13.46
+   ],
+   "engaged": 6.67
   },
-  {
-   "ref": "RV11",
-   "mpn": "PTA3043-2015DPA104",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 4.0,
-   "fix": null,
-   "gap": -3.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    2.5,
-    3.5
-   ]
-  },
-  {
-   "ref": "RV12",
-   "mpn": "PTA3043-2015DPB104",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 4.0,
-   "fix": null,
-   "gap": -3.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    2.5,
-    3.5
-   ]
-  },
-  {
-   "ref": "RV13",
-   "mpn": "PTA3043-2015DPB104",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 4.0,
-   "fix": null,
-   "gap": -3.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    2.5,
-    3.5
-   ]
-  },
-  {
-   "ref": "RV14",
-   "mpn": "PTA3043-2015DPB104",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 4.0,
-   "fix": null,
-   "gap": -3.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    2.5,
-    3.5
-   ]
-  },
-  {
-   "ref": "RV15",
-   "mpn": "PTA3043-2015DPB104",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 4.0,
-   "fix": null,
-   "gap": -3.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    2.5,
-    3.5
-   ]
-  },
-  {
-   "ref": "RV16",
-   "mpn": "PTA3043-2015DPB104",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 4.0,
-   "fix": null,
-   "gap": -3.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    2.5,
-    3.5
-   ]
-  },
-  {
-   "ref": "RV17",
-   "mpn": "PTA3043-2015DPB104",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 4.0,
-   "fix": null,
-   "gap": -3.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    2.5,
-    3.5
-   ]
-  },
-  {
-   "ref": "RV18",
-   "mpn": "PTA3043-2015DPB104",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 4.0,
-   "fix": null,
-   "gap": -3.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    2.5,
-    3.5
-   ]
-  },
-  {
-   "ref": "RV19",
-   "mpn": "PTA3043-2015DPB104",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 4.0,
-   "fix": null,
-   "gap": -3.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    2.5,
-    3.5
-   ]
-  },
-  {
-   "ref": "RV20",
-   "mpn": "PTA3043-2015DPA104",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 4.0,
-   "fix": null,
-   "gap": -3.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    2.5,
-    3.5
-   ]
-  },
-  {
-   "ref": "RV21",
-   "mpn": "PTA3043-2015DPB104",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 4.0,
-   "fix": null,
-   "gap": -3.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    2.5,
-    3.5
-   ]
-  },
-  {
-   "ref": "RV22",
-   "mpn": "PTL30-15O0-105A2",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 5.0,
-   "fix": null,
-   "gap": -2.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    3.5,
-    4.5
-   ]
-  },
-  {
-   "ref": "RV23",
-   "mpn": "PTL30-15O0-105A2",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 5.0,
-   "fix": null,
-   "gap": -2.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    3.5,
-    4.5
-   ]
-  },
-  {
-   "ref": "RV24",
-   "mpn": "PTA3043-2015DPB104",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 4.0,
-   "fix": null,
-   "gap": -3.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    2.5,
-    3.5
-   ]
-  },
-  {
-   "ref": "RV25",
-   "mpn": "PTL30-15O0-105A2",
-   "kind": "slider",
-   "issue": "cap_gap",
-   "protrusion": 5.0,
-   "fix": null,
-   "gap": -2.0,
-   "insert_depth": 7.0,
-   "insert_window": [
-    3.5,
-    4.5
-   ]
-  },
-  {
-   "ref": "S6",
-   "mpn": "L102011MS02Q",
-   "kind": "slide_switch",
-   "issue": "below_panel",
-   "protrusion": -2.83,
-   "fix": [
-    {
-     "mpn": "L102021MS02Q",
-     "maker": "C&K",
-     "what": "same L series SPDT MS switch with actuator 02 = .335 in (8.51 mm): the tallest L102 actuator in stock; same housing, pinout and footprint",
-     "top": 17.6,
-     "top_basis": "9.09 + 8.51 (DigiKey 'Actuator Length 8.51mm')",
-     "same_footprint": true,
-     "distributor": "DigiKey",
-     "distributor_pn": "L102021MS02Q-ND",
-     "url": "https://www.digikey.com/en/products/detail/c-k/L102021MS02Q/3753567",
-     "stock": 1157,
-     "price_1": "USD 4.16",
-     "date": "2026-11-07",
-     "other_distributors": "L102031MS02Q (03, 9.53 mm) is not stocked: DigiKey 15 weeks MOQ 1000, Mouser non-stocked MOQ 1000, LCSC C2817095 0 in stock",
-     "protrusion_after": 0.6
-    },
-    {
-     "mpn": "L202031MS02Q",
-     "maker": "C&K",
-     "what": "L series DPDT 2-position MS switch, same .425 x .752 housing, actuator 03 (9.53 mm); 6 terminals (2 columns) - the S6 footprint needs the second terminal column (3 unconnected holes): footprint change on the control board",
-     "top": 18.62,
-     "top_basis": "9.09 + 9.53",
-     "same_footprint": false,
-     "distributor": "Mouser",
-     "distributor_pn": "611-L202031MS02Q",
-     "url": "https://www.mouser.com/ProductDetail/CK/L202031MS02Q",
-     "stock": 33,
-     "price_1": "USD 7.09",
-     "date": "2026-11-07",
-     "protrusion_after": 1.62
-    }
-   ]
-  },
-  {
-   "ref": "S7",
-   "mpn": "L203011MS02Q",
-   "kind": "slide_switch",
-   "issue": "below_panel",
-   "protrusion": -2.83,
-   "fix": [
-    {
-     "mpn": "L203031MS02Q",
-     "maker": "C&K",
-     "what": "same L series DP3T MS PC thru-hole switch with actuator 03 = .375 in (9.53 mm), the tallest actuator of the series (catalogue p.I-19/I-20: 01 .200, 02 .335, 03 .375, 05 .312, 11 .100); same housing, pinout and footprint",
-     "top": 18.62,
-     "top_basis": "9.09 housing face above the PCB seat (p.I-21 .358) + 9.53 (DigiKey 'Actuator Length 9.53mm')",
-     "same_footprint": true,
-     "distributor": "Mouser",
-     "distributor_pn": "611-L203031MS02Q",
-     "url": "https://www.mouser.com/ProductDetail/CK/L203031MS02Q",
-     "stock": 699,
-     "price_1": "USD 5.60",
-     "date": "2026-11-07",
-     "other_distributors": "DigiKey L203031MS02Q-ND: not stocked (15 weeks, MOQ 1000)",
-     "protrusion_after": 1.62
-    }
-   ]
-  },
-  {
-   "ref": "SW4",
-   "mpn": "L203011MS02Q",
-   "kind": "slide_switch",
-   "issue": "below_panel",
-   "protrusion": -2.83,
-   "fix": [
-    {
-     "mpn": "L203031MS02Q",
-     "maker": "C&K",
-     "what": "same L series DP3T MS PC thru-hole switch with actuator 03 = .375 in (9.53 mm), the tallest actuator of the series (catalogue p.I-19/I-20: 01 .200, 02 .335, 03 .375, 05 .312, 11 .100); same housing, pinout and footprint",
-     "top": 18.62,
-     "top_basis": "9.09 housing face above the PCB seat (p.I-21 .358) + 9.53 (DigiKey 'Actuator Length 9.53mm')",
-     "same_footprint": true,
-     "distributor": "Mouser",
-     "distributor_pn": "611-L203031MS02Q",
-     "url": "https://www.mouser.com/ProductDetail/CK/L203031MS02Q",
-     "stock": 699,
-     "price_1": "USD 5.60",
-     "date": "2026-11-07",
-     "other_distributors": "DigiKey L203031MS02Q-ND: not stocked (15 weeks, MOQ 1000)",
-     "protrusion_after": 1.62
-    }
-   ]
-  },
-  {
-   "ref": "SW5",
-   "mpn": "L203011MS02Q",
-   "kind": "slide_switch",
-   "issue": "below_panel",
-   "protrusion": -2.83,
-   "fix": [
-    {
-     "mpn": "L203031MS02Q",
-     "maker": "C&K",
-     "what": "same L series DP3T MS PC thru-hole switch with actuator 03 = .375 in (9.53 mm), the tallest actuator of the series (catalogue p.I-19/I-20: 01 .200, 02 .335, 03 .375, 05 .312, 11 .100); same housing, pinout and footprint",
-     "top": 18.62,
-     "top_basis": "9.09 housing face above the PCB seat (p.I-21 .358) + 9.53 (DigiKey 'Actuator Length 9.53mm')",
-     "same_footprint": true,
-     "distributor": "Mouser",
-     "distributor_pn": "611-L203031MS02Q",
-     "url": "https://www.mouser.com/ProductDetail/CK/L203031MS02Q",
-     "stock": 699,
-     "price_1": "USD 5.60",
-     "date": "2026-11-07",
-     "other_distributors": "DigiKey L203031MS02Q-ND: not stocked (15 weeks, MOQ 1000)",
-     "protrusion_after": 1.62
-    }
-   ]
+  "S3": {
+   "h": 2.8,
+   "range": [
+    2.76,
+    4.47
+   ],
+   "limit": "above the nut",
+   "knob_top": 18.68,
+   "setscrew_at": 10.04,
+   "shaft_above_face": 13.46,
+   "flat": [
+    7.11,
+    13.46
+   ],
+   "engaged": 6.67
   }
- ],
+ },
+ "light_pipe": {
+  "D36": {
+   "mpn": "PLP2-125",
+   "dome_above_face": 0.8,
+   "lower_end_above_pcb": 8.825,
+   "led_top_max": 8.0,
+   "clear_of_led": 0.825
+  },
+  "D37": {
+   "mpn": "PLP2-125",
+   "dome_above_face": 0.8,
+   "lower_end_above_pcb": 8.825,
+   "led_top_max": 8.0,
+   "clear_of_led": 0.825
+  }
+ },
+ "standoff_check": [],
+ "decisions": [],
  "controls": [
   {
    "ref": "D36",
@@ -589,7 +334,9 @@
    "mid": [
     106.07,
     155.0
-   ]
+   ],
+   "board_mpn": "WP113IDT",
+   "pipe_mpn": "PLP2-125"
   },
   {
    "ref": "D37",
@@ -602,11 +349,13 @@
    "mid": [
     56.6,
     230.6
-   ]
+   ],
+   "board_mpn": "WP113IDT",
+   "pipe_mpn": "PLP2-125"
   },
   {
    "ref": "RV9",
-   "mpn": "PTV09A-4020F-B104",
+   "mpn": "PTV09A-4025F-B104",
    "kind": "pot_rotary",
    "x": 65.065,
    "y": 185.509,
@@ -615,7 +364,9 @@
    "mid": [
     65.065,
     185.509
-   ]
+   ],
+   "board_mpn": "PTV09A-4020F-B104",
+   "pipe_mpn": null
   },
   {
    "ref": "RV10",
@@ -631,7 +382,9 @@
    "mid": [
     95.845,
     185.08
-   ]
+   ],
+   "board_mpn": "PTA3043-2015DPA104",
+   "pipe_mpn": null
   },
   {
    "ref": "RV11",
@@ -647,7 +400,9 @@
    "mid": [
     154.292,
     185.386
-   ]
+   ],
+   "board_mpn": "PTA3043-2015DPA104",
+   "pipe_mpn": null
   },
   {
    "ref": "RV12",
@@ -663,7 +418,9 @@
    "mid": [
     209.784,
     185.431
-   ]
+   ],
+   "board_mpn": "PTA3043-2015DPB104",
+   "pipe_mpn": null
   },
   {
    "ref": "RV13",
@@ -679,7 +436,9 @@
    "mid": [
     256.185,
     185.308
-   ]
+   ],
+   "board_mpn": "PTA3043-2015DPB104",
+   "pipe_mpn": null
   },
   {
    "ref": "RV14",
@@ -695,7 +454,9 @@
    "mid": [
     271.298,
     185.42
-   ]
+   ],
+   "board_mpn": "PTA3043-2015DPB104",
+   "pipe_mpn": null
   },
   {
    "ref": "RV15",
@@ -711,7 +472,9 @@
    "mid": [
     286.243,
     185.308
-   ]
+   ],
+   "board_mpn": "PTA3043-2015DPB104",
+   "pipe_mpn": null
   },
   {
    "ref": "RV16",
@@ -727,7 +490,9 @@
    "mid": [
     330.665,
     185.567
-   ]
+   ],
+   "board_mpn": "PTA3043-2015DPB104",
+   "pipe_mpn": null
   },
   {
    "ref": "RV17",
@@ -743,7 +508,9 @@
    "mid": [
     356.106,
     185.658
-   ]
+   ],
+   "board_mpn": "PTA3043-2015DPB104",
+   "pipe_mpn": null
   },
   {
    "ref": "RV18",
@@ -759,7 +526,9 @@
    "mid": [
     371.196,
     185.624
-   ]
+   ],
+   "board_mpn": "PTA3043-2015DPB104",
+   "pipe_mpn": null
   },
   {
    "ref": "RV19",
@@ -775,7 +544,9 @@
    "mid": [
     392.641,
     185.516
-   ]
+   ],
+   "board_mpn": "PTA3043-2015DPB104",
+   "pipe_mpn": null
   },
   {
    "ref": "RV20",
@@ -791,7 +562,9 @@
    "mid": [
     407.687,
     185.594
-   ]
+   ],
+   "board_mpn": "PTA3043-2015DPA104",
+   "pipe_mpn": null
   },
   {
    "ref": "RV21",
@@ -807,7 +580,9 @@
    "mid": [
     422.694,
     185.597
-   ]
+   ],
+   "board_mpn": "PTA3043-2015DPB104",
+   "pipe_mpn": null
   },
   {
    "ref": "RV22",
@@ -823,7 +598,9 @@
    "mid": [
     497.122,
     185.732
-   ]
+   ],
+   "board_mpn": "PTL30-15O0-105A2",
+   "pipe_mpn": null
   },
   {
    "ref": "RV23",
@@ -839,7 +616,9 @@
    "mid": [
     512.183999,
     185.631
-   ]
+   ],
+   "board_mpn": "PTL30-15O0-105A2",
+   "pipe_mpn": null
   },
   {
    "ref": "RV24",
@@ -855,7 +634,9 @@
    "mid": [
     527.298616,
     186.70199
-   ]
+   ],
+   "board_mpn": "PTA3043-2015DPB104",
+   "pipe_mpn": null
   },
   {
    "ref": "RV25",
@@ -871,11 +652,13 @@
    "mid": [
     542.214,
     185.54
-   ]
+   ],
+   "board_mpn": "PTL30-15O0-105A2",
+   "pipe_mpn": null
   },
   {
    "ref": "S2",
-   "mpn": "KC34A30.001NPS",
+   "mpn": "56DP30-01-2-AJN",
    "kind": "rotary",
    "x": 123.70411,
    "y": 185.168497,
@@ -884,11 +667,13 @@
    "mid": [
     123.70411,
     185.168497
-   ]
+   ],
+   "board_mpn": "KC34A30.001NPS",
+   "pipe_mpn": null
   },
   {
    "ref": "S3",
-   "mpn": "KC34A30.001NPS",
+   "mpn": "56DP30-01-2-AJN",
    "kind": "rotary",
    "x": 182.220862,
    "y": 185.184907,
@@ -897,11 +682,13 @@
    "mid": [
     182.220862,
     185.184907
-   ]
+   ],
+   "board_mpn": "KC34A30.001NPS",
+   "pipe_mpn": null
   },
   {
    "ref": "S6",
-   "mpn": "L102011MS02Q",
+   "mpn": "L102021MS02Q",
    "kind": "slide_switch",
    "x": 452.68775,
    "y": 185.450249,
@@ -913,11 +700,13 @@
    "mid": [
     452.68775,
     185.450249
-   ]
+   ],
+   "board_mpn": "L102011MS02Q",
+   "pipe_mpn": null
   },
   {
    "ref": "S7",
-   "mpn": "L203011MS02Q",
+   "mpn": "L203031MS02Q",
    "kind": "slide_switch",
    "x": 479.213,
    "y": 185.42475,
@@ -929,11 +718,13 @@
    "mid": [
     479.213,
     185.42475
-   ]
+   ],
+   "board_mpn": "L203011MS02Q",
+   "pipe_mpn": null
   },
   {
    "ref": "SW4",
-   "mpn": "L203011MS02Q",
+   "mpn": "L203031MS02Q",
    "kind": "slide_switch",
    "x": 228.743499,
    "y": 185.20025,
@@ -945,11 +736,13 @@
    "mid": [
     228.743499,
     185.20025
-   ]
+   ],
+   "board_mpn": "L203011MS02Q",
+   "pipe_mpn": null
   },
   {
    "ref": "SW5",
-   "mpn": "L203011MS02Q",
+   "mpn": "L203031MS02Q",
    "kind": "slide_switch",
    "x": 304.316,
    "y": 185.2975,
@@ -961,7 +754,9 @@
    "mid": [
     304.316,
     185.2975
-   ]
+   ],
+   "board_mpn": "L203011MS02Q",
+   "pipe_mpn": null
   }
  ]
 }

@@ -1,0 +1,49 @@
+{
+  "note": "Panel Task 3 (USER decision 2026-11-07, Ruling P5): slider caps and knobs for the 3U panel, face 12.0 mm above the control board (Wurth 970100321 10 mm standoffs). Stock read on the distributor product page in the browser, 2026-11-07. Dimensions from the manufacturer drawings (links in 'drawing'); insert_depth = lever tip to the lowest point of the cap when seated (caps) / bore depth from the knob underside (knobs). Knob seat heights are computed by panels/tools/stack.py (stack.json 'knob_seat'). STEP models: built from the drawings (no manufacturer STEP found), compared in mechanical/roland-copper/work/models3d/knobs/ and in panels/knobs.md.",
+  "slider_cap": {
+    "mpn": "1300-F", "maker": "Davies Molding", "distributor": "DigiKey", "distributor_pn": "1722-1330-ND",
+    "url": "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417", "stock": 477, "date": "2026-11-07", "qty": 13,
+    "for": "RV10-RV21, RV24 (Bourns PTA3043-2015DP)",
+    "fits": "Bourns PTA3043 DP metal lever (blade 3.0 wide at the tip, 4.0 wide 10 mm below it, 0.9 thick): molded slot 3.8 x 1.6, 8 deep from the boss bottom (DigiKey shaft size 3.80 x 1.60 mm). The blade is 3.8 wide 8.0 below its tip, so it wedges in the slot mouth exactly when the tip reaches the slot bottom: seat 8.0. Across the blade the slot is 0.7 mm wider than the 0.9 mm lever (see knobs.md).",
+    "look": "black nylon, white paint-filled indicator line on top; saddle top with a raised centre rib",
+    "body_w": 10.0, "body_l": 16.0, "h": 11.0, "boss_h": 3.0,
+    "insert_depth": 8.0, "slot_len": 3.8, "slot_w": 1.6, "slot_depth": 8.0,
+    "drawing": "Davies Molding drawing 1300-F, 9/19/17 (https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/42/1300-F.pdf): 16 x 10, 11 overall = 8 body + 3 boss, molded slot 3.8 x 1.6, section A-A 8",
+    "step": "lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+  },
+  "slider_cap_ptl": {
+    "mpn": "1300-A", "maker": "Davies Molding", "distributor": "DigiKey", "distributor_pn": "1722-1325-ND",
+    "url": "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-A/7908412", "stock": 68, "date": "2026-11-07", "qty": 3,
+    "for": "RV22, RV23, RV25 (Bourns PTL30-15O0-105A2)",
+    "fits": "Bourns PTL30 lever (head 6.0 x 2.05, 5.5 long, PTL datasheet p.1): shaft approx. 6 x 2.2 with 6 interference ribs, 9 deep (DigiKey shaft size 6.00 x 2.20 mm); the 15 mm lever bottoms in the 9 mm bore: seat 9.0.",
+    "look": "black nylon, white paint-filled line on top and on both sides; tapered block 11 at the base, 4 at the top",
+    "body_w": 11.0, "body_l": 14.0, "h": 10.0, "top_w": 4.0,
+    "insert_depth": 9.0, "slot_len": 6.0, "slot_w": 2.2, "slot_depth": 9.0,
+    "drawing": "Davies Molding drawing 1300-A, 9/19/17 (https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/42/1300-A.pdf): 14 x 11 x 10 (4 wide at the top), shaft approx. 6 x 2.2, section A-A 9, interference ribs (6)",
+    "step": "lib/3dmodels/sh101_made/knobs/Davies_1300-A.step"
+  },
+  "knob_rotary": {
+    "mpn": "OEJL-50-4-6", "maker": "Kilo International", "distributor": "DigiKey", "distributor_pn": "226-4084-ND",
+    "url": "https://www.digikey.com/en/products/detail/kilo-international/OEJL-50-4-6/710646", "stock": 825, "date": "2026-11-07", "qty": 2,
+    "for": "S2, S3 (Grayhill 56DP30-01-2-AJN, shaft dia .125 with a .250 flat)",
+    "fits": "Bore .125 (shaft code 6), 6-32 set screw 7.24 above the knob underside - lands on the Grayhill shaft flat (the last 6.35 mm of the shaft); counterbore dia .375 x .157 deep takes the 1/4-28 bushing end (dia 6.35) but not the .375 AF nut, so the knob sits 0.5 above the nut.",
+    "look": "black matte anodised aluminium, diamond knurl, white line on top (Kilo photo)",
+    "body_w": 12.7, "body_l": 12.7, "h": 15.88, "d": 12.7,
+    "insert_depth": 12.95, "bore": 3.175, "bore_depth": 12.95, "setscrew": "6-32", "setscrew_d": 3.5, "setscrew_h": 7.24,
+    "cb_d": 9.53, "cb_depth": 3.99, "seat_h": 2.8,
+    "drawing": "Kilo International OEJ series part number break down (https://static1.squarespace.com/static/54efb6f4e4b0d7862a93d7f5/t/57b3bb009de4bb23fd59bfd2/1471396609443/OEJ_PNB_fv3_v.png): L = line, 50 = .500 dia, 4 = black matte, 6 = .125 shaft; height .625, bore .510 deep, set screw .285 from the underside, counterbore .375 x .157 for the 50 size",
+    "step": "lib/3dmodels/sh101_made/knobs/Kilo_OEJL-50-4-6.step"
+  },
+  "knob_tune": {
+    "mpn": "OEJL-50-4-7", "maker": "Kilo International", "distributor": "DigiKey", "distributor_pn": "226-4092-ND",
+    "url": "https://www.digikey.com/en/products/detail/kilo-international/OEJL-50-4-7/710650", "stock": 1266, "date": "2026-11-07", "qty": 1,
+    "for": "RV9 (Bourns PTV09A-4025F-B104, dia 6.0 D shaft, flat 4.5 over the last 12 mm)",
+    "fits": "Bore .2375 (6 mm, shaft code 7), 6-32 set screw 7.24 above the underside on the PTV09 F-type flat (12 mm long for L = 25); same knob as S2/S3 apart from the bore.",
+    "look": "black matte anodised aluminium, diamond knurl, white line on top",
+    "body_w": 12.7, "body_l": 12.7, "h": 15.88, "d": 12.7,
+    "insert_depth": 12.95, "bore": 6.03, "bore_depth": 12.95, "setscrew": "6-32", "setscrew_d": 3.5, "setscrew_h": 7.24,
+    "cb_d": 9.53, "cb_depth": 3.99, "seat_h": 2.8,
+    "drawing": "Kilo International OEJ series part number break down (as knob_rotary), shaft code 7 = .2375 (6 mm)",
+    "step": "lib/3dmodels/sh101_made/knobs/Kilo_OEJL-50-4-7.step"
+  }
+}

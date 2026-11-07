@@ -9,6 +9,9 @@ its MPN, the parts.json dimensions and the point the panel opening is centred on
     / "origin = body centre"); slide switches travel along the long side of their F.Fab body;
   * led: the middle of the numbered pads (KiCad's LED_THT origin is pin 1).
 A control-kind footprint whose MPN is missing or not in parts.json raises KeyError naming the reference.
+
+plan (panels/bom_plan.json, optional): planned MPNs that replace the board's MPN field per reference (the board keeps
+`board_mpn`), and light pipes over LEDs (Control.pipe = the pipe's parts.json entry, `pipe_mpn` its MPN).
 """
 from __future__ import annotations
 
@@ -20,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PARTS = ROOT / "parts.json"
+PLAN = ROOT / "bom_plan.json"
 
 CONTROL_REF = re.compile(r"^(RV|S|SW)\d+$")
 # MPN of footprints that carry no MPN property: mechanical/roland-copper/bom.md, "Светодиоды D36, D37, D40-D46"
@@ -110,6 +114,9 @@ class Control:
     axis_dir: tuple | None
     mid: tuple
     parts: dict
+    board_mpn: str | None = None
+    pipe_mpn: str | None = None
+    pipe: dict | None = None
 
 
 def is_led(fp):
@@ -121,6 +128,10 @@ def is_control(fp):
 
 
 def load_parts(path=PARTS):
+    return json.loads(Path(path).read_text())
+
+
+def load_plan(path=PLAN):
     return json.loads(Path(path).read_text())
 
 
@@ -154,8 +165,9 @@ def _switch_axis_local(fp):
     return (1.0, 0.0) if w > h else (0.0, 1.0)
 
 
-def make_control(fp, parts):
-    mpn = fp.props.get("MPN") or FOOTPRINT_MPN.get(fp.fpid)
+def make_control(fp, parts, plan=None):
+    board_mpn = fp.props.get("MPN") or FOOTPRINT_MPN.get(fp.fpid)
+    mpn = ((plan or {}).get("mpn") or {}).get(fp.ref) or board_mpn
     if not mpn:
         raise KeyError(f"{fp.ref}: control footprint {fp.fpid} has no MPN")
     if mpn not in parts:
@@ -176,12 +188,16 @@ def make_control(fp, parts):
     else:                                       # rotary, pot_rotary: origin = shaft centre
         mid = (fp.x, fp.y)
     axis = None if axis is None else tuple(0.0 if abs(v) < 1e-12 else v for v in axis)
+    pipe_mpn = ((plan or {}).get("light_pipe") or {}).get(fp.ref)
+    if pipe_mpn and pipe_mpn not in parts:
+        raise KeyError(f"{fp.ref}: light pipe {pipe_mpn} has no entry in panels/parts.json")
     return Control(ref=fp.ref, mpn=mpn, kind=kind, x=fp.x, y=fp.y, rot=fp.rot, axis_dir=axis,
-                   mid=(round(mid[0], 6), round(mid[1], 6)), parts=e)
+                   mid=(round(mid[0], 6), round(mid[1], 6)), parts=e, board_mpn=board_mpn, pipe_mpn=pipe_mpn,
+                   pipe=parts[pipe_mpn] if pipe_mpn else None)
 
 
-def read_controls(pcb_path, parts=None):
+def read_controls(pcb_path, parts=None, plan=None):
     parts = load_parts() if parts is None else parts
     text = Path(pcb_path).read_text()
-    out = [make_control(fp, parts) for fp in footprints(text) if is_control(fp)]
+    out = [make_control(fp, parts, plan) for fp in footprints(text) if is_control(fp)]
     return sorted(out, key=lambda c: (re.match(r"\D+", c.ref).group(0), int(re.search(r"\d+", c.ref).group(0))))
