@@ -247,7 +247,7 @@
       "h": 110.286591253344,
       "holes": [
         [
-          264.36,
+          339.36,
           25.0,
           13.0
         ]
@@ -255,7 +255,7 @@
       "pockets": [
         {
           "kind": "counterbore",
-          "x": 264.36,
+          "x": 339.36,
           "y": 25.0,
           "d": 22.0,
           "depth": 9.0,
@@ -307,7 +307,7 @@
     "note": "centred across the width; rear face against the back wall"
   },
   "dc_jack": {
-    "x": 264.36,
+    "x": 339.36,
     "y": 25.0,
     "y_abs": 37.0,
     "hole_d": 13.0,
@@ -443,7 +443,7 @@
     "max_panel_t": "4.0 mm ASSUMPTION (CLIFF datasheet silent; parts.json)",
     "jack_remaining": "3.0 mm designed wall after the counterbore, controller ruling M5",
     "jack_cb_d": "22 mm ASSUMPTION: nut AF not stated in the datasheet",
-    "jack_position": "centred across the width; axis 25 mm above the floor top, inside the zone height band (below zone top minus flange radius). The nut volume (flange_d/2+2 radius, thread_len - wall = 6 mm deep from the inner face) is checked to stay >= clearance from the 3U envelope. In raise mode the envelope rear face is 5 mm in front of the back wall, so this check is real; in tail mode it is far.",
+    "jack_position": "ruling M8: beside the power zone, to the right looking at the back wall from outside (part x grows rightwards: assumption), nut >= clearance from the zone width span; axis 25 mm above the floor top, inside the zone height band (below zone top minus flange radius). The nut volume (flange_d/2+2 radius, thread_len - wall = 6 mm deep from the inner face) is checked to stay >= clearance from the 3U envelope. In raise mode the envelope rear face is 5 mm in front of the back wall, so this check is real; in tail mode it is far.",
     "power_zone": "ruling M7: default mode 'raise' keeps the case compact: zone against the back wall, back wall 5 mm behind the 3U envelope, y0 raised by y0_extra=9.4 mm until zone-to-envelope gap >= zone_gap 5 mm and the vertical gap at the zone rear-top corner >= cable_pass 15 mm. 'tail' (see variants) is the alternative with the back wall moved back.",
     "max_y0_extra": "40 mm: ASSUMPTION, cap on extra height the zone may cost",
     "standoff_d": "2.5 mm M3 pilot in wood: assumption",

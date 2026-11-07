@@ -279,3 +279,17 @@ def test_hole_spacing_check():
     x, y, d, k = c.cheek_holes[0]
     bad = replace(c, cheek_holes=c.cheek_holes + [(x + 3.0, y, 4.0, "screw")])
     assert any("too close" in m for m in cg.check(bad))
+
+
+def test_jack_beside_zone():
+    c = cg.build(P())
+    j, z = c.dc_jack, c.power_zone
+    zone_hi = z["v0"] + z["w"]
+    assert j["x"] - j["nut_r"] - zone_hi >= 5.0 - 1e-6
+    assert j["x"] == pytest.approx(528.72 / 2 + 60.0 + 10.0 + 5.0)
+    assert c.inner_w - j["x"] >= 15.0 and j["x"] >= 15.0
+    assert j["y_abs"] == pytest.approx(c.floor_top + 25.0)
+    bad = replace(c, dc_jack=dict(j, x=c.inner_w / 2))
+    assert any("power zone width span" in m for m in cg.check(bad))
+    with pytest.raises(cg.CaseError, match="cheek inner face"):
+        cg.build(P(inner_w=528.72, power_zone=(500.0, 80.0, 35.0), cable_pass=1.0))

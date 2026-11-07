@@ -297,7 +297,13 @@ def build(p: Params) -> Case:
     for k, q in env.items():
         if nut.distance(sg.Polygon(q)) < p.clearance - 1e-9:
             raise CaseError(f"jack nut volume closer than {p.clearance:g} mm to envelope {k}")
-    jx, jy = p.inner_w / 2, jy_abs - floor_top
+    # M8: the jack sits beside the power zone, not in its footprint. Back-wall part x grows
+    # to the right when the wall is viewed from outside (assumption); the jack is placed on
+    # that side, `clearance` beyond the zone's width span.
+    jx = p.inner_w / 2 + zw / 2 + r_nut + p.clearance
+    if jx < p.jack_corner_min or p.inner_w - jx < p.jack_corner_min:
+        raise CaseError(f"jack x={jx:.1f} closer than {p.jack_corner_min:g} mm to a cheek inner face")
+    jy = jy_abs - floor_top
     cb_depth = t - p.jack_remaining
     hole_d = p.jack["hole_d"] + p.jack_clear
     dc_jack = {"x": jx, "y": jy, "y_abs": jy_abs, "hole_d": hole_d, "cb_d": p.jack_cb_d,
@@ -388,6 +394,9 @@ def check(c: Case) -> list[str]:
     if not (p.jack_corner_min <= j["x"] <= back["w"] - p.jack_corner_min
             and p.jack_corner_min <= j["y"] <= back["h"] - p.jack_corner_min):
         out.append("jack closer than 15 mm to the back-wall corners")
+    zone_hi = (c.inner_w + z["w"]) / 2
+    if j["x"] - j["nut_r"] - zone_hi < p.clearance - tol:
+        out.append(f"jack nut closer than {p.clearance:g} mm to the power zone width span")
     nut = sg.box(c.back_inner - j["nut_depth"], j["y_abs"] - j["nut_r"], c.back_inner,
                  j["y_abs"] + j["nut_r"])
     for k, q in c.env.items():
@@ -468,7 +477,7 @@ def write_geometry(c: Case, path=OUT_JSON):
             "max_panel_t": "4.0 mm ASSUMPTION (CLIFF datasheet silent; parts.json)",
             "jack_remaining": "3.0 mm designed wall after the counterbore, controller ruling M5",
             "jack_cb_d": "22 mm ASSUMPTION: nut AF not stated in the datasheet",
-            "jack_position": "centred across the width; axis 25 mm above the floor top, inside "
+            "jack_position": "ruling M8: beside the power zone, to the right looking at the back wall from outside (part x grows rightwards: assumption), nut >= clearance from the zone width span; axis 25 mm above the floor top, inside "
                              "the zone height band (below zone top minus flange radius). The nut "
                              "volume (flange_d/2+2 radius, thread_len - wall = 6 mm deep from "
                              "the inner face) is checked to stay >= clearance from the 3U "
