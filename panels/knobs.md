@@ -73,18 +73,18 @@ The 8 standoff places in `standoffs.json` (requested from the control board) sta
 **Rule:** underside 10.0, at least 0.5 mm clearance. Exempt are parts that pass through the panel (levers, actuators, shafts, bushings, light pipes); their housings are checked.
 
 **Heights now come from the BOM part, not the 3D model.**
-- **MPN:** `bom_plan.json` first (planned replacements), then the board's MPN property, then `bom.csv` (main).
-- **Height:** the datasheet or product-page seated height, recorded in `parts.json` with its source.
+- **MPN:** `bom_plan.json` first (now only S2/S3, which wait for Task 5g), then the board's MPN property, then `bom.csv` (main).
+- **Height:** the datasheet or product-page seated height, recorded in `parts.json` with its source. An `MPN@footprint` entry wins when the mounting sets the height (C61 lying).
 - **3D model:** used only when no datasheet height exists, and marked `model_only`. No part needed it.
-- The model height is recorded next to each part. Twelve parts are taller than their generic KiCad models, which is why the first, model-based check was wrong about C61.
+- The model height is recorded next to each part. Eleven parts are taller than their generic KiCad models, and the first, model-based check missed the standing C61 (11.2 against its 7.0 model).
 
-**Result: 80 F-side parts, no collisions with the planned parts. C61 must be replaced.**
+**Result: 80 F-side parts, no collisions.** C61 now lies on its side (Ruling C2, control-board Task 5f).
 
 | Part (MPN) | Height used (source) | Clearance |
 |---|---:|---:|
 | S2, S3 Grayhill 56DP30-01-2-AJN | mounting face 9.58 (datasheet) | 0.42, panel-mounted (lockwasher), exempt |
-| **C61 ECE-A1HN100U (bom.md)** | **11.2** (Mouser: ⌀6.3 × 11.2) | **−1.2: collision** |
-| C61 planned replacement | **≤ 9.5** (Ruling C1, control-board Task 5f; MPN not chosen yet) | 0.5 |
+| C61 ECE-A1HN100U, **lying on its side** (Ruling C2, footprint `C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying`) | **6.8** max (6.39 typ.; footprint description and task-5f-report) | 3.2 |
+| *history:* C61 standing (bom.md before Ruling C2) | 11.2 (Mouser: ⌀6.3 × 11.2) | −1.2: collision, fixed by C2 |
 | SW4, SW5, S7, S6 housings | 9.09 (C&K catalogue) | 0.91 |
 | C64 KEMET ESS105M050AB2AA, ⌀4 × 7 | 8.50 seated max (DigiKey) | 1.5 |
 | Q38–Q42 2SC1815 / 2SA1015 (JSCJ, TO-92) | 8.33 (JEDEC TO-92 body max 5.33 + 3.0 assumed lead forming; no drawing in the JSCJ datasheet) | 1.67 |
@@ -97,7 +97,7 @@ The 8 standoff places in `standoffs.json` (requested from the control board) sta
 | H1–H7 screw heads | 2.4 (assumed M3 pan head) | 7.6 |
 
 Assembly rules that follow from this:
-- **C61:** fit only the ≤ 9.5 mm part chosen by Task 5f, never ECE-A1HN100U.
+- **C61:** mount it lying on its side as the footprint shows. Bend the leads 90° about 2 mm from the can, can towards +y. Never mount it standing.
 - **TO-92s:** seat with the body top ≤ 9.5 above the board.
 - **C63/C64:** these are 4 × 7 mm cans with 1.5 mm leads, formed to the 2.0 mm footprint (bom.md).
 
@@ -124,4 +124,4 @@ Frames:
 1. **Sample checks** (cap grip, 1300-A line direction, Kilo pointer angle, lever heights): see the top of this page.
 2. **Grayhill 56DP30 has adjustable stops.** Fit the two stop pins for 4 positions at assembly.
 3. **1300-A stock is low:** 68 at DigiKey; 3 are needed.
-4. **C61:** the bom.md part (6.3 × 11.2) hits the panel. Control-board Task 5f must pick a ≤ 9.5 mm bipolar 10 µF. If none is stocked, C61 stays a collision and the panel stack has to be revisited.
+4. **C61** stays ECE-A1HN100U, mounted lying on its side (Ruling C2): top 6.8 max. Standing, it would hit the panel.

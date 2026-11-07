@@ -5,7 +5,8 @@ Every F-side footprint gets the seated height of its BOM part above the board to
     board's MPN property, else the main part of the reference in mechanical/roland-copper/bom.csv;
   * height: panels/parts.json for that MPN - controls by kind (housing body_top / LED top_max; levers, actuators,
     shafts, bushings and light pipes pass through their panel openings), passives and ICs by "h" (datasheet or
-    product page, cited in the entry; entries with "prefix": true cover a part family such as MFR-25FBF52-*);
+    product page, cited in the entry; entries with "prefix": true cover a part family such as MFR-25FBF52-*;
+    an "MPN@footprint" entry wins for that footprint, because the mounting sets the height - e.g. C61 lying on its side);
   * only when no datasheet height exists: the highest point of the footprint's 3D model (status "model_only", marked);
   * mounting holes H1-H7: an M3 pan-head screw head (ISO 7045 k = 2.4) - assumed (they fasten the synth board below).
 The 3D model height is recorded next to the BOM height for every part with a model ("model_top"), and a BOM part taller
@@ -111,10 +112,14 @@ def bom_mpns(path=BOM_CSV):
     return out
 
 
-def height_entry(mpn, parts):
-    """parts.json entry with a seated height for this MPN: exact key, else the longest "prefix" family key."""
+def height_entry(mpn, parts, fp_name=None):
+    """parts.json entry with a seated height for this MPN: "MPN@footprint" for that footprint (mounting-specific), else
+    the exact key, else the longest "prefix" family key."""
     if not mpn:
         return None, None
+    key = f"{mpn}@{fp_name}" if fp_name else None
+    if key and key in parts and parts[key].get("h") is not None:
+        return key, parts[key]
     if mpn in parts and parts[mpn].get("h") is not None:
         return mpn, parts[mpn]
     fam = [k for k, e in parts.items() if e.get("prefix") and mpn.startswith(k) and e.get("h") is not None]
@@ -155,10 +160,16 @@ def part_row(fp, *, ctl, plan_comp, board_mpn, bom_mpn, parts, model_fn, undersi
     planned = plan_comp.get(fp.ref)
     mpn, src = (planned, "bom_plan") if planned else ((board_mpn, "board") if board_mpn else (bom_mpn, "bom.csv"))
     row.update(mpn=mpn, mpn_source=src if mpn else None)
-    key, e = height_entry(mpn, parts)
+    key, e = height_entry(mpn, parts, row["fpid"])
     if e is not None:
         row.update(status="planned_replacement" if planned and e.get("planned") else "checked", top=e["h"],
                    source=f"parts.json {key}: {e['source']}", why=e.get("notes", ""))
+        if "@" in key:                                     # mounting-specific height: keep the plain-part height as history
+            pk, pe = height_entry(mpn, parts)
+            if pe is not None and pe["h"] != e["h"]:
+                row["history"] = {"mounting": "standard (as the plain MPN entry)", "top": pe["h"],
+                                  "clearance": round(underside - pe["h"], 3), "source": f"parts.json {pk}",
+                                  "note": pe.get("notes", "")}
         if planned:
             cur = board_mpn or bom_mpn
             ck, ce = height_entry(cur, parts)

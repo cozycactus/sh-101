@@ -281,15 +281,7 @@
     "h": 11.2,
     "source": "Mouser product page ECE-A1HN100U: Diameter 6.3 mm, Length 11.2 mm (bipolar 10 uF 50 V, radial, can standing on the board)",
     "checked": "2026-11-07",
-    "notes": "C61 in bom.md: 11.2 tall -> 1.2 mm into the panel underside at 10.0. Being replaced by control-board Task 5f (Ruling C1: same value, <= 9.5 mm tall, 2.5 mm pitch) - see C61-LOWPROFILE-PLANNED."
-  },
-  "C61-LOWPROFILE-PLANNED": {
-    "kind": "component",
-    "h": 9.5,
-    "source": "Ruling C1 / control-board Task 5f scope (progress.md 2026-11-07): C61 becomes a 10 uF bipolar part <= 9.5 mm tall on today's 2.5 mm footprint; MPN not chosen yet",
-    "checked": "2026-11-07",
-    "notes": "Planned replacement placeholder: the clearance check uses the 9.5 limit (0.5 under the panel). Replace with the real MPN and its datasheet height when 5f picks it.",
-    "planned": true
+    "notes": "C61. Standing (as in bom.md before Ruling C2) the 11.2 mm can reaches 1.2 mm into the panel underside at 10.0. Since control-board Task 5f Ruling C2 (2b66acc, 5fe7903) it is mounted lying on its side - see the ECE-A1HN100U@C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying entry, which the clearance check uses for that footprint."
   },
   "EEA-GA1H2R2": {
     "kind": "component",
@@ -304,5 +296,13 @@
     "source": "DigiKey product page ESS105M050AB2AA (18166678): Size 0.157\" Dia (4.00 mm), Height - Seated (Max) 0.335\" (8.50 mm), lead spacing 1.50 mm",
     "checked": "2026-11-07",
     "notes": "C64 (1 uF 50 V), 4 x 7 mm can (seated max 8.5 incl. the lead standoff) per Ruling C1 / bom.md."
+  },
+  "ECE-A1HN100U@C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying": {
+    "kind": "component",
+    "h": 6.8,
+    "h_typ": 6.39,
+    "source": "footprint sh-101:C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying description ('top about 6.3 mm (6.8 max) above the board', can D 6.3 x L 11.2 lying towards +y, body 2.0..13.2 mm from the lead holes) and .superpowers/sdd/2026-11-06-control-board-roland-copper/task-5f-report.md 'Ruling C2' (STEP export: top 6.39); can size from the Mouser ECE-A1HN100U product page (D 6.3, L 11.2)",
+    "checked": "2026-11-07",
+    "notes": "C61 Panasonic ECE-A1HN100U (bipolar 10 uF 50 V) lying on its side (Ruling C2): leads bent 90 deg about 2 mm from the can. Height used: 6.8 (max); 6.39 typical. Key = MPN@footprint: the mounting, not the MPN alone, sets the height."
   }
 }

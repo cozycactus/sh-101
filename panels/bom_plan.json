@@ -1,23 +1,13 @@
 {
-  "note": "Planned control-board BOM for the 3U panel (USER decision 2026-11-07, Ruling P5): the MPN each reference will carry once the control-board tasks (5f, 5g) land. panels/tools/stack.py and panels/tools/clearance.py use these instead of the MPN fields on the working board, so the panel stack can be computed now. Remove an entry once the board carries the same MPN.",
+  "note": "Planned control-board BOM for the 3U panel (USER decision 2026-11-07, Ruling P5): MPNs that the working board does not carry yet. panels/tools/stack.py and panels/tools/clearance.py use these instead of the board's MPN fields. Fix round 2 (2026-11-07): SW4/SW5/S7 (L203031MS02Q), S6 (L102021MS02Q), RV9 (PTV09A-4025F-B104), C61 (ECE-A1HN100U lying, Ruling C2), C63 (EEA-GA1H2R2) and C64 (ESS105M050AB2AA) are now on the board (control-board Task 5f: e62e0c5, 5fe7903) and were dropped from this plan. S2/S3 stay planned until control-board Task 5g places the Grayhill footprint.",
   "mpn": {
     "S2": "56DP30-01-2-AJN",
-    "S3": "56DP30-01-2-AJN",
-    "SW4": "L203031MS02Q",
-    "SW5": "L203031MS02Q",
-    "S7": "L203031MS02Q",
-    "S6": "L102021MS02Q",
-    "RV9": "PTV09A-4025F-B104"
+    "S3": "56DP30-01-2-AJN"
   },
   "light_pipe": {
     "D36": "PLP2-125",
     "D37": "PLP2-125"
   },
-  "component": {
-    "C61": "C61-LOWPROFILE-PLANNED",
-    "C63": "EEA-GA1H2R2",
-    "C64": "ESS105M050AB2AA"
-  },
-  "standoff": "970100321",
-  "component_note": "Planned replacements of passive parts (Ruling C1, control-board Task 5f): C63/C64 4 x 7 mm (bom.md), C61 a <= 9.5 mm bipolar 10 uF (MPN not chosen yet). Other top-side parts take their MPN from the board, else from mechanical/roland-copper/bom.csv (main)."
+  "component": {},
+  "standoff": "970100321"
 }

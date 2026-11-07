@@ -6,11 +6,8 @@
  "underside": 10.0,
  "min_clearance": 0.5,
  "collisions": [],
- "planned_replacements": [
-  "C61: ECE-A1HN100U (top 11.2, clearance -1.2) -> C61-LOWPROFILE-PLANNED (top 9.5, clearance 0.5)"
- ],
+ "planned_replacements": [],
  "model_lower_than_bom": [
-  "C61 (C61-LOWPROFILE-PLANNED): BOM 9.5 vs model 7.0",
   "U17 (CD4013BE): BOM 4.57 vs model 3.68",
   "U18 (TL022CP): BOM 5.33 vs model 3.68",
   "Q42 (2SA1015(RANGE:200-400)): BOM 8.33 vs model 7.3",
@@ -49,25 +46,6 @@
    "source": "parts.json 56DP30-01-2-AJN mount_face (datasheet)",
    "why": "panel-mounted: mounting face 0.42 below the underside (lockwasher), bushing and shaft pass the 6.45 panel hole",
    "clearance": 0.42
-  },
-  {
-   "ref": "C61",
-   "fpid": "C_Radial_D6.3mm_H7.0mm_P2.50mm",
-   "model_top": 7.0,
-   "model": "C_Radial_D6.3mm_H7.0mm_P2.50mm.step",
-   "mpn": "C61-LOWPROFILE-PLANNED",
-   "mpn_source": "bom_plan",
-   "status": "planned_replacement",
-   "top": 9.5,
-   "source": "parts.json C61-LOWPROFILE-PLANNED: Ruling C1 / control-board Task 5f scope (progress.md 2026-11-07): C61 becomes a 10 uF bipolar part <= 9.5 mm tall on today's 2.5 mm footprint; MPN not chosen yet",
-   "why": "Planned replacement placeholder: the clearance check uses the 9.5 limit (0.5 under the panel). Replace with the real MPN and its datasheet height when 5f picks it.",
-   "replaces": {
-    "mpn": "ECE-A1HN100U",
-    "top": 11.2,
-    "clearance": -1.2,
-    "source": "parts.json ECE-A1HN100U"
-   },
-   "clearance": 0.5
   },
   {
    "ref": "S6",
@@ -127,7 +105,7 @@
    "model_top": 4.0,
    "model": "CP_Radial_D4.0mm_P2.00mm.step",
    "mpn": "ESS105M050AB2AA",
-   "mpn_source": "bom_plan",
+   "mpn_source": "board",
    "status": "checked",
    "top": 8.5,
    "source": "parts.json ESS105M050AB2AA: DigiKey product page ESS105M050AB2AA (18166678): Size 0.157\" Dia (4.00 mm), Height - Seated (Max) 0.335\" (8.50 mm), lead spacing 1.50 mm",
@@ -244,7 +222,7 @@
    "model_top": 4.0,
    "model": "CP_Radial_D4.0mm_P2.00mm.step",
    "mpn": "EEA-GA1H2R2",
-   "mpn_source": "bom_plan",
+   "mpn_source": "board",
    "status": "checked",
    "top": 7.0,
    "source": "parts.json EEA-GA1H2R2: DigiKey product page EEA-GA1H2R2 (2504595): Size 0.157\" Dia (4.00 mm), Height - Seated (Max) 0.276\" (7.00 mm), lead spacing 1.50 mm",
@@ -289,6 +267,26 @@
    "source": "parts.json PTL30-15O0-105A2 body_top (datasheet)",
    "why": "housing; the lever passes the panel slot",
    "clearance": 3.0
+  },
+  {
+   "ref": "C61",
+   "fpid": "C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying",
+   "model_top": 6.3,
+   "model": "C_Radial_D6.3mm_H11.0mm_P2.50mm.step",
+   "mpn": "ECE-A1HN100U",
+   "mpn_source": "board",
+   "status": "checked",
+   "top": 6.8,
+   "source": "parts.json ECE-A1HN100U@C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying: footprint sh-101:C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying description ('top about 6.3 mm (6.8 max) above the board', can D 6.3 x L 11.2 lying towards +y, body 2.0..13.2 mm from the lead holes) and .superpowers/sdd/2026-11-06-control-board-roland-copper/task-5f-report.md 'Ruling C2' (STEP export: top 6.39); can size from the Mouser ECE-A1HN100U product page (D 6.3, L 11.2)",
+   "why": "C61 Panasonic ECE-A1HN100U (bipolar 10 uF 50 V) lying on its side (Ruling C2): leads bent 90 deg about 2 mm from the can. Height used: 6.8 (max); 6.39 typical. Key = MPN@footprint: the mounting, not the MPN alone, sets the height.",
+   "history": {
+    "mounting": "standard (as the plain MPN entry)",
+    "top": 11.2,
+    "clearance": -1.2,
+    "source": "parts.json ECE-A1HN100U",
+    "note": "C61. Standing (as in bom.md before Ruling C2) the 11.2 mm can reaches 1.2 mm into the panel underside at 10.0. Since control-board Task 5f Ruling C2 (2b66acc, 5fe7903) it is mounted lying on its side - see the ECE-A1HN100U@C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying entry, which the clearance check uses for that footprint."
+   },
+   "clearance": 3.2
   },
   {
    "ref": "RV10",

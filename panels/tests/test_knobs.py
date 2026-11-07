@@ -160,16 +160,20 @@ def test_stack_json_written(ctl, knobs):
 def test_every_top_side_part_clears_the_panel():
     """panels/clearance.json (panels/tools/clearance.py): every F-side part, at the seated height of its BOM part
     (datasheet / product page), stays >= 0.5 mm under the panel underside (10.0); parts that pass through the panel
-    are exempt; C61 (ECE-A1HN100U, 6.3 x 11.2) is listed as a planned low-profile replacement."""
+    are exempt; C61 (ECE-A1HN100U, 6.3 x 11.2) is checked lying on its side (Ruling C2), with the standing collision
+    kept as its history."""
     cj = json.loads(CLEARANCE_PATH.read_text())
     assert cj["underside"] == 10.0 and cj["min_clearance"] == 0.5
     assert cj["collisions"] == [], cj["collisions"]
     refs = {p["ref"]: p for p in cj["parts"]}
     c61 = refs["C61"]
-    assert c61["status"] == "planned_replacement" and c61["top"] <= 9.5
-    assert c61["replaces"]["mpn"] == "ECE-A1HN100U" and c61["replaces"]["clearance"] < 0      # the bom.md part collides
-    assert any(s.startswith("C61:") for s in cj["planned_replacements"])
+    assert c61["mpn"] == "ECE-A1HN100U" and c61["fpid"] == "C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying"
+    assert c61["status"] == "checked" and c61["top"] == 6.8 and "Ruling C2" in c61["source"]
+    assert c61["history"]["top"] == 11.2 and c61["history"]["clearance"] < 0              # standing it would hit the panel
     assert refs["C63"]["mpn"] == "EEA-GA1H2R2" and refs["C64"]["mpn"] == "ESS105M050AB2AA"   # 4 x 7 mm (bom.md)
+    plan = controls.load_plan()
+    for ref in plan["mpn"]:                                   # nothing planned that the board already carries
+        assert refs[ref]["mpn"] == plan["mpn"][ref]
     for p in cj["parts"]:
         assert p["status"] in ("checked", "passes_panel", "planned_replacement"), p             # no model-only heights
         assert not p["source"].startswith("3D model"), p
@@ -212,11 +216,19 @@ def test_clearance_uses_bom_height_not_model(tmp_path):
     assert by["R99"]["top"] == 2.4 and by["R99"]["source"].startswith("parts.json MFR-25FBF52")   # family entry
     assert by["X99"]["status"] == "unknown" and any(c.startswith("X99") for c in collisions)
     # a planned replacement is checked at its planned height and reports the part it replaces
+    parts_p = dict(parts, **{"PLANNED-LOW-X": {"kind": "component", "h": 9.0, "planned": True, "source": "test"}})
     rows, collisions, planned, _ = clearance.assess_rows(
-        fps[:1], ctl={}, plan_comp={"C99": "C61-LOWPROFILE-PLANNED"}, board_mpns={}, bom=bom, parts=parts,
+        fps[:1], ctl={}, plan_comp={"C99": "PLANNED-LOW-X"}, board_mpns={}, bom=bom, parts=parts_p,
         model_fn=lambda fp: (7.0, "fake.step"), underside=10.0)
     assert rows[0]["status"] == "planned_replacement" and rows[0]["replaces"]["mpn"] == "ECE-A1HN100U"
     assert collisions == [] and planned and planned[0].startswith("C99")
+    # an MPN@footprint entry (the mounting sets the height) wins for that footprint and keeps the plain height as history
+    lying = _synthetic_fps(tmp_path, [("C97", "sh-101:C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying", 50)])
+    rows, collisions, _, _ = clearance.assess_rows(
+        lying, ctl={}, plan_comp={}, board_mpns={"C97": "ECE-A1HN100U"}, bom={}, parts=parts,
+        model_fn=lambda fp: (6.3, "fake.step"), underside=10.0)
+    assert rows[0]["top"] == 6.8 and rows[0]["mpn_source"] == "board" and collisions == []
+    assert rows[0]["history"]["top"] == 11.2 and rows[0]["history"]["clearance"] == pytest.approx(-1.2)
 
 
 def test_models_match_their_drawings(knobs):
