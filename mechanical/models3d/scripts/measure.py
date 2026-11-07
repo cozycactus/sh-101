@@ -148,22 +148,24 @@ def kc34():
     return m, R
 
 
-def ckl(kind):
-    f = "L203011MS02Q.step" if kind == "L203" else "L102011MS02Q.step"
+def ckl(kind, actuator="01"):
+    f = "%s%s1MS02Q.step" % (kind, actuator)
     m = Model(M + f)
     R = []
     h = m.get("housing"); a = m.get("actuator"); t = m.get("terminal_")
     hb = bbox(h)
-    L = 0.941 * IN if kind == "L203" else 0.752 * IN
+    L = 0.941 * IN if kind == "L203" else 0.752 * IN          # L102 / L202: 2-position housing
     R.append(("Housing length", L, ext(h, "y"), "housing y extent"))
     R.append(("Housing width", 0.425 * IN, ext(h, "x"), "housing x extent"))
     R.append(("Housing top above seating plane", 0.358 * IN if kind == "L203" else (0.288 + 0.070) * IN, hb[5], "housing max z (seating z=0)"))
     core = box_common(h, -500, -L / 2 + 3, -500, 500, L / 2 - 3, 500)
     R.append(("Stand-off height (housing bottom above seating)", 0.070 * IN, bbox(core)[2], "housing min z away from the end bars"))
-    if kind == "L102":
+    if kind != "L203":
         R.append(("Housing height (top to housing bottom)", 0.288 * IN, hb[5] - bbox(core)[2], ""))
     ab = bbox(a)
-    R.append(("Actuator height above housing", 0.200 * IN, ab[5] - hb[5], "actuator max z - housing max z"))
+    act_h = {"01": 0.200, "02": 0.335, "03": 0.375}[actuator] * IN
+    R.append(("Actuator %s height above housing (p.I-20)" % actuator, act_h, ab[5] - hb[5], "actuator max z - housing max z"))
+    R.append(("Actuator top above seating plane", 0.358 * IN + act_h, ab[5], "actuator max z (seating z=0)"))
     R.append(("Actuator width", 0.125 * IN, ext(a, "x"), "actuator x extent"))
     R.append(("Actuator length (along slide)", 0.200 * IN, ext(a, "y"), "actuator y extent"))
     tl = 0.226 * IN if kind == "L203" else 0.221 * IN
@@ -177,17 +179,18 @@ def ckl(kind):
     b = pcs[0]["bbox"]
     R.append(("Terminal width", 0.050 * IN, b[4] - b[1], "section y extent"))
     R.append(("Terminal thickness", 0.020 * IN, b[3] - b[0], "section x extent"))
-    R.append(("Terminal count", 8 if kind == "L203" else 3, len(pcs), "section pieces"))
+    R.append(("Terminal count", {"L203": 8, "L102": 3, "L202": 6}[kind], len(pcs), "section pieces"))
     tr = (0.160 * IN if kind == "L203" else 0.150 * IN)
     return m, R
 
 
-def ptv():
-    m = Model(M + "PTV09A-4020F-B104.step")
+def ptv(L=20):
+    m = Model(M + "PTV09A-40%dF-B104.step" % L)
+    F = {20: 7.0, 25: 12.0}[L]                  # p.2 F-type table
     R = []
     sh = m.get("shaft"); br = m.get("bracket"); pins = m.get("pin_")
     sb = bbox(sh)
-    R.append(("L: seating plane to shaft tip (L=20 +-0.5)", 20.0, sb[5], "shaft max z"))
+    R.append(("L: seating plane to shaft tip (L=%d +-0.5)" % L, float(L), sb[5], "shaft max z"))
     # flat start: scan the section area
     full = None
     zs = np.arange(8.5, sb[5] - 0.6, 0.05)
@@ -197,7 +200,7 @@ def ptv():
         areas.append(volume(c) / 0.01)
     areas = np.array(areas)
     flat_z = zs[np.argmax(areas < areas[0] - 1.0)]
-    R.append(("F: flat length (F-type, L=20 -> F=7)", 7.0, sb[5] - flat_z, "tip - first z with reduced section (0.05 scan)"))
+    R.append(("F: flat length (F-type, L=%d -> F=%g)" % (L, F), F, sb[5] - flat_z, "tip - first z with reduced section (0.05 scan)"))
     R.append(("Shaft diameter (6.0 +0/-0.1)", 6.0, width_at(sh, 10.0, "x"), "section z=10"))
     c = box_common(sh, z0=16.995, z1=17.005)
     wmin, amin = min((ext(rot(c, (0, 0, 1), a), "x"), a) for a in np.arange(0, 180, 0.5))
@@ -275,16 +278,27 @@ def pta():
     return m, R
 
 
+ALL = [
+        ("L203031MS02Q", lambda: ckl("L203", "03"), ["SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T.kicad_mod",
+                                                    "SW_Slide_CK_L203011MS02Q_DP3T_EG2301B-pinmap.kicad_mod"]),
+        ("L102021MS02Q", lambda: ckl("L102", "02"), ["SW_Slide_CK_L102011MS02Q_SPDT.kicad_mod"]),
+        ("PTV09A-4025F-B104", lambda: ptv(25), ["Potentiometer_Bourns_PTV09A-4_Single_RearMount.kicad_mod"]),
+]
+
 if __name__ == "__main__":
+    # usage: measure.py out.json [KEY ...]   (no keys: the Task 5e set; keys from ALL (Task 5f) or the 5e set)
     out = {}
-    for key, fn, fp in [
+    TASK5E = [
         ("KC34A30.001NPS", kc34, ["SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap.kicad_mod"]),
         ("L203011MS02Q", lambda: ckl("L203"), ["SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T.kicad_mod",
                                               "SW_Slide_CK_L203011MS02Q_DP3T_EG2301B-pinmap.kicad_mod"]),
         ("L102011MS02Q", lambda: ckl("L102"), ["SW_Slide_CK_L102011MS02Q_SPDT.kicad_mod"]),
         ("PTV09A-4020F-B104", ptv, ["Potentiometer_Bourns_PTV09A-4_Single_RearMount.kicad_mod"]),
         ("PTA3043-2015DP", pta, ["Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5.kicad_mod"]),
-    ]:
+    ]
+    keys = sys.argv[2:]
+    todo = [it for it in TASK5E + ALL if it[0] in keys] if keys else TASK5E
+    for key, fn, fp in todo:
         m, R = fn()
         rows = [{"feature": a, "ds": b, "meas": c, "diff": c - b, "how": d} for a, b, c, d in R]
         checks = {}

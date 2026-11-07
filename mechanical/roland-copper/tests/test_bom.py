@@ -33,6 +33,8 @@ GROUP_REFS = {
     "LED": ["D36", "D37"] + [f"D{i}" for i in range(40, 47)],
     "R": R_REFS,
     "C": ["C60", "C61", "C63", "C64", "C162"],
+    "LP": ["LP1", "LP2"],                              # Task 5f: light pipes over D36, D37 (front panel, mechanical)
+    "SO": [f"SO{i}" for i in range(1, 9)],             # Task 5f: panel standoffs (panels/standoffs.json SO1-SO8)
 }
 GROUPS = list(GROUP_REFS)
 BUYABLE = {"Mouser", "DigiKey", "LCSC"}
@@ -108,6 +110,9 @@ def test_candidate_fields(cands):
     for c in cands:
         assert c["step_url"] == "none" or c["step_url"].startswith("https://"), c["mpn"]
         assert c["datasheet"].startswith("https://") and c["pins_source"], c["mpn"]
+        if c.get("mechanical"):                         # Task 5f: panel parts, no board pins
+            assert c["qty"] == len(c["refs"]) and c["pins_mm"] == [] and c["group"] in ("LP", "SO"), c["mpn"]
+            continue
         assert len(c["pins_mm"]) >= 2 and all(len(p) == 2 for p in c["pins_mm"]), c["mpn"]
         for ref, pins in c.get("pins_mm_by_ref", {}).items():
             assert ref in c["refs"] and len(pins) == len(c["pins_mm"]), (c["mpn"], ref)

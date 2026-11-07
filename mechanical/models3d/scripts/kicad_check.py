@@ -8,7 +8,7 @@ from cqlib import *
 FP = "/Users/ruslanmigirov/cozycactus/sh-101/lib/footprints/sh-101.pretty/"
 M = "/Users/ruslanmigirov/cozycactus/sh-101/lib/3dmodels/sh101_made/"
 CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
-D = sys.argv[1]
+D = sys.argv[1]                  # usage: kicad_check.py out_dir [5f]
 os.makedirs(D, exist_ok=True)
 
 ITEMS = [  # ref, footprint, model, position (board mm), rotation
@@ -20,6 +20,16 @@ ITEMS = [  # ref, footprint, model, position (board mm), rotation
     ("RV10", "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5", "PTA3043-2015DP.step", (30, 80), 0),
     ("RV11", "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5", "PTA3043-2015DP.step", (90, 80), 90),
 ]
+
+ITEMS_5F = [  # Task 5f: actuator 03 C&K parts and the 25 mm PTV09
+    ("SW4", "SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T", "L203031MS02Q.step", (40, 40), 0),
+    ("S7", "SW_Slide_CK_L203011MS02Q_DP3T_EG2301B-pinmap", "L203031MS02Q.step", (60, 40), 0),
+    ("S6", "SW_Slide_CK_L102011MS02Q_SPDT", "L102021MS02Q.step", (80, 40), 0),
+    ("S6R", "SW_Slide_CK_L102011MS02Q_SPDT", "L102021MS02Q.step", (100, 40), 90),
+    ("RV9", "Potentiometer_Bourns_PTV09A-4_Single_RearMount", "PTV09A-4025F-B104.step", (125, 40), 270),
+]
+if sys.argv[2:] == ["5f"]:
+    ITEMS = ITEMS_5F
 
 HEADER = open(os.path.join(os.path.dirname(__file__), "board_header.txt")).read()
 

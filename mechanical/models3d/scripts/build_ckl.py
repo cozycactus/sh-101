@@ -1,7 +1,12 @@
-"""C&K L203011MS02Q (DP3T) / L102011MS02Q (SPDT), MS PC thru-hole, actuator 01 (.200" high),
-terminations 02 (PC thru-hole). C&K catalog (LCSC copy C2817536) p.544 (I-21) MS drawings and
-p.546 (I-23) termination 02. KiCad-native frame: origin = body centre on the seating plane (z=0),
-+z up, model y = -footprint y. Usage: build_ckl.py L203|L102 out.step"""
+"""C&K L203 (DP3T) / L102 (SPDT) / L202 (DPDT), MS PC thru-hole, actuator 01 (.200" high) or 03 (.375" high),
+terminations 02 (PC thru-hole). C&K catalog (LCSC copy C2817536) p.543 (I-20) actuator options, p.544 (I-21) MS
+drawings and p.546 (I-23) termination 02. KiCad-native frame: origin = body centre on the seating plane (z=0),
++z up, model y = -footprint y.
+Usage: build_ckl.py L203|L102|L202 out.step [01|02|03]      (actuator, default 01)
+  L203011MS02Q / L102011MS02Q (Task 5e): actuator 01, .200 above the housing top.
+  L203031MS02Q (Task 5f): actuator 03, .375 above the housing top; L102021MS02Q (Task 5f, P5): actuator 02, .335.
+  p.I-20 draws 01, 02, 03 and 05 alike (knurled top, only the height differs), so 02 / 03 are 01 made taller: same
+  .125 x .200 section, same knurl grooves."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadquery as cq
@@ -9,6 +14,8 @@ from cqlib import write_step
 
 IN = 25.4
 kind, OUT = sys.argv[1], sys.argv[2]
+ACTUATOR = sys.argv[3] if len(sys.argv) > 3 else "01"
+assert kind in ("L203", "L102", "L202") and ACTUATOR in ("01", "02", "03"), (kind, ACTUATOR)
 
 W = 0.425 * IN                     # 10.80 (3-pos) / 10.79 (2-pos)
 if kind == "L203":
@@ -20,7 +27,6 @@ if kind == "L203":
     rows = [-1.5, -0.5, 0.5, 1.5]  # x 4.60
     cols = [-1, 1]                 # x 5.72/2
     act_pos = 0.0                  # middle position
-    product = "L203011MS02Q"
 else:
     LEN = 0.752 * IN               # 19.10
     TOP = (0.288 + 0.070) * IN     # 7.32 housing + 1.78 standoff = 9.09
@@ -28,14 +34,14 @@ else:
     STEP_TRAVEL = 0.150 * IN       # 3.81 (2 positions)
     NPOS = 2
     rows = [-1, 0, 1]
-    cols = [1]                     # SP model: one column (the footprint's right column, x=+2.8575)
+    cols = [1] if kind == "L102" else [-1, 1]   # SP: the footprint's right column (x=+2.8575); DP: both
     act_pos = -STEP_TRAVEL / 2     # thrown to the model -y end (footprint pad-1 end); not given
-    product = "L102011MS02Q"
+product = kind + ACTUATOR + "1MS02Q"
 
 STANDOFF = 0.070 * IN              # 1.78
 PITCH = 0.181 * IN                 # 4.5974
 COLSP = 0.225 * IN                 # 5.715
-ACT_H = 0.200 * IN                 # 5.08 above housing top (actuator 01)
+ACT_H = {"01": 0.200, "02": 0.335, "03": 0.375}[ACTUATOR] * IN   # above the housing top: 01 5.08, 02 8.509, 03 9.525 (p.I-20)
 ACT_W = 0.125 * IN                 # 3.18
 ACT_L = 0.200 * IN                 # 5.08 (side view, along the slide)
 T_W, T_T = 0.050 * IN, 0.020 * IN  # 1.27 x 0.51 terminal

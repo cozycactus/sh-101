@@ -28,7 +28,9 @@ DS_KC = "https://www.e-switch.com/wp-content/uploads/2022/06/KC.pdf"
 DS_CK_L = "https://datasheet.lcsc.com/datasheet/pdf/adaca51e1938492bb666534a0c6bd29d.pdf?productCode=C2817536"
 SLIDE_POT = "Slide potentiometer, 30 mm travel"      # Task 5d (spec Amendment 2): 30 mm travel, 15 mm lever
 
-FIELDS = {"RV9": dict(Value="100kB", Description="Potentiometer, rotary", MPN="PTV09A-4020F-B104", Datasheet=DS_PTV)}
+# Task 5f (user decision 2026-11-07, panel heights; ruling P5): RV9 25 mm shaft, SW4/SW5/S7 actuator 03 (02 not
+# stocked), S6 actuator 02
+FIELDS = {"RV9": dict(Value="100kB", Description="Potentiometer, rotary", MPN="PTV09A-4025F-B104", Datasheet=DS_PTV)}
 for _r in (10, 11, 20):
     FIELDS[f"RV{_r}"] = dict(Value="100kA", Description=SLIDE_POT, MPN="PTA3043-2015DPA104", Datasheet=DS_PTA)
 for _r in (12, 13, 14, 15, 16, 17, 18, 19, 21, 24):
@@ -41,11 +43,18 @@ for _r in ("S2", "S3"):
                       MPN="KC34A30.001NPS", Datasheet=DS_KC)
 for _r in ("SW4", "SW5"):
     FIELDS[_r] = dict(Value="SP3T", Description="Slide switch, single pole three positions (both poles of a DP3T "
-                      "part wired as one SP3T)", MPN="L203011MS02Q", Datasheet=DS_CK_L)
-FIELDS["S6"] = dict(Value="SPDT", Description="Slide switch, single pole double throw", MPN="L102011MS02Q",
+                      "part wired as one SP3T)", MPN="L203031MS02Q", Datasheet=DS_CK_L)
+FIELDS["S6"] = dict(Value="SPDT", Description="Slide switch, single pole double throw", MPN="L102021MS02Q",
                     Datasheet=DS_CK_L)
 FIELDS["S7"] = dict(Value="DP3T", Description="Slide switch, double pole three positions, middle position open",
-                    MPN="L203011MS02Q", Datasheet=DS_CK_L)
+                    MPN="L203031MS02Q", Datasheet=DS_CK_L)
+# Task 5f, ruling C1 (panel underside 10 mm): 4 x 7 mm 50 V parts (>= 2 x the +5V / +14V rail), leads formed to the
+# 2.0 mm pitch of the unchanged CP_Radial_D5.0mm_P2.00mm footprint (no stocked 5 x 7 / 2.0 mm part)
+_FORMED = "4 x 7 mm part, leads formed from 1.5 to 2.0 mm pitch for the 5 mm / 2.0 mm footprint (Task 5f)"
+FIELDS["C63"] = dict(Value="2.2u 50V", Description=f"Polarized capacitor; EEA-GA1H2R2 {_FORMED}", MPN="EEA-GA1H2R2",
+                     Datasheet="https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1041.pdf")
+FIELDS["C64"] = dict(Value="1u 50V", Description=f"Polarized capacitor; ESS105M050AB2AA {_FORMED}",
+                     MPN="ESS105M050AB2AA", Datasheet="https://yageogroup.com/content/datasheet/asset/file/KEM_A4057_ESS")
 
 # vendor fields that named the replaced parts (Alpha SR1712F on S2/S3, SnapEDA E-Switch EG2301B on S7,
 # C&K OS102011 on S6)

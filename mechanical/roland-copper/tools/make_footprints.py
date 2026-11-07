@@ -290,7 +290,8 @@ def ptv09a4():
     body = unary_union([box(-5.0, -5.5, 5.0, 6.5), box(-5.7, -0.75, 5.7, 0.75)])   # + bracket tabs, 11.4 over
     fab = circle(0, 0, 3.0, "F.Fab", FAB_W) + line(-2.1, 2.1, 2.1, -2.1, "F.Fab", FAB_W)
     mark = line(-3.85, 7.8, -3.85, 6.2, "F.SilkS", SILK_W)
-    descr = ("Bourns PTV09A-4 9 mm potentiometer, horizontal/rear mount, bushingless (PTV09A-4020F-B104); "
+    descr = ("Bourns PTV09A-4 9 mm potentiometer, horizontal/rear mount, bushingless (PTV09A-4025F-B104, 25 mm "
+             "F-type shaft, Task 5f; the layout is the same for every PTV09A-4 shaft length); "
              "origin = shaft centre. Bourns PTV09 datasheet PTV09.pdf p.1 'Recommended PCB layout "
              "(horizontal/rear mount)': pins 1,2,3 at 2.5 (5.0 span), holes 1.0 +0.2/-0 (drilled 1.1); bracket "
              "slots 1.8 x 2.2 +0.2/-0 (drilled 1.9 x 2.3), 10.6 over the slot outer edges (8.8 between centres), "
@@ -299,11 +300,12 @@ def ptv09a4():
              "pins 1.5 wide (front view), 0.8 thick (PTV09A-3/-7 views). KiCad's stock "
              "PTV09A-1 footprint has pins 1 and 3 swapped relative to this layout; the datasheet is followed, as "
              "in the project's previous PTV09A4020FB103 footprint. Bracket slots are unnumbered (no net, R13). "
-             "No KiCad stock model for -4; 3D model (Task 5e): sh101_made/PTV09A-4020F-B104.step = the Bourns "
-             "PTV09A-4225F-B104 STEP with the shaft cut to L=20, F=7 (F-type table), in this footprint's frame.")
+             "No KiCad stock model for -4; 3D model (Task 5f): sh101_made/PTV09A-4025F-B104.step = the Bourns "
+             "PTV09A-4225F-B104 STEP (tip at 25.5) with 0.5 mm taken out of the round part of the shaft: L=25, F=12 "
+             "(p.2 F-type table), in this footprint's frame.")
     return footprint("Potentiometer_Bourns_PTV09A-4_Single_RearMount", descr,
                      "Bourns PTV09A-4 potentiometer 9mm rear mount", pads, body, fab, mark,
-                     model=MADE3D + "PTV09A-4020F-B104.step")
+                     model=MADE3D + "PTV09A-4025F-B104.step")
 
 
 # ---------------------------------------------------------------- KC34 rotary
@@ -380,8 +382,8 @@ L203_COMMON = ("C&K L-series catalog (LCSC copy C2817536, pdf p.544 = page I-21)
                "models': terminals in 2 columns .225 (5.72) x 4 rows .181 (4.60), body .425 x .941 (10.80 x 23.90) "
                "centred on the terminals, holes .065 (1.65) dia as in the MS layout; pdf p.543 'Switch and lock "
                "function': L203 DP3T, each pole is a 4-terminal BRIDGING contact (positions join 1-2 / 2-3 / 3-4 "
-               "and 5-6 / 6-7 / 7-8), no single common terminal. No KiCad stock 3D model; 3D model (Task 5e): "
-               "sh101_made/L203011MS02Q.step, built from pages I-21 / I-23.")
+               "and 5-6 / 6-7 / 7-8), no single common terminal. No KiCad stock 3D model; 3D model (Task 5f): "
+               "sh101_made/L203031MS02Q.step (actuator 03 .375 high, page I-20), built from pages I-20 / I-21 / I-23.")
 
 
 def l203(name, mapping, extra):
@@ -389,9 +391,10 @@ def l203(name, mapping, extra):
     pads = [Pad(mapping[k], *t[k], 2.4, 0.065 * IN, "circle") for k in range(1, 9)]
     body = box(-0.425 * IN / 2, -0.941 * IN / 2, 0.425 * IN / 2, 0.941 * IN / 2)
     fab = rect(-1.4, -6.0, 1.4, 6.0, "F.Fab", FAB_W)          # actuator slot (travel area)
-    descr = f"C&K L203011MS02Q slide switch DP3T, PC thru-hole; origin = body centre. {L203_COMMON} {extra}"
+    descr = (f"C&K L203031MS02Q slide switch DP3T, actuator 03 (Task 5f; the pattern is the same for every L203 MS 02 "
+             f"part, e.g. L203011MS02Q), PC thru-hole; origin = body centre. {L203_COMMON} {extra}")
     return footprint(name, descr, "slide switch C&K L203 DP3T", pads, body, fab,
-                     model=MADE3D + "L203011MS02Q.step")
+                     model=MADE3D + "L203031MS02Q.step")
 
 
 def l203_as_sp3t():
@@ -420,16 +423,17 @@ def l102():
     pads = [Pad("1", x, L_ROW, 2.4, d, "rect"), Pad("2", x, 0, 2.4, d), Pad("3", x, -L_ROW, 2.4, d)]
     body = box(-0.425 * IN / 2, -0.752 * IN / 2, 0.425 * IN / 2, 0.752 * IN / 2)
     fab = rect(-1.4, -3.0, 1.4, 3.0, "F.Fab", FAB_W)
-    descr = ("C&K L102011MS02Q slide switch SPDT, PC thru-hole; origin = body centre. C&K L-series catalog "
+    descr = ("C&K L102021MS02Q slide switch SPDT, actuator 02 (.335 high; Task 5f, ruling P5; the pattern is the same "
+             "for every L102 MS 02 part, e.g. L102011MS02Q), PC thru-hole; origin = body centre. C&K L-series catalog "
              "(LCSC copy C2817536, pdf p.544 = page I-21) 'MS PC thru-hole, 2 position models': terminals .225 "
              "(5.71) columns x .181 (4.60) rows, body .425 x .752 (10.79 x 19.10) centred on the 2-column "
              "pattern, holes .065 (1.65) dia; terminal view numbers 3,2,1 (right column, top->bottom) and 6,5,4; "
              "an SP model has the 1-2-3 column only (taken as the right column, terminal view read as top view - "
              "not stated in the catalog). pdf p.543: L102 SPDT, bridging contact 1-2 / 2-3, common = 2. Pad "
              "numbers = C&K numbers = symbol sh-101:OS102011MS2QN1 pins 1,2,3. No KiCad stock 3D model; 3D model "
-             "(Task 5e): sh101_made/L102011MS02Q.step, built from pages I-21 / I-23.")
+             "(Task 5f): sh101_made/L102021MS02Q.step (actuator 02, page I-20), built from pages I-20 / I-21 / I-23.")
     return footprint("SW_Slide_CK_L102011MS02Q_SPDT", descr, "slide switch C&K L102 SPDT", pads, body, fab,
-                     model=MADE3D + "L102011MS02Q.step")
+                     model=MADE3D + "L102021MS02Q.step")
 
 
 FOOTPRINTS = {

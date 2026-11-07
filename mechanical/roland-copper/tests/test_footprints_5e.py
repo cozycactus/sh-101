@@ -9,6 +9,9 @@ Checked here:
     RV22 / RV23 / RV25 keep Bourns' own PTL30 STEP;
   * outside those blocks the working PCB is byte-identical to the last commit before Task 5e (BASE_REV); inside the
     model-only blocks only the model entry changed; S2 / S3 keep place, rotation, uuid, path and pad nets.
+Task 5f changed RV9, S6, S7, SW4 and SW5 again (taller parts, tests/test_task5f.py): the library checks follow
+today's library (MODEL_FP), the board checks read the Task 5e board from git (RESULT_REV) unless T5E_PROJ names a
+project to check (ruling R39: a task's tests do not read files that later tasks change).
 """
 import math
 import os
@@ -25,9 +28,10 @@ sys.path.insert(0, str(ROOT / "tools"))
 import make_footprints as mf  # noqa: E402
 from splice import blocks_by_ref  # noqa: E402
 
-PROJ = pathlib.Path(os.environ.get("T5E_PROJ", REPO / "sh101-control"))
+PROJ = pathlib.Path(os.environ["T5E_PROJ"]) if os.environ.get("T5E_PROJ") else None
 PCB = "sh-101_control_board.kicad_pcb"
 BASE_REV = "53a32e9"              # last commit before Task 5e (plan amendment); its board is the 5e starting point
+RESULT_REV = "d92154f"            # the Task 5e working PCB (R56); Task 5f changed five of its blocks again
 LIBFP = REPO / "lib" / "footprints" / "sh-101.pretty"
 MADE = "${KIPRJMOD}/../lib/3dmodels/sh101_made/"
 KC = "SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap"
@@ -53,7 +57,7 @@ def drawing_xy(term):
 R55 = {"A": "1", 1: "5", 2: "4", 3: "3", 4: "2", "C": "10", 9: "9", 10: "8", 11: "7", 12: "6", 6: "MH1", 7: "MH2",
        5: "", 8: "", "B": ""}
 
-MODEL_FP = {
+MODEL_FP_5E = {                  # the Task 5e state (board blocks of RESULT_REV)
     KC: "KC34A30.001NPS.step",
     "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5": "PTA3043-2015DP.step",
     "Potentiometer_Bourns_PTV09A-4_Single_RearMount": "PTV09A-4020F-B104.step",
@@ -61,6 +65,13 @@ MODEL_FP = {
     "SW_Slide_CK_L203011MS02Q_DP3T_EG2301B-pinmap": "L203011MS02Q.step",
     "SW_Slide_CK_L102011MS02Q_SPDT": "L102011MS02Q.step",
 }
+MODEL_FP = dict(MODEL_FP_5E)      # today's library: Task 5f taller parts (ruling P5: actuator 03 / 02, 25 mm shaft)
+MODEL_FP.update({
+    "Potentiometer_Bourns_PTV09A-4_Single_RearMount": "PTV09A-4025F-B104.step",
+    "SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T": "L203031MS02Q.step",
+    "SW_Slide_CK_L203011MS02Q_DP3T_EG2301B-pinmap": "L203031MS02Q.step",
+    "SW_Slide_CK_L102011MS02Q_SPDT": "L102021MS02Q.step",
+})
 MODEL_REFS = ["RV9"] + [f"RV{i}" for i in range(10, 22)] + ["RV24", "S2", "S3", "S6", "S7", "SW4", "SW5"]
 PTL_REFS = ["RV22", "RV23", "RV25"]
 KC_REFS = ("S2", "S3")
@@ -169,7 +180,12 @@ def test_model_pins_go_through_the_holes(fp):
 # ------------------------------------------------------------------------------- board
 @pytest.fixture(scope="module")
 def board():
-    return (PROJ / PCB).read_text()
+    if PROJ is not None:
+        return (PROJ / PCB).read_text()
+    text = git_show(RESULT_REV, f"sh101-control/{PCB}")
+    if text is None:
+        pytest.skip(f"needs git and commit {RESULT_REV}")
+    return text
 
 
 @pytest.fixture(scope="module")
@@ -191,7 +207,7 @@ def test_board_models(board):
     blk = blocks_by_ref(board, set(MODEL_REFS) | set(PTL_REFS))
     for ref in MODEL_REFS:
         fp = re.match(r'\n\t\(footprint "sh-101:([^"]*)"', blk[ref]).group(1)
-        assert models(blk[ref]) == [(MADE + MODEL_FP[fp], "0 0 0", "1 1 1", "0 0 0")], ref
+        assert models(blk[ref]) == [(MADE + MODEL_FP_5E[fp], "0 0 0", "1 1 1", "0 0 0")], ref
     for ref in PTL_REFS:
         assert models(blk[ref]) == [("${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTL30-15O0-105A2.STEP",
                                      "20 -1.25 0", "1 1 1", "-90 0 0")], ref

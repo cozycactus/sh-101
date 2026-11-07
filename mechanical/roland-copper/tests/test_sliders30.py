@@ -348,8 +348,9 @@ needs_base = pytest.mark.skipif(base(PCB) is None, reason=f"needs git and commit
 
 
 # replaced after Task 5d: S2/S3 by Task 9c fix round 2 (R55, tools/apply_s23.py) and Task 5e (KC34 per G510460);
-# RV9, S6, S7, SW4, SW5 by Task 5e (3D model entries only; the RV10-RV25 blocks are compared as a whole anyway)
-LATER_BLOCKS = ("S2", "S3", "RV9", "S6", "S7", "SW4", "SW5")
+# RV9, S6, S7, SW4, SW5 by Task 5e (3D model entries only; the RV10-RV25 blocks are compared as a whole anyway);
+# Task 5f: those five again plus C63 / C64 (model, descr and fields; tests/test_task5f.py)
+LATER_BLOCKS = ("S2", "S3", "RV9", "S6", "S7", "SW4", "SW5", "C63", "C64")
 
 
 @needs_base
@@ -377,10 +378,17 @@ def test_pads_keep_their_nets(pcb_blocks):
         assert re.search(r'\n\t\t\(uuid "[^"]*"\)', ob[ref]).group(0) in pcb_blocks[ref], ref
 
 
+# fields changed after Task 5d by Task 5f: MPN of RV9, S6, S7, SW4, SW5; MPN, Description and Datasheet of C63, C64
+# (tests/test_task5f.py)
+LATER_SYMBOLS = ("RV9", "S6", "S7", "SW4", "SW5", "C63", "C64")
+
+
 @needs_base
 def test_schematic_changes_only_rv_fields():
     o_text, n_text = base(SCH), (PROJ / SCH).read_text()
     old, new = sym_blocks(o_text), sym_blocks(n_text)
+    for ref in LATER_SYMBOLS:
+        o_text, n_text = o_text.replace(old[ref], f"<{ref}>"), n_text.replace(new[ref], f"<{ref}>")
     for ref in REFS:
         o_text, n_text = o_text.replace(old[ref], f"<{ref}>"), n_text.replace(new[ref], f"<{ref}>")
         blank = lambda t: re.sub(r'(\n\t\t\(property "(?:Footprint|Value|Description|Datasheet|MPN)" )"[^"]*"',  # noqa: E731

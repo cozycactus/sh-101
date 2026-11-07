@@ -5,17 +5,17 @@ RV10-25,RV10 RV11 RV20,alt,PTA3043-2015DPA104,Bourns,DigiKey,https://www.digikey
 RV10-25,RV12 RV13 RV14 RV15 RV16 RV17 RV18 RV19 RV21 RV24,alt,PTA3043-2015DPB104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTA3043-2015DPB104/6153413,2132,2026-11-07,Active (DigiKey part status),6.083,none
 RV10-25,RV22 RV23 RV25,main,PTL30-15O0-105A2,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTL30-15O0-105A2/7314942,1118,2026-11-07,Active (DigiKey part status),3.399,none
 RV10-25,RV22 RV23 RV25,alt,PTL30-15O0-105A2,Bourns,Mouser,https://www.mouser.com/ProductDetail/652-PTL30-15O0-105A2,165,2026-11-07,no EOL/NRND flag (Mouser product page),3.399,none
-RV9,RV9,main,PTV09A-4020F-B104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTV09A-4020F-B104/3781124,674,2026-11-06,Active (DigiKey part status),8.114,none
-RV9,RV9,alt,PTV09A-4025F-B104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTV09A-4025F-B104/3820577,1700,2026-11-06,Active (DigiKey part status),8.114,none
+RV9,RV9,main,PTV09A-4025F-B104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTV09A-4025F-B104/3820577,1700,2026-11-07,Active (DigiKey part status),8.114,none
+RV9,RV9,alt,PTV09A-4025F-B104,Bourns,Mouser,https://www.mouser.com/ProductDetail/652-PTV09A4025FB104,326,2026-11-07,no EOL/NRND flag (Mouser product page),8.114,none
 S2/S3,S2 S3,main,KC34A30.001NPS,E-Switch,DigiKey,https://www.digikey.com/en/products/detail/e-switch/KC34A30-001NPS/101800,801,2026-11-06,Active (DigiKey part status),2.584,none
 S2/S3,S2 S3,alt,KC-34-A-9.5-01-N-P-S,E-Switch,Mouser,https://www.mouser.com/c/?q=KC-34-A-9.5-01-N-P-S,772,2026-11-06,no EOL/NRND flag (Mouser listing),2.584,none
 S2/S3,S2 S3,alt,A30405RNCQ,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/A30405RNCQ/2055103,248,2026-11-06,Active (DigiKey part status),2.728,none
-SW4/SW5,SW4 SW5,main,SS-23H06-G060,G-Switch,LCSC,https://www.lcsc.com/product-detail/C2848912.html,210,2026-11-06,no EOL/NRND flag (LCSC listing),1.770,none
-SW4/SW5,SW4 SW5,alt,L203011MS02Q,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/L203011MS02Q/308392,3948,2026-11-06,Active (DigiKey part status),2.328,none
-S7,S7,main,SS-23H06-G060,G-Switch,LCSC,https://www.lcsc.com/product-detail/C2848912.html,210,2026-11-06,no EOL/NRND flag (LCSC listing),1.710,none
-S7,S7,alt,L203011MS02Q,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/L203011MS02Q/308392,3948,2026-11-06,Active (DigiKey part status),2.290,none
-S6,S6,main,L102011MS02Q,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/L102011MS02Q/484143,1016,2026-11-06,Active (DigiKey part status),0.524,none
-S6,S6,alt,L202011MS02Q,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/L202011MS02Q/13853,4401,2026-11-06,Active (DigiKey part status),1.148,none
+SW4/SW5,SW4 SW5,main,L203031MS02Q,C&K,Mouser,https://www.mouser.com/ProductDetail/611-L203031MS02Q,699,2026-11-07,no EOL/NRND flag (Mouser product page),2.328,none
+SW4/SW5,SW4 SW5,alt,L203011MS02Q,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/L203011MS02Q/308392,3948,2026-11-07,Active (DigiKey part status),2.328,none
+S7,S7,main,L203031MS02Q,C&K,Mouser,https://www.mouser.com/ProductDetail/611-L203031MS02Q,699,2026-11-07,no EOL/NRND flag (Mouser product page),2.290,none
+S7,S7,alt,L203011MS02Q,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/L203011MS02Q/308392,3948,2026-11-07,Active (DigiKey part status),2.290,none
+S6,S6,main,L102021MS02Q,C&K,DigiKey,https://www.digikey.com/en/products/detail/c-k/L102021MS02Q/3753567,1157,2026-11-07,Active (DigiKey part status),0.524,none
+S6,S6,alt,L102021MS02Q,C&K,Mouser,https://www.mouser.com/ProductDetail/611-L102021MS02Q,219,2026-11-07,no EOL/NRND flag (Mouser product page),0.524,none
 Q,Q38 Q40 Q41,main,2SC1815(RANGE:200-400),JSCJ,LCSC,https://www.lcsc.com/product-detail/C23895.html,4860,2026-11-06,no EOL/NRND flag (LCSC listing),0.111,none
 Q,Q38 Q40 Q41,alt,2SC1815L-GR-T92-B,UTC,LCSC,https://www.lcsc.com/product-detail/C73309.html,2020,2026-11-06,no EOL/NRND flag (LCSC listing),0.111,none
 Q,Q39 Q42,main,2SA1015(RANGE:200-400),JSCJ,LCSC,https://www.lcsc.com/product-detail/C168617.html,7960,2026-11-06,no EOL/NRND flag (LCSC listing),2.889,none
@@ -66,7 +66,11 @@ C,C162,main,K103K15X7RF5TL2,Vishay,Mouser,https://www.mouser.com/c/?q=K103K15X7R
 C,C162,alt,FG18X7R1H103KNT06,TDK,Mouser,https://www.mouser.com/c/?q=FG18X7R1H103KNT06,10861,2026-11-06,no EOL/NRND flag (Mouser listing),0.335,none
 C,C61,main,ECE-A1HN100U,Panasonic,Mouser,https://www.mouser.com/c/?q=ECE-A1HN100U,11552,2026-11-06,no EOL/NRND flag (Mouser listing),0.000,none
 C,C61,alt,ECE-A1CN100U,Panasonic,Mouser,https://www.mouser.com/c/?q=ECE-A1CN100U,1586,2026-11-06,no EOL/NRND flag (Mouser listing),0.000,none
-C,C63,main,ECA-1HM2R2,Panasonic,Mouser,https://www.mouser.com/c/?q=ECA-1HM2R2,7403,2026-11-06,no EOL/NRND flag (Mouser listing),0.000,none
-C,C63,alt,ESK225M050AC3AA,KEMET,Mouser,https://www.mouser.com/c/?q=ESK225M050AC3AA,5627,2026-11-06,no EOL/NRND flag (Mouser listing),0.000,none
-C,C64,main,ESK105M050AC3AA,KEMET,Mouser,https://www.mouser.com/c/?q=ESK105M050AC3AA,35513,2026-11-06,no EOL/NRND flag (Mouser listing),,none
-C,C64,alt,ESH105M050AC3AA,KEMET,Mouser,https://www.mouser.com/c/?q=ESH105M050AC3AA,15076,2026-11-06,no EOL/NRND flag (Mouser listing),,none
+C,C63,main,EEA-GA1H2R2,Panasonic,Mouser,https://www.mouser.com/ProductDetail/667-EEA-GA1H2R2,8744,2026-11-07,no EOL/NRND flag (Mouser product page),0.000,none
+C,C63,alt,EEA-GA1H2R2,Panasonic,DigiKey,https://www.digikey.com/en/products/detail/panasonic-industry/EEA-GA1H2R2/2504595,7251,2026-11-07,Active (DigiKey part status),0.000,none
+C,C64,main,ESS105M050AB2AA,KEMET,Mouser,https://www.mouser.com/ProductDetail/80-ESS105M050AB2AA,25616,2026-11-07,no EOL/NRND flag (Mouser product page),,none
+C,C64,alt,ESS105M050AB2AA,KEMET,DigiKey,https://www.digikey.com/en/products/detail/kemet/ESS105M050AB2AA/18166678,14681,2026-11-07,Active (DigiKey part status),,none
+LP,LP1 LP2,main,PLP2-125,Bivar,DigiKey,https://www.digikey.com/en/products/detail/bivar-inc/PLP2-125/586460,197398,2026-11-07,Active (DigiKey part status),,none
+LP,LP1 LP2,alt,PLP2-125,Bivar,Mouser,https://www.mouser.com/ProductDetail/749-PLP2-125,92636,2026-11-07,no EOL/NRND flag (Mouser product page),,none
+SO,SO1 SO2 SO3 SO4 SO5 SO6 SO7 SO8,main,970100321,Würth Elektronik,DigiKey,https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970100321/6174761,25860,2026-11-07,Active (DigiKey part status),,none
+SO,SO1 SO2 SO3 SO4 SO5 SO6 SO7 SO8,alt,970100321,Würth Elektronik,Mouser,https://www.mouser.com/ProductDetail/710-970100321,17516,2026-11-07,no EOL/NRND flag (Mouser product page),,none

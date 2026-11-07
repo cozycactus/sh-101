@@ -2,7 +2,7 @@
 	(version 20260206)
 	(generator "sh101_make_footprints")
 	(layer "F.Cu")
-	(descr "C&K L203011MS02Q slide switch DP3T, PC thru-hole; origin = body centre. C&K L-series catalog (LCSC copy C2817536, pdf p.544 = page I-21) 'MS PC thru-hole, 3 position models': terminals in 2 columns .225 (5.72) x 4 rows .181 (4.60), body .425 x .941 (10.80 x 23.90) centred on the terminals, holes .065 (1.65) dia as in the MS layout; pdf p.543 'Switch and lock function': L203 DP3T, each pole is a 4-terminal BRIDGING contact (positions join 1-2 / 2-3 / 3-4 and 5-6 / 6-7 / 7-8), no single common terminal. No KiCad stock 3D model; 3D model (Task 5e): sh101_made/L203011MS02Q.step, built from pages I-21 / I-23. Pad numbers for symbol sh-101:SW_DP3T_CenterOpen_CK_L203 (ruling R16; the EG2301B pin numbers kept: pole A common 3, position 1 = 2, position 3 = 4; pole B common 7, 6, 8; the open middle position has no pin): left column = pole A, C&K 8->2, 7->3, 6->3, 5->4; right column = pole B, C&K 4->6, 3->7, 2->7, 1->8. The two middle terminals of each pole are the common (top position 8-7 = 2-3, middle 7-6 = common only = open throw, bottom 6-5 = 3-4). Duplicate pad numbers 3 and 7 must be joined by copper.")
+	(descr "C&K L203031MS02Q slide switch DP3T, actuator 03 (Task 5f; the pattern is the same for every L203 MS 02 part, e.g. L203011MS02Q), PC thru-hole; origin = body centre. C&K L-series catalog (LCSC copy C2817536, pdf p.544 = page I-21) 'MS PC thru-hole, 3 position models': terminals in 2 columns .225 (5.72) x 4 rows .181 (4.60), body .425 x .941 (10.80 x 23.90) centred on the terminals, holes .065 (1.65) dia as in the MS layout; pdf p.543 'Switch and lock function': L203 DP3T, each pole is a 4-terminal BRIDGING contact (positions join 1-2 / 2-3 / 3-4 and 5-6 / 6-7 / 7-8), no single common terminal. No KiCad stock 3D model; 3D model (Task 5f): sh101_made/L203031MS02Q.step (actuator 03 .375 high, page I-20), built from pages I-20 / I-21 / I-23. Pad numbers for symbol sh-101:SW_DP3T_CenterOpen_CK_L203 (ruling R16; the EG2301B pin numbers kept: pole A common 3, position 1 = 2, position 3 = 4; pole B common 7, 6, 8; the open middle position has no pin): left column = pole A, C&K 8->2, 7->3, 6->3, 5->4; right column = pole B, C&K 4->6, 3->7, 2->7, 1->8. The two middle terminals of each pole are the common (top position 8-7 = 2-3, middle 7-6 = common only = open throw, bottom 6-5 = 3-4). Duplicate pad numbers 3 and 7 must be joined by copper.")
 	(tags "slide switch C&K L203 DP3T")
 	(property "Reference" "REF**"
 		(at 0 -13.25 0)
@@ -159,7 +159,7 @@
 		(remove_unused_layers no)
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/../lib/3dmodels/sh101_made/L203011MS02Q.step"
+	(model "${KIPRJMOD}/../lib/3dmodels/sh101_made/L203031MS02Q.step"
 		(offset
 			(xyz 0 0 0)
 		)

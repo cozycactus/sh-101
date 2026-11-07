@@ -13,17 +13,18 @@ M = "/Users/ruslanmigirov/cozycactus/sh-101/lib/3dmodels/sh101_made/"
 FP = "/Users/ruslanmigirov/cozycactus/sh-101/lib/footprints/sh-101.pretty/"
 PDFTOPPM = "/opt/homebrew/bin/pdftoppm"
 
-# extra hi-res crops
-subprocess.run([PDFTOPPM, "-r", "400", "-f", "1", "-l", "1", "-png", S + "ds/PTV09.pdf", R + "ptvhi1"], check=True)
-k = 400 / 110
-im = Image.open(R + "ptvhi1-1.png")
-im.crop((int(330 * k), int(765 * k), int(585 * k), int(955 * k))).save(R + "ptv_layout.png")
-im.crop((int(60 * k), int(665 * k), int(305 * k), int(1135 * k))).save(R + "ptv_order.png")
-im = Image.open(R + "ptvhi-2.png")
-im.crop((int(60 * k), int(880 * k), int(320 * k), int(1118 * k))).save(R + "ptv_F.png")
-im.crop((int(330 * k), int(300 * k), int(590 * k), int(790 * k))).save(R + "ptv_a4.png")
-im = Image.open(R + "ck544hi-544.png")
-im.crop((int(140 * k), int(490 * k), int(600 * k), int(640 * k))).save(R + "ck_ms3.png")
+def crops_5e():
+    """extra hi-res crops (Task 5e)"""
+    subprocess.run([PDFTOPPM, "-r", "400", "-f", "1", "-l", "1", "-png", S + "ds/PTV09.pdf", R + "ptvhi1"], check=True)
+    k = 400 / 110
+    im = Image.open(R + "ptvhi1-1.png")
+    im.crop((int(330 * k), int(765 * k), int(585 * k), int(955 * k))).save(R + "ptv_layout.png")
+    im.crop((int(60 * k), int(665 * k), int(305 * k), int(1135 * k))).save(R + "ptv_order.png")
+    im = Image.open(R + "ptvhi-2.png")
+    im.crop((int(60 * k), int(880 * k), int(320 * k), int(1118 * k))).save(R + "ptv_F.png")
+    im.crop((int(330 * k), int(300 * k), int(590 * k), int(790 * k))).save(R + "ptv_a4.png")
+    im = Image.open(R + "ck544hi-544.png")
+    im.crop((int(140 * k), int(490 * k), int(600 * k), int(640 * k))).save(R + "ck_ms3.png")
 
 
 def label(img, text):
@@ -71,22 +72,54 @@ def compose(name, ds_crops, step, fp, views, title, H=900):
 
 V4 = ("top (from +z)", "front (from -y)", "side (from +x)", "bottom (from -z)")
 V3 = ("top (from +z)", "front (from -y)", "side (from +x)")
-compose("KC34A30.001NPS", [(R + "kc34cfg-rot.png", "E-Switch drawing G510460 rev C (KC34A30.001NPS configured drawing), page rotated")],
-        "KC34A30.001NPS.step", "SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap.kicad_mod",
-        ("top (from +z)", "front (from -y)", "side (from +x)", "rear (from -z, y up, as datasheet rear view)"),
-        "KC34A30.001NPS model: top = front (shaft) view; rear view drawn like the datasheet terminal view")
-compose("L203011MS02Q", [(R + "ck_ms3.png", "C&K L series p.I-21 (LCSC C2817536 pdf p.544): MS, 3 position models"),
-                         (R + "ck_term02.png", "p.I-23 (pdf p.546): termination 02 PC thru-hole")],
-        "L203011MS02Q.step", "SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T.kicad_mod", V4, "L203011MS02Q model (actuator in the middle position)")
-compose("L102011MS02Q", [(R + "ck_ms2.png", "C&K L series p.I-21 (pdf p.544): MS, 2 position models"),
-                         (R + "ck_term02.png", "p.I-23 (pdf p.546): termination 02 PC thru-hole")],
-        "L102011MS02Q.step", "SW_Slide_CK_L102011MS02Q_SPDT.kicad_mod", V4, "L102011MS02Q model (actuator thrown to the pad-1 end)")
-compose("PTV09A-4020F-B104", [(R + "ptv_a4.png", "Bourns PTV09 p.2: PTV09A-4 (rear mount, bushingless)"),
-                              (R + "ptv_F.png", "p.2: F-type shaft (L=20 -> F=7)"),
-                              (R + "ptv_layout.png", "p.1: PCB layout (horizontal/rear mount)")],
-        "PTV09A-4020F-B104.step", "Potentiometer_Bourns_PTV09A-4_Single_RearMount.kicad_mod", V3,
-        "PTV09A-4020F-B104 model (Bourns PTV09A-4225F STEP, shaft cut to L=20, F=7)")
-compose("PTA3043-2015DP", [(R + "pta_dp.png", "Bourns PTA p.1: DP metal lever (L=15 -> H=10)"),
-                           (R + "pta_dims.png", "p.2: PTAxx43 dimensions (PTA3043: A=45, C=32.8, D=35.2, E=43.5, travel 30)")],
-        "PTA3043-2015DP.step", "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5.kicad_mod", V3,
-        "PTA3043-2015DP model (Bourns PTA3043 STEP, CP 10 mm lever replaced by DP 15 mm metal lever)")
+
+
+def task5f():
+    """Task 5f: actuator 03 / 02 C&K models and the 25 mm PTV09 (usage: compose.py 5f)."""
+    act = R + "ck_act03.png"
+    if not os.path.exists(act):
+        im = Image.open(R + "ck543hi-543.png")
+        k = 400 / 72
+        im.crop((int(45 * k), int(395 * k), int(560 * k), int(520 * k))).save(act)
+    compose("L203031MS02Q", [(act, "C&K L series p.I-20 (pdf p.543): actuator 03 = .375 (9,53) high"),
+                             (R + "ck_ms3.png", "p.I-21 (pdf p.544): MS, 3 position models"),
+                             (R + "ck_term02.png", "p.I-23 (pdf p.546): termination 02")],
+            "L203031MS02Q.step", "SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T.kicad_mod", V4,
+            "L203031MS02Q model (actuator 03 in the middle position)")
+    compose("L102021MS02Q", [(act, "C&K L series p.I-20 (pdf p.543): actuator 02 = .335 (8,51) high"),
+                             (R + "ck_ms2.png", "p.I-21 (pdf p.544): MS, 2 position models"),
+                             (R + "ck_term02.png", "p.I-23 (pdf p.546): termination 02")],
+            "L102021MS02Q.step", "SW_Slide_CK_L102011MS02Q_SPDT.kicad_mod", V4,
+            "L102021MS02Q model (actuator 02 thrown to the pad-1 end)")
+    compose("PTV09A-4025F-B104", [(R + "ptv_a4.png", "Bourns PTV09 p.2: PTV09A-4 (rear mount, bushingless)"),
+                                  (R + "ptv_F.png", "p.2: F-type shaft (L=25 -> F=12)"),
+                                  (R + "ptv_layout.png", "p.1: PCB layout (horizontal/rear mount)")],
+            "PTV09A-4025F-B104.step", "Potentiometer_Bourns_PTV09A-4_Single_RearMount.kicad_mod", V3,
+            "PTV09A-4025F-B104 model (Bourns PTV09A-4225F STEP, tip set to the nominal L=25, F=12)")
+
+
+def task5e():
+    crops_5e()
+    compose("KC34A30.001NPS", [(R + "kc34cfg-rot.png", "E-Switch drawing G510460 rev C (KC34A30.001NPS configured drawing), page rotated")],
+            "KC34A30.001NPS.step", "SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap.kicad_mod",
+            ("top (from +z)", "front (from -y)", "side (from +x)", "rear (from -z, y up, as datasheet rear view)"),
+            "KC34A30.001NPS model: top = front (shaft) view; rear view drawn like the datasheet terminal view")
+    compose("L203011MS02Q", [(R + "ck_ms3.png", "C&K L series p.I-21 (LCSC C2817536 pdf p.544): MS, 3 position models"),
+                             (R + "ck_term02.png", "p.I-23 (pdf p.546): termination 02 PC thru-hole")],
+            "L203011MS02Q.step", "SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T.kicad_mod", V4, "L203011MS02Q model (actuator in the middle position)")
+    compose("L102011MS02Q", [(R + "ck_ms2.png", "C&K L series p.I-21 (pdf p.544): MS, 2 position models"),
+                             (R + "ck_term02.png", "p.I-23 (pdf p.546): termination 02 PC thru-hole")],
+            "L102011MS02Q.step", "SW_Slide_CK_L102011MS02Q_SPDT.kicad_mod", V4, "L102011MS02Q model (actuator thrown to the pad-1 end)")
+    compose("PTV09A-4020F-B104", [(R + "ptv_a4.png", "Bourns PTV09 p.2: PTV09A-4 (rear mount, bushingless)"),
+                                  (R + "ptv_F.png", "p.2: F-type shaft (L=20 -> F=7)"),
+                                  (R + "ptv_layout.png", "p.1: PCB layout (horizontal/rear mount)")],
+            "PTV09A-4020F-B104.step", "Potentiometer_Bourns_PTV09A-4_Single_RearMount.kicad_mod", V3,
+            "PTV09A-4020F-B104 model (Bourns PTV09A-4225F STEP, shaft cut to L=20, F=7)")
+    compose("PTA3043-2015DP", [(R + "pta_dp.png", "Bourns PTA p.1: DP metal lever (L=15 -> H=10)"),
+                               (R + "pta_dims.png", "p.2: PTAxx43 dimensions (PTA3043: A=45, C=32.8, D=35.2, E=43.5, travel 30)")],
+            "PTA3043-2015DP.step", "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5.kicad_mod", V3,
+            "PTA3043-2015DP model (Bourns PTA3043 STEP, CP 10 mm lever replaced by DP 15 mm metal lever)")
+
+
+if __name__ == "__main__":
+    task5f() if sys.argv[1:] == ["5f"] else task5e()
