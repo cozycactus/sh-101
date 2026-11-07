@@ -3,6 +3,7 @@ import sys
 
 import cv2
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from rc.geom import K, load_ref_gray, mm_to_px  # noqa: E402
@@ -101,3 +102,156 @@ def test_thin_smooth_arc_without_hole_survives(monkeypatch):
     assert 3.0 < cop.sum() * K * K < 5.0
     monkeypatch.setattr(S, "ZIG_DEFECTS", 0)              # without the defect evidence the fill rule alone drops it
     assert segment(img).copper.sum() == 0
+
+
+# ---------------------------------------------------------------- Task 6b: bridge only along one track
+def tracks(img, ys, w, x0=2, x1=18, grey=150):
+    """Horizontal grey tracks of width w mm centred at the given y (mm)."""
+    for y in ys:
+        img[mm(y - w / 2):mm(y - w / 2) + mm(w), mm(x0):mm(x1)] = grey
+    return img
+
+
+def test_letter_stroke_lying_in_gap_between_tracks_does_not_merge_them():
+    img = tracks(blank(), (2.5, 3.8), 1.0)            # 1.0 mm tracks, 0.3 mm gap (y 3.0 - 3.3)
+    img[mm(3.0) - 1:mm(3.3) + 1, mm(8):mm(10)] = 0    # glyph bar filling the gap, touching both (R13)
+    assert components(segment(img, holes=[]).copper) == 2
+
+
+def test_label_across_narrow_gap_between_parallel_tracks_keeps_two():
+    img = tracks(blank(), (4.0, 5.3), 1.0)            # 0.3 mm gap (y 4.5 - 4.8), the stroke width
+    (_, h), _ = cv2.getTextSize("R13", cv2.FONT_HERSHEY_SIMPLEX, 1.0, 6)
+    cv2.putText(img, "R13", (mm(7), int(mm(4.65) + h / 2)), cv2.FONT_HERSHEY_SIMPLEX, 1.0, 0, 6)  # 1.6 mm high
+    assert components(segment(img, holes=[]).copper) == 2
+
+
+def test_track_cut_by_label_along_its_axis_stays_one():
+    img = tracks(blank(), (5.0,), 0.7)
+    img[mm(4.2):mm(5.8), mm(9.85):mm(9.85) + 5] = 0   # "I" stroke across the track
+    img[mm(4.2):mm(5.8), mm(11.0):mm(11.0) + 5] = 0   # a second letter stroke
+    assert components(segment(img, holes=[]).copper) == 1
+
+
+def test_diagonal_track_cut_by_outline_stays_one():
+    img = blank()
+    cv2.line(img, (mm(3), mm(8)), (mm(17), mm(2)), 150, mm(0.7))
+    img[mm(1):mm(9), mm(9.85):mm(9.85) + 5] = 0       # vertical outline line
+    assert components(segment(img, holes=[]).copper) == 1
+
+
+def test_staggered_track_ends_not_bridged_sideways():
+    img = blank()
+    img[mm(4.0):mm(4.7), mm(2):mm(10)] = 150          # 0.7 mm track ending at the stroke
+    img[mm(4.6):mm(5.3), mm(10.3):mm(18)] = 150       # continues 0.6 mm lower (> half the width)
+    img[mm(3):mm(6.5), mm(10):mm(10) + 5] = 0         # stroke between the ends
+    assert components(segment(img, holes=[]).copper) == 2
+
+
+def test_width_change_across_stroke_not_bridged():
+    img = blank()
+    img[mm(4.65):mm(5.35), mm(2):mm(10)] = 150        # 0.7 mm track ...
+    img[mm(4.4):mm(5.6), mm(10.3):mm(18)] = 150       # ... and a 1.2 mm one beyond the stroke
+    img[mm(3):mm(7), mm(10):mm(10) + 5] = 0
+    assert components(segment(img, holes=[]).copper) == 2
+
+
+def test_stroke_touching_three_pieces_not_bridged():
+    img = tracks(blank(), (5.0,), 0.7)                # horizontal track ...
+    img[mm(5):mm(9), mm(9.65):mm(10.35)] = 150        # ... with a branch down at x = 10
+    cv2.circle(img, (mm(10), mm(5)), mm(0.45), 0, -1) # blob over the junction cuts all three
+    assert components(segment(img, holes=[]).copper) == 3
+
+
+def test_jumper_dash_never_bridges_two_pieces():
+    img = tracks(blank(20, 14), (7.0,), 0.7)
+    for y in np.arange(0.4, 13.0, 2.0):               # J: 1.2 mm dashes, 0.8 mm gaps, one across the track
+        img[mm(y):mm(y + 1.2), mm(9.85):mm(9.85) + 5] = 0
+    s = segment(img, holes=[])
+    assert s.jumper.sum() > 0
+    assert components(s.copper) == 2                 # cut by the dash; Task 8b joins it (R32)
+
+
+def test_jumper_dash_inside_one_piece_is_filled():
+    img = blank(20, 14)
+    img[mm(5):mm(10), mm(6):mm(14)] = 150             # a land / pour
+    for y in np.arange(0.4, 13.0, 2.0):               # the dash at y 6.4 - 7.6 lies inside it
+        img[mm(y):mm(y + 1.2), mm(9.85):mm(9.85) + 5] = 0
+    s = segment(img, holes=[])
+    assert s.jumper[mm(7.0), mm(9.85) + 2]
+    assert s.copper[mm(7.0), mm(9.85) + 2] and components(s.copper) == 1
+
+
+def test_pour_crossed_by_outline_stays_one():
+    img = blank(20, 12)
+    img[mm(2):mm(10), mm(2):mm(18)] = 150             # 8 x 16 mm pour
+    img[mm(1):mm(11), mm(9.85):mm(9.85) + 5] = 0      # outline line right across it
+    assert components(segment(img, holes=[]).copper) == 1
+
+
+def test_bridge_stats_count_pieces_per_rule():
+    img = tracks(blank(), (2.5, 3.8), 1.0)
+    img[mm(3.0) - 1:mm(3.3) + 1, mm(8):mm(10)] = 0    # sideways: rejected
+    img[mm(1.5):mm(3.0), mm(14):mm(14) + 5] = 0       # across the upper track: track rule
+    st = {}
+    segment(img, holes=[], stats=st)
+    b = st["bridge"]
+    assert b["accepted"]["track"] == 1 and b["rejected"]["sideways"] == 1
+    assert b["pieces"] == sum(b["accepted"].values()) + sum(b["rejected"].values())
+
+
+# Places on the real drawing (Task 6b inputs), as drawing pixels; board mm in the comments.
+# BAD: the two (or more) copper pieces a sideways silk bridge fused -- they must stay apart.
+REAL_BAD = {
+    "R13 glyph bar": [(572, 753), (573, 769)],                 # (87.49,190.26) (87.55,191.19)
+    "C162 + mark": [(2555, 460), (2555, 492)],                 # (203.13,173.19) (203.13,175.05)
+    "R171 R glyph": [(964, 379), (978, 393)],                  # (110.36,168.48) (111.18,169.30)
+    "R171 zigzag": [(1024, 347), (996, 389), (1023, 370), (1004, 360)],
+    "J1 dash tip": [(1094, 328), (1107, 341)],                 # (117.94,165.51) (118.70,166.27)
+    "J13 dash": [(4134, 886), (4117, 895)],                    # (295.18,197.99) (294.19,198.51)
+    "R175 zigzag": [(2454, 1040), (2436, 1040)],               # (197.22,206.96) (196.17,206.96)
+    "VR12 V": [(2634, 1016), (2623, 1036)],                    # (207.71,205.56) (207.07,206.73)
+    "VR15 R": [(3959, 1035), (3986, 1050)],                    # (284.97,206.66) (286.55,207.54)
+    "row 57 digit 7": [(3864, 1209), (3859, 1197)],            # (279.43,216.80) (279.13,216.10)
+    "row 62 digits": [(4536, 1195), (4525, 1206)],             # (318.61,215.98) (317.97,216.62)
+}
+# GOOD: one track / pour continuing across silk -- must stay one piece.
+REAL_GOOD = {
+    "track across undetected J1 dash": [(1107, 347), (1089, 351)],   # (118.70,166.62) (117.65,166.85)
+    "track across outline": [(5865, 443), (5884, 444)],              # (396.13,172.19) (397.24,172.25)
+    "track under label R16": [(882, 748), (881, 776)],               # (105.56,189.97) (105.51,191.60)
+    "track under label 62": [(2568, 375), (2534, 390)],              # (203.89,168.24) (201.91,169.12)
+    "track across row-57 bracket": [(3874, 1211), (3891, 1213)],     # (280.01,216.91) (281.00,217.03)
+    "wide copper across outline": [(772, 793), (789, 792)],          # (99.15,192.59) (100.14,192.53)
+    "pour across outline": [(5376, 410), (5393, 415)],               # (367.62,170.27) (368.61,170.56)
+}
+HALF_PX = 103   # ~6 mm around the place
+
+
+def real_labels(pts):
+    g = _ref_gray()
+    cx, cy = np.mean(pts, axis=0).astype(int)
+    x0, y0 = max(cx - HALF_PX, 0), max(cy - HALF_PX, 0)
+    crop = g[y0:min(cy + HALF_PX, g.shape[0]), x0:min(cx + HALF_PX, g.shape[1])]
+    lab = cv2.connectedComponents(segment(crop, holes=[]).copper.astype(np.uint8), connectivity=8)[1]
+    return [int(lab[y - y0, x - x0]) for x, y in pts]
+
+
+_GRAY = []
+
+
+def _ref_gray():
+    if not _GRAY:
+        _GRAY.append(load_ref_gray())
+    return _GRAY[0]
+
+
+@pytest.mark.parametrize("name", sorted(REAL_BAD))
+def test_real_sideways_bridges_not_made(name):
+    labs = real_labels(REAL_BAD[name])
+    assert all(labs) and len(set(labs)) == len(labs), labs
+
+
+@pytest.mark.parametrize("name", sorted(REAL_GOOD))
+def test_real_one_track_crossings_still_bridged(name):
+    a, b = real_labels(REAL_GOOD[name])
+    assert a and a == b, (a, b)

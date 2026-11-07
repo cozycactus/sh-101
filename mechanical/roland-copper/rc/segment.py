@@ -3,10 +3,27 @@
 Method
 ------
 copper  median-5 smoothed grey in [COPPER_LO, COPPER_HI]; then
-          1. (after 2 and 3) black strokes lying across copper are bridged: a silk pixel becomes copper when, in one of
-             four directions (0/45/90/135 deg), copper lies within BRIDGE_MM on BOTH sides of it
-             (a stroke crossing a track has copper on both sides along its normal; text on white or
-             at a copper edge has copper on one side only);
+          1. (after 2 and 3) black strokes lying across copper are bridged.  Candidates: a silk pixel
+             with copper within BRIDGE_MM on BOTH sides of it along the stroke's normal (one of four
+             directions 0/45/90/135 deg; text on white or at a copper edge has copper on one side only).
+             The candidates are grouped into 8-connected PIECES and each piece is judged by the
+             pre-bridge copper components it touches (Task 6b, R37):
+               0 or 1  filled (it cannot connect anything new; a J dash lying on a pad stays on it);
+               3+      rejected;
+               2       rejected when it holds jumper-dash (+ rim) pixels: a J dash across a track is a
+                       cut that Task 8b joins (R32), a dash between two tracks is no copper;
+                       otherwise filled only as the continuation of ONE track across the stroke ("track"):
+                       each side's direction is the main axis of its copper within the axis window of
+                       the contact, pointing away from the piece; the angle between the two directions
+                       >= TRACK_ANGLE_DEG, the offset between the two sides' copper centres across
+                       their mean axis <= half the narrower width, |w_a - w_b| <= TRACK_DW_MM
+                       (width = 2 x the largest distance to non-copper within SIDE_W_WIN_MM of the
+                       contact).  Side copper = the part of the component within the window that is
+                       connected to the contact.
+                       or as a stroke lying inside a wide copper area ("pour"): both sides >= POUR_W_MM
+                       wide and, over the stroke's whole length (its main axis), the band POUR_EXT_MM
+                       wide on each side of it is >= POUR_FILL copper of that side's component.
+                       Anything else ("sideways": letters, zigzags, ticks between two tracks) stays silk.
           2. the anti-aliased rim around silk on white paper is removed by a small opening
              (RIM_OPEN_MM) -- it falls in the copper grey range but is 1-2 px wide;
           3. components smaller than MIN_AREA_MM2 (halftone specks) are dropped.
@@ -22,6 +39,7 @@ from collections import namedtuple
 
 import cv2
 import numpy as np
+from scipy import ndimage as ndi
 
 from .geom import K, mm_to_px
 
@@ -45,6 +63,15 @@ JUMP_W_MM = 0.45                 # dash stroke thickness seen on VR13/S2 crops (
 JUMP_GAP_MM = 3.0                # max centre distance between neighbouring dashes along their axis
 JUMP_PERP_MM = 0.25              # max sideways offset of neighbour (collinearity)
 JUMP_ANG_DEG = 12                # max orientation difference
+TRACK_ANGLE_DEG = 150.0          # brief (R37): the two sides face each other ...
+TRACK_DW_MM = 0.3                # ... with widths within 0.3 mm; lateral offset <= half the narrower width
+SIDE_W_WIN_MM = 1.5              # a side's width is measured within this of the contact
+SIDE_AXIS_K = 2.0                # a side's axis window radius = SIDE_AXIS_K x its width, clipped to
+SIDE_AXIS_MM = (1.0, 3.0)        # these (a 0.7 mm track end: 1.4 mm; a pour: 3 mm)
+POUR_W_MM = 1.3                  # both sides at least this wide (measured: every listed sideways bridge has a side <= 1.08 mm)
+POUR_EXT_MM = 1.0                # controller: both sides extend >= 1 mm away from the stroke along its normal
+POUR_FILL = 0.8                  # measured: straight lines across pours 0.81-1.00 (the band is clipped where the pour
+                                 # ends beside the line), outline corners around pad lands 0.68-0.75
 
 
 def _shift(a, dx, dy):
@@ -78,7 +105,7 @@ def _run(mask, d, cap):
     return cnt * math.hypot(*d)
 
 
-def _bridge(copper, silk, solid):
+def _candidates(copper, silk, solid):
     """Silk (+rim) pixels with copper on both sides, within BRIDGE_MM, along the NORMAL of the stroke,
     with no paper between the pixel and the copper on either side.  The normal at a pixel is the
     direction (of 4) in which the silk run is shortest (ties within NORMAL_TIE), so a letter
@@ -93,6 +120,109 @@ def _bridge(copper, silk, solid):
         ok = run <= rmin * NORMAL_TIE
         out |= ok & _reach(copper, solid, d, n) & _reach(copper, solid, (-d[0], -d[1]), n)
     return out & silk
+
+
+def _axis(pts):
+    """Main axis (unit, x/y) and centre of a set of (x, y) points."""
+    c = pts.mean(0)
+    if len(pts) < 3:
+        return np.array([1.0, 0.0]), c
+    _, v = np.linalg.eigh(np.cov((pts - c).T))
+    return v[:, 1], c
+
+
+def _side(P, X, dt):
+    """One side of a piece: P = piece, X = that component's copper, dt = distance to non-copper (px),
+    all crops of one window.  -> (width mm, centre px, outward axis) of X near the contact."""
+    C = cv2.dilate(P.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & X
+    dC = ndi.distance_transform_edt(~C) * K
+
+    def near(r):
+        lab, _ = ndi.label(X & (dC <= r), structure=np.ones((3, 3)))
+        return np.isin(lab, np.unique(lab[C]))
+    w = 2 * float(dt[near(SIDE_W_WIN_MM)].max()) * K
+    S = near(min(max(SIDE_AXIS_K * w, SIDE_AXIS_MM[0]), SIDE_AXIS_MM[1]))
+    a, c = _axis(np.argwhere(S)[:, ::-1].astype(float))
+    if a @ (c - np.argwhere(P)[:, ::-1].mean(0)) < 0:
+        a = -a
+    return w, c, a
+
+
+def _is_track(sa, sb):
+    """The two sides continue one track across the stroke (angle, lateral offset, widths)."""
+    (wa, ca, aa), (wb, cb, ab) = sa, sb
+    if math.degrees(math.acos(max(-1.0, min(1.0, float(aa @ ab))))) < TRACK_ANGLE_DEG:
+        return False
+    u = (ab - aa) / np.linalg.norm(ab - aa)          # axis, from side a to side b
+    g = cb - ca
+    lateral = abs(g[0] * u[1] - g[1] * u[0]) * K
+    return bool(g @ u > 0 and lateral <= min(wa, wb) / 2 and abs(wa - wb) <= TRACK_DW_MM)
+
+
+def _is_pour(P, XA, XB, wa, wb):
+    """The stroke lies inside a wide copper area: both sides wide, and along the stroke's whole
+    length the band POUR_EXT_MM wide on each side of it is mostly that side's copper."""
+    if min(wa, wb) < POUR_W_MM:
+        return False
+    pts = np.argwhere(P)[:, ::-1].astype(float)
+    s, c = _axis(pts)
+    n = np.array([-s[1], s[0]])
+    t = (pts - c) @ s
+    ys, xs = np.mgrid[0:P.shape[0], 0:P.shape[1]]
+    rs, rn = (xs - c[0]) * s[0] + (ys - c[1]) * s[1], (xs - c[0]) * n[0] + (ys - c[1]) * n[1]
+    d = ndi.distance_transform_edt(~P) * K
+    band = (d > 0) & (d <= POUR_EXT_MM) & (rs >= t.min()) & (rs <= t.max())
+    CA = cv2.dilate(P.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & XA
+    if rn[CA].mean() > 0:                            # side a on the negative side of the normal
+        rn = -rn
+    neg, pos = band & (rn < 0), band & (rn > 0)
+    return bool(neg.any() and pos.any() and XA[neg].mean() >= POUR_FILL and XB[pos].mean() >= POUR_FILL)
+
+
+def _bridge(copper, silk, solid, jumper=None, stats=None):
+    """Bridge candidates (_candidates) grouped into pieces; a piece is filled when it touches 0 or 1
+    copper components, or 2 that it joins as one track or across a pour and it holds no pixel of a
+    `jumper` dash (+ rim) (module docstring).  `stats`, if a dict, gets the piece counts per rule."""
+    cand = _candidates(copper, silk, solid) & ~copper
+    plab, n = ndi.label(cand, structure=np.ones((3, 3)))
+    dash = np.zeros(n + 1, bool)                     # pieces holding jumper-dash (+ rim) pixels
+    if jumper is not None:
+        dash[np.unique(plab[cv2.dilate(jumper.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)])] = True
+    blab, _ = ndi.label(copper, structure=np.ones((3, 3)))
+    dt = cv2.distanceTransform(copper.astype(np.uint8), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+    pad = int(math.ceil((max(SIDE_AXIS_MM[1], SIDE_W_WIN_MM, POUR_EXT_MM) + 0.5) / K))
+    H, W = copper.shape
+    keep = np.zeros(n + 1, bool)
+    acc = {"fill": 0, "track": 0, "pour": 0}
+    rej = {"sideways": 0, "jumper": 0, "many": 0}
+    for i, sl in enumerate(ndi.find_objects(plab), 1):
+        y0, x0 = max(sl[0].start - pad, 0), max(sl[1].start - pad, 0)
+        y1, x1 = min(sl[0].stop + pad, H), min(sl[1].stop + pad, W)
+        P = plab[y0:y1, x0:x1] == i
+        bl = blab[y0:y1, x0:x1]
+        ring = cv2.dilate(P.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & ~P
+        sides = sorted(set(np.unique(bl[ring]).tolist()) - {0})
+        if len(sides) <= 1:
+            keep[i], rule = True, "fill"
+        elif len(sides) >= 3:
+            rule = "many"
+        elif dash[i]:
+            rule = "jumper"
+        else:
+            XA, XB = bl == sides[0], bl == sides[1]
+            sa, sb = (_side(P, X, dt[y0:y1, x0:x1]) for X in (XA, XB))
+            if _is_track(sa, sb):
+                keep[i], rule = True, "track"
+            elif _is_pour(P, XA, XB, sa[0], sb[0]):
+                keep[i], rule = True, "pour"
+            else:
+                rule = "sideways"
+        (acc if keep[i] else rej)[rule] += 1
+    if stats is not None:
+        stats["bridge"] = {"pieces": n, "touching": {"0-1": acc["fill"], "3+": rej["many"],
+                                                      "2": acc["track"] + acc["pour"] + rej["sideways"] + rej["jumper"]},
+                           "accepted": acc, "rejected": rej, "accepted_px": int(keep[plab].sum())}
+    return keep[plab]
 
 
 def draw_holes(shape, holes):
@@ -178,20 +308,22 @@ def _jumpers(silk):
     return np.isin(lab, list(keep)) if keep else np.zeros(silk.shape, bool)
 
 
-def segment(gray, holes=None):
+def segment(gray, holes=None, stats=None):
     """gray: uint8 drawing (or a crop). holes: optional list of Hole in board mm; default is
-    find_holes(gray) with holes-curated.json applied -- only valid for the full drawing."""
+    find_holes(gray) with holes-curated.json applied -- only valid for the full drawing.
+    stats: optional dict, gets the bridge piece counts ("bridge")."""
     sm = cv2.medianBlur(gray, MEDIAN)
     # median 5 erases strokes thinner than 3 px (text, resistor symbols) into mid-grey, so silk is
     # taken from a lighter median-3; the silk (+1 px rim) is cut out of the copper candidate
     silk = cv2.medianBlur(gray, SILK_MEDIAN) < SILK_MAX
     rim = cv2.dilate(silk.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    jumper = _jumpers(silk)
     copper = (sm >= COPPER_LO) & (sm <= COPPER_HI) & ~rim
     k = max(1, int(round(RIM_OPEN_MM / K))) | 1
     copper = cv2.morphologyEx(copper.astype(np.uint8), cv2.MORPH_OPEN,
                               cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))).astype(bool)
     copper = _drop_small(copper)          # clean copper first: rims of text must not count as sides
-    copper |= _bridge(copper, rim, (sm <= COPPER_HI) | rim)
+    copper |= _bridge(copper, rim, (sm <= COPPER_HI) | rim, jumper, stats)
     copper = _drop_small(copper)          # bridging can leave / create small pieces
     if holes is None:
         if gray.shape == (1296, 8573):
@@ -204,4 +336,4 @@ def segment(gray, holes=None):
             holes = []
     hm = draw_holes(gray.shape, holes)
     copper = _drop_zigzags(copper, hm)
-    return Masks(copper, silk, hm, _jumpers(silk))
+    return Masks(copper, silk, hm, jumper)
