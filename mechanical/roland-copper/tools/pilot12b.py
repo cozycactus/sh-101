@@ -1,11 +1,18 @@
-"""Task 12b (.venv): the pilot window x 200-300, y 150-222 fitted by rules -> adaptations/adaptations.json.
+"""Task 12b/12c (.venv): fit one window of the board by rules -> adaptations/<name>.json, merged into
+adaptations/adaptations.json (the list adapt.py applies to the frozen base).
 
-usage: pilot12b.py build      write adaptations/adaptations.json and work/t12b/cand/ (adapt.py on the base)
-       pilot12b.py install    adapt.py base + adaptations/adaptations.json -> the candidate PCB (waits for KiCad)
+usage: pilot12b.py build [--name pilot] [--window x0 y0 x1 y1]
+           the window's rules -> adaptations/<name>.json (registered in adaptations/windows.json; the windows
+           registered before it are replayed first and stay frozen), merge -> adaptations/adaptations.json,
+           adapt.py -> work/t12b/cand/ (a scratch copy for DRC)
+       pilot12b.py merge        adaptations/windows.json -> adaptations/adaptations.json
+       pilot12b.py install      adapt.py base + adaptations/adaptations.json -> the candidate PCB (waits for KiCad)
 
 Every rule is a function that emits ops into a fitlib.Editor; the op id names the rule and the site, the reason
-names the 12a cause.  Order: net decisions -> site rules (PTA, R51, j11b, ...) -> cuts at non-source pads ->
-narrowing (original geometry) -> links by the router -> pruning.  Re-running gives the same file.
+names the 12a cause.  Order: net decisions -> site rules (R51, PTA) -> vias -> cuts at non-source pads ->
+narrowing (original geometry) -> links (re-use of net-less original copper first, then the router) -> narrowing
+-> pruning.  Re-running gives the same files.  Net overrides read from the drawing live in
+adaptations/netless_overrides.json.
 """
 import collections
 import hashlib
@@ -26,10 +33,20 @@ WORK = ROOT / "work"
 T12 = WORK / "t12"
 BASE = T12 / "base.kicad_pcb"
 GEOM = WORK / "t12b" / "base_geom.json"
-OUT = ROOT / "adaptations" / "adaptations.json"
+ADIR = ROOT / "adaptations"
+OUT = ADIR / "adaptations.json"                 # the merged list adapt.py applies
+REGISTRY = ADIR / "windows.json"                # [{name, window, file}] in fitting order
+OVERRIDES_FILE = ADIR / "netless_overrides.json"
 CAND = ROOT / "candidate" / "sh101-control" / "sh-101_control_board.kicad_pcb"
-WIN = (200.0, 150.0, 300.0, 222.0)
-WBOX = box(*WIN)
+PILOT = (200.0, 150.0, 300.0, 222.0)
+WIN = PILOT
+WBOX = box(*WIN)                                # the window being fitted (set_window); read at call time
+
+
+def set_window(win):
+    global WIN, WBOX
+    WIN = tuple(float(v) for v in win)
+    WBOX = box(*WIN)
 KPY = "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"
 
 REPLACED = {f"RV{i}" for i in range(9, 26)} | {"S2", "S3", "SW4", "SW5", "S6", "S7", "D37"}
@@ -81,7 +98,9 @@ def load_pads(geom):
 
 
 class Ctx:
-    def __init__(self):
+    def __init__(self, name="pilot", win=PILOT, earlier=()):
+        set_window(win)
+        self.name = name
         text = BASE.read_text()
         want = (BASE.with_name(BASE.name + ".sha256")).read_text().split()[0]
         got = hashlib.sha256(text.encode()).hexdigest()
@@ -91,7 +110,7 @@ class Ctx:
         self.geom = base_geom()
         self.pads = load_pads(self.geom)
         self.fps = {f["ref"]: f for f in self.geom["footprints"]}
-        self.ed = fl.Editor(text, self.pads, seed="t12b")
+        self.ed = fl.Editor(text, self.pads, seed="t12b" if name == "pilot" else f"t12-{name}")
         import drc_triage as dt
         self.board = dt.Board(text, self.geom, json.loads((WORK / "copper.json").read_text()),
                               json.loads((WORK / "nets.json").read_text()))
@@ -104,6 +123,8 @@ class Ctx:
         self.pad_by = {(p.ref, p.num): p for p in self.pads}
         self.log = collections.defaultdict(list)
         self.links = []
+        for e in earlier:                               # earlier windows' entries, as they are (frozen)
+            self.ed.replay(e)
 
     def frame(self, ref):
         cy = self.fps[ref]["courtyard"][0]
@@ -113,20 +134,22 @@ class Ctx:
         return [u for u in (self.ed.items if live else self.board.info) if self.union.get(u) == un]
 
 
-def in_scope(it, margin=0.5):
+def in_scope(it, margin=0.5, region=None):
+    region = WBOX if region is None else region
     if it.kind == "zone":
-        return Polygon(it.outline).intersects(WBOX)
-    return it.shape().intersects(WBOX.buffer(margin))
+        return Polygon(it.outline).intersects(region)
+    return it.shape().intersects(region.buffer(margin))
 
 
 # --- clearance model (what DRC will see, approximately) -------------------------------------------------------------
 
-def conflicts(ed, uuids=None, pads_too=True, region=WBOX):
+def conflicts(ed, uuids=None, pads_too=True, region=None):
     """[(gap, item uuid, other key, layer)] for live segments / vias (in `uuids` or the region) closer than CLEAR to
     copper of another net on a shared layer (two net-less items are not checked, as in KiCad)."""
     out = []
     items = ed.items
-    cand = uuids if uuids is not None else [u for u, it in items.items() if it.kind != "zone" and in_scope(it)]
+    cand = uuids if uuids is not None else [u for u, it in items.items() if it.kind != "zone"
+                                            and in_scope(it, region=region)]
     for u in cand:
         it = items.get(u)
         if it is None or it.kind == "zone":
@@ -183,26 +206,145 @@ def gate_nets(cx):
     return out
 
 
+def load_overrides(cx):
+    """adaptations/netless_overrides.json -> {union: (net or None, reason)} for this base."""
+    d = json.loads(OVERRIDES_FILE.read_text())
+    if d["base_sha256"] != cx.base_sha:
+        raise SystemExit("netless_overrides.json was written for another base")
+    return {o["union"]: (o["net"], o["reason"]) for o in d["overrides"]}
+
+
+def topo_free_ends(ed, it, net=None):
+    """Ends of segment `it` where its polyline stops: no other segment of the net (net-less: other net-less
+    copper) ends there or passes through it (centre lines), and no via, pad or zone of the net covers it.  Unlike
+    free_ends (copper shapes), a short last piece of a wide transferred polyline still has its free end."""
+    net = it.net if net is None else net
+    out = []
+    for e in (it.a, it.b):
+        p = Point(e)
+        hit = False
+        for k, g in ed.near(p, 0.05):
+            if k[0] == "item":
+                o = ed.items[k[1]]
+                if k[1] == it.uuid or o.net != net or it.layer not in o.layers:
+                    continue
+                if o.kind == "segment":
+                    hit = LineString([o.a, o.b]).distance(p) < 1e-3 if o.a != o.b else math.dist(o.a, e) < 1e-3
+                else:
+                    hit = g.distance(p) < 1e-6
+            else:
+                pad = ed.pads[k[1]]
+                hit = k[2] == it.layer and pad.net == net and bool(net) and g.distance(p) < 1e-6
+            if hit:
+                break
+        if not hit:
+            out.append(e)
+    return out
+
+
+def _ends_dir(ed, it):
+    """[(free end, outward unit direction)] of a segment."""
+    out = []
+    for e in topo_free_ends(ed, it):
+        o = it.b if e == it.a else it.a
+        L = math.dist(e, o)
+        if L > 1e-6:
+            out.append((e, ((e[0] - o[0]) / L, (e[1] - o[1]) / L)))
+    return out
+
+
+def silk_gap_nets(cx, undecided, max_gap=3.0, rounds=3):
+    """R58 / rule 1, the silk-gap case found automatically: a net-less union whose free end faces a free end of
+    netted copper within max_gap (both outward directions within 60 degrees of the gap), where the drawing shows
+    one copper piece or only silk between them (Drawing.gap: joined, silk, or a gap at least half covered by
+    silk), continues that lane and takes its net.  Repeated, so a chain of pieces split by several legends follows.
+    -> {union: (net, evidence)}; a union two nets claim is logged and left."""
+    import drc_triage as dt
+    ed = cx.ed
+    region = WBOX.buffer(max_gap)
+    dr = dt.Drawing()
+    segs = {u: it for u, it in ed.items.items() if it.kind == "segment" and in_scope(it, max_gap)}
+    netted = [(e, d, it.net) for it in segs.values() if it.net for e, d in _ends_dir(ed, it)]
+    out, left = {}, set(undecided)
+    for _ in range(rounds):
+        claims = collections.defaultdict(dict)
+        for un in sorted(left):
+            for u in cx.union_items(un):
+                it = segs.get(u)
+                if it is None:
+                    continue
+                for f, df in _ends_dir(ed, it):
+                    if not region.contains(Point(f)):
+                        continue
+                    for e, de, net in netted:
+                        L = math.dist(e, f)
+                        if L < 1e-6 or L > max_gap:
+                            continue
+                        v = ((e[0] - f[0]) / L, (e[1] - f[1]) / L)
+                        if df[0] * v[0] + df[1] * v[1] < 0.5 or -(de[0] * v[0] + de[1] * v[1]) < 0.5:
+                            continue
+                        g = dr.gap(f, e)
+                        ok = g["kind"] in ("joined", "silk") or (g["kind"] == "gap" and g.get("silk_frac", 0) >= 0.5)
+                        if ok and net not in claims[un]:
+                            claims[un][net] = {"free_end": [round(f[0], 2), round(f[1], 2)],
+                                               "lane_end": [round(e[0], 2), round(e[1], 2)], "gap_mm": round(L, 2),
+                                               "drawing": g}
+        new = 0
+        for un, c in sorted(claims.items()):
+            if len(c) == 1:
+                (net, ev), = c.items()
+                out[un] = (net, ev)
+                left.discard(un)
+                new += 1
+                for u in cx.union_items(un):
+                    it = segs.get(u)
+                    if it is not None:
+                        netted += [(e, d, net) for e, d in _ends_dir(ed, it)]
+            else:
+                cx.log["silk_two_nets"].append({"union": un, "nets": sorted(c)})
+        if not new:
+            break
+    return out
+
+
 def decide_netless(cx, overrides):
-    """Net-less unions with copper in the window: overrides first ({union: (net | None = delete | 'keep', why)}),
-    then the R49 gate (copper at a replaced part's original hole), then the 12a triage re-net list."""
+    """Net-less unions with copper in the window, first rule that applies: overrides read from the drawing
+    ({union: (net | None = delete, reason)}), the R49 gate (copper at a replaced part's original hole), the 12a
+    triage re-net list, the silk-gap rule (silk_gap_nets); otherwise the union is kept as it is."""
     ed = cx.ed
     gate = gate_nets(cx)
     unions = collections.defaultdict(list)
     for u, it in list(ed.items.items()):
-        if it.net == "" and in_scope(it):
+        if it.net == "" and in_scope(it) and u not in ed.frozen:
             unions[cx.union.get(u)].append(u)
-    for un in sorted(unions, key=lambda x: (x is None, x if x is not None else 0)):
-        if un is None:
-            continue
+    decided = {}
+    for un in sorted(k for k in unions if k is not None):
         if un in overrides:
-            dec, why = overrides[un]
+            decided[un] = (overrides[un][0], overrides[un][1])
         elif un in gate:
-            dec, why = gate[un], "R49 gate: copper at a replaced part's original terminal hole"
+            decided[un] = (gate[un], "R49 gate: copper at a replaced part's original terminal hole")
         else:
             r = cx.renet.get(un)
-            dec = (r["net"] or next(iter(r["candidates"]))) if r and r["decision"] == "renet" else "keep"
-            why = "12a triage re-net list" if dec != "keep" else "no net evidence"
+            if r and r["decision"] == "renet":
+                decided[un] = (r["net"] or next(iter(r["candidates"])), "12a triage re-net list")
+    # the silk-gap rule sees the lanes the decisions above have netted
+    for un, (net, why) in decided.items():
+        if net:
+            for u in cx.union_items(un):
+                ed.items[u].net = net                   # tentatively, for silk_gap_nets only
+    try:
+        inside = {cx.union.get(u) for u, it in ed.items.items() if it.net == "" and it.kind == "segment"
+                  and in_scope(it, 0.0)}
+        silk = silk_gap_nets(cx, [un for un in unions if un is not None and un not in decided and un in inside])
+    finally:
+        for un in decided:
+            for u in cx.union_items(un):
+                ed.items[u].net = ""
+        ed._tree = None
+    for un, (net, ev) in silk.items():
+        decided[un] = (net, "silk gap: continues the " + net + " lane across a silk legend " + json.dumps(ev))
+    for un in sorted(k for k in unions if k is not None):
+        dec, why = decided.get(un, ("keep", "no net evidence"))
         if dec is None:
             with ed.op(f"DEL-u{un}", "netless_multinet", _where(ed, unions[un])):
                 for u in cx.union_items(un):
@@ -248,7 +390,8 @@ def pta_geometry(cx, ref):
 
 def pta_rules(cx):
     """PTA3043 sites (rules pta_crossing, rv12_pad_crossings; 12b):
-    1. net-less copper inside a pin band is removed (old lands, pieces of the original 38 mm slider's pins);
+    1. net-less vias and F.Cu inside a pin band are removed; net-less B.Cu lanes are cut like foreign lanes (3)
+       (R58: original pieces are cut, not deleted);
     2. the original lands of the pins (copper within 1.4 mm of each old hole) are removed, whatever their net,
        so the new pin links have room; the lanes leaving them stay;
     3. every B.Cu lane of another net (not the band's pin nets) that enters a pin band is cut over the frame's
@@ -275,11 +418,12 @@ def pta_rules(cx):
                 it = ed.items.get(key[1])
                 if it is None:
                     continue
-                if it.net == "" and it.kind in ("segment", "via"):
+                if it.net == "" and (it.kind == "via" or (it.kind == "segment" and it.layer == "F.Cu")):
                     with ed.op(f"PTA-{ref}-{side}-netless", "netless_multinet", band.centroid.coords[0]):
-                        ed.remove(it.uuid)
+                        ed.remove(it.uuid)              # no F.Cu or via under the slider body
                     continue
                 if it.kind == "segment" and it.layer == "B.Cu" and it.net not in g["pin_nets"][side]:
+                    # net-less lanes too: cut like any foreign lane (R58: the halves outside the band stay)
                     if LineString([it.a, it.b]).intersects(band):
                         with ed.op(f"PTA-{ref}-{side}-lanes", "part_pinout", band.centroid.coords[0]):
                             ed.cut_at(it.uuid, cut_box)
@@ -356,6 +500,8 @@ def r51_rv15(cx):
     ed = cx.ed
     t = {x["key"]: x for x in json.loads((WORK / "replaced_nets.json").read_text())["terminals"]}["RV15.1"]
     hole = Point(t["xy_board"])
+    if not WBOX.contains(hole):
+        return
     jump = [u for u, it in ed.items.items() if it.kind == "segment" and it.layer == "F.Cu" and it.net == "GNDPWR"
             and min(math.dist(it.a, hole.coords[0]), math.dist(it.b, hole.coords[0])) < 9.0 and WBOX.contains(Point(it.a))]
     if len(jump) != 1:
@@ -483,11 +629,12 @@ def _narrow_near(ed, u, other, w_new):
 BOARD_POLY = box(39.4, 132.4, 562.4, 234.58)
 STANDOFFS = json.loads((ROOT.parents[1] / "panels" / "standoffs.json").read_text())
 POWER = {"+5V", "GNDPWR", "+14V", "-15V", "+15V", "GND", "-14V"}
+REUSE_TOL = 3.0          # a re-used net-less piece must end within this of each component it joins (R58)
 
 
 def comp_geom(ed, comp):
     gs = []
-    for u in comp:
+    for u in sorted(comp):
         base = u.split("#")[0]
         if base in ed.items:
             it = ed.items[base]
@@ -566,40 +713,52 @@ def make_router(cx, net, bb, zones_hard=True, frames=True):
     return r
 
 
-def route_pair(cx, net, ga, gb, widths, margin=4.0, oid=None, reason="conflict", allow_f=True):
-    """Route one link between two copper sets [(layer, geom)] of the same net; -> added uuids or None."""
+def route_pair(cx, net, ga, gb, widths, margin=4.0, oid=None, reason="conflict", allow_f=True, dry=False):
+    """Route one link between two copper sets [(layer, geom)] of the same net.  Order of attempts (R58: keep the
+    single-sided look): B.Cu only at every width, foreign zone fills hard then soft, box +margin then +2 margin;
+    only then F.Cu and vias, in the same order.  -> added uuids, or (with dry) the solution dict, or None."""
     from shapely.ops import nearest_points
     ua = unary_union([g for _, g in ga])
     ub = unary_union([g for _, g in gb])
     pa, pb = nearest_points(ua, ub)
-    for m in (margin, margin * 2):
-        bb = box(min(pa.x, pb.x) - m, min(pa.y, pb.y) - m, max(pa.x, pb.x) + m, max(pa.y, pb.y) + m)
+    for use_f in ((False, True) if allow_f else (False,)):
         for zones_hard in (True, False):
-            for w in widths:
-                r = make_router(cx, net, bb, zones_hard=zones_hard)
-                if not allow_f:
-                    r.block("F.Cu", bb.buffer(2), 0.0)
-                for ly, g in ga:
-                    if g.intersects(bb):
-                        r.source_geom(ly, g.intersection(bb))
-                for ly, g in gb:
-                    if g.intersects(bb):
-                        r.target_geom(ly, g.intersection(bb))
-                res = r.solve(w)
-                if res is None:
-                    continue
-                ed = cx.ed
-                with ed.op(oid or f"LINK-{net}-{pa.x:.1f},{pa.y:.1f}", reason, ((pa.x + pb.x) / 2, (pa.y + pb.y) / 2)):
-                    out = [ed.add_seg(a, b, ww, ly, net) for a, b, ww, ly in res["segs"]]
-                    out += [ed.add_via(v, net) for v in res["vias"]]
-                cx.log["links"].append({"net": net, "at": [round(pa.x, 2), round(pa.y, 2)], "w": w,
-                                        "vias": len(res["vias"]), "f": sum(1 for s in res["segs"] if s[3] == "F.Cu"),
-                                        "zones_hard": zones_hard})
-                cx.links.append({"net": net, "uuids": list(out),
-                                 "geom": unary_union([ed.items[u].shape() for u in out])})
-                return out
-    cx.log["link_failed"].append({"net": net, "a": [round(pa.x, 2), round(pa.y, 2)], "b": [round(pb.x, 2), round(pb.y, 2)]})
+            for m in (margin, margin * 2):
+                bb = box(min(pa.x, pb.x) - m, min(pa.y, pb.y) - m, max(pa.x, pb.x) + m, max(pa.y, pb.y) + m)
+                for w in widths:
+                    r = make_router(cx, net, bb, zones_hard=zones_hard)
+                    if not use_f:
+                        r.block("F.Cu", bb.buffer(2), 0.0)
+                    for ly, g in ga:
+                        if g.intersects(bb):
+                            r.source_geom(ly, g.intersection(bb))
+                    for ly, g in gb:
+                        if g.intersects(bb):
+                            r.target_geom(ly, g.intersection(bb))
+                    res = r.solve(w)
+                    if res is None:
+                        continue
+                    res.update(w=w, zones_hard=zones_hard, pa=pa, pb=pb)
+                    if dry:
+                        return res
+                    return commit_route(cx, net, res, oid or f"LINK-{net}-{pa.x:.1f},{pa.y:.1f}", reason)
+    if not dry:
+        cx.log["link_failed"].append({"net": net, "a": [round(pa.x, 2), round(pa.y, 2)],
+                                      "b": [round(pb.x, 2), round(pb.y, 2)]})
     return None
+
+
+def commit_route(cx, net, res, oid, reason):
+    ed = cx.ed
+    pa, pb = res["pa"], res["pb"]
+    with ed.op(oid, reason, ((pa.x + pb.x) / 2, (pa.y + pb.y) / 2)):
+        out = [ed.add_seg(a, b, ww, ly, net) for a, b, ww, ly in res["segs"]]
+        out += [ed.add_via(v, net) for v in res["vias"]]
+    cx.log["links"].append({"net": net, "at": [round(pa.x, 2), round(pa.y, 2)], "w": res["w"],
+                            "vias": len(res["vias"]), "f": sum(1 for x in res["segs"] if x[3] == "F.Cu"),
+                            "zones_hard": res["zones_hard"], "op": oid})
+    cx.links.append({"net": net, "uuids": list(out), "geom": unary_union([ed.items[u].shape() for u in out])})
+    return out
 
 
 def link_reason(cx, comps_pads):
@@ -611,10 +770,144 @@ def link_reason(cx, comps_pads):
     return "conflict"
 
 
-def connect_net(cx, net, region=WBOX, max_d=30.0, min_float_len=2.5):
-    """Every component of `net` that has copper or a pad in the region is joined to the rest of the net:
-    floating pieces (no pad) shorter than min_float_len are deleted, floating leaves of the distance MST are
-    deleted, then candidate pairs are routed shortest first (Kruskal; a failed route tries the next pair)."""
+def netless_pieces(ed, region, min_len=2.5):
+    """Connected pieces of net-less original copper (segments only, pads not followed) that lie within region:
+    [{"uuids", "len", "ends": [free end points], "geom"}], pieces shorter than min_len left out."""
+    segs = {u: it for u, it in ed.items.items() if it.kind == "segment" and not it.net}
+    seen, out = set(), []
+    for u0 in sorted(segs):
+        if u0 in seen:
+            continue
+        piece, todo = [], [u0]
+        seen.add(u0)
+        while todo:
+            u = todo.pop()
+            piece.append(u)
+            it = segs[u]
+            for k, g in ed.near(it.shape(), 1e-3):
+                if k[0] == "item" and k[1] in segs and k[1] not in seen and segs[k[1]].layer == it.layer:
+                    seen.add(k[1])
+                    todo.append(k[1])
+        geom = unary_union([segs[u].shape() for u in piece])
+        if not region.contains(geom):
+            continue
+        L = sum(math.dist(segs[u].a, segs[u].b) for u in piece)
+        if L < min_len:
+            continue
+        ends = [e for u in piece for e in topo_free_ends(ed, segs[u], "")]
+        out.append({"uuids": sorted(piece), "len": L, "ends": ends, "geom": geom})
+    return out
+
+
+def _anchors(cx, info):
+    """Where a component's original copper ends: [(point, outward direction or None)] = the free ends of its
+    segments, the centres of its kept parts' pads, and the original terminal hole of every replaced part's pad
+    in it (the transferred lane ran to the old hole; the new pad sits elsewhere)."""
+    if not hasattr(cx, "old_hole"):
+        term = json.loads((WORK / "replaced_nets.json").read_text())["terminals"]
+        cx.old_hole = {}
+        for t in term:
+            if t.get("pin"):
+                cx.old_hole.setdefault((t["ref"], str(t["pin"])), []).append(tuple(t["xy_board"]))
+    ed = cx.ed
+    out = []
+    for u in sorted(info["c"]):
+        if u in ed.items and ed.items[u].kind == "segment":
+            out += _ends_dir(ed, ed.items[u])
+        elif u in ed.pads:
+            p = ed.pads[u]
+            if cx.padcat.get(u) == "replaced":
+                out += [(h, None) for h in cx.old_hole.get((p.ref, p.num), [])]
+            else:
+                out.append((p.at, None))
+    return out
+
+
+def _facing(f, df, a, da, tol):
+    L = math.dist(f, a)
+    if L > tol:
+        return False
+    if L < 1e-6:
+        return True
+    v = ((a[0] - f[0]) / L, (a[1] - f[1]) / L)
+    if df[0] * v[0] + df[1] * v[1] < 0.5:
+        return False
+    return da is None or -(da[0] * v[0] + da[1] * v[1]) >= 0.5
+
+
+def try_reuse(cx, net, ia, ib, tol=None):
+    """R58: before routing new copper between two components of `net`, look for a piece of net-less original
+    copper (>= 2.5 mm, inside the window + 3 mm) that continues both: one of its free ends faces an end of the
+    first component (a lane end, a kept pad, or a replaced pad's original hole) within `tol`, another faces an end
+    of the second.  If the short missing pieces can be routed (B.Cu first, as every link), the piece takes the net
+    and the two pieces are added; the reuse is logged with its evidence.  -> True if done."""
+    ed = cx.ed
+    tol = REUSE_TOL if tol is None else tol
+    aa, ab = _anchors(cx, ia), _anchors(cx, ib)
+    if not aa or not ab:
+        return False
+    best = None
+    for P in netless_pieces(ed, WBOX.buffer(3.0)):
+        segs = [ed.items[u] for u in P["uuids"]]
+        ends = [x for it in segs for x in _ends_dir(ed, it)]
+        ma = [(math.dist(f, a), f, a) for f, df in ends for a, da in aa if _facing(f, df, a, da, tol)]
+        mb = [(math.dist(f, a), f, a) for f, df in ends for a, da in ab if _facing(f, df, a, da, tol)]
+        if not ma or not mb:
+            continue
+        d1, e1, a1 = min(ma)
+        mb = [m for m in mb if math.dist(m[1], e1) > 1e-6]
+        if not mb:
+            continue
+        d2, e2, a2 = min(mb)
+        if best is None or d1 + d2 < best[0]:
+            best = (d1 + d2, P, d1, d2, e1, e2, a1, a2)
+    if best is None:
+        return False
+    _, P, d1, d2, e1, e2, a1, a2 = best
+    saved = {u: ed.items[u].net for u in P["uuids"]}
+    for u in P["uuids"]:                                # tentatively: the piece as copper of this net
+        ed.items[u].net = net
+    ed._tree = None
+    try:
+        gp = comp_geom(ed, P["uuids"])
+        widths = [0.6, 0.5, 0.4, 0.3]
+        ga = unary_union([g for _, g in gp])
+        ra = None if ga.distance(ia["g"]) < 1e-6 else route_pair(cx, net, ia["gs"], gp, widths, dry=True)
+        rb = None if ga.distance(ib["g"]) < 1e-6 else route_pair(cx, net, gp, ib["gs"], widths, dry=True)
+    finally:
+        for u, n0 in saved.items():
+            ed.items[u].net = n0
+        ed._tree = None
+    if (ra is None and ga.distance(ia["g"]) >= 1e-6) or (rb is None and ga.distance(ib["g"]) >= 1e-6):
+        return False
+    if ra is not None and rb is not None and ra["segs"] and rb["segs"]:
+        g1 = unary_union([LineString([a, b]).buffer(w / 2) for a, b, w, ly in ra["segs"]])
+        g2 = unary_union([LineString([a, b]).buffer(w / 2) for a, b, w, ly in rb["segs"]])
+        if g1.distance(g2) < fl.CLEAR:                  # the two short pieces must not crowd each other
+            return False
+    un = sorted({cx.union.get(u) for u in P["uuids"] if cx.union.get(u) is not None})
+    oid = f"REUSE-{net}-{e1[0]:.1f},{e1[1]:.1f}"
+    with ed.op(oid, "netless_multinet", e1):
+        for u in P["uuids"]:
+            ed.renet(u, net)
+    for k, r in (("a", ra), ("b", rb)):
+        if r is not None:
+            commit_route(cx, net, r, f"{oid}-link{k}", "netless_multinet")
+    cx.log["reuse"].append({"op": oid, "net": net, "unions": un, "length_mm": round(P["len"], 2),
+                            "end_a": [round(e1[0], 2), round(e1[1], 2)], "faces_a": [round(a1[0], 2), round(a1[1], 2)],
+                            "gap_a_mm": round(d1, 2), "end_b": [round(e2[0], 2), round(e2[1], 2)],
+                            "faces_b": [round(a2[0], 2), round(a2[1], 2)], "gap_b_mm": round(d2, 2),
+                            "added_mm": round(sum(math.dist(a, b) for r in (ra, rb) if r for a, b, w, ly in r["segs"]), 2)})
+    return True
+
+
+def connect_net(cx, net, region=None, max_d=30.0, min_float_len=2.5):
+    """Every component of `net` that has copper or a pad in the region is joined to the rest of the net.
+    Floating pieces (no pad, no zone) of at most min_float_len inside the region are deleted, one entry each;
+    longer floating pieces are original copper and stay (R58).  Candidate pairs are taken shortest first
+    (Kruskal): re-use of net-less original copper first (try_reuse), then the router; a failed pair tries the
+    next one.  -> the pairs that stay open."""
+    region = WBOX if region is None else region
     ed = cx.ed
     comps = fl.components(ed, net)
     if len(comps) <= 1:
@@ -625,21 +918,22 @@ def connect_net(cx, net, region=WBOX, max_d=30.0, min_float_len=2.5):
         if not gs:
             continue
         g = unary_union([x for _, x in gs])
-        pads = [u for u in c if u in ed.pads]
+        pads = sorted(u for u in c if u in ed.pads)
         info.append({"c": c, "gs": gs, "g": g, "pads": pads, "inside": g.intersects(region)})
     if not any(i["inside"] for i in info):
         return []
-    # floating pieces: short ones go
     for i in info:
-        if not i["pads"] and i["inside"] and region.contains(i["g"]):
-            segs = [ed.items[u] for u in i["c"] if u in ed.items and ed.items[u].kind == "segment"]
-            if not any(ed.items[u.split('#')[0]].kind == "zone" for u in i["c"] if u.split('#')[0] in ed.items) \
-                    and sum(math.dist(s.a, s.b) for s in segs) < min_float_len:
-                with ed.op(f"DEL-stub-{net}", "netless_multinet", _where(ed, list(i["c"]))):
-                    for u in i["c"]:
-                        if u in ed.items:
-                            ed.remove(u)
-                i["gone"] = True
+        has_zone = any(u.split("#")[0] in ed.items and ed.items[u.split("#")[0]].kind == "zone" for u in i["c"])
+        if i["pads"] or has_zone or not i["inside"] or not region.contains(i["g"]):
+            continue
+        segs = [ed.items[u] for u in i["c"] if u in ed.items and ed.items[u].kind == "segment"]
+        if sum(math.dist(x.a, x.b) for x in segs) <= min_float_len:
+            at = _where(ed, list(i["c"]))
+            with ed.op(f"DEL-stub-{net}-{at[0]:.1f},{at[1]:.1f}", "netless_multinet", at):
+                for u in sorted(i["c"]):
+                    if u in ed.items:
+                        ed.remove(u)
+            i["gone"] = True
     info = [i for i in info if not i.get("gone")]
     n = len(info)
     pairs = []
@@ -651,46 +945,25 @@ def connect_net(cx, net, region=WBOX, max_d=30.0, min_float_len=2.5):
             if d <= max_d:
                 pairs.append((round(d, 4), a, b))
     pairs.sort()
-    # floating leaves of the Euclidean MST are not worth a link
-    parent = list(range(n))
-
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-    deg = collections.Counter()
-    for d, a, b in pairs:
-        if find(a) != find(b):
-            parent[find(a)] = find(b)
-            deg[a] += 1
-            deg[b] += 1
-    for k, i in enumerate(info):
-        has_zone = any(u.split("#")[0] in ed.items and ed.items[u.split("#")[0]].kind == "zone" for u in i["c"])
-        if not i["pads"] and i["inside"] and deg[k] <= 1 and region.contains(i["g"]) and not has_zone:
-            with ed.op(f"DEL-leaf-{net}", "netless_multinet", _where(ed, [u for u in i["c"] if u in ed.items])):
-                for u in i["c"]:
-                    if u.split("#")[0] in ed.items and "#" not in u:
-                        ed.remove(u)
-            i["gone"] = True
-    keep = [k for k in range(n) if not info[k].get("gone")]
-    parent = {k: k for k in keep}
+    parent = {k: k for k in range(n)}
 
     def find2(x):
         while parent[x] != x:
             parent[x] = parent[parent[x]]
             x = parent[x]
         return x
-    w0 = 0.6
-    widths = [w0, 0.5, 0.4, 0.3]
+    widths = [0.6, 0.5, 0.4, 0.3]
     failed = []
     from shapely.ops import nearest_points
     for d, a, b in pairs:
-        if a not in parent or b not in parent or find2(a) == find2(b):
+        if find2(a) == find2(b):
             continue
         pa, pb = nearest_points(info[a]["g"], info[b]["g"])
         if not (region.buffer(1.0).contains(pa) or region.buffer(1.0).contains(pb)):
             continue                                    # a gap outside the window: Task 12c
+        if d > 0.3 and try_reuse(cx, net, info[a], info[b]):
+            parent[find2(a)] = find2(b)
+            continue
         reason = link_reason(cx, info[a]["pads"] + info[b]["pads"])
         got = route_pair(cx, net, info[a]["gs"], info[b]["gs"], widths, reason=reason)
         if got:
@@ -828,12 +1101,12 @@ def prune_pass(cx, max_len=3.0):
                 piece = _netless_piece(ed, u, max_len)
                 if piece is None:
                     continue
-                with ed.op("PRUNE-netless", "netless_multinet", fe[0]):
+                with ed.op(f"PRUNE-netless-{fe[0][0]:.2f},{fe[0][1]:.2f}", "netless_multinet", fe[0]):
                     for v in piece:
                         ed.remove(v)
                 changed = True
                 break
-            chain = owner.get(u, u)
+            chain = owner.get(u, (u, fe[0]))
             L = math.dist(it.a, it.b)
             if taken[chain] + L > max_len:
                 continue
@@ -853,7 +1126,8 @@ def prune_pass(cx, max_len=3.0):
                 continue
             nxt = [k[1] for k, g in ed.near(Point(other), 1e-3) if k[0] == "item" and k[1] != u
                    and ed.items[k[1]].kind == "segment" and ed.items[k[1]].net == it.net]
-            with ed.op(f"PRUNE-{it.net or 'netless'}", "netless_multinet" if not it.net else "conflict", fe[0]):
+            start = chain[1]                                # one entry per stub: revertible on its own
+            with ed.op(f"PRUNE-{it.net}-{start[0]:.2f},{start[1]:.2f}", "conflict", start):
                 ed.remove(u)
             taken[chain] += L
             if len(nxt) == 1:
@@ -866,13 +1140,52 @@ def prune_pass(cx, max_len=3.0):
 SCRATCH_PCB = WORK / "t12b" / "cand" / "sh-101_control_board.kicad_pcb"
 
 
-def write(cx, target=SCRATCH_PCB):
-    """adaptations/adaptations.json, then adapt.py base -> target (default: a scratch copy for DRC; `install`
-    writes the candidate, waiting while any KiCad process runs, as adapt.py requires)."""
-    import adapt
-    ad = cx.ed.adaptations()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
+def registry():
+    return json.loads(REGISTRY.read_text()) if REGISTRY.exists() else []
+
+
+def register(name, win):
+    reg = registry()
+    for r in reg:
+        if r["name"] == name:
+            if [float(v) for v in r["window"]] != [float(v) for v in win]:
+                raise SystemExit(f"window {name} is registered as {r['window']}, not {list(win)}")
+            return reg
+    reg.append({"name": name, "window": [float(v) for v in win], "file": f"{name}.json"})
+    REGISTRY.write_text(json.dumps(reg, indent=1) + "\n")
+    return reg
+
+
+def earlier_windows(name):
+    """The entry lists of the windows registered before `name` (fitting order)."""
+    out = []
+    for r in registry():
+        if r["name"] == name:
+            break
+        out.append(json.loads((ADIR / r["file"]).read_text()))
+    return out
+
+
+def merge():
+    """adaptations/adaptations.json = the registered windows' lists, in registry order."""
+    ad = []
+    for r in registry():
+        ad += json.loads((ADIR / r["file"]).read_text())
+    ids = [e["id"] for e in ad]
+    if len(ids) != len(set(ids)):
+        raise SystemExit("two windows use the same adaptation id")
     OUT.write_text(json.dumps(ad, indent=1) + "\n")
+    return ad
+
+
+def write(cx, target=SCRATCH_PCB):
+    """adaptations/<window>.json (this window's own entries), the merged adaptations.json, then adapt.py
+    base -> target (default: a scratch copy for DRC; `install` writes the candidate, waiting while any KiCad
+    process runs, as adapt.py requires)."""
+    own = cx.ed.adaptations(own_only=True)
+    ADIR.mkdir(parents=True, exist_ok=True)
+    (ADIR / f"{cx.name}.json").write_text(json.dumps(own, indent=1) + "\n")
+    ad = merge()
     target.parent.mkdir(parents=True, exist_ok=True)
     return apply_to(target, ad)
 
@@ -896,9 +1209,8 @@ def apply_to(target, ad=None):
     return ad
 
 
-def build():
-    cx = Ctx()
-    decide_netless(cx, OVERRIDES)
+def run_rules(cx):
+    decide_netless(cx, load_overrides(cx))
     r51_rv15(cx)
     pta_rules(cx)
     via_pass(cx)
@@ -907,35 +1219,48 @@ def build():
     connect_pass(cx)
     narrow_pass(cx)
     prune_pass(cx)
+    return cx
+
+
+def build(name="pilot", win=PILOT):
+    register(name, win)
+    cx = Ctx(name, win, earlier_windows(name))
+    run_rules(cx)
     left = conflicts(cx.ed)
     print("links", len(cx.log["links"]), "failed", len(cx.log["link_failed"]), "rip-up", cx.log["ripup"])
     for f in cx.log["link_failed"]:
         print("  failed", f)
+    print("re-used net-less pieces", len(cx.log["reuse"]))
+    for r in cx.log["reuse"]:
+        print("  reuse", r)
+    print("silk-gap nets", [x for x in cx.log["netless"] if x["why"].startswith("silk gap")])
     print("own check: conflicts left", len(left), collections.Counter(round(c[0], 1) for c in left).most_common(8))
+    (WORK / "t12b").mkdir(parents=True, exist_ok=True)
+    (WORK / "t12b" / f"log_{name}.json").write_text(json.dumps(cx.log, indent=1, default=str))
     write(cx)
     return cx
 
 
-SILK_GAP = "one trace on the drawing, split only where a silk legend crosses it"
-OVERRIDES = {
-    # J2-Pin_4 runs from C61.2 along the bottom: y 216.3 -> under the P42-P48 row (union 611, between the "42" and
-    # "48" legends) -> y 215 (495) -> jumper j11 up to the land at (250.3, 204.6) -> y 206.3 under the VR13 / VR14
-    # legends (531, 527) -> the J2-Pin_4 lane by RV14 (x 275) -> P60.
-    611: ("Net-(J2-Pin_4)", SILK_GAP + " (\"42\" / \"48\" contact legends)"),
-    495: ("Net-(J2-Pin_4)", SILK_GAP + " (\"48\" legend; jumper j11)"),
-    531: ("Net-(J2-Pin_4)", SILK_GAP + " (\"VR13\" legend)"),
-    527: ("Net-(J2-Pin_4)", SILK_GAP + " (\"VR13\" / \"VR14\" legends)"),
-    # the +5V lane from VR12 runs on under the "S4" legend (445) -> jumper 10 -> the Y land by VR13 (414) -> y 205.4
-    # under the VR13 / VR14 legends (505) -> the +5V lane at x 275 (to RV15 / P61)
-    445: ("+5V", SILK_GAP + " (\"S4\" legend)"),
-    414: ("+5V", SILK_GAP + " (jumper 10, Y land by VR13)"),
-    505: ("+5V", SILK_GAP + " (\"VR13\" / \"VR14\" legends)"),
-}
-
-if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("build", "install"):
+def main(argv):
+    if not argv or argv[0] not in ("build", "merge", "install"):
         raise SystemExit(__doc__)
-    if sys.argv[1] == "build":
-        build()
+    if argv[0] == "build":
+        name, win = "pilot", PILOT
+        if "--name" in argv:
+            name = argv[argv.index("--name") + 1]
+        if "--window" in argv:
+            k = argv.index("--window")
+            win = tuple(float(v) for v in argv[k + 1:k + 5])
+        elif name != "pilot":
+            win = next((tuple(r["window"]) for r in registry() if r["name"] == name), None)
+            if win is None:
+                raise SystemExit("a new window needs --window x0 y0 x1 y1")
+        build(name, win)
+    elif argv[0] == "merge":
+        merge()
     else:
         apply_to(CAND)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -188,6 +188,10 @@ def narrow_parts(a, b, w0, d0, d1, w):
 
 # --- editor ------------------------------------------------------------------------------------------------------
 
+class Frozen(ValueError):
+    """An edit touched copper that an earlier window's adaptation owns."""
+
+
 class Editor:
     """Live copper of the base; every change is logged against the op that made it."""
 
@@ -202,8 +206,9 @@ class Editor:
         self.cur = None
         self.creator = {}
         self.count = collections.Counter()
-        self.nets = set(re.findall(r'\(net "((?:[^"\\]|\\.)*)"\)', base_text)) | {""}
+        self.nets = set(re.findall(r'\(net (?:\d+ )?"((?:[^"\\]|\\.)*)"\)', base_text)) | {""}
         self._tree = None
+        self.frozen = set()
 
     @contextlib.contextmanager
     def op(self, oid, reason, where):
@@ -226,15 +231,41 @@ class Editor:
         return str(uuidlib.uuid5(self.ns, f"{self.cur}/{self.count[self.cur]}"))
 
     def remove(self, u):
+        """Remove a live item.  A base block goes into this op's remove list.  An item an earlier op added leaves
+        that op's add list; when it is a base block that the earlier op re-netted (same uuid), the base uuid
+        moves to this op's remove list too, so the deletion is this op's entry and can be reverted on its own."""
         op = self._need_op()
         if u not in self.items:
             raise KeyError(f"{self.cur}: no live copper item {u}")
+        if u in self.frozen:
+            raise Frozen(f"{self.cur}: {u} belongs to an earlier window's adaptation")
         del self.items[u]
         self._tree = None
         if u in self.creator:
-            self.ops[self.creator.pop(u)]["add"].remove(u)
+            cop = self.creator.pop(u)
+            self.ops[cop]["add"].remove(u)
+            if u in self.base_ids and cop != self.cur:
+                self.ops[cop]["remove"].remove(u)
+                op["remove"].append(u)
+            elif cop != self.cur:                       # new copper of an earlier op taken out: noted there
+                also = self.ops[cop].setdefault("also", [])
+                if self.cur not in also:
+                    also.append(self.cur)
         else:
             op["remove"].append(u)
+
+    def replay(self, entries):
+        """Apply the adaptations of earlier windows as they are; everything they add is frozen (a later window's
+        rules cannot change it), and adaptations() writes them back byte for byte, first."""
+        for e in entries:
+            with self.op(e["id"], e["reason"], e["where"]) as o:
+                for u in e["remove"]:
+                    self.remove(u)
+                for blk in e["add"]:
+                    (it,) = parse_copper("(kicad_pcb" + blk + "\n)").values()
+                    self._put(it)
+                    self.frozen.add(it.uuid)
+                o["replayed"] = e
 
     def _put(self, it):
         op = self._need_op()
@@ -264,14 +295,34 @@ class Editor:
             new = replace(it, net=net, text=renet_text(it.text, net))
         else:
             new = replace(it, net=net)
-        self.remove(u)
-        return self._put(new)
+        with self._as_owner(u):
+            self.remove(u)
+            return self._put(new)
+
+    @contextlib.contextmanager
+    def _as_owner(self, u):
+        """Copper derived from an item that an earlier op added (new copper, not a base block) stays with that op:
+        its entry keeps 'base blocks removed -> all copper derived from them', so it reverts on its own; the later
+        op is noted in the entry's 'also'."""
+        owner = self.creator.get(u)
+        if owner is None or owner == self.cur or u in self.base_ids:
+            yield
+            return
+        later, self.cur = self.cur, owner
+        also = self.ops[owner].setdefault("also", [])
+        if later not in also:
+            also.append(later)
+        try:
+            yield
+        finally:
+            self.cur = later
 
     def replace_seg(self, u, pieces):
         """Replace segment u by [(a, b, w)] on its layer and net; -> new uuids."""
         it = self.items[u]
-        self.remove(u)
-        return [self.add_seg(a, b, w, it.layer, it.net) for a, b, w in pieces if math.dist(a, b) > 1e-3]
+        with self._as_owner(u):
+            self.remove(u)
+            return [self.add_seg(a, b, w, it.layer, it.net) for a, b, w in pieces if math.dist(a, b) > 1e-3]
 
     def cut_at(self, u, keep):
         """Cut segment u where its centre line enters `keep` (a keep-out already widened by clearance + w / 2)."""
@@ -287,13 +338,21 @@ class Editor:
         L = math.dist(it.a, it.b)
         return self.replace_seg(u, narrow_parts(it.a, it.b, it.w, t0 * L, t1 * L, w))
 
-    def adaptations(self):
+    def adaptations(self, own_only=False):
+        """The entries in op order: replayed (earlier windows) ones unchanged, then this run's non-empty ones."""
         out = []
         for e in self.ops.values():
+            if "replayed" in e:
+                if not own_only:
+                    out.append(e["replayed"])
+                continue
             if not e["remove"] and not e["add"]:
                 continue
-            out.append({"id": e["id"], "where": e["where"], "reason": e["reason"], "remove": list(e["remove"]),
-                        "add": [block_text(self.items[u]) for u in e["add"]]})
+            d = {"id": e["id"], "where": e["where"], "reason": e["reason"], "remove": list(e["remove"]),
+                 "add": [block_text(self.items[u]) for u in e["add"]]}
+            if e.get("also"):
+                d["also"] = list(e["also"])
+            out.append(d)
         return out
 
     # spatial queries over live copper and pads

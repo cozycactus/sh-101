@@ -2,8 +2,11 @@
 
 Covered: parsing copper blocks, KiCad 10 block text, the edit log (remove / add / re-net with the same uuid,
 deterministic uuids, an item added by one rule and changed by a later one), cutting a track at a keep-out,
-local narrowing, the grid router (B.Cu first, F.Cu with two vias when B.Cu is blocked, no F.Cu or via inside a
-frame except the stub into a pad, clearances held), connectivity by net, and adapt.apply on the result.
+local narrowing, the grid router (B.Cu detour, F.Cu with two vias when B.Cu is blocked and no via or F.Cu
+inside a frame, clearances held), connectivity by net, and adapt.apply on the result.  Fix round 1: the audit
+trail (a deleted or reshaped re-netted base block is the deleting op's entry; copper derived from new copper stays
+with the op that made it; every entry reverts on its own) and replaying an earlier window's entries frozen.
+The frame stub disc and B.Cu-before-F.Cu at every width are pilot12b rules (tests/test_pilot12b.py).
 """
 import math
 import pathlib
@@ -104,8 +107,8 @@ def test_editor_later_rule_changes_an_added_item():
         n = ed.add_seg((0, 1), (10, 1), 0.6, "B.Cu", "A")
     with ed.op("E-2", "original_geometry", (5, 1)):
         ed.narrow(n, 0.4, 0.6, 0.3)                          # changes E-1's segment
-    ad = ed.adaptations()                                    # E-1 has nothing left: it is not written
-    assert [e["id"] for e in ad] == ["E-2"] and len(ad[0]["add"]) == 3 and ad[0]["remove"] == []
+    ad = ed.adaptations()                                    # fix round 1: new copper stays with its op (E-1),
+    assert [e["id"] for e in ad] == ["E-1"] and len(ad[0]["add"]) == 3 and ad[0]["also"] == ["E-2"]   # E-2 noted
     out = adapt.apply(BASE, ad)
     ws = sorted(round(i.w, 3) for i in fitlib.parse_copper(out).values() if i.kind == "segment" and i.a[1] == 1)
     assert ws == [0.3, 0.6, 0.6]
@@ -215,3 +218,63 @@ def test_components_by_net():
     pc, pd = pad("R2", "1", "B", 0, 8), pad("R2", "2", "B", 25, 5)
     ed2 = fitlib.Editor(BASE, pads=[pc, pd], seed="t")
     assert len(fitlib.components(ed2, "B")) == 2               # F.Cu track + via, and the zone with R2.2
+
+
+# --- fix round 1: audit attribution, replay of earlier windows ---------------------------------------------------
+
+def test_deleting_a_renetted_base_block_is_the_deleting_ops_entry():
+    ed = fitlib.Editor(BASE, pads=[], seed="t")
+    with ed.op("NET-1", "netless_multinet", (5, 3)):
+        ed.renet("s-3", "A")
+    with ed.op("DEL-1", "netless_multinet", (5, 3)):
+        ed.remove("s-3")
+    ad = ed.adaptations()
+    assert [e["id"] for e in ad] == ["DEL-1"]                 # the re-net left nothing; the deletion is DEL-1's
+    assert ad[0]["remove"] == ["s-3"] and ad[0]["add"] == []
+    out = adapt.apply(BASE, ad)
+    assert "s-3" not in fitlib.parse_copper(out)
+    assert adapt.revert(out, ad[0], BASE) == BASE              # revertible on its own
+
+
+def test_cutting_a_renetted_base_block_moves_its_removal():
+    ed = fitlib.Editor(BASE, pads=[], seed="t")
+    with ed.op("NET-1", "netless_multinet", (5, 3)):
+        ed.renet("s-3", "A")
+        ed.renet("s-1", "B")
+    with ed.op("CUT-1", "part_pinout", (5, 3)):
+        parts = ed.cut_at("s-3", Point(5, 3).buffer(0.5))
+    ad = {e["id"]: e for e in ed.adaptations()}
+    assert ad["NET-1"]["remove"] == ["s-1"]
+    assert ad["CUT-1"]["remove"] == ["s-3"] and len(ad["CUT-1"]["add"]) == 2
+    assert all(ed.items[u].net == "A" for u in parts)
+
+
+def test_replay_earlier_window_frozen():
+    ed = fitlib.Editor(BASE, pads=[], seed="t")
+    with ed.op("W1-A", "conflict", (10, 2)):
+        ed.remove("s-2")
+        n = ed.add_seg((10, 0), (12, 2), 0.5, "B.Cu", "A")
+    first = ed.adaptations()
+    ed2 = fitlib.Editor(BASE, pads=[], seed="t2")
+    ed2.replay(first)
+    assert n in ed2.items and "s-2" not in ed2.items
+    with ed2.op("W2-A", "conflict", (0, 0)):
+        with pytest.raises(fitlib.Frozen):
+            ed2.remove(n)
+        ed2.remove("s-1")
+    assert [e["id"] for e in ed2.adaptations(own_only=True)] == ["W2-A"]
+    full = ed2.adaptations()
+    assert full[0] == first[0] and adapt.apply(BASE, full) == adapt.apply(BASE, first + [full[1]])
+
+
+def test_reshaping_new_copper_stays_with_the_entry_that_cut_the_base():
+    ed = fitlib.Editor(BASE, pads=[], seed="t")
+    with ed.op("CUT-1", "part_pinout", (5, 0)):
+        parts = ed.cut_at("s-1", Point(5, 0).buffer(0.5))
+    with ed.op("NARROW-1", "original_geometry", (2, 0)):
+        ed.narrow(parts[0], 0.2, 0.8, 0.3)
+    ad = ed.adaptations()
+    assert [e["id"] for e in ad] == ["CUT-1"]                   # one entry: base s-1 -> everything derived from it
+    assert ad[0]["remove"] == ["s-1"] and len(ad[0]["add"]) == 4 and ad[0]["also"] == ["NARROW-1"]
+    out = adapt.apply(BASE, ad)
+    assert adapt.revert(out, ad[0], BASE) == BASE

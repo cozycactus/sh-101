@@ -2,8 +2,10 @@
 
 Covered: narrow-instead-of-cut at a non-source pad, cut through a pad, kept pads left to narrowing, the
 original-geometry narrowing (deficit taken by the wider track, never below MIN_W), the jumper_via rule (a via
-on a foreign pad is removed and its F.Cu jumper shortened), dangling-stub pruning (short stubs go, long dead ends
-are trimmed by at most max_len), free ends, and pad categories.
+on a foreign pad is removed and its F.Cu jumper shortened), dangling-stub pruning (a stub up to max_len goes, a
+longer dead end stays whole, net-less copper only as a whole short piece), free ends, pad categories; fix round 1:
+floating pieces (<= 2.5 mm deleted, longer kept and linked), re-use of net-less original copper before routing,
+B.Cu at every width before F.Cu, and on the real base: PTA bands at RV12, R51 at RV15.1, the audit trail.
 """
 import collections
 import math
@@ -42,7 +44,7 @@ def pad(ref, num, net, x, y, r=0.85, drill=1.0):
 def cx_for(text, pads):
     ed = fl.Editor(text, pads, seed="t")
     return SimpleNamespace(ed=ed, pads=pads, padcat={p.uuid: P.category(p.ref) for p in pads},
-                           log=collections.defaultdict(list), union={}, fps={})
+                           log=collections.defaultdict(list), union={}, fps={}, links=[])
 
 
 def gap(ed, u, geom):
@@ -138,3 +140,128 @@ def test_prune_netless_only_whole_short_pieces():
     cx = cx_for(text, [])
     P.prune_pass(cx, max_len=3.0)
     assert {"long1", "long2"} <= set(cx.ed.items) and "deb1" not in cx.ed.items and "deb2" not in cx.ed.items
+
+
+# --- fix round 1 (review 1, R58) ---------------------------------------------------------------------------------
+
+import json  # noqa: E402
+
+import pytest  # noqa: E402
+from shapely.geometry import box  # noqa: E402
+
+REAL = (ROOT / "work" / "t12" / "base.kicad_pcb").exists()
+
+
+def _ncomp(cx, net):
+    return len(fl.components(cx.ed, net))
+
+
+def test_floating_pieces_short_deleted_long_kept_and_linked():
+    p1, p2 = pad("R1", "1", "A", 220, 190), pad("R1", "2", "A", 240, 190)
+    text = board(seg("main", 220, 190, 240, 190, "A"), seg("long", 224, 194, 229, 194, "A"),
+                 seg("short", 234, 194, 235, 194, "A"))
+    cx = cx_for(text, [p1, p2])
+    P.connect_net(cx, "A")
+    assert "short" not in cx.ed.items and "long" in cx.ed.items       # 1 mm debris goes, 5 mm original stays
+    assert any(e["id"].startswith("DEL-stub-A-") for e in cx.ed.adaptations())
+    assert _ncomp(cx, "A") == 1                                         # ... and is linked, not deleted
+
+
+def test_netless_lane_reused_before_routing():
+    p1, p2 = pad("R1", "1", "A", 220, 190), pad("R2", "1", "A", 240, 190)
+    cx = cx_for(board(seg("lane", 221.5, 190, 238.5, 190, "")), [p1, p2])
+    P.connect_net(cx, "A")
+    assert cx.ed.items["lane"].net == "A"                              # the original lane, same uuid, now net A
+    assert len(cx.log["reuse"]) == 1 and cx.log["reuse"][0]["gap_a_mm"] <= 1.5   # end to pad centre
+    new = [it for u, it in cx.ed.items.items() if u != "lane" and it.kind == "segment"]
+    assert sum(math.dist(it.a, it.b) for it in new) < 3.0             # only the short missing pieces are new
+    assert _ncomp(cx, "A") == 1
+
+
+def test_router_bcu_at_every_width_before_fcu():
+    p1, p2 = pad("R1", "1", "A", 220, 190), pad("R2", "1", "A", 230, 190)
+    text = board(seg("w1", 225, 170, 225, 189.1, "B", w=0.5), seg("w2", 225, 190.9, 225, 210, "B", w=0.5))
+    cx = cx_for(text, [p1, p2])                       # a 1.3 mm gap in a B.Cu wall: 0.3-0.4 mm fits, 0.6 does not
+    got = P.route_pair(cx, "A", list(p1.shapes.items()), list(p2.shapes.items()), [0.6, 0.5, 0.4, 0.3])
+    segs = [cx.ed.items[u] for u in got if cx.ed.items[u].kind == "segment"]
+    assert segs and all(s.layer == "B.Cu" for s in segs) and not any(cx.ed.items[u].kind == "via" for u in got)
+    assert max(s.w for s in segs) <= 0.4
+
+
+@pytest.mark.skipif(not REAL, reason="frozen base not present")
+def test_pta_rules_rv12_bands():
+    cx = P.Ctx()
+    P.pta_rules(cx)
+    g = cx.pta["RV12"]
+    for it in cx.ed.items.values():
+        if it.kind != "segment" or it.layer != "B.Cu":
+            continue
+        if LineString([it.a, it.b]).intersects(g["bottom"].buffer(-0.01)):
+            assert it.net in g["pin_nets"]["bottom"]                    # foreign lanes are cut out of the band
+    term = {t["key"]: t for t in json.loads((ROOT / "work" / "replaced_nets.json").read_text())["terminals"]}
+    for pin in ("1", "2"):
+        hole = Point(term[f"RV12.{pin}"]["xy_board"])
+        assert not any(it.kind == "segment" and LineString([it.a, it.b]).distance(hole) < 1.4 - 1e-3
+                       for it in cx.ed.items.values())                 # old lands gone
+    assert not any(it.kind == "zone" and not it.net and g["frame"].contains(Point(it.outline[0]))
+                   for it in cx.ed.items.values())                      # the old centre land gone
+
+
+@pytest.mark.skipif(not REAL, reason="frozen base not present")
+def test_r51_rv15_drops_jumper_12_and_bar():
+    cx = P.Ctx()
+    P.r51_rv15(cx)
+    (e,) = [x for x in cx.ed.adaptations() if x["id"] == "R51-RV15.1"]
+    base = fl.parse_copper(cx.ed.base_text)
+    kinds = collections.Counter((base[u].kind, base[u].layer) for u in e["remove"])
+    assert kinds[("segment", "F.Cu")] == 1 and kinds[("via", "")] == 2 and kinds[("segment", "B.Cu")] >= 6
+    assert all(base[u].net == "GNDPWR" for u in e["remove"]) and e["add"] == []
+
+
+@pytest.mark.skipif(not (ROOT / "adaptations" / "pilot.json").exists(), reason="pilot list not built")
+def test_pilot_list_audit_trail():
+    ad = json.loads((ROOT / "adaptations" / "pilot.json").read_text())
+    import re
+    for e in ad:
+        added = {re.search(r'\(uuid "([^"]+)"\)', b).group(1) for b in e["add"]}
+        if e["id"].startswith(("NET-", "REUSE-")) and not e["id"].count("-a") and not e["id"].endswith("-b"):
+            assert set(e["remove"]) <= added, e["id"]                   # a re-net never hides a deletion
+    assert not any(e["id"].startswith("DEL-leaf") for e in ad)          # R58: no floating-leaf deletions
+
+
+def test_router_fcu_enters_a_slider_frame_only_as_the_stub_into_its_pad():
+    from shapely.geometry import Polygon
+    ring = [(240, 160), (250, 160), (250, 200), (240, 200)]
+    pin = pad("RV12", "1", "A", 245, 199)                             # 1 mm inside the frame bottom
+    src = pad("R1", "1", "A", 245, 210)
+    text = board(seg("wall", 230, 204, 260, 204, "B", w=1.0))        # B.Cu wall between them: F.Cu needed
+    cx = cx_for(text, [pin, src])
+    cx.fps = {"RV12": {"courtyard": [ring], "at": (245, 180)}}
+    cx.frame = lambda ref: Polygon(cx.fps[ref]["courtyard"][0])
+    got = P.route_pair(cx, "A", list(src.shapes.items()), list(pin.shapes.items()), [0.6], margin=4.0)
+    assert got
+    frame, disc = Polygon(ring), Point(245, 199).buffer(1.3)
+    for u in got:
+        it = cx.ed.items[u]
+        if it.kind == "via":
+            assert not frame.buffer(0.3).contains(Point(it.at))           # no via in or at the frame
+        elif it.layer == "F.Cu":
+            inside = LineString([it.a, it.b]).buffer(it.w / 2).intersection(frame)
+            assert inside.is_empty or disc.buffer(it.w / 2 + 0.05).contains(inside)
+
+
+def test_windows_registry_merge_keeps_earlier_entries(tmp_path, monkeypatch):
+    monkeypatch.setattr(P, "ADIR", tmp_path)
+    monkeypatch.setattr(P, "OUT", tmp_path / "adaptations.json")
+    monkeypatch.setattr(P, "REGISTRY", tmp_path / "windows.json")
+    first = [{"id": "A-1", "where": [0, 0], "reason": "conflict", "remove": ["x"], "add": []}]
+    second = [{"id": "B-1", "where": [1, 1], "reason": "conflict", "remove": ["y"], "add": []}]
+    P.register("pilot", P.PILOT)
+    (tmp_path / "pilot.json").write_text(json.dumps(first))
+    P.register("strip2", (300, 150, 350, 222))
+    (tmp_path / "strip2.json").write_text(json.dumps(second))
+    assert P.earlier_windows("strip2") == [first] and P.earlier_windows("pilot") == []
+    assert P.merge() == first + second
+    with pytest.raises(SystemExit):
+        P.register("pilot", (0, 0, 1, 1))                            # a window keeps its box
+    P.set_window(P.PILOT)
