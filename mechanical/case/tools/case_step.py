@@ -23,7 +23,6 @@ import cadquery as cq  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "out"
-M4_CSK_D = 8.5          # same ASSUMPTION as case_out.py
 
 
 def _cyl(x, y, z, r, h, dz):
@@ -49,7 +48,9 @@ def build(doc):
         cutters = []
         for x, y, d, kind in doc["cheek_holes"]:
             cutters.append(_cyl(x, y, z0 - 1, d / 2, t + 2, 1))
-            csk = M4_CSK_D if kind == "rail_m4" else csk_screw
+            if kind == "rail_m4":                  # M15: clearance hole, no countersink
+                continue
+            csk = csk_screw
             h = (csk - d) / 2                      # 90 deg countersink
             cutters.append(cq.Solid.makeCone(csk / 2 + 0.0, d / 2, h, cq.Vector(x, y, zo),
                                              cq.Vector(0, 0, -outer_sign)))

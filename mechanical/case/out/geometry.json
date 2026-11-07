@@ -62,7 +62,27 @@
     "bar_len": 528.3,
     "bar_w_outer": 12.0,
     "bar_w_mid": 20.0,
-    "m4_depth": 4.0,
+    "m4_axis_depth": 4.0,
+    "m4_thread_len": 4.0,
+    "m4_drill_len": 5.0,
+    "m4_cone": 1.0,
+    "m4_drill_r": 1.65,
+    "m3_drill_r": 1.25,
+    "m3_thread_len": 6.0,
+    "m3_wall_min": 1.0,
+    "m3_end_untapped": 1,
+    "m3_tap": [
+      [
+        false
+      ],
+      [
+        false,
+        true
+      ],
+      [
+        true
+      ]
+    ],
     "m4_edge_min": 5.0,
     "m3_first_hole": 7.62,
     "m3_end_min": 2.5,
@@ -88,8 +108,8 @@
       46.875,
       175.375
     ],
-    "m4_hole_d": 4.5,
-    "screw_hole_d": 4.0,
+    "m4_hole_d": 5.5,
+    "screw_hole_d": 4.5,
     "screw_csk_d": 8.0,
     "screw_edge": 12.0,
     "screw_pitch_max": 120.0,
@@ -121,14 +141,33 @@
       "m3_axes": [
         5.4
       ],
+      "m3_tap": [
+        false
+      ],
+      "m3_tap_axes": [],
+      "m3_untapped_axes": [
+        5.4
+      ],
       "m4_s": 6.0,
       "m4_d": 4.0,
+      "m4_thread_len": 4.0,
+      "m4_drill_len": 5.0,
       "m3_cols_x": [
         7.62,
         109.22,
         210.82,
         312.42,
         414.02,
+        520.7
+      ],
+      "m3_tap_cols_x": [
+        109.22,
+        210.82,
+        312.42,
+        414.02
+      ],
+      "m3_skipped_cols_x": [
+        7.62,
         520.7
       ],
       "m4_cheek": [
@@ -153,8 +192,20 @@
         39.05,
         49.875
       ],
+      "m3_tap": [
+        false,
+        true
+      ],
+      "m3_tap_axes": [
+        49.875
+      ],
+      "m3_untapped_axes": [
+        39.05
+      ],
       "m4_s": 44.45,
       "m4_d": 4.0,
+      "m4_thread_len": 4.0,
+      "m4_drill_len": 5.0,
       "m3_cols_x": [
         7.62,
         109.22,
@@ -163,6 +214,15 @@
         414.02,
         520.7
       ],
+      "m3_tap_cols_x": [
+        7.62,
+        109.22,
+        210.82,
+        312.42,
+        414.02,
+        520.7
+      ],
+      "m3_skipped_cols_x": [],
       "m4_cheek": [
         43.13741756723631,
         71.41592646446499
@@ -188,14 +248,33 @@
       "m3_axes": [
         172.375
       ],
+      "m3_tap": [
+        true
+      ],
+      "m3_tap_axes": [
+        172.375
+      ],
+      "m3_untapped_axes": [],
       "m4_s": 171.8,
       "m4_d": 4.0,
+      "m4_thread_len": 4.0,
+      "m4_drill_len": 5.0,
       "m3_cols_x": [
         7.62,
         109.22,
         210.82,
         312.42,
         414.02,
+        520.7
+      ],
+      "m3_tap_cols_x": [
+        109.22,
+        210.82,
+        312.42,
+        414.02
+      ],
+      "m3_skipped_cols_x": [
+        7.62,
         520.7
       ],
       "m4_cheek": [
@@ -346,61 +425,61 @@
     [
       7.006236298018125,
       58.26525195359302,
-      4.5,
+      5.5,
       "rail_m4"
     ],
     [
       43.13741756723631,
       71.41592646446499,
-      4.5,
+      5.5,
       "rail_m4"
     ],
     [
       162.80727282432176,
       114.9721917169889,
-      4.5,
+      5.5,
       "rail_m4"
     ],
     [
       -5.0,
       6.0,
-      4.0,
+      4.5,
       "screw"
     ],
     [
       89.736,
       6.0,
-      4.0,
+      4.5,
       "screw"
     ],
     [
       184.472,
       6.0,
-      4.0,
+      4.5,
       "screw"
     ],
     [
       190.472,
       24.0,
-      4.0,
+      4.5,
       "screw"
     ],
     [
       190.472,
       110.286591253344,
-      4.0,
+      4.5,
       "screw"
     ],
     [
       -11.0,
       24.0,
-      4.0,
+      4.5,
       "screw"
     ],
     [
       -11.0,
       45.67091343581588,
-      4.0,
+      4.5,
       "screw"
     ]
   ],
@@ -450,6 +529,10 @@
     "m3_cols_x": "from panels/sh101-panel-3u/panel.json rail_holes (unique x, sorted); bar left end = first_hole_x - 7.62; ALL three bars use the 3U columns: ASSUMPTION for the 1U bar until the 1U panel spec",
     "rail_axis_offset": "not used: Amendment 2, all rails are aluminium bars",
     "bars": "plan Global Constraints table; M4 on the bar section centre line",
+    "m4_end_thread": "ruling M16: M4 tapped 4 mm full (m4_thread_len), tap drill 5 mm deep (m4_drill_len) + 1 mm cone, axis 4 mm below the top face; screws M4 x 16 (12 mm ply + 4 mm thread) for ALL bars",
+    "m3_tap_policy": "rulings M16/M17: the workshop taps M3 only on the 3U axes (mid s=49.875, 3U-top s=172.375); the 1U axes (mid s=39.05, 1U-bottom s=5.4) are NOT machined (tapped at home after the 1U panel spec); the first and last column of the outer bars are left untapped (m3_end_untapped=1) because the M4 end bore passes within 0.6 mm of them; wall check >= 1.0 mm for every tapped hole (M3 r 1.25, M4 r 1.65)",
+    "cheek_holes": "ruling M15: bar-end M4 holes dia 5.5 clearance, NO countersink (pan head + washer; screw the panel to the bars first, then tighten the M4s); wood-screw holes dia 4.5 clearance with 8.0 countersink",
+    "order_sizes": "ruling M18: floor/back/plank are ordered inner_w + 1.0 mm and trimmed to a dry fit with the bars screwed in; cheek blanks are the bounding box + 3 mm both ways (outline and slope cut at home from the template). geometry.json parts stay nominal",
     "screws": "regular layout: 12 mm from cheek corners, pitch <= 120, dia 4.0, csk 8",
     "cheek_L_R": "same contour; the second cheek is the mirror image",
     "kerf": "3.0 mm ASSUMPTION (parts.json)"

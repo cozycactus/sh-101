@@ -30,13 +30,12 @@ import case_geom as cg  # noqa: E402
 
 OUT = HERE.parent / "out"
 PT = 72.0 / 25.4
-# ASSUMED (no generator value, not from a datasheet): rail M4 countersink dia, 90 deg.
-# Shown as "(assumed)" on the template; verify against the real bar screw before drilling.
-M4_CSK_D = 8.5
+ORDER_ALLOW_W = 1.0       # M18: floor/back/plank ordered inner_w + 1.0, trimmed to a dry fit
+BLANK_ALLOW = 3.0         # M5: cheek blank = bounding box + 3 mm both ways, cut to the template at home
 M3_TAP_D = 2.5            # tap drill, M3
-M3_DEPTH = 6.0
+M3_DEPTH = 8.0            # drill depth in 8 mm stock (through allowed)
+M3_THREAD = 5.0           # full thread from the top face
 M4_TAP_D = 3.3            # tap drill, M4
-M4_DEPTH = 12.0
 
 
 # ----------------------------------------------------------------------------- drawing model
@@ -297,7 +296,7 @@ def _hole_rows(c):
     for x, y, d, kind in c.cheek_holes:
         if kind == "rail_m4":
             nr += 1
-            rows.append((f"R{nr}", kind, x, y, d, M4_CSK_D))
+            rows.append((f"R{nr}", kind, x, y, d, None))   # M15: no countersink
         else:
             ns += 1
             rows.append((f"S{ns}", kind, x, y, d, c.params.screw_csk_d))
@@ -309,7 +308,8 @@ def write_dxf(c, path):
     d.poly(c.cheek, "CHEEK")
     for hid, kind, x, y, dia, csk in _hole_rows(c):
         d.circle(x, y, dia / 2, "HOLES_M4" if kind == "rail_m4" else "HOLES_SCREW")
-        d.circle(x, y, csk / 2, "CSK")
+        if csk:
+            d.circle(x, y, csk / 2, "CSK")
     write_dxf_file(d, path, {"CHEEK": 7, "HOLES_M4": 1, "HOLES_SCREW": 3, "CSK": 5})
 
 
@@ -318,11 +318,13 @@ def _draw_cheek(d: Drawing, c, tf, labels=True):
     d.poly(pts, "CHEEK", 0.5)
     for hid, kind, x, y, dia, csk in _hole_rows(c):
         X, Y = tf(x, y)
-        d.circle(X, Y, csk / 2, "CSK", 0.25)
+        rr = (csk or dia) / 2
+        if csk:
+            d.circle(X, Y, csk / 2, "CSK", 0.25)
         d.circle(X, Y, dia / 2, "HOLES", 0.35)
-        d.cross(X, Y, csk / 2 + 2.0, "CENTER", 0.15)
+        d.cross(X, Y, rr + 2.0, "CENTER", 0.15)
         if labels:
-            d.text(X + csk / 2 + 0.8, Y + csk / 2 + 0.3, hid, 6.0, "l", "LABEL")
+            d.text(X + rr + 0.8, Y + rr + 0.3, hid, 6.0, "l", "LABEL")
 
 
 def _wrap(s, width_mm, size):
@@ -345,9 +347,12 @@ def _cheek_notes(c):
         "PRINT AT 100% - DO NOT SCALE (page scaling off). Check the 100 mm ruler with a rule before use.",
         "View of the OUTER face of cheek A (front of the case / 1U plank at the left). Datum for the table: "
         "front-bottom corner of the cheek bounding box.",
-        "COUNTERSINK ON THIS (OUTER) FACE: dia %.1f for screws S, dia %.1f (ASSUMED, verify with the bar screw) for rail screws R, 90 deg. "
-        "Holes dia %.1f (R, M4 rail screws) and dia %.1f (S, wood screws)."
-        % (c.params.screw_csk_d, M4_CSK_D, c.params.m4_hole_d, c.params.screw_hole_d),
+        "COUNTERSINK ON THIS (OUTER) FACE for the wood screws S only: dia %.1f, 90 deg. Holes S dia %.1f. "
+        "Rail holes R (M4 bar ends): dia %.1f clearance, NO countersink (pan head + washer). ASSEMBLY ORDER: "
+        "screw the panel to the bars first, then tighten the M4 rail screws."
+        % (c.params.screw_csk_d, c.params.screw_hole_d, c.params.m4_hole_d),
+        "CHEEK BLANK is ordered as a rectangle (bounding box + %.0f mm both ways): cut the outline and the "
+        "slope at home from this template." % BLANK_ALLOW,
         "MIRROR FOR THE SECOND CHEEK: it is the mirror image. Turn this sheet over (printed side down) "
         "and lay it on the second cheek, or drill both cheeks together as a stack; hole positions are "
         "symmetric in the cheek plane, only the countersink side differs.",
@@ -367,7 +372,7 @@ def _table(d, c, x, ytop, rows, step=3.1, size=6.5):
     dx0, dy0 = _bbox(c.cheek)[:2]
     for hid, kind, hx, hy, dia, csk in rows:
         vals = [hid, "rail M4" if kind == "rail_m4" else "screw", f"{hx - dx0:.2f}", f"{hy - dy0:.2f}",
-                f"{dia:.1f}", f"{csk:.1f}" + (" (assumed)" if kind == "rail_m4" else "")]
+                f"{dia:.1f}", f"{csk:.1f}" if csk else "none"]
         for cx, v in zip(cols, vals):
             d.text(x + cx, y, v.strip(), size, "l", "TABLE")
         y -= step
@@ -512,7 +517,7 @@ def write_parts_pdf(c, path):
         y = ph - m - 4
         d.text(m, y, "SH-101 CASE - " + name, 11, "l", "TITLE")
         d.text(m, y - 5, "SCALE 1:2 (plan views); EDGE FACE views are 1:1. Dimensions in mm. Plywood %.1f mm, "
-               "nominal width %.2f; order the width %.2f (1 mm shorter, fit on assembly)." % (t, W, W - 1.0),
+               "nominal width %.2f; order the width %.2f (+%.0f mm, trim to a dry fit with the bars)." % (t, W, W + ORDER_ALLOW_W, ORDER_ALLOW_W),
                7, "l", "NOTE")
         yy = y - 9
         for ex in extra:
@@ -627,20 +632,20 @@ def write_cutting_md(c, path):
     pj = cg.json.loads(cg.PARTS_JSON.read_text())["plywood"]
     sw, sh, kerf = pj["sheet_w"], pj["sheet_h"], pj["kerf"]
     t = c.params.ply_t
-    wc = c.inner_w - 1.0
+    wc = c.inner_w + ORDER_ALLOW_W
     minx, miny, maxx, maxy = _bbox(c.cheek)
     cw, chh = maxx - minx, maxy - miny
     P = {q["name"]: q for q in c.parts}
     plank_front = P["plank"]["h"] - t * math.tan(math.radians(c.params.tilt_deg))
     rows = [
-        ("cheek_L", "боковина левая", 1, f"{cw:.2f} x {chh:.2f}", "контур по шаблону cheek-template.pdf; отверстия и зенковка снаружи"),
-        ("cheek_R", "боковина правая", 1, f"{cw:.2f} x {chh:.2f}", "зеркальная левой; та же заготовка"),
+        ("cheek_L", "боковина левая", 1, f"{cw + BLANK_ALLOW:.2f} x {chh + BLANK_ALLOW:.2f}", "прямоугольная заготовка (габарит контура + 3 мм в обе стороны); контур и скос выпилить дома по шаблону cheek-template.pdf; отверстия по шаблону"),
+        ("cheek_R", "боковина правая", 1, f"{cw + BLANK_ALLOW:.2f} x {chh + BLANK_ALLOW:.2f}", "зеркальная левой; та же заготовка"),
     ]
     cut = [("floor", "дно"), ("back", "задняя стенка"), ("plank", "передняя планка")]
     parts_cut = []
     for name, ru in cut:
         q = P[name]
-        note = f"номинал {q['w']:.2f} x {q['h']:.2f}; ширина меньше на 1 мм, подгонка при сборке"
+        note = f"номинал {q['w']:.2f} x {q['h']:.2f}; заказ на 1 мм шире номинала, подгонка до 528.72 ±0.2 по сухой сборке с шинами"
         if name == "plank":
             note += (f"; скос верхней кромки {c.params.tilt_deg:g} градусов: высота задней (внутренней) "
                      f"грани {q['h']:.2f}, передней (наружной) {plank_front:.2f}")
@@ -648,7 +653,8 @@ def write_cutting_md(c, path):
             note += "; отверстие под гнездо питания и цековка с внутренней стороны, см. parts.pdf"
         rows.append((name, ru, 1, f"{wc:.2f} x {q['h']:.2f}", note))
         parts_cut.append({"name": name, "w": wc, "h": q["h"]})
-    sheet_items = [{"name": "cheek_L", "w": cw, "h": chh}, {"name": "cheek_R", "w": cw, "h": chh}] + parts_cut
+    sheet_items = [{"name": "cheek_L", "w": cw + BLANK_ALLOW, "h": chh + BLANK_ALLOW},
+                   {"name": "cheek_R", "w": cw + BLANK_ALLOW, "h": chh + BLANK_ALLOW}] + parts_cut
     layout = cg.pack_sheet(sheet_items, sw, sh, kerf)
     dims = {q["name"]: (q["w"], q["h"]) for q in sheet_items}
 
@@ -659,10 +665,12 @@ def write_cutting_md(c, path):
              f"измерить лист и передать толщину в генератор). Рез {kerf:.1f} мм: ДОПУЩЕНИЕ из parts.json, "
              "страница магазина его не называет, уточнить в магазине.")
     L.append("")
-    L.append("**Этот раскрой (детали уже на 1 мм уже) ЗАМЕНЯЕТ `sheet_layout` в geometry.json "
+    L.append("**Этот раскрой (детали на 1 мм шире номинала, боковины прямоугольными заготовками +3 мм) ЗАМЕНЯЕТ `sheet_layout` в geometry.json "
              "(там номинальные размеры). geometry.json хранит номинальные данные.**")
     L.append("")
-    L.append("Зенковка под винты M4 реек диаметром 8.5 мм (допущение, сверить с настоящим винтом шины).")
+    L.append("Отверстия под M4 торцов шин: диаметр %.1f мм, БЕЗ зенковки (винт с круглой головкой и шайбой). "
+             "Порядок сборки: сначала привинтить панель к шинам, потом затянуть M4 боковин. Отверстия под "
+             "шурупы: диаметр %.1f мм, зенковка %.1f мм снаружи." % (c.params.m4_hole_d, c.params.screw_hole_d, c.params.screw_csk_d))
     L.append("")
     L.append("## Детали")
     L.append("")
@@ -672,13 +680,15 @@ def write_cutting_md(c, path):
         L.append(f"| {name} | {ru} | {qn} | {size} | {note} |")
     L.append("")
     L.append("Допуск распила в магазине около ±1 мм (спецификация, «Риски»). Ширину между боковинами "
-             f"задают алюминиевые шины, поэтому дно, задник и планка заказываются на 1 мм короче "
-             f"номинала {c.inner_w:.2f} мм, то есть {wc:.2f} мм. Боковины режутся прямоугольными заготовками по "
-             "габариту контура; скошенную верхнюю кромку и вырез контура выбирают по шаблону дома.")
+             f"задают алюминиевые шины (528.3 мм), поэтому дно, задник и планка заказываются на 1 мм ШИРЕ "
+             f"номинала {c.inner_w:.2f} мм, то есть {wc:.2f} мм, и подгоняются дома рубанком или шлифовкой по "
+             "сухой сборке с привинченными шинами до 528.72 ±0.2 мм между боковинами (короткую деталь не исправить, "
+             f"длинную можно). Боковины заказываются прямоугольными заготовками: габарит контура {cw:.2f} x {chh:.2f} "
+             f"плюс {BLANK_ALLOW:g} мм в обе стороны; контур и скос верхней кромки выпиливают дома по шаблону.")
     L.append("")
     L.append("## Раскрой листа")
     L.append("")
-    L.append(f"Полочная укладка (`pack_sheet`), рез {kerf:.1f} мм, размеры деталей уже уменьшены, как в таблице. "
+    L.append(f"Полочная укладка (`pack_sheet`), рез {kerf:.1f} мм, размеры деталей как в таблице (с припуском). "
              "Начало координат: угол листа, x вдоль длинной стороны 2440 мм.")
     L.append("")
     L.append("| Деталь | x, мм | y, мм | Повёрнута | Размер на листе, мм |")
@@ -713,6 +723,10 @@ def write_cutting_md(c, path):
 BAR_LAYERS = {"1U-bottom": "BAR_1U_BOTTOM", "mid": "BAR_MID", "3U-top": "BAR_3U_TOP"}
 
 
+def cols_mid(b):
+    return (b["m3_cols_x"][0] + b["m3_cols_x"][-1]) / 2
+
+
 def _bars_drawing(c, pdf: bool):
     p = c.params
     L = p.bar_len
@@ -726,10 +740,15 @@ def _bars_drawing(c, pdf: bool):
     d.text(10, top - 10, "Material: aluminium (black anodised or matt black preferred). Length %.1f mm, thickness "
            "%.1f mm. All dimensions in mm. The face with the M3 holes is the panel side (top view)." %
            (L, p.bar_t), 7, "l", "NOTE")
-    d.text(10, top - 14, "M3: tap drill %.1f, tapped M3 x %.0f deep (blind), columns on the 3U panel hole grid. "
-           "M4: tap drill %.1f, tapped M4 x %.0f deep in BOTH end faces, on the centre line of the bar, %.0f mm "
-           "below the panel face." % (M3_TAP_D, M3_DEPTH, M4_TAP_D, M4_DEPTH, p.m4_depth), 7, "l", "NOTE")
-    d.text(10, top - 18, "s axis (across the bar width) runs up the slope of the case.", 7, "l", "NOTE")
+    d.text(10, top - 14, "M3: tap drill %.1f, thread >= %.0f mm full from the TOP face, drill %.0f mm deep "
+           "(through allowed), columns on the 3U panel hole grid, ONLY on the axes drawn as circles. "
+           "M4: tapped M4, thread %.0f mm full, tap drill %.1f x %.0f mm deep, in BOTH end faces, on the centre "
+           "line of the bar, axis %.0f mm below the top face." %
+           (M3_TAP_D, M3_THREAD, M3_DEPTH, p.m4_thread_len, M4_TAP_D, p.m4_drill_len, p.m4_axis_depth),
+           7, "l", "NOTE")
+    d.text(10, top - 18, "s axis (across the bar width) runs up the slope of the case. NOT MACHINED axes are "
+           "tapped at home after the 1U panel spec. Outer bars: first and last column NOT tapped (M4 bore "
+           "passes beside them).", 7, "l", "NOTE")
     if pdf:
         d.ruler(pw - 10 - 110, top - 8, 100.0)
     layers = {}
@@ -743,14 +762,20 @@ def _bars_drawing(c, pdf: bool):
         d.poly([(ox, yb), (ox + L, yb), (ox + L, yb + w), (ox, yb + w)], lay + "_TOP", 0.5)
         for a in b["m3_axes"]:
             ya = yb + (a - b["s0"])
-            d.line(ox - 3, ya, ox + L + 3, ya, lay, 0.12)
-            for xc in b["m3_cols_x"]:
-                d.circle(ox + xc, ya, M3_TAP_D / 2, lay, 0.3)
-                d.cross(ox + xc, ya, 2.5, lay, 0.12)
+            if a in b["m3_tap_axes"]:
+                d.line(ox - 3, ya, ox + L + 3, ya, lay, 0.12)
+                for xc in b["m3_tap_cols_x"]:
+                    d.circle(ox + xc, ya, M3_TAP_D / 2, lay, 0.3)
+                    d.cross(ox + xc, ya, 2.5, lay, 0.12)
+            else:
+                d.line(ox - 3, ya, ox + L + 3, ya, lay, 0.12, dash=(4.0, 2.0))
+                d.text(ox + cols_mid(b), ya + 1.0, "NOT MACHINED: tap at home after the 1U panel spec",
+                       6, "c", lay)
         # M3 axis offsets from the edges
         for k, a in enumerate(b["m3_axes"]):
-            d.text(ox, yb - 5 - 4 * k, "M3 axis s=%.3f: %.3f from the lower edge, %.3f from the upper edge" %
-                   (a, a - b["s0"], b["s1"] - a), 6, "l", lay)
+            d.text(ox, yb - 5 - 4 * k, "M3 axis s=%.3f: %.3f from the lower edge, %.3f from the upper edge%s" %
+                   (a, a - b["s0"], b["s1"] - a, "" if a in b["m3_tap_axes"] else "  (NOT MACHINED)"),
+                   6, "l", lay)
         # column dimensions
         cols = b["m3_cols_x"]
         d.dim_h(ox, ox + cols[0], yb + w + 4, "%.2f" % cols[0], lay, 6)
@@ -764,8 +789,8 @@ def _bars_drawing(c, pdf: bool):
         for xe, sgn in ((ox, 1), (ox + L, -1)):
             ym = yb + (b["m4_s"] - b["s0"])
             for dy in (-M4_TAP_D / 2, M4_TAP_D / 2):
-                d.line(xe, ym + dy, xe + sgn * M4_DEPTH, ym + dy, lay + "_HIDDEN", 0.15, dash=(1.0, 0.8))
-            d.line(xe + sgn * M4_DEPTH, ym - M4_TAP_D / 2, xe + sgn * M4_DEPTH, ym + M4_TAP_D / 2,
+                d.line(xe, ym + dy, xe + sgn * p.m4_drill_len, ym + dy, lay + "_HIDDEN", 0.15, dash=(1.0, 0.8))
+            d.line(xe + sgn * p.m4_drill_len, ym - M4_TAP_D / 2, xe + sgn * p.m4_drill_len, ym + M4_TAP_D / 2,
                    lay + "_HIDDEN", 0.15)
         # end views (left and right), section w x bar_t, d=0 at the top
         for k, xs in enumerate((ox - 14 - w, ox + L + 14)):
@@ -778,20 +803,20 @@ def _bars_drawing(c, pdf: bool):
             d.dim_h(xs, xs + w, ye0 - 4, "%.1f" % w, lay, 6)
             d.dim_v(xs + w + 3, ye0, yt, "%.1f" % p.bar_t, lay, 6)
             d.text(xs + w / 2, yt + 3, "END %s" % ("LEFT" if k == 0 else "RIGHT"), 6, "c", lay)
-            d.text(xs + w / 2, ye0 - 9, "M4 x %.0f deep, dia %.1f" % (M4_DEPTH, M4_TAP_D), 6, "c", lay)
+            d.text(xs + w / 2, ye0 - 9, "M4 thread %.0f, drill %.1f x %.0f" % (p.m4_thread_len, M4_TAP_D, p.m4_drill_len), 6, "c", lay)
         layers[lay] = 1
         y = yb - 24
         row_end = y
     # section strip
     sy = row_end - 8
-    d.text(10, sy + 2, "SECTIONS through an M3 column (scale 1:1), M3 blind %.0f deep:" % M3_DEPTH, 8, "l", "NOTE")
+    d.text(10, sy + 2, "SECTIONS through an M3 column (scale 1:1), M3 drill %.0f deep, thread >= %.0f full:" % (M3_DEPTH, M3_THREAD), 8, "l", "NOTE")
     sx = ox
     for b in c.bars:
         lay = BAR_LAYERS[b["name"]]
         w = b["s1"] - b["s0"]
         yt = sy - 10
         d.poly([(sx, yt - p.bar_t), (sx + w, yt - p.bar_t), (sx + w, yt), (sx, yt)], lay + "_END", 0.5)
-        for a in b["m3_axes"]:
+        for a in b["m3_tap_axes"]:
             xa = sx + (a - b["s0"])
             for dx in (-M3_TAP_D / 2, M3_TAP_D / 2):
                 d.line(xa + dx, yt, xa + dx, yt - M3_DEPTH, lay, 0.2)
@@ -801,7 +826,7 @@ def _bars_drawing(c, pdf: bool):
         d.dim_h(sx, sx + w, yt - p.bar_t - 5, "%.1f" % w, lay, 6)
         sx += w + 60
         layers[lay + "_TOP"] = 7
-    d.text(sx - 20, sy - 14, "Thread depth is full thread depth from the panel face; tolerance +-0.1 on hole "
+    d.text(sx - 20, sy - 14, "Depths are measured from the TOP (panel-side) face; tolerance +-0.1 on hole "
            "positions, +-0.2 on length.", 6.5, "l", "NOTE")
     return d, layers, row_end
 

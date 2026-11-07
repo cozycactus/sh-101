@@ -63,7 +63,17 @@ class Params:
     bar_len: float = 528.3
     bar_w_outer: float = 12.0
     bar_w_mid: float = 20.0
-    m4_depth: float = 4.0
+    m4_axis_depth: float = 4.0       # M4 axis below the top (panel-side) face
+    m4_thread_len: float = 4.0       # M4 full thread in the bar end (M16 screw: 12 ply + 4)
+    m4_drill_len: float = 5.0        # M4 tap drill depth (M16 ruling): thread 4 + 1
+    m4_cone: float = 1.0             # drill-point cone allowance
+    m4_drill_r: float = 1.65         # M4 tap drill 3.3
+    m3_drill_r: float = 1.25         # M3 tap drill 2.5
+    m3_thread_len: float = 6.0       # M3 hole depth used in the wall check (from the top face)
+    m3_wall_min: float = 1.0         # min metal between an M3 hole and the M4 bore
+    m3_end_untapped: int = 1         # outer bars: this many end columns per end are not tapped
+    # which axes the workshop taps (M17): only the 3U axes; 1U axes tapped at home later
+    m3_tap: tuple = ((False,), (False, True), (True,))
     m4_edge_min: float = 5.0
     m3_first_hole: float = 7.62      # first panel column from the bar's left end
     m3_end_min: float = 2.5          # last M3 column to the bar end
@@ -74,8 +84,8 @@ class Params:
     panel_1u: tuple = (2.4, 42.05)
     panel_3u: tuple = (46.875, 175.375)
     # holes
-    m4_hole_d: float = 4.5
-    screw_hole_d: float = 4.0
+    m4_hole_d: float = 5.5           # M15: clearance, pan head + washer, no countersink
+    screw_hole_d: float = 4.5        # M4 finding: clearance for the 4 mm wood screw
     screw_csk_d: float = 8.0
     screw_edge: float = 12.0
     screw_pitch_max: float = 120.0
@@ -141,6 +151,26 @@ def _bar_problems(bars, p) -> list[str]:
     for a, b in zip(bars, bars[1:]):
         if a["s1"] > b["s0"] + 1e-9:
             out.append(f"bar {a['name']} intersects bar {b['name']}")
+    out += _wall_problems(bars, p)
+    return out
+
+
+def _wall_problems(bars, p) -> list[str]:
+    """Metal wall between each tapped M3 hole and the M4 end bore (C1 / M16).
+    M3: vertical cylinder r=m3_drill_r, d 0..m3_thread_len. M4: bore along x from the end,
+    r=m4_drill_r, up to m4_drill_len + m4_cone, axis at d=m4_axis_depth."""
+    out = []
+    reach = p.m4_drill_len + p.m4_cone
+    for b in bars:
+        dd = max(0.0, b["m4_d"] - p.m3_thread_len)
+        for a in b["m3_tap_axes"]:
+            for col in b["m3_tap_cols_x"]:
+                for end, x in (("left", col), ("right", b["len"] - col)):
+                    dist = math.hypot(max(x - reach, 0.0), a - b["m4_s"], dd)
+                    wall = dist - p.m3_drill_r - p.m4_drill_r
+                    if wall < p.m3_wall_min - 1e-9:
+                        out.append(f"bar {b['name']}: M3 hole at x={col:.2f}, s={a} leaves {wall:.2f} mm "
+                                   f"of metal to the {end} M4 bore (< {p.m3_wall_min:g})")
     return out
 
 
@@ -156,10 +186,19 @@ def _bars(p, th):
     spec = [("1U-bottom", 0.0, p.bar_w_outer, p.m3_axes[0]),
             ("mid", mid_c - p.bar_w_mid / 2, mid_c + p.bar_w_mid / 2, p.m3_axes[1]),
             ("3U-top", top - p.bar_w_outer, top, p.m3_axes[2])]
-    bars = [{"name": name, "s0": s0, "s1": s1, "d0": 0.0, "d1": p.bar_t,
-             "len": p.bar_len, "m3_axes": list(axes), "m4_s": (s0 + s1) / 2,
-             "m4_d": p.m4_depth, "m3_cols_x": list(m3_cols)}
-            for name, s0, s1, axes in spec]
+    bars = []
+    for (name, s0, s1, axes), tap in zip(spec, p.m3_tap):
+        outer = name != "mid"
+        k = p.m3_end_untapped if outer else 0
+        tcols = m3_cols[k:len(m3_cols) - k]
+        bars.append({"name": name, "s0": s0, "s1": s1, "d0": 0.0, "d1": p.bar_t,
+                     "len": p.bar_len, "m3_axes": list(axes), "m3_tap": list(tap),
+                     "m3_tap_axes": [a for a, t_ in zip(axes, tap) if t_],
+                     "m3_untapped_axes": [a for a, t_ in zip(axes, tap) if not t_],
+                     "m4_s": (s0 + s1) / 2, "m4_d": p.m4_axis_depth,
+                     "m4_thread_len": p.m4_thread_len, "m4_drill_len": p.m4_drill_len,
+                     "m3_cols_x": list(m3_cols), "m3_tap_cols_x": list(tcols),
+                     "m3_skipped_cols_x": [x for x in m3_cols if x not in tcols]})
     bad = _bar_problems(bars, p)
     if bad:
         raise CaseError("; ".join(bad))
@@ -500,6 +539,22 @@ def write_geometry(c: Case, path=OUT_JSON):
                          "ASSUMPTION for the 1U bar until the 1U panel spec",
             "rail_axis_offset": "not used: Amendment 2, all rails are aluminium bars",
             "bars": "plan Global Constraints table; M4 on the bar section centre line",
+            "m4_end_thread": "ruling M16: M4 tapped 4 mm full (m4_thread_len), tap drill 5 mm deep "
+                             "(m4_drill_len) + 1 mm cone, axis 4 mm below the top face; screws M4 x 16 "
+                             "(12 mm ply + 4 mm thread) for ALL bars",
+            "m3_tap_policy": "rulings M16/M17: the workshop taps M3 only on the 3U axes (mid s=49.875, "
+                             "3U-top s=172.375); the 1U axes (mid s=39.05, 1U-bottom s=5.4) are NOT "
+                             "machined (tapped at home after the 1U panel spec); the first and last "
+                             "column of the outer bars are left untapped (m3_end_untapped=1) because "
+                             "the M4 end bore passes within 0.6 mm of them; wall check >= 1.0 mm for "
+                             "every tapped hole (M3 r 1.25, M4 r 1.65)",
+            "cheek_holes": "ruling M15: bar-end M4 holes dia 5.5 clearance, NO countersink (pan head + "
+                           "washer; screw the panel to the bars first, then tighten the M4s); wood-screw "
+                           "holes dia 4.5 clearance with 8.0 countersink",
+            "order_sizes": "ruling M18: floor/back/plank are ordered inner_w + 1.0 mm and trimmed to a dry "
+                           "fit with the bars screwed in; cheek blanks are the bounding box + 3 mm both "
+                           "ways (outline and slope cut at home from the template). geometry.json parts "
+                           "stay nominal",
             "screws": "regular layout: 12 mm from cheek corners, pitch <= 120, dia 4.0, csk 8",
             "cheek_L_R": "same contour; the second cheek is the mirror image",
             "kerf": "3.0 mm ASSUMPTION (parts.json)",

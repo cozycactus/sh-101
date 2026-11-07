@@ -78,7 +78,7 @@ def test_bars():
         assert b["d0"] == 0 and b["d1"] == 8.0 and b["m4_d"] == 4.0 and b["len"] == 528.3
     assert bm["m3_axes"] == pytest.approx([39.05, 49.875])
     m4 = [h for h in c.cheek_holes if h[3] == "rail_m4"]
-    assert len(m4) == 3 and all(h[2] == 4.5 for h in m4)
+    assert len(m4) == 3 and all(h[2] == 5.5 for h in m4)
     assert cg.check(c) == []
     # outer bar 15x8: M3 axes stay, edges and M4 change
     c15 = cg.build(P(bar_w_outer=15.0))
@@ -266,7 +266,7 @@ def test_plank_and_screws():
     import shapely.geometry as sg
     poly = sg.Polygon(c.cheek)
     screws = [h for h in c.cheek_holes if h[3] == "screw"]
-    assert all(h[2] == 4.0 for h in screws)
+    assert all(h[2] == 4.5 for h in screws)
     assert all(poly.exterior.distance(sg.Point(h[0], h[1])) >= 5.0 for h in screws)
     floor = sorted(h[0] for h in screws if h[1] == pytest.approx(6.0))
     back = sorted(h[1] for h in screws if h[0] == pytest.approx(c.back_inner + 6.0))
@@ -298,3 +298,44 @@ def test_jack_beside_zone():
     assert any("power zone width span" in m for m in cg.check(bad))
     with pytest.raises(cg.CaseError, match="cheek inner face"):
         cg.build(P(inner_w=528.72, power_zone=(500.0, 80.0, 35.0), cable_pass=1.0))
+
+
+def test_m4_end_thread_and_tap_policy():
+    c = cg.build(P())
+    p = c.params
+    assert (p.m4_thread_len, p.m4_drill_len, p.m4_axis_depth) == (4.0, 5.0, 4.0)
+    for b in c.bars:
+        assert b["m4_thread_len"] == 4.0 and b["m4_drill_len"] == 5.0 and b["m4_d"] == 4.0
+    b1, bm, b3 = c.bars
+    # M17: only the 3U axes are tapped
+    assert b1["m3_tap_axes"] == [] and b1["m3_untapped_axes"] == [5.4]
+    assert bm["m3_tap_axes"] == [49.875] and bm["m3_untapped_axes"] == [39.05]
+    assert b3["m3_tap_axes"] == [172.375]
+    # M16: the first/last column of the outer bars stay untapped, the mid bar taps all
+    assert b3["m3_skipped_cols_x"] == [b3["m3_cols_x"][0], b3["m3_cols_x"][-1]]
+    assert len(b3["m3_tap_cols_x"]) == len(b3["m3_cols_x"]) - 2
+    assert bm["m3_skipped_cols_x"] == [] and bm["m3_tap_cols_x"] == bm["m3_cols_x"]
+    # independently: M3 r 1.25 vs M4 r 1.65, M4 bore reaches x = 5 + 1; wall >= 1.0
+    import math
+    for b in c.bars:
+        for a in b["m3_tap_axes"]:
+            for col in b["m3_tap_cols_x"]:
+                for x in (col, b["len"] - col):
+                    dist = math.hypot(max(x - 6.0, 0.0), a - b["m4_s"])
+                    assert dist - 1.25 - 1.65 >= 1.0
+
+
+def test_m3_m4_wall_errors():
+    # end columns tapped on the 12x8 outer bars: the bores merge
+    with pytest.raises(cg.CaseError, match="M4 bore"):
+        cg.build(P(m3_end_untapped=0))
+    # a long M4 drill (12) reaching the first column also fails with the end columns tapped
+    with pytest.raises(cg.CaseError, match="M4 bore"):
+        cg.build(P(m4_drill_len=12.0, m3_end_untapped=0))
+    # mid bar (20x8): 5.4 mm between axes, passes even with a 12 mm drill
+    c = cg.build(P(m4_drill_len=12.0))
+    assert cg.check(c) == []
+    # the check() path sees it too
+    c = cg.build(P())
+    c.bars[2]["m3_tap_cols_x"] = c.bars[2]["m3_cols_x"]
+    assert any("M4 bore" in m for m in cg.check(c))

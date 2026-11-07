@@ -63,20 +63,20 @@
   },
   "screws": {
     "m4_bar_end": {
-      "mpn": "APM HEXSEAL RM4X20MM 2701",
-      "description": "M4 x 20 mm stainless pan head, Phillips, with silicone O-ring (seal screw)",
+      "mpn": "APM HEXSEAL RM4X16MM 2701",
+      "description": "M4 x 16 mm stainless pan head, Phillips, with silicone O-ring (seal screw)",
       "distributor": "Mouser",
-      "distributor_pn": "608-RM4X20MM2701",
-      "url": "https://www.mouser.com/ProductDetail/APM-HEXSEAL/RM4X20MM-2701",
+      "distributor_pn": "608-RM4X16MM2701",
+      "url": "https://www.mouser.com/ProductDetail/APM-HEXSEAL/RM4X16MM-2701",
       "qty": 8,
-      "unit_price": 0.65,
-      "price_break_note": "Mouser tier 1 (qty 1-9) price, USD 0.65 each at qty 8",
-      "ext_price": 5.2,
+      "unit_price": 1.03,
+      "price_break_note": "Mouser tier 1 price applies at qty 8 (tier 10 starts at 10 pcs); data from the Task 1 row (git d1d41e1)",
+      "ext_price": 8.24,
       "currency": "USD",
-      "stock": 1116,
+      "stock": 52,
       "date": "2026-11-07",
-      "length_assumption": "20 mm: 12 mm plywood plus 8 mm of thread into the bar end (M4 tapped 12 mm deep). 6 needed for the bars plus 2 spare = 8.",
-      "note": "Seal screw with O-ring under the head, not a plain screw. Check the O-ring does not stop the head seating in the cheek countersink."
+      "length_assumption": "16 mm (ruling M16): 12 mm plywood plus 4 mm of M4 thread in the bar end. 6 needed (3 bars x 2 ends) plus 2 spare = 8, for ALL bars.",
+      "note": "Pan head with O-ring goes in a dia 5.5 clearance hole, NO countersink (ruling M15), with a flat washer. Assembly order: screw the panel to the bars first, then tighten the M4s."
     },
     "m3_panel": {
       "mpn": "APM HEXSEAL RM3X6MM 2701",
@@ -103,6 +103,18 @@
       "date": "2026-11-07",
       "countersunk": "NOT STATED on the page. The page says 'star head' (ראש כוכב). Confirm it is countersunk before buying, since the spec calls for countersunk screws through the side panels.",
       "length_note": "35 mm for 12 mm plywood gives about 23 mm of thread into the bottom, back and front edges."
+    },
+    "m4_washer": {
+      "description": "M4 flat washer, stainless (A2), for the bar-end M4 screws",
+      "qty": 8,
+      "unit_price": null,
+      "ext_price": null,
+      "currency": "USD",
+      "distributor": "Mouser or DigiKey",
+      "distributor_pn": null,
+      "stock": "не проверено",
+      "price_status": "не проверено",
+      "note": "Not browsed (ruling M6): pick any stainless M4 washer, ID 4.3, OD 9 or 10 (must fit under the pan head inside the 5.5 hole). Choose a part and read price/stock before ordering."
     }
   },
   "glue": {
@@ -155,7 +167,7 @@
         "qty": 2
       }
     ],
-    "machining": "Workshop: cut to length, M3 tapped holes in a few columns, M4 tapped 12 mm deep in both ends. Drawing to come from the generator.",
+    "machining": "Workshop: cut to length, M3 tapped only on the 3U axes (thread >= 5 mm full from the top, drill 8 mm), M4 thread 4 mm full / drill 5 mm in both ends (axis 4 mm below the top face); 1U axes not machined. Drawing to come from the generator.",
     "price": null,
     "price_status": "не проверено",
     "price_sources_checked": [
@@ -210,5 +222,12 @@
       }
     ],
     "notes": "Workshop machining (tapping) is a quote, not a catalogue price. No readable price for 20 x 8 or 12 x 8 bar was found, so the bar total is excluded from the BOM totals. Colour: black anodising or paint is preferred, because about 2.4 mm of the outer bars and the 4.8 mm gap show."
-  }
+  },
+  "not_yet_in_bom": [
+    "M3 screws for the 1U row (count after the 1U panel spec; +12 if the 3U grid is reused)",
+    "power-board standoffs and screws (power spec; 4 pilot holes dia 2.5 exist in the floor)",
+    "foot height (Essentra ASPR-8-062 datasheet not read)",
+    "glue price (473 ml price not read from the page)",
+    "DC jack rating is only 1 A at 12 V: check against the power board load"
+  ]
 }
