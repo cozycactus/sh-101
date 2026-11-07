@@ -4,7 +4,8 @@ coordinates (y down), from panels/labels.json.
 layout(controls, labels, openings, fab, board_pcb, outline, holes, knobs) -> Layout
     * section frames: one rectangle per labels.json section around its controls, the section name breaking the top
       line (MODULATOR, VCO, SOURCE MIXER, VCF, VCA, ENV: the SH-101 grouping, in board order);
-    * control names (labels 'label', or a waveform icon) in one row above the slider caps;
+    * control names (labels 'label', or a waveform icon) in one row above the slider caps; an indicator LED's name
+      beside its light-pipe window (labels 'label_side');
     * slider scales: 11 ticks beside the cap at the cap-centre positions of 0 .. 10 along the travel, 0 at the end
       where the wiper is at pin 1, 10 at the pin-3 end (the footprint pads projected on the travel axis); numbers
       (labels 'scale_numbers') on the first slider of each section and on any slider of a section that runs the
@@ -84,6 +85,7 @@ TICK_GAP = 0.45                   # cap side to the tick start
 TICK_MINOR, TICK_MAJOR = 1.0, 1.6
 NUM_GAP = 0.35                    # long tick end to the number
 LEGEND_GAP = 0.85                 # slot side to a slide-switch legend
+LED_LABEL_GAP = 0.8               # light-pipe dome edge to an indicator name beside it
 LEGEND_ICON = (2.6, 1.2)          # icon box beside a switch legend
 LABEL_ICON = (3.6, 1.8)           # icon box used as a control name (RV13, RV14)
 ROTARY_ICON = (3.2, 1.7)          # S2 waveform icons
@@ -576,7 +578,12 @@ def layout(cs, labels, openings, fab, board_pcb=PCB, outline=None, holes=(), kno
     row_y = sweep_top - LABEL_GAP - LABEL_CAP / 2
     for c in cs:
         e = ents[c.ref]
-        if e.get("label"):
+        if e.get("label") and c.kind == "led":         # indicator name beside its light-pipe window (labels 'label_side')
+            sgn = -1 if e.get("label_side", "right") == "left" else 1
+            r = (c.pipe["dome_d"] / 2 if c.pipe else c.parts["d"] / 2) + LED_LABEL_GAP
+            items.append(text_item("label", c.ref, e["label"], LABEL_CAP, c.mid[0] + sgn * r, c.mid[1],
+                                   ax="l" if sgn > 0 else "r"))
+        elif e.get("label"):
             items.append(text_item("label", c.ref, e["label"], LABEL_CAP, c.mid[0], row_y))
         elif e.get("icon"):
             items.append(icon_item("icon", c.ref, e["icon"], *LABEL_ICON, c.mid[0], row_y))

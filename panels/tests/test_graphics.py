@@ -261,3 +261,15 @@ def test_sections_frame_their_controls(built):
         for c in cs.values():
             inside = fx0 < c.mid[0] < fx1 and fy0 < c.mid[1] < fy1
             assert inside == (c.ref in s["refs"]), (s["name"], c.ref)
+
+
+def test_d37_lfo_legend(built):
+    """USER 2026-11-07: D37 is labelled LFO, beside its light-pipe window."""
+    assert built["labels"]["controls"]["D37"]["label"] == "LFO"
+    c = built["cs"]["D37"]
+    it = [it for it in built["lay"].items if it.kind == "label" and it.ref == "D37"]
+    assert [i.value for i in it] == ["LFO"] and it[0].font == graphics.FONT_NAME
+    assert it[0].cap == graphics.LABEL_CAP                       # same size as the other control names
+    x0, y0, x1, y1 = it[0].geom.bounds
+    assert y0 < c.mid[1] < y1                                      # on the window's row
+    assert Point(c.mid).buffer(c.pipe["dome_d"] / 2).distance(it[0].geom) <= 1.5   # next to it
