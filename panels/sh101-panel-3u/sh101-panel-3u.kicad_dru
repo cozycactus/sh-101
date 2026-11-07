@@ -1,0 +1,25 @@
+(version 1)
+
+# PCBWay, aluminium 2.0 mm (panels/fab.md; pcbway.com/capabilities.html read 2026-11-07).
+# Edge.Cuts slot width >= 0.8 mm and the 0.5 mm router radius are checked by panels/tools/check_panel.py.
+
+(rule "PCBWay aluminium: minimum hole 0.8 mm"
+  (constraint hole_size (min 0.8mm)))
+
+(rule "PCBWay: drilled holes up to 6.0 mm (larger ones are milled: draw them on Edge.Cuts)"
+  (condition "A.Type == 'Pad'")
+  (constraint hole_size (max 6.0mm)))
+
+(rule "PCBWay: component hole to hole 16 mil"
+  (constraint hole_to_hole (min 0.41mm)))
+
+(rule "PCBWay silkscreen: line / text stroke 0.15 mm"
+  (layer "F.SilkS")
+  (constraint text_thickness (min 0.15mm)))
+
+(rule "PCBWay silkscreen: text height 0.8 mm"
+  (layer "F.SilkS")
+  (constraint text_height (min 0.8mm)))
+
+(rule "PCBWay: line to board edge 0.25 mm (CNC)"
+  (constraint edge_clearance (min 0.25mm)))

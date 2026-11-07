@@ -1,0 +1,560 @@
+{
+ "generated_by": "panels/tools/make_panel.py",
+ "board": "sh101-control/sh-101_control_board.kicad_pcb",
+ "outline": [
+  36.9,
+  119.24,
+  564.9,
+  247.74
+ ],
+ "rail_holes": [
+  {
+   "ref": "RAIL1",
+   "x": 44.4,
+   "y": 122.24,
+   "d": 3.2
+  },
+  {
+   "ref": "RAIL2",
+   "x": 146.0,
+   "y": 122.24,
+   "d": 3.2
+  },
+  {
+   "ref": "RAIL3",
+   "x": 247.6,
+   "y": 122.24,
+   "d": 3.2
+  },
+  {
+   "ref": "RAIL4",
+   "x": 349.2,
+   "y": 122.24,
+   "d": 3.2
+  },
+  {
+   "ref": "RAIL5",
+   "x": 450.8,
+   "y": 122.24,
+   "d": 3.2
+  },
+  {
+   "ref": "RAIL6",
+   "x": 557.48,
+   "y": 122.24,
+   "d": 3.2
+  },
+  {
+   "ref": "RAIL7",
+   "x": 44.4,
+   "y": 244.74,
+   "d": 3.2
+  },
+  {
+   "ref": "RAIL8",
+   "x": 146.0,
+   "y": 244.74,
+   "d": 3.2
+  },
+  {
+   "ref": "RAIL9",
+   "x": 247.6,
+   "y": 244.74,
+   "d": 3.2
+  },
+  {
+   "ref": "RAIL10",
+   "x": 349.2,
+   "y": 244.74,
+   "d": 3.2
+  },
+  {
+   "ref": "RAIL11",
+   "x": 450.8,
+   "y": 244.74,
+   "d": 3.2
+  },
+  {
+   "ref": "RAIL12",
+   "x": 557.48,
+   "y": 244.74,
+   "d": 3.2
+  }
+ ],
+ "rail_log": [
+  {
+   "n": 0,
+   "row": "top",
+   "action": "kept",
+   "to_n": 0
+  },
+  {
+   "n": 20,
+   "row": "top",
+   "action": "kept",
+   "to_n": 20
+  },
+  {
+   "n": 40,
+   "row": "top",
+   "action": "kept",
+   "to_n": 40
+  },
+  {
+   "n": 60,
+   "row": "top",
+   "action": "kept",
+   "to_n": 60
+  },
+  {
+   "n": 80,
+   "row": "top",
+   "action": "kept",
+   "to_n": 80
+  },
+  {
+   "n": 101,
+   "row": "top",
+   "action": "kept",
+   "to_n": 101
+  },
+  {
+   "n": 0,
+   "row": "bottom",
+   "action": "kept",
+   "to_n": 0
+  },
+  {
+   "n": 20,
+   "row": "bottom",
+   "action": "kept",
+   "to_n": 20
+  },
+  {
+   "n": 40,
+   "row": "bottom",
+   "action": "kept",
+   "to_n": 40
+  },
+  {
+   "n": 60,
+   "row": "bottom",
+   "action": "kept",
+   "to_n": 60
+  },
+  {
+   "n": 80,
+   "row": "bottom",
+   "action": "kept",
+   "to_n": 80
+  },
+  {
+   "n": 101,
+   "row": "bottom",
+   "action": "kept",
+   "to_n": 101
+  }
+ ],
+ "standoff_holes": [
+  {
+   "ref": "SO1",
+   "x": 60.1,
+   "y": 140.6,
+   "d": 3.2
+  },
+  {
+   "ref": "SO2",
+   "x": 61.1,
+   "y": 226.1,
+   "d": 3.2
+  },
+  {
+   "ref": "SO3",
+   "x": 222.6,
+   "y": 140.6,
+   "d": 3.2
+  },
+  {
+   "ref": "SO4",
+   "x": 237.1,
+   "y": 226.6,
+   "d": 3.2
+  },
+  {
+   "ref": "SO5",
+   "x": 379.1,
+   "y": 140.6,
+   "d": 3.2
+  },
+  {
+   "ref": "SO6",
+   "x": 379.1,
+   "y": 226.6,
+   "d": 3.2
+  },
+  {
+   "ref": "SO7",
+   "x": 541.6,
+   "y": 140.6,
+   "d": 3.2
+  },
+  {
+   "ref": "SO8",
+   "x": 541.6,
+   "y": 226.6,
+   "d": 3.2
+  }
+ ],
+ "openings": [
+  {
+   "ref": "D36",
+   "shape": "circle",
+   "cx": 106.07,
+   "cy": 155.0,
+   "length": 0.0,
+   "width": 0.0,
+   "d": 2.92,
+   "angle": 0.0,
+   "r": 0.0,
+   "kind": "led",
+   "note": "light pipe PLP2-125: datasheet panel hole (press fit)",
+   "cut": "npth"
+  },
+  {
+   "ref": "D37",
+   "shape": "circle",
+   "cx": 56.6,
+   "cy": 230.6,
+   "length": 0.0,
+   "width": 0.0,
+   "d": 2.92,
+   "angle": 0.0,
+   "r": 0.0,
+   "kind": "led",
+   "note": "light pipe PLP2-125: datasheet panel hole (press fit)",
+   "cut": "npth"
+  },
+  {
+   "ref": "RV9",
+   "shape": "circle",
+   "cx": 65.065,
+   "cy": 185.509,
+   "length": 0.0,
+   "width": 0.0,
+   "d": 6.4,
+   "angle": 0.0,
+   "r": 0.0,
+   "kind": "pot_rotary",
+   "note": "shaft 6.0 + 0.4 (bushingless)",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV10",
+   "shape": "slot",
+   "cx": 95.845,
+   "cy": 185.08,
+   "length": 35.0,
+   "width": 1.5,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV11",
+   "shape": "slot",
+   "cx": 154.292,
+   "cy": 185.386,
+   "length": 35.0,
+   "width": 1.5,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV12",
+   "shape": "slot",
+   "cx": 209.784,
+   "cy": 185.431,
+   "length": 35.0,
+   "width": 1.5,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV13",
+   "shape": "slot",
+   "cx": 256.185,
+   "cy": 185.308,
+   "length": 35.0,
+   "width": 1.5,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV14",
+   "shape": "slot",
+   "cx": 271.298,
+   "cy": 185.42,
+   "length": 35.0,
+   "width": 1.5,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV15",
+   "shape": "slot",
+   "cx": 286.243,
+   "cy": 185.308,
+   "length": 35.0,
+   "width": 1.5,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV16",
+   "shape": "slot",
+   "cx": 330.665,
+   "cy": 185.567,
+   "length": 35.0,
+   "width": 1.5,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV17",
+   "shape": "slot",
+   "cx": 356.106,
+   "cy": 185.658,
+   "length": 35.0,
+   "width": 1.5,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV18",
+   "shape": "slot",
+   "cx": 371.196,
+   "cy": 185.624,
+   "length": 35.0,
+   "width": 1.5,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV19",
+   "shape": "slot",
+   "cx": 392.641,
+   "cy": 185.516,
+   "length": 35.0,
+   "width": 1.5,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV20",
+   "shape": "slot",
+   "cx": 407.687,
+   "cy": 185.594,
+   "length": 35.0,
+   "width": 1.5,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV21",
+   "shape": "slot",
+   "cx": 422.694,
+   "cy": 185.597,
+   "length": 35.0,
+   "width": 1.5,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV22",
+   "shape": "slot",
+   "cx": 497.122,
+   "cy": 185.732,
+   "length": 37.0,
+   "width": 2.65,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV23",
+   "shape": "slot",
+   "cx": 512.183999,
+   "cy": 185.631,
+   "length": 37.0,
+   "width": 2.65,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV24",
+   "shape": "slot",
+   "cx": 527.298616,
+   "cy": 186.70199,
+   "length": 35.0,
+   "width": 1.5,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "RV25",
+   "shape": "slot",
+   "cx": 542.214,
+   "cy": 185.54,
+   "length": 37.0,
+   "width": 2.65,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slider",
+   "note": "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "S2",
+   "shape": "circle",
+   "cx": 123.70411,
+   "cy": 185.168497,
+   "length": 0.0,
+   "width": 0.0,
+   "d": 6.75,
+   "angle": 0.0,
+   "r": 0.0,
+   "kind": "rotary",
+   "note": "bushing 6.35 (1/4-28 UNF-2A) + 0.4; maker's D-cut (6.45 with a 5.28 flat) not used: round hole, the PC-mount body is held by the board",
+   "cut": "edge"
+  },
+  {
+   "ref": "S3",
+   "shape": "circle",
+   "cx": 182.220862,
+   "cy": 185.184907,
+   "length": 0.0,
+   "width": 0.0,
+   "d": 6.75,
+   "angle": 0.0,
+   "r": 0.0,
+   "kind": "rotary",
+   "note": "bushing 6.35 (1/4-28 UNF-2A) + 0.4; maker's D-cut (6.45 with a 5.28 flat) not used: round hole, the PC-mount body is held by the board",
+   "cut": "edge"
+  },
+  {
+   "ref": "S6",
+   "shape": "slot",
+   "cx": 452.68775,
+   "cy": 185.450249,
+   "length": 9.89,
+   "width": 3.78,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slide_switch",
+   "note": "travel + act_w + 1.0, act_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "S7",
+   "shape": "slot",
+   "cx": 479.213,
+   "cy": 185.42475,
+   "length": 14.21,
+   "width": 3.78,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slide_switch",
+   "note": "travel + act_w + 1.0, act_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "SW4",
+   "shape": "slot",
+   "cx": 228.743499,
+   "cy": 185.20025,
+   "length": 14.21,
+   "width": 3.78,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slide_switch",
+   "note": "travel + act_w + 1.0, act_t + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "SW5",
+   "shape": "slot",
+   "cx": 304.316,
+   "cy": 185.2975,
+   "length": 14.21,
+   "width": 3.78,
+   "d": 0.0,
+   "angle": 90.0,
+   "r": 0.5,
+   "kind": "slide_switch",
+   "note": "travel + act_w + 1.0, act_t + 0.6",
+   "cut": "edge"
+  }
+ ]
+}
