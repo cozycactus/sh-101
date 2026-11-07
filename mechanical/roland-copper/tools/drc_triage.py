@@ -3,6 +3,7 @@
 usage: drc_triage.py measure [base.kicad_pcb]   scratch copies, full DRC, strip DRC -> work/t12/real.json
        drc_triage.py classify                   real.json + transfer data -> work/t12/triage.json, triage.md, crops
        drc_triage.py crop x0 y0 x1 y1 out.png [res]   drawing | board copper of any window (after measure)
+       drc_triage.py report <report.md>         regenerate the <!-- drc_triage:BEGIN name --> blocks from triage.json
 
 Why strips: kicad-cli stops each violation type at a fixed count (clearance 499, the others 199; --all-track-errors
 does not lift it), so the full-board report is a floor.  Every strip copy keeps all footprints and only the copper
@@ -250,8 +251,10 @@ def locate(v, shapes, free_end=None):
     return (p["x"], p["y"])
 
 
-def free_end_fn(shapes, kept):
-    """-> f(uuid): the end of a track not covered by any other kept copper item on its layer (None if both are)."""
+def free_end_fn(shapes, kept, core=None):
+    """-> f(uuid): an end of a track not covered by any other kept copper item or pad on its layer, or None.
+    With core = (x0, x1) an uncovered end inside [x0, x1) wins (a track cut at the strip edge also looks free
+    at its far end; KiCad reports a dangling track once)."""
     from shapely import STRtree
     from shapely.geometry import Point
     trees = {}
@@ -268,12 +271,13 @@ def free_end_fn(shapes, kept):
             return None
         ly = t["layers"][0]
         tree, us, geoms = trees[ly]
+        free = []
         for end in (t["start"], t["end"]):
             p = Point(end)
-            hit = [us[k] for k in tree.query(p) if us[k] != uuid and geoms[k].distance(p) < 1e-4]
-            if not hit:
-                return tuple(end)
-        return None
+            if not [us[k] for k in tree.query(p) if us[k] != uuid and geoms[k].distance(p) < 1e-4]:
+                free.append(tuple(end))
+        inside = [e for e in free if core is not None and core[0] <= e[0] < core[1]]
+        return (inside or free or [None])[0]
     return f
 
 
@@ -374,7 +378,7 @@ def _measure_strip(ftext, fblocks, geom, shapes, netof, a, b, tag, depth=0):
         return (_measure_strip(ftext, fblocks, geom, shapes, netof, a, mid, tag + "a", depth + 1)
                 + _measure_strip(ftext, fblocks, geom, shapes, netof, mid, b, tag + "b", depth + 1))
     last = b >= BOARD_X[1]
-    fe = free_end_fn(shapes, keep)
+    fe = free_end_fn(shapes, keep, core=(a, b))
     acc, mism_core, mism_all = [], 0, 0
     for v in d["violations"]:
         x, y = locate(v, shapes, fe)
@@ -469,7 +473,10 @@ class Drawing:
 
     def gap(self, pa, pb, half_mm=2.0, snap_mm=0.35):
         """Drawing copper between two board points: {"kind": joined | gap | silk | nocopper | outside,
-        "gap_mm"}: joined = one copper piece; silk = the gap is a silk line over copper (a cut, not a gap)."""
+        "gap_mm"}: joined = one copper piece; silk = the gap is a silk line over copper (a cut, not a gap).
+        snap_mm: how far from each point the nearest drawing copper may lie (one value or one per point; a pad
+        centre needs ~1 mm because the drilled hole is white on the drawing)."""
+        snaps = tuple(snap_mm) if isinstance(snap_mm, (tuple, list)) else (snap_mm, snap_mm)
         import numpy as np
         from scipy import ndimage
         a, b = self.to_px(pa), self.to_px(pb)
@@ -479,9 +486,9 @@ class Drawing:
         x0, y0, sub, lab = cr
         dist, idx = ndimage.distance_transform_edt(~sub, return_indices=True)
         comps = []
-        for p in (a, b):
+        for p, snap in zip((a, b), snaps):
             ix, iy = int(round(p[0])) - x0, int(round(p[1])) - y0
-            if not (0 <= iy < sub.shape[0] and 0 <= ix < sub.shape[1]) or dist[iy, ix] * self.s > snap_mm:
+            if not (0 <= iy < sub.shape[0] and 0 <= ix < sub.shape[1]) or dist[iy, ix] * self.s > snap:
                 comps.append(None)
                 continue
             comps.append(int(lab[idx[0][iy, ix], idx[1][iy, ix]]))
@@ -620,10 +627,49 @@ def _local_points(sa, sb, m, r=1.0):
     return out
 
 
-def classify_pair(v, board, drawing):
-    """Primary cause and evidence of a two-item copper violation (clearance, short, hole, mask bridge)."""
+def drawing_backed(i):
+    """True for an item the drawing shows: transferred copper (a copper.json union) or a kept part's pad.
+    New parts' pads, connector pads, jumpers and vias have no counterpart there."""
+    return (i["cls"] in ("track", "zone") and i.get("union") is not None) or \
+        (i["cls"] == "pad" and i.get("pcat") == "kept")
+
+
+def pad_vs_land(board, drawing, u, i, other, m):
+    """(pad extent, land extent) in mm from a kept pad's centre toward the other item, or None."""
     from shapely.geometry import LineString, Point
     from shapely.ops import nearest_points
+    ctr = Point(i["at"])
+    tp = tuple(m) if other.contains(ctr) else nearest_points(other, ctr)[0].coords[0]
+    land = drawing.land_extent(i["at"], tp)
+    dx, dy = tp[0] - ctr.x, tp[1] - ctr.y
+    n = math.hypot(dx, dy)
+    if land is None or n == 0:
+        return None
+    ray = LineString([i["at"], (ctr.x + dx / n * 5, ctr.y + dy / n * 5)])
+    ext = max((math.dist(i["at"], q) for q in _coords(board.shapes.shape(u).intersection(ray))), default=0.0)
+    return ext, land
+
+
+def geometry_cause(g, kept_pads, x, netless):
+    """Cause from what the drawing shows between two drawing-backed items.
+    g = Drawing.gap(); kept_pads = [(pad extent, land extent)] of the kept pads involved; x = location."""
+    if g["kind"] in ("joined", "silk"):
+        return "netless_multinet"            # one copper piece on the drawing, two nets (or none) on the board
+    if g["kind"] == "gap" and g["gap_mm"] < CLEARANCE:
+        return "original_geometry"
+    if any(ext > land + 0.1 for ext, land in kept_pads):
+        return "pad_larger"
+    if in_unanchored(x):
+        return "unanchored_strip"
+    if g["kind"] in ("nocopper", "outside") and netless:
+        return "netless_multinet"
+    return "transfer_geometry"
+
+
+def classify_pair(v, board, drawing):
+    """Primary cause and evidence of a two-item copper violation (clearance, short, hole, mask bridge).
+    The drawing is asked only when both items are drawing-backed; a new pad, connector pad, jumper or via
+    already names the cause."""
     us = [i.get("uuid") for i in v["items"][:2]]
     inf = [board.info.get(u, {"cls": "other", "net": None, "fnet": None}) for u in us]
     flags, ev = [], {"items": [_brief(i) for i in inf]}
@@ -638,43 +684,29 @@ def classify_pair(v, board, drawing):
     same_union = inf[0].get("union") is not None and inf[0].get("union") == inf[1].get("union")
     if la != lb and (fa == fb or same_union) and None not in (fa, fb):
         flags.append("net_propagation")
-    sa, sb = board.shapes.shape(us[0]), board.shapes.shape(us[1])
-    m = v["loc"]
-    pa, pb = _local_points(sa, sb, m)
-    g = drawing.gap(pa, pb)
-    ev["drawing"] = g
     am = _ACT.search(v["description"])
     ev["board_gap"] = float(am.group(1)) if am else 0.0
-    if g["kind"] in ("joined", "silk"):
-        flags.append("netless_multinet")
-    elif g["kind"] == "gap" and g["gap_mm"] < CLEARANCE:
-        flags.append("original_geometry")
+    if all(drawing_backed(i) for i in inf):
+        sa, sb = board.shapes.shape(us[0]), board.shapes.shape(us[1])
+        m = v["loc"]
+        pa, pb = _local_points(sa, sb, m)
+        pts = [tuple(i["at"]) if i["cls"] == "pad" else p for p, i in zip((pa, pb), inf)]
+        snaps = [1.0 if i["cls"] == "pad" else 0.35 for i in inf]
+        g = drawing.gap(pts[0], pts[1], snap_mm=snaps)
+        ev["drawing"] = g
+        kept = []
+        for u, i, other in ((us[0], inf[0], sb), (us[1], inf[1], sa)):
+            if i["cls"] == "pad":
+                r = pad_vs_land(board, drawing, u, i, other, m)
+                if r is not None:
+                    kept.append(r)
+                    ev.setdefault("pad_vs_land", []).append({"ref": f"{i['ref']}.{i['num']}", "pad_mm": round(r[0], 3),
+                                                             "land_mm": round(r[1], 3)})
+        flags.append(geometry_cause(g, kept, m[0], any(i.get("ukind") not in (None, "assigned") for i in inf)))
     else:
-        larger = False
-        for u, i in zip(us, inf):
-            if i["cls"] != "pad" or i.get("pcat") != "kept":
-                continue
-            other, ctr = (sb if u == us[0] else sa), Point(i["at"])
-            tp = tuple(m) if other.contains(ctr) else nearest_points(other, ctr)[0].coords[0]
-            land = drawing.land_extent(i["at"], tp)
-            dx, dy = tp[0] - ctr.x, tp[1] - ctr.y
-            n = math.hypot(dx, dy)
-            if land is None or n == 0:
-                continue
-            ray = LineString([i["at"], (ctr.x + dx / n * 5, ctr.y + dy / n * 5)])
-            ext = max((math.dist(i["at"], q) for q in _coords(board.shapes.shape(u).intersection(ray))), default=0.0)
-            ev.setdefault("pad_vs_land", []).append({"ref": f"{i['ref']}.{i['num']}", "pad_mm": round(ext, 3),
-                                                     "land_mm": round(land, 3)})
-            larger = larger or ext > land + 0.1
-        if larger:
-            flags.append("pad_larger")
-        elif in_unanchored(m[0]):
-            flags.append("unanchored_strip")
-        elif g["kind"] == "nocopper" and any(i["cls"] in ("track", "zone") and i.get("ukind") != "assigned"
-                                             for i in inf):
-            flags.append("netless_multinet")
-        else:
-            flags.append("transfer_geometry")
+        ev["drawing"] = {"kind": "not_applicable"}
+    if not flags:
+        flags.append("transfer_geometry")
     return _primary(flags), flags, ev
 
 
@@ -805,45 +837,408 @@ def classify_unconnected(v, board, pins):
     return _primary(flags), flags, ev
 
 
-def sites(records, link_mm=1.0):
-    """Union-find of copper records into fix sites: two records share a site when they share a copper item or
-    a pad, or lie within link_mm.  -> list of lists of record indices."""
+SITE_LINK_MM = 1.0
+SITE_CAP_MM = 5.0
+
+
+def sites(records, link_items, link_mm=SITE_LINK_MM, cap_mm=SITE_CAP_MM):
+    """Fix sites = candidate adaptations.  Two records may share a site when their locations lie within link_mm
+    or they share an item of link_items (tracks, jumpers, vias -- never pads or zones, which reach across many
+    unrelated spots); links are taken shortest first and a link is skipped when the merged site would be wider
+    or taller than cap_mm.  -> list of lists of record indices (deterministic)."""
     from shapely import STRtree
     from shapely.geometry import Point
     n = len(records)
+    if not n:
+        return []
+    pts = [Point(r["loc"]) for r in records]
+    cand = set()
+    tree = STRtree(pts)
+    for k, p in enumerate(pts):
+        for j in tree.query(p.buffer(link_mm)):
+            j = int(j)
+            if j > k and pts[j].distance(p) <= link_mm:
+                cand.add((k, j))
+    owners = collections.defaultdict(list)
+    for k, r in enumerate(records):
+        for u in r["uuids"]:
+            if u in link_items:
+                owners[u].append(k)
+    for ks in owners.values():
+        for a in range(len(ks)):
+            for b in range(a + 1, len(ks)):
+                if ks[a] != ks[b]:
+                    cand.add((min(ks[a], ks[b]), max(ks[a], ks[b])))
     parent = list(range(n))
+    box = [(p.x, p.y, p.x, p.y) for p in pts]
 
     def find(x):
         while parent[x] != x:
             parent[x] = parent[parent[x]]
             x = parent[x]
         return x
-
-    def join(a, b):
+    for d, a, b in sorted((pts[a].distance(pts[b]), a, b) for a, b in cand):
         ra, rb = find(a), find(b)
-        if ra != rb:
-            parent[rb] = ra
-    owner = {}
-    for k, r in enumerate(records):
-        for u in r["uuids"]:
-            if u in owner:
-                join(owner[u], k)
-            else:
-                owner[u] = k
-    pts = [Point(r["loc"]) for r in records]
-    tree = STRtree(pts)
-    for k, p in enumerate(pts):
-        for j in tree.query(p.buffer(link_mm)):
-            if j != k and pts[j].distance(p) <= link_mm:
-                join(k, int(j))
+        if ra == rb:
+            continue
+        x0, y0 = min(box[ra][0], box[rb][0]), min(box[ra][1], box[rb][1])
+        x1, y1 = max(box[ra][2], box[rb][2]), max(box[ra][3], box[rb][3])
+        if x1 - x0 > cap_mm or y1 - y0 > cap_mm:
+            continue
+        parent[rb] = ra
+        box[ra] = (x0, y0, x1, y1)
     groups = collections.defaultdict(list)
     for k in range(n):
         groups[find(k)].append(k)
-    return list(groups.values())
+    return sorted(groups.values())
+
+
+def site_stats(records, groups):
+    """Size distribution of the sites: records per site and extent (larger bbox side, mm)."""
+    sizes = [len(g) for g in groups]
+    ext = []
+    for g in groups:
+        xs = [records[k]["loc"][0] for k in g]
+        ys = [records[k]["loc"][1] for k in g]
+        ext.append(max(max(xs) - min(xs), max(ys) - min(ys)))
+    bins = ((1, 1), (2, 2), (3, 5), (6, 10), (11, 20), (21, 10 ** 9))
+    rec = {f"{a}" if a == b else (f"{a}-{b}" if b < 10 ** 9 else f">={a}"): sum(1 for s in sizes if a <= s <= b)
+           for a, b in bins}
+    eb = ((0, 0.5), (0.5, 1), (1, 2), (2, 3), (3, 5.0001))
+    exts = {f"{a}-{b:g}": sum(1 for e in ext if a <= e < b) for a, b in eb}
+    top = sorted(range(len(groups)), key=lambda k: -sizes[k])[:5]
+    nrec = sum(sizes)
+    return {"sites": len(groups), "records": nrec, "records_per_site": rec, "extent_mm": exts,
+            "largest": [{"records": sizes[k], "extent_mm": round(ext[k], 2),
+                         "at": [round(records[groups[k][0]]["loc"][0], 2), round(records[groups[k][0]]["loc"][1], 2)]}
+                        for k in top],
+            "share_of_records_in_10_largest": round(sum(sorted(sizes)[-10:]) / max(1, nrec), 3)}
+
+
+# --- fix round 1: re-net list, worklist (data for the Task 12b rules) ----------------------------------------
+
+CONTACT_ROWS = {"P1": ("J1", 1, 12, 1), "P26": ("J8", 26, 33, 1), "P42": ("J11", 42, 48, 1), "P49": ("J7", 49, 56, 49),
+                "P57": ("J2", 57, 61, 1), "P62": ("J4", 62, 69, 1), "P74": ("J5", 74, 82, 1),
+                "P83": ("J6", 83, 92, 1)}       # = tools/assign_nets.CONTACT_NET (test_drc_triage checks the copy)
+PTA = [f"RV{i}" for i in list(range(10, 22)) + [24]]                                     # 13 PTA3043 (Task 5d)
+
+
+def renet_list(cop, board, replaced, drawing=None):
+    """Every NON-assigned union (floating, multi_net, contact_unconnected) that any copper record touches, with the
+    nets it could carry and where each comes from:
+      * the replaced-part gate (work/replaced_nets.json): a pin-level terminal whose land this union covers ->
+        the pin's schematic net (R49: the schematic decides at replaced parts);
+      * the drawing: a two-item record whose drawing shows ONE copper piece (joined / silk cut) between this union
+        and an item with a net -> that net; for a union with no candidate yet, each free track end is tested
+        against assigned copper within 1 mm the same way.
+    decision: one candidate net -> "renet"; two nets whose evidence lies > 1 mm apart -> "two_nets" (neck cut
+    between them, multi_net rule); two nets from the same spot -> "ambiguous" (look at the crop before acting);
+    none -> "no_source" (stays net-less; 12b deletes it if it dead-ends after the local re-routes)."""
+    cand = collections.defaultdict(lambda: collections.defaultdict(list))
+    touched = collections.defaultdict(collections.Counter)
+    pilot = set()
+    for r in cop:
+        for u in r["uuids"]:
+            i = board.info.get(u, {})
+            if i.get("union") is not None and i.get("ukind") not in (None, "assigned"):
+                touched[i["union"]][r["cause"]] += 1
+                if r.get("pilot"):
+                    pilot.add(i["union"])
+        d = r["evidence"].get("drawing", {})
+        if d.get("kind") in ("joined", "silk") and len(r["uuids"]) >= 2:
+            a, b = (board.info.get(u, {}) for u in r["uuids"][:2])
+            for x, y in ((a, b), (b, a)):
+                if x.get("ukind") not in (None, "assigned") and x.get("union") is not None and y.get("net") \
+                        and (y.get("ukind") == "assigned" or y.get("cls") == "pad"):
+                    cand[x["union"]][y["net"]].append(f"drawing {d['kind']} at ({r['loc'][0]:.2f}, {r['loc'][1]:.2f})")
+    for t in replaced.get("terminals", []):
+        if t.get("level") == "pin" and t.get("schematic_net") and not t["schematic_net"].startswith("unconnected-"):
+            for h in t.get("hits", []):
+                if h.get("kind") != "assigned" and h.get("union") is not None:
+                    cand[h["union"]][t["schematic_net"]].append(f"gate {t['key']}")
+    if drawing is not None:                      # free ends of the union against assigned copper nearby
+        seg = {t["uuid"]: t for t in board.geom["tracks"]}
+        members = collections.defaultdict(list)
+        for u, i in board.info.items():
+            if i.get("union") in touched and i["cls"] == "track":
+                members[i["union"]].append(u)
+        for un, us in members.items():
+            if cand[un]:
+                continue
+            own = set(us)
+            for u in us:
+                for end in (seg[u]["start"], seg[u]["end"]):
+                    if [x for x in board.near_copper(end, 0.05, lambda j: True) if x not in own and x != u]:
+                        continue                                  # not a free end
+                    for x in board.near_copper(end, 1.0, lambda j: j.get("ukind") == "assigned" and j.get("net")):
+                        from shapely.geometry import Point
+                        from shapely.ops import nearest_points
+                        q = nearest_points(board.shapes.shape(x), Point(end))[0].coords[0]
+                        g = drawing.gap(end, q)
+                        if g["kind"] in ("joined", "silk"):
+                            cand[un][board.info[x]["net"]].append(
+                                f"drawing {g['kind']} free end ({end[0]:.2f}, {end[1]:.2f})")
+    kind = {}
+    for i in board.info.values():
+        if i.get("union") is not None:
+            kind[i["union"]] = i.get("ukind")
+    out = []
+    for u in sorted(touched):
+        nets = {n: sorted(set(v))[:4] for n, v in cand[u].items()}
+        where = {n: {tuple(round(float(c), 1) for c in re.findall(r"\((-?[\d.]+), (-?[\d.]+)\)", e)[0])
+                     for e in v if "(" in e} for n, v in cand[u].items()}
+        apart = len(nets) > 1 and all(min(math.dist(a, b) for a in where[n1] for b in where[n2]) > 1.0
+                                      for n1 in where for n2 in where if n1 < n2 and where[n1] and where[n2])
+        dec = "renet" if len(nets) == 1 else ("two_nets" if apart else "ambiguous") if nets else "no_source"
+        out.append({"union": u, "kind": kind.get(u), "records": sum(touched[u].values()), "pilot": u in pilot,
+                    "causes": dict(touched[u]), "candidates": nets, "decision": dec,
+                    "net": next(iter(nets)) if dec == "renet" else None})
+    return out
+
+
+def _segment_graph(board, uuids):
+    """Adjacency of the given copper items (two items touch -> edge)."""
+    from shapely import STRtree
+    us = list(uuids)
+    geoms = [board.shapes.shape(u) for u in us]
+    tree = STRtree(geoms)
+    adj = collections.defaultdict(set)
+    for k, g in enumerate(geoms):
+        for j in tree.query(g):
+            j = int(j)
+            if j != k and geoms[j].distance(g) < 1e-4:
+                adj[us[k]].add(us[j])
+    return adj
+
+
+def neck(board, union, a_pt, b_pt):
+    """Narrowest track on the shortest path, through one union's copper, between the item nearest a_pt and the
+    item nearest b_pt (the multi_net cut rule).  -> dict or None."""
+    import heapq
+    from shapely.geometry import Point
+    items = [u for u, i in board.info.items() if i.get("union") == union and i["cls"] in ("track", "zone", "jumper")]
+    if not items:
+        return None
+    adj = _segment_graph(board, items)
+    src = min(items, key=lambda u: board.shapes.shape(u).distance(Point(a_pt)))
+    dst = min(items, key=lambda u: board.shapes.shape(u).distance(Point(b_pt)))
+    seg = {t["uuid"]: t for t in board.geom["tracks"]}
+
+    def length(u):
+        t = seg.get(u)
+        return math.dist(t["start"], t["end"]) if t else 1.0
+    dist, prev, pq = {src: 0.0}, {}, [(0.0, src)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if u == dst:
+            break
+        if d > dist.get(u, 1e18):
+            continue
+        for v in adj[u]:
+            nd = d + length(v)
+            if nd < dist.get(v, 1e18):
+                dist[v], prev[v] = nd, u
+                heapq.heappush(pq, (nd, v))
+    if dst not in dist:
+        return {"connected": False}
+    path, u = [dst], dst
+    while u != src:
+        u = prev[u]
+        path.append(u)
+    tracks = [u for u in path if u in seg]
+    if not tracks:
+        return {"connected": True, "path_items": len(path), "neck": None}
+    w = min(seg[u]["width"] for u in tracks)
+    cands = [u for u in tracks if seg[u]["width"] == w and length(u) >= CLEARANCE + w + 0.05]
+    pick = max(cands or [u for u in tracks if seg[u]["width"] == w], key=length)
+    t = seg[pick]
+    mid = [(t["start"][0] + t["end"][0]) / 2, (t["start"][1] + t["end"][1]) / 2]
+    return {"connected": True, "path_items": len(path), "path_length_mm": round(dist[dst], 2),
+            "neck": {"uuid": pick, "width": w, "length": round(length(pick), 3), "start": t["start"], "end": t["end"],
+                     "mid": [round(mid[0], 3), round(mid[1], 3)], "gap_needed_mm": round(CLEARANCE + w, 2)}}
+
+
+def worklist(board, recs, replaced, copper):
+    """Concrete data behind the Task 12 worklist rules (coordinates in board mm, uuids of the frozen base)."""
+    pads = {(p["ref"], p["num"]): p for p in board.geom["pads"]}
+    term = {t["key"]: t for t in replaced.get("terminals", [])}
+    fps = {f["ref"]: f for f in board.geom["footprints"]}
+    seg = {t["uuid"]: t for t in board.geom["tracks"]}
+    out = {}
+
+    # PTA pin-1 / wiper crossing (task-5d-report 3a): old holes -> new pads, frame, foreign copper on the new pads
+    pta = {}
+    for ref in PTA:
+        cy = fps[ref]["courtyard"][0]
+        xs, ys = [p[0] for p in cy], [p[1] for p in cy]
+        e = {"frame": [round(min(xs), 3), round(min(ys), 3), round(max(xs), 3), round(max(ys), 3)]}
+        for pin, key in (("1", f"{ref}.1"), ("2", f"{ref}.2"), ("3", f"{ref}.3")):
+            t, p = term.get(key), pads.get((ref, pin))
+            e[f"pin{pin}"] = {"old_hole": t["xy_board"] if t else None, "new_pad": p["at"] if p else None,
+                              "net": p["net"] if p else None, "copper_at_old_hole": (t or {}).get("copper_nets"),
+                              "gate": (t or {}).get("status")}
+        foreign = collections.Counter()
+        for pin in ("1", "2"):
+            p = pads.get((ref, pin))
+            if not p:
+                continue
+            ko = board.shapes.shape(p["uuid"]).buffer(CLEARANCE)
+            for u in board.near_copper(p["at"], 3.5, lambda i: i["cls"] in ("track", "zone")):
+                i = board.info[u]
+                if i["net"] != p["net"] and board.shapes.shape(u).intersects(ko):
+                    foreign[i["net"] or "<no net>"] += 1
+        e["foreign_nets_on_pads_1_2"] = dict(foreign)
+        pta[ref] = e
+    out["pta_crossing"] = pta
+
+    # S2/S3 (task-9c-report fix round 2): every function pin <= 2.9 mm from its original hole, no crossings
+    s23 = []
+    for ref in ("S2", "S3"):
+        for num in [str(k) for k in range(1, 11)]:
+            t, p = term.get(f"{ref}.{num}"), pads.get((ref, num))
+            if t and p:
+                s23.append({"pin": f"{ref}.{num}", "net": p["net"], "old_hole": t["xy_board"], "new_pad": p["at"],
+                            "link_mm": round(math.dist(t["xy_board"], p["at"]), 2), "gate": t["status"],
+                            "copper_at_old_hole": t["copper_nets"]})
+    out["s2_s3"] = s23
+
+    # tracks through RV12 pads 1/2 (task-9c-report: joints #157 R175.1 -> P48 and #162 TUNE)
+    rv12 = []
+    for num in ("1", "2"):
+        p = pads[("RV12", num)]
+        ps = board.shapes.shape(p["uuid"])
+        for u in board.near_copper(p["at"], 2.0, lambda i: i["cls"] == "track"):
+            i = board.info[u]
+            if i["net"] != p["net"] and board.shapes.shape(u).distance(ps) < CLEARANCE:
+                t = seg[u]
+                rv12.append({"pad": f"RV12.{num}", "pad_net": p["net"], "uuid": u, "net": i["net"], "union": i["union"],
+                             "start": t["start"], "end": t["end"], "width": t["width"],
+                             "gap_mm": round(board.shapes.shape(u).distance(ps), 3)})
+    out["rv12_pad_crossings"] = rv12
+
+    # R51: RV15.1 (copper GND through jumper 12, sheet +5V) and RV18.1 (copper +5V pour, sheet GND)
+    r51 = {}
+    for key in ("RV15.1", "RV18.1"):
+        t = term.get(key)
+        ref, num = key.split(".")
+        p = pads.get((ref, num))
+        near = board.near_copper(t["xy_board"], 0.8, lambda i: i["cls"] in ("track", "zone", "via", "jumper"))
+        r51[key] = {"old_hole": t["xy_board"], "copper_nets": t["copper_nets"], "new_pad": p["at"], "pad_net": p["net"],
+                    "copper_at_hole": sorted({(board.info[u]["cls"], board.info[u]["net"], board.info[u]["union"])
+                                              for u in near})}
+    j = next(j for j in copper["jumpers"] if j["id"] == 12)
+    ends = (j["end_a"]["at"], j["end_b"]["at"])
+    j12 = [u for u, i in board.info.items() if i["cls"] in ("jumper", "via") and any(
+        math.dist(xy, e) < 0.05 for e in ends
+        for xy in ([seg[u]["at"]] if seg[u]["type"] == "via" else [seg[u]["start"], seg[u]["end"]]))]
+    r51["RV15.1"]["jumper12_items"] = j12
+    out["r51"] = r51
+
+    # L1: Net-(Q41-B) beside the GND pour and lanes (Task 9c fix 1)
+    l1 = [r for r in recs if r["kind"] == "violation" and any(
+        board.info.get(u, {}).get("net") == "Net-(Q41-B)" and board.info.get(u, {}).get("cls") != "pad"
+        for u in r["uuids"])]
+    gaps = sorted(r["evidence"].get("board_gap", 0.0) for r in l1 if r["type"] == "clearance")
+    worst = min((r for r in l1 if r["type"] == "clearance"), key=lambda r: r["evidence"].get("board_gap", 9),
+                default=None)
+    wid = {t["uuid"]: t.get("width", 0.0) for t in board.geom["tracks"]}
+    narrowable = sum(1 for r in l1 if r["type"] == "clearance" and sum(
+        max(0.0, wid.get(u, 0.0) - 0.3) for u in r["uuids"][:2]) / 2 >= CLEARANCE - r["evidence"]["board_gap"] + 0.005)
+    out["l1"] = {"records": len(l1), "by_type": dict(collections.Counter(r["type"] for r in l1)),
+                 "clearance_fixable_by_narrowing_to_0.3": narrowable,
+                 "by_cause": dict(collections.Counter(r["cause"] for r in l1)),
+                 "clearance_gap_hist": dict(collections.Counter(f"{min(int(g / 0.1), 4) / 10:.1f}+" for g in gaps)),
+                 "min_gap": {"gap_mm": worst["evidence"]["board_gap"], "loc": worst["loc"], "items": worst["items"],
+                             "uuids": worst["uuids"]} if worst else None}
+
+    # j11b (R47): the via next to J7.53 / J7.54
+    j7 = [pads[("J7", n)] for n in ("53", "54")]
+    vias = [u for u, i in board.info.items() if i["cls"] == "via"]
+    v = min(vias, key=lambda u: min(math.dist(seg[u]["at"], p["at"]) for p in j7))
+    vs = board.shapes.shape(v)
+    out["j11b"] = {"via": v, "at": seg[v]["at"], "net": board.info[v]["net"], "union": board.info[v]["union"],
+                   "gap_to": {f"J7.{p['num']}": round(vs.distance(board.shapes.shape(p["uuid"])), 3) for p in j7},
+                   "jumper": [u for u, i in board.info.items() if i["cls"] == "jumper" and
+                              min(math.dist(seg[u]["start"], seg[v]["at"]), math.dist(seg[u]["end"], seg[v]["at"])) < 0.01]}
+
+    # R38: R197 <-> P85 (the one multi_net union): neck between the two sources
+    mu = sorted({i["union"] for i in board.info.values() if i.get("ukind") == "multi_net"})
+    cur = json.loads((ROOT / "holes-curated.json").read_text())
+    r38 = []
+    for u in mu:
+        a = pads[("R197", "2")]["at"]
+        b = cur["contacts"]["P85"]
+        r38.append({"union": u, "from": "R197.2", "to": "P85 (J6.3)", "a": a, "b": b, "neck": neck(board, u, a, b)})
+    out["r38"] = r38
+
+    # connector rows: original contact P -> today's pad of the same net (virtual contacts, R33)
+    rows = {}
+    for name, (ref, first, last, pad1) in CONTACT_ROWS.items():
+        d = []
+        for n in range(first, last + 1):
+            c = cur["contacts"].get(f"P{n}")
+            p = pads.get((ref, str(n - first + pad1)))
+            if c and p:
+                d.append((n, p["num"], p["at"][0] - c[0], p["at"][1] - c[1]))
+        if d:
+            dx = sorted(x[2] for x in d)
+            dy = sorted(x[3] for x in d)
+            mdx = abs(sum(dx) / len(dx))
+            rows[ref] = {"contacts": f"P{first}-P{last}", "n": len(d), "dx_mm": [round(dx[0], 2), round(dx[-1], 2)],
+                         "dy_mm": [round(dy[0], 2), round(dy[-1], 2)],
+                         "order_kept": all(d[k][2] - d[k + 1][2] < 2.54 for k in range(len(d) - 1)),
+                         "links": "straight" if mdx <= 0.6 else "fan",
+                         "fan_rise_needed_mm": round(mdx * math.tan(math.asin(1.0 / 2.54)), 2) if mdx > 0.6 else 0.0}
+    out["connector_rows"] = rows
+
+    # unanchored strips: kept pads against the drawn holes (registration residual where there are no pairs)
+    out["unanchored_residuals"] = unanchored_residuals(board)
+    return out
+
+
+def unanchored_residuals(board):
+    """pad centre minus the registered drawing hole for kept parts' pads within 1 mm of a drawn hole, per range."""
+    import numpy as np
+    from rc import geom as rgeom
+    from rc.register import Warp
+    holes = json.loads((WORK / "holes.json").read_text())
+    mm = Warp.load(WORK / "registration.json").apply(np.array([rgeom.mm_to_px(h["x"], h["y"]) for h in holes]))
+    res = []
+    for p in board.geom["pads"]:
+        if pad_category(p["ref"]) != "kept" or not p["net"]:
+            continue
+        d = np.hypot(mm[:, 0] - p["at"][0], mm[:, 1] - p["at"][1])
+        k = int(np.argmin(d))
+        if d[k] < 1.0:
+            res.append((p["at"][0], p["at"][0] - mm[k, 0], p["at"][1] - mm[k, 1], f"{p['ref']}.{p['num']}"))
+    out = {}
+    for lo, hi in [(BOARD_X[0], UNANCHORED[0][0])] + [tuple(u) for u in UNANCHORED] + [(UNANCHORED[0][1], UNANCHORED[1][0])]:
+        sel = [r for r in res if lo <= r[0] < hi]
+        if sel:
+            a = np.array([(r[1], r[2]) for r in sel])
+            med = np.median(a, 0)
+            out[f"x{lo:.1f}-{hi:.1f}"] = {"pads": len(sel), "median_mm": [round(float(med[0]), 3), round(float(med[1]), 3)],
+                                         "mad_mm": [round(float(v), 3) for v in np.median(abs(a - med), 0)],
+                                         "pads_list": [[r[3], round(r[1], 3), round(r[2], 3)] for r in sel][:8]}
+    return out
+
+
+def check_base(real, base=None):
+    """The frozen base must be the one measure() ran on, and match its .sha256 file."""
+    base = pathlib.Path(base or T12 / "base.kicad_pcb")
+    got = hashlib.sha256(base.read_bytes()).hexdigest()
+    want = real["log"]["base_sha256"]
+    sha_f = base.with_name(base.name + ".sha256")
+    pinned = sha_f.read_text().split()[0] if sha_f.exists() else None
+    if got != want or pinned != got:
+        raise SystemExit(f"base {base.name} sha256 {got}: real.json measured {want}, {sha_f.name} {pinned} -- "
+                         "re-run measure on the frozen base")
+    return got
 
 
 def classify():
     real = json.loads((T12 / "real.json").read_text())
+    check_base(real)
     base_text = (T12 / "base.kicad_pcb").read_text()
     geom = json.loads((SCRATCH / "geom_filled.json").read_text())
     copper = json.loads((WORK / "copper.json").read_text())
@@ -891,40 +1286,137 @@ def _table(recs, wins, key="cause"):
 
 
 RULES = {
-    "part_pinout": "Отрезать оригинальную медь у старого отверстия (сегменты внутри корпуса новой детали или ближе "
-                   "0.4 мм к её площадкам) и подвести короткий отрезок B.Cu от конца оригинальной дорожки к новой "
-                   "площадке той же функции; безымянные лапки (без цепи) обходить с зазором 0.4 мм. PTA3043 "
-                   "(13 движков): вывод 1 и движок меняются местами, одна связь идёт по F.Cu через два переходных "
-                   "вне рамки корпуса 45 × 9.4 мм (под рамкой F.Cu нет), вторая остаётся на B.Cu.",
-    "pad_larger": "Срезать дорожку чужой цепи вокруг площадки: локальный обход (отрезки B.Cu) на 0.4 мм от "
-                  "площадки, сохраняя путь оригинала; площадку не уменьшать (посадочное место из BOM). Если "
-                  "площадка меньше лужения и конец дорожки до неё не доходит — продлить дорожку до центра площадки.",
-    "netless_multinet": "Кусок без цепи, который на рисунке один с соседней медью (касается её или отделён только "
-                        "линией шелкографии): заменить его блоки теми же с цепью соседа (remove + add с тем же "
-                        "uuid) и закрыть разрез отрезком той же ширины. Кусок, на котором на рисунке сходятся две "
-                        "цепи (R38: R197 ↔ P85), разрезать по схеме: разрез 0.4 мм в узком месте.",
-    "jumper_via": "Сдвинуть переходное на ближайшую точку своей меди, где до чужой меди и отверстий не меньше "
-                  "0.4 мм (поиск по кругу до 1.5 мм); конец перемычки у площадки разъёма — к своей меди (R47, j11b). "
-                  "Висящее переходное и перемычку без меди на конце удалить, если цепь соединена иначе.",
-    "connector_shift": "Ряд контактов не совпадает с рядом оригинала: отрезать оригинальную медь на 0.4 мм от "
-                       "чужих контактов и подвести каждую цепь коротким отрезком к контакту с той же цепью "
-                       "(виртуальные контакты P* → J*); у крепёжных отверстий H* — обход на 0.4 мм от кольца.",
-    "unanchored_strip": "Сначала проверить сдвиг меди относительно площадок по соседним кольцам на рисунке; если "
-                        "сдвиг систематический — локальная поправка (сдвиг блоков участка), иначе — как "
-                        "«площадка больше» или «геометрия переноса».",
-    "non_copper": "Не медь: шелкографию (позиционные обозначения) переставить или настроить (см. настройки), "
-                  "перекрытия контуров (courtyard) — расстановка, не медь; lib_footprint_mismatch — изменённые "
-                  "посадочные места разъёмов, предупреждение. Маска: все мосты маски здесь — медь в окне "
-                  "площадки (расширение маски 0), они уходят вместе с замыканиями.",
-    "net_propagation": "Нарушение есть только потому, что KiCad при загрузке перенёс цепь площадки на медь без "
-                       "цепи: дать куску его настоящую цепь явно (по рисунку) или отрезать его от чужой площадки "
-                       "на 0.4 мм — тогда переносить нечего.",
-    "original_geometry": "Зазор на рисунке Roland меньше 0.4 мм: сузить дорожку локально (не меньше 0.3 мм) или "
-                         "сдвинуть край на 0.4 мм; если не выходит — разрешённое исключение правилом .kicad_dru "
-                         "для этого места (решение контроллера).",
-    "transfer_geometry": "На рисунке зазор не меньше 0.4 мм, на плате меньше: ширина после округления до 0.1 мм или "
-                         "векторизация. Сузить ширину на 0.1 мм на этом участке или сдвинуть вершину ломаной к "
-                         "оси дорожки рисунка.",
+    # Every rule is meant to be scripted in Task 12b as a generator of adaptations.json entries (tools/adapt.py):
+    # "cut at the 0.4 mm circle" = split a segment where it enters the circle (centre, radius) and drop the inside
+    # part (remove the block, add back the outside part(s) with the same width / net, new uuids); every new item
+    # is checked with shapely before it is written (clearance >= 0.4 mm to other-net copper and pads, >= 0.25 mm
+    # copper to holes), then DRC runs on the window strip.  Coordinates and uuids: triage.json "worklist".
+    "part_pinout":
+        "Replaced part P (RV9-RV25, S2, S3, SW4, SW5, S6, S7; D37 moved), pin k with schematic net N "
+        "(replaced_nets.json P.k: xy_board = original hole H, new pad Q). 1) Cut: every copper block within 0.4 mm of "
+        "any pad of P other than Q (lugs and MH pads included) is cut at the 0.4 mm circle round that pad; the "
+        "original land at H is removed when it lies within 0.4 mm of another pad of P. 2) Net: the copper reaching H "
+        "carries N (re-net a floating union, R49: the schematic decides). 3) Link: from the nearest end of N-copper "
+        "within 6 mm of Q add one B.Cu segment to Q's centre (width min(0.6, arriving width), >= 0.3); if it fails "
+        "the shapely check, a two-segment 45-degree dog-leg; if it must cross other-net copper -> the crossing rule "
+        "(rules_worklist pta_crossing: F.Cu, vias outside the body). Lengths: PTA 5.2-6.6 mm, PTL30 3.2-4.2, S2/S3 "
+        "<= 2.9. 4) Pads without a net (lugs, MH) only get step 1.",
+    "connector_shift":
+        "Each Rev-A row keeps the order of its original contact row but is shifted (worklist.connector_rows: J11 "
+        "dx ~0, the others 3.5-12 mm sideways, 1.3-3.0 mm down). For contact Pk -> pad Jx.n (CONTACT_ROWS, the "
+        "virtual-contact map): 1) cut every copper block at the 0.4 mm circle round each foreign pad of the row; "
+        "2) links=straight (|dx| <= 0.6 mm): one B.Cu segment from the contact land to the pad centre, width <= 0.6; "
+        "3) links=fan: all links of a row are parallel translates (same dx), so they never cross if they are "
+        "straight and parallel; their perpendicular spacing is 2.54 * sin(theta), >= 1.0 mm (0.6 track + 0.4 gap) "
+        "needs theta >= 23.2 degrees, i.e. each line leaves its original path at a point V_k at least "
+        "fan_rise_needed_mm = |dx| * tan(23.2 deg) above the pad row; V_k on the line at that height (>= 0.7 mm "
+        "from other copper, outside slider frames), a via at V_k, the straight link on F.Cu from V_k to the pad "
+        "(B.Cu instead where the band is free), the B.Cu between V_k and the old contact removed; 4) a pin with no "
+        "original contact copper (P26-P33 / P49-P56 SW-board rows, J20) is linked from the nearest copper of its "
+        "net or left for Task 12c; 5) at H1-H7 cut copper at the 0.4 mm circle round the ring.",
+    "netless_multinet":
+        "Net-less unions: triage.json \"renet\" (every non-assigned union any record touches, whatever its "
+        "cause). decision renet -> remove every block of the union and add it back with the candidate net, same "
+        "uuid; two_nets -> the neck rule below; ambiguous (two nets seen from one spot) -> check the crop first; "
+        "no_source -> leave it until the local re-routes of its window "
+        "are done, then delete pieces with no pad and both ends free. A drawing joined/silk record between the "
+        "union and net-N copper with board gap < 0.4 mm closes the cut: one segment between the two nearest ends, "
+        "width = the smaller width. Neck rule (two sources on one piece, e.g. R197 <-> P85): item graph of the "
+        "union (items touching within 1 um), shortest path by length between the item nearest source A and the "
+        "item nearest source B (drc_triage.neck); cut the narrowest track on that path that is at least "
+        "0.4 + w + 0.05 mm long (ties: the longest) so that its two remaining ends are >= 0.4 + w apart, and give "
+        "each side its source's net. A path through a zone: a 0.7 mm slot across the zone outline at the "
+        "narrowest adjacent track instead.",
+    "jumper_via":
+        "A via or jumper end that violates: slide it along its own copper (search radius 1.5 mm, step 0.05 mm) to "
+        "the nearest point with >= 0.4 + 0.3 mm to other-net copper and pads and >= 0.25 + 0.3 mm to holes, and "
+        "move the F.Cu end with it; never onto a pad of a part that is not a net source (R47). An F.Cu jumper "
+        "over a foreign pad: bend it round the pad on F.Cu at 0.4 mm (one extra vertex). A dangling via: delete it "
+        "when its net is connected otherwise (no unconnected item appears).",
+    "net_propagation":
+        "Propagation-only records (same file net or one union, different nets after KiCad's load). Real net of "
+        "the piece, first that applies: 1) the replaced-part gate (replaced_nets.json pin-level schematic_net of a "
+        "terminal on that union), 2) the drawing (joined to net copper), 3) the net of a kept part's pad it touches "
+        "(a net source, R33). If the real net = the propagated one: re-net the union explicitly (remove + add, "
+        "same uuid). If it differs, or the propagation came from a replaced part's or connector's pad (not net "
+        "sources): cut the piece at the 0.4 mm circle round that pad, then re-net it with the real net.",
+    "pad_larger":
+        "A kept part's pad reaching > 0.1 mm beyond its drawing land toward other-net copper (record evidence "
+        "pad_vs_land): the other-net track is cut at the circle r = pad extent + 0.4 + w/2 round the pad centre "
+        "and the inside part replaced by a three-segment detour on the far side (45 degrees, offset r minus the "
+        "present distance); if the detour fails the clearance check, narrow the track to >= 0.3 mm first. A "
+        "smaller pad (a track end of its own net dangling within 1.2 mm of the pad centre): extend the end to the "
+        "pad centre.",
+    "original_geometry":
+        "Board gap g < 0.4 mm where the drawing gap is also < 0.4: narrow, do not move. Deficit d = 0.4 - g + 0.01; "
+        "narrow the wider track by 2d (or both by d when the wider would drop below 0.3), never below 0.3 mm, only "
+        "over the stretch where the gap is < 0.5 mm (split the segment at both ends of the stretch). "
+        "original_geometry.fixable_by_local_narrowing in triage.json counts the records this fixes.",
+    "unanchored_strip":
+        "x 251.6-300.6 and 447.8-546.0 have no registration pairs. Detect a shift with worklist."
+        "unanchored_residuals (kept pad centre minus the registered drawn hole): a window-wide shift of the "
+        "transferred blocks is applied only when >= 3 kept pads within 25 mm agree (MAD <= 0.10 mm, |median| "
+        ">= 0.15 mm); otherwise, at every kept pad with |residual| >= 0.15 mm, the vertices of its own-net copper "
+        "within 1.5 mm of the pad centre move by the residual (the land follows the pad). What remains is "
+        "handled as transfer_geometry.",
+    "transfer_geometry":
+        "Drawing gap >= 0.4 mm, board < 0.4: the width rounding or the vectoriser. Narrow by 0.1 mm over the stretch "
+        "(as original_geometry); if still short, move the polyline vertex nearest the spot onto the axis of the "
+        "drawing track (skeleton point within 0.3 mm). A dangling stub <= 0.5 mm long with no pad: delete it.",
+    "non_copper":
+        "Not copper (settings proposal): silk reference fields moved or silk_over_copper ignored; courtyard "
+        "overlaps are placement; lib_footprint_mismatch from the modified connector footprints; solder mask "
+        "bridges are copper in pad openings and leave with the shorts.",
+}
+
+RULES_WORKLIST = {
+    "pta_crossing":
+        "13 PTA3043 (RV10-RV21, RV24; task-5d-report 3a): pins 1 and 2 sit 3.5 mm apart at the bottom end inside "
+        "the frame (footprint courtyard, about 45 x 9.4 mm, worklist.pta_crossing.<ref>.frame); the original "
+        "pin-1 copper reaches the lower-right old hole and the wiper the lower-left one, the new pad 1 is "
+        "lower-left. a) When one net arrives as a through line on the side of the other's new pad (RV12: +5V lane "
+        "above), trim the other net's old land and link both on B.Cu. b) Otherwise the link whose copper arrives "
+        "from the side opposite its new pad goes on F.Cu: one via on its own copper outside the frame (x < x0 - "
+        "0.7, x > x1 + 0.7 or y > y1 + 0.7), F.Cu 0.6 mm from the via past the frame end to y1 + 0.75, along to "
+        "the pad's x and into the through-hole pad (the pad is the second layer change; a second via outside the "
+        "frame when the pad end must be B.Cu). c) Every other-net B.Cu line within 0.4 mm of pads 1/2 "
+        "(worklist.pta_crossing.<ref>.foreign_nets_on_pads_1_2) hops on F.Cu below the frame: vias at its first "
+        "vertices outside x0 - 0.7 / x1 + 0.7, F.Cu at y >= y1 + 1.9 nested outside the wiper path (1.2 mm pitch), "
+        "B.Cu between the vias removed. d) No F.Cu inside the frame except a stub into a pad (slider_report "
+        "fcu_items_under_body = 0 afterwards). Worked example RV19 (work/t12/example): 3 entries, 34 blocks "
+        "removed, 12 added.",
+    "s2_s3":
+        "S2/S3 at 338.0 / 338.5 degrees with the mirrored KC34 map (R55, task-9c-report fix round 2): every function "
+        "pin 2.60-2.89 mm from its original hole, no crossings by function. Per pin (worklist.s2_s3): cut copper "
+        "at the 0.4 mm circle round the other pads of the switch; one B.Cu segment, width 0.5, from the old hole "
+        "(land centre) to the new pad; if it passes within 0.4 mm of a neighbour pad, go radially out to the new "
+        "ring first, then along it. The floating union at the hole is re-netted to the pin's schematic net "
+        "(gate status floating -> renet).",
+    "rv12_pad_crossings":
+        "Joints #157 (R175.1 -> P48, Net-(J11-Pin_7), y ~206.7) and #162 (TUNE, Net-(J4-Pin_1), y ~205.8) and the "
+        "J11-Pin_5 lane (y ~207.9) run through RV12 pads 1/2 (worklist.rv12_pad_crossings: uuids, gaps): each hops "
+        "on F.Cu below the RV12 frame end as in pta_crossing c), nested, vias outside x 205.04-214.53; then the "
+        "RV12 pin links per pta_crossing a) (+5V lane at y ~202.3 is a through line).",
+    "r51_rv15_rv18":
+        "R51: the schematic wins. RV15.1 (sheet +5V, copper GND through jumper 12): remove jumper 12 (its F.Cu "
+        "segment and two vias, worklist.r51.RV15.1.jumper12_items) and the bar from the lower-right old land to the "
+        "jumper's lower via; link RV15.1 to the nearest +5V copper by the part_pinout link rule. RV18.1 (sheet GND, "
+        "copper in the +5V pour): cut the pour lobe round the old lower-right land (replace the zone with an "
+        "outline minus a disk of radius land + 0.4 mm) and link RV18.1 to the nearest GNDPWR copper.",
+    "l1":
+        "L1 = Net-(Q41-B) from R180.2 to TR41.B (Task 9c fix 1) runs at the drawing's spacing beside the GND pour "
+        "and lanes: original_geometry narrowing along it (worklist.l1: gap histogram, how many clearances "
+        "narrowing to 0.3 mm fixes); at the closest spot (worklist.l1.min_gap) and at the curated L1 joins by TR41 "
+        "(Task 9c fix 1) a join that narrowing cannot clear is re-drawn 0.4 mm away from the GND copper.",
+    "j11b":
+        "R47: the j11 lower via (worklist.j11b) sits 0.09 mm from J7.54 in the SW-board row (spec section 6). "
+        "Never snap to J7. Slide the via up its own land (jumper_via rule) to a point >= 0.7 mm from both J7 pads; "
+        "if the land does not reach, shorten jumper j11 to end on its own copper above the J7 row and cut the "
+        "land copper at the 0.4 mm circle round J7.53 / J7.54.",
+    "r38_r197_p85":
+        "R38: the schematic wins. Cut the multi_net union at the neck found by drc_triage.neck between R197.2 and "
+        "contact P85 (worklist.r38: uuid, width, midpoint, gap needed); the R197 side gets Net-(R197-Pad2), the "
+        "P85 side Net-(J6-Pin_3). Task 13 reports the difference to the user.",
 }
 
 
@@ -1208,38 +1700,67 @@ def report(recs, real, board, drawing, wins):
             "drawing_scan": {k: v for k, v in scan.items() if k != "points_mm"},
             "drawing_scan_by_window": dict(sorted(scan_win.items()))}
 
-    # fix sites -> adaptation estimate: records linked by a shared copper item / pad or within 1 mm.
-    # combined = one site per group (its cause = the first in PRECEDENCE); per cause = groups formed inside each
-    # cause separately (an upper bound: a spot with two causes counts twice).
+    # fix sites -> adaptation estimate (fix round 1): records linked by location (<= 1 mm) or a shared track /
+    # jumper / via -- never a pad or zone -- and no site wider or taller than 5 mm (sites()).  A site's cause is
+    # the first of its records' causes in PRECEDENCE; per-cause sites group each cause's records on their own.
     cop = [r for r in recs if r["cause"] != "non_copper"]
-    groups = sites(cop)
-    site_cause, site_pilot = collections.Counter(), collections.Counter()
+    link = {u for u, i in board.info.items() if i["cls"] in ("track", "jumper", "via")}
+    groups = sites(cop, link)
+    site_cause, site_pilot, contains = collections.Counter(), collections.Counter(), collections.Counter()
     site_win = collections.defaultdict(collections.Counter)
+    absorbed = collections.Counter()
+    pilot_groups = []
     for gidx in groups:
         rs = [cop[k] for k in gidx]
         c = min((r["cause"] for r in rs), key=PRECEDENCE.index)
         site_cause[c] += 1
         site_win[rs[0]["window"]][c] += 1
+        for cc in {r["cause"] for r in rs}:
+            contains[cc] += 1
+        for r in rs:
+            if r["cause"] != c:
+                absorbed[r["cause"]] += 1
         if any(r["pilot"] for r in rs):
             site_pilot[c] += 1
+            pilot_groups.append(gidx)
     per_cause, per_cause_pilot = {}, {}
     for c in PRECEDENCE:
         rc = [r for r in cop if r["cause"] == c]
-        gs = sites(rc) if rc else []
+        gs = sites(rc, link) if rc else []
         per_cause[c] = len(gs)
         per_cause_pilot[c] = sum(1 for g in gs if any(rc[k]["pilot"] for k in g))
-    replaced_pads = {u for r in cop if r["cause"] == "part_pinout" for u in r["uuids"]
-                     if board.info.get(u, {}).get("pcat") == "replaced"}
-    netless_unions = {board.info[u]["union"] for r in cop if r["cause"] == "netless_multinet" for u in r["uuids"]
-                      if board.info.get(u, {}).get("ukind") not in (None, "assigned")}
-    estimate = {"sites_total": len(groups), "sites_by_cause": dict(site_cause),
-                "pilot_sites_total": sum(site_pilot.values()), "pilot_sites_by_cause": dict(site_pilot),
+    err = [r for r in cop if r["severity"] == "error"]          # errors + unconnected: what verify.sh final gates
+    egroups = sites(err, link)
+    err_cause, err_pilot = collections.Counter(), collections.Counter()
+    for gidx in egroups:
+        c = min((err[k]["cause"] for k in gidx), key=PRECEDENCE.index)
+        err_cause[c] += 1
+        if any(err[k]["pilot"] for k in gidx):
+            err_pilot[c] += 1
+    replaced = json.loads((WORK / "replaced_nets.json").read_text())
+    renet = renet_list(cop, board, replaced, drawing)
+    estimate = {"method": {"link_mm": SITE_LINK_MM, "cap_mm": SITE_CAP_MM, "link_items": "tracks, jumpers, vias"},
+                "sites_total": len(groups), "sites_by_cause": {c: site_cause.get(c, 0) for c in PRECEDENCE[1:]},
+                "error_sites_total": len(egroups), "error_sites_by_cause": {c: err_cause.get(c, 0) for c in PRECEDENCE[1:]},
+                "error_sites_pilot_total": sum(err_pilot.values()),
+                "error_sites_pilot_by_cause": {c: err_pilot.get(c, 0) for c in PRECEDENCE[1:]},
+                "error_size_distribution": site_stats(err, egroups),
+                "sites_containing_cause": {c: contains.get(c, 0) for c in PRECEDENCE[1:]},
+                "records_in_sites_of_another_cause": dict(absorbed),
+                "size_distribution": site_stats(cop, groups),
+                "pilot_sites_total": sum(site_pilot.values()),
+                "pilot_sites_by_cause": {c: site_pilot.get(c, 0) for c in PRECEDENCE[1:]},
+                "pilot_size_distribution": site_stats(cop, pilot_groups),
                 "per_cause_sites": per_cause, "per_cause_sites_total": sum(per_cause.values()),
                 "per_cause_sites_pilot": per_cause_pilot, "per_cause_sites_pilot_total": sum(per_cause_pilot.values()),
-                "rule_based": {"replaced_part_pads_touched": len(replaced_pads), "pta_crossings": 13,
-                               "netless_unions_touched": len(netless_unions)},
+                "renet": {"unions": len(renet), "by_decision": dict(collections.Counter(e["decision"] for e in renet)),
+                          "only_under_part_or_connector": sum(1 for e in renet if set(e["causes"]) <= {
+                              "part_pinout", "connector_shift"}),
+                          "pilot": sum(1 for e in renet if e["pilot"]),
+                          "pilot_by_decision": dict(collections.Counter(e["decision"] for e in renet if e["pilot"]))},
                 "sites_by_window": {w: dict(site_win.get(w, {})) for w in names}}
     sliders = slider_report(board)
+    work = worklist(board, recs, replaced, json.loads((WORK / "copper.json").read_text()))
 
     # examples: 2-3 per cause, pilot window first, distinct sites
     ex = {}
@@ -1282,6 +1803,7 @@ def report(recs, real, board, drawing, wins):
                      "violations": sum(pilot_v.values()), "unconnected": sum(pilot_u.values())},
            "original_geometry": orig, "examples": ex, "rules": RULES, "estimate": estimate, "sliders": sliders,
            "worked_example_rv19": worked_example(), "open_net_questions": open_net_questions(),
+           "renet": renet, "worklist": work, "rules_worklist": RULES_WORKLIST,
            "settings": settings_report(),
            "items_unmatched_to_transfer": board.unmatched,
            "records": recs}
@@ -1366,23 +1888,174 @@ def write_md(tri, names):
           f"Класс Default: {st['netclass_default']}; ширины {st['track_widths']}; via {st['via_dimensions']}; "
           f"setup: {st['pcb_setup']}; .kicad_dru: {st['dru']}.", ""]
     L += [f"- **{k}**: {v}" for k, v in st["proposal"].items()]
-    L += ["", "## Оценка числа подгонок", "",
-          f"Мест подгонки (нарушения и несоединённые, связанные общим объектом или ближе 1 мм; причина места — "
-          f"первая по приоритету): вся плата **{est['sites_total']}** {est['sites_by_cause']}; пилот x 200–300, "
-          f"y 150–222: **{est['pilot_sites_total']}** {est['pilot_sites_by_cause']}.", "",
-          f"Те же места, собранные внутри каждой причины отдельно (верхняя граница): вся плата "
-          f"{est['per_cause_sites_total']} {est['per_cause_sites']}; пилот {est['per_cause_sites_pilot_total']} "
-          f"{est['per_cause_sites_pilot']}.", "",
-          f"Сверка по правилам: {est['rule_based']}.", ""]
+    L += ["", "## Правила по списку задачи 12 (worklist)", ""]
+    L += [f"- **{k}**: {v}" for k, v in tri["rules_worklist"].items()]
+    L += [""] + worklist_md(tri) + [""] + estimate_md(tri)
     (T12 / "triage.md").write_text("\n".join(L))
 
 
+def headline_md(tri):
+    rc_ = tri["real_counts"]
+    cap = rc_["capped_full_report"]
+    rows = [(t, cap["types"].get(t, 0), n, rc_["unique_pairs_by_type"].get(t, n)) for t, n in rc_["by_type"].items()]
+    rows.append(("unconnected_items", cap["unconnected"], rc_["unconnected"], ""))
+    return [f"Base `work/t12/base.kicad_pcb` sha256 `{tri['base_sha256']}`.", "",
+            f"Real DRC errors **{rc_['errors']}**, warnings {rc_['warnings']}, unconnected **{rc_['unconnected']}** "
+            f"(capped full run: {sum(v for t, v in cap['types'].items() if t in ERROR_TYPES)} errors, "
+            f"{cap['unconnected']} unconnected).", "",
+            _mdtable(rows, ["type", "capped full run", "real", "unique pairs"])]
+
+
+ERROR_TYPES = ("clearance", "shorting_items", "hole_clearance", "solder_mask_bridge", "courtyards_overlap")
+
+
+def estimate_md(tri):
+    est = tri["estimate"]
+    causes = list(PRECEDENCE[1:])
+    m = est["method"]
+    sd, pd = est["size_distribution"], est["pilot_size_distribution"]
+    L = ["### Adaptation estimate (fix sites)", "",
+         f"A site = violations / unconnected pairs linked by location (<= {m['link_mm']} mm) or a shared "
+         f"{m['link_items']} (never a pad or zone), no site wider or taller than {m['cap_mm']} mm; its cause is the "
+         "first of its records' causes in the priority order.", "",
+         _mdtable([["whole board", est["sites_total"]] + [est["sites_by_cause"][c] for c in causes],
+                   ["pilot x 200-300, y 150-222", est["pilot_sites_total"]] +
+                   [est["pilot_sites_by_cause"][c] for c in causes],
+                   ["errors + unconnected only (board)", est["error_sites_total"]] +
+                   [est["error_sites_by_cause"][c] for c in causes],
+                   ["errors + unconnected only (pilot)", est["error_sites_pilot_total"]] +
+                   [est["error_sites_pilot_by_cause"][c] for c in causes],
+                   ["sites containing the cause (board)", ""] + [est["sites_containing_cause"][c] for c in causes],
+                   ["per-cause grouping (board)", est["per_cause_sites_total"]] +
+                   [est["per_cause_sites"][c] for c in causes],
+                   ["per-cause grouping (pilot)", est["per_cause_sites_pilot_total"]] +
+                   [est["per_cause_sites_pilot"][c] for c in causes]],
+                  ["", "sites"] + causes), "",
+         "Records per site and site extent (larger bbox side):", "",
+         _mdtable([["whole board", sd["sites"], sd["records"]] + list(sd["records_per_site"].values()) +
+                   list(sd["extent_mm"].values()) + [sd["share_of_records_in_10_largest"]],
+                   ["errors + unconnected only", est["error_size_distribution"]["sites"],
+                    est["error_size_distribution"]["records"]] +
+                   list(est["error_size_distribution"]["records_per_site"].values()) +
+                   list(est["error_size_distribution"]["extent_mm"].values()) +
+                   [est["error_size_distribution"]["share_of_records_in_10_largest"]],
+                   ["pilot", pd["sites"], pd["records"]] + list(pd["records_per_site"].values()) +
+                   list(pd["extent_mm"].values()) + [pd["share_of_records_in_10_largest"]]],
+                  ["", "sites", "records"] + [f"{k} rec" for k in sd["records_per_site"]] +
+                  [f"{k} mm" for k in sd["extent_mm"]] + ["share in 10 largest"]), "",
+         f"Largest sites (board): {sd['largest']}.", "",
+         f"Records that sit in a site whose cause is another one (absorbed): "
+         f"{est['records_in_sites_of_another_cause']}.", "",
+         f"Re-net list (every non-assigned union any record touches): {est['renet']['unions']} unions, "
+         f"{est['renet']['by_decision']}; {est['renet']['only_under_part_or_connector']} of them appear only under "
+         f"part_pinout / connector_shift; pilot {est['renet']['pilot']} {est['renet']['pilot_by_decision']}.", ""]
+    return L
+
+
+def worklist_md(tri):
+    w = tri["worklist"]
+    L = ["### Worklist data (board mm, uuids of the frozen base)", ""]
+    rows = []
+    for ref, e in w["pta_crossing"].items():
+        rows.append((ref, e["frame"], e["pin1"]["old_hole"], e["pin1"]["new_pad"], e["pin2"]["old_hole"],
+                     e["pin2"]["new_pad"], e["pin1"]["gate"] + "/" + e["pin2"]["gate"] if e["pin1"]["gate"] else "",
+                     ", ".join(f"{k} x{v}" for k, v in e["foreign_nets_on_pads_1_2"].items())))
+    L += ["PTA crossings:", "", _mdtable(rows, ["ref", "frame (x0 y0 x1 y1)", "pin-1 old hole", "pad 1",
+                                                "wiper old hole", "pad 2", "gate 1/2", "foreign copper on pads 1/2"]),
+          ""]
+    s23 = w["s2_s3"]
+    L += [f"S2/S3: {len(s23)} function pins, link {min(x['link_mm'] for x in s23)}-"
+          f"{max(x['link_mm'] for x in s23)} mm; gate {dict(collections.Counter(x['gate'] for x in s23))}.", ""]
+    L += ["RV12 pad crossings: " + "; ".join(f"{x['pad']} <- {x['net']} {x['start']}->{x['end']} w{x['width']} "
+                                             f"(gap {x['gap_mm']}, {x['uuid'][:8]})" for x in w["rv12_pad_crossings"]), ""]
+    for k, v in w["r51"].items():
+        L.append(f"R51 {k}: old hole {v['old_hole']} copper {v['copper_nets']} -> pad {v['new_pad']} ({v['pad_net']}); "
+                 f"copper there {v['copper_at_hole']}" + (f"; jumper 12 items {[u[:8] for u in v['jumper12_items']]}"
+                                                          if "jumper12_items" in v else ""))
+    l1 = w["l1"]
+    L += ["", f"L1 (Net-(Q41-B)): {l1['records']} records {l1['by_type']}, causes {l1['by_cause']}, "
+              f"clearances fixable by narrowing to 0.3 mm {l1['clearance_fixable_by_narrowing_to_0.3']}, clearance gaps "
+              f"{l1['clearance_gap_hist']}; smallest {l1['min_gap']['gap_mm'] if l1['min_gap'] else None} mm at "
+              f"{l1['min_gap']['loc'] if l1['min_gap'] else None}.", ""]
+    j = w["j11b"]
+    L += [f"j11b: via {j['via'][:8]} at {j['at']} ({j['net'] or 'no net'}), gaps {j['gap_to']}.", ""]
+    for r in w["r38"]:
+        nk = (r["neck"] or {}).get("neck")
+        L.append(f"R38 union {r['union']} {r['from']} -> {r['to']}: neck {nk}")
+    L += ["", "Connector rows (pad minus original contact, mm): " +
+          "; ".join(f"{k} {v['contacts']} dx {v['dx_mm']} dy {v['dy_mm']} order kept {v['order_kept']}, "
+                    f"{v['links']}" + (f" (rise {v['fan_rise_needed_mm']} mm)" if v["links"] == "fan" else "")
+                    for k, v in w["connector_rows"].items()), "",
+          "Unanchored strips, kept pad minus registered drawn hole: " +
+          "; ".join(f"{k}: {v['pads']} pads, median {v['median_mm']}, MAD {v['mad_mm']}"
+                    for k, v in w["unanchored_residuals"].items()), ""]
+    return L
+
+
+def rules_md(tri):
+    L = ["Per cause (priority order):", ""]
+    L += [f"- **{c}**: {tri['rules'][c]}" for c in PRECEDENCE]
+    L += ["", "Task 12 worklist items:", ""]
+    L += [f"- **{k}**: {v}" for k, v in tri["rules_worklist"].items()]
+    return L
+
+
+def causes_md(tri):
+    names = tri["windows"]
+    causes = tri["precedence"]
+    v = collections.defaultdict(collections.Counter)
+    for r in tri["records"]:
+        if r["kind"] == "violation":
+            v[r["cause"]][r["severity"]] += 1
+    rows = [(c, v[c].get("error", 0), v[c].get("warning", 0), sum(v[c].values())) for c in causes]
+    rows.append(("total", sum(r[1] for r in rows), sum(r[2] for r in rows), sum(r[3] for r in rows)))
+    L = ["Violations by cause:", "", _mdtable(rows, ["cause", "errors", "warnings", "total"]), "",
+         "Window x cause, violations (errors and warnings):", ""]
+    t = [[w] + [tri["window_x_cause"][w].get(c, 0) for c in causes] + [sum(tri["window_x_cause"][w].values())]
+         for w in names]
+    t.append(["total"] + [sum(tri["window_x_cause"][w].get(c, 0) for w in names) for c in causes] +
+             [sum(sum(tri["window_x_cause"][w].values()) for w in names)])
+    L += [_mdtable(t, ["window"] + causes + ["total"]), "", "Window x cause, unconnected items:", ""]
+    t = [[w] + [tri["unconnected_window_x_cause"][w].get(c, 0) for c in causes] +
+         [sum(tri["unconnected_window_x_cause"][w].values())] for w in names]
+    t.append(["total"] + [sum(tri["unconnected_window_x_cause"][w].get(c, 0) for w in names) for c in causes] +
+             [sum(sum(tri["unconnected_window_x_cause"][w].values()) for w in names)])
+    p = tri["pilot"]
+    L += [_mdtable(t, ["window"] + causes + ["total"]), "",
+          f"Pilot window: {p['violations']} violations {p['violations_by_cause']}, {p['unconnected']} unconnected "
+          f"{p['unconnected_by_cause']}.", "",
+          f"Original geometry: {tri['original_geometry']['original_geometry_violations']} violations, fixable by "
+          f"local narrowing {tri['original_geometry']['fixable_by_local_narrowing']}.", ""]
+    return L
+
+
+BLOCKS = {"headline": headline_md, "causes": causes_md, "estimate": estimate_md, "worklist": worklist_md,
+          "rules": rules_md}
+
+
+def report_cli(path):
+    """Replace every <!-- drc_triage:BEGIN name --> ... <!-- drc_triage:END name --> block of a report with text
+    generated from work/t12/triage.json, so the numbers in the report cannot drift from the artefacts."""
+    tri = json.loads((T12 / "triage.json").read_text())
+    p = pathlib.Path(path)
+    text = p.read_text()
+    n = 0
+    for name, fn in BLOCKS.items():
+        pat = re.compile(rf"(<!-- drc_triage:BEGIN {name} -->\n).*?(\n<!-- drc_triage:END {name} -->)", re.S)
+        text, k = pat.subn(lambda m: m.group(1) + "\n".join(fn(tri)) + m.group(2), text)
+        n += k
+    p.write_text(text)
+    print(f"{p.name}: {n} block(s) regenerated from triage.json (base {tri['base_sha256'][:8]})")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] not in ("measure", "classify", "crop"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("measure", "classify", "crop", "report"):
         raise SystemExit(__doc__)
     if sys.argv[1] == "measure":
         measure(sys.argv[2] if len(sys.argv) > 2 else T12 / "base.kicad_pcb")
     elif sys.argv[1] == "classify":
         classify()
+    elif sys.argv[1] == "report":
+        report_cli(sys.argv[2])
     else:
         crop_cli(sys.argv[2:])
