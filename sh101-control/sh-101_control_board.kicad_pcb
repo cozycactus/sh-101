@@ -2197,16 +2197,16 @@
 			)
 		)
 	)
-	(footprint "Capacitor_THT:C_Radial_D6.3mm_H7.0mm_P2.50mm"
+	(footprint "sh-101:C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying"
 		(layer "F.Cu")
 		(uuid "3dc5284d-eb01-4b30-9cdf-97633b865dbe")
 		(at 143.3 192.7)
-		(descr "C, Radial series, Radial, pin pitch=2.50mm, diameter=6.3mm, height=7mm, Non-Polar Electrolytic Capacitor")
-		(tags "C Radial series Radial pin pitch 2.50mm diameter 6.3mm height 7mm Non-Polar Electrolytic Capacitor")
+		(descr "Bi-polar electrolytic capacitor D 6.3 x L 11.2 mm (Panasonic ECE-A1HN100U, SU bi-polar, datasheet ABA0000C1053) mounted LYING ON ITS SIDE (Task 5f, ruling C2: standing, its 11.2 mm hit the panel underside 10 mm above the board): the 2.5 mm leads are bent 90 deg about 2 mm from the can, the can lies towards +y, body 2.0..13.2 mm from the lead holes, top about 6.3 mm (6.8 max) above the board. Pads as KiCad Capacitor_THT:C_Radial_D6.3mm_H7.0mm_P2.50mm (same holes on the board). 3D model: KiCad C_Radial_D6.3mm_H11.0mm_P2.50mm laid down (rotate x -90, axis 3.15 mm above the board).")
+		(tags "C radial bi-polar lying horizontal D6.3mm")
 		(property "Reference" "C61"
-			(at 1.25 -4.4 0)
+			(at 1.25 -1.65 0)
 			(layer "F.SilkS")
-			(uuid "9cf246f8-bb2a-4b42-a619-38859506e15c")
+			(uuid "ef868ca1-1243-4812-b174-432c0c81668a")
 			(effects
 				(font
 					(size 1 1)
@@ -2215,9 +2215,9 @@
 			)
 		)
 		(property "Value" "10u 16V BP"
-			(at 1.25 4.4 0)
+			(at 1.25 14.45 0)
 			(layer "F.Fab")
-			(uuid "8f9abe8f-b673-4413-b50a-060aaee5ff98")
+			(uuid "a85c01ec-b17a-4aef-ae75-8fc6ce494c56")
 			(effects
 				(font
 					(size 1 1)
@@ -2225,7 +2225,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1053.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2237,11 +2237,23 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Unpolarized capacitor; ECE-A1HN100U bi-polar 10 uF 50 V, 6.3 x 11.2 mm, mounted lying on its side (leads bent 90 deg, can towards +y) under the 10 mm panel (Task 5f)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "a169e9e3-c357-4743-ad0b-03e5eaa99ee0")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "ECE-A1HN100U"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8c4a7049-28b4-58e8-8e0f-e4bbf2fa0498")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2261,43 +2273,92 @@
 		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 1.25 0)
-			(end 4.52 0)
+		(fp_line
+			(start -2.02 1.88)
+			(end -2.02 13.32)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
-			(fill no)
 			(layer "F.SilkS")
-			(uuid "449628ad-0293-440d-81d9-9df2a7f86513")
+			(uuid "8ce07eb6-2b69-401a-85df-5b87cdc068f5")
 		)
-		(fp_circle
-			(center 1.25 0)
-			(end 4.65 0)
+		(fp_line
+			(start -2.02 13.32)
+			(end 4.52 13.32)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "4d8c5db7-90bc-453f-afe3-f6b2e0ac7119")
+		)
+		(fp_line
+			(start 4.52 1.88)
+			(end -2.02 1.88)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "2b7832c3-0cc8-4f8f-8c76-8e5844aaa0f4")
+		)
+		(fp_line
+			(start 4.52 13.32)
+			(end 4.52 1.88)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ae80ae87-9e09-485a-9df2-f69c7a9135b7")
+		)
+		(fp_rect
+			(start -2.15 -0.65)
+			(end 4.65 13.45)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "9339374a-45fd-4800-a07b-2070a8e4e090")
+			(uuid "d5c10a64-d45f-4399-870e-2053f25f3fef")
 		)
-		(fp_circle
-			(center 1.25 0)
-			(end 4.4 0)
+		(fp_line
+			(start 0 0)
+			(end 0 2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ab4c722f-436d-4757-a9f2-e93f11851fff")
+		)
+		(fp_line
+			(start 2.5 0)
+			(end 2.5 2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "9d159604-dc66-4725-b4e6-2baf1e830b5e")
+		)
+		(fp_rect
+			(start -1.9 2)
+			(end 4.4 13.2)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "1334fcb0-e086-46d8-af2f-86ff0dc729a2")
+			(uuid "b0b5410c-2b9b-4cb4-b9d4-8530e1b6efff")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 1.25 0 0)
+			(at 1.25 7.6 0)
 			(layer "F.Fab")
-			(uuid "d5e27651-38cd-4a17-a8f5-a9a0c1c4d7f4")
+			(uuid "fe8b8973-df03-4165-a7c9-0ec5a5254c3d")
 			(effects
 				(font
 					(size 1 1)
@@ -2313,7 +2374,7 @@
 			(remove_unused_layers no)
 			(net "Net-(C61-Pad1)")
 			(pintype "passive")
-			(uuid "d7256b65-e1db-4467-9115-f11cbe7a541d")
+			(uuid "39b2e6ab-2715-4295-b647-13a343c93d65")
 		)
 		(pad "2" thru_hole circle
 			(at 2.5 0)
@@ -2323,18 +2384,18 @@
 			(remove_unused_layers no)
 			(net "Net-(J2-Pin_4)")
 			(pintype "passive")
-			(uuid "90fb5171-55ed-4b8a-9eeb-e4c8333e3cf2")
+			(uuid "0efedd17-f90c-4918-ab88-563d22ddaa8d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Radial_D6.3mm_H7.0mm_P2.50mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Radial_D6.3mm_H11.0mm_P2.50mm.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 -2 3.15)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)

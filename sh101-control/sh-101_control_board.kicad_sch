@@ -147757,7 +147757,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_THT:C_Radial_D6.3mm_H7.0mm_P2.50mm"
+		(property "Footprint" "sh-101:C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying"
 			(at 290.83 264.4648 0)
 			(hide yes)
 			(show_name no)
@@ -147768,7 +147768,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1053.pdf"
 			(at 287.02 265.43 0)
 			(hide yes)
 			(show_name no)
@@ -147779,7 +147779,18 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Unpolarized capacitor; ECE-A1HN100U bi-polar 10 uF 50 V, 6.3 x 11.2 mm, mounted lying on its side (leads bent 90 deg, can towards +y) under the 10 mm panel (Task 5f)"
+			(at 287.02 265.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ECE-A1HN100U"
 			(at 287.02 265.43 0)
 			(hide yes)
 			(show_name no)
