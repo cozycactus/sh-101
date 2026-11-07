@@ -745,6 +745,19 @@ def attempts(margin, allow_f=True):
     return out + [(allow_f, zh, margin * 3) for zh in (True, False)]
 
 
+DETOUR_MAX_X = 4.0       # Task 12c (R62, review M1): a link found only by the wider look (+12 mm) is taken when its
+DETOUR_MAX_ADD = 24.0    # length is at most 4 x the straight gap + 24 mm (the pilot's one such link: 20.8 mm for 9.7 mm)
+
+
+def route_len(res):
+    return sum(math.dist(a, b) for a, b, w, ly in res["segs"])
+
+
+def detour_ok(res):
+    """The bound on the wider look: route length <= DETOUR_MAX_X * straight gap + DETOUR_MAX_ADD."""
+    return res["len_mm"] <= DETOUR_MAX_X * res["straight_mm"] + DETOUR_MAX_ADD
+
+
 def route_pair(cx, net, ga, gb, widths, margin=4.0, oid=None, reason="conflict", allow_f=True, dry=False):
     """Route one link between two copper sets [(layer, geom)] of the same net, trying `attempts` in order, every
     width at each.  -> added uuids, or (with dry) the solution dict, or None."""
@@ -767,7 +780,15 @@ def route_pair(cx, net, ga, gb, widths, margin=4.0, oid=None, reason="conflict",
             res = r.solve(w)
             if res is None:
                 continue
-            res.update(w=w, zones_hard=zones_hard, pa=pa, pb=pb)
+            res.update(w=w, zones_hard=zones_hard, pa=pa, pb=pb, margin=m, len_mm=route_len(res),
+                       straight_mm=pa.distance(pb), wide=m > 2 * margin + 1e-9)
+            if res["wide"] and not detour_ok(res):
+                # the wider look (Task 5h) is bounded: a detour longer than the bound is not taken, it is logged
+                cx.log["detour_rejected"].append({"net": net, "a": [round(pa.x, 2), round(pa.y, 2)],
+                                                  "b": [round(pb.x, 2), round(pb.y, 2)], "w": w,
+                                                  "len_mm": round(res["len_mm"], 2),
+                                                  "straight_mm": round(res["straight_mm"], 2)})
+                continue
             if dry:
                 return res
             return commit_route(cx, net, res, oid or f"LINK-{net}-{pa.x:.1f},{pa.y:.1f}", reason)
@@ -783,9 +804,14 @@ def commit_route(cx, net, res, oid, reason):
     with ed.op(oid, reason, ((pa.x + pb.x) / 2, (pa.y + pb.y) / 2)):
         out = [ed.add_seg(a, b, ww, ly, net) for a, b, ww, ly in res["segs"]]
         out += [ed.add_via(v, net) for v in res["vias"]]
-    cx.log["links"].append({"net": net, "at": [round(pa.x, 2), round(pa.y, 2)], "w": res["w"],
-                            "vias": len(res["vias"]), "f": sum(1 for x in res["segs"] if x[3] == "F.Cu"),
-                            "zones_hard": res["zones_hard"], "op": oid})
+    rec = {"net": net, "at": [round(pa.x, 2), round(pa.y, 2)], "w": res["w"],
+           "vias": len(res["vias"]), "f": sum(1 for x in res["segs"] if x[3] == "F.Cu"),
+           "zones_hard": res["zones_hard"], "op": oid, "margin": res.get("margin"),
+           "len_mm": round(res.get("len_mm", route_len(res)), 2),
+           "straight_mm": round(res.get("straight_mm", pa.distance(pb)), 2)}
+    cx.log["links"].append(rec)
+    if res.get("wide"):
+        cx.log["wide_look"].append(rec)
     cx.links.append({"net": net, "uuids": list(out), "geom": unary_union([ed.items[u].shape() for u in out])})
     return out
 
@@ -1140,9 +1166,16 @@ def connect_pass(cx, nets=None):
 
 
 def slider_pin_nets(cx):
+    """Nets of the pin pads (1, 2, 3) of the sliders in the window: the PTA3043 sites (cx.pta) and (Task 12c, R63)
+    every other slider whose centre lies in the window, so the PTL30 sliders RV22, RV23, RV25 count too."""
     out = set()
     for g in getattr(cx, "pta", {}).values():
         out |= g["pin_nets"]["bottom"] | g["pin_nets"]["top"]
+    fps = getattr(cx, "fps", {}) or {}
+    for p in cx.pads:
+        if p.ref in SLIDERS and p.num in ("1", "2", "3") and p.net and p.ref in fps \
+                and WBOX.contains(Point(fps[p.ref]["at"])):
+            out.add(p.net)
     return out
 
 
@@ -1158,20 +1191,35 @@ def ripup_wanted(cx, net, pa, pb, zone_nets):
     pin pad of the net (Task 5h: a pin drop such as RV12.1 +5V, blocked by the wiper's re-join on B.Cu - the pad
     side has no zone, so the fill model does not decide it).  Zone nets are never victims (rip_up exclude)."""
     ends = (Point(pa.x, pa.y), Point(pb.x, pb.y))
-    for c in fl.components(cx.ed, net):
-        g = unary_union([x for _, x in comp_geom(cx.ed, c)] or [Point()])
-        if all(g.distance(e) < 0.01 for e in ends):
-            return False
+    if gap_closed(cx, net, pa, pb):
+        return False
     if net not in zone_nets:
         return True
     return any(p.ref in SLIDERS and p.num and p.net == net and
                any(sh.distance(e) < 0.05 for sh in p.shapes.values() for e in ends) for p in cx.pads)
 
 
+def gap_closed(cx, net, pa, pb):
+    """Do both ends of the gap (pa, pb) lie on one component of the net now?"""
+    ends = (Point(pa.x, pa.y), Point(pb.x, pb.y))
+    for c in fl.components(cx.ed, net):
+        g = unary_union([x for _, x in comp_geom(cx.ed, c)] or [Point()])
+        if all(g.distance(e) < 0.01 for e in ends):
+            return True
+    return False
+
+
+def n_components(cx, net):
+    return len(fl.components(cx.ed, net))
+
+
 def rip_up(cx, net, pa, pb, margin=4.0, exclude=()):
     """A gap that stays open after the first pass: the links of other nets that this pass laid in its box are
-    taken out, the net is linked first, then the other nets again.  Kept only if nothing is left open;
-    otherwise everything the attempt laid is taken out and the other nets are linked again as before."""
+    taken out, the net is linked first, then the other nets again.  Kept (Task 12c, R62 / review I1) when the
+    target gap (pa, pb) is closed and no victim net ends with more components than it had before the attempt;
+    other open gaps of the net (a zone net's approximate zone contacts, a far piece) do not matter, since the
+    attempt does not touch them.  Otherwise everything the attempt laid is taken out and the other nets are
+    linked again as before."""
     ed = cx.ed
     bb = box(min(pa.x, pb.x) - margin, min(pa.y, pb.y) - margin, max(pa.x, pb.x) + margin, max(pa.y, pb.y) + margin)
     victims = [L for L in cx.links if L["net"] != net and L["net"] not in exclude and L["geom"].intersects(bb)
@@ -1179,6 +1227,7 @@ def rip_up(cx, net, pa, pb, margin=4.0, exclude=()):
     if not victims:
         return
     vnets = link_order({L["net"] for L in victims}, slider_pin_nets(cx), set(exclude))   # pin nets first (Task 5h)
+    before = {v: n_components(cx, v) for v in vnets}
 
     def take_out(links):
         with ed.op("RIPUP", "conflict", (pa.x, pa.y)):
@@ -1188,18 +1237,19 @@ def rip_up(cx, net, pa, pb, margin=4.0, exclude=()):
                         ed.remove(u)
     take_out(victims)
     n0 = len(cx.links)
-    left = connect_net(cx, net)
+    connect_net(cx, net)
     for v in vnets:
-        left += connect_net(cx, v)
-    if left:
+        connect_net(cx, v)
+    closed = gap_closed(cx, net, pa, pb)
+    worse = sorted(v for v in vnets if n_components(cx, v) > before[v])
+    rec = {"net": net, "at": [round(pa.x, 2), round(pa.y, 2)], "victims": vnets}
+    if not closed or worse:
         take_out(cx.links[n0:])
         for v in vnets:
             connect_net(cx, v)
-        cx.log["ripup"].append({"net": net, "at": [round(pa.x, 2), round(pa.y, 2)], "kept": False,
-                                "victims": vnets})
+        cx.log["ripup"].append(dict(rec, kept=False, closed=closed, worse=worse))
     else:
-        cx.log["ripup"].append({"net": net, "at": [round(pa.x, 2), round(pa.y, 2)], "kept": True,
-                                "victims": vnets})
+        cx.log["ripup"].append(dict(rec, kept=True))
 
 
 def free_ends(ed, it):
@@ -1401,6 +1451,7 @@ def build(name="pilot", win=PILOT):
     print("links", len(cx.log["links"]), "failed", len(cx.log["link_failed"]), "rip-up", cx.log["ripup"])
     for f in cx.log["link_failed"]:
         print("  failed", f)
+    print("wide look (+3 margin) links", cx.log["wide_look"], "rejected detours", cx.log["detour_rejected"])
     print("re-used net-less pieces", len(cx.log["reuse"]))
     for r in cx.log["reuse"]:
         print("  reuse", r)

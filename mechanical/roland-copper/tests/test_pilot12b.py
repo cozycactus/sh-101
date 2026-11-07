@@ -344,8 +344,8 @@ def test_strip_next_to_the_pilot_builds_after_replaying_it():
 
 # ------------------------------------------------------------------------------- Task 5h: rules after the rebuild
 def test_narrow_pass_fixes_a_long_lane_beside_many_pieces():
-    """An untouched other side is not 'done' for the round: a lane beside five short pieces of another net (each
-    0.38 mm away, equal widths) gets all five gaps fixed, not four (the rounds limit hid the 5th one in the rebuild,
+    """An untouched other side is not 'done' for the round: a lane beside short pieces of another net (each
+    0.38 mm away, equal widths; six pieces) gets every gap fixed, not four (the rounds limit hid the 5th one in the rebuild,
     J2-Pin_3 by J4-Pin_1 at the J2 row)."""
     pieces = [seg(f"p{k}", 210 + 4 * k, 180.98, 211 + 4 * k, 180.98, "B") for k in range(6)]
     cx = cx_for(board(seg("zlane", 208, 180, 236, 180, "A"), *pieces), [])
@@ -392,3 +392,112 @@ def test_link_order_pin_nets_first_in_the_pass_and_in_rip_up():
     assert got == ["Net-(J2-Pin_3)", "+5V", "Net-(J11-Pin_3)", "Net-(J11-Pin_7)", "GNDPWR"]
     import inspect
     assert "link_order(" in inspect.getsource(P.rip_up) and "link_order(" in inspect.getsource(P.connect_pass)
+
+
+# ------------------------------------------------------------------- Task 12c step 0 (R62 / R63, 5h review I1, M1, M2)
+def _nets(text, *names):
+    extra = "".join(f'\n\t(net {3 + k} "{n}")' for k, n in enumerate(names))
+    return text.replace('(net 2 "B")', '(net 2 "B")' + extra)
+
+
+def test_link_found_only_by_the_wider_look_is_taken_and_logged():
+    """Fix 2 (behaviour): a wall on both layers that ends 9.5 mm beyond the gap - the +4 and +8 mm boxes see no way
+    round it, the +12 mm look does; the link is laid, logged with its margin and length, and within the bound."""
+    p1, p2 = pad("R1", "1", "A", 220, 190), pad("R2", "1", "A", 230, 190)
+    text = board(seg("wb", 225, 180.5, 225, 199.5, "B", "B.Cu"), seg("wf", 225, 180.5, 225, 199.5, "B", "F.Cu"))
+    cx = cx_for(text, [p1, p2])
+    got = P.route_pair(cx, "A", list(p1.shapes.items()), list(p2.shapes.items()), [0.6, 0.5, 0.4, 0.3])
+    assert got and _ncomp(cx, "A") == 1
+    (rec,) = cx.log["links"]
+    assert rec["margin"] == 12.0 and cx.log["wide_look"] == [rec]
+    assert rec["len_mm"] > rec["straight_mm"] + 10                     # round the wall end, out and back
+    assert rec["len_mm"] <= P.DETOUR_MAX_X * rec["straight_mm"] + P.DETOUR_MAX_ADD
+
+
+def test_wider_look_detour_over_the_bound_is_refused_and_logged(monkeypatch):
+    """Fix 2 bound (M1): the same detour with a tighter bound is not laid; it is logged as a rejected detour and
+    the gap is reported as failed."""
+    monkeypatch.setattr(P, "DETOUR_MAX_ADD", 5.0)
+    monkeypatch.setattr(P, "DETOUR_MAX_X", 1.0)
+    p1, p2 = pad("R1", "1", "A", 220, 190), pad("R2", "1", "A", 230, 190)
+    text = board(seg("wb", 225, 180.5, 225, 199.5, "B", "B.Cu"), seg("wf", 225, 180.5, 225, 199.5, "B", "F.Cu"))
+    cx = cx_for(text, [p1, p2])
+    got = P.route_pair(cx, "A", list(p1.shapes.items()), list(p2.shapes.items()), [0.6])
+    assert got is None and _ncomp(cx, "A") == 2
+    assert cx.log["detour_rejected"] and cx.log["link_failed"]
+    assert not any(it.kind == "segment" and it.net == "A" for it in cx.ed.items.values())
+
+
+def _ripup_board():
+    """A zone net's slider pin pad (+5V, RV16.1) whose drop to its lane is blocked by net B's first-pass link
+    (B.Cu) and net C's F.Cu wall under it; plus a second +5V gap that no rip-up can close (a +5V pad under net C)."""
+    pin = pad("RV16", "1", "+5V", 220, 200)
+    src = pad("R1", "1", "+5V", 215, 190)                 # the lane's own pad: the lane is not a dead end
+    iso = pad("R9", "1", "+5V", 232, 190)                 # buried under net C on both layers: never linked
+    b1, b2 = pad("R2", "1", "B", 205, 195), pad("R3", "1", "B", 235, 195)
+    text = board(seg("lane", 215, 190, 225, 190, "+5V"),
+                 seg("cf", 207, 195, 233, 195, "C", "F.Cu"),
+                 seg("cbx", 231, 190, 233, 190, "C", "B.Cu", w=2.4), seg("cfx", 231, 190, 233, 190, "C", "F.Cu", w=2.4))
+    cx = cx_for(_nets(text, "+5V", "C"), [pin, src, iso, b1, b2])
+    with cx.ed.op("LINK-B-first-pass", "conflict", (220, 195)):
+        u = cx.ed.add_seg((205.0, 195.0), (235.0, 195.0), 0.6, "B.Cu", "B")
+    cx.links.append({"net": "B", "uuids": [u], "geom": cx.ed.items[u].shape()})
+    return cx, pin
+
+
+def test_ripup_at_a_slider_pin_is_kept_when_another_gap_of_the_net_stays_open():
+    """Fix 3 + I1 (behaviour): the +5V drop at RV16.1 fails in the first pass (B's link, C's F.Cu wall); rip-up takes
+    B out, drops +5V on B.Cu and re-links B round the pin pad.  The attempt is kept although the net's other gap
+    (R9.1, buried) stays open: the target gap closed and B has no more components than before."""
+    cx, pin = _ripup_board()
+    zones = {"+5V"}
+    left = P.connect_net(cx, "+5V")
+    assert left, "the drop must fail in the first pass"
+    target = next((pa, pb) for net, pa, pb in left
+                  if min(pin.shapes["B.Cu"].distance(pa), pin.shapes["B.Cu"].distance(pb)) < 0.05)
+    assert P.ripup_wanted(cx, "+5V", *target, zones)
+    P.rip_up(cx, "+5V", *target, exclude=zones)
+    (rec,) = cx.log["ripup"]
+    assert rec["kept"] is True and rec["victims"] == ["B"]
+    assert P.gap_closed(cx, "+5V", *target)
+    assert _ncomp(cx, "B") == 1                                        # B is linked again
+    assert _ncomp(cx, "+5V") == 2                                      # only the buried R9.1 is still apart
+
+
+def test_ripup_is_rolled_back_when_a_victim_ends_worse(monkeypatch):
+    """The other half of the I1 rule: if a victim net ends with more components than before (here its first
+    re-link is made to fail), the attempt is taken out - the +5V drop goes again - and the victim is linked again
+    as in the first pass."""
+    cx, pin = _ripup_board()
+    left = P.connect_net(cx, "+5V")
+    target = next((pa, pb) for net, pa, pb in left
+                  if min(pin.shapes["B.Cu"].distance(pa), pin.shapes["B.Cu"].distance(pb)) < 0.05)
+    real, calls = P.connect_net, collections.Counter()
+
+    def flaky(cx_, net, *a, **k):
+        calls[net] += 1
+        if net == "B" and calls[net] == 1:
+            return [("B", None, None)]                              # B's re-link inside the attempt fails
+        return real(cx_, net, *a, **k)
+    monkeypatch.setattr(P, "connect_net", flaky)
+    P.rip_up(cx, "+5V", *target, exclude={"+5V"})
+    (rec,) = cx.log["ripup"]
+    assert rec["kept"] is False and rec["worse"] == ["B"]
+    assert not P.gap_closed(cx, "+5V", *target)                        # the attempt's +5V drop is taken out
+    assert _ncomp(cx, "B") == 1                                        # B linked again after the rollback
+
+
+def test_slider_pin_nets_cover_ptl30_sliders():
+    """R63: slider_pin_nets reads every slider in the window, not only the PTA3043 sites (cx.pta): PTL30 RV22's pin
+    nets count; a slider outside the window does not."""
+    pads = [pad("RV22", "1", "N1", 495.87, 206.7), pad("RV22", "2", "N2", 493.37, 206.7),
+            pad("RV22", "3", "N2", 495.87, 166.7), pad("RV22", "", "", 498.37, 206.7),
+            pad("RV11", "1", "FAR", 152.5, 207.1)]
+    cx = cx_for(board(), pads)
+    cx.fps = {"RV22": {"at": (495.9, 206.7)}, "RV11": {"at": (152.5, 208.5)}}
+    try:
+        P.set_window((470.0, 130.0, 563.0, 237.0))
+        assert P.slider_pin_nets(cx) == {"N1", "N2"}
+        assert P.link_order({"Z", "N1", "A"}, P.slider_pin_nets(cx), set()) == ["N1", "A", "Z"]
+    finally:
+        P.set_window(P.PILOT)
