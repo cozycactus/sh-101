@@ -348,13 +348,17 @@ def test_fields_schematic_and_pcb(pcb_blocks):
 needs_base = pytest.mark.skipif(base(PCB) is None, reason=f"needs git and commit {BASE_REV}")
 
 
+LATER_BLOCKS = ("S2", "S3")      # replaced after Task 5d by Task 9c fix round 2 (R55, tools/apply_s23.py)
+
+
 @needs_base
 def test_pcb_identical_outside_rv_blocks(pcb_blocks):
     old, new = base(PCB), (PROJ / PCB).read_text()
-    ob = blocks_by_ref(old, set(REFS))
-    for ref in REFS:
-        assert old.count(ob[ref]) == 1 and new.count(pcb_blocks[ref]) == 1
-        old, new = old.replace(ob[ref], f"<{ref}>"), new.replace(pcb_blocks[ref], f"<{ref}>")
+    ob = blocks_by_ref(old, set(REFS) | set(LATER_BLOCKS))
+    nb = {**blocks_by_ref(new, set(LATER_BLOCKS)), **pcb_blocks}
+    for ref in tuple(REFS) + LATER_BLOCKS:
+        assert old.count(ob[ref]) == 1 and new.count(nb[ref]) == 1
+        old, new = old.replace(ob[ref], f"<{ref}>"), new.replace(nb[ref], f"<{ref}>")
     assert old == new
 
 

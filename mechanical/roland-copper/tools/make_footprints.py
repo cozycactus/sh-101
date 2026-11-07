@@ -316,8 +316,11 @@ KC_COMMONS = {"A": (-KC_COMMON * math.cos(math.radians(30)), KC_COMMON * math.si
 # KC terminal -> pad number for symbol sh-101:SR1712F-0204-20F0A-N9-N-027 (S2, S3)
 # Symbol pins MH1/MH2 (mechanical, unconnected) go to the unused pole-B terminals T6/T7, so every
 # symbol pin has a pad (KiCad's DRC parity reports a symbol pin without a pad, even an unconnected one).
-KC34_MAP = {"A": "1", 1: "2", 2: "3", 3: "4", 4: "5",
-            "C": "10", 9: "6", 10: "7", 11: "8", 12: "9", 6: "MH1", 7: "MH2"}
+# Ruling R55 (Task 9c fix round 2): the pad map is MIRRORED within each pole, so the knob steps as on the SH-101
+# (S3 16' and S2 TRIANGLE fully CCW, the original copper and panel): T1..T4 -> 5,4,3,2 and T9..T12 -> 9,8,7,6
+# (catalog p.234 read as the component-side / front view; KC34 view side to be confirmed on a sample).
+KC34_MAP = {"A": "1", 1: "5", 2: "4", 3: "3", 4: "2",
+            "C": "10", 9: "9", 10: "8", 11: "7", 12: "6", 6: "MH1", 7: "MH2"}
 
 
 def kc34():
@@ -334,9 +337,10 @@ def kc34():
              "poles A=1-4, B=5-8, C=9-12 (schematic), pos.1 fully CCW (p.233); body 26.00 dia (p.232); PC pin "
              "1.07 x 0.51 (p.234) -> 1.3 drill. Drawing read as the front (shaft side) view: CCW-to-CW rotation "
              "then runs 1->2->3->4 as the model table requires. Pad numbers follow symbol "
-             "sh-101:SR1712F-0204-20F0A-N9-N-027: A->1 COMMON_1, T1,T2,T3,T4->2,3,4,5 (NC_1,NO_1,NO_2,NO_3), "
-             "C->10 COMMON_2, T9,T10,T11,T12->6,7,8,9 (NC_2,NO_4,NO_5,NO_6); pole B unused: T6->MH1, T7->MH2 "
-             "(the symbol's unconnected mechanical pins; the KC has no mounting legs), B, T5, T8 unnumbered. "
+             "sh-101:SR1712F-0204-20F0A-N9-N-027, pad map mirrored per R55 (knob order as on the SH-101): A->1 "
+             "COMMON_1, T1,T2,T3,T4->5,4,3,2 (NO_3,NO_2,NO_1,NC_1), C->10 COMMON_2, T9,T10,T11,T12->9,8,7,6 "
+             "(NO_6,NO_5,NO_4,NC_2); pole B unused: T6->MH1, T7->MH2 (the symbol's unconnected mechanical pins; the "
+             "KC has no mounting legs), B, T5, T8 unnumbered. KC34 view side to be confirmed on a sample. "
              "No KiCad stock model.")
     return footprint("SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap", descr,
                      "rotary switch E-Switch KC34 3P4T", pads, body, fab, model=None, round_body=(0, 0, 13.0))
