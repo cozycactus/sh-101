@@ -64,6 +64,7 @@ PLY = PRM["ply_t"]
 CLEAR = PRM["clearance"]                     # 5.0
 ZONE_CLEAR = 4.9
 REACH = 30.0                                 # mm: farther pairs are reported as '> 30'
+INSET = 0.02                                 # mm: floor/back/plank end faces stop 0.02 mm short of the cheeks (no coplanar z-fighting)
 CUT_ZC = -55.0                               # section plane (case z_c, mm)
 
 # case plane (x_c, y_c, z_c) mm -> scene mm and back
@@ -248,10 +249,10 @@ def build_case(scene, bars_bb):
 
     # floor, back wall, plank: between the cheeks
     cheek_x0, cheek_x1 = contour[0][0], contour[1][0]
-    floor = new_obj("Case | floor", box_bm(cheek_x0, cheek_x1, 0.0, PLY, zl_in, zr_in), ply, col)
+    floor = new_obj("Case | floor", box_bm(cheek_x0, cheek_x1, 0.0, PLY, zl_in + INSET, zr_in - INSET), ply, col)
     case.parts["floor"] = floor
     bx0, bx1 = DIM["back_inner_x"], cheek_x1
-    back = new_obj("Case | back wall", box_bm(bx0, bx1, PLY, contour[2][1], zl_in, zr_in), ply, col)
+    back = new_obj("Case | back wall", box_bm(bx0, bx1, PLY, contour[2][1], zl_in + INSET, zr_in - INSET), ply, col)
     jack = GEOM["dc_jack"]
     jy = PLY + jack["y"]
     jz = zr_in - jack["x"]                                                           # from the player's right inner face
@@ -262,7 +263,7 @@ def build_case(scene, bars_bb):
     case.parts["back wall"] = back
     px0, px1 = cheek_x0, DIM["plank_inner_x"]
     ytop = lambda x: contour[4][1] + (x - contour[4][0]) * math.tan(TILT)           # the cheeks' bevelled top edge
-    plank = new_obj("Case | front plank", prism_bm([(px0, PLY), (px1, PLY), (px1, ytop(px1)), (px0, ytop(px0))], zl_in, zr_in),
+    plank = new_obj("Case | front plank", prism_bm([(px0, PLY), (px1, PLY), (px1, ytop(px1)), (px0, ytop(px0))], zl_in + INSET, zr_in - INSET),
                     ply, col)
     case.parts["front plank"] = plank
     case.jack = (jy, jz)
@@ -273,10 +274,11 @@ def build_case(scene, bars_bb):
     barrel = new_obj("Case | DC jack barrel (illustrative)", cyl_x(bx1 - PRM["jack"]["thread_len"], bx1, jy, jz, 6.35), brass, ill)
     nut_r, nut_d = jack["nut_r"], jack["nut_depth"]
     nut = new_obj("Case | DC jack nut volume (illustrative)", cyl_x(bx0, bx0 + nut_d, jy, jz, nut_r), brass, ill)
-    plug = new_obj("Case | adapter plug (illustrative)", cyl_x(bx1 + 2.0, bx1 + 18.0, jy, jz, 6.0), black, ill)
-    cable = new_obj("Case | adapter cable (illustrative)", cyl_x(bx1 + 18.0, bx1 + 48.0, jy, jz, 2.6), black, ill)
-    case.nut = nut
-    case.jack_objs = [flange, barrel, nut, plug, cable]
+    nut.hide_render = True                                   # check volume only (r 10 x 6 from the inner face)
+    hexn = new_obj("Case | DC jack hex nut AF17 x 3 (illustrative)", z_rails.x_cylinders([(jy * MM, jz * MM)], 17.0 / (2 * math.cos(math.pi / 6)) * MM, (bx1 - 6.0) * MM, (bx1 - 3.0) * MM, 6), brass, ill)
+    rear = new_obj("Case | DC jack rear body d10 x 10 (illustrative)", cyl_x(bx1 - 16.0, bx1 - 6.0, jy, jz, 5.0), black, ill)
+    case.nut, case.rear = nut, rear
+    case.jack_objs = [flange, barrel, nut, hexn, rear]
     pz = GEOM["power_zone"]
     zhalf = pz["w"] / 2
     zone = new_obj("Case | power zone 120x80x35 (illustrative)",
@@ -573,6 +575,7 @@ def main():
     zlo, zhi = zone.v.min(0), zone.v.max(0)
     zone.contains = lambda v, eps=1e-6: bool(np.any(np.all((v > zlo + eps) & (v < zhi - eps), axis=1)))
     nut = Body(case.nut.name, "jack nut", case.nut).load()
+    rear = Body(case.rear.name, "jack rear body", case.rear).load()
     # the envelope is a parallelepiped in case coordinates: containment by its scene-frame box
     check_groups = ["control board", "synth board", "spacers", "standoffs", "bars", "panel", "caps", "knobs"]
     G2 = {k: groups[k] for k in check_groups}
@@ -586,6 +589,8 @@ def main():
             return 0.2, "exempt: panel / envelope edge vs cheek, in-plane gap >= 0.2"
         if part in cheeks and grp in ("caps", "knobs"):
             return 1.0, "exempt (ruling M11): caps and knobs vs cheeks >= 1.0"
+        if part in cheeks and grp in ("control board", "synth board", "spacers"):
+            return 2.0, "exempt (ruling M14): boards vs cheeks >= 2.0 (523 mm board in 528.72 mm between the 104HP rails)"
         return CLEAR, ""
 
     rows = []
@@ -607,11 +612,12 @@ def main():
         resting = pname in ("floor", "back wall")
         zrows.append(("power zone", "case: " + pname, who, d, 0.0, "exempt: zone rests on floor / against back wall" if resting else "not intersecting (> 0)"))
     nrows = []
-    for grp, objs in G2.items():
-        d, who = nearest_in_group(nut, objs)
-        nrows.append(("jack nut volume", grp, who, d, ZONE_CLEAR if grp != "1U envelope" else 0.0, ""))
-    d, who = nearest_in_group(nut, [zone])
-    nrows.append(("jack nut volume", "power zone", who, d, ZONE_CLEAR, "ruling M8: nut >= clearance from the zone width span"))
+    for jb, jn in ((nut, "jack nut volume"), (rear, "jack rear body")):
+        for grp, objs in G2.items():
+            d, who = nearest_in_group(jb, objs)
+            nrows.append((jn, grp, who, d, ZONE_CLEAR if grp != "1U envelope" else 0.0, ""))
+        d, who = nearest_in_group(jb, [zone])
+        nrows.append((jn, "power zone", who, d, ZONE_CLEAR, "ruling M8: >= clearance from the zone width span"))
     # whole-case sanity: lowest assembly point above the floor top
     low = min(float(o.bb[0][1]) for g in check_groups for o in groups[g])
     print(f"lowest assembly point y_c = {low:.2f} mm (floor top {PLY})", flush=True)
@@ -628,7 +634,7 @@ def main():
         pname, grp, who, d, req, note = r
         out.append(f"| {pname} | {grp} | {(who or '-').replace('|', '/')} | {fmt(d)} | {req:g} | {status(r)} | {note} |")
     print("EXEMPTIONS: bar ends <-> cheeks (0.21 mm by design, required 0.2); panel and 1U envelope <-> cheeks (in-plane gap, "
-          "required 0.2); caps and knobs <-> cheeks (ruling M11, required 1.0); hardware (M3 pan heads/shafts, case screws, "
+          "required 0.2); caps and knobs <-> cheeks (ruling M11, required 1.0); boards, spacers <-> cheeks (ruling M14, required 2.0); hardware (M3 pan heads/shafts, case screws, "
           "standoff heads) not checked; power zone <-> floor / back wall (rests on them)", flush=True)
     print("\n".join(out), flush=True)
     for r in bad:
@@ -638,9 +644,9 @@ def main():
     md = ["# Clearance of the plywood case (Task 4)", "",
           "Generated by `mechanical/blender/add_case.py` (Blender, BVH nearest surfaces; vertices and edge samples of both bodies, "
           "edges sampled every 2 mm). Distances in mm; `> 30` means no mesh within 30 mm. Requirement: 5 mm between case parts and "
-          "everything in the assembly; 4.9 mm for the power zone and the jack nut volume.", "",
+          "everything in the assembly; 4.9 mm for the power zone, the jack nut volume and the jack rear body.", "",
           "Exemptions: bar ends vs cheeks (0.21 mm by design; required 0.2), panel and 1U envelope vs cheeks (in-plane gap, "
-          "required 0.2), caps and knobs vs cheeks (ruling M11: required 1.0), hardware (M3 pan heads and shafts, countersunk "
+          "required 0.2), caps and knobs vs cheeks (ruling M11: required 1.0), boards / spacers vs cheeks (ruling M14: required 2.0), hardware (M3 pan heads and shafts, countersunk "
           "case screws, standoff heads) not checked, power zone resting on floor / back wall.", ""]
     md += ["## Axis match, tilt", ""] + ["- " + l for l in lines] + ["",
           f"Lowest assembly point y_c = {low:.2f} mm above the underside of the floor (floor top at {PLY} mm).", "",
@@ -770,6 +776,7 @@ def render_all(scene, case, opt):
     cam3 = make_camera(scene, "section", (100, 60, CUT_ZC + dist), (100, 60, CUT_ZC), 50, ortho=300.0 * MM,
                        clip=((dist) * MM, (dist + 900) * MM))
     scene.camera = cam3
+    case.parts["cheek R"].hide_render = True      # near cheek hidden; the clip removes everything else in front of the cut
     for o in scene.objects:                       # clipped geometry must not shade the cut: no shadows in the section
         if o.type == "MESH":
             o.visible_shadow = False
