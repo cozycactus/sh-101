@@ -436,6 +436,30 @@ def l102():
                      model=MADE3D + "L102021MS02Q.step")
 
 
+# ---------------------------------------------------------------- C61 lying (Task 5f, ruling C2)
+C61_D, C61_L = 6.3, 11.2          # Panasonic ECE-A1HN100U (SU bi-polar 10 uF 50 V): D 6.3 x L 11.2, leads 2.5 mm
+C61_GAP = 2.0                     # lead hole centre line -> can end face (90 deg bend at least ~1.5 mm from the seal)
+KICAD3D = "${KICAD10_3DMODEL_DIR}/"
+
+
+def c_radial_lying():
+    """Panasonic ECE-A1HN100U bent over: the can lies along +y (footprint frame) next to its 2.5 mm lead holes.
+    Pads = KiCad Capacitor_THT:C_Radial_D6.3mm_H7.0mm_P2.50mm (pin 1 at the origin, 1.6 / 0.8)."""
+    pads = [Pad("1", 0, 0, 1.6, 0.8), Pad("2", 2.5, 0, 1.6, 0.8)]
+    cx = 1.25
+    body = box(cx - C61_D / 2, C61_GAP, cx + C61_D / 2, C61_GAP + C61_L)
+    fab = line(0, 0, 0, C61_GAP, "F.Fab", FAB_W) + line(2.5, 0, 2.5, C61_GAP, "F.Fab", FAB_W)
+    descr = ("Bi-polar electrolytic capacitor D 6.3 x L 11.2 mm (Panasonic ECE-A1HN100U, SU bi-polar, datasheet "
+             "ABA0000C1053) mounted LYING ON ITS SIDE (Task 5f, ruling C2: standing, its 11.2 mm hit the panel "
+             "underside 10 mm above the board): the 2.5 mm leads are bent 90 deg about 2 mm from the can, the can "
+             "lies towards +y, body 2.0..13.2 mm from the lead holes, top about 6.3 mm (6.8 max) above the board. "
+             "Pads as KiCad Capacitor_THT:C_Radial_D6.3mm_H7.0mm_P2.50mm (same holes on the board). 3D model: "
+             "KiCad C_Radial_D6.3mm_H11.0mm_P2.50mm laid down (rotate x -90, axis 3.15 mm above the board).")
+    return footprint("C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying", descr, "C radial bi-polar lying horizontal D6.3mm",
+                     pads, body, fab, model=KICAD3D + "Capacitor_THT.3dshapes/C_Radial_D6.3mm_H11.0mm_P2.50mm.step",
+                     model_offset=(0, -C61_GAP, C61_D / 2), model_rotate=(-90, 0, 0))
+
+
 FOOTPRINTS = {
     "Potentiometer_Bourns_PTA2043_Single_Slide_E33.5": pta2043,
     "Potentiometer_Bourns_PTL20_Single_Slide_LED": ptl20,
@@ -446,6 +470,7 @@ FOOTPRINTS = {
     "SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T": l203_as_sp3t,
     "SW_Slide_CK_L203011MS02Q_DP3T_EG2301B-pinmap": l203_as_eg2301b,
     "SW_Slide_CK_L102011MS02Q_SPDT": l102,
+    "C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying": c_radial_lying,
 }
 
 

@@ -1750,45 +1750,45 @@
   "mpn": "ECE-A1HN100U",
   "maker": "Panasonic",
   "distributor": "Mouser",
-  "url": "https://www.mouser.com/c/?q=ECE-A1HN100U",
-  "stock": 11552,
-  "lifecycle": "no EOL/NRND flag (Mouser listing)",
+  "url": "https://www.mouser.com/ProductDetail/667-ECE-A1HN100U",
+  "stock": 11532,
+  "lifecycle": "no EOL/NRND flag (Mouser product page)",
   "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1053.pdf",
-  "pins_source": "Lead spacing 2.5 mm (Mouser parametric / series catalog).",
+  "pins_source": "Radial bi-polar can D 6.3 x L 11.2 mm, lead spacing 2.5 mm (Mouser product page; Panasonic SU bi-polar A), mounted lying on its side.",
   "pins_mm": [
    [0, 0],
    [2.5, 0]
   ],
-  "step_note": "KiCad standard library 3D model (local, not manufacturer): Capacitor_THT.3dshapes/C_Radial_D6.3mm_H11.0mm_P2.50mm.step",
-  "note": "10 uF 50 V bi-polar, d6.3 x 11.2 mm, 2.5 mm leads = today's footprint (16 V needed)",
-  "checked": "2026-11-06",
+  "step_note": "KiCad standard library 3D model (local, not manufacturer): Capacitor_THT.3dshapes/C_Radial_D6.3mm_H11.0mm_P2.50mm.step laid down",
+  "note": "Ruling C2 (Task 5f; panel underside 10 mm above the board): standing, the 6.3 x 11.2 can hits the panel; no stocked bi-polar 10 uF part is <= 9.5 mm tall (Mouser bi-polar 10 uF in stock: shortest 11 mm; DigiKey UMP none; LCSC 6.3 x 7 only polarized). The part stays and is mounted lying on its side on the same 2.5 mm holes: leads bent 90 deg about 2 mm from the can, can towards +y (footprint C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying), top about 6.3 mm (6.8 max). 50 V >= 2 x the +14 V of the U12 noise output on its J2-Pin_4 side. DigiKey: 0 in stock (200 expected 16-Nov-2026).",
+  "checked": "2026-11-07",
   "step_url": "none",
   "lugs_mm": [],
-  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
+  "stock_source": "Mouser product page"
  },
  {
   "group": "C",
   "refs": ["C61"],
   "value": "10u bipolar",
   "rank": "alt",
-  "mpn": "ECE-A1CN100U",
+  "mpn": "ECE-A1HN100UB",
   "maker": "Panasonic",
   "distributor": "Mouser",
-  "url": "https://www.mouser.com/c/?q=ECE-A1CN100U",
-  "stock": 1586,
-  "lifecycle": "no EOL/NRND flag (Mouser listing)",
+  "url": "https://www.mouser.com/ProductDetail/667-ECE-A1HN100UB",
+  "stock": 2719,
+  "lifecycle": "no EOL/NRND flag (Mouser product page)",
   "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1053.pdf",
-  "pins_source": "Lead spacing 2.0 mm (Mouser parametric / series catalog).",
+  "pins_source": "Radial bi-polar can D 6.3 x L 11.2 mm, lead spacing 2.5 mm (Mouser product page; Panasonic SU bi-polar A), mounted lying on its side.",
   "pins_mm": [
    [0, 0],
-   [2.0, 0]
+   [2.5, 0]
   ],
-  "step_note": "KiCad standard library 3D model (local, not manufacturer): Capacitor_THT.3dshapes/C_Radial_D5.0mm_H11.0mm_P2.00mm.step",
-  "note": "10 uF 16 V bi-polar, d5 x 11 mm",
-  "checked": "2026-11-06",
+  "step_note": "KiCad standard library 3D model (local, not manufacturer): Capacitor_THT.3dshapes/C_Radial_D6.3mm_H11.0mm_P2.50mm.step laid down",
+  "note": "Ruling C2 (Task 5f; panel underside 10 mm above the board): standing, the 6.3 x 11.2 can hits the panel; no stocked bi-polar 10 uF part is <= 9.5 mm tall (Mouser bi-polar 10 uF in stock: shortest 11 mm; DigiKey UMP none; LCSC 6.3 x 7 only polarized). The part stays and is mounted lying on its side on the same 2.5 mm holes: leads bent 90 deg about 2 mm from the can, can towards +y (footprint C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying), top about 6.3 mm (6.8 max). 50 V >= 2 x the +14 V of the U12 noise output on its J2-Pin_4 side. Same part on tape (reel / cut tape), straight 2.5 mm leads.",
+  "checked": "2026-11-07",
   "step_url": "none",
   "lugs_mm": [],
-  "stock_source": "Mouser search list, exact-MPN row (product page not opened)"
+  "stock_source": "Mouser product page"
  },
  {
   "group": "C",

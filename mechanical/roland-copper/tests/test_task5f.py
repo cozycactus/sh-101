@@ -16,6 +16,10 @@ Checked here:
     leads formed from 1.5 to 2.0 mm on today's CP_Radial_D5.0mm_P2.00mm footprint: footprint and pads unchanged,
     MPN / Description (assembly note) / Datasheet in schematic and PCB, 3D model KiCad's CP_Radial_D4.0mm_P2.00mm
     (4 mm can, 7 mm, 2.0 mm leads, same pin-1 origin, offset 0);
+  * C61 (ruling C2): the bi-polar ECE-A1HN100U (6.3 x 11.2) stays and is mounted lying on its side on the same 2.5 mm
+    holes: footprint sh-101:C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying (KiCad C_Radial_D6.3mm_H7.0mm_P2.50mm pads, body and
+    courtyard on +y), the KiCad 6.3 x 11 model laid down; pads, place and nets unchanged; the lying body clears every
+    other courtyard, the panel openings and standoffs;
   * the replaced-part net gate keeps the Task 5 S6 map;
   * candidates.json / bom.csv / bom.md carry the approved parts with product-page stock of 2026-11-07, and the light
     pipes (PLP2-125) and the 10 mm standoffs as mechanical items.
@@ -58,7 +62,8 @@ REFS = tuple(PART)
 CAPS = {"C63": ("EEA-GA1H2R2", "2.2u 50V", "+5V", 50.0), "C64": ("ESS105M050AB2AA", "1u 50V", "+14V", 50.0)}
 CP_FP = "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 CP_MODEL = "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D4.0mm_P2.00mm.step"
-ALL = REFS + tuple(CAPS)
+C61_FP = "C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying"
+ALL = REFS + tuple(CAPS) + ("C61",)
 MODEL = {L203_SP3T: "L203031MS02Q.step", L203_EG: "L203031MS02Q.step", L102: "L102021MS02Q.step",
          PTV: "PTV09A-4025F-B104.step"}
 
@@ -234,6 +239,10 @@ def test_schematic_changes_only_the_mpn_of_the_five(old_sch):
     for ref in CAPS:                                  # C63 / C64: Description, Datasheet set, MPN added (no other change)
         assert strip_fields(old[ref]) == strip_fields(new[ref]), ref
         o_text, n_text = o_text.replace(old[ref], f"<{ref}>"), n_text.replace(new[ref], f"<{ref}>")
+    blank_fp = lambda t: re.sub(r'(\n\t\t\(property "Footprint" )"[^"]*"', r'\1""', t)  # noqa: E731
+    for ref in ("C61",):                              # C61 (C2): also the Footprint field
+        assert blank_fp(strip_fields(old[ref])) == blank_fp(strip_fields(new[ref])), ref
+        o_text, n_text = o_text.replace(old[ref], f"<{ref}>"), n_text.replace(new[ref], f"<{ref}>")
     assert o_text == n_text
 
 
@@ -241,6 +250,88 @@ def strip_fields(block):
     """A symbol / footprint block without its MPN property and with Description / Datasheet values blanked."""
     block = re.sub(r'\n(\t+)\(property "MPN" "[^"]*"\n(?:\1\t[^\n]*\n)*?\1\)', "", block)
     return re.sub(r'(\n\t\t\(property "(?:Description|Datasheet)" )"[^"]*"', r'\1""', block)
+
+
+KICAD_FP = pathlib.Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Capacitor_THT.pretty")
+PANELS = REPO / "panels"
+_PADLINE = re.compile(r'\(pad "([^"]*)" thru_hole (\w+)\n\t+\(at (-?[\d.]+) (-?[\d.]+)(?: -?[\d.]+)?\)\n\t+'
+                      r'\(size ([\d.]+) ([\d.]+)\)\n\t+\(drill ([\d.]+)\)')
+
+
+def pad_list(text):
+    return sorted(m.groups() for m in _PADLINE.finditer(text))
+
+
+def fp_at(block):
+    m = re.search(r"\n\t\t\(at (-?[\d.]+) (-?[\d.]+)(?: (-?[\d.]+))?\)", block)
+    return float(m.group(1)), float(m.group(2)), float(m.group(3) or 0)
+
+
+def crtyd_bbox(block):
+    """Board-frame bounding box of a footprint's F.CrtYd shapes (rect / line / circle / poly), or None."""
+    x0, y0, rot = fp_at(block)
+    a = math.radians(rot)
+    pts = []
+    for m in re.finditer(r"\n\t\t\(fp_(rect|line|circle|poly)\n(.*?)\n\t\t\)", block, re.S):
+        if '(layer "F.CrtYd")' not in m.group(2):
+            continue
+        xy = [(float(u), float(v)) for u, v in re.findall(r"\((?:start|end|center|xy) (-?[\d.]+) (-?[\d.]+)\)", m.group(2))]
+        if m.group(1) == "circle":
+            (cx, cy), (ex, ey) = xy[:2]
+            r = math.dist((cx, cy), (ex, ey))
+            xy = [(cx - r, cy - r), (cx + r, cy + r), (cx - r, cy + r), (cx + r, cy - r)]
+        elif m.group(1) == "rect":
+            (ax, ay), (bx, by) = xy[:2]
+            xy = [(ax, ay), (bx, by), (ax, by), (bx, ay)]
+        pts += [(x0 + x * math.cos(a) + y * math.sin(a), y0 - x * math.sin(a) + y * math.cos(a)) for x, y in xy]
+    if not pts:
+        return None
+    return min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts)
+
+
+def test_c61_lying_library_footprint():
+    text = (LIBFP / f"{C61_FP}.kicad_mod").read_text()
+    assert text == mf.FOOTPRINTS[C61_FP]()
+    if (KICAD_FP / "C_Radial_D6.3mm_H7.0mm_P2.50mm.kicad_mod").exists():   # the same holes as KiCad's standing part
+        assert pad_list(text) == pad_list((KICAD_FP / "C_Radial_D6.3mm_H7.0mm_P2.50mm.kicad_mod").read_text())
+    body = re.search(r'\(fp_rect\n\t\t\(start (-?[\d.]+) (-?[\d.]+)\)\n\t\t\(end (-?[\d.]+) (-?[\d.]+)\)'
+                     r'(?:\n\t\t[^\n]*)*?\n\t\t\(layer "F.Fab"\)', text)
+    x0, y0, x1, y1 = (float(v) for v in body.groups())
+    assert (x1 - x0, y1 - y0) == (pytest.approx(6.3), pytest.approx(11.2)) and y0 >= 1.5    # D x L, beside the holes
+    assert (x0 + x1) / 2 == pytest.approx(1.25)
+    assert models(text) == [("${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Radial_D6.3mm_H11.0mm_P2.50mm.step",
+                             "0 -2 3.15", "1 1 1", "-90 0 0")]
+    assert "LYING" in text and "ECE-A1HN100U" in text
+
+
+def test_c61_lies_on_its_old_holes_and_clears_its_neighbours(board, old_board):
+    syms = sym_blocks((PROJ / SCH).read_text())
+    s, f = syms["C61"], blocks_by_ref(board, {"C61"})["C61"]
+    o = blocks_by_ref(old_board, {"C61"})["C61"]
+    assert prop(s, "Footprint") == f"sh-101:{C61_FP}" and f.startswith(f'\n\t(footprint "sh-101:{C61_FP}"')
+    assert prop(s, "MPN") == prop(f, "MPN") == "ECE-A1HN100U" and prop(s, "Value") == "10u 16V BP"
+    assert "lying" in prop(s, "Description") and prop(s, "Description") == prop(f, "Description")
+    assert fp_at(f) == fp_at(o)                                         # same place and rotation
+    assert pad_list(f) == pad_list(o)                                  # same holes, pads
+    nets = lambda b: sorted(re.findall(r'\(pad "([^"]+)"[^\n]*\n(?:\t\t\t[^\n]*\n)*?\t\t\t\(net "([^"]*)"\)', b))  # noqa: E731
+    assert nets(f) == nets(o)
+    mine = crtyd_bbox(f)
+    others = {}
+    for m in re.finditer(r'\n\t\(footprint "[^"]+"\n.*?\n\t\)', board, re.S):
+        r = re.search(r'\(property "Reference" "([^"]*)"', m.group(0)).group(1)
+        if r != "C61":
+            others[r] = crtyd_bbox(m.group(0))
+    for r, bb in others.items():
+        if bb:
+            assert bb[2] <= mine[0] or bb[0] >= mine[2] or bb[3] <= mine[1] or bb[1] >= mine[3], r
+    for so in json.loads((PANELS / "standoffs.json").read_text()):            # standoff heads (washer 7 mm)
+        dx = max(mine[0] - so["x"], 0, so["x"] - mine[2])
+        dy = max(mine[1] - so["y"], 0, so["y"] - mine[3])
+        assert math.hypot(dx, dy) > 3.5, so["id"]
+    for c in json.loads((PANELS / "stack.json").read_text())["controls"]:       # nothing under a panel opening
+        mx, my = c["mid"]
+        half = (3.0, 18.0) if c["kind"] in ("slider", "slide_switch") else (7.0, 7.0)
+        assert mine[2] <= mx - half[0] or mine[0] >= mx + half[0] or mine[3] <= my - half[1] or mine[1] >= my + half[1], c["ref"]
 
 
 def test_c63_c64_low_profile_parts_on_the_same_footprint(board, old_board):
@@ -304,7 +395,8 @@ BOM_WANT = {   # group -> (main MPN, distributor), (alt MPN, distributor)
     "SO": (("970100321", "DigiKey"), ("970100321", "Mouser")),
 }
 C_WANT = {"C63": (("EEA-GA1H2R2", "Mouser"), ("EEA-GA1H2R2", "DigiKey")),
-          "C64": (("ESS105M050AB2AA", "Mouser"), ("ESS105M050AB2AA", "DigiKey"))}
+          "C64": (("ESS105M050AB2AA", "Mouser"), ("ESS105M050AB2AA", "DigiKey")),
+          "C61": (("ECE-A1HN100U", "Mouser"), ("ECE-A1HN100UB", "Mouser"))}
 
 
 def test_bom_carries_the_5f_parts():
@@ -329,7 +421,10 @@ def test_bom_carries_the_5f_parts():
         assert [(c["mpn"], c["distributor"], c["rank"]) for c in rows] == [(mpn, dist, "main"), (amp, adist, "alt")]
         for c in rows:
             assert c["checked"] == "2026-11-07" and int(c["stock"]) > 0 and "product page" in c["stock_source"]
-            assert "formed" in c["note"] and c["pins_mm"] == [[0, 0], [2.0, 0]], c["mpn"]
+            if ref == "C61":
+                assert "lying" in c["note"] and c["pins_mm"] == [[0, 0], [2.5, 0]], c["mpn"]
+            else:
+                assert "formed" in c["note"] and c["pins_mm"] == [[0, 0], [2.0, 0]], c["mpn"]
     md = (ROOT / "bom.md").read_text()
     assert "EEA-GA1H2R2" in md and "ESS105M050AB2AA" in md and "ECA-1HM2R2" not in md
     for c in cands:

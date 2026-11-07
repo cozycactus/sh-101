@@ -350,7 +350,7 @@ needs_base = pytest.mark.skipif(base(PCB) is None, reason=f"needs git and commit
 # replaced after Task 5d: S2/S3 by Task 9c fix round 2 (R55, tools/apply_s23.py) and Task 5e (KC34 per G510460);
 # RV9, S6, S7, SW4, SW5 by Task 5e (3D model entries only; the RV10-RV25 blocks are compared as a whole anyway);
 # Task 5f: those five again plus C63 / C64 (model, descr and fields; tests/test_task5f.py)
-LATER_BLOCKS = ("S2", "S3", "RV9", "S6", "S7", "SW4", "SW5", "C63", "C64")
+LATER_BLOCKS = ("S2", "S3", "RV9", "S6", "S7", "SW4", "SW5", "C63", "C64", "C61")
 
 
 @needs_base
@@ -380,7 +380,7 @@ def test_pads_keep_their_nets(pcb_blocks):
 
 # fields changed after Task 5d by Task 5f: MPN of RV9, S6, S7, SW4, SW5; MPN, Description and Datasheet of C63, C64
 # (tests/test_task5f.py)
-LATER_SYMBOLS = ("RV9", "S6", "S7", "SW4", "SW5", "C63", "C64")
+LATER_SYMBOLS = ("RV9", "S6", "S7", "SW4", "SW5", "C63", "C64", "C61")    # + C61 lying (C2)
 
 
 @needs_base

@@ -55,6 +55,11 @@ FIELDS["C63"] = dict(Value="2.2u 50V", Description=f"Polarized capacitor; EEA-GA
                      Datasheet="https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1041.pdf")
 FIELDS["C64"] = dict(Value="1u 50V", Description=f"Polarized capacitor; ESS105M050AB2AA {_FORMED}",
                      MPN="ESS105M050AB2AA", Datasheet="https://yageogroup.com/content/datasheet/asset/file/KEM_A4057_ESS")
+# Task 5f, ruling C2: no stocked bi-polar 10 uF <= 9.5 mm tall; the 6.3 x 11.2 part lies on its side on the same holes
+FIELDS["C61"] = dict(Value="10u 16V BP", Description="Unpolarized capacitor; ECE-A1HN100U bi-polar 10 uF 50 V, 6.3 x 11.2 "
+                     "mm, mounted lying on its side (leads bent 90 deg, can towards +y) under the 10 mm panel (Task 5f)",
+                     MPN="ECE-A1HN100U",
+                     Datasheet="https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1053.pdf")
 
 # vendor fields that named the replaced parts (Alpha SR1712F on S2/S3, SnapEDA E-Switch EG2301B on S7,
 # C&K OS102011 on S6)
