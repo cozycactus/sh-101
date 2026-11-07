@@ -125,14 +125,16 @@ def courtyard(outline, pads, round_body=None):
     return rect(x0, y0, x1, y1, "F.CrtYd", CRT_W), (x0, y0, x1, y1)
 
 
-def model_block(path):
+def model_block(path, offset=(0, 0, 0), rotate=(0, 0, 0)):
     if not path:
         return ""
-    return (f"\t(model {q(path)}\n\t\t(offset\n\t\t\t(xyz 0 0 0)\n\t\t)\n\t\t(scale\n\t\t\t(xyz 1 1 1)\n\t\t)\n"
-            f"\t\t(rotate\n\t\t\t(xyz 0 0 0)\n\t\t)\n\t)\n")
+    o, r = " ".join(n(v) for v in offset), " ".join(n(v) for v in rotate)
+    return (f"\t(model {q(path)}\n\t\t(offset\n\t\t\t(xyz {o})\n\t\t)\n\t\t(scale\n\t\t\t(xyz 1 1 1)\n\t\t)\n"
+            f"\t\t(rotate\n\t\t\t(xyz {r})\n\t\t)\n\t)\n")
 
 
-def footprint(name, descr, tags, pads, body, fab_extra="", silk_extra="", model=None, round_body=None):
+def footprint(name, descr, tags, pads, body, fab_extra="", silk_extra="", model=None, round_body=None,
+              model_offset=(0, 0, 0), model_rotate=(0, 0, 0)):
     crt, (cx0, cy0, cx1, cy1) = courtyard(body, pads, round_body)
     if round_body is not None:
         cx, cy, r = round_body
@@ -156,7 +158,7 @@ def footprint(name, descr, tags, pads, body, fab_extra="", silk_extra="", model=
     s += silk + silk_extra + crt + fab + fab_extra
     s += text("user", "${REFERENCE}", mx, (by0 + by1) / 2, "F.Fab")
     s += "".join(p.text() for p in pads)
-    s += "\t(embedded_fonts no)\n" + model_block(model) + ")\n"
+    s += "\t(embedded_fonts no)\n" + model_block(model, model_offset, model_rotate) + ")\n"
     return s
 
 
@@ -205,6 +207,70 @@ def ptl20():
              "LED pins L, E, B are unnumbered pads (LED unused, no net, ruling R13). No KiCad stock 3D model.")
     return footprint("Potentiometer_Bourns_PTL20_Single_Slide_LED", descr,
                      "Bourns PTL20 slide potentiometer LED 20mm", pads, body, fab, mark)
+
+
+def travel_fab(cx, cy, travel):
+    """F.Fab lever travel line, a circle at its start and a tick at mid-travel (the panel slot centre)."""
+    h = travel / 2
+    return (line(cx - h, cy, cx + h, cy, "F.Fab", FAB_W) + circle(cx - h, cy, 0.5, "F.Fab", FAB_W)
+            + line(cx, cy - 1.0, cx, cy + 1.0, "F.Fab", FAB_W))
+
+
+LIB3D = "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/"
+
+
+def pta3043():
+    """Bourns PTA3043, datasheet pta.pdf (REV. 08/25) p.2 (Task 5d)."""
+    E, C, D, ROWS, A, W, TRAVEL = 43.5, 32.8, 35.2, 8.5, 45.0, 9.0, 30.0
+    cy = 3.5 / 2                      # body centreline: between pin 1 and pin 2
+    cx = E / 2                        # body / lever mid-travel: midway pin column .. pin 3
+    pads = [Pad("1", 0, 0, 2.0, 1.2, "rect"), Pad("2", 0, 3.5, 2.0, 1.2), Pad("3", E, 0, 2.0, 1.2)]
+    for x in (cx - C / 2, cx + C / 2):
+        pads.append(Pad("", x, cy - ROWS / 2, 2.7, 1.7, mech=True, lead=(1.5, 0.5)))
+    for x in (cx - D / 2, cx + D / 2):
+        pads.append(Pad("", x, cy + ROWS / 2, 2.7, 1.7, mech=True, lead=(1.5, 0.5)))
+    body = box(cx - A / 2, cy - W / 2, cx + A / 2, cy + W / 2)
+    mark = line(-1.6, -1.6, -0.6, -1.6, "F.SilkS", SILK_W) + line(-1.6, -1.6, -1.6, -0.6, "F.SilkS", SILK_W)
+    descr = ("Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, "
+             "15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang "
+             "Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / "
+             "D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 "
+             "centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min "
+             "(pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the "
+             "manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. "
+             "KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 "
+             "rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). "
+             "Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer "
+             "STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). "
+             "https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+    return footprint("Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5", descr,
+                     "Bourns PTA3043 slide potentiometer 30mm", pads, body, travel_fab(cx, cy, TRAVEL), mark,
+                     LIB3D + "PTA3043-2010CIB104.STEP", model_offset=(cx, -cy, 0), model_rotate=(-90, 0, 0))
+
+
+def ptl30():
+    """Bourns PTL30 (with LED), datasheet PTL.pdf (REV. 10/19) p.2 '30 mm Length of Travel' (Task 5d)."""
+    P, SPAN, A, W, TRAVEL = 2.5, 40.0, 45.0, 9.0, 30.0
+    cy = P / 2                        # dashed centreline between pin 1 and L
+    cx = SPAN / 2                     # pins centred along the 45 mm body; centre mark at mid-travel
+    pads = [Pad("2", 0, -P, 2.0, 1.2), Pad("1", 0, 0, 2.0, 1.2, "rect"),
+            Pad("", 0, P, 2.0, 1.2), Pad("", 0, 2 * P, 2.0, 1.2),          # L, E (LED, unused)
+            Pad("3", SPAN, 0, 2.0, 1.2), Pad("", SPAN, 2 * P, 2.0, 1.2)]    # 3, B (LED, unused)
+    body = box(cx - A / 2, cy - W / 2, cx + A / 2, cy + W / 2)
+    mark = line(-1.6, -0.6, -1.6, 0.6, "F.SilkS", SILK_W)
+    descr = ("Bourns PTL30 slide potentiometer with LED, 30 mm travel (PTL30-15O0-105A2, 15 mm lever). Bourns PTL "
+             "datasheet PTL.pdf REV. 10/19 p.2 '30 mm Length of Travel', 'Mounting Hole Detail': column 2,1,L,E at "
+             "2.5 (7.5 span), pin 3 and B at 40.0 in line with 1 and E, holes 1.1 +0.2/-0 (drilled 1.2) 6 plcs, no "
+             "mounting tabs; body 45.0 x 9.0 (top view) with its centreline between pins 1 and L (hole detail), "
+             "pins centred along the body and the 30.0 travel centred on the body centre mark (side view). Layout "
+             "read as the component-side view: in the manufacturer STEP (lib file PTL30-15O0-105A2.STEP, internally "
+             "PTL30-15A1-102B1, same 15 mm-lever mechanics) the 2-pin end lines up with the 2nd and 4th pins of "
+             "the 4-pin column (3 with 1, B with E). LED pins L, E, B are unnumbered pads (LED unused, no net, "
+             "ruling R13). Mid-travel = (20, 1.25), F.Fab tick; F.Fab line = 30 mm lever travel. "
+             "https://www.bourns.com/docs/Product-Datasheets/PTL.pdf")
+    return footprint("Potentiometer_Bourns_PTL30_Single_Slide_LED", descr,
+                     "Bourns PTL30 slide potentiometer LED 30mm", pads, body, travel_fab(cx, cy, TRAVEL), mark,
+                     LIB3D + "PTL30-15O0-105A2.STEP", model_offset=(cx, -cy, 0), model_rotate=(-90, 0, 0))
 
 
 def ptv09a4():
@@ -345,6 +411,8 @@ def l102():
 FOOTPRINTS = {
     "Potentiometer_Bourns_PTA2043_Single_Slide_E33.5": pta2043,
     "Potentiometer_Bourns_PTL20_Single_Slide_LED": ptl20,
+    "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5": pta3043,
+    "Potentiometer_Bourns_PTL30_Single_Slide_LED": ptl30,
     "Potentiometer_Bourns_PTV09A-4_Single_RearMount": ptv09a4,
     "SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap": kc34,
     "SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T": l203_as_sp3t,

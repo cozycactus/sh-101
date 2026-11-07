@@ -4,8 +4,9 @@ usage: bom_fields.py <control.kicad_sch> <control.kicad_pcb>
 
 Text level, stdlib only; edits both files IN PLACE (run it on candidate/, never on sh101-control/).
 For every ref in FIELDS, in the schematic symbol and in the PCB footprint alike:
-  - Value = the function value (pots as today, e.g. 100kB; RV22/23/25 are the approved 1M LINEAR part,
-    so 1MB; switches by contact function);
+  - Value = the function value (pots as on the service-manual sheet: 100kA / 100kB / 1MA; RV22/23/25 were
+    1MB while the 20 mm 1M LINEAR PTL20 was fitted, back to 1MA with the 30 mm PTL30 audio part (Task 5d);
+    switches by contact function);
   - Description = a generic description (no "mounting pin");
   - Datasheet = the approved part's datasheet (candidates.json);
   - MPN = the approved part number (task-5-decisions.md), added after Description;
@@ -25,16 +26,16 @@ DS_PTL = "https://www.bourns.com/docs/Product-Datasheets/PTL.pdf"
 DS_PTV = "https://www.bourns.com/docs/product-datasheets/PTV09.pdf"
 DS_KC = "https://www.e-switch.com/wp-content/uploads/2022/06/KC.pdf"
 DS_CK_L = "https://datasheet.lcsc.com/datasheet/pdf/adaca51e1938492bb666534a0c6bd29d.pdf?productCode=C2817536"
-SLIDE_POT = "Slide potentiometer, 20 mm travel"
+SLIDE_POT = "Slide potentiometer, 30 mm travel"      # Task 5d (spec Amendment 2): 30 mm travel, 15 mm lever
 
 FIELDS = {"RV9": dict(Value="100kB", Description="Potentiometer, rotary", MPN="PTV09A-4020F-B104", Datasheet=DS_PTV)}
 for _r in (10, 11, 20):
-    FIELDS[f"RV{_r}"] = dict(Value="100kA", Description=SLIDE_POT, MPN="PTA2043-2010CIA104", Datasheet=DS_PTA)
+    FIELDS[f"RV{_r}"] = dict(Value="100kA", Description=SLIDE_POT, MPN="PTA3043-2015DPA104", Datasheet=DS_PTA)
 for _r in (12, 13, 14, 15, 16, 17, 18, 19, 21, 24):
-    FIELDS[f"RV{_r}"] = dict(Value="100kB", Description=SLIDE_POT, MPN="PTA2043-2010CIB104", Datasheet=DS_PTA)
+    FIELDS[f"RV{_r}"] = dict(Value="100kB", Description=SLIDE_POT, MPN="PTA3043-2015DPB104", Datasheet=DS_PTA)
 for _r in (22, 23, 25):
-    FIELDS[f"RV{_r}"] = dict(Value="1MB", Description=SLIDE_POT + " (built-in LED not used)",
-                             MPN="PTL20-10O0-105B2", Datasheet=DS_PTL)
+    FIELDS[f"RV{_r}"] = dict(Value="1MA", Description=SLIDE_POT + " (built-in LED not used)",
+                             MPN="PTL30-15O0-105A2", Datasheet=DS_PTL)
 for _r in ("S2", "S3"):
     FIELDS[_r] = dict(Value="2P4T", Description="Rotary switch, 2 poles x 4 positions used (3P4T part, pole B unused)",
                       MPN="KC34A30.001NPS", Datasheet=DS_KC)

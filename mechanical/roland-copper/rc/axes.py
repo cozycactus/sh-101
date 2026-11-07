@@ -73,6 +73,25 @@ def axis_for(ref, curated, targets):
     raise ValueError(f"{ref}: no actuator axis rule")
 
 
+def slider_axis(ref, curated):
+    """Lever axis of an original 30 mm slide pot (Task 5d, ruling R48): holes-curated "bodies" (written by
+    tools/slider_bodies.py): the line through the 2 lug holes, mid-point = original body centre on it."""
+    b = curated["bodies"]["parts"][ref]
+    lugs = [tuple(p) for p in curated["lugs"][ref]]
+    return {"kind": "lever", "centre": tuple(b["centre"]), "direction": b["direction_deg"], "lugs": lugs,
+            "source": "holes-curated bodies: lug line, body centre from the drawn outline (Task 5d)"}
+
+
+def axis_line_err(centre, direction_deg, placed_centre, placed_dir, half_travel=15.0):
+    """Largest distance between the original axis (centre, direction_deg) and the placed lever line
+    (placed_centre, unit placed_dir) at the two travel ends +-half_travel from the placed mid-point."""
+    u = np.array([math.cos(math.radians(direction_deg)), math.sin(math.radians(direction_deg))])
+    n = np.array([-u[1], u[0]])
+    pc = np.asarray(placed_centre, float)
+    pd = np.asarray(placed_dir, float) / np.linalg.norm(placed_dir)
+    return max(abs(float(np.dot(pc + s * pd - np.asarray(centre, float), n))) for s in (-half_travel, half_travel))
+
+
 def _match(placed, target):
     d = np.linalg.norm(placed[:, None, :] - target[None, :, :], axis=2)
     r, c = linear_sum_assignment(d)

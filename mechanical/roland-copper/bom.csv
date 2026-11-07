@@ -1,10 +1,10 @@
 group,refs,rank,mpn,maker,distributor,url,stock,checked,lifecycle,max_dev_mm,step_url
-RV10-25,RV10 RV11 RV20,main,PTA2043-2010CIA104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTA2043-2010CIA104/3781170,1069,2026-11-06,Active (DigiKey part status),2.721,none
-RV10-25,RV12 RV13 RV14 RV15 RV16 RV17 RV18 RV19 RV21 RV24,main,PTA2043-2010CIB104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTA2043-2010CIB104/3781172,2147,2026-11-06,Active (DigiKey part status),2.772,none
-RV10-25,RV10 RV11 RV20,alt,RA2043F-20-10EB1-A100K,Alpha (Taiwan),Mouser,https://www.mouser.com/c/?q=RA2043F-20-10EB1-A100K,295,2026-11-06,no EOL/NRND flag (Mouser listing),6.805,none
-RV10-25,RV12 RV13 RV14 RV15 RV16 RV17 RV18 RV19 RV21 RV24,alt,RA2043F-20-10EB1-B100K,Alpha (Taiwan),Mouser,https://www.mouser.com/c/?q=RA2043F-20-10EB1-B100K,1046,2026-11-06,no EOL/NRND flag (Mouser listing),6.907,none
-RV10-25,RV22 RV23 RV25,main,PTL20-10O0-105B2,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTL20-10O0-105B2/4699460,310,2026-11-06,Active (DigiKey part status),3.505,none
-RV10-25,RV22 RV23 RV25,alt,PTL30-15O0-105A2,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTL30-15O0-105A2/7314942,1118,2026-11-06,Active (DigiKey part status),3.399,none
+RV10-25,RV10 RV11 RV20,main,PTA3043-2015DPA104,Bourns,Mouser,https://www.mouser.com/ProductDetail/652-PTA30432015A104,568,2026-11-07,no EOL/NRND flag (Mouser product page),6.086,none
+RV10-25,RV12 RV13 RV14 RV15 RV16 RV17 RV18 RV19 RV21 RV24,main,PTA3043-2015DPB104,Bourns,Mouser,https://www.mouser.com/ProductDetail/652-PTA30432015B104,679,2026-11-07,no EOL/NRND flag (Mouser product page),6.083,none
+RV10-25,RV10 RV11 RV20,alt,PTA3043-2015DPA104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTA3043-2015DPA104/6153411,466,2026-11-07,Active (DigiKey part status),6.086,none
+RV10-25,RV12 RV13 RV14 RV15 RV16 RV17 RV18 RV19 RV21 RV24,alt,PTA3043-2015DPB104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTA3043-2015DPB104/6153413,2132,2026-11-07,Active (DigiKey part status),6.083,none
+RV10-25,RV22 RV23 RV25,main,PTL30-15O0-105A2,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTL30-15O0-105A2/7314942,1118,2026-11-07,Active (DigiKey part status),3.399,none
+RV10-25,RV22 RV23 RV25,alt,PTL30-15O0-105A2,Bourns,Mouser,https://www.mouser.com/ProductDetail/652-PTL30-15O0-105A2,165,2026-11-07,no EOL/NRND flag (Mouser product page),3.399,none
 RV9,RV9,main,PTV09A-4020F-B104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTV09A-4020F-B104/3781124,674,2026-11-06,Active (DigiKey part status),8.114,none
 RV9,RV9,alt,PTV09A-4025F-B104,Bourns,DigiKey,https://www.digikey.com/en/products/detail/bourns-inc/PTV09A-4025F-B104/3820577,1700,2026-11-06,Active (DigiKey part status),8.114,none
 S2/S3,S2 S3,main,KC34A30.001NPS,E-Switch,DigiKey,https://www.digikey.com/en/products/detail/e-switch/KC34A30-001NPS/101800,801,2026-11-06,Active (DigiKey part status),2.584,none

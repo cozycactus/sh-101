@@ -1201,5 +1201,435 @@
     210.352
    ]
   }
- ]
+ ],
+ "bodies": {
+  "method": "Task 5d (R48). Axis = line through the 2 original lug holes (lugs). Body outline = the drawn rectangle (rc.bodies.fit_rect), moved back by silk_shift_mm (drawing silk vs drill offset: medians of resistor zigzags / jumper dashes drawn between their 2 holes, silk_features). Mid-point = lug midpoint + along_mm along the axis towards pin 3 (along_mm = mean over the 16 parts of the shifted outline centre along the axis). Tool: tools/slider_bodies.py.",
+  "silk_shift_mm": [
+   0.298,
+   0.559
+  ],
+  "silk_features": [
+   {
+    "what": "R170",
+    "axis": "y",
+    "shift": 0.495
+   },
+   {
+    "what": "R174",
+    "axis": "x",
+    "shift": 0.298
+   },
+   {
+    "what": "R175",
+    "axis": "y",
+    "shift": 0.577
+   },
+   {
+    "what": "R177",
+    "axis": "y",
+    "shift": 0.628
+   },
+   {
+    "what": "R180",
+    "axis": "x",
+    "shift": 0.361
+   },
+   {
+    "what": "R181",
+    "axis": "y",
+    "shift": 0.28
+   },
+   {
+    "what": "R182",
+    "axis": "y",
+    "shift": 0.308
+   },
+   {
+    "what": "R195",
+    "axis": "y",
+    "shift": 0.729
+   },
+   {
+    "what": "R198",
+    "axis": "y",
+    "shift": 0.489
+   },
+   {
+    "what": "J0",
+    "axis": "y",
+    "shift": 0.561
+   },
+   {
+    "what": "J4",
+    "axis": "y",
+    "shift": 0.557
+   },
+   {
+    "what": "J10",
+    "axis": "y",
+    "shift": 0.67
+   },
+   {
+    "what": "J13",
+    "axis": "x",
+    "shift": 0.177
+   }
+  ],
+  "along_mm": 1.063,
+  "along_std_mm": 0.124,
+  "parts": {
+   "RV10": {
+    "centre": [
+     95.845,
+     185.08
+    ],
+    "direction_deg": -89.871,
+    "lug_mid": [
+     95.843,
+     186.144
+    ],
+    "rect_centre": [
+     96.202,
+     185.604
+    ],
+    "rect_size": [
+     38.192,
+     6.641
+    ],
+    "rect_angle_deg": -0.311,
+    "rect_along": 1.099,
+    "rect_lateral": 0.059
+   },
+   "RV11": {
+    "centre": [
+     154.292,
+     185.386
+    ],
+    "direction_deg": -89.964,
+    "lug_mid": [
+     154.291,
+     186.45
+    ],
+    "rect_centre": [
+     154.127,
+     185.715
+    ],
+    "rect_size": [
+     38.214,
+     6.54
+    ],
+    "rect_angle_deg": -0.138,
+    "rect_along": 1.293,
+    "rect_lateral": -0.463
+   },
+   "RV12": {
+    "centre": [
+     209.784,
+     185.431
+    ],
+    "direction_deg": -90.137,
+    "lug_mid": [
+     209.787,
+     186.494
+    ],
+    "rect_centre": [
+     210.204,
+     185.814
+    ],
+    "rect_size": [
+     38.19,
+     6.664
+    ],
+    "rect_angle_deg": -0.05,
+    "rect_along": 1.239,
+    "rect_lateral": 0.122
+   },
+   "RV13": {
+    "centre": [
+     256.185,
+     185.308
+    ],
+    "direction_deg": -89.752,
+    "lug_mid": [
+     256.18,
+     186.371
+    ],
+    "rect_centre": [
+     256.6,
+     185.838
+    ],
+    "rect_size": [
+     37.848,
+     6.88
+    ],
+    "rect_angle_deg": -0.248,
+    "rect_along": 1.093,
+    "rect_lateral": 0.117
+   },
+   "RV14": {
+    "centre": [
+     271.298,
+     185.42
+    ],
+    "direction_deg": -90.003,
+    "lug_mid": [
+     271.298,
+     186.483
+    ],
+    "rect_centre": [
+     271.473,
+     185.893
+    ],
+    "rect_size": [
+     37.806,
+     6.5
+    ],
+    "rect_angle_deg": -0.134,
+    "rect_along": 1.149,
+    "rect_lateral": -0.123
+   },
+   "RV15": {
+    "centre": [
+     286.243,
+     185.308
+    ],
+    "direction_deg": -90.046,
+    "lug_mid": [
+     286.244,
+     186.371
+    ],
+    "rect_centre": [
+     286.421,
+     185.932
+    ],
+    "rect_size": [
+     37.861,
+     6.194
+    ],
+    "rect_angle_deg": -0.098,
+    "rect_along": 0.999,
+    "rect_lateral": -0.12
+   },
+   "RV16": {
+    "centre": [
+     330.665,
+     185.567
+    ],
+    "direction_deg": -90.435,
+    "lug_mid": [
+     330.673,
+     186.63
+    ],
+    "rect_centre": [
+     331.052,
+     186.213
+    ],
+    "rect_size": [
+     38.262,
+     6.927
+    ],
+    "rect_angle_deg": -0.04,
+    "rect_along": 0.976,
+    "rect_lateral": 0.089
+   },
+   "RV17": {
+    "centre": [
+     356.106,
+     185.658
+    ],
+    "direction_deg": -90.305,
+    "lug_mid": [
+     356.111,
+     186.721
+    ],
+    "rect_centre": [
+     356.519,
+     186.18
+    ],
+    "rect_size": [
+     38.167,
+     6.972
+    ],
+    "rect_angle_deg": -0.114,
+    "rect_along": 1.099,
+    "rect_lateral": 0.116
+   },
+   "RV18": {
+    "centre": [
+     371.196,
+     185.624
+    ],
+    "direction_deg": -90.211,
+    "lug_mid": [
+     371.2,
+     186.687
+    ],
+    "rect_centre": [
+     371.456,
+     186.199
+    ],
+    "rect_size": [
+     38.147,
+     6.813
+    ],
+    "rect_angle_deg": -0.202,
+    "rect_along": 1.047,
+    "rect_lateral": -0.038
+   },
+   "RV19": {
+    "centre": [
+     392.641,
+     185.516
+    ],
+    "direction_deg": -89.903,
+    "lug_mid": [
+     392.639,
+     186.579
+    ],
+    "rect_centre": [
+     393.002,
+     186.26
+    ],
+    "rect_size": [
+     38.193,
+     7.089
+    ],
+    "rect_angle_deg": -0.356,
+    "rect_along": 0.879,
+    "rect_lateral": 0.063
+   },
+   "RV20": {
+    "centre": [
+     407.687,
+     185.594
+    ],
+    "direction_deg": -90.183,
+    "lug_mid": [
+     407.69,
+     186.657
+    ],
+    "rect_centre": [
+     408.041,
+     186.308
+    ],
+    "rect_size": [
+     38.3,
+     7.081
+    ],
+    "rect_angle_deg": -0.325,
+    "rect_along": 0.909,
+    "rect_lateral": 0.056
+   },
+   "RV21": {
+    "centre": [
+     422.694,
+     185.597
+    ],
+    "direction_deg": -89.944,
+    "lug_mid": [
+     422.693,
+     186.661
+    ],
+    "rect_centre": [
+     422.825,
+     186.256
+    ],
+    "rect_size": [
+     38.095,
+     6.466
+    ],
+    "rect_angle_deg": -0.292,
+    "rect_along": 0.963,
+    "rect_lateral": -0.167
+   },
+   "RV22": {
+    "centre": [
+     497.122,
+     185.732
+    ],
+    "direction_deg": -90.03,
+    "lug_mid": [
+     497.123,
+     186.796
+    ],
+    "rect_centre": [
+     497.599,
+     186.116
+    ],
+    "rect_size": [
+     37.934,
+     7.103
+    ],
+    "rect_angle_deg": -0.329,
+    "rect_along": 1.238,
+    "rect_lateral": 0.179
+   },
+   "RV23": {
+    "centre": [
+     512.184,
+     185.631
+    ],
+    "direction_deg": -89.98,
+    "lug_mid": [
+     512.184,
+     186.694
+    ],
+    "rect_centre": [
+     512.672,
+     186.365
+    ],
+    "rect_size": [
+     37.655,
+     7.231
+    ],
+    "rect_angle_deg": -0.513,
+    "rect_along": 0.888,
+    "rect_lateral": 0.19
+   },
+   "RV24": {
+    "centre": [
+     527.294,
+     185.562
+    ],
+    "direction_deg": -90.232,
+    "lug_mid": [
+     527.299,
+     186.625
+    ],
+    "rect_centre": [
+     527.658,
+     186.04
+    ],
+    "rect_size": [
+     38.137,
+     6.819
+    ],
+    "rect_angle_deg": -0.083,
+    "rect_along": 1.144,
+    "rect_lateral": 0.067
+   },
+   "RV25": {
+    "centre": [
+     542.214,
+     185.54
+    ],
+    "direction_deg": -90.01,
+    "lug_mid": [
+     542.214,
+     186.603
+    ],
+    "rect_centre": [
+     542.545,
+     186.166
+    ],
+    "rect_size": [
+     38.285,
+     7.276
+    ],
+    "rect_angle_deg": -0.111,
+    "rect_along": 0.996,
+    "rect_lateral": 0.033
+   }
+  }
+ }
 }

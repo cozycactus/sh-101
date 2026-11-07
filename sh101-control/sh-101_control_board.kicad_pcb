@@ -15224,16 +15224,16 @@
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 		(layer "F.Cu")
 		(uuid "b5a812af-0911-4d13-adc3-667a073f37cb")
-		(at 94.092999 202.8935 90)
-		(descr "Bourns PTA2043 single-gang slide potentiometer, 20 mm travel (PTA2043-2010CIA104 / -CIB104). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=33.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=22.8 / D=25.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=35 x 9.0; holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Courtyard = body + tabs + 0.25. KiCad's stock Potentiometer_Bourns_PTA2043_Single_Slide uses E=33.0 and 8.4 rows; the datasheet values are used (ruling R14). The 3D model is KiCad's stock PTA2043 model (built for E=33.0: its pin 3 is 0.5 mm short). Mount lugs are unnumbered (no net, ruling R13). Fab line = 20 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
-		(tags "Bourns PTA2043 slide potentiometer 20mm")
+		(at 94.095 206.83 90)
+		(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+		(tags "Bourns PTA3043 slide potentiometer 30mm")
 		(property "Reference" "RV10"
-			(at 16.75 -4 90)
+			(at 21.75 -4 90)
 			(layer "F.SilkS")
-			(uuid "f8b572f1-6790-48fc-bfce-9f2b5139dc8c")
+			(uuid "582c7c5d-f946-4ff7-8e8a-31105c4cfab1")
 			(effects
 				(font
 					(size 1 1)
@@ -15242,9 +15242,9 @@
 			)
 		)
 		(property "Value" "100kA"
-			(at 16.75 7.5 90)
+			(at 21.75 7.5 90)
 			(layer "F.Fab")
-			(uuid "8c012e29-30ad-4a44-85c5-9709c0014cdd")
+			(uuid "a8997a60-d352-406d-b1ae-c201ac57e3fd")
 			(effects
 				(font
 					(size 1 1)
@@ -15264,7 +15264,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15276,7 +15276,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIA104"
+		(property "MPN" "PTA3043-2015DPA104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15301,24 +15301,24 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 34.37 -2.87)
-			(end 29.7168 -2.87)
+			(start 44.37 -2.87)
+			(end 39.7168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "a6ecca6c-9add-47a3-889b-24b84c4938a7")
+			(uuid "7827ea09-4fbf-48d6-a6d9-65d2bf224d1d")
 		)
 		(fp_line
-			(start 26.5832 -2.87)
+			(start 36.5832 -2.87)
 			(end 6.9168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f2b1a574-f707-4a98-877b-697bc78e5fa5")
+			(uuid "3847d462-1936-4039-b178-8a0120699b59")
 		)
 		(fp_line
 			(start 3.7832 -2.87)
@@ -15328,7 +15328,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "c3755405-6228-406d-8c9e-b10c61b33439")
+			(uuid "441b5899-e50c-45b2-aada-fed68e68925a")
 		)
 		(fp_line
 			(start -0.87 -2.87)
@@ -15338,7 +15338,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "94841b25-0fa8-423e-b373-3e5036fbee34")
+			(uuid "863160e7-9f4a-4d15-87c8-152edaa56bcc")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -15348,7 +15348,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "a8c42af1-0120-4381-9211-933a72de26f7")
+			(uuid "b67ef604-a73a-48b8-8a8b-798664821825")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -15358,17 +15358,17 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "26bb09dd-fac0-4af5-973d-82990006b46c")
+			(uuid "6726cd36-695c-4010-94ff-29ff8be65b97")
 		)
 		(fp_line
-			(start 34.37 -0.9114)
-			(end 34.37 -2.87)
+			(start 44.37 -0.9114)
+			(end 44.37 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "66d84a52-fcbe-4f32-8e8c-6f69cd3fe645")
+			(uuid "c81c0410-434e-473d-ba8f-1379db756c3a")
 		)
 		(fp_line
 			(start -0.87 1.26)
@@ -15378,7 +15378,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f4a928af-c7d9-4756-9162-b80a931f9a4d")
+			(uuid "42812a00-8931-4d33-a40e-ddf10560210e")
 		)
 		(fp_line
 			(start -0.87 4.4114)
@@ -15388,37 +15388,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "04f95105-f14d-4180-a031-9d42dd5e996d")
+			(uuid "662b3a62-6bfe-49af-8d51-81eff9807c4c")
 		)
 		(fp_line
-			(start 34.37 6.37)
-			(end 34.37 0.9114)
+			(start 44.37 6.37)
+			(end 44.37 0.9114)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "3e570c9d-3796-4432-91a8-ab2c8d6fc430")
+			(uuid "b0e994d5-7763-45be-a5e2-b2f8c2d85fb1")
 		)
 		(fp_line
-			(start 30.9168 6.37)
-			(end 34.37 6.37)
+			(start 40.9168 6.37)
+			(end 44.37 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "2283f465-260a-4d9c-996c-7768dac1508b")
+			(uuid "a1a86a93-354f-4010-97ad-fc3adb4e9c38")
 		)
 		(fp_line
 			(start 5.7168 6.37)
-			(end 27.7832 6.37)
+			(end 37.7832 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f752ca33-99d9-420c-a026-5e9613cf3847")
+			(uuid "8b68e214-9d38-41b1-9cc7-b99292c2d355")
 		)
 		(fp_line
 			(start -0.87 6.37)
@@ -15428,39 +15428,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "b9570550-2c0d-43e4-9262-7394208caf41")
+			(uuid "e3a2c5d5-e584-4dd5-b628-703f4db31136")
 		)
 		(fp_rect
 			(start -1 -3)
-			(end 34.5 6.5)
+			(end 44.5 6.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "d443a8c2-1754-4956-a021-ef06cbd21983")
+			(uuid "7c70b2a6-6a2d-40e3-a3dc-8c5d810513db")
 		)
 		(fp_line
-			(start 6.75 1.75)
-			(end 26.75 1.75)
+			(start 21.75 0.75)
+			(end 21.75 2.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "b655680e-baec-4a71-989c-76e3dbbcd420")
+			(uuid "21ccd615-cdd6-4fd0-89df-e39fa8de0907")
+		)
+		(fp_line
+			(start 6.75 1.75)
+			(end 36.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "f2f27ace-514b-42c0-a782-4e782cd0bb32")
 		)
 		(fp_rect
 			(start -0.75 -2.75)
-			(end 34.25 6.25)
+			(end 44.25 6.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "0288ab7d-d27a-4156-bceb-177c8ecccda1")
+			(uuid "e87ca4a7-0e52-42be-b02c-601f008507ea")
 		)
 		(fp_circle
 			(center 6.75 1.75)
@@ -15471,12 +15481,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "3f020df6-7c1e-4076-9371-5600944b50ad")
+			(uuid "41869724-e816-4765-bfdc-ef47629cfcd7")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 16.75 1.75 90)
+			(at 21.75 1.75 90)
 			(layer "F.Fab")
-			(uuid "24cb5f0c-3110-4418-9d25-e1bdcedb2a07")
+			(uuid "e634f187-039a-485b-8796-cc9ecf5e084d")
 			(effects
 				(font
 					(size 1 1)
@@ -15491,7 +15501,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "a4a5c9a9-f2a0-4526-b380-fc59c94d1fff")
+			(uuid "f3fb73b6-0ec4-465f-87b0-cba0019571aa")
 		)
 		(pad "" thru_hole circle
 			(at 5.35 -2.5 90)
@@ -15500,25 +15510,25 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "ea946d6f-56b7-4dd5-8094-983fa9d4377f")
+			(uuid "c6b91a2d-6033-4e6e-a50c-d1aaab0536f3")
 		)
 		(pad "" thru_hole circle
-			(at 28.15 -2.5 90)
+			(at 38.15 -2.5 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "26528549-9cae-40b4-bffb-3391b341ccc0")
+			(uuid "a23498fd-4066-4fae-8dfe-b1752bc7386c")
 		)
 		(pad "" thru_hole circle
-			(at 29.35 6 90)
+			(at 39.35 6 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "f95bd1c2-e0dc-482e-b502-f9bc4f2a2070")
+			(uuid "bf73884b-57fb-4a1c-bc76-11fd661700f1")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -15529,7 +15539,7 @@
 			(net "Net-(R168-Pad1)")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "1740b272-9789-44ba-a242-18324bbbfe6d")
+			(uuid "64bb3f3c-b9dd-4faf-9d63-8430aa7e2391")
 		)
 		(pad "2" thru_hole circle
 			(at 0 3.5 90)
@@ -15540,10 +15550,10 @@
 			(net "Net-(J1-Pin_8)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "57557170-ef4e-44b7-9c44-b890014b64f6")
+			(uuid "985539f8-40cd-4409-94f7-60ca640088de")
 		)
 		(pad "3" thru_hole circle
-			(at 33.5 0 90)
+			(at 43.5 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -15551,31 +15561,31 @@
 			(net "Net-(D35-A)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "6fd4e594-7fb7-4157-8900-3f144871ef52")
+			(uuid "bc6df94c-65ca-4d29-b925-ec4ef7046fd7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTA2043_Single_Slide.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP"
 			(offset
-				(xyz 0 0 0)
+				(xyz 21.75 -1.75 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 		(layer "F.Cu")
 		(uuid "062952ef-de37-4be9-8051-e6cd6893829a")
-		(at 152.541 203.1995 90)
-		(descr "Bourns PTA2043 single-gang slide potentiometer, 20 mm travel (PTA2043-2010CIA104 / -CIB104). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=33.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=22.8 / D=25.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=35 x 9.0; holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Courtyard = body + tabs + 0.25. KiCad's stock Potentiometer_Bourns_PTA2043_Single_Slide uses E=33.0 and 8.4 rows; the datasheet values are used (ruling R14). The 3D model is KiCad's stock PTA2043 model (built for E=33.0: its pin 3 is 0.5 mm short). Mount lugs are unnumbered (no net, ruling R13). Fab line = 20 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
-		(tags "Bourns PTA2043 slide potentiometer 20mm")
+		(at 152.542 207.136 90)
+		(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+		(tags "Bourns PTA3043 slide potentiometer 30mm")
 		(property "Reference" "RV11"
-			(at 16.75 -4 90)
+			(at 21.75 -4 90)
 			(layer "F.SilkS")
-			(uuid "76efceb5-e92e-4c43-a642-f256768ab2f1")
+			(uuid "7c5bc5c5-915b-4bd9-bc33-b44c30c58dfe")
 			(effects
 				(font
 					(size 1 1)
@@ -15584,9 +15594,9 @@
 			)
 		)
 		(property "Value" "100kA"
-			(at 16.75 7.5 90)
+			(at 21.75 7.5 90)
 			(layer "F.Fab")
-			(uuid "6c6d68de-f903-4b8c-8d5a-f3848a7f4dd8")
+			(uuid "fb2b79c5-65fa-4d36-aacd-cb737161a342")
 			(effects
 				(font
 					(size 1 1)
@@ -15606,7 +15616,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15618,7 +15628,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIA104"
+		(property "MPN" "PTA3043-2015DPA104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15643,24 +15653,24 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 34.37 -2.87)
-			(end 29.7168 -2.87)
+			(start 44.37 -2.87)
+			(end 39.7168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "80ec53a6-bccc-422c-95f9-b47ebbb4b027")
+			(uuid "2dfa250b-d5d6-4710-acde-21da5589ed72")
 		)
 		(fp_line
-			(start 26.5832 -2.87)
+			(start 36.5832 -2.87)
 			(end 6.9168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "c096016b-a2d4-46c8-9d37-61112a459150")
+			(uuid "e0cdfed9-6267-42c8-b06f-1da852928174")
 		)
 		(fp_line
 			(start 3.7832 -2.87)
@@ -15670,7 +15680,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "cfb2450d-2132-4b20-a102-510d0050479b")
+			(uuid "d8c66e7a-6170-4af1-b323-b47a0dd47b88")
 		)
 		(fp_line
 			(start -0.87 -2.87)
@@ -15680,7 +15690,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d71c2d1b-ddb8-4e3b-b352-e054f32e2a61")
+			(uuid "4a6f2587-264e-4d48-85fa-70df91fda9e6")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -15690,7 +15700,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "960b00d6-55df-4de6-8a55-53ba55eee561")
+			(uuid "76f6270e-90de-4106-99cb-309c21cf64e4")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -15700,17 +15710,17 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "05ba5bc1-dbab-4fb6-a37c-f4c8d1a68425")
+			(uuid "824d5f35-f268-4890-9d18-1382a3e12800")
 		)
 		(fp_line
-			(start 34.37 -0.9114)
-			(end 34.37 -2.87)
+			(start 44.37 -0.9114)
+			(end 44.37 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "b93b75ec-eec9-4d57-bd84-3ab84de3b1e2")
+			(uuid "3b7d3197-f553-4eb5-b488-82377df9713b")
 		)
 		(fp_line
 			(start -0.87 1.26)
@@ -15720,7 +15730,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "fa9c6ef0-c533-4ecd-a25e-73793f184e5d")
+			(uuid "1afd954f-3da4-4bd2-b36d-835f2508e612")
 		)
 		(fp_line
 			(start -0.87 4.4114)
@@ -15730,37 +15740,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "0f36f46f-e9de-4854-a63e-67482c8a1011")
+			(uuid "d8022dc6-5d63-41d3-8327-43bdbd81baad")
 		)
 		(fp_line
-			(start 34.37 6.37)
-			(end 34.37 0.9114)
+			(start 44.37 6.37)
+			(end 44.37 0.9114)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "33d5be49-fabd-44d7-9f92-e122813e75be")
+			(uuid "18e481d2-db7d-474f-9063-a6cea6f3432a")
 		)
 		(fp_line
-			(start 30.9168 6.37)
-			(end 34.37 6.37)
+			(start 40.9168 6.37)
+			(end 44.37 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "e96d7252-2e82-4c4e-93b9-501c9ef0f9d8")
+			(uuid "97990079-6403-47d5-a12b-6b0393819168")
 		)
 		(fp_line
 			(start 5.7168 6.37)
-			(end 27.7832 6.37)
+			(end 37.7832 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "46c44293-354f-41e6-afda-980eaf27b87d")
+			(uuid "d95e4a97-5c30-4dc5-a9c6-39b8248246e9")
 		)
 		(fp_line
 			(start -0.87 6.37)
@@ -15770,39 +15780,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "abcdd377-8aba-4fa1-a313-c265641e9534")
+			(uuid "d5b0bafc-ed83-407b-a4da-81795b0487f5")
 		)
 		(fp_rect
 			(start -1 -3)
-			(end 34.5 6.5)
+			(end 44.5 6.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "ec020292-d813-4b53-8130-5a2805fda139")
+			(uuid "0d0f8b83-ea85-407f-864e-7b4ce54654d6")
 		)
 		(fp_line
-			(start 6.75 1.75)
-			(end 26.75 1.75)
+			(start 21.75 0.75)
+			(end 21.75 2.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "13079dae-104e-45d7-948e-7f2b44c8466d")
+			(uuid "44f8c4b3-9e5f-4f34-8a54-d7f25e0b5334")
+		)
+		(fp_line
+			(start 6.75 1.75)
+			(end 36.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "f65d381c-62af-4e55-a1cc-625d76619e4f")
 		)
 		(fp_rect
 			(start -0.75 -2.75)
-			(end 34.25 6.25)
+			(end 44.25 6.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "909d10ca-d6e3-4f5e-95ba-a22419f2da06")
+			(uuid "502b9105-0b2b-408f-90c0-098764957646")
 		)
 		(fp_circle
 			(center 6.75 1.75)
@@ -15813,12 +15833,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "3693206a-08cd-4ec1-b31a-d3254d6242c2")
+			(uuid "a55c25df-c311-4842-81b6-03946e5ed999")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 16.75 1.75 90)
+			(at 21.75 1.75 90)
 			(layer "F.Fab")
-			(uuid "3edfe473-4b6e-4000-96e7-aa756b16a38f")
+			(uuid "cc6de5c1-f373-4581-8526-58e6d3c82204")
 			(effects
 				(font
 					(size 1 1)
@@ -15833,7 +15853,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "b4b5ac7a-b047-4bab-9a00-1e28db98c1f8")
+			(uuid "3627d473-c70f-4dc0-a139-f1cbb7e76f38")
 		)
 		(pad "" thru_hole circle
 			(at 5.35 -2.5 90)
@@ -15842,25 +15862,25 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "d0bd9dd0-4426-482e-8cbd-dd37d5acd1b4")
+			(uuid "834f5a99-a4fc-4349-ad0d-426548b69e6c")
 		)
 		(pad "" thru_hole circle
-			(at 28.15 -2.5 90)
+			(at 38.15 -2.5 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "11c47bfd-df11-45e3-8fea-2c5b85cd851e")
+			(uuid "6c80ae3a-33cb-4d4d-8fee-e06779932dd3")
 		)
 		(pad "" thru_hole circle
-			(at 29.35 6 90)
+			(at 39.35 6 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "76e5750d-cb15-4782-9a5b-489eaf0c8c92")
+			(uuid "e8aa822c-21f3-4977-bf45-0861462888e8")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -15871,7 +15891,7 @@
 			(net "+5V")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "d53e3675-7c90-428e-a5ce-f1f44b818f91")
+			(uuid "f5c9a1fa-c33c-49d3-a0f1-fe922aaa52ad")
 		)
 		(pad "2" thru_hole circle
 			(at 0 3.5 90)
@@ -15882,10 +15902,10 @@
 			(net "Net-(J1-Pin_12)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "bfe630f6-8bee-4cbb-b043-fe662b8e1399")
+			(uuid "bc00dc29-b7ba-49c8-8c88-705b624c3e94")
 		)
 		(pad "3" thru_hole circle
-			(at 33.5 0 90)
+			(at 43.5 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -15893,31 +15913,31 @@
 			(net "Net-(U18A--)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "a70b84e8-e661-44cd-9b1f-388cddd45774")
+			(uuid "c9de6817-d820-4c6d-aa32-71994f51ac2c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTA2043_Single_Slide.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP"
 			(offset
-				(xyz 0 0 0)
+				(xyz 21.75 -1.75 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 		(layer "F.Cu")
 		(uuid "921fe630-70a7-432d-ab0b-e7ef44e84904")
-		(at 208.036999 203.244 90)
-		(descr "Bourns PTA2043 single-gang slide potentiometer, 20 mm travel (PTA2043-2010CIA104 / -CIB104). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=33.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=22.8 / D=25.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=35 x 9.0; holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Courtyard = body + tabs + 0.25. KiCad's stock Potentiometer_Bourns_PTA2043_Single_Slide uses E=33.0 and 8.4 rows; the datasheet values are used (ruling R14). The 3D model is KiCad's stock PTA2043 model (built for E=33.0: its pin 3 is 0.5 mm short). Mount lugs are unnumbered (no net, ruling R13). Fab line = 20 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
-		(tags "Bourns PTA2043 slide potentiometer 20mm")
+		(at 208.034 207.181 90)
+		(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+		(tags "Bourns PTA3043 slide potentiometer 30mm")
 		(property "Reference" "RV12"
-			(at 16.75 -4 90)
+			(at 21.75 -4 90)
 			(layer "F.SilkS")
-			(uuid "03135278-8a4b-4c65-b117-e07291763c29")
+			(uuid "b4be271d-d7e8-4815-ae1e-ceca21dc23b1")
 			(effects
 				(font
 					(size 1 1)
@@ -15926,9 +15946,9 @@
 			)
 		)
 		(property "Value" "100kB"
-			(at 16.75 7.5 90)
+			(at 21.75 7.5 90)
 			(layer "F.Fab")
-			(uuid "0826dc7d-2567-4326-a9fe-0d02c6ee9e88")
+			(uuid "35388873-8ce2-491d-8ac4-fb85cd105107")
 			(effects
 				(font
 					(size 1 1)
@@ -15948,7 +15968,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15960,7 +15980,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15985,24 +16005,24 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 34.37 -2.87)
-			(end 29.7168 -2.87)
+			(start 44.37 -2.87)
+			(end 39.7168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "520c411d-6081-4e03-8310-b450db66e2f0")
+			(uuid "e16e2a81-9a1e-410e-85fa-77cbe5419166")
 		)
 		(fp_line
-			(start 26.5832 -2.87)
+			(start 36.5832 -2.87)
 			(end 6.9168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ab7d158e-4ca9-4306-a239-4a74021831ab")
+			(uuid "c06c9a07-b4b0-49a5-93ae-7f8c1d3849f8")
 		)
 		(fp_line
 			(start 3.7832 -2.87)
@@ -16012,7 +16032,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "08010008-206b-4b7b-bcde-6406a9e590a6")
+			(uuid "e38e85ee-2439-4426-8293-ce06eb1210f7")
 		)
 		(fp_line
 			(start -0.87 -2.87)
@@ -16022,7 +16042,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "626e1852-8402-44e9-ac5a-0923c4a68d1f")
+			(uuid "03c5dccb-3ec7-4f7d-ab81-dc8d64e8761f")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -16032,7 +16052,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "585e8584-02cc-4b15-b194-a67e0f89bd1f")
+			(uuid "a15eaa47-5030-4eb8-8c2b-f2b99c8a74da")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -16042,17 +16062,17 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "5ff9139f-a9c4-490e-8ea0-ddad4259308a")
+			(uuid "5e43df4b-3cae-489d-bbbb-ddf597cd8dbf")
 		)
 		(fp_line
-			(start 34.37 -0.9114)
-			(end 34.37 -2.87)
+			(start 44.37 -0.9114)
+			(end 44.37 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "a440d2b3-a487-48dc-95de-6fd8d1d69dc8")
+			(uuid "15e2f12d-9751-473f-84d0-8605f7d1ea50")
 		)
 		(fp_line
 			(start -0.87 1.26)
@@ -16062,7 +16082,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d86de65e-75cd-4914-bf52-864694df61a2")
+			(uuid "746713f1-1f88-4b5c-ae90-9b35ca8cc8b6")
 		)
 		(fp_line
 			(start -0.87 4.4114)
@@ -16072,37 +16092,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "bae491e7-d32b-485d-9168-dfedf94b9a32")
+			(uuid "95e53278-dfde-4f93-907b-b85c59629caf")
 		)
 		(fp_line
-			(start 34.37 6.37)
-			(end 34.37 0.9114)
+			(start 44.37 6.37)
+			(end 44.37 0.9114)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "7f0766cd-4b36-42ac-9584-03350dcc9a29")
+			(uuid "3b23c904-fbac-41c9-916a-5b7898af09e5")
 		)
 		(fp_line
-			(start 30.9168 6.37)
-			(end 34.37 6.37)
+			(start 40.9168 6.37)
+			(end 44.37 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "b61ad900-f567-4ba3-abb2-f9e9bde5e0db")
+			(uuid "890e7924-c87b-4c32-b1a4-a55446dc3cfe")
 		)
 		(fp_line
 			(start 5.7168 6.37)
-			(end 27.7832 6.37)
+			(end 37.7832 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "8422992c-b7c1-4a1b-8c77-dfe15393510d")
+			(uuid "f5972adf-d1bc-45a2-ba3e-b7a5de2bcb33")
 		)
 		(fp_line
 			(start -0.87 6.37)
@@ -16112,39 +16132,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "07391d7c-242c-4c1b-b4cd-5a3b455c6944")
+			(uuid "d19dcc8b-9656-4821-b8e4-604b9d90dc34")
 		)
 		(fp_rect
 			(start -1 -3)
-			(end 34.5 6.5)
+			(end 44.5 6.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "f0ca3211-abed-448d-849f-90901d2abe11")
+			(uuid "1e278ff2-b754-4aca-ba9d-3871eaaa1dc3")
 		)
 		(fp_line
-			(start 6.75 1.75)
-			(end 26.75 1.75)
+			(start 21.75 0.75)
+			(end 21.75 2.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "6e82b5d4-025b-457b-8ad4-7f8753fe0a7a")
+			(uuid "73b51644-be50-4bc4-92f6-86a9d88a9424")
+		)
+		(fp_line
+			(start 6.75 1.75)
+			(end 36.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "bad23200-cba4-438b-8b4b-708947e94e4b")
 		)
 		(fp_rect
 			(start -0.75 -2.75)
-			(end 34.25 6.25)
+			(end 44.25 6.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "15140e46-0d35-4be0-b465-b40c407a4e13")
+			(uuid "45e0b4ac-3fa8-4531-8d1e-4f72d70b7529")
 		)
 		(fp_circle
 			(center 6.75 1.75)
@@ -16155,12 +16185,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "8aae0c3d-b995-4007-b7db-f6e859cdbb64")
+			(uuid "90f6c8c7-62dd-4fbf-b0c3-8ec988ef9cc5")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 16.75 1.75 90)
+			(at 21.75 1.75 90)
 			(layer "F.Fab")
-			(uuid "b62b280f-43b5-4a1d-b20c-cc89cae1bf3b")
+			(uuid "a8171920-2231-4883-9795-3aa362dfd659")
 			(effects
 				(font
 					(size 1 1)
@@ -16175,7 +16205,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "52c0e4eb-e939-4a38-be7e-8557694d3572")
+			(uuid "480820ed-f4ba-4cd5-bd1d-a492d356ec0d")
 		)
 		(pad "" thru_hole circle
 			(at 5.35 -2.5 90)
@@ -16184,25 +16214,25 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "da65a53f-e4cf-47e7-b5f7-3f36a8cb0c18")
+			(uuid "1aa815f6-57c3-4e83-ba73-f7fb4dd76f95")
 		)
 		(pad "" thru_hole circle
-			(at 28.15 -2.5 90)
+			(at 38.15 -2.5 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "24126c3c-c1bb-4181-bc1b-bce8eb4bdf6a")
+			(uuid "728076a1-aaec-454d-97b3-6c403c711ab8")
 		)
 		(pad "" thru_hole circle
-			(at 29.35 6 90)
+			(at 39.35 6 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "67335b44-358d-44b7-a787-906344560433")
+			(uuid "1bc8f25b-a553-4e0e-b52c-904c5bab8d1b")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -16213,7 +16243,7 @@
 			(net "+5V")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "29e7ee6f-1182-41b4-874b-f104f116d054")
+			(uuid "bb1dd28c-80c3-474b-a1b4-2efac7281671")
 		)
 		(pad "2" thru_hole circle
 			(at 0 3.5 90)
@@ -16224,10 +16254,10 @@
 			(net "Net-(J2-Pin_3)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "632e605b-bbf7-48d2-9c64-da2c13950bd7")
+			(uuid "94bfb1b1-4256-4f22-a8b7-3ebcf22e47ca")
 		)
 		(pad "3" thru_hole circle
-			(at 33.5 0 90)
+			(at 43.5 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -16235,31 +16265,31 @@
 			(net "Net-(RV12-Pad3)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "70f317cf-ab42-4f04-93f0-6b661304d9ce")
+			(uuid "18c27477-7c97-4583-9142-68cd81fe850d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTA2043_Single_Slide.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP"
 			(offset
-				(xyz 0 0 0)
+				(xyz 21.75 -1.75 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 		(layer "F.Cu")
 		(uuid "43a73e11-e528-4d68-9e79-87d3c25937d5")
-		(at 254.4305 203.120999 90)
-		(descr "Bourns PTA2043 single-gang slide potentiometer, 20 mm travel (PTA2043-2010CIA104 / -CIB104). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=33.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=22.8 / D=25.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=35 x 9.0; holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Courtyard = body + tabs + 0.25. KiCad's stock Potentiometer_Bourns_PTA2043_Single_Slide uses E=33.0 and 8.4 rows; the datasheet values are used (ruling R14). The 3D model is KiCad's stock PTA2043 model (built for E=33.0: its pin 3 is 0.5 mm short). Mount lugs are unnumbered (no net, ruling R13). Fab line = 20 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
-		(tags "Bourns PTA2043 slide potentiometer 20mm")
+		(at 254.435 207.058 90)
+		(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+		(tags "Bourns PTA3043 slide potentiometer 30mm")
 		(property "Reference" "RV13"
-			(at 16.75 -4 90)
+			(at 21.75 -4 90)
 			(layer "F.SilkS")
-			(uuid "9369be4f-01a1-44b6-a028-410cb738f958")
+			(uuid "3be00a22-6473-4f3e-984b-e7ed6594cc2a")
 			(effects
 				(font
 					(size 1 1)
@@ -16268,9 +16298,9 @@
 			)
 		)
 		(property "Value" "100kB"
-			(at 16.75 7.5 90)
+			(at 21.75 7.5 90)
 			(layer "F.Fab")
-			(uuid "d0137670-fe34-47a3-8db8-ccab757eefc7")
+			(uuid "a9c0f327-f3c0-4e65-9833-849d7eababfc")
 			(effects
 				(font
 					(size 1 1)
@@ -16290,7 +16320,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16302,7 +16332,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16327,24 +16357,24 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 34.37 -2.87)
-			(end 29.7168 -2.87)
+			(start 44.37 -2.87)
+			(end 39.7168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "5caace6c-4250-4654-924b-85a3a72c8365")
+			(uuid "59361d18-bea6-47ef-a563-cd1c06549804")
 		)
 		(fp_line
-			(start 26.5832 -2.87)
+			(start 36.5832 -2.87)
 			(end 6.9168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "cf764b2f-56d4-4382-86a6-575ccc2081ad")
+			(uuid "24d7bbc8-8a7c-4f59-88b8-817aa4089189")
 		)
 		(fp_line
 			(start 3.7832 -2.87)
@@ -16354,7 +16384,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "12bc8176-4644-4d8a-b775-a17341dbc67d")
+			(uuid "0c2f61f8-d67e-4363-975d-81c107614307")
 		)
 		(fp_line
 			(start -0.87 -2.87)
@@ -16364,7 +16394,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "9f4b8b6f-48f7-4335-867c-7b9e35b4c0a0")
+			(uuid "fea6419f-f8e8-4572-8cde-c852082b55c9")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -16374,7 +16404,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "52dc332e-f54c-456f-b58a-d57a912120f9")
+			(uuid "2cfa6367-22dd-48f7-972d-f30ec7fb41f7")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -16384,17 +16414,17 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "14c6c514-92ae-4cbf-8c32-7caf2d5d8228")
+			(uuid "bc92ce66-18a7-4ecb-9915-3be1f3bc44f8")
 		)
 		(fp_line
-			(start 34.37 -0.9114)
-			(end 34.37 -2.87)
+			(start 44.37 -0.9114)
+			(end 44.37 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "9797831f-e064-4b95-8f66-74de4518a629")
+			(uuid "23869966-d461-4007-aa2e-dbdcee9cdea0")
 		)
 		(fp_line
 			(start -0.87 1.26)
@@ -16404,7 +16434,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "aeb164d4-dbc3-4072-8d08-db88cff21c87")
+			(uuid "942545c6-12f8-4934-80fa-a61c04aa33ec")
 		)
 		(fp_line
 			(start -0.87 4.4114)
@@ -16414,37 +16444,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "90ea2a3b-dec3-4fda-8290-4b90f42e3e11")
+			(uuid "e1d8e52e-d7e6-41c1-a7cc-f9f50b332c54")
 		)
 		(fp_line
-			(start 34.37 6.37)
-			(end 34.37 0.9114)
+			(start 44.37 6.37)
+			(end 44.37 0.9114)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f8d161ad-565e-4629-957f-21a3c6dc8f20")
+			(uuid "eaf3bea6-61b5-412e-80f9-0ca30b86721d")
 		)
 		(fp_line
-			(start 30.9168 6.37)
-			(end 34.37 6.37)
+			(start 40.9168 6.37)
+			(end 44.37 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "59bf3b85-6c00-4edd-b6fb-a911b3c9327f")
+			(uuid "d86ca2f5-117f-4799-8381-6646509c6ad4")
 		)
 		(fp_line
 			(start 5.7168 6.37)
-			(end 27.7832 6.37)
+			(end 37.7832 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "24d2e57e-b875-4cfc-9546-12eafc16b84e")
+			(uuid "d8a6c7d3-5bb3-4ded-aef7-8f170b843222")
 		)
 		(fp_line
 			(start -0.87 6.37)
@@ -16454,39 +16484,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "a1ee4aae-bd97-4b3c-92b9-6268c481bd29")
+			(uuid "5abcfd91-d7d3-4f31-93c7-3004ac2f4285")
 		)
 		(fp_rect
 			(start -1 -3)
-			(end 34.5 6.5)
+			(end 44.5 6.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "78ab6254-c893-4f82-98e5-65168ef77a0a")
+			(uuid "d58b3041-9859-400f-be52-9528150b8645")
 		)
 		(fp_line
-			(start 6.75 1.75)
-			(end 26.75 1.75)
+			(start 21.75 0.75)
+			(end 21.75 2.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "c62752c1-009a-48fd-afa6-03aa15876ec1")
+			(uuid "1c1cdf81-18af-40cd-938a-73974b1043f3")
+		)
+		(fp_line
+			(start 6.75 1.75)
+			(end 36.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "094cb8b3-4ded-4fba-81f8-2764c159ab18")
 		)
 		(fp_rect
 			(start -0.75 -2.75)
-			(end 34.25 6.25)
+			(end 44.25 6.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "98414809-5b4c-46eb-ab5a-9e5650f320c8")
+			(uuid "2b7796ef-ffbe-4bcd-9b1e-5b2879fc8f07")
 		)
 		(fp_circle
 			(center 6.75 1.75)
@@ -16497,12 +16537,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "90441ab9-c6dd-4204-82f5-cd6adf616a90")
+			(uuid "9e93e241-0607-46f0-869e-3af3e562d98e")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 16.75 1.75 90)
+			(at 21.75 1.75 90)
 			(layer "F.Fab")
-			(uuid "1b07f669-7cda-4393-b7db-18a09bfca983")
+			(uuid "ec2d4154-9fb1-4503-bbfa-46e7032886d2")
 			(effects
 				(font
 					(size 1 1)
@@ -16517,7 +16557,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "c43e6ca4-61fa-4e5d-8bef-85fa7b78bab8")
+			(uuid "630b000c-c574-4165-b429-4be3bcaf9998")
 		)
 		(pad "" thru_hole circle
 			(at 5.35 -2.5 90)
@@ -16526,25 +16566,25 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "a3f73a42-d5cd-4ac3-9a8f-17fba9af8716")
+			(uuid "419444bb-2642-4c16-8feb-f784445d4b15")
 		)
 		(pad "" thru_hole circle
-			(at 28.15 -2.5 90)
+			(at 38.15 -2.5 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "d70ed796-e561-4651-8b3d-7177ff9cd7e8")
+			(uuid "b35311bf-3a5d-4e34-9ece-cf2ccee7d062")
 		)
 		(pad "" thru_hole circle
-			(at 29.35 6 90)
+			(at 39.35 6 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "48b95721-2f53-4bfd-833d-d33242a96fff")
+			(uuid "6c8468bc-a4c6-4751-ae16-9c93339eaf04")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -16555,7 +16595,7 @@
 			(net "+5V")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "1b38e57a-ae7d-4a64-ba37-90f9e36441b9")
+			(uuid "dc2aa4c1-3c2f-4bd1-85b5-c69333a16923")
 		)
 		(pad "2" thru_hole circle
 			(at 0 3.5 90)
@@ -16566,10 +16606,10 @@
 			(net "Net-(J4-Pin_6)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "e763f9e1-b242-4836-80c3-6e8bbcf8a7f3")
+			(uuid "52d9ff5a-75c5-48d8-84bc-2b22da34faa9")
 		)
 		(pad "3" thru_hole circle
-			(at 33.5 0 90)
+			(at 43.5 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -16577,31 +16617,31 @@
 			(net "Net-(J2-Pin_2)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "4bced27b-c704-4e96-8bf5-26e5a9f01aab")
+			(uuid "03926614-fe18-42b5-a238-931005e436d8")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTA2043_Single_Slide.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP"
 			(offset
-				(xyz 0 0 0)
+				(xyz 21.75 -1.75 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 		(layer "F.Cu")
 		(uuid "f65fd1ae-d6db-47ac-80bd-a3915a72819b")
-		(at 269.5485 203.233 90)
-		(descr "Bourns PTA2043 single-gang slide potentiometer, 20 mm travel (PTA2043-2010CIA104 / -CIB104). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=33.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=22.8 / D=25.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=35 x 9.0; holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Courtyard = body + tabs + 0.25. KiCad's stock Potentiometer_Bourns_PTA2043_Single_Slide uses E=33.0 and 8.4 rows; the datasheet values are used (ruling R14). The 3D model is KiCad's stock PTA2043 model (built for E=33.0: its pin 3 is 0.5 mm short). Mount lugs are unnumbered (no net, ruling R13). Fab line = 20 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
-		(tags "Bourns PTA2043 slide potentiometer 20mm")
+		(at 269.548 207.17 90)
+		(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+		(tags "Bourns PTA3043 slide potentiometer 30mm")
 		(property "Reference" "RV14"
-			(at 16.75 -4 90)
+			(at 21.75 -4 90)
 			(layer "F.SilkS")
-			(uuid "cd0965d2-f9fd-4062-8c58-3747dd140048")
+			(uuid "011871a4-e9c3-43d3-b19b-415fc3e7221d")
 			(effects
 				(font
 					(size 1 1)
@@ -16610,9 +16650,9 @@
 			)
 		)
 		(property "Value" "100kB"
-			(at 16.75 7.5 90)
+			(at 21.75 7.5 90)
 			(layer "F.Fab")
-			(uuid "72a149bb-32a7-48f8-aedb-1d42c09c5289")
+			(uuid "2fbabd34-a15c-41db-aa8b-16f486ae0583")
 			(effects
 				(font
 					(size 1 1)
@@ -16632,7 +16672,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16644,7 +16684,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16669,24 +16709,24 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 34.37 -2.87)
-			(end 29.7168 -2.87)
+			(start 44.37 -2.87)
+			(end 39.7168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "8796306c-c394-4fbc-9140-1c3c0d968f89")
+			(uuid "b73f5648-ee07-4bc6-b5c9-907c183711fa")
 		)
 		(fp_line
-			(start 26.5832 -2.87)
+			(start 36.5832 -2.87)
 			(end 6.9168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "10893b39-6663-4130-87cd-d2651ab3b38c")
+			(uuid "25c2bb32-a536-47ad-84fe-16bc98c89af0")
 		)
 		(fp_line
 			(start 3.7832 -2.87)
@@ -16696,7 +16736,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "1cf7d5d2-b58e-4e3d-bb28-e3770849e6ca")
+			(uuid "07a558ff-972b-4ebf-a027-ba4eb8765e92")
 		)
 		(fp_line
 			(start -0.87 -2.87)
@@ -16706,7 +16746,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "4d9ca9c2-2206-4cc4-b152-085cdddd498c")
+			(uuid "04c4c7ed-61c7-4bb8-a5ff-bb208974170f")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -16716,7 +16756,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "05406388-8fad-4f96-bdb4-3aa1d2f94095")
+			(uuid "a855cf88-2f8c-4d11-a29a-f5b9a07d7dfd")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -16726,17 +16766,17 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "a660ca75-b521-45be-9af6-151b489d51b0")
+			(uuid "0b535fd4-7388-4f29-8605-0693d0f11dc5")
 		)
 		(fp_line
-			(start 34.37 -0.9114)
-			(end 34.37 -2.87)
+			(start 44.37 -0.9114)
+			(end 44.37 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "4463db30-5e91-414b-910d-706c69cd2e5f")
+			(uuid "bf75692b-b6fe-4ca2-b2bc-294ff67cf5af")
 		)
 		(fp_line
 			(start -0.87 1.26)
@@ -16746,7 +16786,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "bdc0f365-ef78-403f-85f6-421d781397e8")
+			(uuid "e5e6f00b-f7bb-460c-8d0c-de6bf103abcb")
 		)
 		(fp_line
 			(start -0.87 4.4114)
@@ -16756,37 +16796,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "5071caec-053f-48a4-9c09-a13441d3c450")
+			(uuid "91190dca-d3d2-46c0-a27b-87ea22e79589")
 		)
 		(fp_line
-			(start 34.37 6.37)
-			(end 34.37 0.9114)
+			(start 44.37 6.37)
+			(end 44.37 0.9114)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "29a5d4e4-d662-42ff-8094-9f38f334f950")
+			(uuid "422a4ee3-85da-4e26-b0a0-33f0a8cf489b")
 		)
 		(fp_line
-			(start 30.9168 6.37)
-			(end 34.37 6.37)
+			(start 40.9168 6.37)
+			(end 44.37 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "8825474d-a346-4dc1-97f4-32899785c032")
+			(uuid "07f2a97f-18f7-4f99-9e4a-0ac838ee5bdc")
 		)
 		(fp_line
 			(start 5.7168 6.37)
-			(end 27.7832 6.37)
+			(end 37.7832 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "655038f4-9d39-4c0b-8293-e6626e8f3833")
+			(uuid "e8a8b685-da6f-4f42-807b-864560906e78")
 		)
 		(fp_line
 			(start -0.87 6.37)
@@ -16796,39 +16836,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "3f927ad3-f46a-47b5-bce2-eb9b5b541656")
+			(uuid "502015b6-3725-4338-b456-9f25b9b4c3ee")
 		)
 		(fp_rect
 			(start -1 -3)
-			(end 34.5 6.5)
+			(end 44.5 6.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "6a22850f-2214-4cc5-942c-35daf227302e")
+			(uuid "1270d47b-c69a-400b-9d2d-afc1f70ac461")
 		)
 		(fp_line
-			(start 6.75 1.75)
-			(end 26.75 1.75)
+			(start 21.75 0.75)
+			(end 21.75 2.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "eb31d317-f798-4601-8db5-ddae15080da0")
+			(uuid "52ba9a17-9cb5-40a8-9f9e-02c8dd2a379e")
+		)
+		(fp_line
+			(start 6.75 1.75)
+			(end 36.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "1c07684a-7da9-429d-b325-435574c923e9")
 		)
 		(fp_rect
 			(start -0.75 -2.75)
-			(end 34.25 6.25)
+			(end 44.25 6.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "083c828d-d032-481f-9ba1-c41ac5ea63d7")
+			(uuid "4ddbc1a6-f6a8-4941-b933-dacfa18cf922")
 		)
 		(fp_circle
 			(center 6.75 1.75)
@@ -16839,12 +16889,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "8514b217-f0ab-41d2-af9c-e76a8bd87edf")
+			(uuid "cab41c44-9017-4f56-a729-e34519731f49")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 16.75 1.75 90)
+			(at 21.75 1.75 90)
 			(layer "F.Fab")
-			(uuid "02fcc244-7938-4d3a-ae1b-ae459209b63a")
+			(uuid "6ea397d7-7651-4d75-b911-421fdbefcdf1")
 			(effects
 				(font
 					(size 1 1)
@@ -16859,7 +16909,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "601d3a55-0add-428b-a267-7502be1ebf4f")
+			(uuid "6120e209-2c7a-47e5-9012-570f63103147")
 		)
 		(pad "" thru_hole circle
 			(at 5.35 -2.5 90)
@@ -16868,25 +16918,25 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "61023e5a-b6be-4a9f-8e07-98a7f9636931")
+			(uuid "66f37d9a-1e01-4d7d-a907-a0b42f6924e1")
 		)
 		(pad "" thru_hole circle
-			(at 28.15 -2.5 90)
+			(at 38.15 -2.5 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "36090420-c043-4fd5-a1c8-78fc9edb62e4")
+			(uuid "889d697c-cd67-47bd-863d-e1b8c1c8d5db")
 		)
 		(pad "" thru_hole circle
-			(at 29.35 6 90)
+			(at 39.35 6 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "25cdb529-4f70-4c7a-9b86-393cc58ebbb7")
+			(uuid "04eaf4e9-fee7-4fd4-b46f-c612041b8f2d")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -16897,7 +16947,7 @@
 			(net "+5V")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "7892f059-e86f-4dc3-9aca-0d3b73e24a70")
+			(uuid "61fde2ec-0298-47cf-b717-c02bfadafd2e")
 		)
 		(pad "2" thru_hole circle
 			(at 0 3.5 90)
@@ -16908,10 +16958,10 @@
 			(net "Net-(J4-Pin_5)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "613b1c67-d5bc-49ba-8701-7cf374432d84")
+			(uuid "832eeb79-c9b8-41f9-b7c8-b712faa90517")
 		)
 		(pad "3" thru_hole circle
-			(at 33.5 0 90)
+			(at 43.5 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -16919,31 +16969,31 @@
 			(net "Net-(J2-Pin_1)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "af47ae9a-7192-4562-ba17-e64f9c9a7044")
+			(uuid "5132af56-7bfc-482a-bbea-0b1a28135f24")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTA2043_Single_Slide.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP"
 			(offset
-				(xyz 0 0 0)
+				(xyz 21.75 -1.75 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 		(layer "F.Cu")
 		(uuid "afe33975-e0fc-437c-be5b-cc9656f843c0")
-		(at 284.494 203.1215 90)
-		(descr "Bourns PTA2043 single-gang slide potentiometer, 20 mm travel (PTA2043-2010CIA104 / -CIB104). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=33.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=22.8 / D=25.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=35 x 9.0; holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Courtyard = body + tabs + 0.25. KiCad's stock Potentiometer_Bourns_PTA2043_Single_Slide uses E=33.0 and 8.4 rows; the datasheet values are used (ruling R14). The 3D model is KiCad's stock PTA2043 model (built for E=33.0: its pin 3 is 0.5 mm short). Mount lugs are unnumbered (no net, ruling R13). Fab line = 20 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
-		(tags "Bourns PTA2043 slide potentiometer 20mm")
+		(at 284.493 207.058 90)
+		(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+		(tags "Bourns PTA3043 slide potentiometer 30mm")
 		(property "Reference" "RV15"
-			(at 16.75 -4 90)
+			(at 21.75 -4 90)
 			(layer "F.SilkS")
-			(uuid "1c568513-1c55-457a-bbe1-e4614f255dc8")
+			(uuid "849ddeaf-0503-408e-9679-c65630298adc")
 			(effects
 				(font
 					(size 1 1)
@@ -16952,9 +17002,9 @@
 			)
 		)
 		(property "Value" "100kB"
-			(at 16.75 7.5 90)
+			(at 21.75 7.5 90)
 			(layer "F.Fab")
-			(uuid "e76afbde-0fa9-4e86-aaf3-ccb7297d2973")
+			(uuid "7749c3c9-5626-4896-9365-8d3f3b78b05e")
 			(effects
 				(font
 					(size 1 1)
@@ -16974,7 +17024,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16986,7 +17036,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17011,24 +17061,24 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 34.37 -2.87)
-			(end 29.7168 -2.87)
+			(start 44.37 -2.87)
+			(end 39.7168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "82496db7-5451-46e2-b199-049fd6735839")
+			(uuid "b51a8e6c-0771-4eb0-9898-fca46f31b58f")
 		)
 		(fp_line
-			(start 26.5832 -2.87)
+			(start 36.5832 -2.87)
 			(end 6.9168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "081f63e1-0fd3-4546-a1fc-81b0bfc5baf6")
+			(uuid "aad42b21-f8e8-406c-b075-7b89b3393f79")
 		)
 		(fp_line
 			(start 3.7832 -2.87)
@@ -17038,7 +17088,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "2a9e7a01-102e-4e38-908b-795b9d4a1619")
+			(uuid "f92e5279-e641-4255-902b-cae84dc30684")
 		)
 		(fp_line
 			(start -0.87 -2.87)
@@ -17048,7 +17098,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "aeaccacb-0975-4ac9-9c76-c0c500644e08")
+			(uuid "53b6a15c-0719-4117-b5df-21824ae2894e")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -17058,7 +17108,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "37cb5278-0cf0-4719-bfe1-52f640fa0abb")
+			(uuid "2aca1232-e353-4ea4-b29e-7873397fa178")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -17068,17 +17118,17 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "23c9e2a6-77c2-4f7f-8687-29cd7fada2ff")
+			(uuid "1f3667eb-b570-4a10-ade0-412d8ecd75cb")
 		)
 		(fp_line
-			(start 34.37 -0.9114)
-			(end 34.37 -2.87)
+			(start 44.37 -0.9114)
+			(end 44.37 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "63e66bad-f865-4ae6-9a9f-6d9b8b04d5b6")
+			(uuid "6acc6628-f827-4401-aba6-b5562a9c906a")
 		)
 		(fp_line
 			(start -0.87 1.26)
@@ -17088,7 +17138,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f369d7a8-f676-460f-ab15-d3f626c2adce")
+			(uuid "c9cf1c80-b811-4e78-bb90-9cfd69d986cd")
 		)
 		(fp_line
 			(start -0.87 4.4114)
@@ -17098,37 +17148,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "fc20bf28-cfa2-4cd4-a82c-fec2f7312ffb")
+			(uuid "cf559803-dcce-4c38-8aaf-10ecbd17b18f")
 		)
 		(fp_line
-			(start 34.37 6.37)
-			(end 34.37 0.9114)
+			(start 44.37 6.37)
+			(end 44.37 0.9114)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "51e1739c-683f-4718-978d-58c3c72dff09")
+			(uuid "d9dc16a7-a74a-4518-93b3-41d5aa75d842")
 		)
 		(fp_line
-			(start 30.9168 6.37)
-			(end 34.37 6.37)
+			(start 40.9168 6.37)
+			(end 44.37 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "299458b1-d0a8-44f7-b4a6-8d774913ddd9")
+			(uuid "2dcf1b54-a719-4bf3-8553-fc611ee958b7")
 		)
 		(fp_line
 			(start 5.7168 6.37)
-			(end 27.7832 6.37)
+			(end 37.7832 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "5ba8e66a-dd65-45e7-9a84-6b4cfb8fc18d")
+			(uuid "b984e80d-e993-4815-82e8-31030c0e36f8")
 		)
 		(fp_line
 			(start -0.87 6.37)
@@ -17138,39 +17188,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "1207a79f-1e97-41b8-b6cb-6572c830b52d")
+			(uuid "a48172e2-e4b1-4a14-afe7-431630bd9941")
 		)
 		(fp_rect
 			(start -1 -3)
-			(end 34.5 6.5)
+			(end 44.5 6.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "879e0c22-fd3d-49ab-804e-6f4ce25ea05f")
+			(uuid "60fad0e7-b5d0-4896-9514-17de8237a2b3")
 		)
 		(fp_line
-			(start 6.75 1.75)
-			(end 26.75 1.75)
+			(start 21.75 0.75)
+			(end 21.75 2.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "171bd9d9-4475-46df-b04d-f0405f43a299")
+			(uuid "997ab6a8-7fb0-4894-81a8-853795a6e8d7")
+		)
+		(fp_line
+			(start 6.75 1.75)
+			(end 36.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "dc6c83ac-5108-4cb8-b483-b407bfa7e03a")
 		)
 		(fp_rect
 			(start -0.75 -2.75)
-			(end 34.25 6.25)
+			(end 44.25 6.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "d7f3fc24-ec66-4152-8329-7638130c3758")
+			(uuid "7f7819c7-d7ba-4419-aedb-1ed9f97325d7")
 		)
 		(fp_circle
 			(center 6.75 1.75)
@@ -17181,12 +17241,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "90cd29be-e17f-4479-96f2-8e2879018c17")
+			(uuid "17808563-5c31-40cc-bec1-a78e8c821bea")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 16.75 1.75 90)
+			(at 21.75 1.75 90)
 			(layer "F.Fab")
-			(uuid "4d56a8a8-a208-447f-979a-0b8c3dd477bd")
+			(uuid "9c9e1f06-8de6-4f83-8564-a8ba8917e909")
 			(effects
 				(font
 					(size 1 1)
@@ -17201,7 +17261,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "0e7d77b9-2191-429e-8bdf-688cc4cdecfc")
+			(uuid "f91e0bab-9453-4518-b29c-34c2107a7cd7")
 		)
 		(pad "" thru_hole circle
 			(at 5.35 -2.5 90)
@@ -17210,25 +17270,25 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "399e68b0-3d18-4a28-abad-c94e71a3c3de")
+			(uuid "5f05aafc-bcf2-4191-bc0d-76a9cb7eccec")
 		)
 		(pad "" thru_hole circle
-			(at 28.15 -2.5 90)
+			(at 38.15 -2.5 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "f289518f-d4b4-4a27-91bc-b51d5008b742")
+			(uuid "0cccd2a6-c191-4e4a-9ba9-76448e27150b")
 		)
 		(pad "" thru_hole circle
-			(at 29.35 6 90)
+			(at 39.35 6 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "188a8582-d912-4f70-a1bf-3b64b3d31529")
+			(uuid "99643628-f520-4da2-8e06-b3f254ad3287")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -17239,7 +17299,7 @@
 			(net "+5V")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "0edb2807-874f-49d1-845f-bcc93affc612")
+			(uuid "5463b7da-f6c2-43cf-8223-e21b25899aef")
 		)
 		(pad "2" thru_hole circle
 			(at 0 3.5 90)
@@ -17250,10 +17310,10 @@
 			(net "Net-(J4-Pin_4)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "aaa6fbd9-e9b8-4ee5-8e76-4f982a5480dc")
+			(uuid "ea1d341a-fdd9-43ba-a58c-e9b10bb710fe")
 		)
 		(pad "3" thru_hole circle
-			(at 33.5 0 90)
+			(at 43.5 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -17261,31 +17321,31 @@
 			(net "Net-(RV15-Pad3)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "d8a6d925-dbba-46db-ab2d-98d55ecb8b5c")
+			(uuid "924bbca4-80cf-4e55-9302-443c211702f5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTA2043_Single_Slide.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP"
 			(offset
-				(xyz 0 0 0)
+				(xyz 21.75 -1.75 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 		(layer "F.Cu")
 		(uuid "cd43ef6a-7264-42f6-bbb6-6775d4e1ae46")
-		(at 328.9235 203.38 90)
-		(descr "Bourns PTA2043 single-gang slide potentiometer, 20 mm travel (PTA2043-2010CIA104 / -CIB104). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=33.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=22.8 / D=25.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=35 x 9.0; holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Courtyard = body + tabs + 0.25. KiCad's stock Potentiometer_Bourns_PTA2043_Single_Slide uses E=33.0 and 8.4 rows; the datasheet values are used (ruling R14). The 3D model is KiCad's stock PTA2043 model (built for E=33.0: its pin 3 is 0.5 mm short). Mount lugs are unnumbered (no net, ruling R13). Fab line = 20 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
-		(tags "Bourns PTA2043 slide potentiometer 20mm")
+		(at 328.915 207.317 90)
+		(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+		(tags "Bourns PTA3043 slide potentiometer 30mm")
 		(property "Reference" "RV16"
-			(at 16.75 -4 90)
+			(at 21.75 -4 90)
 			(layer "F.SilkS")
-			(uuid "f37e48d7-2081-4292-9496-d1810cd36c67")
+			(uuid "90a7597f-83ba-4f7d-95f4-1a0475778379")
 			(effects
 				(font
 					(size 1 1)
@@ -17294,9 +17354,9 @@
 			)
 		)
 		(property "Value" "100kB"
-			(at 16.75 7.5 90)
+			(at 21.75 7.5 90)
 			(layer "F.Fab")
-			(uuid "dbdf787f-369e-400e-89ba-c2a2f9de2e98")
+			(uuid "9e9ccc99-6315-41c2-94e3-bc017bb5794a")
 			(effects
 				(font
 					(size 1 1)
@@ -17316,7 +17376,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17328,7 +17388,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17353,24 +17413,24 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 34.37 -2.87)
-			(end 29.7168 -2.87)
+			(start 44.37 -2.87)
+			(end 39.7168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "389b9916-677f-4d9d-9849-fbc472d2efdc")
+			(uuid "0812d07f-abe1-4e86-980f-1ef848949201")
 		)
 		(fp_line
-			(start 26.5832 -2.87)
+			(start 36.5832 -2.87)
 			(end 6.9168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "3cf66181-804f-4511-bad6-a5641fadf9cc")
+			(uuid "36065a07-3ad6-4556-a2fd-09a76e5c596e")
 		)
 		(fp_line
 			(start 3.7832 -2.87)
@@ -17380,7 +17440,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "44855bc2-96c6-4a7c-8d01-92ea8465a8c6")
+			(uuid "ba734e3c-d093-48f5-83d8-fa6d45bac021")
 		)
 		(fp_line
 			(start -0.87 -2.87)
@@ -17390,7 +17450,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "81272e52-f133-4c99-bbc2-1a2243faecb8")
+			(uuid "ce516370-34c3-493c-b313-b48e31b5df9e")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -17400,7 +17460,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "35c0e028-2bb0-4ed6-859c-e9283baaca0d")
+			(uuid "30a95186-3dbd-405e-bc1b-38fec6c418eb")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -17410,17 +17470,17 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ca339f18-c387-4847-989a-0e9532cd130b")
+			(uuid "622280cc-f67f-4724-9ab2-352ae6e06afa")
 		)
 		(fp_line
-			(start 34.37 -0.9114)
-			(end 34.37 -2.87)
+			(start 44.37 -0.9114)
+			(end 44.37 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "2af075ee-72d4-49d8-863e-d4a5f40bd005")
+			(uuid "89dcfe90-08e2-4b50-9a91-f80474bcfce2")
 		)
 		(fp_line
 			(start -0.87 1.26)
@@ -17430,7 +17490,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d70d39c6-c3aa-47be-87a7-86e9f58463c4")
+			(uuid "ec206d20-d8e4-4492-b1c2-c841f4102b54")
 		)
 		(fp_line
 			(start -0.87 4.4114)
@@ -17440,37 +17500,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "becc3d8e-44e7-4a38-bdef-dbfb161cc281")
+			(uuid "b625d6a8-3867-476c-879f-64011823d117")
 		)
 		(fp_line
-			(start 34.37 6.37)
-			(end 34.37 0.9114)
+			(start 44.37 6.37)
+			(end 44.37 0.9114)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "7b73bc71-8df0-4e1c-bffc-0635bddcedb0")
+			(uuid "b2a0347a-324d-4c3c-8020-602476d58720")
 		)
 		(fp_line
-			(start 30.9168 6.37)
-			(end 34.37 6.37)
+			(start 40.9168 6.37)
+			(end 44.37 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "db587fa5-b041-4e11-a65f-013818619cc3")
+			(uuid "0a5654eb-f478-4631-9587-649c4cfee5f0")
 		)
 		(fp_line
 			(start 5.7168 6.37)
-			(end 27.7832 6.37)
+			(end 37.7832 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "e1641e9a-14fe-454b-b46e-7737cef8f340")
+			(uuid "a9eb5cf5-7af4-4e2a-b647-dcf33b054c50")
 		)
 		(fp_line
 			(start -0.87 6.37)
@@ -17480,39 +17540,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f2a0c918-e3f8-4997-a00e-3ae2b4939d12")
+			(uuid "09d02b44-758d-4f20-ad8c-4ff5c6b2e09c")
 		)
 		(fp_rect
 			(start -1 -3)
-			(end 34.5 6.5)
+			(end 44.5 6.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "7714cb29-092c-4f30-a7c6-8c018800b2e7")
+			(uuid "a046ba94-c708-4a77-8879-7988cc8b7428")
 		)
 		(fp_line
-			(start 6.75 1.75)
-			(end 26.75 1.75)
+			(start 21.75 0.75)
+			(end 21.75 2.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "fd69e240-5a6f-49a4-83f2-cb712d1c9d22")
+			(uuid "5ede5327-8909-48cb-ac59-4b25de81b727")
+		)
+		(fp_line
+			(start 6.75 1.75)
+			(end 36.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "4f762648-03ca-4b89-a33f-a54d2b321e0a")
 		)
 		(fp_rect
 			(start -0.75 -2.75)
-			(end 34.25 6.25)
+			(end 44.25 6.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "02eebf55-0f15-4595-8e17-d0bc2433e1f9")
+			(uuid "3a3cb420-357a-4cca-bda7-a0c4350b2134")
 		)
 		(fp_circle
 			(center 6.75 1.75)
@@ -17523,12 +17593,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "2881137f-d922-4325-bfde-8f686d2ac748")
+			(uuid "6555507a-1549-4f20-9ae7-0ffc7962b768")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 16.75 1.75 90)
+			(at 21.75 1.75 90)
 			(layer "F.Fab")
-			(uuid "6d685d39-5ac3-4b68-8605-4293b2959bfe")
+			(uuid "7ce01c3c-6cfc-4e90-8598-6d10a0bc89f2")
 			(effects
 				(font
 					(size 1 1)
@@ -17543,7 +17613,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "ce64dfc0-1e3d-41d7-a423-f8f489d83aca")
+			(uuid "41002ff6-6b93-4d93-b1d1-c1f5b9bbde8a")
 		)
 		(pad "" thru_hole circle
 			(at 5.35 -2.5 90)
@@ -17552,25 +17622,25 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "6d8a4413-7051-41a1-802f-83de85d22dad")
+			(uuid "ff7c7fa7-217a-4080-b8c8-52127537ffec")
 		)
 		(pad "" thru_hole circle
-			(at 28.15 -2.5 90)
+			(at 38.15 -2.5 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "57956c9e-4e38-45da-a706-2bf8823d8de4")
+			(uuid "4390f36e-a6be-4c98-a04f-90225dc539c5")
 		)
 		(pad "" thru_hole circle
-			(at 29.35 6 90)
+			(at 39.35 6 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "5bce5a92-be91-4a5f-9c31-e77259601537")
+			(uuid "e1f9c602-0a8d-4b48-b437-5dc17a63b662")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -17581,7 +17651,7 @@
 			(net "+5V")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "888c612e-d13b-4341-9592-73331bdd0a27")
+			(uuid "a7ea3e2b-5fb4-41f8-8e2e-f061c029f5ed")
 		)
 		(pad "2" thru_hole circle
 			(at 0 3.5 90)
@@ -17592,10 +17662,10 @@
 			(net "Net-(J4-Pin_7)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "7f5cd03c-615b-470b-afa0-456351accc45")
+			(uuid "eb05af0c-d5fb-4c8b-836e-052effd7921d")
 		)
 		(pad "3" thru_hole circle
-			(at 33.5 0 90)
+			(at 43.5 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -17603,31 +17673,31 @@
 			(net "Net-(J2-Pin_4)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "758486e3-4659-4103-80fb-aaa5ca6011da")
+			(uuid "9f8f3936-ae2f-4ef7-b1f0-3493d1e52ed9")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTA2043_Single_Slide.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP"
 			(offset
-				(xyz 0 0 0)
+				(xyz 21.75 -1.75 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 		(layer "F.Cu")
 		(uuid "194f3c62-6e04-4215-b85b-f78bed5e4445")
-		(at 354.3615 203.471 90)
-		(descr "Bourns PTA2043 single-gang slide potentiometer, 20 mm travel (PTA2043-2010CIA104 / -CIB104). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=33.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=22.8 / D=25.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=35 x 9.0; holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Courtyard = body + tabs + 0.25. KiCad's stock Potentiometer_Bourns_PTA2043_Single_Slide uses E=33.0 and 8.4 rows; the datasheet values are used (ruling R14). The 3D model is KiCad's stock PTA2043 model (built for E=33.0: its pin 3 is 0.5 mm short). Mount lugs are unnumbered (no net, ruling R13). Fab line = 20 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
-		(tags "Bourns PTA2043 slide potentiometer 20mm")
+		(at 354.356 207.408 90)
+		(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+		(tags "Bourns PTA3043 slide potentiometer 30mm")
 		(property "Reference" "RV17"
-			(at 16.75 -4 90)
+			(at 21.75 -4 90)
 			(layer "F.SilkS")
-			(uuid "06982c8c-f4a0-4cd6-88c2-91bc26dba449")
+			(uuid "1e1be1b4-0459-4863-a734-0afff0db8f60")
 			(effects
 				(font
 					(size 1 1)
@@ -17636,9 +17706,9 @@
 			)
 		)
 		(property "Value" "100kB"
-			(at 16.75 7.5 90)
+			(at 21.75 7.5 90)
 			(layer "F.Fab")
-			(uuid "937977d2-4767-44ab-968d-b4456e8312a9")
+			(uuid "02c78738-b6e2-41a7-9b44-1d1be2a437f0")
 			(effects
 				(font
 					(size 1 1)
@@ -17658,7 +17728,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17670,7 +17740,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17695,24 +17765,24 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 34.37 -2.87)
-			(end 29.7168 -2.87)
+			(start 44.37 -2.87)
+			(end 39.7168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "37032b50-7a32-4b97-a087-629c57c1d5d8")
+			(uuid "a139bcfa-ae6c-4aa5-9503-8ca6b47cffe9")
 		)
 		(fp_line
-			(start 26.5832 -2.87)
+			(start 36.5832 -2.87)
 			(end 6.9168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "306e4152-330e-4feb-a5f6-1dd6192e4102")
+			(uuid "47f65355-d9a3-4229-a67d-37d44bd29f54")
 		)
 		(fp_line
 			(start 3.7832 -2.87)
@@ -17722,7 +17792,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "0ed26d1c-b068-49fd-af3f-c8ab2053e9a0")
+			(uuid "c815aa7a-7407-41a0-89ee-e124deebb864")
 		)
 		(fp_line
 			(start -0.87 -2.87)
@@ -17732,7 +17802,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "2ab58e32-5e91-4398-916b-310e4721e582")
+			(uuid "2f045d5d-9524-4ed0-8e3e-e8fdecf61d10")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -17742,7 +17812,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "97efa55e-bf22-4a5a-b448-d5040337c220")
+			(uuid "6a0167bf-ec74-46f3-a952-9ef2a8584ed1")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -17752,17 +17822,17 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "4979e109-36b3-4b1d-b5a9-4742e318d7e4")
+			(uuid "185bb418-0968-4932-93e2-08b195b98cdd")
 		)
 		(fp_line
-			(start 34.37 -0.9114)
-			(end 34.37 -2.87)
+			(start 44.37 -0.9114)
+			(end 44.37 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "b5df833e-e255-4e44-8de4-9594e79a45fd")
+			(uuid "b96a183b-5e10-45ed-b438-e2296bafd940")
 		)
 		(fp_line
 			(start -0.87 1.26)
@@ -17772,7 +17842,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "73e9fc0b-4c1d-4923-81e6-43a00ae95fdd")
+			(uuid "14a26995-354e-44ad-ba02-6e367b591440")
 		)
 		(fp_line
 			(start -0.87 4.4114)
@@ -17782,37 +17852,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "5e633b18-94ee-446c-a548-a3cb106deeb1")
+			(uuid "b786a709-c021-468a-a9dc-05a376d74a45")
 		)
 		(fp_line
-			(start 34.37 6.37)
-			(end 34.37 0.9114)
+			(start 44.37 6.37)
+			(end 44.37 0.9114)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "92b6695d-f162-402b-a017-0797738edf03")
+			(uuid "a07c9776-f749-4576-a33d-ee055613ed43")
 		)
 		(fp_line
-			(start 30.9168 6.37)
-			(end 34.37 6.37)
+			(start 40.9168 6.37)
+			(end 44.37 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "72fd9f3e-b669-4553-896d-2ddab3cfd742")
+			(uuid "cdeb9b0a-117a-491d-a3db-5d260e95acde")
 		)
 		(fp_line
 			(start 5.7168 6.37)
-			(end 27.7832 6.37)
+			(end 37.7832 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "99041ec1-2e74-42dd-84d9-77277e4c7c6b")
+			(uuid "346c055b-b4ef-483f-b8e4-3b9bf540175d")
 		)
 		(fp_line
 			(start -0.87 6.37)
@@ -17822,39 +17892,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "785249e7-d886-485b-a393-5990bfc90092")
+			(uuid "a382951f-ecb0-4e47-90f9-cbbaace2ffe3")
 		)
 		(fp_rect
 			(start -1 -3)
-			(end 34.5 6.5)
+			(end 44.5 6.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "46edab08-2d9b-4b2b-945c-dd4caf9014c7")
+			(uuid "2d15f674-2ce9-4e86-964d-1dd63931ae48")
 		)
 		(fp_line
-			(start 6.75 1.75)
-			(end 26.75 1.75)
+			(start 21.75 0.75)
+			(end 21.75 2.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "9161e301-e684-4c0c-9e45-492a67e553cd")
+			(uuid "36af0d92-92b2-46c9-a558-9a33395ab926")
+		)
+		(fp_line
+			(start 6.75 1.75)
+			(end 36.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "5b3098fd-c2e1-4761-b461-1e817fc49490")
 		)
 		(fp_rect
 			(start -0.75 -2.75)
-			(end 34.25 6.25)
+			(end 44.25 6.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "2f6c678a-fed0-4e2e-852a-b6d44c6b642c")
+			(uuid "7e367415-c2ce-460d-ad32-eb42fd6b27d2")
 		)
 		(fp_circle
 			(center 6.75 1.75)
@@ -17865,12 +17945,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "4c709915-7d2d-40a7-bf57-3e9ed32ba31e")
+			(uuid "b74b134b-a065-4308-85f3-4ce8bb540fa7")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 16.75 1.75 90)
+			(at 21.75 1.75 90)
 			(layer "F.Fab")
-			(uuid "1ad12efd-3b4c-4394-b507-3634a64d2020")
+			(uuid "37b0ef4e-9109-42d2-9eb8-9a8dec04ea91")
 			(effects
 				(font
 					(size 1 1)
@@ -17885,7 +17965,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "413cb6e6-542f-4874-849d-b94169d55a43")
+			(uuid "3eda1b02-d1cf-4377-890e-6bea47700f1c")
 		)
 		(pad "" thru_hole circle
 			(at 5.35 -2.5 90)
@@ -17894,25 +17974,25 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "2d8630a3-62fc-4c24-9e1d-2faa29adb96f")
+			(uuid "9604daa0-c6d4-43a6-bc22-0a3ea370e7aa")
 		)
 		(pad "" thru_hole circle
-			(at 28.15 -2.5 90)
+			(at 38.15 -2.5 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "db9729b8-42ee-4ac2-859c-5bfd250277c6")
+			(uuid "0ac0bcf2-f346-4d9c-943b-b6f94531fe08")
 		)
 		(pad "" thru_hole circle
-			(at 29.35 6 90)
+			(at 39.35 6 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "d053ecd2-26e2-477e-b010-d5730cfda751")
+			(uuid "a3a00056-f28c-40af-a260-8ec40472ed37")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -17923,7 +18003,7 @@
 			(net "GNDPWR")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "036394f9-597d-4be2-96ef-85164128f5a1")
+			(uuid "96f1fb60-e96d-4aeb-af96-71f5ee219471")
 		)
 		(pad "2" thru_hole circle
 			(at 0 3.5 90)
@@ -17934,10 +18014,10 @@
 			(net "Net-(R186-Pad2)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "a53b2938-6226-4f70-9008-dfec54982d03")
+			(uuid "69fbcc91-fafd-4b3a-8c4b-8f8cec10d11c")
 		)
 		(pad "3" thru_hole circle
-			(at 33.5 0 90)
+			(at 43.5 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -17945,31 +18025,31 @@
 			(net "+15V")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "b4c473ec-5589-4f9b-b071-9a9090703efb")
+			(uuid "5d9194a9-2b88-4562-9d1a-7e90488b9bfc")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTA2043_Single_Slide.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP"
 			(offset
-				(xyz 0 0 0)
+				(xyz 21.75 -1.75 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 		(layer "F.Cu")
 		(uuid "76faca38-71e4-49e8-ad4b-6eaf665cd592")
-		(at 369.4495 203.437 90)
-		(descr "Bourns PTA2043 single-gang slide potentiometer, 20 mm travel (PTA2043-2010CIA104 / -CIB104). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=33.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=22.8 / D=25.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=35 x 9.0; holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Courtyard = body + tabs + 0.25. KiCad's stock Potentiometer_Bourns_PTA2043_Single_Slide uses E=33.0 and 8.4 rows; the datasheet values are used (ruling R14). The 3D model is KiCad's stock PTA2043 model (built for E=33.0: its pin 3 is 0.5 mm short). Mount lugs are unnumbered (no net, ruling R13). Fab line = 20 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
-		(tags "Bourns PTA2043 slide potentiometer 20mm")
+		(at 369.446 207.374 90)
+		(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+		(tags "Bourns PTA3043 slide potentiometer 30mm")
 		(property "Reference" "RV18"
-			(at 16.75 -4 90)
+			(at 21.75 -4 90)
 			(layer "F.SilkS")
-			(uuid "853b1df6-5335-45ef-92ef-aa6a72c18e87")
+			(uuid "cc1d9e18-2d89-42e6-b6bb-e1e526c4e578")
 			(effects
 				(font
 					(size 1 1)
@@ -17978,9 +18058,9 @@
 			)
 		)
 		(property "Value" "100kB"
-			(at 16.75 7.5 90)
+			(at 21.75 7.5 90)
 			(layer "F.Fab")
-			(uuid "9c476474-1c48-47e4-a05a-125c963b7fa8")
+			(uuid "adb83ec8-3c12-4245-a112-3d9b5d555642")
 			(effects
 				(font
 					(size 1 1)
@@ -18000,7 +18080,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -18012,7 +18092,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -18037,24 +18117,24 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 34.37 -2.87)
-			(end 29.7168 -2.87)
+			(start 44.37 -2.87)
+			(end 39.7168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "e40b39f0-a121-4fe2-99fa-479b307fa661")
+			(uuid "7d605900-42a9-432c-8cef-5cc7c8c939f3")
 		)
 		(fp_line
-			(start 26.5832 -2.87)
+			(start 36.5832 -2.87)
 			(end 6.9168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "58dc0ea7-1580-4647-a2f1-b0f75646ae79")
+			(uuid "472b82c1-4967-4bfd-8f5b-93fa02e9690e")
 		)
 		(fp_line
 			(start 3.7832 -2.87)
@@ -18064,7 +18144,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "36df4af6-7571-4be4-aa8d-0827a153cecb")
+			(uuid "8f77593c-3d0d-4f0a-adb4-8a82e5227de7")
 		)
 		(fp_line
 			(start -0.87 -2.87)
@@ -18074,7 +18154,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f69b8e63-beb4-4feb-a25f-26a99df02c9c")
+			(uuid "1328425c-c398-4960-81b1-25b864b49258")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -18084,7 +18164,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "eb4bf4ac-5d1e-4f85-940f-192f75283f0e")
+			(uuid "bb23dc51-1e00-4e67-997b-eb8527a3655e")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -18094,17 +18174,17 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d85a4b9f-0877-4073-a5ea-968fc9807eb5")
+			(uuid "962f2b6d-c11b-4ea3-a977-b4a755e784ac")
 		)
 		(fp_line
-			(start 34.37 -0.9114)
-			(end 34.37 -2.87)
+			(start 44.37 -0.9114)
+			(end 44.37 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "21c9ffd7-74cc-401e-a115-aa1d5c6e92b2")
+			(uuid "73c754c7-87fa-44f2-b03f-50f79c2846aa")
 		)
 		(fp_line
 			(start -0.87 1.26)
@@ -18114,7 +18194,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ea77f1fb-9bcd-42ce-86b3-4b2d000a0852")
+			(uuid "44aef1f3-3609-4f14-9a4b-fb6ee313c6aa")
 		)
 		(fp_line
 			(start -0.87 4.4114)
@@ -18124,37 +18204,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "20214c9e-4cfd-4466-b3f8-a6cda21a5508")
+			(uuid "ca0f1e96-98fc-478a-a24c-d422499be55d")
 		)
 		(fp_line
-			(start 34.37 6.37)
-			(end 34.37 0.9114)
+			(start 44.37 6.37)
+			(end 44.37 0.9114)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ce03af53-ec9f-48b0-bedc-9f5e8d9150ed")
+			(uuid "f8f6ba04-78c0-427c-ab95-2d5f8661b466")
 		)
 		(fp_line
-			(start 30.9168 6.37)
-			(end 34.37 6.37)
+			(start 40.9168 6.37)
+			(end 44.37 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "2d2cfa36-f2c7-480b-9c0a-86a3f931fbf8")
+			(uuid "b8a46f30-ca40-47bf-af9c-e69732f5e6f9")
 		)
 		(fp_line
 			(start 5.7168 6.37)
-			(end 27.7832 6.37)
+			(end 37.7832 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "1de2e1e7-3483-431a-9445-1aac360d6b84")
+			(uuid "c4206f8b-e731-4ce6-877c-0756daaeeb7b")
 		)
 		(fp_line
 			(start -0.87 6.37)
@@ -18164,39 +18244,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "3e3d7b21-cac0-4d6e-841c-b25ba0927385")
+			(uuid "29dda0fa-ef8f-4c23-a1fc-6809669a00de")
 		)
 		(fp_rect
 			(start -1 -3)
-			(end 34.5 6.5)
+			(end 44.5 6.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "03e57cd7-94bd-4ca3-a2ae-c732ac2a4402")
+			(uuid "76af863a-9c41-4351-9470-b9648d78c0f3")
 		)
 		(fp_line
-			(start 6.75 1.75)
-			(end 26.75 1.75)
+			(start 21.75 0.75)
+			(end 21.75 2.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "33e4c695-992d-4007-9ff9-d5d28b9476c4")
+			(uuid "6ce6961b-bcd0-4542-bddc-2143c37a8027")
+		)
+		(fp_line
+			(start 6.75 1.75)
+			(end 36.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "0e489681-32be-4c28-852f-a3bbfcfeec3c")
 		)
 		(fp_rect
 			(start -0.75 -2.75)
-			(end 34.25 6.25)
+			(end 44.25 6.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "2c8a1dbf-243a-4b2d-9e87-b0149d7f978d")
+			(uuid "9a918fca-a7df-48a2-8e51-49f9a8487395")
 		)
 		(fp_circle
 			(center 6.75 1.75)
@@ -18207,12 +18297,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "93eaa276-61bd-4e29-b6b1-74cc7c5d66ec")
+			(uuid "5c53cc68-4862-4b72-a757-eebca5b1365a")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 16.75 1.75 90)
+			(at 21.75 1.75 90)
 			(layer "F.Fab")
-			(uuid "f5f9db8e-999c-4ac0-834a-adf6a935e487")
+			(uuid "dea25c14-b0ea-4167-aedb-cb59bf2ad5e9")
 			(effects
 				(font
 					(size 1 1)
@@ -18227,7 +18317,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "23f3cce8-7858-4435-af0e-7bf8f3acca61")
+			(uuid "f1d00d8a-0765-4cbe-a14e-53ba709079e4")
 		)
 		(pad "" thru_hole circle
 			(at 5.35 -2.5 90)
@@ -18236,25 +18326,25 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "9ba13fac-81f5-4aa3-945e-3d34a277068a")
+			(uuid "f716235c-93be-47e9-be1b-317ff5d48b9a")
 		)
 		(pad "" thru_hole circle
-			(at 28.15 -2.5 90)
+			(at 38.15 -2.5 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "cd8e3cbd-24d7-49ea-9ff8-d49b67d89b09")
+			(uuid "0486d3f1-c4af-430d-bb94-b3c0aceb169b")
 		)
 		(pad "" thru_hole circle
-			(at 29.35 6 90)
+			(at 39.35 6 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "bf5c906e-ba78-4f87-9c2d-417ab8edc1c1")
+			(uuid "45f21b88-e061-4ce6-809e-d21f06880295")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -18265,7 +18355,7 @@
 			(net "GNDPWR")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "a7cae82e-ec06-4c88-97b7-d7591266f62c")
+			(uuid "bece40e3-8772-4dc9-9ae7-734b2ddbf406")
 		)
 		(pad "2" thru_hole circle
 			(at 0 3.5 90)
@@ -18276,10 +18366,10 @@
 			(net "Net-(J5-Pin_3)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "9ea1d2ba-df57-4d0a-8cc6-a4da6c5d7254")
+			(uuid "fb537903-cffb-4464-9078-93800b36af64")
 		)
 		(pad "3" thru_hole circle
-			(at 33.5 0 90)
+			(at 43.5 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -18287,31 +18377,31 @@
 			(net "Net-(J5-Pin_2)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "73556e49-6105-4e68-a5ad-b802dd10e455")
+			(uuid "022f6228-aedb-4087-83e8-f525862c3634")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTA2043_Single_Slide.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP"
 			(offset
-				(xyz 0 0 0)
+				(xyz 21.75 -1.75 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 		(layer "F.Cu")
 		(uuid "0ee6d082-59c2-4c5f-95b7-42290592c544")
-		(at 390.889 203.3295 90)
-		(descr "Bourns PTA2043 single-gang slide potentiometer, 20 mm travel (PTA2043-2010CIA104 / -CIB104). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=33.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=22.8 / D=25.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=35 x 9.0; holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Courtyard = body + tabs + 0.25. KiCad's stock Potentiometer_Bourns_PTA2043_Single_Slide uses E=33.0 and 8.4 rows; the datasheet values are used (ruling R14). The 3D model is KiCad's stock PTA2043 model (built for E=33.0: its pin 3 is 0.5 mm short). Mount lugs are unnumbered (no net, ruling R13). Fab line = 20 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
-		(tags "Bourns PTA2043 slide potentiometer 20mm")
+		(at 390.891 207.266 90)
+		(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+		(tags "Bourns PTA3043 slide potentiometer 30mm")
 		(property "Reference" "RV19"
-			(at 16.75 -4 90)
+			(at 21.75 -4 90)
 			(layer "F.SilkS")
-			(uuid "24241ba2-af8d-4740-82f0-a264e022327f")
+			(uuid "ee40b80a-50d1-43c7-9de1-5593b6e34dd8")
 			(effects
 				(font
 					(size 1 1)
@@ -18320,9 +18410,9 @@
 			)
 		)
 		(property "Value" "100kB"
-			(at 16.75 7.5 90)
+			(at 21.75 7.5 90)
 			(layer "F.Fab")
-			(uuid "440a4f2c-8442-45b4-9c51-c59c15268c2c")
+			(uuid "dac44cc9-fc48-497c-8eac-12e869f0451c")
 			(effects
 				(font
 					(size 1 1)
@@ -18342,7 +18432,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -18354,7 +18444,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -18379,24 +18469,24 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 34.37 -2.87)
-			(end 29.7168 -2.87)
+			(start 44.37 -2.87)
+			(end 39.7168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ca75d8a4-44df-499b-8f41-6f79cadb11b4")
+			(uuid "2e724b19-6ee2-46f4-93da-0cfb55c639c5")
 		)
 		(fp_line
-			(start 26.5832 -2.87)
+			(start 36.5832 -2.87)
 			(end 6.9168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "68a5486c-05ba-4725-9419-0c4d0c004cb5")
+			(uuid "3537a515-3059-4084-b093-b01e0e1eb723")
 		)
 		(fp_line
 			(start 3.7832 -2.87)
@@ -18406,7 +18496,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "0c4d4130-4c89-434d-8986-a9149acb9b26")
+			(uuid "b051fd3e-0251-4132-bedb-8c6c646a3f4a")
 		)
 		(fp_line
 			(start -0.87 -2.87)
@@ -18416,7 +18506,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "2c64b980-b66a-4dab-859b-dd1b371eb447")
+			(uuid "d55f1d0f-1410-419a-937a-2b62046d8c32")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -18426,7 +18516,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ec40f861-1c4d-493e-906b-9d7579f9973e")
+			(uuid "d7d79f2b-f294-4ad6-989a-dc4b68b0029c")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -18436,17 +18526,17 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "239cecf9-241a-4d33-9250-54c500412b4c")
+			(uuid "91622352-c2ba-43ce-903b-ebde8470ced3")
 		)
 		(fp_line
-			(start 34.37 -0.9114)
-			(end 34.37 -2.87)
+			(start 44.37 -0.9114)
+			(end 44.37 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "951d11b1-1c25-4976-8422-87009a485d03")
+			(uuid "e81cc235-3524-4e23-9b2f-cf9e3eb2347f")
 		)
 		(fp_line
 			(start -0.87 1.26)
@@ -18456,7 +18546,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d6c97eac-9dc6-419f-930d-4d808a81b0ac")
+			(uuid "a1400f8c-dc70-4151-8ed3-418184f1abca")
 		)
 		(fp_line
 			(start -0.87 4.4114)
@@ -18466,37 +18556,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "adb17567-ae26-4d43-9eb8-00340fffb2d3")
+			(uuid "27bb6e2b-a7f7-42b1-b1ff-379ef0f03976")
 		)
 		(fp_line
-			(start 34.37 6.37)
-			(end 34.37 0.9114)
+			(start 44.37 6.37)
+			(end 44.37 0.9114)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "0c1261bd-257d-4752-be47-cd36598ab7fc")
+			(uuid "968d7671-0e76-4cef-9cf1-84eb540da3a2")
 		)
 		(fp_line
-			(start 30.9168 6.37)
-			(end 34.37 6.37)
+			(start 40.9168 6.37)
+			(end 44.37 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ccb1f361-4614-4c64-9f03-f8292a1733ab")
+			(uuid "8e008032-5857-4228-a1d8-e81841f904cc")
 		)
 		(fp_line
 			(start 5.7168 6.37)
-			(end 27.7832 6.37)
+			(end 37.7832 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d2571023-5b5a-483c-9698-a4dc70210c61")
+			(uuid "ad222964-f909-4237-8fa1-a85c8f7cb006")
 		)
 		(fp_line
 			(start -0.87 6.37)
@@ -18506,39 +18596,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "e78a9a0b-2ea3-45dd-8f94-0726ec48b934")
+			(uuid "0a7634a5-4d54-4f9b-9324-5c5b3032812c")
 		)
 		(fp_rect
 			(start -1 -3)
-			(end 34.5 6.5)
+			(end 44.5 6.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "f4db80c5-90c7-4c83-9dea-302ae300862b")
+			(uuid "9b39b0fe-a123-4ac8-9d05-dec73260af88")
 		)
 		(fp_line
-			(start 6.75 1.75)
-			(end 26.75 1.75)
+			(start 21.75 0.75)
+			(end 21.75 2.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "4ab8d391-b56f-4c95-adee-4e3e6cb6c8d7")
+			(uuid "ecf2f176-f8c9-4ed9-967f-4a3f806b8a13")
+		)
+		(fp_line
+			(start 6.75 1.75)
+			(end 36.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "45255bc8-ce52-4f48-8718-620f6e5c0e6f")
 		)
 		(fp_rect
 			(start -0.75 -2.75)
-			(end 34.25 6.25)
+			(end 44.25 6.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "38ede8a8-bb9f-4ebc-8d99-33759f6d2f45")
+			(uuid "10c65b1b-c14b-49cb-8a80-6b09f18a68ff")
 		)
 		(fp_circle
 			(center 6.75 1.75)
@@ -18549,12 +18649,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "96e9f3da-5c30-4342-b2fd-1670503fb93c")
+			(uuid "f3b56dbd-4b77-4a63-a601-2deef1870e98")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 16.75 1.75 90)
+			(at 21.75 1.75 90)
 			(layer "F.Fab")
-			(uuid "c2f07a26-6fa5-4c25-b2c1-e269a9d1cd07")
+			(uuid "94f44cb1-bb15-4334-9d7b-994605c709a1")
 			(effects
 				(font
 					(size 1 1)
@@ -18569,7 +18669,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "1f257ccf-1add-4cf6-8055-790a8c5d83a8")
+			(uuid "bb0100fc-042f-4bcd-8556-b2e9aa8ea4b0")
 		)
 		(pad "" thru_hole circle
 			(at 5.35 -2.5 90)
@@ -18578,25 +18678,25 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "c77b184c-a51e-4194-93bd-e5801f3b56dd")
+			(uuid "eca60a48-e78c-46d7-9013-37396d9109a9")
 		)
 		(pad "" thru_hole circle
-			(at 28.15 -2.5 90)
+			(at 38.15 -2.5 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "d8c90b12-7b5a-4208-9a65-4e7e903fbf88")
+			(uuid "15b5049a-9057-43b6-a618-b8dde28a404a")
 		)
 		(pad "" thru_hole circle
-			(at 29.35 6 90)
+			(at 39.35 6 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "0ca33f32-fc20-499f-a04a-aa091a381c4f")
+			(uuid "aa65cd2c-e579-4d98-b171-01a55b9969c2")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -18607,7 +18707,7 @@
 			(net "+5V")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "43c366a7-f0a4-4829-99da-f975946b920f")
+			(uuid "a8965c99-9014-44c1-85aa-79bd1074f52b")
 		)
 		(pad "2" thru_hole circle
 			(at 0 3.5 90)
@@ -18618,10 +18718,10 @@
 			(net "Net-(R189-Pad2)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "b2bccb40-8be9-44f0-965a-b19241f08279")
+			(uuid "08023f6e-482a-4f5a-8636-1359f0beb0a8")
 		)
 		(pad "3" thru_hole circle
-			(at 33.5 0 90)
+			(at 43.5 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -18629,31 +18729,31 @@
 			(net "Net-(J6-Pin_3)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "656db0af-07f7-4706-af79-c2e02c353943")
+			(uuid "194a409a-4f78-4a5a-adb3-2e948438778b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTA2043_Single_Slide.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP"
 			(offset
-				(xyz 0 0 0)
+				(xyz 21.75 -1.75 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 		(layer "F.Cu")
 		(uuid "000f9c18-5bc8-471c-8a42-1b18eb90b394")
-		(at 405.94 203.4075 90)
-		(descr "Bourns PTA2043 single-gang slide potentiometer, 20 mm travel (PTA2043-2010CIA104 / -CIB104). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=33.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=22.8 / D=25.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=35 x 9.0; holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Courtyard = body + tabs + 0.25. KiCad's stock Potentiometer_Bourns_PTA2043_Single_Slide uses E=33.0 and 8.4 rows; the datasheet values are used (ruling R14). The 3D model is KiCad's stock PTA2043 model (built for E=33.0: its pin 3 is 0.5 mm short). Mount lugs are unnumbered (no net, ruling R13). Fab line = 20 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
-		(tags "Bourns PTA2043 slide potentiometer 20mm")
+		(at 405.937 207.344 90)
+		(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+		(tags "Bourns PTA3043 slide potentiometer 30mm")
 		(property "Reference" "RV20"
-			(at 16.75 -4 90)
+			(at 21.75 -4 90)
 			(layer "F.SilkS")
-			(uuid "a8dccbea-e91b-4682-8fd4-a6794de628b5")
+			(uuid "e396ce7a-206c-4772-9754-b88531eaa4bc")
 			(effects
 				(font
 					(size 1 1)
@@ -18662,9 +18762,9 @@
 			)
 		)
 		(property "Value" "100kA"
-			(at 16.75 7.5 90)
+			(at 21.75 7.5 90)
 			(layer "F.Fab")
-			(uuid "2b903be4-5fb4-49e1-909d-574d6aeed161")
+			(uuid "a3399cf7-a759-4ea3-a823-eb781abb804a")
 			(effects
 				(font
 					(size 1 1)
@@ -18684,7 +18784,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -18696,7 +18796,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIA104"
+		(property "MPN" "PTA3043-2015DPA104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -18721,24 +18821,24 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 34.37 -2.87)
-			(end 29.7168 -2.87)
+			(start 44.37 -2.87)
+			(end 39.7168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "cfdba763-0ef7-4386-a114-5554a429cadc")
+			(uuid "8f2a9609-9eb6-4de9-87aa-8053541fd318")
 		)
 		(fp_line
-			(start 26.5832 -2.87)
+			(start 36.5832 -2.87)
 			(end 6.9168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "94b039d1-0911-4c01-b3d8-f50e2aa32344")
+			(uuid "b29db39e-06cf-43ce-b4f8-d1723ba11ae2")
 		)
 		(fp_line
 			(start 3.7832 -2.87)
@@ -18748,7 +18848,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d3f3a13b-3034-4c00-bd7c-c9a6f1ea831d")
+			(uuid "6a6854d5-b92a-4b62-981c-1e24e4438d12")
 		)
 		(fp_line
 			(start -0.87 -2.87)
@@ -18758,7 +18858,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "0a2ade28-0dd8-442e-a8e8-09e884f8ee2f")
+			(uuid "2d97cad5-174b-480f-a849-8be0ad0fef90")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -18768,7 +18868,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "1d8e760f-7585-4ca4-a1b1-8d21af49deff")
+			(uuid "ee422451-5b5d-46b5-b1f8-ac3bdb1a19d4")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -18778,17 +18878,17 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "06b1e6de-8b3e-4142-9691-ab55e3a79d1d")
+			(uuid "59a6a7ab-cd8a-4f92-b50d-778ddd1c0c1e")
 		)
 		(fp_line
-			(start 34.37 -0.9114)
-			(end 34.37 -2.87)
+			(start 44.37 -0.9114)
+			(end 44.37 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "8a01ee23-d3a6-4211-a599-0f1b994d0fd3")
+			(uuid "baa71d33-5435-4d8e-9f7a-e32e29de574c")
 		)
 		(fp_line
 			(start -0.87 1.26)
@@ -18798,7 +18898,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "0a273229-063d-4d58-bd6c-2165cdeceb9d")
+			(uuid "ab6c5d46-b0f8-47b8-a5c7-be77d2382ec5")
 		)
 		(fp_line
 			(start -0.87 4.4114)
@@ -18808,37 +18908,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "562076a2-90cc-4b9c-bfed-e52ac0ded144")
+			(uuid "d9047e73-b074-4055-8fc2-9681a5abc55e")
 		)
 		(fp_line
-			(start 34.37 6.37)
-			(end 34.37 0.9114)
+			(start 44.37 6.37)
+			(end 44.37 0.9114)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "1d50f21c-a8d4-4241-8d55-f145e03c26fb")
+			(uuid "763b1fbc-3519-4ca6-b7df-85081b44c084")
 		)
 		(fp_line
-			(start 30.9168 6.37)
-			(end 34.37 6.37)
+			(start 40.9168 6.37)
+			(end 44.37 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "fe692fc1-e3b4-40b3-b368-8b5e8dafc32f")
+			(uuid "efc8473b-28fd-4e0c-aed5-7f5b4cc1a3c5")
 		)
 		(fp_line
 			(start 5.7168 6.37)
-			(end 27.7832 6.37)
+			(end 37.7832 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d109c2da-6c73-40be-a6dd-790cdb2a0442")
+			(uuid "5d0f1352-c903-4b67-a634-f1433c627aa5")
 		)
 		(fp_line
 			(start -0.87 6.37)
@@ -18848,39 +18948,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "6dd13a96-43dc-41d5-8411-6a2e9aad815d")
+			(uuid "a23f6d75-fc29-4579-a297-bbe8fefbb374")
 		)
 		(fp_rect
 			(start -1 -3)
-			(end 34.5 6.5)
+			(end 44.5 6.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "a8211417-4292-45c1-91b0-c71f5e824412")
+			(uuid "ed0602c8-27ee-4be4-aef7-d58697eb7a2d")
 		)
 		(fp_line
-			(start 6.75 1.75)
-			(end 26.75 1.75)
+			(start 21.75 0.75)
+			(end 21.75 2.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "593c13cc-3126-49f8-b2c5-ffad3b67c79f")
+			(uuid "1ecace8f-807c-4b1f-a3b8-e75654395411")
+		)
+		(fp_line
+			(start 6.75 1.75)
+			(end 36.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "e6167d3a-09ae-4ade-8bd2-c026ef07454a")
 		)
 		(fp_rect
 			(start -0.75 -2.75)
-			(end 34.25 6.25)
+			(end 44.25 6.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "8e18862b-b1e0-4eb9-808f-04536ffe5edd")
+			(uuid "12751c3c-884f-45cf-b90a-7ffb96c859a8")
 		)
 		(fp_circle
 			(center 6.75 1.75)
@@ -18891,12 +19001,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "f7b559e7-c78f-4f6a-8bdc-7ee7fa958c13")
+			(uuid "2406ba0f-343d-4695-94e3-2bed34eb848c")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 16.75 1.75 90)
+			(at 21.75 1.75 90)
 			(layer "F.Fab")
-			(uuid "f0c1f39e-b486-4d12-a82f-f0d3e1c4c622")
+			(uuid "c301d9a0-a09c-47b9-839d-294ce79979a5")
 			(effects
 				(font
 					(size 1 1)
@@ -18911,7 +19021,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "c4b0a93c-fdd8-43cc-8728-02b09b55071e")
+			(uuid "fc9931a7-6a44-4a03-8c96-6b41e3cd6985")
 		)
 		(pad "" thru_hole circle
 			(at 5.35 -2.5 90)
@@ -18920,25 +19030,25 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "3ad5722e-45b9-4209-b900-f05019e0dd28")
+			(uuid "a0353619-7889-4c03-822a-f4c49038748e")
 		)
 		(pad "" thru_hole circle
-			(at 28.15 -2.5 90)
+			(at 38.15 -2.5 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "2d4a03c5-f161-4636-91e9-8986db065747")
+			(uuid "08ff00bf-ef72-44be-a0c7-3f25a949d13c")
 		)
 		(pad "" thru_hole circle
-			(at 29.35 6 90)
+			(at 39.35 6 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "820d5568-c66f-4831-870a-201b7f3def5e")
+			(uuid "cf992dce-f421-49cf-9a3d-3b82ac9a62c7")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -18949,7 +19059,7 @@
 			(net "+5V")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "f8f5de9b-908e-4f85-bd08-d35412b3e4c2")
+			(uuid "c71bd3e5-a44f-4827-9b8c-552e3b9bbd45")
 		)
 		(pad "2" thru_hole circle
 			(at 0 3.5 90)
@@ -18960,10 +19070,10 @@
 			(net "Net-(R191-Pad2)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "e2be91d1-f610-40f2-95a0-17419cf20b60")
+			(uuid "409eadee-daca-4e31-be9f-731523685b9c")
 		)
 		(pad "3" thru_hole circle
-			(at 33.5 0 90)
+			(at 43.5 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -18971,31 +19081,31 @@
 			(net "Net-(U18A--)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "64d4efe6-cf96-481a-abde-a9aea855fb0a")
+			(uuid "a99c6f0b-f230-4501-903a-f842829526ec")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTA2043_Single_Slide.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP"
 			(offset
-				(xyz 0 0 0)
+				(xyz 21.75 -1.75 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 		(layer "F.Cu")
 		(uuid "6cd29649-0165-47d9-8399-be32465fa4a3")
-		(at 420.943 203.4105 90)
-		(descr "Bourns PTA2043 single-gang slide potentiometer, 20 mm travel (PTA2043-2010CIA104 / -CIB104). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=33.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=22.8 / D=25.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=35 x 9.0; holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Courtyard = body + tabs + 0.25. KiCad's stock Potentiometer_Bourns_PTA2043_Single_Slide uses E=33.0 and 8.4 rows; the datasheet values are used (ruling R14). The 3D model is KiCad's stock PTA2043 model (built for E=33.0: its pin 3 is 0.5 mm short). Mount lugs are unnumbered (no net, ruling R13). Fab line = 20 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
-		(tags "Bourns PTA2043 slide potentiometer 20mm")
+		(at 420.944 207.347 90)
+		(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+		(tags "Bourns PTA3043 slide potentiometer 30mm")
 		(property "Reference" "RV21"
-			(at 16.75 -4 90)
+			(at 21.75 -4 90)
 			(layer "F.SilkS")
-			(uuid "bc2eeaa3-2ee1-49a5-8c07-fc0041f4f528")
+			(uuid "48872839-4d39-40ff-84c7-f5ab949b31b2")
 			(effects
 				(font
 					(size 1 1)
@@ -19004,9 +19114,9 @@
 			)
 		)
 		(property "Value" "100kB"
-			(at 16.75 7.5 90)
+			(at 21.75 7.5 90)
 			(layer "F.Fab")
-			(uuid "db336409-402b-4f0a-93d7-32b4023b46a1")
+			(uuid "c3ffcfae-ecff-46fb-b4d7-8840f6fb0ac6")
 			(effects
 				(font
 					(size 1 1)
@@ -19026,7 +19136,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19038,7 +19148,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19063,24 +19173,24 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 34.37 -2.87)
-			(end 29.7168 -2.87)
+			(start 44.37 -2.87)
+			(end 39.7168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f6496548-85b3-4859-aacb-1a3e552ff0d6")
+			(uuid "5eddfb4b-3d6e-4487-9014-79b15895eb79")
 		)
 		(fp_line
-			(start 26.5832 -2.87)
+			(start 36.5832 -2.87)
 			(end 6.9168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "121a3250-df46-48de-9fbe-013a07025d4f")
+			(uuid "3070c3e2-fd5d-40ad-913d-086227bef55d")
 		)
 		(fp_line
 			(start 3.7832 -2.87)
@@ -19090,7 +19200,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "8ddd660a-c4a4-41f0-bd81-dc8b3e65c599")
+			(uuid "f1ad5efd-775d-46bd-8749-23390672d514")
 		)
 		(fp_line
 			(start -0.87 -2.87)
@@ -19100,7 +19210,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "039deaf9-9b8b-4f9b-a080-d6cc52248ec1")
+			(uuid "5c0cd5f5-cd61-4951-81ff-eebcc3ec76bf")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -19110,7 +19220,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ef7ef220-0bd9-476e-99e0-4c871f85f213")
+			(uuid "609a0667-4260-4dfc-86e1-6e7ca54f9b02")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -19120,17 +19230,17 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "05f65eed-2902-4c1d-b931-bde72b24e7e1")
+			(uuid "c2bac340-4b0b-4644-a7e8-fb806fa60409")
 		)
 		(fp_line
-			(start 34.37 -0.9114)
-			(end 34.37 -2.87)
+			(start 44.37 -0.9114)
+			(end 44.37 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "0ddb5c6d-4a11-4f4f-898b-fbfb92d3148e")
+			(uuid "ce705e13-a0c0-480b-b294-93e12847568a")
 		)
 		(fp_line
 			(start -0.87 1.26)
@@ -19140,7 +19250,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d050e6fe-2be0-4efb-bc06-74c1d2750bc6")
+			(uuid "ea6d48be-9a46-4a30-b3ee-77a9993d4258")
 		)
 		(fp_line
 			(start -0.87 4.4114)
@@ -19150,37 +19260,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "4d56870c-00e6-44d0-aea7-d5a8c18a6a92")
+			(uuid "7e4e045f-dbbd-44af-994d-eee3ddb76f1a")
 		)
 		(fp_line
-			(start 34.37 6.37)
-			(end 34.37 0.9114)
+			(start 44.37 6.37)
+			(end 44.37 0.9114)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "0de98a95-015c-4393-a404-caabd4c9ddec")
+			(uuid "18526f48-6c40-4ef4-b9ac-fb1aaf4a421b")
 		)
 		(fp_line
-			(start 30.9168 6.37)
-			(end 34.37 6.37)
+			(start 40.9168 6.37)
+			(end 44.37 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "e80428bb-cafa-4212-9725-fb135d9d021a")
+			(uuid "6169b3db-f722-49ab-bc11-e1d8ba9057d4")
 		)
 		(fp_line
 			(start 5.7168 6.37)
-			(end 27.7832 6.37)
+			(end 37.7832 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "f87b4ea6-ff4f-433f-8040-6b08e43c42d6")
+			(uuid "caa382ea-18fa-4df2-add4-47a10cdae000")
 		)
 		(fp_line
 			(start -0.87 6.37)
@@ -19190,39 +19300,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "232e0b4d-4215-4711-87ed-1b4dc85c8086")
+			(uuid "8a6c0963-57f1-460e-8371-8cde49ab4430")
 		)
 		(fp_rect
 			(start -1 -3)
-			(end 34.5 6.5)
+			(end 44.5 6.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "3b376177-1fd4-44a8-ad06-e15818a2885c")
+			(uuid "210d0f2a-0447-4b31-9309-102d51ba53f8")
 		)
 		(fp_line
-			(start 6.75 1.75)
-			(end 26.75 1.75)
+			(start 21.75 0.75)
+			(end 21.75 2.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "647b9027-3bab-4f51-9740-e576ab03957a")
+			(uuid "359a7d10-06c9-4b21-9fb9-a31a8632242c")
+		)
+		(fp_line
+			(start 6.75 1.75)
+			(end 36.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "c711b590-e37f-4d73-80f6-45aceee99c2f")
 		)
 		(fp_rect
 			(start -0.75 -2.75)
-			(end 34.25 6.25)
+			(end 44.25 6.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "f5b503f8-d17e-46d5-9c5d-1276148725c4")
+			(uuid "9bb8ccda-868d-4d77-a18b-fd919b635b91")
 		)
 		(fp_circle
 			(center 6.75 1.75)
@@ -19233,12 +19353,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "0ec438f5-d4de-452c-ac58-15032c2482b2")
+			(uuid "a51c75a6-bff0-4158-907a-c53244d65785")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 16.75 1.75 90)
+			(at 21.75 1.75 90)
 			(layer "F.Fab")
-			(uuid "0cfac238-282b-4ad0-88d1-858fd563464b")
+			(uuid "10ad1dbc-66b6-4e0c-8819-2776eb197345")
 			(effects
 				(font
 					(size 1 1)
@@ -19253,7 +19373,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "9033485a-f393-41e2-9950-32cf7f2eb782")
+			(uuid "89e3093e-54a2-4eea-a835-25cc1f6be6d6")
 		)
 		(pad "" thru_hole circle
 			(at 5.35 -2.5 90)
@@ -19262,25 +19382,25 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "ac6fb939-1ede-49cd-b9be-c0e9c3c8b5fd")
+			(uuid "8e13fb7d-b0b9-442b-9f6a-f26929ed91a3")
 		)
 		(pad "" thru_hole circle
-			(at 28.15 -2.5 90)
+			(at 38.15 -2.5 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "23ac4815-b6a6-4cd0-b6c8-fe7e002220ca")
+			(uuid "9d2f3bf3-c352-4a06-a80e-9d411ce1b92b")
 		)
 		(pad "" thru_hole circle
-			(at 29.35 6 90)
+			(at 39.35 6 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "90db31fe-463b-4316-b34d-8c8bcdfe30cb")
+			(uuid "acc329ea-4bf8-4911-a6da-4bc094853baa")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -19291,7 +19411,7 @@
 			(net "GNDPWR")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "69d04381-1211-4e3e-a137-b115beb0a515")
+			(uuid "90c6676b-3843-4339-8ff1-ad64d89b996c")
 		)
 		(pad "2" thru_hole circle
 			(at 0 3.5 90)
@@ -19302,10 +19422,10 @@
 			(net "Net-(Q42-B)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "538ad980-e1f0-472d-80c3-b9d9998917cc")
+			(uuid "beef5b21-347b-49e4-967e-31f5128ac91b")
 		)
 		(pad "3" thru_hole circle
-			(at 33.5 0 90)
+			(at 43.5 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -19313,31 +19433,31 @@
 			(net "Net-(J5-Pin_6)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "7828337d-b280-47da-81d2-e8ce7c65850f")
+			(uuid "b313f4b6-7f81-4fb1-ad8b-837bade408d5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTA2043_Single_Slide.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP"
 			(offset
-				(xyz 0 0 0)
+				(xyz 21.75 -1.75 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTL20_Single_Slide_LED"
+	(footprint "sh-101:Potentiometer_Bourns_PTL30_Single_Slide_LED"
 		(layer "F.Cu")
 		(uuid "8b3bacc1-eaee-4151-b4d6-482be317be95")
-		(at 495.873 201.7955 90)
-		(descr "Bourns PTL20 slide potentiometer with LED, 20 mm travel (PTL20-10O0-105B2). Bourns PTL datasheet PTL.pdf p.1 'Mounting Hole Detail': column 2,1,L,E at 2.5 (7.5 span), pin 3 and B at 30.0 in line with 1 and E, holes 1.1 +0.2/-0 (drilled 1.2) 6 plcs; body 35.0 x 9.0 (p.1 top view) with its centreline between pins 1 and L (hole detail) and the pins centred along the body (p.1 side view). LED pins L, E, B are unnumbered pads (LED unused, no net, ruling R13). No KiCad stock 3D model.")
-		(tags "Bourns PTL20 slide potentiometer LED 20mm")
+		(at 495.872 205.732 90)
+		(descr "Bourns PTL30 slide potentiometer with LED, 30 mm travel (PTL30-15O0-105A2, 15 mm lever). Bourns PTL datasheet PTL.pdf REV. 10/19 p.2 '30 mm Length of Travel', 'Mounting Hole Detail': column 2,1,L,E at 2.5 (7.5 span), pin 3 and B at 40.0 in line with 1 and E, holes 1.1 +0.2/-0 (drilled 1.2) 6 plcs, no mounting tabs; body 45.0 x 9.0 (top view) with its centreline between pins 1 and L (hole detail), pins centred along the body and the 30.0 travel centred on the body centre mark (side view). Layout read as the component-side view: in the manufacturer STEP (lib file PTL30-15O0-105A2.STEP, internally PTL30-15A1-102B1, same 15 mm-lever mechanics) the 2-pin end lines up with the 2nd and 4th pins of the 4-pin column (3 with 1, B with E). LED pins L, E, B are unnumbered pads (LED unused, no net, ruling R13). Mid-travel = (20, 1.25), F.Fab tick; F.Fab line = 30 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/PTL.pdf")
+		(tags "Bourns PTL30 slide potentiometer LED 30mm")
 		(property "Reference" "RV22"
-			(at 15 -4.5 90)
+			(at 20 -4.5 90)
 			(layer "F.SilkS")
-			(uuid "e8e0a7ef-ec07-41c5-8542-f8ca18f9f708")
+			(uuid "6865ac55-d17c-4ffa-8dc0-9255574c5ddc")
 			(effects
 				(font
 					(size 1 1)
@@ -19345,10 +19465,10 @@
 				)
 			)
 		)
-		(property "Value" "1MB"
-			(at 15 7 90)
+		(property "Value" "1MA"
+			(at 20 7 90)
 			(layer "F.Fab")
-			(uuid "ad43660f-aa67-48d9-976e-a19c4766d693")
+			(uuid "d5f1382f-e5f8-4aea-a242-3252e1937cdd")
 			(effects
 				(font
 					(size 1 1)
@@ -19368,7 +19488,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel (built-in LED not used)"
+		(property "Description" "Slide potentiometer, 30 mm travel (built-in LED not used)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19380,7 +19500,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTL20-10O0-105B2"
+		(property "MPN" "PTL30-15O0-105A2"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19405,14 +19525,14 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 32.62 -3.37)
+			(start 42.62 -3.37)
 			(end 0.9114 -3.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "881dd48c-e4e2-491d-8591-d5907fdee923")
+			(uuid "de85610d-0d45-49c7-ba65-143999384aad")
 		)
 		(fp_line
 			(start -0.9114 -3.37)
@@ -19422,7 +19542,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "eb573068-dcf3-4fc3-beb8-3882ee489493")
+			(uuid "5f30f02f-975d-42b6-92ae-0efa34c84166")
 		)
 		(fp_line
 			(start -2.62 -3.37)
@@ -19432,7 +19552,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "2daff92e-0049-4152-b620-3cdb1eedaf76")
+			(uuid "3f0a0bc6-ea8e-42c9-9c79-67b291d54a07")
 		)
 		(fp_line
 			(start -1.6 -0.6)
@@ -19442,37 +19562,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "b6d7d877-08bf-417c-8934-b15795d9410e")
+			(uuid "237241e2-67b1-43aa-8c9c-97685b1ffcff")
 		)
 		(fp_line
-			(start 32.62 5.87)
-			(end 32.62 -3.37)
+			(start 42.62 5.87)
+			(end 42.62 -3.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "6876d5fb-f2cf-4f83-b4f5-78cd087e3c04")
+			(uuid "53a0257b-04d2-4094-a917-f8c97c4ee376")
 		)
 		(fp_line
-			(start 30.9114 5.87)
-			(end 32.62 5.87)
+			(start 40.9114 5.87)
+			(end 42.62 5.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "50571ccb-afa6-4cc8-a4e4-8aa5f22b0837")
+			(uuid "a662f8ed-8a0a-4b7b-9cfb-30e181d971ac")
 		)
 		(fp_line
 			(start 0.9114 5.87)
-			(end 29.0886 5.87)
+			(end 39.0886 5.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ca7d40f8-afdf-4ac7-a200-5c62b96d0204")
+			(uuid "3c361949-5a47-4bb5-b76c-a4282498f1b5")
 		)
 		(fp_line
 			(start -2.62 5.87)
@@ -19482,39 +19602,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "eaad7a25-2abb-4082-81c2-ea9a7c6bf904")
+			(uuid "dec149bd-6595-4b9f-8ceb-51da93906abc")
 		)
 		(fp_rect
 			(start -2.75 -3.5)
-			(end 32.75 6)
+			(end 42.75 6)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "ef06cddd-caba-4ea8-b56c-9997a3452c25")
+			(uuid "9dd6f456-b456-4120-b071-4bcda19410d6")
 		)
 		(fp_line
-			(start 5 1.25)
-			(end 25 1.25)
+			(start 20 0.25)
+			(end 20 2.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "38d296e4-009d-4642-8c2e-39816f0828b2")
+			(uuid "0cc5b5dc-71e9-48f3-b0dc-048a89c206a5")
+		)
+		(fp_line
+			(start 5 1.25)
+			(end 35 1.25)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "beced9f5-b582-4050-a7de-9120fcc4c149")
 		)
 		(fp_rect
 			(start -2.5 -3.25)
-			(end 32.5 5.75)
+			(end 42.5 5.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "2e08e0ff-7006-449e-a84c-b05617435f78")
+			(uuid "a3ddb59f-30f9-43f5-8723-54819fa932a6")
 		)
 		(fp_circle
 			(center 5 1.25)
@@ -19525,12 +19655,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "8da87566-3dbe-48aa-bdac-38e81b5bbb05")
+			(uuid "1b5e25d8-7323-4a17-85e3-97b92353e70e")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 15 1.25 90)
+			(at 20 1.25 90)
 			(layer "F.Fab")
-			(uuid "f5f61e19-9fc4-4d6e-8fbe-9962425d23bc")
+			(uuid "64aabbcd-82fb-4403-a75a-ac78b52061e5")
 			(effects
 				(font
 					(size 1 1)
@@ -19544,7 +19674,7 @@
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "236151e2-5d1f-484a-968a-cf4e0313df49")
+			(uuid "1cb10388-e0df-4eac-aacb-dee1372609d1")
 		)
 		(pad "" thru_hole circle
 			(at 0 5 90)
@@ -19552,15 +19682,15 @@
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "e98511f8-c965-4520-8772-033ee00d210c")
+			(uuid "ed8f23da-1bd9-4ca5-8bac-5af9ae65db7a")
 		)
 		(pad "" thru_hole circle
-			(at 30 5 90)
+			(at 40 5 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "e3c70e75-dfba-4bbb-9674-5dac7c9225c7")
+			(uuid "0eb1150b-cd60-4804-af79-2cecbfcde153")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -19571,7 +19701,7 @@
 			(net "Net-(J6-Pin_6)")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "d9c9064e-35c1-4990-8b94-5faed711bc04")
+			(uuid "bf4b05c6-505a-40c7-b2d1-9984417cce8a")
 		)
 		(pad "2" thru_hole circle
 			(at 0 -2.5 90)
@@ -19582,10 +19712,10 @@
 			(net "Net-(J6-Pin_4)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "b1ca32ba-dd35-4929-91e2-f2d05511edcd")
+			(uuid "0f218c0f-b0f6-476c-aed5-68f2160fa85d")
 		)
 		(pad "3" thru_hole circle
-			(at 30 0 90)
+			(at 40 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -19593,20 +19723,31 @@
 			(net "Net-(J6-Pin_4)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "bf3e5361-4651-44f3-b81a-5e56d7ffef7a")
+			(uuid "8d876701-115b-439b-adbc-9fb745bb4728")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTL30-15O0-105A2.STEP"
+			(offset
+				(xyz 20 -1.25 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTL20_Single_Slide_LED"
+	(footprint "sh-101:Potentiometer_Bourns_PTL30_Single_Slide_LED"
 		(layer "F.Cu")
 		(uuid "a742dfb8-4900-49e4-95ff-b342ae777381")
-		(at 510.933999 201.694 90)
-		(descr "Bourns PTL20 slide potentiometer with LED, 20 mm travel (PTL20-10O0-105B2). Bourns PTL datasheet PTL.pdf p.1 'Mounting Hole Detail': column 2,1,L,E at 2.5 (7.5 span), pin 3 and B at 30.0 in line with 1 and E, holes 1.1 +0.2/-0 (drilled 1.2) 6 plcs; body 35.0 x 9.0 (p.1 top view) with its centreline between pins 1 and L (hole detail) and the pins centred along the body (p.1 side view). LED pins L, E, B are unnumbered pads (LED unused, no net, ruling R13). No KiCad stock 3D model.")
-		(tags "Bourns PTL20 slide potentiometer LED 20mm")
+		(at 510.933999 205.631 90)
+		(descr "Bourns PTL30 slide potentiometer with LED, 30 mm travel (PTL30-15O0-105A2, 15 mm lever). Bourns PTL datasheet PTL.pdf REV. 10/19 p.2 '30 mm Length of Travel', 'Mounting Hole Detail': column 2,1,L,E at 2.5 (7.5 span), pin 3 and B at 40.0 in line with 1 and E, holes 1.1 +0.2/-0 (drilled 1.2) 6 plcs, no mounting tabs; body 45.0 x 9.0 (top view) with its centreline between pins 1 and L (hole detail), pins centred along the body and the 30.0 travel centred on the body centre mark (side view). Layout read as the component-side view: in the manufacturer STEP (lib file PTL30-15O0-105A2.STEP, internally PTL30-15A1-102B1, same 15 mm-lever mechanics) the 2-pin end lines up with the 2nd and 4th pins of the 4-pin column (3 with 1, B with E). LED pins L, E, B are unnumbered pads (LED unused, no net, ruling R13). Mid-travel = (20, 1.25), F.Fab tick; F.Fab line = 30 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/PTL.pdf")
+		(tags "Bourns PTL30 slide potentiometer LED 30mm")
 		(property "Reference" "RV23"
-			(at 15 -4.5 90)
+			(at 20 -4.5 90)
 			(layer "F.SilkS")
-			(uuid "4343565f-285f-460c-b020-ca6d5db966d4")
+			(uuid "3b93f722-9a06-4f97-a76d-bfb24137848a")
 			(effects
 				(font
 					(size 1 1)
@@ -19614,10 +19755,10 @@
 				)
 			)
 		)
-		(property "Value" "1MB"
-			(at 15 7 90)
+		(property "Value" "1MA"
+			(at 20 7 90)
 			(layer "F.Fab")
-			(uuid "362fe2d3-2af0-4b33-b41d-99788260e95d")
+			(uuid "788ebbf1-182a-4bc4-b263-76f338065e03")
 			(effects
 				(font
 					(size 1 1)
@@ -19637,7 +19778,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel (built-in LED not used)"
+		(property "Description" "Slide potentiometer, 30 mm travel (built-in LED not used)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19649,7 +19790,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTL20-10O0-105B2"
+		(property "MPN" "PTL30-15O0-105A2"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19674,14 +19815,14 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 32.62 -3.37)
+			(start 42.62 -3.37)
 			(end 0.9114 -3.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "5190abdd-ee91-410a-85c7-111185e9a564")
+			(uuid "3de6f5dd-6ebb-4275-985a-f0ef141a0d12")
 		)
 		(fp_line
 			(start -0.9114 -3.37)
@@ -19691,7 +19832,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "28ff15b5-6d0b-4921-a46d-877c98d0e9fb")
+			(uuid "75c6a5c0-8247-4122-9408-03a9c4592b74")
 		)
 		(fp_line
 			(start -2.62 -3.37)
@@ -19701,7 +19842,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "40584507-fb4e-40d6-846a-19e0e7f3c0c9")
+			(uuid "84749e07-b998-4e56-a658-bdc95ce14d8f")
 		)
 		(fp_line
 			(start -1.6 -0.6)
@@ -19711,37 +19852,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "fd22d303-4698-48bb-9401-e2c55abfa967")
+			(uuid "33f1c4aa-cbbe-49ed-a8bb-2b17766bbf50")
 		)
 		(fp_line
-			(start 32.62 5.87)
-			(end 32.62 -3.37)
+			(start 42.62 5.87)
+			(end 42.62 -3.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "1526cc42-8ace-4350-b46e-8dfb89dc94f5")
+			(uuid "9c0adb8f-c546-421d-b6b2-e1e8eb28c3f7")
 		)
 		(fp_line
-			(start 30.9114 5.87)
-			(end 32.62 5.87)
+			(start 40.9114 5.87)
+			(end 42.62 5.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "7e3f7810-c1e9-490a-87d0-4d9175bc3dca")
+			(uuid "0ac45ad5-9668-4fa1-b698-97ec750512b2")
 		)
 		(fp_line
 			(start 0.9114 5.87)
-			(end 29.0886 5.87)
+			(end 39.0886 5.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "053d240d-eac6-4082-8886-214da696abb8")
+			(uuid "c679908b-fb12-4062-8c97-bc0c1059b68f")
 		)
 		(fp_line
 			(start -2.62 5.87)
@@ -19751,39 +19892,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ffaa08de-4b32-45e6-90ca-e64cc6c7946c")
+			(uuid "69a3ba84-af8a-45d6-a7ff-8209941208fa")
 		)
 		(fp_rect
 			(start -2.75 -3.5)
-			(end 32.75 6)
+			(end 42.75 6)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "801405e3-136c-4767-ac56-28c86fb2f8e9")
+			(uuid "f5030dde-994a-45b6-ac51-252a1f763157")
 		)
 		(fp_line
-			(start 5 1.25)
-			(end 25 1.25)
+			(start 20 0.25)
+			(end 20 2.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "10b1ebc2-2802-4386-883c-117fef8ed38c")
+			(uuid "e0f09b70-f8bf-446e-8380-eb244d47a711")
+		)
+		(fp_line
+			(start 5 1.25)
+			(end 35 1.25)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "6e9de4a4-d70a-47a6-8380-572a0435c565")
 		)
 		(fp_rect
 			(start -2.5 -3.25)
-			(end 32.5 5.75)
+			(end 42.5 5.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "dbbe23cd-73bf-4499-a552-362294d9d61b")
+			(uuid "2dd3e34e-7423-46ec-8bd6-d3f02251872c")
 		)
 		(fp_circle
 			(center 5 1.25)
@@ -19794,12 +19945,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "99a2cd33-9677-4a68-b06b-14c4c3191a71")
+			(uuid "e12a72e2-a09b-4a89-b9fe-d40d8e743fe2")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 15 1.25 90)
+			(at 20 1.25 90)
 			(layer "F.Fab")
-			(uuid "f5707392-5c35-4c23-9ee1-4fbb3d03882c")
+			(uuid "190c0081-642d-48af-a0eb-9b8e42aa2f44")
 			(effects
 				(font
 					(size 1 1)
@@ -19813,7 +19964,7 @@
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "ced3b66d-465f-4545-ad60-1212efe0a4b8")
+			(uuid "502487bf-87cd-4b5e-b4cc-43dd1098a5df")
 		)
 		(pad "" thru_hole circle
 			(at 0 5 90)
@@ -19821,15 +19972,15 @@
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "e9ceab98-769b-4b2a-9f3c-df343ba5678a")
+			(uuid "84a7d44d-1104-43de-bb92-8e8fb28248e1")
 		)
 		(pad "" thru_hole circle
-			(at 30 5 90)
+			(at 40 5 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "34939f8c-4bb2-4617-9fea-0febe1094853")
+			(uuid "4e253c25-8d72-4812-a593-7ac01ae14644")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -19840,7 +19991,7 @@
 			(net "Net-(J6-Pin_10)")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "d4095d04-b700-4d9b-9cd1-6afd2f2f2d9e")
+			(uuid "8aaa6636-743f-49b6-821b-d840d11b8845")
 		)
 		(pad "2" thru_hole circle
 			(at 0 -2.5 90)
@@ -19851,10 +20002,10 @@
 			(net "Net-(J6-Pin_6)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "685cb759-1b5a-4f41-a7aa-62578d0ec6a9")
+			(uuid "6f1848fd-c75b-4baa-ba8a-8cf1267c52fd")
 		)
 		(pad "3" thru_hole circle
-			(at 30 0 90)
+			(at 40 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -19862,20 +20013,31 @@
 			(net "Net-(J6-Pin_6)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "67df40c8-99c3-4d82-a2c4-eb926a6e30ff")
+			(uuid "0b4c3e93-e0d1-4012-9c44-b91c9c0be4ec")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTL30-15O0-105A2.STEP"
+			(offset
+				(xyz 20 -1.25 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 		(layer "F.Cu")
 		(uuid "c1d45b4d-b4f6-4435-bc4a-69217328ef8c")
-		(at 525.5485 203.375 90)
-		(descr "Bourns PTA2043 single-gang slide potentiometer, 20 mm travel (PTA2043-2010CIA104 / -CIB104). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=33.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=22.8 / D=25.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=35 x 9.0; holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Courtyard = body + tabs + 0.25. KiCad's stock Potentiometer_Bourns_PTA2043_Single_Slide uses E=33.0 and 8.4 rows; the datasheet values are used (ruling R14). The 3D model is KiCad's stock PTA2043 model (built for E=33.0: its pin 3 is 0.5 mm short). Mount lugs are unnumbered (no net, ruling R13). Fab line = 20 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
-		(tags "Bourns PTA2043 slide potentiometer 20mm")
+		(at 525.544 207.312 90)
+		(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+		(tags "Bourns PTA3043 slide potentiometer 30mm")
 		(property "Reference" "RV24"
-			(at 16.75 -4 90)
+			(at 21.75 -4 90)
 			(layer "F.SilkS")
-			(uuid "940d355c-6626-4aa9-9a88-e01c47da4cec")
+			(uuid "49ce0e8a-f04a-41cc-885b-4f07c57026fa")
 			(effects
 				(font
 					(size 1 1)
@@ -19884,9 +20046,9 @@
 			)
 		)
 		(property "Value" "100kB"
-			(at 16.75 7.5 90)
+			(at 21.75 7.5 90)
 			(layer "F.Fab")
-			(uuid "f86d4d48-4cf6-4e60-95d3-d4e73cf45a3e")
+			(uuid "3a88fac4-3a19-4221-a010-3c572dc593bb")
 			(effects
 				(font
 					(size 1 1)
@@ -19906,7 +20068,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19918,7 +20080,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19943,24 +20105,24 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 34.37 -2.87)
-			(end 29.7168 -2.87)
+			(start 44.37 -2.87)
+			(end 39.7168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "7941c119-bb34-49b4-a9c0-2e256b1945d7")
+			(uuid "75a94386-6816-4e3b-aba5-b6346338bcaa")
 		)
 		(fp_line
-			(start 26.5832 -2.87)
+			(start 36.5832 -2.87)
 			(end 6.9168 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "1c798b20-8331-45db-9c14-6ae64a866080")
+			(uuid "089a9b04-b27d-46e2-b36e-f82d81cd9d1b")
 		)
 		(fp_line
 			(start 3.7832 -2.87)
@@ -19970,7 +20132,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "2540a94a-f9c3-4595-8109-009e1655bc00")
+			(uuid "52cd4c27-3d6a-4cf0-80f2-8f2e19c8590b")
 		)
 		(fp_line
 			(start -0.87 -2.87)
@@ -19980,7 +20142,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "26168c2a-cece-4c66-ac3a-70adc71214ed")
+			(uuid "70aae0d1-90fc-40a5-a301-34f5e5020633")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -19990,7 +20152,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ceb6bd3f-e133-4f3d-851d-8956e488d859")
+			(uuid "ea9e61fe-a3ca-446d-abb2-80e9779f4ad6")
 		)
 		(fp_line
 			(start -1.6 -1.6)
@@ -20000,17 +20162,17 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "0921fea5-59ce-4edd-8fc0-3bc2bae1ae4a")
+			(uuid "eff5f865-b952-4aa9-b527-fc834cfcf4f7")
 		)
 		(fp_line
-			(start 34.37 -0.9114)
-			(end 34.37 -2.87)
+			(start 44.37 -0.9114)
+			(end 44.37 -2.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "bbf12e6f-1867-459b-b54d-cfa407b96c32")
+			(uuid "4dbe1604-a363-4e3d-97a6-140197b2f49f")
 		)
 		(fp_line
 			(start -0.87 1.26)
@@ -20020,7 +20182,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "111f5428-5114-425b-8993-43e55105c3c4")
+			(uuid "c7a47909-4ce4-44d3-93c4-e2ff7d458cc0")
 		)
 		(fp_line
 			(start -0.87 4.4114)
@@ -20030,37 +20192,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "fdbbc6e4-1712-4c5f-a062-ae0d39e81dde")
+			(uuid "222f749d-6d5d-4071-897b-32c382a7a77e")
 		)
 		(fp_line
-			(start 34.37 6.37)
-			(end 34.37 0.9114)
+			(start 44.37 6.37)
+			(end 44.37 0.9114)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "8ce97389-be67-4cc3-9963-1098b884702a")
+			(uuid "1c430993-432a-43af-a32c-70edfe5a7c20")
 		)
 		(fp_line
-			(start 30.9168 6.37)
-			(end 34.37 6.37)
+			(start 40.9168 6.37)
+			(end 44.37 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "e3e22675-8918-4878-afff-b8ce421b256e")
+			(uuid "57308f3e-8c18-4b41-aea1-83b1f18b1f01")
 		)
 		(fp_line
 			(start 5.7168 6.37)
-			(end 27.7832 6.37)
+			(end 37.7832 6.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ad863a37-5bcf-465e-9a19-4f62f40f5c23")
+			(uuid "fbe865ce-1390-46ba-9c1e-89eda391ff06")
 		)
 		(fp_line
 			(start -0.87 6.37)
@@ -20070,39 +20232,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "5b763146-9e43-42ea-85b5-000921c91e45")
+			(uuid "f9110251-264f-4bef-99e2-ebea9a2eca77")
 		)
 		(fp_rect
 			(start -1 -3)
-			(end 34.5 6.5)
+			(end 44.5 6.5)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "b0c2e020-c680-470d-bd6b-06351ec5c997")
+			(uuid "41773b24-7950-4d2a-8d1a-b7db0ebc42fe")
 		)
 		(fp_line
-			(start 6.75 1.75)
-			(end 26.75 1.75)
+			(start 21.75 0.75)
+			(end 21.75 2.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "fb67b98c-3f14-4a6e-ade3-cb45ad385736")
+			(uuid "6417d5c5-3852-425f-819f-36b3bf440a7c")
+		)
+		(fp_line
+			(start 6.75 1.75)
+			(end 36.75 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "f01e653e-8c8e-4bf7-813c-a13d7aa34fd0")
 		)
 		(fp_rect
 			(start -0.75 -2.75)
-			(end 34.25 6.25)
+			(end 44.25 6.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "37603302-8406-4e84-9911-843b66f2649c")
+			(uuid "d7d55e48-11f3-4e1a-8ca8-08b53b43468e")
 		)
 		(fp_circle
 			(center 6.75 1.75)
@@ -20113,12 +20285,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "1d445b92-e620-4ab8-9749-eca55b23cf77")
+			(uuid "459fd5a1-4ea2-48d8-b2d1-5a9ca6382016")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 16.75 1.75 90)
+			(at 21.75 1.75 90)
 			(layer "F.Fab")
-			(uuid "0868c5af-bea6-4e98-91ea-92dd6e96a883")
+			(uuid "225d26ac-97ef-4466-badc-6617209370ac")
 			(effects
 				(font
 					(size 1 1)
@@ -20133,7 +20305,7 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "29d054b4-53be-4b15-84cf-6154527d5389")
+			(uuid "99eae1d5-7c65-4ce5-82cc-f2c93a5f925b")
 		)
 		(pad "" thru_hole circle
 			(at 5.35 -2.5 90)
@@ -20142,25 +20314,25 @@
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "10389fe1-a665-428d-97b9-3fb632e86ef6")
+			(uuid "e212f28a-e360-47ed-ba88-1ab7e5a9c7e3")
 		)
 		(pad "" thru_hole circle
-			(at 28.15 -2.5 90)
+			(at 38.15 -2.5 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "b4086269-f465-4322-9ba9-c0beb22335d3")
+			(uuid "7744ed1b-e053-4289-9436-3b1383670063")
 		)
 		(pad "" thru_hole circle
-			(at 29.35 6 90)
+			(at 39.35 6 90)
 			(size 2.7 2.7)
 			(drill 1.7)
 			(property pad_prop_mechanical)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "14611778-4add-4617-befa-57d4938572f0")
+			(uuid "cde7bf58-7488-493d-b1ad-477020c6dd16")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -20171,7 +20343,7 @@
 			(net "Net-(J6-Pin_7)")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "636fb260-a14a-491d-960d-947b62711e51")
+			(uuid "143c1492-e80e-4213-a6f2-715128319241")
 		)
 		(pad "2" thru_hole circle
 			(at 0 3.5 90)
@@ -20182,10 +20354,10 @@
 			(net "Net-(J6-Pin_9)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "931359ec-7992-4e48-a41f-c77b20537f55")
+			(uuid "cf4ca9c9-c32e-41c6-9734-e2e8df374a53")
 		)
 		(pad "3" thru_hole circle
-			(at 33.5 0 90)
+			(at 43.5 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -20193,31 +20365,31 @@
 			(net "Net-(J6-Pin_8)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "6de73fb7-49e3-423f-95ca-0da7ed5f4b1f")
+			(uuid "3b1ee366-f08a-42ce-80bb-a85b5e7e884e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Potentiometer_THT.3dshapes/Potentiometer_Bourns_PTA2043_Single_Slide.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP"
 			(offset
-				(xyz 0 0 0)
+				(xyz 21.75 -1.75 0)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -90 0 0)
 			)
 		)
 	)
-	(footprint "sh-101:Potentiometer_Bourns_PTL20_Single_Slide_LED"
+	(footprint "sh-101:Potentiometer_Bourns_PTL30_Single_Slide_LED"
 		(layer "F.Cu")
 		(uuid "cb90cd4b-8c09-4524-bbe6-93b5a87cb997")
-		(at 540.964 201.6035 90)
-		(descr "Bourns PTL20 slide potentiometer with LED, 20 mm travel (PTL20-10O0-105B2). Bourns PTL datasheet PTL.pdf p.1 'Mounting Hole Detail': column 2,1,L,E at 2.5 (7.5 span), pin 3 and B at 30.0 in line with 1 and E, holes 1.1 +0.2/-0 (drilled 1.2) 6 plcs; body 35.0 x 9.0 (p.1 top view) with its centreline between pins 1 and L (hole detail) and the pins centred along the body (p.1 side view). LED pins L, E, B are unnumbered pads (LED unused, no net, ruling R13). No KiCad stock 3D model.")
-		(tags "Bourns PTL20 slide potentiometer LED 20mm")
+		(at 540.964 205.54 90)
+		(descr "Bourns PTL30 slide potentiometer with LED, 30 mm travel (PTL30-15O0-105A2, 15 mm lever). Bourns PTL datasheet PTL.pdf REV. 10/19 p.2 '30 mm Length of Travel', 'Mounting Hole Detail': column 2,1,L,E at 2.5 (7.5 span), pin 3 and B at 40.0 in line with 1 and E, holes 1.1 +0.2/-0 (drilled 1.2) 6 plcs, no mounting tabs; body 45.0 x 9.0 (top view) with its centreline between pins 1 and L (hole detail), pins centred along the body and the 30.0 travel centred on the body centre mark (side view). Layout read as the component-side view: in the manufacturer STEP (lib file PTL30-15O0-105A2.STEP, internally PTL30-15A1-102B1, same 15 mm-lever mechanics) the 2-pin end lines up with the 2nd and 4th pins of the 4-pin column (3 with 1, B with E). LED pins L, E, B are unnumbered pads (LED unused, no net, ruling R13). Mid-travel = (20, 1.25), F.Fab tick; F.Fab line = 30 mm lever travel. https://www.bourns.com/docs/Product-Datasheets/PTL.pdf")
+		(tags "Bourns PTL30 slide potentiometer LED 30mm")
 		(property "Reference" "RV25"
-			(at 15 -4.5 90)
+			(at 20 -4.5 90)
 			(layer "F.SilkS")
-			(uuid "e31aa7d6-c2f3-46f9-9f36-821dbe023f65")
+			(uuid "40d6586a-70cf-4433-9010-639ce5b9b44c")
 			(effects
 				(font
 					(size 1 1)
@@ -20225,10 +20397,10 @@
 				)
 			)
 		)
-		(property "Value" "1MB"
-			(at 15 7 90)
+		(property "Value" "1MA"
+			(at 20 7 90)
 			(layer "F.Fab")
-			(uuid "42cda6dc-f955-4285-abc5-debb4c4ff4d7")
+			(uuid "49fb545b-6ddc-493f-b523-1d77b8317db3")
 			(effects
 				(font
 					(size 1 1)
@@ -20248,7 +20420,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel (built-in LED not used)"
+		(property "Description" "Slide potentiometer, 30 mm travel (built-in LED not used)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -20260,7 +20432,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTL20-10O0-105B2"
+		(property "MPN" "PTL30-15O0-105A2"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -20285,14 +20457,14 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 32.62 -3.37)
+			(start 42.62 -3.37)
 			(end 0.9114 -3.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "28ae8361-a85b-4e2c-b074-24958f94bc90")
+			(uuid "5478ae15-1b0f-4fac-a248-caf05072ee6b")
 		)
 		(fp_line
 			(start -0.9114 -3.37)
@@ -20302,7 +20474,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d1b85bf5-49ee-4a8c-9ca6-32243f11e200")
+			(uuid "621fb765-0fae-493e-8952-91d5af817b96")
 		)
 		(fp_line
 			(start -2.62 -3.37)
@@ -20312,7 +20484,7 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "70b8af06-6164-4612-a6ba-0cdad8a7d651")
+			(uuid "115b9d61-4542-4e91-8dc0-5b69dbf1ac84")
 		)
 		(fp_line
 			(start -1.6 -0.6)
@@ -20322,37 +20494,37 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "ba2b3801-a2ff-4046-8784-e1bf00954c9c")
+			(uuid "90eab5f6-f950-42b5-966b-fad0d8498f8a")
 		)
 		(fp_line
-			(start 32.62 5.87)
-			(end 32.62 -3.37)
+			(start 42.62 5.87)
+			(end 42.62 -3.37)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "de383137-0788-4bfd-86a4-530e29fcce04")
+			(uuid "eaa8f154-950c-4555-b190-3d4a0c3157b5")
 		)
 		(fp_line
-			(start 30.9114 5.87)
-			(end 32.62 5.87)
+			(start 40.9114 5.87)
+			(end 42.62 5.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "70dccf31-bf5c-4bba-ab1d-f452dd4fb95a")
+			(uuid "aad78ae4-7b41-435a-9d9f-c4cd5289cac2")
 		)
 		(fp_line
 			(start 0.9114 5.87)
-			(end 29.0886 5.87)
+			(end 39.0886 5.87)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "bda1ef34-15e9-41e2-810c-72ee16ad21e1")
+			(uuid "8e1389dc-4da1-4dcc-b698-a696c275442f")
 		)
 		(fp_line
 			(start -2.62 5.87)
@@ -20362,39 +20534,49 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "85a2f6bb-11fc-4103-9f7e-51eb39096eec")
+			(uuid "cf7d11b5-e91a-451b-b53f-0b348e6c1a58")
 		)
 		(fp_rect
 			(start -2.75 -3.5)
-			(end 32.75 6)
+			(end 42.75 6)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "db27f104-9ef7-4d58-a002-cdde030fad15")
+			(uuid "81fd7b2f-5998-46c8-86b1-638d83e14c91")
 		)
 		(fp_line
-			(start 5 1.25)
-			(end 25 1.25)
+			(start 20 0.25)
+			(end 20 2.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "fa80aa5e-3e5f-4e13-84e9-881d300bc3a4")
+			(uuid "48fe4ee9-2298-4501-abe8-5db9d6044950")
+		)
+		(fp_line
+			(start 5 1.25)
+			(end 35 1.25)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "bcd4612a-d4d3-46fe-8bd2-47339306d755")
 		)
 		(fp_rect
 			(start -2.5 -3.25)
-			(end 32.5 5.75)
+			(end 42.5 5.75)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "40de99c1-1263-4341-a40b-043c5de1d16e")
+			(uuid "7e02d60d-5ded-4710-9487-e0c142246302")
 		)
 		(fp_circle
 			(center 5 1.25)
@@ -20405,12 +20587,12 @@
 			)
 			(fill no)
 			(layer "F.Fab")
-			(uuid "d8893a7b-005d-44b9-93b3-2ac22994a08e")
+			(uuid "939ba59a-1dfc-46b6-af99-1245950d7fd8")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 15 1.25 90)
+			(at 20 1.25 90)
 			(layer "F.Fab")
-			(uuid "ca7a947a-2429-4301-8e7e-5a6f61177384")
+			(uuid "58fe65e0-64f0-4977-9bdc-f4024100ce20")
 			(effects
 				(font
 					(size 1 1)
@@ -20424,7 +20606,7 @@
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "aeca4295-2fa8-4429-9913-479f548b24fe")
+			(uuid "85443471-5754-46ab-a116-f335b12081b1")
 		)
 		(pad "" thru_hole circle
 			(at 0 5 90)
@@ -20432,15 +20614,15 @@
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "28df4769-3282-4b03-a3b3-e594d4f8dc33")
+			(uuid "ea3f4915-fe0d-40ad-875d-eedff025883c")
 		)
 		(pad "" thru_hole circle
-			(at 30 5 90)
+			(at 40 5 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(uuid "120b281f-e598-4b77-acd0-f28c05f50d67")
+			(uuid "62c84681-cdd9-4d7d-accd-1830ab8c604d")
 		)
 		(pad "1" thru_hole rect
 			(at 0 0 90)
@@ -20451,7 +20633,7 @@
 			(net "Net-(J6-Pin_5)")
 			(pinfunction "1_1")
 			(pintype "passive")
-			(uuid "d4e6fbf3-a587-4ae5-b51a-48c3df18f7d6")
+			(uuid "6ce28bd4-6e7b-4ec0-b708-a855ddf84390")
 		)
 		(pad "2" thru_hole circle
 			(at 0 -2.5 90)
@@ -20462,10 +20644,10 @@
 			(net "Net-(J6-Pin_6)")
 			(pinfunction "2_2")
 			(pintype "passive")
-			(uuid "9a420f37-db57-4193-a6a0-961600670741")
+			(uuid "da9c1ecd-7248-4e6a-99c1-e9b76eb76d3a")
 		)
 		(pad "3" thru_hole circle
-			(at 30 0 90)
+			(at 40 0 90)
 			(size 2 2)
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
@@ -20473,9 +20655,20 @@
 			(net "Net-(J6-Pin_6)")
 			(pinfunction "3_3")
 			(pintype "passive")
-			(uuid "1096b6cf-c27d-4f7c-8170-b54e26ea2686")
+			(uuid "2a46f579-b950-4953-86b8-6e280d29eb99")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/PTL30-15O0-105A2.STEP"
+			(offset
+				(xyz 20 -1.25 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTV09A-4_Single_RearMount"
 		(layer "F.Cu")

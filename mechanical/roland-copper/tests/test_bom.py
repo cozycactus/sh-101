@@ -113,7 +113,7 @@ def test_candidate_fields(cands):
             assert ref in c["refs"] and len(pins) == len(c["pins_mm"]), (c["mpn"], ref)
         if c["group"] == "RV10-25":
             assert all(k in c for k in SLIDE_POT_FIELDS), c["mpn"]
-            assert abs(c["travel_mm"] - 20) <= 5 or c.get("compromise"), c["mpn"]
+            assert c["travel_mm"] == 30, c["mpn"]           # spec Amendment 2 (Task 5d): 30 mm like the original
 
 
 def test_compromises_listed_for_user(cands):

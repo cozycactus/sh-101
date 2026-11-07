@@ -147041,7 +147041,7 @@
 				)
 			)
 		)
-		(property "Value" "1MB"
+		(property "Value" "1MA"
 			(at 736.092 287.782 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -147051,7 +147051,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTL20_Single_Slide_LED"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTL30_Single_Slide_LED"
 			(at 732.79 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -147073,7 +147073,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel (built-in LED not used)"
+		(property "Description" "Slide potentiometer, 30 mm travel (built-in LED not used)"
 			(at 732.79 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -147084,7 +147084,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTL20-10O0-105B2"
+		(property "MPN" "PTL30-15O0-105A2"
 			(at 732.79 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -147315,7 +147315,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 			(at 295.91 276.86 0)
 			(hide yes)
 			(show_name no)
@@ -147337,7 +147337,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 295.91 276.86 0)
 			(hide yes)
 			(show_name no)
@@ -147348,7 +147348,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIA104"
+		(property "MPN" "PTA3043-2015DPA104"
 			(at 295.91 276.86 0)
 			(hide yes)
 			(show_name no)
@@ -148976,7 +148976,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 			(at 660.4 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -148998,7 +148998,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 660.4 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -149009,7 +149009,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 660.4 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -149823,7 +149823,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 			(at 469.9 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -149845,7 +149845,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 469.9 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -149856,7 +149856,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 469.9 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -151132,7 +151132,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 			(at 586.74 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -151154,7 +151154,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 586.74 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -151165,7 +151165,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 586.74 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -151307,7 +151307,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 			(at 553.72 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -151329,7 +151329,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 553.72 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -151340,7 +151340,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 553.72 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -154336,7 +154336,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 			(at 744.22 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -154358,7 +154358,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 744.22 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -154369,7 +154369,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 744.22 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -154989,7 +154989,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 			(at 633.73 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -155011,7 +155011,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 633.73 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -155022,7 +155022,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 633.73 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -155072,7 +155072,7 @@
 				)
 			)
 		)
-		(property "Value" "1MB"
+		(property "Value" "1MA"
 			(at 753.364 276.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -155082,7 +155082,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTL20_Single_Slide_LED"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTL30_Single_Slide_LED"
 			(at 760.73 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -155104,7 +155104,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel (built-in LED not used)"
+		(property "Description" "Slide potentiometer, 30 mm travel (built-in LED not used)"
 			(at 760.73 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -155115,7 +155115,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTL20-10O0-105B2"
+		(property "MPN" "PTL30-15O0-105A2"
 			(at 760.73 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -155586,7 +155586,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 			(at 574.04 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -155608,7 +155608,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 574.04 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -155619,7 +155619,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 574.04 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -155943,7 +155943,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 			(at 455.93 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -155965,7 +155965,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 455.93 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -155976,7 +155976,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 455.93 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -156102,7 +156102,7 @@
 				)
 			)
 		)
-		(property "Value" "1MB"
+		(property "Value" "1MA"
 			(at 724.154 291.084 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -156112,7 +156112,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTL20_Single_Slide_LED"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTL30_Single_Slide_LED"
 			(at 722.63 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -156134,7 +156134,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel (built-in LED not used)"
+		(property "Description" "Slide potentiometer, 30 mm travel (built-in LED not used)"
 			(at 722.63 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -156145,7 +156145,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTL20-10O0-105B2"
+		(property "MPN" "PTL30-15O0-105A2"
 			(at 722.63 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -156363,7 +156363,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 			(at 645.16 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -156385,7 +156385,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 645.16 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -156396,7 +156396,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIA104"
+		(property "MPN" "PTA3043-2015DPA104"
 			(at 645.16 279.4 0)
 			(hide yes)
 			(show_name no)
@@ -156535,7 +156535,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 			(at 393.7 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -156557,7 +156557,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 393.7 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -156568,7 +156568,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 393.7 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -156629,7 +156629,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 			(at 441.96 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -156651,7 +156651,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 441.96 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -156662,7 +156662,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIB104"
+		(property "MPN" "PTA3043-2015DPB104"
 			(at 441.96 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -156882,7 +156882,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA2043_Single_Slide_E33.5"
+		(property "Footprint" "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
 			(at 173.99 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -156904,7 +156904,7 @@
 				)
 			)
 		)
-		(property "Description" "Slide potentiometer, 20 mm travel"
+		(property "Description" "Slide potentiometer, 30 mm travel"
 			(at 173.99 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -156915,7 +156915,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTA2043-2010CIA104"
+		(property "MPN" "PTA3043-2015DPA104"
 			(at 173.99 271.78 0)
 			(hide yes)
 			(show_name no)
