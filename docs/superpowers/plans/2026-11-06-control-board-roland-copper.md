@@ -13,7 +13,7 @@
 ## Общие ограничения
 
 - **Пересчёт рисунка в мм.** Рисунок `mechanical/routing/kicad_pcb-reference-1.png` размером 8573 × 1296 px. Центр (304.000001, 184.107373) мм, масштаб 0.688842 при 300 ppi, `K = 25.4/300*0.688842` мм на пиксель (≈0.058322). Зеркалить не нужно.
-- **Стыковка с synth Rev-A.** J1, J2, J4, J5, J6, J11, J7, J8 и H1–H8 не двигаются. `check_fit.py`: 67 контактов и 7 отверстий с отклонением 0.000 мм.
+- **Стыковка с synth Rev-A.** J1, J2, J4, J5, J6, J11 и H1–H7 не двигаются. `check_fit.py`: 51 контакт и 7 отверстий с отклонением 0.000 мм.
 - **Схема.** Меняется только поле Footprint. ERC: набор замечаний тот же (35 ошибок и 21 предупреждение). `compare.py`: `split 2 merged 0`, из отсутствующих деталей только S1.
 - **Детали.** Только Mouser, DigiKey или LCSC, на складе, не EOL и не NRND. Ход движков около 20 мм.
 - **Медь.** Зазор 0.4 мм. Дорожки на B.Cu, ширина округляется до 0.1 мм, шаг ломаной около 0.25 мм. Широкие области становятся зонами на B.Cu. Перемычки J становятся дорожками на F.Cu.
@@ -33,7 +33,7 @@
 3. **Медь, касающаяся площадок разных цепей**, попадает в конфликты и не получает цепь «по большинству». Тест `test_two_nets_is_conflict` в задаче 9.
 4. **Искажения скана до 1.3 мм** выправляются совмещением: остаток не больше 0.05 мм на синтетике, на реальных данных медиана 0.3 мм и максимум 0.6 мм. Тест `test_recovers_synthetic_warp` в задаче 7.
 5. **Конец перемычки J.** Если ближе 1.0 мм две площадки, перемычка помечается, а не привязывается к ближайшей. Тест `test_ambiguous_endpoint_flagged` в задаче 10.
-6. **Медь вне оригинального контура** (зона SW board, J7, J8) не удаляется. Тест `test_outside_region_untouched` в задаче 11.
+6. **Медь вне оригинального контура** не удаляется. Тест `test_outside_region_untouched` в задаче 11.
 
 ---
 
@@ -81,7 +81,7 @@ lib/footprints/sh-101.pretty/  новые посадочные места (за�
 - `rc.geom.mm_to_px(x: float, y: float) -> tuple[float, float]` и `px_to_mm(px: float, py: float) -> tuple[float, float]`.
 - `rc.geom.ORIG_REGION = (x0, y0, x1, y1)`: прямоугольник рисунка в мм.
 - `work/board.json = {"pads": [{"ref","num","x","y","net","drill","w","h","shape","layer_set"}], "footprints": [{"ref","x","y","rot","layer","fpid","pads":[num...]}], "outline": [[x,y],...]}`.
-- `tools/verify.sh <proj_dir>` печатает строки `ERC errors=N warnings=N`, `DRC errors=N shorts=N unconnected=N parity=N`, `FIT contacts=67 holes=7 max=0.000`, `COMPARE split=N merged=N missing=[...]` и завершается кодом 0, только если выполнены критерии того режима, который передан вторым аргументом (`part1` или `final`).
+- `tools/verify.sh <proj_dir>` печатает строки `ERC errors=N warnings=N`, `DRC errors=N shorts=N unconnected=N parity=N`, `FIT contacts=51 holes=7 max=0.000`, `COMPARE split=N merged=N missing=[...]` и завершается кодом 0, только если выполнены критерии того режима, который передан вторым аргументом (`part1` или `final`).
 
 - [ ] **Шаг 1.** Создать venv и поставить пакеты: `python3 -m venv mechanical/roland-copper/.venv && mechanical/roland-copper/.venv/bin/pip install -r mechanical/roland-copper/requirements.txt`. Ожидается, что `pip` завершится без ошибок.
 - [ ] **Шаг 2.** Написать тест:
@@ -102,6 +102,7 @@ def test_known_part_lands_on_drawing():   # U17 bbox centre, measured 6 Nov 2026
 - [ ] **Шаг 5.** Запустить тест, ожидается PASS.
 - [ ] **Шаг 6.** Написать `tools/export_board.py <pcb> <out.json>` и `tools/verify.sh`. В verify.sh: `kicad-cli sch erc`, `kicad-cli pcb drc --refill-zones --schematic-parity --all-track-errors --severity-all --format json`, `mechanical/service-manual-check/cmp/compare.py` на netlist из `<proj_dir>` (control.json пересобирается из `kicad-cli sch export netlist`) и `tools/check_fit.py`.
 - [ ] **Шаг 7.** Снять опорные числа на текущих рабочих файлах: `tools/verify.sh sh101-control part1`. Ожидается: `ERC errors=35 warnings=21`, `DRC errors=154 shorts=37 unconnected=191 parity=2`, `FIT contacts=67 holes=7 max=0.000`, `COMPARE split=2 merged=0 missing=['S1']`. Записать их в `work/baseline.txt`.
+  (до Task 5h: 67 контактов; теперь 51, см. Дополнение 4)
 - [ ] **Шаг 8.** Коммит (если пользователь согласен).
 
 ### Task 2. Отверстия оригинала на рисунке
@@ -236,6 +237,7 @@ def test_other_bytes_untouched():   # real PCB: only footprint blocks of BOM ref
   - ERC: тот же набор, что в `baseline.txt`;
   - `parity=0`;
   - `FIT contacts=67 holes=7 max=0.000`;
+    (до Task 5h: 67 контактов; теперь 51, см. Дополнение 4)
   - `COMPARE split=2 merged=0 missing=['S1']`;
   - ни одного нового `courtyards_overlap` с участием деталей из BOM.
 
@@ -279,6 +281,7 @@ def test_outline_height():
   - ERC без новых типов замечаний;
   - `parity=0`;
   - `FIT contacts=67 holes=7 max=0.000`;
+    (до Task 5h: 67 контактов; теперь 51, см. Дополнение 4)
   - `COMPARE split=2 merged=0 missing=['S1']` по объединённому netlist.
 - [ ] **Шаг 7.** Проверить, что KiCad закрыт, сделать копии «до», заменить рабочие файлы и повторить `verify.sh`.
 - [ ] **Шаг 8.** Коммит.
@@ -483,7 +486,7 @@ def test_ambiguous_endpoint_flagged():
 - **Источники цепей:**
   - реальные площадки деталей, которые не заменены и не сдвинуты;
   - виртуальные контакты разъёмов в местах контактов оригинала (отверстия рядов 1–12, 42–48, 57–61, 62–69, 74–82, 83–92 на рисунке). Их цепь берётся по номеру контакта у нынешнего пина J: P1–12 → J1, P42–48 → J11, P57–61 → J2, P62–69 → J4, P74–82 → J5, P83–92 → J6.
-- **Не источники цепей:** площадки RV9–RV25, S2, S3, SW4, SW5, S6, S7, D37, J*, J20. Их выводы оригинала (`holes-curated.json` `parts`) записываются как «точки подключения» в компоненте меди, которой они касаются. Task 12 подводит медь к нужному выводу новой детали по цепи.
+- **Не источники цепей:** площадки RV9–RV25, S2, S3, SW4, SW5, S6, S7, D37, J*. Их выводы оригинала (`holes-curated.json` `parts`) записываются как «точки подключения» в компоненте меди, которой они касаются. Task 12 подводит медь к нужному выводу новой детали по цепи.
 - **Перемычки** из Task 10 объединяют компоненты своих концов до назначения цепей.
 - **Компоненты, касающиеся только площадок без цепи**, попадают в общую сводку как отдельный вид (замечание ревью Task 9).
 
@@ -542,7 +545,7 @@ def test_ambiguous_endpoint_flagged():
 - [ ] **Шаг 1.** Написать тесты:
 
 ```python
-def test_outside_region_untouched():   # SW-board area, J7/J8 copper stays
+def test_outside_region_untouched():   # outside original contour copper stays
     assert segs_outside(new_pcb) == segs_outside(old_pcb)
 
 def test_only_copper_blocks_change():
@@ -762,7 +765,6 @@ Control board теряет J7, J8, J20, их 16 цепей SWB_* и 32 метк�
 
 - [ ] **Шаг 1.** Пройти остальные окна по порядку правилами 12b. Сюда же:
   - R197 ↔ P85 (R38);
-  - j11b у J7 (R47);
   - сшивки #76, #84, #87, #92, #96 (8b);
   - шесть кусков без цепи из R43;
   - разъём J6 (сдвиг около 9 мм);
@@ -770,8 +772,8 @@ Control board теряет J7, J8, J20, их 16 цепей SWB_* и 32 метк�
   - отверстия M3 ⌀3.2 под стойки панели по `panels/standoffs.json` (план панели, задача 2) с зазором 0.4 мм до меди.
 - [ ] **Шаг 2.** Повторять `verify.sh … final` до результата:
   - `DRC errors=0 unconnected=0 parity=0`;
-  - `FIT … max=0.000`;
-  - `COMPARE split=2 merged=0 missing=['S1']`;
+  - `FIT contacts=51 holes=7 max=0.000`;
+  - `COMPARE split=2 merged=0 missing=['J7','J8','S1']`;
   - ERC без изменений.
 - [ ] **Шаг 3.** Коммит.
 
@@ -809,7 +811,7 @@ def test_identical_masks_iou_1():
 
 **Интерфейсы:**
 - Размеры платы и положение отверстий крепления панели берутся из технических условий Intellijel 1U (intellijel.com/support/1u-technical-specifications/), ширина в HP указывается в README.
-- Кнопки SW8–SW14 стоят в один ряд, равномерно. Светодиоды D40–D46 — над своими кнопками, порядок слева направо как на листе SW BOARD OPH177-3. Ответный разъём `J1` расположен так, чтобы шлейф шёл к J20 control board.
+- Кнопки SW8–SW14 стоят в один ряд, равномерно. Светодиоды D40–D46 — над своими кнопками, порядок слева направо как на листе SW BOARD OPH177-3. Два ответных разъёма `J1` и `J2` (1×8, 2.54 мм) расположены так, чтобы два кабеля 1×8 шли прямо к synth J7 и J8 (Дополнение 4).
 
 - [ ] **Шаг 1.** Расставить детали. Записать размеры из технических условий Intellijel и ссылку на них в README.
 - [ ] **Шаг 2.** Развести 2 слоя, зазор 0.4 мм.
