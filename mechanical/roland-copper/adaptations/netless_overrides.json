@@ -1,0 +1,18 @@
+{
+ "about": "Task 12 rule 1 (net-less unions): nets read from the 052H398-1 drawing where the transfer split one trace at a silk legend. Union ids are those of the frozen base below (work/copper.json); net null = delete. Crops: work/t12b/draw_j11_hi.png, draw_bot_mid.png, draw_rv13_14.png.",
+ "base_sha256": "24fac158309aaf962a0e9460a337add6fc86950567b5bb0b85802d8cc5aadcb4",
+ "overrides": [
+  {"union": 611, "net": "Net-(J2-Pin_4)", "window": "pilot",
+   "reason": "one trace on the drawing, split only where a silk legend crosses it (\"42\" / \"48\" contact legends): J2-Pin_4 from C61.2 along y 216.3 runs under the P42-P48 row"},
+  {"union": 495, "net": "Net-(J2-Pin_4)", "window": "pilot",
+   "reason": "one trace on the drawing, split only where a silk legend crosses it (\"48\" legend): J2-Pin_4 on y 215 to the teardrop of jumper j11"},
+  {"union": 531, "net": "Net-(J2-Pin_4)", "window": "pilot",
+   "reason": "one trace on the drawing, split only where a silk legend crosses it (\"VR13\" legend): J2-Pin_4 from the j11 land along y 206.3"},
+  {"union": 527, "net": "Net-(J2-Pin_4)", "window": "pilot",
+   "reason": "one trace on the drawing, split only where a silk legend crosses it (\"VR13\" / \"VR14\" legends): J2-Pin_4 on to the lane by RV14 (x 275) and P60"},
+  {"union": 414, "net": "+5V", "window": "pilot",
+   "reason": "one trace on the drawing, split only where a silk legend crosses it (\"S4\" legend): the +5V lane from VR12 continues through jumper 10 to the Y land by VR13"},
+  {"union": 505, "net": "+5V", "window": "pilot",
+   "reason": "one trace on the drawing, split only where a silk legend crosses it (\"VR13\" / \"VR14\" legends): the +5V lane that feeds the slider ends, on to x 275"}
+ ]
+}
