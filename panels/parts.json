@@ -3,23 +3,27 @@
     "kind": "slider",
     "lever_t": 0.9,
     "lever_w": 4.0,
-    "lever_top": 21.5,
+    "lever_top": 21.0,
     "travel": 30.0,
-    "source": "Bourns PTA series datasheet (ds/pta.pdf, 5 pp.): p.1 'Lever Style & Product Dimensions' DP metal lever (4.0 wide top, 3.0 neck; 0.9 thick in p.2 side view), p.2 body drawing (6.5 above body seat to lever base, +L=15) and travel table PTA3043 = 30 mm",
+    "source": "Bourns PTA series datasheet (ds/pta.pdf, 5 pp.): p.1 'Lever Style & Product Dimensions' DP metal lever (tapered blade 3.0 wide at the tip widening to 4.0 at H = 10 below the tip, then a 45 deg shoulder; 0.9 thick in the p.2 side view; L = 15 measured from the bottom of the 6.6 x 1.0 lever flange), p.2 body drawing (6.5 above the body seat to the housing top) and travel table PTA3043 = 30 mm; flange datum from Bourns' own STEP PTA3043-2010CIB104.STEP (sibling CP metal lever, same 6.6 x 1.0 foot: foot bottom at 6.0, tip at 6.0 + 10.4 = 16.4) as reconciled in control-board Task 5e (.superpowers/sdd/2026-11-06-control-board-roland-copper/task-5e-report.md)",
     "checked": "2026-11-07",
-    "notes": "lever_t = size ACROSS the travel axis (drives slot width); lever_w = size ALONG the travel axis (drives slot length). lever_top = 6.5 (body seat to lever base, p.2) + L 15 (p.1 table) above the PCB seating plane. STEP lib/3dmodels/sh101_made/PTA3043-2015DP.step (homemade) shows 21.0; Bourns CI STEP (10 mm lever) = 6.4 + 10, which supports 21.4-21.5. Tolerance about +-0.5. body_top (Task 2) = 6.5: housing top = lever base (p.2; STEP 6.5).",
-    "body_top": 6.5
+    "notes": "lever_t = size ACROSS the travel axis (drives slot width); lever_w = size ALONG the travel axis (drives slot length; 4.0 is the widest point of the tapered blade, the tip is 3.0). lever_top = 21.0 above the PCB seating plane = flange bottom 6.0 (Bourns CP-lever STEP datum, Task 5e) + L 15 (p.1 table, measured from the flange bottom); the homemade STEP lib/3dmodels/sh101_made/PTA3043-2015DP.step agrees (21.0). Was 21.5 (= housing top 6.5 + 15, a datum neither drawing states) until panel Task 3 (2026-11-07, controller correction). Tolerance about +-0.5; re-check on a sample. body_top (Task 2) = 6.5: housing top (p.2; STEP 6.5). Cap seating on this lever: the blade is tapered, so a friction cap stops at min(slot depth, depth where the blade width = slot length) = min(depth, (slot_len - 3.0) / 0.1 mm) for 3.0 <= slot_len <= 4.0.",
+    "body_top": 6.5,
+    "lever_tip_w": 3.0,
+    "lever_taper_len": 10.0
   },
   "PTA3043-2015DPB104": {
     "kind": "slider",
     "lever_t": 0.9,
     "lever_w": 4.0,
-    "lever_top": 21.5,
+    "lever_top": 21.0,
     "travel": 30.0,
-    "source": "Bourns PTA series datasheet (ds/pta.pdf, 5 pp.): p.1 'Lever Style & Product Dimensions' DP metal lever (4.0 wide top, 3.0 neck; 0.9 thick in p.2 side view), p.2 body drawing (6.5 above body seat to lever base, +L=15) and travel table PTA3043 = 30 mm",
+    "source": "Bourns PTA series datasheet (ds/pta.pdf, 5 pp.): p.1 'Lever Style & Product Dimensions' DP metal lever (tapered blade 3.0 wide at the tip widening to 4.0 at H = 10 below the tip, then a 45 deg shoulder; 0.9 thick in the p.2 side view; L = 15 measured from the bottom of the 6.6 x 1.0 lever flange), p.2 body drawing (6.5 above the body seat to the housing top) and travel table PTA3043 = 30 mm; flange datum from Bourns' own STEP PTA3043-2010CIB104.STEP (sibling CP metal lever, same 6.6 x 1.0 foot: foot bottom at 6.0, tip at 6.0 + 10.4 = 16.4) as reconciled in control-board Task 5e (.superpowers/sdd/2026-11-06-control-board-roland-copper/task-5e-report.md)",
     "checked": "2026-11-07",
-    "notes": "lever_t = size ACROSS the travel axis (drives slot width); lever_w = size ALONG the travel axis (drives slot length). lever_top = 6.5 (body seat to lever base, p.2) + L 15 (p.1 table) above the PCB seating plane. STEP lib/3dmodels/sh101_made/PTA3043-2015DP.step (homemade) shows 21.0; Bourns CI STEP (10 mm lever) = 6.4 + 10, which supports 21.4-21.5. Tolerance about +-0.5. body_top (Task 2) = 6.5: housing top = lever base (p.2; STEP 6.5).",
-    "body_top": 6.5
+    "notes": "lever_t = size ACROSS the travel axis (drives slot width); lever_w = size ALONG the travel axis (drives slot length; 4.0 is the widest point of the tapered blade, the tip is 3.0). lever_top = 21.0 above the PCB seating plane = flange bottom 6.0 (Bourns CP-lever STEP datum, Task 5e) + L 15 (p.1 table, measured from the flange bottom); the homemade STEP lib/3dmodels/sh101_made/PTA3043-2015DP.step agrees (21.0). Was 21.5 (= housing top 6.5 + 15, a datum neither drawing states) until panel Task 3 (2026-11-07, controller correction). Tolerance about +-0.5; re-check on a sample. body_top (Task 2) = 6.5: housing top (p.2; STEP 6.5). Cap seating on this lever: the blade is tapered, so a friction cap stops at min(slot depth, depth where the blade width = slot length) = min(depth, (slot_len - 3.0) / 0.1 mm) for 3.0 <= slot_len <= 4.0.",
+    "body_top": 6.5,
+    "lever_tip_w": 3.0,
+    "lever_taper_len": 10.0
   },
   "PTL30-15O0-105A2": {
     "kind": "slider",

@@ -43,21 +43,21 @@
   "D36": -10.0,
   "D37": -10.0,
   "RV9": 3.0,
-  "RV10": 4.5,
-  "RV11": 4.5,
-  "RV12": 4.5,
-  "RV13": 4.5,
-  "RV14": 4.5,
-  "RV15": 4.5,
-  "RV16": 4.5,
-  "RV17": 4.5,
-  "RV18": 4.5,
-  "RV19": 4.5,
-  "RV20": 4.5,
-  "RV21": 4.5,
+  "RV10": 4.0,
+  "RV11": 4.0,
+  "RV12": 4.0,
+  "RV13": 4.0,
+  "RV14": 4.0,
+  "RV15": 4.0,
+  "RV16": 4.0,
+  "RV17": 4.0,
+  "RV18": 4.0,
+  "RV19": 4.0,
+  "RV20": 4.0,
+  "RV21": 4.0,
   "RV22": 5.0,
   "RV23": 5.0,
-  "RV24": 4.5,
+  "RV24": 4.0,
   "RV25": 5.0,
   "S2": 35.1,
   "S3": 35.1,
@@ -67,71 +67,71 @@
   "SW5": -2.83
  },
  "cap_gap": {
-  "RV10": -2.5,
-  "RV11": -2.5,
-  "RV12": -2.5,
-  "RV13": -2.5,
-  "RV14": -2.5,
-  "RV15": -2.5,
-  "RV16": -2.5,
-  "RV17": -2.5,
-  "RV18": -2.5,
-  "RV19": -2.5,
-  "RV20": -2.5,
-  "RV21": -2.5,
+  "RV10": -3.0,
+  "RV11": -3.0,
+  "RV12": -3.0,
+  "RV13": -3.0,
+  "RV14": -3.0,
+  "RV15": -3.0,
+  "RV16": -3.0,
+  "RV17": -3.0,
+  "RV18": -3.0,
+  "RV19": -3.0,
+  "RV20": -3.0,
+  "RV21": -3.0,
   "RV22": -2.0,
   "RV23": -2.0,
-  "RV24": -2.5,
+  "RV24": -3.0,
   "RV25": -2.0
  },
  "insert_window": {
   "RV10": [
-   3.0,
-   4.0
+   2.5,
+   3.5
   ],
   "RV11": [
-   3.0,
-   4.0
+   2.5,
+   3.5
   ],
   "RV12": [
-   3.0,
-   4.0
+   2.5,
+   3.5
   ],
   "RV13": [
-   3.0,
-   4.0
+   2.5,
+   3.5
   ],
   "RV14": [
-   3.0,
-   4.0
+   2.5,
+   3.5
   ],
   "RV15": [
-   3.0,
-   4.0
+   2.5,
+   3.5
   ],
   "RV16": [
-   3.0,
-   4.0
+   2.5,
+   3.5
   ],
   "RV17": [
-   3.0,
-   4.0
+   2.5,
+   3.5
   ],
   "RV18": [
-   3.0,
-   4.0
+   2.5,
+   3.5
   ],
   "RV19": [
-   3.0,
-   4.0
+   2.5,
+   3.5
   ],
   "RV20": [
-   3.0,
-   4.0
+   2.5,
+   3.5
   ],
   "RV21": [
-   3.0,
-   4.0
+   2.5,
+   3.5
   ],
   "RV22": [
    3.5,
@@ -142,8 +142,8 @@
    4.5
   ],
   "RV24": [
-   3.0,
-   4.0
+   2.5,
+   3.5
   ],
   "RV25": [
    3.5,
@@ -242,13 +242,13 @@
    "mpn": "PTA3043-2015DPA104",
    "kind": "slider",
    "issue": "cap_gap",
-   "protrusion": 4.5,
+   "protrusion": 4.0,
    "fix": null,
-   "gap": -2.5,
+   "gap": -3.0,
    "insert_depth": 7.0,
    "insert_window": [
-    3.0,
-    4.0
+    2.5,
+    3.5
    ]
   },
   {
@@ -256,13 +256,13 @@
    "mpn": "PTA3043-2015DPA104",
    "kind": "slider",
    "issue": "cap_gap",
-   "protrusion": 4.5,
+   "protrusion": 4.0,
    "fix": null,
-   "gap": -2.5,
+   "gap": -3.0,
    "insert_depth": 7.0,
    "insert_window": [
-    3.0,
-    4.0
+    2.5,
+    3.5
    ]
   },
   {
@@ -270,13 +270,13 @@
    "mpn": "PTA3043-2015DPB104",
    "kind": "slider",
    "issue": "cap_gap",
-   "protrusion": 4.5,
+   "protrusion": 4.0,
    "fix": null,
-   "gap": -2.5,
+   "gap": -3.0,
    "insert_depth": 7.0,
    "insert_window": [
-    3.0,
-    4.0
+    2.5,
+    3.5
    ]
   },
   {
@@ -284,13 +284,13 @@
    "mpn": "PTA3043-2015DPB104",
    "kind": "slider",
    "issue": "cap_gap",
-   "protrusion": 4.5,
+   "protrusion": 4.0,
    "fix": null,
-   "gap": -2.5,
+   "gap": -3.0,
    "insert_depth": 7.0,
    "insert_window": [
-    3.0,
-    4.0
+    2.5,
+    3.5
    ]
   },
   {
@@ -298,13 +298,13 @@
    "mpn": "PTA3043-2015DPB104",
    "kind": "slider",
    "issue": "cap_gap",
-   "protrusion": 4.5,
+   "protrusion": 4.0,
    "fix": null,
-   "gap": -2.5,
+   "gap": -3.0,
    "insert_depth": 7.0,
    "insert_window": [
-    3.0,
-    4.0
+    2.5,
+    3.5
    ]
   },
   {
@@ -312,13 +312,13 @@
    "mpn": "PTA3043-2015DPB104",
    "kind": "slider",
    "issue": "cap_gap",
-   "protrusion": 4.5,
+   "protrusion": 4.0,
    "fix": null,
-   "gap": -2.5,
+   "gap": -3.0,
    "insert_depth": 7.0,
    "insert_window": [
-    3.0,
-    4.0
+    2.5,
+    3.5
    ]
   },
   {
@@ -326,13 +326,13 @@
    "mpn": "PTA3043-2015DPB104",
    "kind": "slider",
    "issue": "cap_gap",
-   "protrusion": 4.5,
+   "protrusion": 4.0,
    "fix": null,
-   "gap": -2.5,
+   "gap": -3.0,
    "insert_depth": 7.0,
    "insert_window": [
-    3.0,
-    4.0
+    2.5,
+    3.5
    ]
   },
   {
@@ -340,13 +340,13 @@
    "mpn": "PTA3043-2015DPB104",
    "kind": "slider",
    "issue": "cap_gap",
-   "protrusion": 4.5,
+   "protrusion": 4.0,
    "fix": null,
-   "gap": -2.5,
+   "gap": -3.0,
    "insert_depth": 7.0,
    "insert_window": [
-    3.0,
-    4.0
+    2.5,
+    3.5
    ]
   },
   {
@@ -354,13 +354,13 @@
    "mpn": "PTA3043-2015DPB104",
    "kind": "slider",
    "issue": "cap_gap",
-   "protrusion": 4.5,
+   "protrusion": 4.0,
    "fix": null,
-   "gap": -2.5,
+   "gap": -3.0,
    "insert_depth": 7.0,
    "insert_window": [
-    3.0,
-    4.0
+    2.5,
+    3.5
    ]
   },
   {
@@ -368,13 +368,13 @@
    "mpn": "PTA3043-2015DPB104",
    "kind": "slider",
    "issue": "cap_gap",
-   "protrusion": 4.5,
+   "protrusion": 4.0,
    "fix": null,
-   "gap": -2.5,
+   "gap": -3.0,
    "insert_depth": 7.0,
    "insert_window": [
-    3.0,
-    4.0
+    2.5,
+    3.5
    ]
   },
   {
@@ -382,13 +382,13 @@
    "mpn": "PTA3043-2015DPA104",
    "kind": "slider",
    "issue": "cap_gap",
-   "protrusion": 4.5,
+   "protrusion": 4.0,
    "fix": null,
-   "gap": -2.5,
+   "gap": -3.0,
    "insert_depth": 7.0,
    "insert_window": [
-    3.0,
-    4.0
+    2.5,
+    3.5
    ]
   },
   {
@@ -396,13 +396,13 @@
    "mpn": "PTA3043-2015DPB104",
    "kind": "slider",
    "issue": "cap_gap",
-   "protrusion": 4.5,
+   "protrusion": 4.0,
    "fix": null,
-   "gap": -2.5,
+   "gap": -3.0,
    "insert_depth": 7.0,
    "insert_window": [
-    3.0,
-    4.0
+    2.5,
+    3.5
    ]
   },
   {
@@ -438,13 +438,13 @@
    "mpn": "PTA3043-2015DPB104",
    "kind": "slider",
    "issue": "cap_gap",
-   "protrusion": 4.5,
+   "protrusion": 4.0,
    "fix": null,
-   "gap": -2.5,
+   "gap": -3.0,
    "insert_depth": 7.0,
    "insert_window": [
-    3.0,
-    4.0
+    2.5,
+    3.5
    ]
   },
   {

@@ -79,9 +79,10 @@ def _control(ref, mpn, **over):
 
 
 def test_stack_gap_in_range():
-    ctl = [_control("RVa", "PTA3043-2015DPB104"), _control("RVb", "PTL30-15O0-105A2"),
+    # pinned lever tops (the unit under test is compute, not parts.json) and the Task 3 two-cap layout
+    ctl = [_control("RVa", "PTA3043-2015DPB104", lever_top=21.0), _control("RVb", "PTL30-15O0-105A2", lever_top=22.0),
            _control("Sa", "KC34A30.001NPS", body_top=10.0)]
-    st = stack.compute(ctl, {"insert_depth": 6.0})
+    st = stack.compute(ctl, {"slider_cap": {"insert_depth": 5.0}, "slider_cap_ptl": {"insert_depth": 6.0}})
     assert st.standoff_h in stack.STANDOFF_SERIES
     face = st.standoff_h + stack.PANEL_T
     for ref in ("RVa", "RVb"):
