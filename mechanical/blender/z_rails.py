@@ -1,23 +1,19 @@
-"""NOTE: build() (Tiptop Z-rails) is not used since Dopolnenie 2 of the case spec; build_bar() makes the three aluminium
-bars.  Shared helpers (boolean_diff, cylinders, world_bvh, clearance, pair checks) are in use.
+"""Aluminium bars for the SH-101 Blender assembly (case spec, Dopolnenie 2); imported by add_panel.py.
 
-Tiptop Z-rails (3U and Intellijel 1U rows) for the SH-101 Blender assembly; imported by add_panel.py.
+build_bar() makes one bar: RAIL_LEN = 528.3 mm (104HP) along +x, top face on the panel's underside plane (z_ref), 8 mm
+deep, blind M3 holes (visual dia 2.5, 6 mm) from the top face at the panel's hole columns, and an axial M4 hole (dia 3.3,
+12 mm) in each end on the bar's centre line, 4 mm below the top face.  measure_bar() measures all of that back from the
+evaluated mesh (rays), so the checks do not depend on how the bar was built.  Also shared: boolean_diff, cylinders,
+world_bvh, clearance, rail_pair_clearance (objects with strip None are handled).
 
-Profile: zrail_profile.json (from the community DXF, see dxf_to_zrail_profile.py), 104HP length 528.3 mm (Tiptop data
-sheet).  A rail is built in the scene frame (metres): along +x, the profile's v axis = scene z (flange outer face v = +5
-rests on the panel's underside), the profile's u axis = scene y.  The threaded strip is a separate steel object in the
-pocket (pocket u -11.5 .. -3.9, v -2 .. +2) with an M3 tapped hole (visual diameter 2.5) every 5.08 mm.
-
-Orientation: sgn = the scene-y direction of the rail body (foot and M4 slot side, u > axis; 18.4 mm from the axis to the
-foot end, the lip end is 5.4 mm the other way).  The 3U-bottom and 1U-top rails must have their lips towards the shared
-row boundary (the axes are only 10.825 mm apart, so 2 x 5.4 mm of lip fits and nothing else does), so their bodies point
-into their rows; the outer rails (3U top, 1U bottom) are the same profile, same orientation as the rail of their row.
+build() and the Tiptop Z-rail code (profile, strip, extrude_profile, ...) are NOT USED since Dopolnenie 2; kept for
+reference only (profile: zrail_profile.json from the community DXF; sgn = body direction, lip 5.4 mm from the axis).
 """
 import math
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 MM = 0.001
@@ -99,7 +95,8 @@ def strip_box(name, x0, y_axis, sgn, z_ref, length, mat, col):
 
 
 def build(col, prof, rows, z_ref, x0, y_of_k, colour="silver", with_holes=True):
-    """rows: [(label, ky_axis, sgn)] with sgn +1 for a row's top rail (body towards +scene y), -1 for the bottom rail.
+    """NOT USED since Dopolnenie 2 (Tiptop Z-rails replaced by build_bar).
+    rows: [(label, ky_axis, sgn)] with sgn +1 for a row's top rail (body towards +scene y), -1 for the bottom rail.
     x0: scene x (metres) of the rail's left end.  y_of_k: KiCad y (mm) -> scene y (metres).  Returns the list of rail
     dicts {label, rail, strip, y_axis, holes_x, sgn}."""
     rgb, met, rough = COLOURS[colour]
@@ -125,7 +122,7 @@ def build(col, prof, rows, z_ref, x0, y_of_k, colour="silver", with_holes=True):
     return out
 
 
-BAR_W, BAR_T = 20.0, 8.0     # middle aluminium bar 20 x 8 mm (spec, Dopolnenie 1)
+BAR_T = 8.0                 # bar thickness (all three bars are 8 mm deep)
 BAR_M3_D, BAR_M3_DEPTH = 2.5, 6.0      # blind M3 holes from the panel face (visual tap drill)
 BAR_M4_D, BAR_M4_DEPTH, BAR_M4_BELOW = 3.3, 12.0, 4.0   # axial M4 holes from both ends, axis 4 mm below the top face
 
@@ -136,7 +133,7 @@ def x_cylinders(points, r, x0, x1, segs=24):
     for (y, z) in points:
         g = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=segs, radius1=r, radius2=r, depth=x1 - x0)
         vs = list(g["verts"])
-        bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=__import__("mathutils").Matrix.Rotation(math.pi / 2, 3, "Y"),
+        bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2, 3, "Y"),
                          verts=vs)
         bmesh.ops.translate(bm, vec=((x0 + x1) / 2, y, z), verts=vs)
     return bm
@@ -148,7 +145,7 @@ def build_bar(col, name, z_ref, x0, y_center, width_mm, y_axes, holes_x, colour=
     until the 1U panel spec); M4 axial holes (12 mm) from both ends on the bar's centre line, 4 mm below the top face.
     Returns a rail dict with strip None, y_axis = first M3 axis, y_axes = all."""
     rgb, met, rough = COLOURS[colour]
-    alu = material(f"Z-rail anodised matt ({colour})", rgb, met, rough)
+    alu = material(f"Aluminium bar anodised matt ({colour})", rgb, met, rough)
     L = RAIL_LEN * MM
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
@@ -172,6 +169,82 @@ def build_bar(col, name, z_ref, x0, y_center, width_mm, y_axes, holes_x, colour=
     bar["source"] = "plywood case spec, Dopolnenie 2: aluminium bar"
     return {"label": name, "rail": bar, "strip": None, "y_axis": y_axes[0], "y_axes": list(y_axes),
             "holes_x": list(holes_x), "sgn": 0}
+
+
+def _inside_chord(probe, a0, step, span, bisect=24):
+    """Scan a (metres) in [a0-span, a0+span]; probe(a) -> True when inside the hole.  Returns (centre, width) of the
+    inside interval around a0 (edges bisected), or None when a0 is not inside."""
+    if not probe(a0):
+        for k in range(1, int(span / step) + 1):
+            for sgn in (1, -1):
+                if probe(a0 + sgn * k * step):
+                    a0 += sgn * k * step
+                    break
+            else:
+                continue
+            break
+        else:
+            return None
+    edges = []
+    for sgn in (1, -1):
+        lo, hi = a0, a0 + sgn * span          # lo inside, hi outside (span chosen larger than the hole)
+        for _ in range(bisect):
+            m = (lo + hi) / 2
+            if probe(m):
+                lo = m
+            else:
+                hi = m
+        edges.append((lo + hi) / 2)
+    return (edges[0] + edges[1]) / 2, abs(edges[0] - edges[1])
+
+
+def measure_hole(tree, origin, direction, ia, ib, a0, b0, thresh, span=2.0 * MM, step=0.1 * MM):
+    """Hole seen by rays: a ray with `direction` from `origin` (a Vector; components ia, ib replaced by the scanned
+    coordinates a, b) is 'inside' when its hit is farther than `thresh`.  Returns (a_centre, b_centre, width_a, width_b,
+    depth_at_centre) with depth = hit distance - the origin's lead, all metres, or None when no hole is found."""
+    def hit(a, b):
+        o = Vector(origin)
+        o[ia], o[ib] = a, b
+        h = tree.ray_cast(o, direction)
+        return h[3] if h[0] is not None else None
+    def inside_a(b):
+        return lambda a: (hit(a, b) or 0.0) > thresh
+    def inside_b(a):
+        return lambda b: (hit(a, b) or 0.0) > thresh
+    a, b = a0, b0
+    wa = wb = None
+    for _ in range(3):
+        r = _inside_chord(inside_a(b), a, step, span)
+        if r is None:
+            return None
+        a, wa = r
+        r = _inside_chord(inside_b(a), b, step, span)
+        if r is None:
+            return None
+        b, wb = r
+    return a, b, wa, wb, hit(a, b)
+
+
+def measure_bar(bar, z_top, m3_points, m4_y_centre):
+    """Measure a bar object from its evaluated mesh.  m3_points: [(x, y)] nominal M3 hole centres (scene metres).
+    Returns {"edges": (x0, x1, y0, y1, z0, z1) metres, "m3": [(x, y, d_mm, depth_mm)] measured, "m4": [(end, y, z,
+    d_y_mm, d_z_mm, depth_mm)] for the two ends (nominal y = m4_y_centre, z = z_top - BAR_M4_BELOW)}."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    tree, vs = world_bvh(bar, dg)
+    ex = (min(v.x for v in vs), max(v.x for v in vs), min(v.y for v in vs), max(v.y for v in vs),
+          min(v.z for v in vs), max(v.z for v in vs))
+    lead = 1.0 * MM
+    m3 = []
+    for (hx, hy) in m3_points:
+        r = measure_hole(tree, (0, 0, z_top + lead), Vector((0, 0, -1)), 0, 1, hx, hy, thresh=lead + 3 * MM)
+        m3.append(None if r is None else (r[0], r[1], (r[2] + r[3]) / 2 / MM, (r[4] - lead) / MM))
+    m4 = []
+    zc = z_top - BAR_M4_BELOW * MM
+    for end, (xo, dx) in (("x0", (ex[0] - lead, 1.0)), ("x1", (ex[1] + lead, -1.0))):
+        r = measure_hole(tree, (xo, 0, 0), Vector((dx, 0, 0)), 1, 2, m4_y_centre, zc, thresh=lead + 6 * MM)
+        m4.append((end, None, None, None, None, None) if r is None else
+                  (end, r[0], r[1], r[2] / MM, r[3] / MM, (r[4] - lead) / MM))
+    return {"edges": ex, "m3": m3, "m4": m4}
 
 
 # ---------------------------------------------------------------------------------------------------- clearance

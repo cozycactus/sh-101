@@ -23,16 +23,18 @@ file is not overwritten, the other scripts here are untouched):
    its cap with it, to the setting's point on the 0-10 scale (panel.json graphics.slider_scale_ends, the scale the
    silkscreen prints).  The script checks every lever against its cap and slot and prints the table.
 5. Illustrative hardware: 8 hex standoffs 5.5 AF x 10 at panels/standoffs.json, M3 pan heads (ISO 7045, dk 5.6, k 2.4)
-   on the face at every standoff and rail hole, M3 x 8 shafts at the rail holes.
-   Rails (z_rails.py, not illustrative): four Tiptop Z-rails of 528.3 mm (104HP) from zrail_profile.json - the 3U row's
-   two at the panel's rail holes and the Intellijel 1U row's two directly below the 3U row (no panel yet) - each with
-   its M3 threaded strip.  Lip in, body out (see z_rails.py).  The script stops (SystemExit) unless every panel rail hole
-   is within 0.05 mm of a strip hole axis, no rail or strip touches the boards, standoffs or any other part mesh, and the
-   clearance is >= 0.5 mm; it prints the clearance table.  Option --rails black for black rails;
+   on the face at every standoff and rail hole, M3 x 6 shafts at the rail holes.
+   Rails (z_rails.py, not illustrative): three aluminium bars of 528.3 mm (104HP), 8 mm deep, top face on the panel's
+   underside: "Bar 3U top 12x8", "Mid bar 20x8" (on the 3U/1U row boundary), "Bar 1U bottom 12x8" (case spec, Amendment 2),
+   each with blind M3 holes (6 mm) in the panel's hole columns (the 1U bars use the same columns: an assumption until the
+   1U panel spec) and an axial M4 hole (12 mm) in each end.  The script measures the bars back from their meshes and stops
+   (SystemExit) unless every one of the 12 panel rail holes has a bar hole within 0.05 mm (depth 6 +-0.05), the 1U-row
+   holes sit on the spec axes, the bar edges / thickness / top face / M4 holes match the spec, no bar touches the boards,
+   standoffs, spacers or synth board, the clearance is >= 0.5 mm and the bars do not touch each other; it prints the
+   tables.  Option --rails black for black bars;
    --allow-conflicts prints failed checks and renders anyway.
 6. Camera front 3/4 (module up = the panel's top edge) with the studio lights; renders mechanical/blender/SH-101-panel-assembly.png and saves
-   mechanical/blender/SH-101-panel-assembly.blend (large: not in git); also SH-101-rails-end.png (a rail end in section:
-   profile, panel on the flange, screw in the strip, board behind) and SH-101-rails-4U.png (the four rails from behind).
+   mechanical/blender/SH-101-panel-assembly.blend (large: not in git); also SH-101-rails-end.png (the 3U-top bar end in section: panel on the bar, M3 screw in its blind hole, board behind) and SH-101-rails-4U.png (the three bars from behind).
 """
 import json
 import math
@@ -72,7 +74,7 @@ MM = 0.001
 X0, Y0 = 301.09, 204.875             # KiCad mm -> scene: ((x - X0) mm, (Y0 - y) mm); H1-H7 fit, see the docstring
 CONTROL_Z = 12.05                     # control board core bottom (scene 01: control_PCB001 z 12.05 .. 13.56)
 BOARD_T = 1.6                         # control board thickness (KiCad places top-side models at the core bottom + 1.6)
-SCREW_L = 8.0
+SCREW_L = 6.0          # M3 x 6 (BOM): 4.4 mm into the bar below the 1.6 mm panel; the blind hole is 6 mm
 STANDOFF_H = STACK["standoff"]["h"]   # 10.0: control board top -> panel underside
 PANEL_T = STACK["panel_t"]            # 1.6 (JLCPCB aluminium)
 PANEL_Z = CONTROL_Z + BOARD_T + STANDOFF_H        # panel core bottom (KiCad GLB z = 0 of the panel)
@@ -332,9 +334,9 @@ def hardware(col):
     for x, y, ref in heads:
         bx, by = kxy(x, y)
         mesh_obj(f"07 | M3 pan head {ref}", pan_head(), screw, col, (bx, by, FACE_Z * MM), smooth=True)
-    for h in PANEL_JSON["rail_holes"]:                      # M3 x 8 shaft from under the head into the strip
+    for h in PANEL_JSON["rail_holes"]:                      # M3 x 6 shaft from under the head into the bar's blind hole
         bx, by = kxy(h["x"], h["y"])
-        o = mesh_obj(f"07 | M3 x 8 shaft {h['ref']}", prism(1.5 * MM, SCREW_L * MM, 24), screw, col,
+        o = mesh_obj(f"07 | M3 x 6 shaft {h['ref']}", prism(1.5 * MM, SCREW_L * MM, 24), screw, col,
                      (bx, by, FACE_Z * MM - SCREW_L * MM / 2))
 
 
@@ -430,45 +432,98 @@ ROW1_H, ROW1_AXES = 44.45, 33.65
 MIN_CLEAR = 0.5                            # mm
 
 
+# Case spec Amendment 2: the three bars, KiCad y (mm).  Edges and M3 axes are the spec's numbers.
+BARS_SPEC = [("Bar 3U top 12x8", 116.815, 128.815, [122.24]),
+             ("Mid bar 20x8", 240.165, 260.165, [244.74, 255.565]),     # 3U bottom axis, 1U top axis
+             ("Bar 1U bottom 12x8", 282.615, 294.615, [289.215])]
+SPEC_TOL = 0.01                            # mm: bar edges, panel axes vs the spec numbers
+HOLE_TOL = 0.05                            # mm: measured M3 hole centre vs panel hole / spec axis, depth
+
+
 def make_rails(col, colour):
-    """Three aluminium bars (case spec, Dopolnenie 2), top face on the panel underside, 8 mm deep: 'Bar 3U top 12x8',
-    'Mid bar 20x8' (on the 3U/1U row boundary), 'Bar 1U bottom 12x8'.  KiCad y of the M3 axes: 3U top / 3U bottom
-    from the panel's rail holes, 1U top / 1U bottom from the row geometry.  Order: 3U top first (end-section render)."""
+    """Three aluminium bars (BARS_SPEC), top face on the panel underside, 8 mm deep.  Order: 3U top first (the
+    end-section render uses rails[0]).  The panel's rail-hole rows must equal the spec's 3U axes."""
     ys = sorted({h["y"] for h in PANEL_JSON["rail_holes"]})
     top3, bot3 = ys[0], ys[-1]
-    assert abs((bot3 - top3) - ROW3_AXES) < 0.01, (top3, bot3)
-    env_bottom = bot3 + (ROW3_H - ROW3_AXES) / 2
-    top1 = env_bottom + (ROW1_H - ROW1_AXES) / 2
-    bot1 = top1 + ROW1_AXES
+    for got, want in ((top3, BARS_SPEC[0][3][0]), (bot3, BARS_SPEC[1][3][0])):
+        if abs(got - want) > SPEC_TOL:
+            raise SystemExit(f"panel rail-hole row y {got} differs from the spec axis {want}")
     hx = sorted({h["x"] for h in PANEL_JSON["rail_holes"]})
-    x0 = (hx[0] - z_rails.FIRST_HOLE - z_rails.PITCH - X0) * MM        # same rail ends as the former Z-rails
+    x0 = (hx[0] - z_rails.FIRST_HOLE - z_rails.PITCH - X0) * MM        # bar ends = the former Z-rail ends (first M3 column is hole 1)
     hxs = [(h - X0) * MM for h in hx]       # panel hole columns (scene m); the 1U bars use the same: assumption until the 1U panel spec
     f = lambda ky: (Y0 - ky) * MM
-    mid = bot3 + 5.425                       # row boundary, KiCad y 250.165 (spec: bar 240.165..260.165)
-    # bar centre lines: 12 mm bars sit 0.575 mm off their M3 axis (spec: 116.815..128.815 for axis 122.24)
-    spec = [("Bar 3U top 12x8", top3 + 0.575, 12.0, [top3]),
-            ("Mid bar 20x8", mid, 20.0, [bot3, top1]),
-            ("Bar 1U bottom 12x8", bot1 - 0.6, 12.0, [bot1])]
-    rails = [z_rails.build_bar(col, n, PANEL_Z * MM, x0, f(c), w, [f(a) for a in axes], hxs, colour)
-             for n, c, w, axes in spec]
+    rails = []
+    for name, ya, yb, axes in BARS_SPEC:
+        r = z_rails.build_bar(col, name, PANEL_Z * MM, x0, f((ya + yb) / 2), abs(yb - ya), [f(a) for a in axes], hxs, colour)
+        r["spec"] = (ya, yb, axes)
+        rails.append(r)
     print(f"bars: {colour}, {z_rails.RAIL_LEN} mm, x {x0 / MM:.2f} .. {x0 / MM + z_rails.RAIL_LEN:.2f} (scene mm); "
-          + ", ".join(f"{n} centre y {c:.3f} axes " + "/".join(f"{a:.3f}" for a in axes) for n, c, w, axes in spec),
+          + ", ".join(f"{n} y {a:.3f}..{b:.3f} axes " + "/".join(f"{v:.3f}" for v in axes) for n, a, b, axes in BARS_SPEC),
           flush=True)
     return rails
 
 
+def measure_rails(rails, bad):
+    """Measure every bar from its evaluated mesh and compare with the spec / the panel holes; failures go to `bad`."""
+    zt = PANEL_Z * MM
+    def panel_hole(kx, ky):
+        return next((h for h in PANEL_JSON["rail_holes"] if abs(h["x"] - kx) < 0.5 and abs(h["y"] - ky) < 0.5), None)
+    seen = set()
+    print("bar measurements (from the meshes):")
+    for r in rails:
+        ya, yb, axes = r["spec"]
+        pts = [(hx, (Y0 - a) * MM) for a in axes for hx in r["holes_x"]]
+        m = z_rails.measure_bar(r["rail"], zt, pts, (Y0 - (ya + yb) / 2) * MM)
+        x0_, x1_, y0_, y1_, z0_, z1_ = m["edges"]
+        e_lo, e_hi = Y0 - y1_ / MM, Y0 - y0_ / MM            # scene y up = KiCad y down
+        print(f"  {r['label']}: y {e_lo:.3f}..{e_hi:.3f} (spec {ya}..{yb}), length {(x1_ - x0_) / MM:.2f}, "
+              f"top z - panel underside {(z1_ - zt) / MM:+.4f}, thickness {(z1_ - z0_) / MM:.3f}")
+        for what, got, want, tol in (("lower edge y", e_lo, ya, SPEC_TOL), ("upper edge y", e_hi, yb, SPEC_TOL),
+                                     ("length", (x1_ - x0_) / MM, z_rails.RAIL_LEN, SPEC_TOL),
+                                     ("top face vs panel underside", (z1_ - zt) / MM, 0.0, SPEC_TOL),
+                                     ("thickness", (z1_ - z0_) / MM, z_rails.BAR_T, SPEC_TOL)):
+            if abs(got - want) > tol:
+                bad.append(f"{r['label']} {what}: {got:.4f}, expected {want:.4f}")
+        worst, n = 0.0, 0
+        for (hx, hy), got in zip(pts, m["m3"]):
+            kx, ky = hx / MM + X0, Y0 - hy / MM
+            ph = panel_hole(kx, ky)
+            if ph and got is not None:
+                seen.add(ph["ref"])
+            where = ph["ref"] if ph else f"spec axis y {ky:.3f}"
+            if got is None:
+                bad.append(f"{r['label']} M3 hole at x {kx:.2f} y {ky:.3f} ({where}): not found in the mesh")
+                continue
+            # a panel hole is compared at its own KiCad position; a spec-axis hole at the nominal point
+            ex, ey = (ph["x"], ph["y"]) if ph else (kx, ky)
+            d = math.hypot(got[0] / MM + X0 - ex, Y0 - got[1] / MM - ey)
+            worst, n = max(worst, d), n + 1
+            if d > HOLE_TOL or abs(got[3] - z_rails.BAR_M3_DEPTH) > HOLE_TOL or abs(got[2] - z_rails.BAR_M3_D) > 0.1:
+                bad.append(f"{r['label']} M3 hole {where}: centre off {d:.3f} mm, depth {got[3]:.3f}, dia {got[2]:.3f}")
+        n_panel = sum(1 for (hx, hy) in pts if panel_hole(hx / MM + X0, Y0 - hy / MM))
+        print(f"    M3 holes measured {n} ({n_panel} are panel holes), worst centre error {worst:.4f} mm, "
+              f"depth {sorted({round(g[3], 3) for g in m['m3'] if g})}, dia {sorted({round(g[2], 3) for g in m['m3'] if g})}")
+        yc = (ya + yb) / 2
+        for end, y, z, dy, dz, depth in m["m4"]:
+            if y is None:
+                bad.append(f"{r['label']} M4 hole at end {end}: not found in the mesh")
+                continue
+            ky, below = Y0 - y / MM, (zt - z) / MM
+            print(f"    M4 {end}: y {ky:.3f} (centre {yc:.3f}), {below:.3f} mm below the top face, dia {dy:.3f}/{dz:.3f}, "
+                  f"bore depth {depth:.3f}")
+            if (abs(ky - yc) > HOLE_TOL or abs(below - z_rails.BAR_M4_BELOW) > HOLE_TOL
+                    or abs(depth - z_rails.BAR_M4_DEPTH) > HOLE_TOL):
+                bad.append(f"{r['label']} M4 hole {end}: y {ky:.3f}, {below:.3f} below top, depth {depth:.3f}")
+    missing = [h["ref"] for h in PANEL_JSON["rail_holes"] if h["ref"] not in seen]
+    print(f"  panel rail holes with a measured bar hole: {len(seen)} of {len(PANEL_JSON['rail_holes'])}")
+    if missing:
+        bad.append(f"panel rail holes without a bar hole in the mesh: {missing}")
+
+
 def check_rails(rails, groups, allow=False):
-    """Hole alignment, clearances; SystemExit when a check fails."""
+    """Mesh measurements of the bars and the clearances; SystemExit when a check fails."""
     bad = []
-    print("panel rail hole -> nearest strip hole axis (mm):")
-    worst = 0.0
-    for h in PANEL_JSON["rail_holes"]:
-        bx, by = kxy(h["x"], h["y"])
-        d = min(math.hypot(bx - hx, by - ya) for r in rails for ya in r["y_axes"] for hx in r["holes_x"]) / MM
-        worst = max(worst, d)
-        if d > 0.05:
-            bad.append(f"{h['ref']} {d:.3f} mm from the nearest strip hole axis")
-    print(f"  {len(PANEL_JSON['rail_holes'])} holes, worst {worst:.4f} mm")
+    measure_rails(rails, bad)
     rows = z_rails.clearance(rails, groups)
     print(f"rail clearance to each object group (mm; nearest object; '-' = nothing within 15 mm):")
     for label, per, overl in rows:
@@ -508,7 +563,7 @@ def cut_box(x0, x1, y0, y1, z0, z1):
 
 
 def end_section(scene, rails, hw_col):
-    """Copies of the 3U top rail's end, its strip and the first screw shaft, cut along the screw axis over 15 mm
+    """Copies of the 3U top bar's end and the first screw shaft, cut along the screw axis over 15 mm
     (the first 2 mm keep the full profile): returns (collection, originals to hide while it is shown)."""
     r = rails[0]
     cut = bpy.data.collections.new(SCENE + " | rail end section (copies)")
@@ -516,8 +571,8 @@ def end_section(scene, rails, hw_col):
     ox = r["rail"].data.vertices[0].co.x
     ox = min(v.co.x for v in r["rail"].data.vertices)
     hx = r["holes_x"][1]
-    shaft = next(o for o in hw_col.objects if o.name.startswith("07 | M3 x 8 shaft RAIL1"))
-    hide = [o for o in (r["rail"], r["strip"], shaft) if o is not None]
+    shaft = next(o for o in hw_col.objects if o.name.startswith("07 | M3 x 6 shaft RAIL1"))
+    hide = [r["rail"], shaft]
     for o in hide:
         c = o.copy()
         c.data = o.data.copy()
@@ -614,7 +669,7 @@ def main():
     if opt["render"]:
         scene.render.image_settings.compression = 100
         render_to(scene, OUT_PNG)
-        # rails from behind / at an angle: boards hidden so that the four rails show
+        # rails from behind / at an angle: boards hidden so that the three bars show
         lc = scene.view_layers[0].layer_collection.children      # (hide_render is animated in the studio file)
         gone = [pnl_col.name, ctl_col.name, "SynthBoard", "Spacers", "Studio | softboxes and backdrop"]
         for n in gone:
