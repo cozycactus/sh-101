@@ -86,6 +86,16 @@ FUNC = {f"RV{r}": _POT for r in (10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
 FUNC.update({f"RV{r}": {"3": {2}} for r in (22, 23, 25)})   # PTL20: pin 3 top; 1/2 order fixed by part
 FUNC["S2"] = FUNC["S3"] = {"1": {13}, "10": {14}, "2": {7}, "3": {8}, "4": {9}, "5": {10},
                            "6": {3}, "7": {4}, "8": {5}, "9": {6}}
+# NB (Task 9c fix round 1, R53): the S2/S3 entry above is the Task 5 map, kept as it was (it chose today's KC34
+# rotation).  The original copper shows its positions MIRRORED: S3 holes 8+9 are one track to P44 (J11.3) and 4+6
+# reach P45 (J11.4), hole 10 is isolated; S2 holes 10+11 are one copper bar (R169).  With contiguous pole groups and
+# one rotation sense for every pole only this map fits: pole A = holes 11,10,9,8 (positions 1-4, i.e. 2',4',8',16' /
+# NOISE,RANDOM,SQUARE,TRIANGLE), pole C = holes 7,6,5,4, positions 1->4 counter-clockwise on the drawing (top view);
+# pole B (unused) = holes 3..0, common 12.  Holes 5 and 9 and the commons 13/14 are the same in both maps (Task 5's
+# copper check used only those).  Evidence: work/probe/9c_r1_*.png.  The gate (tools/check_replaced_nets.py
+# SWITCH_FUNC) uses ORIG_HOLE_S23.
+ORIG_HOLE_S23 = {"1": {13}, "10": {14}, "2": {11}, "3": {10}, "4": {9}, "5": {8},
+                 "6": {7}, "7": {6}, "8": {5}, "9": {4}}
 FUNC["SW4"] = FUNC["SW5"] = {"1": {0, 1}, "4": {6, 7}}      # T1 on the top row, T3 on the bottom row
 FUNC["S7"] = {"2": {0}, "4": {3}, "6": {4}, "8": {7}}        # pole A = left column, throw 2 on top
 FUNC["S6"] = {"3": {0, 1}, "2": {2, 3}, "1": {4, 5}}         # pin 3 on top as today, 2 = middle common

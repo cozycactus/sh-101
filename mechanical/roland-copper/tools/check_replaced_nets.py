@@ -15,16 +15,24 @@ hole        holes-curated.json "parts"[ref] (DRAWING mm, rc.geom), moved to boar
             (work/registration.json), the frame of copper.json (0.02-0.14 mm apart on this drawing).
 pin         slide pots RV10-RV25: Task 5d fix 1 function map (tools/apply_sliders30.py ORIG_HOLE): hole 0
             lower-left = wiper (pin 2), hole 1 lower-right = pin 1, hole 2 top = pin 3.  Switches: the Task 5
-            map (tools/apply_footprints.py FUNC, pin -> its original holes).  RV9 (three low-confidence slots,
+            map (tools/apply_footprints.py FUNC, pin -> its original holes), for S2/S3 the copper-corrected
+            map (apply_footprints.ORIG_HOLE_S23, R53).  RV9 (three low-confidence slots,
             probably support tabs, Task 5 report) and the switch holes the Task 5 map does not name have no pin.
 copper net  the unions of work/copper.json (B.Cu tracks and zones, F.Cu jumper ENDS) within HIT_R_MM of the hole
             (the land; the diagnosis and the Task 9b contacts use 0.8 mm), nearest first; floating copper has
             no net.
-status      floating   no copper there, or only copper without a net (no evidence);
+status      floating   no copper there, or only floating copper (no net, no evidence);
             match      pin known: every net there is the pin's schematic net;
                        pin unknown ("part" level): every net there is a net of one of the part's pins;
-            mismatch   anything else (another net, two nets, copper on an unconnected-* pin), with the cause from
-                       ALLOWED (key "REF.PIN", or "REF[hole]" for a hole with no pin) or none = unexplained.
+            mismatch   anything else, each with its reasons:
+                         "net"    another net, two nets, or copper on an unconnected-* pin;
+                         conflict copper: the hole touches a multi_net or contact_unconnected union (R52);
+                         "union"  a NON-assigned union (floating / multi_net / contact_unconnected) reaches pin-level
+                                  terminals whose schematic nets differ: each of them is a mismatch even when every
+                                  hole alone reads "floating" (R52; assigned unions are covered by "net");
+                       the cause comes from ALLOWED (key "REF.PIN", or "REF[hole]" for a hole with no pin) only when
+                       the copper nets there are exactly the allowance's pinned "copper" nets and "net" is the only
+                       reason; otherwise the mismatch is unexplained.
             An allowance that matched no mismatching terminal is listed as "allowed_unused" (stale, not a failure).
 """
 import argparse
@@ -46,8 +54,10 @@ UNCONNECTED = "unconnected-"
 # hole index -> pin, Task 5d fix 1 (inverse of tools/apply_sliders30.py ORIG_HOLE = {"1": 1, "2": 0, "3": 2})
 POT_HOLE_PIN = {0: "2", 1: "1", 2: "3"}
 POTS = {f"RV{i}" for i in range(10, 26)}
-# pin -> original holes, Task 5 (copy of tools/apply_footprints.py FUNC; tests check that they agree)
-_KC = {"1": {13}, "10": {14}, "2": {7}, "3": {8}, "4": {9}, "5": {10}, "6": {3}, "7": {4}, "8": {5}, "9": {6}}
+# pin -> original holes: Task 5 (copy of tools/apply_footprints.py FUNC) for SW4/SW5/S6/S7; for S2/S3 the map
+# corrected from the copper in Task 9c fix round 1 (R53, apply_footprints.ORIG_HOLE_S23: positions run
+# counter-clockwise, pole A = holes 11..8, pole C = 7..4).  Tests check that the copies agree.
+_KC = {"1": {13}, "10": {14}, "2": {11}, "3": {10}, "4": {9}, "5": {8}, "6": {7}, "7": {6}, "8": {5}, "9": {4}}
 _L203 = {"1": {0, 1}, "4": {6, 7}}                                  # T1 on the top row, T3 on the bottom row
 SWITCH_FUNC = {"S2": _KC, "S3": _KC, "SW4": _L203, "SW5": _L203,
                "S7": {"2": {0}, "4": {3}, "6": {4}, "8": {7}},         # pole A = left column, throw 2 on top
@@ -55,12 +65,12 @@ SWITCH_FUNC = {"S2": _KC, "S3": _KC, "SW4": _L203, "SW5": _L203,
 
 # genuine drawing != service-manual sheet differences (R51): the schematic wins, Task 12 cuts / re-routes
 ALLOWED = {
-    "RV15.1": {"cause": "drawing ≠ sheet (R51)",
+    "RV15.1": {"cause": "drawing ≠ sheet (R51)", "copper": ["GNDPWR"],
                "evidence": "work/diag12/report.md (e): the lower-right land runs through a 1.5 mm bar to jumper 12 "
                            "(x 294.6), whose top hole sits in the GND pour (R180.1, VR15 upper lug, TR41.E); the "
                            "sheet puts VR15's bottom end on +5V (mixer reference, work/sim12/report.md); crops "
                            "work/diag12/raw_vr15_holes.png, raw_j12_top.png, raw_j12_bot.png"},
-    "RV18.1": {"cause": "drawing ≠ sheet (R51)",
+    "RV18.1": {"cause": "drawing ≠ sheet (R51)", "copper": ["+5V"],
                "evidence": "work/diag12/report.md (e): the lower-right land lies inside the +5V pour (R188.2, U18.5, "
                            "RV19/RV20 pin 1); the sheet puts it on GND (work/diag12/sch_vr16_20.png); crop "
                            "work/diag12/raw_vr18_low.png"},
@@ -112,17 +122,43 @@ class CopperIndex:
         return sorted(best.values(), key=lambda h: (h["d"], str(h["union"])))
 
 
+CONFLICT_KINDS = ("multi_net", "contact_unconnected")
+
+
 def classify(hits, pin_net, part_nets):
-    """Status of one hole.  pin_net None = the hole's pin is unknown (part-level check against part_nets)."""
+    """Status of one hole.  pin_net None = the hole's pin is unknown (part-level check against part_nets).
+    -> {"status", "level", "copper_nets", "no_copper", "reasons"}."""
     nets = sorted({h["net"] for h in hits if h["net"]})
-    out = {"status": "", "level": "part" if pin_net is None else "pin", "copper_nets": nets,
-           "no_copper": not hits}
-    if not nets:
-        out["status"] = "floating"
-    elif pin_net is not None:
-        out["status"] = "match" if nets == [pin_net] else "mismatch"
-    else:
-        out["status"] = "match" if set(nets) <= set(part_nets) else "mismatch"
+    reasons = [f"{h['kind']} copper (union {h['union']})" for h in hits if h.get("kind") in CONFLICT_KINDS]
+    if nets and (nets != [pin_net] if pin_net is not None else not set(nets) <= set(part_nets)):
+        reasons.insert(0, "net")
+    status = "mismatch" if reasons else "match" if nets else "floating"
+    return {"status": status, "level": "part" if pin_net is None else "pin", "copper_nets": nets,
+            "no_copper": not hits, "reasons": reasons}
+
+
+def reason_kind(reason):
+    """"net" | "conflict_copper" | "union" (the three reasons of a mismatch)."""
+    return "net" if reason == "net" else "union" if " ties " in reason else "conflict_copper"
+
+
+def union_conflicts(rows):
+    """R52: {row index: reason} for the pin-level rows reached by a non-assigned union whose pin-level terminals
+    carry different schematic nets."""
+    by_union = {}
+    for i, x in enumerate(rows):
+        if x["level"] != "pin":
+            continue
+        for h in x["hits"]:
+            if h.get("kind") != "assigned":
+                by_union.setdefault(h["union"], (h.get("kind"), []))[1].append(i)
+    out = {}
+    for u, (kind, idx) in by_union.items():
+        if len({rows[i]["schematic_net"] for i in idx}) < 2:
+            continue
+        for i in idx:
+            others = sorted({rows[j]["key"] for j in idx if rows[j]["key"] != rows[i]["key"]})
+            out.setdefault(i, []).append(f"{kind} union {u} ties {', '.join(others)}")
     return out
 
 
@@ -160,11 +196,18 @@ def check(parts, index, pads, allowed=None, refs=REFS, to_board=None, r=HIT_R_MM
             pin_net = pins[ref][pin] if pin is not None else None
             res = classify(hits, pin_net, part_nets)
             key = f"{ref}.{pin}" if pin is not None else f"{ref}[{k}]"
-            cause = allowed[key]["cause"] if res["status"] == "mismatch" and key in allowed else None
             rows.append({"ref": ref, "hole": k, "pin": pin, "key": key, "xy_drawing": xy, "xy_board": b,
-                         "schematic_net": pin_net, "part_nets": sorted(part_nets), **res, "cause": cause,
+                         "schematic_net": pin_net, "part_nets": sorted(part_nets), **res, "cause": None,
                          "hits": hits})
+    for i, why in union_conflicts(rows).items():
+        rows[i]["reasons"].extend(why)
+        rows[i]["status"] = "mismatch"
+    for x in rows:
+        a = allowed.get(x["key"])
+        if x["status"] == "mismatch" and a and x["reasons"] == ["net"] and x["copper_nets"] == sorted(a["copper"]):
+            x["cause"] = a["cause"]
     c = Counter(x["status"] for x in rows)
+    by_reason = Counter(reason_kind(r) for x in rows if x["status"] == "mismatch" for r in x["reasons"])
     used = {x["key"] for x in rows if x["status"] == "mismatch" and x["cause"]}
     summary = {"terminals": len(rows), "match": c["match"], "floating": c["floating"], "mismatch": c["mismatch"],
                "mismatch_allowed": sum(1 for x in rows if x["status"] == "mismatch" and x["cause"]),
@@ -172,6 +215,7 @@ def check(parts, index, pads, allowed=None, refs=REFS, to_board=None, r=HIT_R_MM
                "no_copper": sum(1 for x in rows if x["no_copper"]),
                "match_pin_level": sum(1 for x in rows if x["status"] == "match" and x["level"] == "pin"),
                "match_part_level": sum(1 for x in rows if x["status"] == "match" and x["level"] == "part"),
+               "mismatch_by_reason": dict(sorted(by_reason.items())),
                "allowed_unused": sorted(set(allowed) - used)}
     return rows, summary
 
@@ -227,7 +271,8 @@ def main(argv=None):
     for x in rows:
         if x["status"] == "mismatch":
             print(f"mismatch {x['key']} hole {x['hole']} at {x['xy_board']}: copper {x['copper_nets']} vs schematic "
-                  f"{x['schematic_net'] or x['part_nets']} -> {x['cause'] or 'UNEXPLAINED'}")
+                  f"{x['schematic_net'] or x['part_nets']} [{'; '.join(x['reasons'])}] -> "
+                  f"{x['cause'] or 'UNEXPLAINED'}")
     print(json.dumps(summary, ensure_ascii=False))
     return 1 if summary["mismatch_unexplained"] else 0
 

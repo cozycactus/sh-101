@@ -32,9 +32,10 @@ def test_rv9_has_no_pin_map():
 def test_switch_holes_follow_the_task5_func_map_and_unmapped_holes_are_none():
     sw4 = cr.hole_pins("SW4", 8)
     assert sw4 == {0: "1", 1: "1", 2: None, 3: None, 4: None, 5: None, 6: "4", 7: "4"}
-    s2 = cr.hole_pins("S2", 15)
-    assert s2[13] == "1" and s2[14] == "10" and s2[7] == "2" and s2[5] == "8"
-    assert [k for k, v in s2.items() if v is None] == [0, 1, 2, 11, 12]
+    s2 = cr.hole_pins("S2", 15)                       # R53: positions counter-clockwise, pole A 11..8, pole C 7..4
+    assert s2[13] == "1" and s2[14] == "10" and s2[11] == "2" and s2[8] == "5" and s2[7] == "6" and s2[4] == "9"
+    assert [k for k, v in s2.items() if v is None] == [0, 1, 2, 3, 12]
+    assert cr.hole_pins("S3", 15) == s2
     assert cr.hole_pins("S6", 6) == {0: "3", 1: "3", 2: "2", 3: "2", 4: "1", 5: "1"}
     assert cr.hole_pins("S7", 8) == {0: "2", 1: None, 2: None, 3: "4", 4: "6", 5: None, 6: None, 7: "8"}
 
@@ -54,9 +55,14 @@ def test_maps_agree_with_the_placement_tools():
     # the gate keeps its own copies (the placement tools import pcbnew); they must not drift
     orig = _literal("apply_sliders30.py", "ORIG_HOLE")                      # pin -> hole
     assert {h: p for p, h in orig.items()} == cr.POT_HOLE_PIN
-    for ref in ("S2", "S3", "SW4", "SW5", "S6", "S7"):
+    for ref in ("SW4", "SW5", "S6", "S7"):
         func = _literal("apply_footprints.py", f'FUNC["{ref}"]')
         assert {p: set(h) for p, h in cr.SWITCH_FUNC[ref].items()} == {p: set(h) for p, h in func.items()}, ref
+    s23 = _literal("apply_footprints.py", "ORIG_HOLE_S23")          # R53: S2/S3 corrected from the copper
+    for ref in ("S2", "S3"):
+        assert {p: set(h) for p, h in cr.SWITCH_FUNC[ref].items()} == {p: set(h) for p, h in s23.items()}, ref
+    task5 = _literal("apply_footprints.py", 'FUNC["S2"]')             # the Task 5 record is the mirror image
+    assert {p: h for p, h in task5.items() if h == s23[p]} == {"1": {13}, "10": {14}, "4": {9}, "8": {5}}
 
 
 # ---------------------------------------------------------------- copper at a hole
@@ -108,7 +114,7 @@ def test_classify_floating_and_no_copper():
 
 def test_classify_part_level_when_the_pin_is_unknown():
     assert cr.classify(H("B"), None, {"A", "B"}) == {"status": "match", "level": "part", "copper_nets": ["B"],
-                                                     "no_copper": False}
+                                                     "no_copper": False, "reasons": []}
     assert cr.classify(H("C"), None, {"A", "B"})["status"] == "mismatch"
 
 
@@ -133,7 +139,7 @@ def _copper(rv12_wiper, rv15_pin1):
 
 
 def test_check_counts_and_allowed_causes():
-    allowed = {"RV15.1": {"cause": "drawing ≠ sheet (R51)", "evidence": "x"}}
+    allowed = {"RV15.1": {"cause": "drawing ≠ sheet (R51)", "copper": ["GNDPWR"], "evidence": "x"}}
     rows, summary = cr.check(PARTS, cr.CopperIndex(_copper("Net-(J2-Pin_3)", "GNDPWR")), PADS, allowed,
                              refs=["RV12", "RV15"])
     st = {(r["ref"], r["hole"]): r for r in rows}
@@ -182,6 +188,54 @@ def test_cli_writes_json_and_exit_code(tmp_path):
 def test_default_allowed_list_is_r51_only():
     assert set(cr.ALLOWED) == {"RV15.1", "RV18.1"}
     assert all(v["cause"].startswith("drawing ≠ sheet") for v in cr.ALLOWED.values())
+    assert cr.ALLOWED["RV15.1"]["copper"] == ["GNDPWR"] and cr.ALLOWED["RV18.1"]["copper"] == ["+5V"]
+
+
+# ---------------------------------------------------------------- fix round 1 (R52): conflict copper, unions, pins
+
+def test_classify_conflict_copper_is_a_mismatch_not_floating():
+    for kind in ("multi_net", "contact_unconnected"):
+        r = cr.classify([{"net": None, "union": 7, "kind": kind, "d": 0.1}], "A", {"A"})
+        assert r["status"] == "mismatch" and r["reasons"] == [f"{kind} copper (union 7)"]
+    r = cr.classify([{"net": None, "union": 7, "kind": "floating", "d": 0.1}], "A", {"A"})
+    assert r["status"] == "floating" and r["reasons"] == []
+
+
+def _float_union(*xys):
+    """One floating union (id 9) with a short track at each point."""
+    return {"tracks": [{"pts": [[x, y], [x, y + 1.0]], "width": 0.6, "net": None, "union": 9, "kind": "floating"}
+                       for x, y in xys], "zones": [], "jumpers": []}
+
+
+def test_floating_union_tying_pins_of_different_nets_is_a_mismatch():
+    # RV12 hole 0 (wiper, J2-Pin_3) and hole 1 (pin 1, +5V) on one floating union: each hole alone is "floating"
+    rows, summary = cr.check({"RV12": PARTS["RV12"]}, cr.CopperIndex(_float_union((0.0, 0.0), (10.0, 0.0))), PADS,
+                             {}, refs=["RV12"])
+    st = {r["key"]: r for r in rows}
+    for key in ("RV12.2", "RV12.1"):
+        assert st[key]["status"] == "mismatch" and st[key]["cause"] is None
+        assert any(x.startswith("floating union 9 ties") for x in st[key]["reasons"])
+    assert st["RV12.3"]["status"] == "floating" and summary["mismatch_unexplained"] == 2
+    assert summary["mismatch_by_reason"] == {"union": 2}
+
+
+def test_floating_union_tying_equal_nets_or_an_unmapped_hole_stays_floating():
+    pads = PADS + [{"ref": "RV13", "num": "1", "net": "+5V"}, {"ref": "RV13", "num": "2", "net": "W13"},
+                   {"ref": "RV13", "num": "3", "net": "T13"}]
+    parts = {"RV12": PARTS["RV12"], "RV13": [[30.0, 0.0], [40.0, 0.0], [40.0, -30.0]]}
+    # RV12.1 and RV13.1 are both +5V: no conflict
+    rows, summary = cr.check(parts, cr.CopperIndex(_float_union((10.0, 0.0), (40.0, 0.0))), pads, {},
+                             refs=["RV12", "RV13"])
+    assert summary["mismatch"] == 0 and summary["floating"] == 6
+
+
+def test_an_allowance_holds_only_for_its_pinned_copper_net():
+    allowed = {"RV15.1": {"cause": "drawing ≠ sheet (R51)", "copper": ["GNDPWR"], "evidence": "x"}}
+    rows, summary = cr.check(PARTS, cr.CopperIndex(_copper("Net-(J2-Pin_3)", "+14V")), PADS, allowed,
+                             refs=["RV12", "RV15"])
+    bad = {r["key"]: r for r in rows if r["status"] == "mismatch"}
+    assert set(bad) == {"RV15.1"} and bad["RV15.1"]["cause"] is None
+    assert summary["mismatch_unexplained"] == 1 and summary["allowed_unused"] == ["RV15.1"]
 
 
 @pytest.mark.parametrize("ref,n", [("RV10", 3), ("S2", 15), ("SW5", 8), ("S6", 6), ("S7", 8), ("RV9", 3)])
