@@ -1,0 +1,35 @@
+{
+  "note": "Panel Task 3 (2026-11-07), controller request: rotary switches for S2/S3 (>= 2 poles x 4 positions, PCB mount, panel bushing) low enough for a 10 mm standoff (panel underside 10.0, face 12.0; the only height where stocked caps fit both PTA 1300-C/F and PTL30 1300-A) or 12 mm (face 14.0). depth = PCB seat to the mounting face (DigiKey 'Depth Behind Panel' / drawing). Stock from the product page in the browser. pin_fit = rough rc.deviation.best_fit of the candidate's pin pattern onto the original S2 holes (holes-curated.json parts S2; S3 within 0.1 mm), 2-degree steps, mirrored or not, max deviation over matched pins; the current KC34 gives 2.69 mm on the same test. None of these was built or placed - nothing on the board was changed.",
+  "searched": "DigiKey Rotary Switches (category 200): keyword searches 3P4T, DP4T and DP6T each sorted by Depth Behind Panel (all parts <= 12 mm listed); Mouser: Alpha (Taiwan) rotary switches (not carried by DigiKey). Alpha datasheets downloaded from taiwanalpha.com, Grayhill from grayhill.com; TE drawing 1825537 read in the browser (vector PDF rendered on a canvas).",
+  "candidates": [
+    {"mpn": "56DP30-01-2-AJN", "maker": "Grayhill", "series": "56 (0.5 in dia, PC mount)", "distributor": "DigiKey", "distributor_pn": "GH7280-ND",
+     "url": "https://www.digikey.com/en/products/detail/grayhill-inc/56DP30-01-2-AJN/764222", "stock": 217, "date": "2026-11-07", "rohs": "ROHS3 compliant",
+     "circuit": "DP6T, adjustable stops 2-6 (set to 4), non-shorting", "index_deg": 30, "depth": 9.58, "bushing": "1/4-28 UNF-2A, 6.35 long, 5.16 across flats (panel cutout D 6.45 with 5.28 flat)",
+     "shaft": "D 3.18 flatted (2.39 across the flat), 9.53 beyond the bushing", "body_d": 12.7,
+     "pins": "12 terminals on D 9.30 at 30 deg + 2 commons on D 4.83 (rear view, 30 deg throw)", "pin_fit_max_dev": 6.5,
+     "datasheet": "https://grayhill.com/wp-content/uploads/media/56-datasheet.pdf (Series 56 rev 2024/10)"},
+    {"mpn": "MRJE3404", "maker": "TE Connectivity ALCOSWITCH", "series": "MRJ", "distributor": "DigiKey", "distributor_pn": "450-1807-ND",
+     "url": "https://www.digikey.com/en/products/detail/te-connectivity-alcoswitch-switches/MRJE3404/1202342", "stock": 422, "date": "2026-11-07", "rohs": "RoHS NON-compliant (DigiKey)",
+     "circuit": "3P4T fixed, non-shorting (same as the original)", "index_deg": 30, "depth": 8.13, "bushing": "1/4-40 UNS-2A, .29 in (7.37) long; hex nut, O-ring and lockwasher supplied",
+     "shaft": "round 3.17 (.13 in) with screwdriver slot; .75 in (19.05) beyond the bushing per drawing 1825537 (DigiKey: actuator 19.00)", "body_d": 12.4,
+     "pins": "15 holes (12 terminals + 3 commons) on one D 12.0 (.472 in) circle, 15-degree grid", "pin_fit_max_dev": 4.2,
+     "datasheet": "TE customer drawing 1825537 (https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1825537&DocType=Customer%20Drawing&DocLang=English&PartCntxt=1825537-3&DocFormat=pdf)"},
+    {"mpn": "SR1712F-0204-20F0A-N9-N-027", "maker": "Alpha (Taiwan)", "series": "SR1712F (17 mm)", "distributor": "Mouser", "distributor_pn": "105-SR1712F-24NS",
+     "url": "https://www.mouser.com/ProductDetail/Alpha-Taiwan/SR1712F-0204-20F0A-N9-N-027", "stock": 438, "date": "2026-11-07",
+     "circuit": "2P4T, adjustable stopper, non-shorting", "index_deg": 30, "depth": 11.8, "depth_note": "4.3 + 7.5 read off the side view (PCB plane taken at the pin shoulder) - not stated as one dimension, confirm on a sample",
+     "bushing": "M9 x 0.75, 7 long (N9)", "shaft": "D 6.0 flatted (4.5 across the flat), L = 20 from the mounting face", "body": "17.2 x 18.3",
+     "pins": "2 rows x 5 at 2.5 pitch, rows 18.3 apart, plus 2 x D 2.0 bracket holes 16.0 apart", "pin_fit_max_dev": 4.3,
+     "datasheet": "https://www.taiwanalpha.com/downloads?target=products&id=222 (also https://www.mouser.com/datasheet/3/140/1/SR1712F.pdf)"},
+    {"mpn": "R20407RR02Q", "maker": "C&K (Littelfuse)", "series": "R", "distributor": "DigiKey", "distributor_pn": "CKN9481-ND",
+     "url": "https://www.digikey.com/en/products/detail/c-k/R20407RR02Q/1949302", "stock": 50, "date": "2026-11-07", "rohs": "ROHS3 compliant",
+     "circuit": "DP4T adjacent contact", "index_deg": 36, "depth": 10.29, "shaft": "D 6.35 flatted, 12.70", "pins": null, "pin_fit_max_dev": null,
+     "near_miss": "0.29 too deep for a 10.0 underside: needs a 0.5 mm shim under every standoff (face 12.5, cap gaps +0.5)",
+     "datasheet": "Littelfuse C&K rotary R series datasheet (link on the DigiKey page; the PDF could not be fetched with curl, parameters from DigiKey)"}
+  ],
+  "excluded": [
+    "TE MRK206 (DP6T adjustable, depth 10.10, D 3.17 shaft 10.0; DigiKey list 429): 0.10 too deep for standoff 10",
+    "Grayhill 77SPT36-01-2-04N (DP4T, 36 deg, depth 4.57; DigiKey 329): shaft 7.98 from the mounting face ends 0.55 above a face at 12",
+    "Grayhill 56SP30-01-2-04S (DP4T fixed, shorting; DigiKey list 22): same body as 56DP30, shorting contacts",
+    "Alpha SR10010F (right-angle, shaft parallel to the PCB), SR2512F (17-19 behind panel), SR2612F (14.2, like KC34); E-Switch KC34 (14.2), C&K A-series PC (14.48), Grayhill 51 (13.64)"
+  ]
+}
