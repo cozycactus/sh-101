@@ -15,7 +15,6 @@ sys.path.insert(0, str(ROOT / "tools"))
 import make_footprints as mf  # noqa: E402
 
 FP = REPO / "lib" / "footprints" / "sh-101.pretty" / "SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap.kicad_mod"
-BOARD = ROOT / "work" / "board.json"
 S23 = {"1": 13, "10": 14, "2": 11, "3": 10, "4": 9, "5": 8, "6": 7, "7": 6, "8": 5, "9": 4}   # pin -> original hole
 
 
@@ -34,10 +33,35 @@ def test_library_footprint_carries_the_map():
     assert "pad map mirrored per R55" in text and "confirmed on a sample" in text
 
 
-@pytest.mark.skipif(not BOARD.exists(), reason="needs work/board.json")
+KC_REV = "5fe7903"        # the last working PCB with the KC34 on S2/S3 (Task 5g put the Grayhill 56 there; R39)
+
+
+def kc_board_pads():
+    """{(ref, pad): {"x", "y", "net"}} of S2 / S3 on the KC34 board KC_REV (board mm, from the block text)."""
+    import subprocess
+    sys.path.insert(0, str(ROOT / "tools"))
+    from splice import blocks_by_ref
+    try:
+        text = subprocess.run(["git", "-C", str(REPO), "show", f"{KC_REV}:sh101-control/sh-101_control_board.kicad_pcb"],
+                              capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        pytest.skip(f"needs git and commit {KC_REV}")
+    out = {}
+    for ref, b in blocks_by_ref(text, {"S2", "S3"}).items():
+        m = re.search(r"\n\t\t\(at (-?[\d.]+) (-?[\d.]+)(?: (-?[\d.]+))?\)", b)
+        x0, y0, a = float(m.group(1)), float(m.group(2)), math.radians(float(m.group(3) or 0))
+        for p in re.finditer(r'\(pad "([^"]+)" thru_hole \w+\n\t+\(at (-?[\d.]+) (-?[\d.]+)[^\n]*\n((?:\t\t\t[^\n]*\n)*?)'
+                             r'\t\t\)', b):
+            x, y = float(p.group(2)), float(p.group(3))
+            net = re.search(r'\(net "([^"]*)"\)', p.group(4))
+            out[(ref, p.group(1))] = {"x": x0 + x * math.cos(a) + y * math.sin(a), "y": y0 - x * math.sin(a) + y * math.cos(a),
+                                      "net": net.group(1) if net else None}
+    return out
+
+
 def test_position_1_is_16ft_and_triangle_and_pins_sit_near_their_holes():
     cur = json.loads((ROOT / "holes-curated.json").read_text())
-    pads = {(p["ref"], p["num"]): p for p in json.loads(BOARD.read_text())["pads"]}
+    pads = kc_board_pads()
     # position 1 (fully CCW) = terminal 1 = pad 5: S3 pole A 16' (tied with 8' -> J11.3), S2 TRIANGLE (R169 bus)
     assert pads[("S3", "5")]["net"] == pads[("S3", "4")]["net"] == "Net-(J11-Pin_3)"
     assert pads[("S2", "5")]["net"] == "Net-(S2-NC_1)" and pads[("S2", "4")]["net"].startswith("unconnected-")

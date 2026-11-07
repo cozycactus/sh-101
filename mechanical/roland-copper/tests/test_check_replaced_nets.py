@@ -40,6 +40,19 @@ def test_switch_holes_follow_the_task5_func_map_and_unmapped_holes_are_none():
     assert cr.hole_pins("S7", 8) == {0: "2", 1: None, 2: None, 3: "4", 4: "6", 5: None, 6: None, 7: "8"}
 
 
+def test_s2_s3_map_fits_the_grayhill_footprint():
+    """Task 5g: S2/S3 are Grayhill 56DP30-01-2-AJN.  Its pinmap footprint puts position k (1-4, clockwise from the
+    top, 1 = fully CCW) of pole 1 / pole 2 on terminals k / 6+k; the gate must send the original position-k holes
+    (pole A: hole 7+k, pole C: hole 3+k) to the pins on those pads, and the commons 13 / 14 to C1 / C2."""
+    import make_footprints as mf
+    for ref in ("S2", "S3"):
+        hp = cr.hole_pins(ref, 15)
+        for k in range(1, 5):
+            assert hp[7 + k] == mf.GH56_MAP[k] and hp[3 + k] == mf.GH56_MAP[6 + k], (ref, k)
+        assert hp[13] == mf.GH56_MAP["C1"] and hp[14] == mf.GH56_MAP["C2"], ref
+        assert not {p for p in hp.values() if p} - set(mf.GH56_MAP.values()), ref   # every mapped pin has a pad
+
+
 def _literal(path, target):
     """Literal value of the module-level assignment of a tools/ file that has `target` among its targets
     (a name, or 'FUNC["S2"]'; chained targets such as FUNC["S2"] = FUNC["S3"] = {...} count)."""

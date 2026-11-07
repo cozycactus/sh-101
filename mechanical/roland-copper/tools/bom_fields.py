@@ -24,7 +24,7 @@ from splice import blocks_by_ref  # noqa: E402
 DS_PTA = "https://www.bourns.com/docs/Product-Datasheets/pta.pdf"
 DS_PTL = "https://www.bourns.com/docs/Product-Datasheets/PTL.pdf"
 DS_PTV = "https://www.bourns.com/docs/product-datasheets/PTV09.pdf"
-DS_KC = "https://www.e-switch.com/wp-content/uploads/2022/06/KC.pdf"
+DS_GH56 = "https://grayhill.com/wp-content/uploads/media/56-datasheet.pdf"
 DS_CK_L = "https://datasheet.lcsc.com/datasheet/pdf/adaca51e1938492bb666534a0c6bd29d.pdf?productCode=C2817536"
 SLIDE_POT = "Slide potentiometer, 30 mm travel"      # Task 5d (spec Amendment 2): 30 mm travel, 15 mm lever
 
@@ -38,9 +38,11 @@ for _r in (12, 13, 14, 15, 16, 17, 18, 19, 21, 24):
 for _r in (22, 23, 25):
     FIELDS[f"RV{_r}"] = dict(Value="1MA", Description=SLIDE_POT + " (built-in LED not used)",
                              MPN="PTL30-15O0-105A2", Datasheet=DS_PTL)
+# Task 5g (user decision 2026-11-07, panel face 12 mm): Grayhill 56DP30-01-2-AJN instead of the 14.2 mm deep KC34
 for _r in ("S2", "S3"):
-    FIELDS[_r] = dict(Value="2P4T", Description="Rotary switch, 2 poles x 4 positions used (3P4T part, pole B unused)",
-                      MPN="KC34A30.001NPS", Datasheet=DS_KC)
+    FIELDS[_r] = dict(Value="2P4T", Description="Rotary switch, 2 poles x 4 positions (Grayhill 56 DP6T, 30 deg; "
+                      "adjustable stop pins set to positions 1-4, position 1 fully CCW)",
+                      MPN="56DP30-01-2-AJN", Datasheet=DS_GH56)
 for _r in ("SW4", "SW5"):
     FIELDS[_r] = dict(Value="SP3T", Description="Slide switch, single pole three positions (both poles of a DP3T "
                       "part wired as one SP3T)", MPN="L203031MS02Q", Datasheet=DS_CK_L)

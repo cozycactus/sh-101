@@ -55,11 +55,15 @@ UNCONNECTED = "unconnected-"
 POT_HOLE_PIN = {0: "2", 1: "1", 2: "3"}
 POTS = {f"RV{i}" for i in range(10, 26)}
 # pin -> original holes: Task 5 (copy of tools/apply_footprints.py FUNC) for SW4/SW5/S6/S7; for S2/S3 the map
-# corrected from the copper in Task 9c fix round 1 (R53, apply_footprints.ORIG_HOLE_S23: positions run
-# counter-clockwise, pole A = holes 11..8, pole C = 7..4).  Tests check that the copies agree.
-_KC = {"1": {13}, "10": {14}, "2": {11}, "3": {10}, "4": {9}, "5": {8}, "6": {7}, "7": {6}, "8": {5}, "9": {4}}
+# corrected from the copper in Task 9c fix round 1 (R53, apply_footprints.ORIG_HOLE_S23: pin order 2->5 runs
+# counter-clockwise, i.e. positions 1->4 = pins 5,4,3,2 = pole A holes 8,9,10,11 and pins 9,8,7,6 = pole C holes
+# 4,5,6,7 run clockwise on the drawing; commons 13 / 14).  The keys are SYMBOL pins: since Task 5g S2/S3 are the
+# Grayhill 56DP30-01-2-AJN, whose pinmap footprint (make_footprints.GH56_MAP) puts pins 5,4,3,2 on its positions
+# 1-4 of pole 1 (common C1 = pin 1) and 9,8,7,6 on pole 2 (C2 = pin 10), so the map is the same as for the KC34
+# (R55 pad map).  Tests check that the copies agree and that the map fits the Grayhill footprint.
+_S23 = {"1": {13}, "10": {14}, "2": {11}, "3": {10}, "4": {9}, "5": {8}, "6": {7}, "7": {6}, "8": {5}, "9": {4}}
 _L203 = {"1": {0, 1}, "4": {6, 7}}                                  # T1 on the top row, T3 on the bottom row
-SWITCH_FUNC = {"S2": _KC, "S3": _KC, "SW4": _L203, "SW5": _L203,
+SWITCH_FUNC = {"S2": _S23, "S3": _S23, "SW4": _L203, "SW5": _L203,
                "S7": {"2": {0}, "4": {3}, "6": {4}, "8": {7}},         # pole A = left column, throw 2 on top
                "S6": {"3": {0, 1}, "2": {2, 3}, "1": {4, 5}}}          # pin 3 on top, 2 = middle common
 

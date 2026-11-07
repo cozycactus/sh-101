@@ -64,6 +64,7 @@ CP_FP = "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 CP_MODEL = "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D4.0mm_P2.00mm.step"
 C61_FP = "C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying"
 ALL = REFS + tuple(CAPS) + ("C61",)
+LATER = ("S2", "S3")              # changed after Task 5f: Task 5g (Grayhill 56DP30-01-2-AJN, tests/test_task5g.py)
 MODEL = {L203_SP3T: "L203031MS02Q.step", L203_EG: "L203031MS02Q.step", L102: "L102021MS02Q.step",
          PTV: "PTV09A-4025F-B104.step"}
 
@@ -206,9 +207,9 @@ def test_ptv09a_4025f_shaft():
 
 # ------------------------------------------------------------------------------- 3. nothing else changed
 def test_board_identical_outside_the_5f_blocks(board, old_board):
-    ob, nb = blocks_by_ref(old_board, set(ALL)), blocks_by_ref(board, set(ALL))
+    ob, nb = blocks_by_ref(old_board, set(ALL + LATER)), blocks_by_ref(board, set(ALL + LATER))
     old, new = old_board, board
-    for ref in ALL:
+    for ref in ALL + LATER:
         assert old.count(ob[ref]) == 1 and new.count(nb[ref]) == 1, ref
         old, new = old.replace(ob[ref], f"<{ref}>"), new.replace(nb[ref], f"<{ref}>")
     assert old == new
@@ -242,6 +243,8 @@ def test_schematic_changes_only_the_mpn_of_the_five(old_sch):
     blank_fp = lambda t: re.sub(r'(\n\t\t\(property "Footprint" )"[^"]*"', r'\1""', t)  # noqa: E731
     for ref in ("C61",):                              # C61 (C2): also the Footprint field
         assert blank_fp(strip_fields(old[ref])) == blank_fp(strip_fields(new[ref])), ref
+        o_text, n_text = o_text.replace(old[ref], f"<{ref}>"), n_text.replace(new[ref], f"<{ref}>")
+    for ref in LATER:
         o_text, n_text = o_text.replace(old[ref], f"<{ref}>"), n_text.replace(new[ref], f"<{ref}>")
     assert o_text == n_text
 

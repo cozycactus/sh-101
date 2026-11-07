@@ -39,10 +39,11 @@ def q(s):
 
 
 class Pad:
-    def __init__(self, num, x, y, size, drill, shape="circle", mech=False, oval_drill=None, lead=None):
+    def __init__(self, num, x, y, size, drill, shape="circle", mech=False, oval_drill=None, lead=None, npth=False):
         self.num, self.x, self.y, self.lead = num, x, y, lead
         self.size = size if isinstance(size, tuple) else (size, size)
         self.drill, self.shape, self.mech, self.oval_drill = drill, shape, mech, oval_drill
+        self.npth = npth                  # unplated hole (no copper, no number): Task 5g Grayhill T5 / T11
 
     def geom(self, grow=0.0):
         w, h = self.size
@@ -55,6 +56,10 @@ class Pad:
         return box(self.x - w / 2 - grow, self.y - h / 2 - grow, self.x + w / 2 + grow, self.y + h / 2 + grow)
 
     def text(self):
+        if self.npth:
+            return (f'\t(pad "" np_thru_hole {self.shape}\n\t\t(at {n(self.x)} {n(self.y)})\n'
+                    f"\t\t(size {n(self.size[0])} {n(self.size[1])})\n\t\t(drill {n(self.drill)})\n"
+                    f'\t\t(layers "*.Cu" "*.Mask")\n\t)\n')
         drill = (f"(drill oval {n(self.oval_drill[0])} {n(self.oval_drill[1])})" if self.oval_drill
                  else f"(drill {n(self.drill)})")
         prop = "\n\t\t(property pad_prop_mechanical)" if self.mech else ""
@@ -362,6 +367,74 @@ def kc34():
                      round_body=(0, 0, 13.0))
 
 
+# ---------------------------------------------------------------- Grayhill 56 rotary (Task 5g)
+# Grayhill Series 56 datasheet rev 2024/10 (grayhill.com/wp-content/uploads/media/56-datasheet.pdf), PC mount, 30 deg,
+# two poles: 12 terminals on a .366 (9.30) circle of centres 30 deg apart, 15 deg off the horizontal; the 2-pole commons
+# on a .190 (4.83) circle straight above / below the shaft (p.2).  View side: the p.2 "Rear View" has POS. 1 on the left,
+# the p.2 circuit diagrams ("Circuit as Viewed from Shaft End") and the p.1 front view (bushing flats and shaft visible,
+# POS. 1 at Angle A = 105 deg clockwise from the bushing-flat line) have it on the right, 15 deg below the horizontal:
+# the circuit diagram is the shaft-end view = KiCad's top view of a top-side part.  There terminals run clockwise
+# 1 -> 12 from POS. 1, pole 1 = C1 (below the shaft) + T1-T6, pole 2 = C2 (above) + T7-T12, positions advance clockwise,
+# the stops (set to 4) end at position 1 = fully CCW.
+GH_RING, GH_COMMON = 0.366 * 25.4 / 2, 0.190 * 25.4 / 2
+GH_BODY = 0.500 * 25.4 / 2        # .500 dia body
+GH_DRILL = 1.0                    # pins .016 SQ (max diag .72) / commons dia .025; < the .046 (1.07 min) terminal shoulder
+GH_PAD = 1.6                      # 0.30 ring; adjacent pads 2.41 apart -> 0.81 gap (board clearance 0.4)
+
+
+def gh_terminal(k):
+    """Grayhill 56 terminal k (1..12) on the 9.30 circle, shaft-end (top) view, y down: T1 15 deg below +x, numbers
+    increasing clockwise on screen."""
+    t = math.radians(15 + 30 * (k - 1))
+    return GH_RING * math.cos(t), GH_RING * math.sin(t)
+
+
+GH_COMMONS = {"C1": (0.0, GH_COMMON), "C2": (0.0, -GH_COMMON)}
+# terminal -> pad number for symbol sh-101:SR1712F-0204-20F0A-N9-N-027 (S2, S3), the same pin semantics as KC34_MAP
+# (R55, knob order as on the SH-101: S3 16' / S2 TRIANGLE at position 1 = fully CCW): C1 -> 1 COMMON_1,
+# T1..T4 (positions 1..4) -> 5,4,3,2; C2 -> 10 COMMON_2, T7..T10 -> 9,8,7,6.  The terminals beyond the stops: T6 / T12
+# carry the symbol's unconnected MH1 / MH2 (DRC parity wants a pad for every symbol pin); T5 / T11 next to the used
+# runs are unplated holes, so a track can reach each common between T4|T5 and T10|T11 (0.46 mm wide at 0.4 / 0.25 mm
+# copper / hole clearance; between two plated pads 2.41 apart nothing fits).
+GH56_MAP = {"C1": "1", 1: "5", 2: "4", 3: "3", 4: "2", "C2": "10", 7: "9", 8: "8", 9: "7", 10: "6", 6: "MH1", 12: "MH2"}
+GH56_NPTH = (5, 11)
+GH56_NAME = "SW_Rotary_Grayhill_56DP30_DP6T_SR1712F-pinmap"
+
+
+def grayhill56():
+    pads = []
+    for k in ["C1"] + list(range(1, 13)) + ["C2"]:
+        x, y = gh_terminal(k) if isinstance(k, int) else GH_COMMONS[k]
+        if k in GH56_NPTH:
+            pads.append(Pad("", x, y, GH_DRILL, GH_DRILL, npth=True))
+            continue
+        num = GH56_MAP[k]
+        pads.append(Pad(num, x, y, GH_PAD, GH_DRILL, "rect" if num == "1" else "circle"))
+    body = Point(0, 0).buffer(GH_BODY, 128)
+    fy = math.sqrt((0.250 * 25.4 / 2) ** 2 - (0.203 * 25.4 / 2) ** 2)
+    fab = (circle(0, 0, 0.125 * 25.4 / 2, "F.Fab", FAB_W)                                      # shaft
+           + line(-0.203 * 25.4 / 2, -fy, -0.203 * 25.4 / 2, fy, "F.Fab", FAB_W)               # bushing flats
+           + line(0.203 * 25.4 / 2, -fy, 0.203 * 25.4 / 2, fy, "F.Fab", FAB_W)
+           + line(0, 0, 3.6 * math.cos(math.radians(15)), 3.6 * math.sin(math.radians(15)), "F.Fab", FAB_W))  # POS. 1
+    descr = ("Grayhill 56DP30-01-2-AJN rotary switch (Series 56, PC mount, 30 deg, 2 poles x 6 positions, adjustable "
+             "stops set to positions 1-4), 1/4-28 bushing, 1/8 in D shaft; origin = shaft centre. Grayhill Series 56 "
+             "datasheet rev 2024/10 (grayhill.com/wp-content/uploads/media/56-datasheet.pdf) p.2: 12 terminals on "
+             "9.30 dia at 30 deg, 15 deg off the horizontal; 2-pole commons on 4.83 dia above / below the shaft; body "
+             "12.70 dia; terminals .016 SQ with a .046 shoulder, commons .025 dia; holes 1.0 (pads 1.6). View side: "
+             "the p.2 'Rear View' puts POS. 1 on the left, the 'Circuit as Viewed from Shaft End' diagrams and the "
+             "p.1 front view (Angle A 105 deg from the bushing flats) on the right; this footprint is the shaft-end "
+             "(top) view: T1 15 deg below +x, numbers clockwise, C1 (pole 1, T1-T6) below, C2 (pole 2, T7-T12) "
+             "above; positions advance clockwise, position 1 fully CCW. Pad numbers follow symbol "
+             "sh-101:SR1712F-0204-20F0A-N9-N-027 (knob order as on the SH-101, R55): C1->1 COMMON_1, T1,T2,T3,T4->"
+             "5,4,3,2 (NO_3,NO_2,NO_1,NC_1), C2->10 COMMON_2, T7,T8,T9,T10->9,8,7,6 (NO_6,NO_5,NO_4,NC_2); beyond "
+             "the stops T6->MH1, T12->MH2 (the symbol's unconnected mechanical pins), T5 / T11 unplated holes (no "
+             "net, a track channel to the commons). Fab: shaft, bushing flats, POS. 1 line. 3D model (Task 5g): "
+             "sh101_made/56DP30-01-2-AJN.step = Grayhill's 56DP30-01-1-AJN STEP (same body and terminals) with the "
+             "two 2-pole commons in place of the 1-pole centre common.")
+    return footprint(GH56_NAME, descr, "rotary switch Grayhill 56 DP6T adjustable stop", pads, body, fab,
+                     model=MADE3D + "56DP30-01-2-AJN.step", round_body=(0, 0, GH_BODY))
+
+
 # ---------------------------------------------------------------- C&K L-series slides
 IN = 25.4
 L_COL, L_ROW = 0.225 * IN, 0.181 * IN      # 5.715 / 4.597 mm (catalog prints 5,72 / 4,60)
@@ -467,6 +540,7 @@ FOOTPRINTS = {
     "Potentiometer_Bourns_PTL30_Single_Slide_LED": ptl30,
     "Potentiometer_Bourns_PTV09A-4_Single_RearMount": ptv09a4,
     "SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap": kc34,
+    GH56_NAME: grayhill56,
     "SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T": l203_as_sp3t,
     "SW_Slide_CK_L203011MS02Q_DP3T_EG2301B-pinmap": l203_as_eg2301b,
     "SW_Slide_CK_L102011MS02Q_SPDT": l102,
