@@ -672,6 +672,7 @@ def main():
     tune_panel_materials(pnl)
     hardware(hw_col)
     standoffs.replace_standoff_meshes()
+    standoffs.add_board_hardware()
     rails = make_rails(hw_col, opt["rails"])
     groups = {"control board": [o for o in ctl_col.all_objects if o.type == "MESH"],
               "synth board": [o for o in bpy.data.collections["SynthBoard"].all_objects if o.type == "MESH"],
