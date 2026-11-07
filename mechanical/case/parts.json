@@ -62,20 +62,20 @@
     }
   },
   "screws": {
-    "m4_rail_end": {
-      "mpn": "APM HEXSEAL RM4X16MM 2701",
-      "description": "M4 x 16 mm stainless pan head, Phillips, with silicone O-ring (seal screw)",
+    "m4_bar_end": {
+      "mpn": "APM HEXSEAL RM4X20MM 2701",
+      "description": "M4 x 20 mm stainless pan head, Phillips, with silicone O-ring (seal screw)",
       "distributor": "Mouser",
-      "distributor_pn": "608-RM4X16MM2701",
-      "url": "https://www.mouser.com/ProductDetail/APM-HEXSEAL/RM4X16MM-2701",
+      "distributor_pn": "608-RM4X20MM2701",
+      "url": "https://www.mouser.com/ProductDetail/APM-HEXSEAL/RM4X20MM-2701",
       "qty": 8,
-      "unit_price": 1.03,
-      "price_break_note": "Mouser tier 1 price applies at qty 8 (tier 10 starts at 10 pcs)",
-      "ext_price": 8.24,
+      "unit_price": 0.65,
+      "price_break_note": "Mouser tier 1 (qty 1-9) price, USD 0.65 each at qty 8",
+      "ext_price": 5.2,
       "currency": "USD",
-      "stock": 52,
+      "stock": 1116,
       "date": "2026-11-07",
-      "length_assumption": "16 mm: 12 mm plywood plus about 4 mm into the rail end. The rail end-slot geometry is not confirmed; check with a real rail before buying.",
+      "length_assumption": "20 mm: 12 mm plywood plus 8 mm of thread into the bar end (M4 tapped 12 mm deep). 6 needed for the bars plus 2 spare = 8.",
       "note": "Seal screw with O-ring under the head, not a plain screw. Check the O-ring does not stop the head seating in the cheek countersink."
     },
     "m3_panel": {
@@ -139,39 +139,76 @@
     "date": "2026-11-07",
     "height": "NOT STATED on the Mouser page; check the datasheet"
   },
-  "rails": {
-    "mpn": "SynthRacks Eurorack Mounting Rails 104HP, no fixings (silver)",
-    "vendor": "SynthRacks",
-    "url": "https://synthracks.com/shop/eurorack-rails",
-    "variant": "104HP, No Fixings",
-    "pairs": 2,
-    "unit_price": 28,
-    "unit_price_unit": "GBP per pair",
-    "ext_price": 56,
-    "currency": "GBP",
-    "stock": "Add-to-basket active on 2026-11-07; the stock count is not shown on the page",
-    "date": "2026-11-07",
-    "fixings_note": "Rails come fully tapped (per the product text). Supplied with M5 x 35 mm end screws, not M4. Spec uses M4 end screws. Decide before cutting the cheek holes.",
-    "profile_note": "SynthRacks profile is double-sided and has no official dimensioned drawing. The case plan's rail dimensions are based on Tiptop Z-Rails. Not compatible without remodelling.",
-    "shipping_to_israel": "Not checked. The page says non-UK buyers pay extra shipping and local VAT.",
-    "tiptop_silver_status": {
-      "vendor": "Analogue Haven",
-      "url": "https://analoguehaven.com/tiptop-audio/z-rails",
-      "product": "z-rails 104 hp (silver, mounting rails set), 2 rails per set",
-      "price": 48,
-      "currency": "USD per set",
-      "stock": "OUT OF STOCK on 2026-11-07 (read from the product list)",
-      "date": "2026-11-07"
-    },
-    "alt_thomann": {
-      "vendor": "Thomann (US store)",
-      "url": "https://www.thomannmusic.com/tiptop_audio_z_rails_104hp_silver.htm",
-      "product": "Tiptop Z-Rails 104HP Silver, 1 pair",
-      "price": 55,
-      "currency": "USD per pair",
-      "stock": "In stock within 7-9 weeks",
-      "date": "2026-11-07",
-      "shipping": "calculated at checkout, not read"
-    }
+  "bars": {
+    "description": "Three aluminium flat bars replacing the Tiptop/SynthRacks rails (decision of the user, 2026-11-07). Each bar is cut to 528.3 mm.",
+    "entries": [
+      {
+        "name": "Aluminium flat bar 20 x 8 mm, 6063 or 6061 (outer, one per side)",
+        "section_mm": "20 x 8",
+        "length_mm": 528.3,
+        "qty": 1
+      },
+      {
+        "name": "Aluminium flat bar 12 x 8 mm, 6063 or 6061 (middle)",
+        "section_mm": "12 x 8",
+        "length_mm": 528.3,
+        "qty": 2
+      }
+    ],
+    "machining": "Workshop: cut to length, M3 tapped holes in a few columns, M4 tapped 12 mm deep in both ends. Drawing to come from the generator.",
+    "price": null,
+    "price_status": "не проверено",
+    "price_sources_checked": [
+      {
+        "size": "20 x 8",
+        "vendor": "Arad Metals (Israel)",
+        "url": "https://aradmetals.co.il/%D7%A9%D7%98%D7%95%D7%97",
+        "result": "Profile 122008 (20 x 8) is listed, but the page shows no price (quote on request). Stock not shown.",
+        "date": "2026-11-07"
+      },
+      {
+        "size": "20 x 8",
+        "vendor": "OnlineMetals (US)",
+        "url": "https://www.onlinemetals.com/en/buy/aluminum-rectangle-bar-6063",
+        "result": "Blocked: Cloudflare 403 'Just a moment'. No price read.",
+        "date": "2026-11-07"
+      },
+      {
+        "size": "12 x 8",
+        "vendor": "Arad Metals (Israel)",
+        "url": "https://aradmetals.co.il/%D7%A9%D7%98%D7%95%D7%97",
+        "result": "No 12 x 8 on the list (it has 12 x 10 and 12.5 x 3). No price.",
+        "date": "2026-11-07"
+      },
+      {
+        "size": "12 x 8",
+        "vendor": "Metals Delivered (US)",
+        "url": "https://metalsdelivered.com/collections/aluminum-flat-bar-6063",
+        "result": "Imperial sizes only (e.g. 1/4 x 1/2 x 20'); no 12 x 8 mm. No price read for a matching size.",
+        "date": "2026-11-07"
+      },
+      {
+        "size": "both",
+        "vendor": "Misumi",
+        "url": "https://my.misumi-ec.com/vona2/detail/110300467110/",
+        "result": "Product page did not render (security check). Cut-to-length and tapping configurator not reached.",
+        "date": "2026-11-07"
+      },
+      {
+        "size": "both",
+        "vendor": "Industrial Metal Supply (US)",
+        "url": "https://www.industrialmetalsupply.com/products/aluminum/6063-rectangle-bar",
+        "result": "Blocked: CloudFront 403. No price read.",
+        "date": "2026-11-07"
+      },
+      {
+        "size": "both",
+        "vendor": "Metals Depot (US)",
+        "url": "https://www.metalsdepot.com/products/aluminum-6061-flat-bar",
+        "result": "Guessed URL returned 404. Not pursued further.",
+        "date": "2026-11-07"
+      }
+    ],
+    "notes": "Workshop machining (tapping) is a quote, not a catalogue price. No readable price for 20 x 8 or 12 x 8 bar was found, so the bar total is excluded from the BOM totals. Colour: black anodising or paint is preferred, because about 2.4 mm of the outer bars and the 4.8 mm gap show."
   }
 }
