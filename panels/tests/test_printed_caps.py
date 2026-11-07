@@ -196,15 +196,15 @@ def test_knobs_json_printed_caps():
 
 
 GERBER_DATE = re.compile(r"CreationDate|Created by KiCad|DRILL file KiCad")
-# Date-normalised sha256 of the fab files approved in Task 6 (git 7cde87a, panels/sh101-panel-3u/fab/).
+# Date-normalised sha256 of the fab files approved in Task 8 (git 633b7ff, panels/sh101-panel-3u/fab/).
 APPROVED = {
-    "Edge_Cuts.gm1": "5491c3c93325a414bb1f4965e7183ddc8696b73568c5c1cd2e2f3611d911bd77",
+    "Edge_Cuts.gm1": "975b90a5c468c4865d207b84011e95902c53066c1cee3ffebfc7ce67350daaf8",
     "NPTH.drl": "71c73e9534692989661fa03f3cef137cd2bc3caa975fa6c4bd158e659070743a",
     "PTH.drl": "a52e1c272499dde0c91f0a48a03d7da9a57cc90d2285fcf20a1f3ab762d2201b",
     "F_Mask.gts": "229cde620935eccb512434bbfaaaac79395c1cca4b4b10cfa703d455dcab24d6",
     "F_Cu.gtl": "d7f3b78cfbaf99533e71f8138e2348599926ff1387b26e45d5216319e82f2104",
 }
-APPROVED_SILK = "a3de559ac6892b3ccfa2a3598203e65eac8274819700155308b9ca121989d2b0"
+APPROVED_SILK = "96e781f2127b440372d65dd40a94caae31bec3f8512bd44cda107353d41992cb"
 
 
 def _norm_hash(path):
@@ -213,15 +213,12 @@ def _norm_hash(path):
                                   if not GERBER_DATE.search(l)).encode()).hexdigest()
 
 
-@pytest.mark.xfail(reason="Task 8: panel regenerated after slider alignment; new hashes after user approval",
-                   strict=False)
 def test_fab_unchanged_except_the_silkscreen():
-    """Ruling P12: outline, drill, mask and copper identical to the approved Task 6 files except the header dates; only
-    the silkscreen changes (the A/D/R scale ticks follow the 10 mm printed cap).  Task 8 moved the slider slots, so
-    the approved hashes no longer match; they are updated only after the user approves the new panel."""
+    """Task 8 files approved by the user 2026-11-07 (sliders at S level); any change to outline, drill, mask, copper
+    or silkscreen needs a new approval."""
     for name, h in APPROVED.items():
         assert _norm_hash(FAB / f"sh101-panel-3u-{name}") == h, name
-    assert _norm_hash(FAB / "sh101-panel-3u-F_Silkscreen.gto") != APPROVED_SILK
+    assert _norm_hash(FAB / "sh101-panel-3u-F_Silkscreen.gto") == APPROVED_SILK
 
 
 def test_variant_marks_hidden_on_the_underside():
