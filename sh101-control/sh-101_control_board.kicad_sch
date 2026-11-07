@@ -146770,7 +146770,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap"
+		(property "Footprint" "sh-101:SW_Rotary_Grayhill_56DP30_DP6T_SR1712F-pinmap"
 			(at 155.27 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -146782,7 +146782,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "https://www.e-switch.com/wp-content/uploads/2022/06/KC.pdf"
+		(property "Datasheet" "https://grayhill.com/wp-content/uploads/media/56-datasheet.pdf"
 			(at 55.27 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -146794,7 +146794,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "Rotary switch, 2 poles x 4 positions used (3P4T part, pole B unused)"
+		(property "Description" "Rotary switch, 2 poles x 4 positions (Grayhill 56 DP6T, 30 deg; adjustable stop pins set to positions 1-4, position 1 fully CCW)"
 			(at 237.49 289.56 0)
 			(hide yes)
 			(show_name no)
@@ -146805,7 +146805,7 @@
 				)
 			)
 		)
-		(property "MPN" "KC34A30.001NPS"
+		(property "MPN" "56DP30-01-2-AJN"
 			(at 237.49 289.56 0)
 			(hide yes)
 			(show_name no)
@@ -152491,7 +152491,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap"
+		(property "Footprint" "sh-101:SW_Rotary_Grayhill_56DP30_DP6T_SR1712F-pinmap"
 			(at 245.44 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -152503,7 +152503,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "https://www.e-switch.com/wp-content/uploads/2022/06/KC.pdf"
+		(property "Datasheet" "https://grayhill.com/wp-content/uploads/media/56-datasheet.pdf"
 			(at 145.44 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -152515,7 +152515,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "Rotary switch, 2 poles x 4 positions used (3P4T part, pole B unused)"
+		(property "Description" "Rotary switch, 2 poles x 4 positions (Grayhill 56 DP6T, 30 deg; adjustable stop pins set to positions 1-4, position 1 fully CCW)"
 			(at 327.66 289.56 0)
 			(hide yes)
 			(show_name no)
@@ -152526,7 +152526,7 @@
 				)
 			)
 		)
-		(property "MPN" "KC34A30.001NPS"
+		(property "MPN" "56DP30-01-2-AJN"
 			(at 327.66 289.56 0)
 			(hide yes)
 			(show_name no)
