@@ -2,7 +2,7 @@
 	(version 20260206)
 	(generator "sh101_make_footprints")
 	(layer "F.Cu")
-	(descr "Bourns PTV09A-4 9 mm potentiometer, horizontal/rear mount, bushingless (PTV09A-4020F-B104); origin = shaft centre. Bourns PTV09 datasheet PTV09.pdf p.1 'Recommended PCB layout (horizontal/rear mount)': pins 1,2,3 at 2.5 (5.0 span), holes 1.0 +0.2/-0 (drilled 1.1); bracket slots 1.8 x 2.2 +0.2/-0 (drilled 1.9 x 2.3), 10.6 over the slot outer edges (8.8 between centres), 7.0 from the pin row; p.2 PTV09A-4 front view: body 10.0 wide, shaft centre on the bracket line, 5.5 to the body top, bracket tabs 11.4 over; 6.5 to the bottom (PTV09A-5/-6 front views, same body); pins 1.5 wide (front view), 0.8 thick (PTV09A-3/-7 views). KiCad's stock PTV09A-1 footprint has pins 1 and 3 swapped relative to this layout; the datasheet is followed, as in the project's previous PTV09A4020FB103 footprint. Bracket slots are unnumbered (no net, R13). No KiCad stock model for -4 (lib/3dmodels has the manufacturer PTV09A-4225F-B104 STEP).")
+	(descr "Bourns PTV09A-4 9 mm potentiometer, horizontal/rear mount, bushingless (PTV09A-4020F-B104); origin = shaft centre. Bourns PTV09 datasheet PTV09.pdf p.1 'Recommended PCB layout (horizontal/rear mount)': pins 1,2,3 at 2.5 (5.0 span), holes 1.0 +0.2/-0 (drilled 1.1); bracket slots 1.8 x 2.2 +0.2/-0 (drilled 1.9 x 2.3), 10.6 over the slot outer edges (8.8 between centres), 7.0 from the pin row; p.2 PTV09A-4 front view: body 10.0 wide, shaft centre on the bracket line, 5.5 to the body top, bracket tabs 11.4 over; 6.5 to the bottom (PTV09A-5/-6 front views, same body); pins 1.5 wide (front view), 0.8 thick (PTV09A-3/-7 views). KiCad's stock PTV09A-1 footprint has pins 1 and 3 swapped relative to this layout; the datasheet is followed, as in the project's previous PTV09A4020FB103 footprint. Bracket slots are unnumbered (no net, R13). No KiCad stock model for -4; 3D model (Task 5e): sh101_made/PTV09A-4020F-B104.step = the Bourns PTV09A-4225F-B104 STEP with the shaft cut to L=20, F=7 (F-type table), in this footprint's frame.")
 	(tags "Bourns PTV09A-4 potentiometer 9mm rear mount")
 	(property "Reference" "REF**"
 		(at 0 -6.75 0)
@@ -283,4 +283,15 @@
 		(remove_unused_layers no)
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/3dmodels/sh101_made/PTV09A-4020F-B104.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

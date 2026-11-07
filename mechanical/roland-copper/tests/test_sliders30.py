@@ -204,7 +204,8 @@ def test_pta3043_footprint_matches_datasheet():
     (x0, y0), (x1, y1), mid = travel_line(text, "\t")
     assert mid == pytest.approx((21.75, 1.75)) and y0 == y1
     assert '(start -0.75 -2.75)\n\t\t(end 44.25 6.25)' in text           # body 45 x 9 on the F.Fab rect
-    assert "PTA3043-2010CIB104.STEP" in text and (REPO / "lib/3dmodels/Potentiometer_THT.3dshapes/PTA3043-2010CIB104.STEP").exists()
+    # Task 5e: the model is the homemade 15 mm DP-lever STEP in the footprint frame (tests/test_footprints_5e.py)
+    assert "sh101_made/PTA3043-2015DP.step" in text and (REPO / "lib/3dmodels/sh101_made/PTA3043-2015DP.step").exists()
 
 
 def test_ptl30_footprint_matches_datasheet():
@@ -220,18 +221,16 @@ def test_ptl30_footprint_matches_datasheet():
 
 # Pin tips of the manufacturer STEP models in lib/3dmodels/Potentiometer_THT.3dshapes, model frame (x along the
 # body, z across it; y = up, pins point to -y).  Measured by listing the CARTESIAN_POINTs at the pin-tip levels
-# (PTA y = -3.7, tabs y = -2.5; PTL y = -4.0 / -3.85) and taking each pin's (x, z) box centre:
-# PTA pins x -22.0..-21.5 / 21.5..22.0, z -2.15..-1.35 / 1.35..2.15; tabs z -4.5..-4.0 / 4.0..4.5.
+# (PTL y = -4.0 / -3.85) and taking each pin's (x, z) box centre.  Task 5e: the PTA3043 footprint now carries the
+# homemade STEP sh101_made/PTA3043-2015DP.step (built from Bourns' PTA3043-2010CIB104 STEP, whose chirality was
+# checked here in Task 5d) in the footprint's own frame; its pins vs pads: tests/test_footprints_5e.py.
 STEP_TIPS = {
-    PTA_FP: ("PTA3043-2010CIB104.STEP", -3.7,
-             [(-21.75, -1.75), (-21.75, 1.75), (21.75, -1.75)],
-             [(-16.4, -4.25), (16.4, -4.25), (-17.6, 4.25), (17.6, 4.25)]),
     PTL_FP: ("PTL30-15O0-105A2.STEP", -3.85,
              [(-20.0, -3.75), (-20.0, -1.25), (-20.0, 1.25), (-20.0, 3.75), (20.0, -1.25), (20.0, 3.75)], []),
 }
 
 
-@pytest.mark.parametrize("fp", [PTA_FP, PTL_FP])
+@pytest.mark.parametrize("fp", [PTL_FP])
 def test_footprint_chirality_matches_step(fp):
     """The model offset/rotate of the footprint (rotate -90 about x: model y -> board up, model z -> board +y,
     a proper rotation, checked in the Task 5d renders) puts the STEP pin tips on the pads; the mirror image does
@@ -348,7 +347,9 @@ def test_fields_schematic_and_pcb(pcb_blocks):
 needs_base = pytest.mark.skipif(base(PCB) is None, reason=f"needs git and commit {BASE_REV}")
 
 
-LATER_BLOCKS = ("S2", "S3")      # replaced after Task 5d by Task 9c fix round 2 (R55, tools/apply_s23.py)
+# replaced after Task 5d: S2/S3 by Task 9c fix round 2 (R55, tools/apply_s23.py) and Task 5e (KC34 per G510460);
+# RV9, S6, S7, SW4, SW5 by Task 5e (3D model entries only; the RV10-RV25 blocks are compared as a whole anyway)
+LATER_BLOCKS = ("S2", "S3", "RV9", "S6", "S7", "SW4", "SW5")
 
 
 @needs_base

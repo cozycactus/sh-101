@@ -44,4 +44,6 @@ def test_position_1_is_16ft_and_triangle_and_pins_sit_near_their_holes():
     for ref in ("S2", "S3"):
         holes = cur["parts"][ref]
         d = [math.dist((pads[(ref, pin)]["x"], pads[(ref, pin)]["y"]), holes[h]) for pin, h in S23.items()]
-        assert max(d) < 3.0, (ref, d)
+        # Task 5e: the G510460 rings (outer 22.20, commons 7.70; were 22.0 / 8.0) lie 0.1 / 0.15 mm further from the
+        # original ring (19.2 / 13), so the floor rose: S2 max 2.97, S3 max 3.01 (pin 1, common A) at the same rotations
+        assert max(d) < 3.05, (ref, d)

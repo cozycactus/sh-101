@@ -217,6 +217,9 @@ def travel_fab(cx, cy, travel):
 
 
 LIB3D = "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/"
+# Task 5e (R57): STEP models built from the datasheets, each already in its footprint's own frame (offset 0, rotate 0);
+# comparison with the drawings in mechanical/roland-copper/work/models3d/report.md
+MADE3D = "${KIPRJMOD}/../lib/3dmodels/sh101_made/"
 
 
 def pta3043():
@@ -242,12 +245,14 @@ def pta3043():
              "internally PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. "
              "KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 "
              "rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). "
-             "Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model: the manufacturer "
-             "STEP of the 10 mm CP-lever variant (no 15 mm-lever model in lib/). "
+             "Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model (Task 5e): "
+             "sh101_made/PTA3043-2015DP.step = the Bourns PTA3043-2010CIB104 STEP with its 10.4 mm CP lever replaced by "
+             "the 15 mm DP metal lever (p.1: L=15 from the 6.6 x 1.0 flange bottom, placed like Bourns' CP-lever foot at "
+             "6.0 above the seat: tip 21.0), in this footprint's frame. "
              "https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
     return footprint("Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5", descr,
                      "Bourns PTA3043 slide potentiometer 30mm", pads, body, travel_fab(cx, cy, TRAVEL), mark,
-                     LIB3D + "PTA3043-2010CIB104.STEP", model_offset=(cx, -cy, 0), model_rotate=(-90, 0, 0))
+                     model=MADE3D + "PTA3043-2015DP.step")
 
 
 def ptl30():
@@ -294,17 +299,24 @@ def ptv09a4():
              "pins 1.5 wide (front view), 0.8 thick (PTV09A-3/-7 views). KiCad's stock "
              "PTV09A-1 footprint has pins 1 and 3 swapped relative to this layout; the datasheet is followed, as "
              "in the project's previous PTV09A4020FB103 footprint. Bracket slots are unnumbered (no net, R13). "
-             "No KiCad stock model for -4 (lib/3dmodels has the manufacturer PTV09A-4225F-B104 STEP).")
+             "No KiCad stock model for -4; 3D model (Task 5e): sh101_made/PTV09A-4020F-B104.step = the Bourns "
+             "PTV09A-4225F-B104 STEP with the shaft cut to L=20, F=7 (F-type table), in this footprint's frame.")
     return footprint("Potentiometer_Bourns_PTV09A-4_Single_RearMount", descr,
-                     "Bourns PTV09A-4 potentiometer 9mm rear mount", pads, body, fab, mark)
+                     "Bourns PTV09A-4 potentiometer 9mm rear mount", pads, body, fab, mark,
+                     model=MADE3D + "PTV09A-4020F-B104.step")
 
 
 # ---------------------------------------------------------------- KC34 rotary
-KC_RING, KC_COMMON = 11.0, 4.0
+# E-Switch configured drawing G510460 rev C (KC34A30.001NPS) "RECOMMENDED P.C.B. LAYOUT" (Task 5e, R57): 12 terminals on
+# 22.20 dia, commons on 7.70 dia, holes 1.50 dia (15 PL).  The catalog p.234 ring (22.0 / 8.0, 1.3 drill from the
+# 1.07 x 0.51 pin) put the 1.1 x 0.51 blades 0.10 / 0.15 mm off the pad centres; the commons would not enter.
+KC_RING, KC_COMMON = 22.20 / 2, 7.70 / 2
+KC_DRILL = 1.50
+KC_PAD = 2.30                     # 0.40 mm annular ring on the 1.50 hole (the drawing gives no land size)
 
 
 def kc_terminal(k):
-    """KC 3P4T terminal k (1..12) on the 22.0 circle: terminal 1 15 deg from the bottom, numbers
+    """KC 3P4T terminal k (1..12) on the 22.20 circle: terminal 1 15 deg from the bottom, numbers
     increasing clockwise on screen (front / top view, pos.1 fully CCW)."""
     t = math.radians(15 + 30 * (k - 1))
     return -KC_RING * math.sin(t), KC_RING * math.cos(t)
@@ -328,22 +340,24 @@ def kc34():
     for k in list(range(1, 13)) + ["A", "B", "C"]:
         x, y = kc_terminal(k) if isinstance(k, int) else KC_COMMONS[k]
         num = KC34_MAP.get(k, "")
-        pads.append(Pad(num, x, y, 2.2, 1.3, "rect" if num == "1" else "circle"))
+        pads.append(Pad(num, x, y, KC_PAD, KC_DRILL, "rect" if num == "1" else "circle"))
     body = Point(0, 0).buffer(13.0, 128)
     fab = circle(0, 0, 3.175, "F.Fab", FAB_W)
     descr = ("E-Switch KC34A30.001NPS rotary switch, 3 poles 4 positions, PC pins; origin = shaft centre. "
-             "E-Switch KC catalog p.234 'Schematics and PC mounting, 3P 4 positions': 12 terminals on 22.0 dia "
-             "at 30 deg, terminal 1 at 15 deg from the vertical, numbers clockwise; commons A,B,C on 8.0 dia; "
-             "poles A=1-4, B=5-8, C=9-12 (schematic), pos.1 fully CCW (p.233); body 26.00 dia (p.232); PC pin "
-             "1.07 x 0.51 (p.234) -> 1.3 drill. Drawing read as the front (shaft side) view: CCW-to-CW rotation "
-             "then runs 1->2->3->4 as the model table requires. Pad numbers follow symbol "
+             "E-Switch configured drawing G510460 rev C 'RECOMMENDED P.C.B. LAYOUT' (Task 5e): 12 terminals on "
+             "22.20 dia at 30 deg, terminal 1 at 15 deg from the vertical, numbers clockwise; commons A,B,C on "
+             "7.70 dia (B above the shaft, A / C 30 deg below the horizontal); holes 1.50 dia, 15 PL (pads 2.30, "
+             "0.40 ring); pins 1.1 x 0.51. KC catalog: poles A=1-4, B=5-8, C=9-12 (p.234 schematic), pos.1 "
+             "fully CCW (p.233); body outline 26.00 dia (p.232; G510460: 26.20, outline not changed). "
+             "Drawing read as the front (shaft side) view: CCW-to-CW rotation then runs 1->2->3->4 as the model table requires. Pad numbers follow symbol "
              "sh-101:SR1712F-0204-20F0A-N9-N-027, pad map mirrored per R55 (knob order as on the SH-101): A->1 "
              "COMMON_1, T1,T2,T3,T4->5,4,3,2 (NO_3,NO_2,NO_1,NC_1), C->10 COMMON_2, T9,T10,T11,T12->9,8,7,6 "
              "(NO_6,NO_5,NO_4,NC_2); pole B unused: T6->MH1, T7->MH2 (the symbol's unconnected mechanical pins; the "
              "KC has no mounting legs), B, T5, T8 unnumbered. KC34 view side to be confirmed on a sample. "
-             "No KiCad stock model.")
+             "No KiCad stock model; 3D model (Task 5e): sh101_made/KC34A30.001NPS.step, built from G510460.")
     return footprint("SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap", descr,
-                     "rotary switch E-Switch KC34 3P4T", pads, body, fab, model=None, round_body=(0, 0, 13.0))
+                     "rotary switch E-Switch KC34 3P4T", pads, body, fab, model=MADE3D + "KC34A30.001NPS.step",
+                     round_body=(0, 0, 13.0))
 
 
 # ---------------------------------------------------------------- C&K L-series slides
@@ -366,7 +380,8 @@ L203_COMMON = ("C&K L-series catalog (LCSC copy C2817536, pdf p.544 = page I-21)
                "models': terminals in 2 columns .225 (5.72) x 4 rows .181 (4.60), body .425 x .941 (10.80 x 23.90) "
                "centred on the terminals, holes .065 (1.65) dia as in the MS layout; pdf p.543 'Switch and lock "
                "function': L203 DP3T, each pole is a 4-terminal BRIDGING contact (positions join 1-2 / 2-3 / 3-4 "
-               "and 5-6 / 6-7 / 7-8), no single common terminal. No KiCad stock 3D model.")
+               "and 5-6 / 6-7 / 7-8), no single common terminal. No KiCad stock 3D model; 3D model (Task 5e): "
+               "sh101_made/L203011MS02Q.step, built from pages I-21 / I-23.")
 
 
 def l203(name, mapping, extra):
@@ -375,7 +390,8 @@ def l203(name, mapping, extra):
     body = box(-0.425 * IN / 2, -0.941 * IN / 2, 0.425 * IN / 2, 0.941 * IN / 2)
     fab = rect(-1.4, -6.0, 1.4, 6.0, "F.Fab", FAB_W)          # actuator slot (travel area)
     descr = f"C&K L203011MS02Q slide switch DP3T, PC thru-hole; origin = body centre. {L203_COMMON} {extra}"
-    return footprint(name, descr, "slide switch C&K L203 DP3T", pads, body, fab)
+    return footprint(name, descr, "slide switch C&K L203 DP3T", pads, body, fab,
+                     model=MADE3D + "L203011MS02Q.step")
 
 
 def l203_as_sp3t():
@@ -410,8 +426,10 @@ def l102():
              "pattern, holes .065 (1.65) dia; terminal view numbers 3,2,1 (right column, top->bottom) and 6,5,4; "
              "an SP model has the 1-2-3 column only (taken as the right column, terminal view read as top view - "
              "not stated in the catalog). pdf p.543: L102 SPDT, bridging contact 1-2 / 2-3, common = 2. Pad "
-             "numbers = C&K numbers = symbol sh-101:OS102011MS2QN1 pins 1,2,3. No KiCad stock 3D model.")
-    return footprint("SW_Slide_CK_L102011MS02Q_SPDT", descr, "slide switch C&K L102 SPDT", pads, body, fab)
+             "numbers = C&K numbers = symbol sh-101:OS102011MS2QN1 pins 1,2,3. No KiCad stock 3D model; 3D model "
+             "(Task 5e): sh101_made/L102011MS02Q.step, built from pages I-21 / I-23.")
+    return footprint("SW_Slide_CK_L102011MS02Q_SPDT", descr, "slide switch C&K L102 SPDT", pads, body, fab,
+                     model=MADE3D + "L102011MS02Q.step")
 
 
 FOOTPRINTS = {
