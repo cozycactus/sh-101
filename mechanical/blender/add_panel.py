@@ -23,9 +23,16 @@ file is not overwritten, the other scripts here are untouched):
    its cap with it, to the setting's point on the 0-10 scale (panel.json graphics.slider_scale_ends, the scale the
    silkscreen prints).  The script checks every lever against its cap and slot and prints the table.
 5. Illustrative hardware: 8 hex standoffs 5.5 AF x 10 at panels/standoffs.json, M3 pan heads (ISO 7045, dk 5.6, k 2.4)
-   on the face at every standoff and rail hole, and two 3U rails behind the panel's 10 mm rail strips.
+   on the face at every standoff and rail hole, M3 x 8 shafts at the rail holes.
+   Rails (z_rails.py, not illustrative): four Tiptop Z-rails of 528.3 mm (104HP) from zrail_profile.json - the 3U row's
+   two at the panel's rail holes and the Intellijel 1U row's two directly below the 3U row (no panel yet) - each with
+   its M3 threaded strip.  Lip in, body out (see z_rails.py).  The script stops (SystemExit) unless every panel rail hole
+   is within 0.05 mm of a strip hole axis, no rail or strip touches the boards, standoffs or any other part mesh, and the
+   clearance is >= 0.5 mm; it prints the clearance table.  Option --rails black for black rails;
+   --allow-conflicts prints failed checks and renders anyway.
 6. Camera front 3/4 (module up = the panel's top edge) with the studio lights; renders mechanical/blender/SH-101-panel-assembly.png and saves
-   mechanical/blender/SH-101-panel-assembly.blend (large: not in git).
+   mechanical/blender/SH-101-panel-assembly.blend (large: not in git); also SH-101-rails-end.png (a rail end in section:
+   profile, panel on the flange, screw in the strip, board behind) and SH-101-rails-4U.png (the four rails from behind).
 """
 import json
 import math
@@ -35,9 +42,14 @@ import tempfile
 import time
 from pathlib import Path
 
+HERE_ = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE_))
+
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+
+import z_rails
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -50,13 +62,17 @@ PANEL_JSON = json.loads((PANEL_DIR / "panel.json").read_text())
 KICAD_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 MODELS = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels"
 OUT_PNG = HERE / "SH-101-panel-assembly.png"
+OUT_END = HERE / "SH-101-rails-end.png"
+OUT_4U = HERE / "SH-101-rails-4U.png"
 OUT_BLEND = HERE / "SH-101-panel-assembly.blend"
+PROFILE = json.loads((HERE / "zrail_profile.json").read_text())
 SCENE = "07 | Front panel 3U"
 
 MM = 0.001
 X0, Y0 = 301.09, 204.875             # KiCad mm -> scene: ((x - X0) mm, (Y0 - y) mm); H1-H7 fit, see the docstring
 CONTROL_Z = 12.05                     # control board core bottom (scene 01: control_PCB001 z 12.05 .. 13.56)
 BOARD_T = 1.6                         # control board thickness (KiCad places top-side models at the core bottom + 1.6)
+SCREW_L = 8.0
 STANDOFF_H = STACK["standoff"]["h"]   # 10.0: control board top -> panel underside
 PANEL_T = STACK["panel_t"]            # 1.6 (JLCPCB aluminium)
 PANEL_Z = CONTROL_Z + BOARD_T + STANDOFF_H        # panel core bottom (KiCad GLB z = 0 of the panel)
@@ -92,7 +108,7 @@ def kxy(x, y):
 
 def args():
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    opt = {"work": None, "samples": 128, "percent": 100, "render": True}
+    opt = {"work": None, "samples": 128, "percent": 100, "render": True, "rails": "silver", "allow": False}
     i = 0
     while i < len(a):
         if a[i] == "--work":
@@ -101,6 +117,10 @@ def args():
             opt["samples"] = int(a[i + 1]); i += 1
         elif a[i] == "--percent":
             opt["percent"] = int(a[i + 1]); i += 1
+        elif a[i] == "--rails":
+            opt["rails"] = a[i + 1]; i += 1
+        elif a[i] == "--allow-conflicts":
+            opt["allow"] = True
         elif a[i] == "--no-render":
             opt["render"] = False
         i += 1
@@ -312,12 +332,10 @@ def hardware(col):
     for x, y, ref in heads:
         bx, by = kxy(x, y)
         mesh_obj(f"07 | M3 pan head {ref}", pan_head(), screw, col, (bx, by, FACE_Z * MM), smooth=True)
-    x0, y0, x1, y1 = PANEL_JSON["outline"]
-    (ax0, ay_top), (ax1, ay_bot) = kxy(x0, y0), kxy(x1, y1)
-    length = (ax1 - ax0) + 0.06
-    for name, yc in (("top", ay_top - 4.0 * MM), ("bottom", ay_bot + 4.0 * MM)):
-        mesh_obj(f"07 | 3U rail {name} (illustrative profile 11 x 8 mm)", box(length, 11.0 * MM, 8.0 * MM), alu, col,
-                 ((ax0 + ax1) / 2, yc, (PANEL_Z - 4.0) * MM))
+    for h in PANEL_JSON["rail_holes"]:                      # M3 x 8 shaft from under the head into the strip
+        bx, by = kxy(h["x"], h["y"])
+        o = mesh_obj(f"07 | M3 x 8 shaft {h['ref']}", prism(1.5 * MM, SCREW_L * MM, 24), screw, col,
+                     (bx, by, FACE_Z * MM - SCREW_L * MM / 2))
 
 
 def tune_panel_materials(objs):
@@ -407,6 +425,112 @@ def setup(scene, samples, percent):
         scene.cycles.device = "CPU"
 
 
+ROW3_H, ROW3_AXES = 133.35, 122.5          # rails.md 2b
+ROW1_H, ROW1_AXES = 44.45, 33.65
+MIN_CLEAR = 0.5                            # mm
+
+
+def make_rails(col, colour):
+    """Four Z-rails: 3U top / bottom at the panel's rail-hole rows, the 1U row directly below the 3U row."""
+    ys = sorted({h["y"] for h in PANEL_JSON["rail_holes"]})
+    top3, bot3 = ys[0], ys[-1]
+    assert abs((bot3 - top3) - ROW3_AXES) < 0.01, (top3, bot3)
+    env_bottom = bot3 + (ROW3_H - ROW3_AXES) / 2
+    top1 = env_bottom + (ROW1_H - ROW1_AXES) / 2
+    # body direction (scene y): 3U pair +1 (up), 1U pair -1 (down): the 3U-bottom and 1U-top lips meet at the row boundary
+    rows = [("3U top", top3, +1), ("3U bottom", bot3, +1), ("1U top", top1, -1), ("1U bottom", top1 + ROW1_AXES, -1)]
+    hx = sorted({h["x"] for h in PANEL_JSON["rail_holes"]})
+    x0 = (hx[0] - z_rails.FIRST_HOLE - z_rails.PITCH - X0) * MM        # panel hole column 0 is strip hole 1
+    rails = z_rails.build(col, PROFILE, rows, PANEL_Z * MM, x0, lambda ky: (Y0 - ky) * MM, colour)
+    print(f"Z-rails: {colour}, {z_rails.RAIL_LEN} mm, thread axis u = {z_rails.AXIS_U} mm = "
+          f"{z_rails.AXIS_U - PROFILE['lip_end_u']:.2f} mm from the lip end; rail x {x0 / MM:.2f} .. "
+          f"{x0 / MM + z_rails.RAIL_LEN:.2f} (scene mm), axes at KiCad y "
+          + ", ".join(f"{r[0]} {r[1]:.3f}" for r in rows), flush=True)
+    return rails
+
+
+def check_rails(rails, groups, allow=False):
+    """Hole alignment, clearances; SystemExit when a check fails."""
+    bad = []
+    print("panel rail hole -> nearest strip hole axis (mm):")
+    worst = 0.0
+    for h in PANEL_JSON["rail_holes"]:
+        bx, by = kxy(h["x"], h["y"])
+        d = min(math.hypot(bx - hx, by - r["y_axis"]) for r in rails for hx in r["holes_x"]) / MM
+        worst = max(worst, d)
+        if d > 0.05:
+            bad.append(f"{h['ref']} {d:.3f} mm from the nearest strip hole axis")
+    print(f"  {len(PANEL_JSON['rail_holes'])} holes, worst {worst:.4f} mm")
+    rows = z_rails.clearance(rails, groups)
+    print(f"rail clearance to each object group (mm; nearest object; '-' = nothing within 15 mm):")
+    for label, per, overl in rows:
+        for g in groups:
+            name, d = per.get(g, (None, None))
+            print(f"  {label:10s} {g:22s} " + (f"{d:8.3f}  {name}" if name else "       -"))
+            if d is not None and d < MIN_CLEAR:
+                bad.append(f"{label} - {g}: {name} {d:.3f} mm")
+        if overl:
+            bad.append(f"{label} intersects {overl[:3]}")
+    pairs = z_rails.rail_pair_clearance(rails)
+    print("rail-to-rail (mm, triangle overlaps):")
+    for a, b, d, n in pairs:
+        if n or d < 0.0:
+            bad.append(f"rails {a} / {b} intersect ({n} triangle pairs)")
+        if d < 15.0 or n:
+            print(f"  {a:10s} / {b:10s}  {d:8.3f}  {n}")
+    if bad and allow:
+        print("RAIL CHECKS FAILED (continuing because of --allow-conflicts):\n  " + "\n  ".join(bad), flush=True)
+    elif bad:
+        raise SystemExit("rail checks failed (use --allow-conflicts to render anyway):\n  " + "\n  ".join(bad))
+    return rows, pairs
+
+
+def render_to(scene, path):
+    scene.render.filepath = str(path)
+    bpy.ops.render.render(write_still=True, scene=scene.name)
+    print(f"rendered {path.name} {path.stat().st_size / 1e6:.2f} MB", flush=True)
+
+
+def cut_box(x0, x1, y0, y1, z0, z1):
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    bmesh.ops.scale(bm, vec=(x1 - x0, y1 - y0, z1 - z0), verts=bm.verts)
+    bmesh.ops.translate(bm, vec=((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), verts=bm.verts)
+    return bm
+
+
+def end_section(scene, rails, hw_col):
+    """Copies of the 3U top rail's end, its strip and the first screw shaft, cut along the screw axis over 15 mm
+    (the first 2 mm keep the full profile): returns (collection, originals to hide while it is shown)."""
+    r = rails[0]
+    cut = bpy.data.collections.new(SCENE + " | rail end section (copies)")
+    scene.collection.children.link(cut)
+    ox = r["rail"].data.vertices[0].co.x
+    ox = min(v.co.x for v in r["rail"].data.vertices)
+    hx = r["holes_x"][1]
+    shaft = next(o for o in hw_col.objects if o.name.startswith("07 | M3 x 8 shaft RAIL1"))
+    hide = [r["rail"], r["strip"], shaft]
+    for o in hide:
+        c = o.copy()
+        c.data = o.data.copy()
+        c.name = o.name + " | section"
+        cut.objects.link(c)
+        z_rails.boolean_diff(c, cut_box(ox + 2 * MM, ox + 17 * MM, r["y_axis"], r["y_axis"] + 0.03,
+                                        PANEL_Z * MM - 0.02, PANEL_Z * MM + 0.001), "section")
+    return cut, hide, ox, hx
+
+
+def add_camera(scene, name, loc, target, lens, up=(0, 0, 1)):
+    cd = bpy.data.cameras.new(SCENE + " | " + name)
+    cd.lens, cd.clip_start, cd.clip_end = lens, 0.002, 50
+    co = bpy.data.objects.new(SCENE + " | " + name, cd)
+    scene.collection.objects.link(co)
+    co.location = Vector(loc)
+    look_at(co, target, up)
+    return co
+
+
+
 def main():
     opt = args()
     started = time.monotonic()
@@ -423,6 +547,8 @@ def main():
         bpy.data.scenes.remove(old)
     scene = bpy.data.scenes.new(SCENE)
     setup(scene, opt["samples"], opt["percent"])
+    for w in bpy.context.window_manager.windows:
+        w.scene = scene                                   # booleans of the rails are evaluated in this scene
     for name in ("SynthBoard", "Spacers", "Studio | softboxes and backdrop"):
         c = bpy.data.collections.get(name)
         if c is None:
@@ -442,6 +568,12 @@ def main():
                         new=pnl_new)
     tune_panel_materials(pnl)
     hardware(hw_col)
+    rails = make_rails(hw_col, opt["rails"])
+    groups = {"control board": [o for o in ctl_col.all_objects if o.type == "MESH"],
+              "synth board": [o for o in bpy.data.collections["SynthBoard"].all_objects if o.type == "MESH"],
+              "spacers": [o for o in bpy.data.collections["Spacers"].all_objects if o.type == "MESH"],
+              "standoffs": [o for o in hw_col.objects if o.name.startswith("07 | standoff")]}
+    clear_rows, rail_pairs = check_rails(rails, groups, opt["allow"])
 
     # camera: front 3/4 as a module is seen in a case - the panel's top edge (+y) is "up", the face (+z) is the front:
     # turned YAW about the module's vertical (+y) towards its right end (+x), PITCH from above its top edge, so the
@@ -472,9 +604,44 @@ def main():
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT_BLEND), compress=True, copy=True)
     print(f"saved {OUT_BLEND.name} in {time.monotonic() - started:.0f} s", flush=True)
     if opt["render"]:
-        scene.render.filepath = str(OUT_PNG)
-        bpy.ops.render.render(write_still=True, scene=scene.name)
-        print(f"rendered {OUT_PNG.name} in {time.monotonic() - started:.0f} s", flush=True)
+        scene.render.image_settings.compression = 100
+        render_to(scene, OUT_PNG)
+        # rails from behind / at an angle: boards hidden so that the four rails show
+        lc = scene.view_layers[0].layer_collection.children      # (hide_render is animated in the studio file)
+        gone = [pnl_col.name, ctl_col.name, "SynthBoard", "Spacers", "Studio | softboxes and backdrop"]
+        for n in gone:
+            lc[n].exclude = True                         # the camera is behind and below the stack
+        ys = [r["y_axis"] for r in rails]
+        tgt = Vector((0.0, (min(ys) + max(ys)) / 2 - 0.01, PANEL_Z * MM - 0.005))
+        cam2 = add_camera(scene, "rails 4U camera", Vector((-0.66, tgt.y - 0.10, PANEL_Z * MM - 0.14)), Vector((-0.20, tgt.y + 0.005, PANEL_Z * MM - 0.005)), 45, up=(0, 0, 1))
+        ld = bpy.data.lights.new(SCENE + " | rails back light", "AREA")
+        ld.energy, ld.size = 10.0, 0.6
+        lo = bpy.data.objects.new(SCENE + " | rails back light", ld)
+        scene.collection.objects.link(lo)
+        lo.location = Vector((-0.45, tgt.y - 0.25, PANEL_Z * MM - 0.25))
+        lo.rotation_euler = (Vector((-0.1, tgt.y, PANEL_Z * MM - 0.005)) - lo.location).to_track_quat("-Z", "Y").to_euler()
+        scene.camera = cam2
+        scene.render.resolution_x, scene.render.resolution_y = 2400, 1350
+        render_to(scene, OUT_4U)
+        for n in gone:
+            lc[n].exclude = False
+        lo.hide_render = True
+        cut, hide, ox, hx = end_section(scene, rails, hw_col)
+        for o in hide:
+            o.hide_render = True
+        ya = rails[0]["y_axis"]
+        cam3 = add_camera(scene, "rails end camera", (ox - 0.032, ya + 0.058, PANEL_Z * MM - 0.0015),
+                          (ox + 0.0085, ya, PANEL_Z * MM - 0.0042), 58, up=(0, 0, 1))
+        ld3 = bpy.data.lights.new(SCENE + " | rail end light", "AREA")
+        ld3.energy, ld3.size, ld3.color = 3.5, 0.12, (1.0, 0.97, 0.93)
+        lo3 = bpy.data.objects.new(SCENE + " | rail end light", ld3)
+        scene.collection.objects.link(lo3)
+        lo3.location = Vector((ox - 0.06, ya + 0.10, PANEL_Z * MM + 0.03))
+        lo3.rotation_euler = (Vector((ox + 0.008, ya, PANEL_Z * MM - 0.004)) - lo3.location).to_track_quat("-Z", "Y").to_euler()
+        scene.camera = cam3
+        scene.render.resolution_x, scene.render.resolution_y = 2400, 1600
+        render_to(scene, OUT_END)
+        print(f"rendered in {time.monotonic() - started:.0f} s", flush=True)
 
 
 main()
