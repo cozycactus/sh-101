@@ -158,22 +158,65 @@ def test_stack_json_written(ctl, knobs):
 
 
 def test_every_top_side_part_clears_the_panel():
-    """panels/clearance.json (panels/tools/clearance.py): every F-side part that does not pass through the panel stays
-    >= 0.5 mm under the panel underside (10.0)."""
+    """panels/clearance.json (panels/tools/clearance.py): every F-side part, at the seated height of its BOM part
+    (datasheet / product page), stays >= 0.5 mm under the panel underside (10.0); parts that pass through the panel
+    are exempt; C61 (ECE-A1HN100U, 6.3 x 11.2) is listed as a planned low-profile replacement."""
     cj = json.loads(CLEARANCE_PATH.read_text())
     assert cj["underside"] == 10.0 and cj["min_clearance"] == 0.5
     assert cj["collisions"] == [], cj["collisions"]
     refs = {p["ref"]: p for p in cj["parts"]}
-    for r in ("C63", "C64"):
-        assert refs[r]["source"].startswith("bom_plan"), r            # the planned 5 x 7 mm part, not the 5 x 11 model
+    c61 = refs["C61"]
+    assert c61["status"] == "planned_replacement" and c61["top"] <= 9.5
+    assert c61["replaces"]["mpn"] == "ECE-A1HN100U" and c61["replaces"]["clearance"] < 0      # the bom.md part collides
+    assert any(s.startswith("C61:") for s in cj["planned_replacements"])
+    assert refs["C63"]["mpn"] == "EEA-GA1H2R2" and refs["C64"]["mpn"] == "ESS105M050AB2AA"   # 4 x 7 mm (bom.md)
     for p in cj["parts"]:
-        if p["status"] == "checked":
-            assert cj["underside"] - p["top"] >= cj["min_clearance"] - 1e-9, p
+        assert p["status"] in ("checked", "passes_panel", "planned_replacement"), p             # no model-only heights
+        assert not p["source"].startswith("3D model"), p
+        if p["status"] == "passes_panel":
+            assert p["why"], p
         else:
-            assert p["status"] == "passes_panel" and p["why"], p
+            assert cj["underside"] - p["top"] >= cj["min_clearance"] - 1e-9, p
     text = PCB.read_text()
     f_side = {fp.ref for fp in controls.footprints(text) if fp.layer == "F.Cu"}
     assert f_side == set(refs), f_side ^ set(refs)
+
+
+def _synthetic_fps(tmp_path, blocks):
+    p = tmp_path / "syn.kicad_pcb"
+    p.write_text('(kicad_pcb\n\t(version 20260206)' + "".join(
+        f'\n\t(footprint "{fpid}"\n\t\t(layer "F.Cu")\n\t\t(at {x} 100)\n\t\t(property "Reference" "{ref}"'
+        f'\n\t\t\t(at 0 0 0)\n\t\t)\n\t)' for ref, fpid, x in blocks) + "\n)\n")
+    return controls.footprints(p.read_text())
+
+
+def test_clearance_uses_bom_height_not_model(tmp_path):
+    """Synthetic: a part whose BOM (datasheet) height exceeds its 3D model height is caught; a part without a datasheet
+    height falls back to its model and is marked; a part with neither is a collision."""
+    import clearance
+    fps = _synthetic_fps(tmp_path, [("C99", "Capacitor_THT:C_Radial_D6.3mm_H7.0mm_P2.50mm", 10),
+                                    ("C98", "Capacitor_THT:C_Radial_D6.3mm_H7.0mm_P2.50mm", 20),
+                                    ("R99", "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", 30),
+                                    ("X99", "Misc:Thing", 40)])
+    parts = controls.load_parts()
+    bom = {"C99": "ECE-A1HN100U", "C98": "NO-DATASHEET-PART", "R99": "MFR-25FBF52-10K"}
+    model = {"C99": 7.0, "C98": 7.0, "R99": 2.5}
+    rows, collisions, planned, lower = clearance.assess_rows(
+        fps, ctl={}, plan_comp={}, board_mpns={}, bom=bom, parts=parts,
+        model_fn=lambda fp: (model.get(fp.ref), "fake.step" if fp.ref in model else None), underside=10.0)
+    by = {r["ref"]: r for r in rows}
+    assert by["C99"]["top"] == 11.2 and by["C99"]["model_top"] == 7.0 and by["C99"]["status"] == "checked"
+    assert any(c.startswith("C99") for c in collisions)                  # 11.2 > 10.0 - 0.5, although the model is 7.0
+    assert any(s.startswith("C99") for s in lower)
+    assert by["C98"]["status"] == "model_only" and "MARKED" in by["C98"]["why"] and by["C98"]["top"] == 7.0
+    assert by["R99"]["top"] == 2.4 and by["R99"]["source"].startswith("parts.json MFR-25FBF52")   # family entry
+    assert by["X99"]["status"] == "unknown" and any(c.startswith("X99") for c in collisions)
+    # a planned replacement is checked at its planned height and reports the part it replaces
+    rows, collisions, planned, _ = clearance.assess_rows(
+        fps[:1], ctl={}, plan_comp={"C99": "C61-LOWPROFILE-PLANNED"}, board_mpns={}, bom=bom, parts=parts,
+        model_fn=lambda fp: (7.0, "fake.step"), underside=10.0)
+    assert rows[0]["status"] == "planned_replacement" and rows[0]["replaces"]["mpn"] == "ECE-A1HN100U"
+    assert collisions == [] and planned and planned[0].startswith("C99")
 
 
 def test_models_match_their_drawings(knobs):

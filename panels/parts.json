@@ -206,14 +206,6 @@
     "stock": 92636,
     "date": "2026-11-07"
   },
-  "CAP-ELEC-D5x7": {
-    "kind": "component",
-    "h": 7.0,
-    "h_max": 8.0,
-    "source": "Ruling P5: C63 (2.2 uF 50 V) and C64 (1 uF 50 V) become 5 x 7 mm low-profile radial electrolytics of the same value and voltage (MPN chosen by the control-board task); body length L = 7.0, h_max = L + 1.0 allowance for the sleeve and the seating height",
-    "checked": "2026-11-07",
-    "notes": "Height placeholder for the panel clearance check (panels/tools/clearance.py) until the control-board BOM names the part: 10.0 - 8.0 = 2.0 mm under the panel."
-  },
   "970100321": {
     "kind": "standoff",
     "length": 10.0,
@@ -226,5 +218,91 @@
     "distributor_pn": "732-10541-ND",
     "stock": 25860,
     "date": "2026-11-07"
+  },
+  "MFR-25FBF52": {
+    "kind": "component",
+    "h": 2.4,
+    "source": "DigiKey product page MFR-25FBF52-1K (13011): Size / Dimension 0.094\" Dia x 0.248\" L (2.40 mm x 6.30 mm)",
+    "checked": "2026-11-07",
+    "notes": "Yageo MFR-25FBF52-* (bom.csv main for all 33 resistors): axial, mounted lying on the board (R_Axial ... Horizontal), so the seated height is the body diameter.",
+    "prefix": true
+  },
+  "1N4148TR": {
+    "kind": "component",
+    "h": 2.28,
+    "source": "JEDEC DO-204AH (DO-35) body diameter max .090 in (2.28 mm); DigiKey/Mouser product pages give the package only (DO-35), the onsemi datasheet could not be fetched",
+    "checked": "2026-11-07",
+    "notes": "D35, D38, D39: axial, mounted lying (D_DO-35 ... Horizontal): seated height = body diameter."
+  },
+  "2SC1815(RANGE:200-400)": {
+    "kind": "component",
+    "h": 8.33,
+    "source": "JEDEC TO-92 (TO-226AA) body height max .210 in (5.33 mm) + 3.0 mm assumed seating on the formed leads (TO-92 Wide, 2.54 mm forming); the JSCJ datasheet (LCSC C23895 / C168617) has no package drawing; the KiCad model gives 7.3",
+    "checked": "2026-11-07",
+    "notes": "Q38, Q40, Q41. Assembly rule: body top <= 9.5 above the board."
+  },
+  "2SA1015(RANGE:200-400)": {
+    "kind": "component",
+    "h": 8.33,
+    "source": "JEDEC TO-92 (TO-226AA) body height max .210 in (5.33 mm) + 3.0 mm assumed seating on the formed leads (TO-92 Wide, 2.54 mm forming); the JSCJ datasheet (LCSC C23895 / C168617) has no package drawing; the KiCad model gives 7.3",
+    "checked": "2026-11-07",
+    "notes": "Q39, Q42. Assembly rule: body top <= 9.5 above the board."
+  },
+  "CD4013BE": {
+    "kind": "component",
+    "h": 4.57,
+    "source": "Mouser product page CD4013BE: Height 4.57 mm (PDIP-14, 19.3 x 6.35)",
+    "checked": "2026-11-07",
+    "notes": "U17, soldered (no socket in the BOM)."
+  },
+  "TL022CP": {
+    "kind": "component",
+    "h": 5.33,
+    "source": "JEDEC MS-001 PDIP seated height A max .210 in (5.33 mm); TI P package (PDIP-8); the Mouser page lists no height (CD4013BE in the same TI PDIP family: 4.57)",
+    "checked": "2026-11-07",
+    "notes": "U18, soldered."
+  },
+  "FG28X7R1H103KNT06": {
+    "kind": "component",
+    "h": 5.5,
+    "source": "DigiKey product page FG28X7R1H103KNT06 (5803201): Height - Seated (Max) 0.217\" (5.50 mm)",
+    "checked": "2026-11-07",
+    "notes": "C60."
+  },
+  "K103K15X7RF5TL2": {
+    "kind": "component",
+    "h": 5.6,
+    "source": "DigiKey product page K103K15X7RF5TL2 (286532): Height - Seated (Max) 0.220\" (5.60 mm)",
+    "checked": "2026-11-07",
+    "notes": "C162."
+  },
+  "ECE-A1HN100U": {
+    "kind": "component",
+    "h": 11.2,
+    "source": "Mouser product page ECE-A1HN100U: Diameter 6.3 mm, Length 11.2 mm (bipolar 10 uF 50 V, radial, can standing on the board)",
+    "checked": "2026-11-07",
+    "notes": "C61 in bom.md: 11.2 tall -> 1.2 mm into the panel underside at 10.0. Being replaced by control-board Task 5f (Ruling C1: same value, <= 9.5 mm tall, 2.5 mm pitch) - see C61-LOWPROFILE-PLANNED."
+  },
+  "C61-LOWPROFILE-PLANNED": {
+    "kind": "component",
+    "h": 9.5,
+    "source": "Ruling C1 / control-board Task 5f scope (progress.md 2026-11-07): C61 becomes a 10 uF bipolar part <= 9.5 mm tall on today's 2.5 mm footprint; MPN not chosen yet",
+    "checked": "2026-11-07",
+    "notes": "Planned replacement placeholder: the clearance check uses the 9.5 limit (0.5 under the panel). Replace with the real MPN and its datasheet height when 5f picks it.",
+    "planned": true
+  },
+  "EEA-GA1H2R2": {
+    "kind": "component",
+    "h": 7.0,
+    "source": "DigiKey product page EEA-GA1H2R2 (2504595): Size 0.157\" Dia (4.00 mm), Height - Seated (Max) 0.276\" (7.00 mm), lead spacing 1.50 mm",
+    "checked": "2026-11-07",
+    "notes": "C63 (2.2 uF 50 V), 4 x 7 mm low-profile per Ruling C1 / bom.md (leads formed from 1.5 to 2.0 mm onto the CP_Radial_D5.0mm_P2.00mm footprint)."
+  },
+  "ESS105M050AB2AA": {
+    "kind": "component",
+    "h": 8.5,
+    "source": "DigiKey product page ESS105M050AB2AA (18166678): Size 0.157\" Dia (4.00 mm), Height - Seated (Max) 0.335\" (8.50 mm), lead spacing 1.50 mm",
+    "checked": "2026-11-07",
+    "notes": "C64 (1 uF 50 V), 4 x 7 mm can (seated max 8.5 incl. the lead standoff) per Ruling C1 / bom.md."
   }
 }

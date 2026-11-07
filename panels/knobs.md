@@ -10,7 +10,19 @@ All stock figures were read on the distributor product page in the browser on 20
 - `panels/parts.json`: the new parts;
 - `panels/bom_plan.json`: the planned MPN per reference;
 - `panels/stack.json`: heights;
-- `panels/clearance.json`: every top-side part under the panel.
+- `panels/clearance.json`: every top-side part under the panel, at its BOM part's datasheet height.
+
+## Before ordering: check on samples
+1. **1300-F on a PTA lever.** The cap grips only by the blade taper at the slot bottom: the blade is 3.8 mm wide exactly where the 3.8 mm slot ends. Across the blade the slot is 1.6 mm against a 0.9 mm lever, so it has **0.7 mm of play**. Push one onto a PTA3043 and check that it does not rock. If it rocks, add a drop of thin CA glue (or order 1300-C, which has 4 interference ribs). Buy 1300-F only after that.
+2. **1300-A on the PTL30 shows its white line ALONG the travel, not across it.**
+   - Its 6 × 2.2 bore follows the 6 mm lever, and the Davies drawing puts the line along the 14 mm length and down both end faces.
+   - On RV22, RV23 and RV25 the line therefore does not mark the position. The cap body does.
+   - No other stocked cap fits the PTL30 lever. Options: accept it, or add a painted cross mark.
+3. **Kilo knob pointer angle.**
+   - Kilo does not say where the white line sits relative to the 6-32 set screw.
+   - The set screw sits on the shaft flat, and Grayhill puts the flat opposite pole 1's contact.
+   - So the knob angle is fixed by the shaft. Measure line-vs-flat on one OEJL-50-4-6 before the S2/S3 legend is drawn (Task 5); the detents are 30° apart.
+4. **Lever heights.** PTA 21.0 and PTL 22.0 are ±0.5 (Bourns' PTL STEP shows 23.0). Every cap gap moves with them one-for-one, so measure one of each.
 
 ## What to order (addition to `mechanical/roland-copper/bom.md`)
 
@@ -38,7 +50,7 @@ Both caps seat at 8.0 and give a +1.0 gap. Both are made for 1.6 mm-thick levers
    - 1300-F is 16 × 10 × 11, close to 1300-A (14 × 11 × 10) on the PTL30. 1300-C is 24 × 13 × 11.
    - The narrower cap leaves 4.9 mm between neighbours at the 14.9 mm pitch. 1300-C would leave 1.9 mm.
 
-Check one sample on a PTA lever before ordering 13. If it rocks across the blade, a drop of thin CA glue fixes it.
+Check one sample first (see the top of this page).
 
 ## Panel stack at face 12.0 (`panels/tools/stack.py` → `stack.json`, ok = true)
 
@@ -57,26 +69,37 @@ Check one sample on a PTA lever before ordering 13. If it rocks across the blade
 
 The 8 standoff places in `standoffs.json` (requested from the control board) stay. They were re-checked against the new openings and the real cap sweeps, and all are fine.
 
-## Every top-side part under the panel (`panels/tools/clearance.py` → `clearance.json`)
-Rule: underside 10.0, at least 0.5 mm clearance. Exempt are parts that pass through the panel (levers, actuators, shafts, bushings, light pipes); their housings are checked.
+## Every top-side part under the panel (`panels/tools/clearance.py` → `clearance.json`, fix round 1)
+**Rule:** underside 10.0, at least 0.5 mm clearance. Exempt are parts that pass through the panel (levers, actuators, shafts, bushings, light pipes); their housings are checked.
 
-**Result: 80 F-side parts, no collisions.**
+**Heights now come from the BOM part, not the 3D model.**
+- **MPN:** `bom_plan.json` first (planned replacements), then the board's MPN property, then `bom.csv` (main).
+- **Height:** the datasheet or product-page seated height, recorded in `parts.json` with its source.
+- **3D model:** used only when no datasheet height exists, and marked `model_only`. No part needed it.
+- The model height is recorded next to each part. Twelve parts are taller than their generic KiCad models, which is why the first, model-based check was wrong about C61.
 
-| Part | Height used (source) | Clearance |
+**Result: 80 F-side parts, no collisions with the planned parts. C61 must be replaced.**
+
+| Part (MPN) | Height used (source) | Clearance |
 |---|---:|---:|
-| S2, S3 Grayhill 56 | mounting face 9.58 (datasheet) | 0.42, panel-mounted (lockwasher), exempt |
+| S2, S3 Grayhill 56DP30-01-2-AJN | mounting face 9.58 (datasheet) | 0.42, panel-mounted (lockwasher), exempt |
+| **C61 ECE-A1HN100U (bom.md)** | **11.2** (Mouser: ⌀6.3 × 11.2) | **−1.2: collision** |
+| C61 planned replacement | **≤ 9.5** (Ruling C1, control-board Task 5f; MPN not chosen yet) | 0.5 |
 | SW4, SW5, S7, S6 housings | 9.09 (C&K catalogue) | 0.91 |
-| **C63, C64** | **8.0**: planned 5 × 7 mm electrolytic (Ruling P5) | 2.0 |
-| D36, D37 lens; RV9 housing | 8.0 | 2.0 |
-| Q38–Q42 TO-92 | 7.3 (KiCad model) | 2.7 |
-| C61 6.3 × 7 | 7.0 | 3.0 |
+| C64 KEMET ESS105M050AB2AA, ⌀4 × 7 | 8.50 seated max (DigiKey) | 1.5 |
+| Q38–Q42 2SC1815 / 2SA1015 (JSCJ, TO-92) | 8.33 (JEDEC TO-92 body max 5.33 + 3.0 assumed lead forming; no drawing in the JSCJ datasheet) | 1.67 |
+| D36, D37 WP113IDT lens; RV9 housing | 8.0 | 2.0 |
+| C63 Panasonic EEA-GA1H2R2, ⌀4 × 7 | 7.00 seated max (DigiKey) | 3.0 |
 | PTL30 / PTA housings | 7.0 / 6.5 | 3.0 / 3.5 |
-| disc capacitors, DIPs, axial R/D | ≤ 4.4 | ≥ 5.6 |
+| C162 K103K15X7RF5TL2, C60 FG28X7R1H103KNT06 | 5.60 / 5.50 seated max (DigiKey) | 4.4 / 4.5 |
+| U18 TL022CP, U17 CD4013BE (PDIP) | 5.33 (JEDEC MS-001 max) / 4.57 (Mouser) | 4.7 / 5.4 |
+| R × 33 MFR-25FBF52 (lying); D35/38/39 1N4148 (DO-35, lying) | 2.40 (DigiKey ⌀2.40) / 2.28 (JEDEC DO-35 max) | 7.6 / 7.7 |
 | H1–H7 screw heads | 2.4 (assumed M3 pan head) | 7.6 |
 
-Notes:
-- The bom.md C63/C64 (5 × 11) would reach about 11–11.5 and hit the panel. The footprint's generic KiCad 10 model is only 5.0 tall, so a model-only check would have missed it. The 5 × 7 replacement is a control-board BOM change (another task).
-- Seat the TO-92s and the disc capacitors low: top ≤ 9.5 above the board.
+Assembly rules that follow from this:
+- **C61:** fit only the ≤ 9.5 mm part chosen by Task 5f, never ECE-A1HN100U.
+- **TO-92s:** seat with the body top ≤ 9.5 above the board.
+- **C63/C64:** these are 4 × 7 mm cans with 1.5 mm leads, formed to the 2.0 mm footprint (bom.md).
 
 ## 3D models (built from the drawings: no manufacturer STEP found)
 Files in `lib/3dmodels/sh101_made/knobs/`. Builder: `panels/tools/knob_models.py`. Measurements: `panels/knob_models.json`. Images (drawing next to the STEP read back from disk): `mechanical/roland-copper/work/models3d/knobs/*.png`.
@@ -98,14 +121,7 @@ Frames:
 - **Knobs:** origin on the bore axis at the underside, line toward +y, set screw on +x.
 
 ## For approval / open points
-1. **1300-A's white line runs along the travel, not across it.**
-   - Its 6 × 2.2 bore follows the 6 mm lever, and the drawing has the line along the 14 mm length and down both end faces.
-   - On RV22, RV23 and RV25 the line therefore does not mark the position. The cap body does.
-   - No other stocked cap fits the PTL30 lever (Task 3 survey). Options: accept it, or paint a cross mark.
-2. **Knob line versus the D-flat.**
-   - Kilo does not give the angle between the line and the set screw.
-   - The set screw sits on the shaft flat, and Grayhill puts the flat opposite pole 1's contact.
-   - So the S2/S3 legend angles (Task 5) must come from a sample. The detents are 30° apart.
-3. **Grayhill 56DP30 has adjustable stops.** Fit the two stop pins for 4 positions at assembly.
-4. **1300-A stock is low:** 68 at DigiKey; 3 are needed.
-5. **Lever heights:** PTA 21.0 rests on Bourns' sibling STEP, and PTL 22.0 on the datasheet (Bourns' STEP shows 23.0). Both are ±0.5, and every gap moves with them one-for-one. Check one sample before ordering.
+1. **Sample checks** (cap grip, 1300-A line direction, Kilo pointer angle, lever heights): see the top of this page.
+2. **Grayhill 56DP30 has adjustable stops.** Fit the two stop pins for 4 positions at assembly.
+3. **1300-A stock is low:** 68 at DigiKey; 3 are needed.
+4. **C61:** the bom.md part (6.3 × 11.2) hits the panel. Control-board Task 5f must pick a ≤ 9.5 mm bipolar 10 µF. If none is stocked, C61 stays a collision and the panel stack has to be revisited.

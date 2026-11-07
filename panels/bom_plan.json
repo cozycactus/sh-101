@@ -14,8 +14,10 @@
     "D37": "PLP2-125"
   },
   "component": {
-    "C63": "CAP-ELEC-D5x7",
-    "C64": "CAP-ELEC-D5x7"
+    "C61": "C61-LOWPROFILE-PLANNED",
+    "C63": "EEA-GA1H2R2",
+    "C64": "ESS105M050AB2AA"
   },
-  "standoff": "970100321"
+  "standoff": "970100321",
+  "component_note": "Planned replacements of passive parts (Ruling C1, control-board Task 5f): C63/C64 4 x 7 mm (bom.md), C61 a <= 9.5 mm bipolar 10 uF (MPN not chosen yet). Other top-side parts take their MPN from the board, else from mechanical/roland-copper/bom.csv (main)."
 }
