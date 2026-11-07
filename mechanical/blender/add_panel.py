@@ -17,9 +17,14 @@ file is not overwritten, the other scripts here are untouched):
    scene 01 (12 mm between the facing solder-mask surfaces); the panel's underside is STANDOFF_H = 10.0 mm above the
    control board's top (Wurth 970100321 standoffs, panels/stack.json), its face 11.6 mm above it (JLCPCB aluminium
    1.6 mm, panels/fab.md).
-4. Illustrative hardware: 8 hex standoffs 5.5 AF x 10 at panels/standoffs.json, M3 pan heads (ISO 7045, dk 5.6, k 2.4)
+4. Slider settings (PATCH, a typical SH-101 bass sound): the board's slider models have their levers at the pin-1 end
+   ("0") and the panel's caps sit at mid-travel; each slider's lever (PTA: the homemade model's lever solid; PTL30: the
+   loose parts of the Bourns model that rise above the body - lever and LED light guide) is split off and moved, and
+   its cap with it, to the setting's point on the 0-10 scale (panel.json graphics.slider_scale_ends, the scale the
+   silkscreen prints).  The script checks every lever against its cap and slot and prints the table.
+5. Illustrative hardware: 8 hex standoffs 5.5 AF x 10 at panels/standoffs.json, M3 pan heads (ISO 7045, dk 5.6, k 2.4)
    on the face at every standoff and rail hole, and two 3U rails behind the panel's 10 mm rail strips.
-5. Camera front 3/4 (module up = the panel's top edge) with the studio lights; renders mechanical/blender/SH-101-panel-assembly.png and saves
+6. Camera front 3/4 (module up = the panel's top edge) with the studio lights; renders mechanical/blender/SH-101-panel-assembly.png and saves
    mechanical/blender/SH-101-panel-assembly.blend (large: not in git).
 """
 import json
@@ -57,6 +62,29 @@ PANEL_T = STACK["panel_t"]            # 1.6 (JLCPCB aluminium)
 PANEL_Z = CONTROL_Z + BOARD_T + STANDOFF_H        # panel core bottom (KiCad GLB z = 0 of the panel)
 FACE_Z = PANEL_Z + PANEL_T
 
+# Slider settings, 0-10 on the panel scale (0 = the pin-1 end): a typical SH-101 bass - saw + sub-oscillator, low cutoff
+# with some resonance and envelope, short decay, no modulation.
+PATCH = {
+    "RV10": 3,    # MODULATOR RATE
+    "RV11": 0,    # VCO MOD
+    "RV12": 2,    # VCO PULSE WIDTH
+    "RV13": 0,    # SOURCE MIXER square
+    "RV14": 9,    # SOURCE MIXER saw
+    "RV15": 6,    # SOURCE MIXER SUB OSC
+    "RV16": 0,    # SOURCE MIXER NOISE
+    "RV17": 3,    # VCF FREQ
+    "RV18": 4,    # VCF RES
+    "RV19": 6,    # VCF ENV
+    "RV20": 0,    # VCF MOD
+    "RV21": 5,    # VCF KYBD
+    "RV22": 0,    # ENV A
+    "RV23": 4,    # ENV D
+    "RV24": 3,    # ENV S
+    "RV25": 2,    # ENV R
+}
+SCALE_ENDS = PANEL_JSON["graphics"]["slider_scale_ends"]   # {ref: {"0": [x, y], "10": [x, y]}} KiCad mm, cap centre
+LEVER_ABOVE = 12.0          # GLB z (mm above the board core bottom) a lever part rises above; slider bodies end < 9
+
 
 def kxy(x, y):
     return ((x - X0) * MM, (Y0 - y) * MM)
@@ -89,11 +117,124 @@ def export_glb(pcb, out, extra=()):
     print(f"exported {out.name} ({out.stat().st_size / 1e6:.1f} MB)", flush=True)
 
 
-def import_glb(path, collection, root_name, location):
-    """Import a GLB into `collection` under an Empty at `location` (mesh transforms kept relative to it)."""
+def base(name):
+    return name.rsplit(".", 1)[0] if name[-4:-3] == "." and name[-3:].isdigit() else name
+
+
+def descendants(o):
+    out = []
+    for c in o.children:
+        out += [c] + descendants(c)
+    return out
+
+
+def world_bbox(objs):
+    pts = [o.matrix_world @ Vector(c) for o in objs for c in o.bound_box]
+    return [min(p[i] for p in pts) for i in range(3)], [max(p[i] for p in pts) for i in range(3)]
+
+
+def split_high_parts(obj, z_min_top):
+    """Loose parts of obj's mesh whose world top is above z_min_top -> a new object (same parent and transform);
+    returns it, or obj itself when every part qualifies, or None when none does."""
+    if obj.data.users > 1:
+        obj.data = obj.data.copy()
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.verts.ensure_lookup_table()
+    root = list(range(len(bm.verts)))
+
+    def find(i):
+        while root[i] != i:
+            root[i] = root[root[i]]
+            i = root[i]
+        return i
+    for e in bm.edges:
+        a, b = find(e.verts[0].index), find(e.verts[1].index)
+        if a != b:
+            root[a] = b
+    mw = obj.matrix_world
+    top = {}
+    for v in bm.verts:
+        r = find(v.index)
+        top[r] = max(top.get(r, -1e9), (mw @ v.co).z)
+    high = {r for r, z in top.items() if z > z_min_top}
+    bm.free()
+    if not high:
+        return None
+    if len(high) == len(top):
+        return obj
+    lever = obj.copy()
+    lever.data = obj.data.copy()
+    lever.name = obj.name + " | lever"
+    for c in obj.users_collection:
+        c.objects.link(lever)
+    for o, keep_high in ((lever, True), (obj, False)):
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bm.verts.ensure_lookup_table()
+        drop = [v for v in bm.verts if (find(v.index) in high) != keep_high]
+        bmesh.ops.delete(bm, geom=drop, context="VERTS")
+        bm.to_mesh(o.data)
+        bm.free()
+    return lever
+
+
+def set_patch(ctl_new, pnl_new):
+    """Move each slider's lever (control-board GLB) and its cap (panel GLB) to the PATCH setting; GLB frame (metres,
+    KiCad y negated), right after import.  Returns the lever objects split off (new objects) and the check table."""
+    bpy.context.view_layer.update()
+    created = []
+    by = {base(o.name): o for o in ctl_new}
+    caps = {base(o.name): o for o in pnl_new}
+    rows = []
+    for ref, v in PATCH.items():
+        node, cap = by.get(ref), caps.get(f"CAP_{ref}")
+        if node is None or cap is None:
+            raise SystemExit(f"{ref}: no GLB node {ref!r} / CAP_{ref}")
+        p0, p10 = (Vector(SCALE_ENDS[ref][k]) for k in ("0", "10"))
+        u = (p10 - p0).normalized()
+        mid = (p0 + p10) / 2
+        target = p0 + (p10 - p0) * (v / 10.0)                      # KiCad mm, cap / lever centre at the setting
+        levers = [x for x in (split_high_parts(m, LEVER_ABOVE * MM) for m in descendants(node) if m.type == "MESH")
+                  if x is not None]
+        if not levers:
+            raise SystemExit(f"{ref}: no lever part above {LEVER_ABOVE} mm")
+        created += [lv for lv in levers if lv.name.endswith(" | lever")]
+        bpy.context.view_layer.update()
+        (x0, y0, _), (x1, y1, _) = world_bbox(levers)
+        lever_at = Vector(((x0 + x1) / 2 / MM, -(y0 + y1) / 2 / MM))   # KiCad mm
+        d_lever = target - lever_at
+        d_lever = u * d_lever.dot(u)                                # along the travel only
+        d_cap = target - mid
+        for o, d in [(lv, d_lever) for lv in levers] + [(cap, d_cap)]:
+            o.matrix_world = Matrix.Translation((d.x * MM, -d.y * MM, 0.0)) @ o.matrix_world
+        bpy.context.view_layer.update()
+        (x0, y0, _), (x1, y1, _) = world_bbox(levers)
+        lever_now = Vector(((x0 + x1) / 2 / MM, -(y0 + y1) / 2 / MM))
+        (cx0, cy0, _), (cx1, cy1, _) = world_bbox([m for m in descendants(cap) if m.type == "MESH"])
+        cap_now = Vector(((cx0 + cx1) / 2 / MM, -(cy0 + cy1) / 2 / MM))
+        off = (lever_now - mid).dot(u)
+        rows.append((ref, v, round((lever_now - cap_now).length, 3), round(off, 2), len(levers)))
+        across = abs((lever_now - mid).x * u.y - (lever_now - mid).y * u.x)
+        if (lever_now - cap_now).length > 0.3 or abs(off) > 15.0 + 0.05 or across > 0.3:
+            raise SystemExit(f"{ref}: lever {tuple(lever_now)} not in its cap {tuple(cap_now)} / slot (off {off:.2f})")
+    print("slider  setting  lever-to-cap mm  lever from mid-travel mm  lever parts")
+    for r in rows:
+        print(f"{r[0]:6s}  {r[1]:7d}  {r[2]:15.3f}  {r[3]:+24.2f}  {r[4]}", flush=True)
+    return created, rows
+
+
+def import_raw(path):
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(path))
-    new = [o for o in bpy.data.objects if o not in before]
+    return [o for o in bpy.data.objects if o not in before]
+
+
+def import_glb(path, collection, root_name, location, new=None):
+    """Import a GLB (or take the objects `new` already imported) into `collection` under an Empty at `location` (mesh
+    transforms kept relative to it)."""
+    if new is None:
+        new = import_raw(path)
     root = bpy.data.objects.new(root_name, None)
     root.empty_display_size = 0.015
     root.location = location
@@ -292,8 +433,13 @@ def main():
     hw_col = bpy.data.collections.new(SCENE + " | Standoffs, screws, rails (illustrative)")
     for c in (ctl_col, pnl_col, hw_col):
         scene.collection.children.link(c)
-    _, ctl = import_glb(control_glb, ctl_col, SCENE + " | ControlBoard placement", (-X0 * MM, Y0 * MM, CONTROL_Z * MM))
-    _, pnl = import_glb(panel_glb, pnl_col, SCENE + " | Front panel placement", (-X0 * MM, Y0 * MM, PANEL_Z * MM))
+    ctl_new, pnl_new = import_raw(control_glb), import_raw(panel_glb)
+    created, _ = set_patch(ctl_new, pnl_new)
+    ctl_new += created
+    _, ctl = import_glb(control_glb, ctl_col, SCENE + " | ControlBoard placement", (-X0 * MM, Y0 * MM, CONTROL_Z * MM),
+                        new=ctl_new)
+    _, pnl = import_glb(panel_glb, pnl_col, SCENE + " | Front panel placement", (-X0 * MM, Y0 * MM, PANEL_Z * MM),
+                        new=pnl_new)
     tune_panel_materials(pnl)
     hardware(hw_col)
 

@@ -250,3 +250,19 @@ def test_step_and_renders():
     assert 2 <= len(closeups) <= 3
     for p in [PANEL_DIR / "render_front.png", PANEL_DIR / "render_iso.png", *closeups]:
         assert p.stat().st_size < MAX_COMMIT, p
+
+
+def test_thinnest_silk_stroke_at_least_jlc_minimum():
+    """JLCPCB legend minimum line width 0.15 mm: the thinnest stroke of the outlined Helvetica Bold glyphs at the
+    smallest text size on the panel (scale numerals, 1.1 mm cap height) - measured 0.1775 mm on 2026-11-07."""
+    import check_panel
+    import graphics
+    from shapely.ops import unary_union
+    ol, holes, ops, _ = make_panel.build()
+    lay = make_panel.build_graphics(ol, holes, ops)
+    texts = [it for it in lay.items if it.polys and re.search(r"[A-Za-z0-9]", it.value)]
+    smallest = min(it.cap for it in texts)
+    assert smallest == graphics.SCALE_CAP == 1.1
+    worst = min(check_panel.min_stroke(unary_union(it.polys)) for it in texts if it.cap == smallest)
+    assert worst >= 0.15, worst
+    assert worst == pytest.approx(0.1775, abs=0.005)

@@ -587,6 +587,8 @@ def main(argv=None):
             "items": len(silk),
             "frames": {k: [round(v, 3) for v in f] for k, f in lay.frames.items()},
             "rotary_positions_cw_from_12": {r: [round(a, 2) for a in v] for r, v in lay.detents.items()},
+            "slider_scale_ends": {r: {"0": [round(c, 4) for c in t[0]], "10": [round(c, 4) for c in t[10]]}
+                                  for r, t in lay.ticks.items()},
         },
     }
     out.with_name("panel.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n")

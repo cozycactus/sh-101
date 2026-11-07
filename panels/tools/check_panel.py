@@ -152,6 +152,16 @@ def thin_parts(geom, w):
 
 
 # ----------------------------------------------------------------------------------------------- parsing
+def min_stroke(geom, start=0.10, step=0.0025, stop=0.5):
+    """Thinnest stroke of a filled outline: the smallest disc diameter (from `start`, in `step`s) for which thin_parts
+    finds something, i.e. the widest disc that still passes everywhere (corner slivers excepted).  Scanned upwards
+    because thin_parts' corner allowance grows with the disc and would hide a whole small glyph."""
+    w = start
+    while w < stop and not thin_parts(geom, w):
+        w = round(w + step, 6)
+    return w
+
+
 def _arc_centre(a, m, b):
     ax, ay = a
     bx, by = m
