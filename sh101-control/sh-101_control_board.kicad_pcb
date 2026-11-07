@@ -12521,11 +12521,11 @@
 	(footprint "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 		(layer "F.Cu")
 		(uuid "3ef2a348-00b9-44ce-8797-23dcf3f85cc7")
-		(at 218.6 194.9 -90)
+		(at 218.6 196.9 90)
 		(descr "CP, Radial series, Radial, pin pitch=2.00mm, diameter=5mm, height=7mm, Electrolytic Capacitor")
 		(tags "CP Radial series Radial pin pitch 2.00mm diameter 5mm height 7mm Electrolytic Capacitor")
 		(property "Reference" "C63"
-			(at 1 -3.75 270)
+			(at 1 -3.75 90)
 			(layer "F.SilkS")
 			(uuid "4a02aca6-d181-4d3b-bf47-596effb7a228")
 			(effects
@@ -12536,7 +12536,7 @@
 			)
 		)
 		(property "Value" "2.2u 50V"
-			(at 1 3.75 270)
+			(at 1 3.75 90)
 			(layer "F.Fab")
 			(uuid "01b1c46e-241e-4e17-b742-a4a0dd6c2b3f")
 			(effects
@@ -12547,7 +12547,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0d608f87-f01e-4003-8a0c-3b76168fcb1f")
@@ -12558,7 +12558,7 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "20dbe589-0caa-43c6-a01f-bd668eedd1ed")
@@ -12569,7 +12569,7 @@
 			)
 		)
 		(property "KiLib_Generator" "capacitor/THT/other"
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "b413848d-7f33-4a3e-afc3-3cd9a8ed0b7d")
@@ -13829,7 +13829,7 @@
 			(uuid "7333e407-4a72-42b5-8079-241fa4bdf30d")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 1 0 270)
+			(at 1 0 90)
 			(layer "F.Fab")
 			(uuid "c3426b51-7b30-4aa7-9862-c2cf36915fcd")
 			(effects
@@ -13840,7 +13840,7 @@
 			)
 		)
 		(pad "1" thru_hole roundrect
-			(at 0 0 270)
+			(at 0 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
@@ -13850,7 +13850,7 @@
 			(uuid "1b7912c3-6c62-4061-9ca5-f1186960ceee")
 		)
 		(pad "2" thru_hole circle
-			(at 2 0 270)
+			(at 2 0 90)
 			(size 1.6 1.6)
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
