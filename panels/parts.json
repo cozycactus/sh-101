@@ -36,7 +36,11 @@
     "led_w": 6.6,
     "led_top": 22.0,
     "notes": "lever_top = 7.0 + 15 = 22.0 above PCB seating plane, tolerance +-0.5+-0.5. Bourns STEP PTL30-15O0-105A2.STEP shows 23.0 (+1.0 vs datasheet): re-check on a sample. Built-in LED (6.6 mm lamp window, top about the same height as the lever, read off the drawing) is not used per BOM; it still needs clearance in the panel or must be covered. body_top (Task 2) = 7.0: housing below the mounting surface (p.1).",
-    "body_top": 7.0
+    "body_top": 7.0,
+    "lever_tip_w": 5.5,
+    "lever_taper_len": 3.0,
+    "lever_tol": 0.1,
+    "lever_head": "Panel Task 7 (2026-11-07), datasheet p.2 read at 1200 dpi and the Bourns STEP lever solid sliced: the lever is 5.5 wide (along the travel) at the tip, tapering to 6.0 +-0.1 at 3.0 below the tip, a notch 1.0 +-0.1 tall and 0.5 deep each side (5.0 wide) from 5.5 to 6.5 below the tip, 6.0 down to a base flare (7.0 at the body), 2.05 +-0.1 thick. The LED is inside the lever head and moves with it: the datasheet's 'LED' arrow points into a pocket in the top of the lever; in the Bourns STEP the orange light guide (2.76 along the travel x 1.5 across) sits 0.4-4.0 below the tip, inside the 2.05 head - so a cap bore takes the whole 6.0 x 2.05 head and must not press on the head walls at |y| <= 1.38 from the lever centre (the pocket)."
   },
   "PTV09A-4020F-B104": {
     "kind": "pot_rotary",

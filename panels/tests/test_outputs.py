@@ -97,8 +97,9 @@ def test_knob_models_at_height(generated, ctl):
 
 
 def test_knob_models_right_part_and_orientation(generated, ctl):
-    """1300-F on the PTA sliders, 1300-A on the PTL30, OEJL-50-4-6 on S2/S3, OEJL-50-4-7 on RV9; the cap length (model
-    +y) along the travel; knob lines (model +y) on S2/S3 position 1, RV9 at 12 o'clock."""
+    """Printed caps SH101-CAP-PTA on the PTA sliders and SH101-CAP-PTL30 on the PTL30 (Task 7), OEJL-50-4-6 on S2/S3,
+    OEJL-50-4-7 on RV9; the cap length (model +y) along the travel, so both caps' lines run across it; knob lines
+    (model +y) on S2/S3 position 1, RV9 at 12 o'clock."""
     detents = json.loads((PANEL_DIR / "panel.json").read_text())["graphics"]["rotary_positions_cw_from_12"]
     assert len(generated["fps"]) == 19
     for f in generated["fps"].values():
@@ -120,8 +121,12 @@ def test_knob_models_right_part_and_orientation(generated, ctl):
             cw = math.degrees(math.atan2(y_dir[0], -y_dir[1])) % 360.0
             target = detents[ref][0] if c.kind == "rotary" else 0.0
             assert abs((cw - target + 180) % 360 - 180) < 1e-6, (ref, cw, target)
-    assert {KNOBS[_key(ctl[r])]["mpn"] for r in ("RV10", "RV21", "RV24")} == {"1300-F"}
-    assert {KNOBS[_key(ctl[r])]["mpn"] for r in ("RV22", "RV23", "RV25")} == {"1300-A"}
+    assert {KNOBS[_key(ctl[r])]["mpn"] for r in ("RV10", "RV21", "RV24")} == {"SH101-CAP-PTA"}
+    assert {KNOBS[_key(ctl[r])]["mpn"] for r in ("RV22", "RV23", "RV25")} == {"SH101-CAP-PTL30"}
+    for f in generated["fps"].values():                    # F.Fab line across the travel (footprint x) on every cap
+        if f.ref.startswith("CAP_"):
+            lines = [g for k, g in f.graphics("F.Fab") if k == "fp_line"]
+            assert len(lines) == 1 and abs(lines[0]["start"][1]) < 1e-9 and abs(lines[0]["end"][1]) < 1e-9, f.ref
     assert {KNOBS[_key(ctl[r])]["mpn"] for r in ("S2", "S3")} == {"OEJL-50-4-6"}
     assert KNOBS[_key(ctl["RV9"])]["mpn"] == "OEJL-50-4-7"
 
@@ -241,7 +246,7 @@ def test_step_and_renders():
     step = PANEL_DIR / "sh101-panel-3u.step"
     assert step.is_file() and 0 < step.stat().st_size < MAX_COMMIT
     text = step.read_text(errors="replace")
-    for name in ("Davies_1300-F", "Davies_1300-A", "Kilo_OEJL-50-4-6", "Kilo_OEJL-50-4-7"):
+    for name in ("SH101_cap_PTA", "SH101_cap_PTL30", "Kilo_OEJL-50-4-6", "Kilo_OEJL-50-4-7"):
         assert name in text, name
     for name in ("render_front.png", "render_iso.png"):
         w, h = _png_size(PANEL_DIR / name)

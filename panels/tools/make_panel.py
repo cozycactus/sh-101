@@ -381,6 +381,12 @@ def knob_places(cs, stack, knobs, detents):
     return out
 
 
+def cap_line(key, e):
+    """Direction of a slider cap's white line relative to the travel: knobs.json 'line' ('across' / 'along'); entries
+    without it are the Task 3 Davies caps (1300-F across on 'slider_cap', 1300-A along on 'slider_cap_ptl')."""
+    return e.get("line", "across" if key == "slider_cap" else "along")
+
+
 def _fab_items(t, key, knobs, uid=None):
     """F.Fab outline of the part (+ its white line) in footprint coordinates, child indent t."""
     e = knobs[key]
@@ -400,9 +406,9 @@ def _fab_items(t, key, knobs, uid=None):
         w, l = e["body_w"], e["body_l"]
         out = (f"{t}(fp_rect\n{t}\t(start {_n(-w / 2)} {_n(-l / 2)})\n{t}\t(end {_n(w / 2)} {_n(l / 2)})\n" + stroke()
                + f"{t}\t(fill no)\n" + tail("body"))
-        if key == "slider_cap":                 # 1300-F: white line across the top at mid-length (across the travel)
+        if cap_line(key, e) == "across":        # printed caps, Davies 1300-F: line across the travel at mid-length
             out += line("line", (-w / 2, 0), (w / 2, 0))
-        else:                                   # 1300-A: white line along the top (along the travel)
+        else:                                   # Davies 1300-A (fallback): line along the travel
             out += line("line", (0, -l / 2), (0, l / 2))
         return out
     r = e["d"] / 2
@@ -422,8 +428,9 @@ def _knob_descr(key, knobs):
     where = ("at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap)"
              if role == "slider cap" else "at the shaft centre; z offset = the knob seat (stack.json knob_seat)")
     return (f"{e['maker']} {e['mpn']} {role} on the 3U front panel, 3D model only (board-only: no pads, no copper, "
-            f"no silkscreen; excluded from the BOM and the position files). Model {e['step']} built from the "
-            f"manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's "
+            f"no silkscreen; excluded from the BOM and the position files). Model {e['step']} built "
+            f"{'by ' + e['model_by'] if e.get('model_by') else 'from the manufacturer drawing by panels/tools/knob_models.py'}"
+            f"; origin on the slot / bore axis at the part's "
             f"lowest point. panels/tools/make_panel.py places it {where}, the height above the panel face; above the "
             f"control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 

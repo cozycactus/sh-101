@@ -27,6 +27,13 @@ BLACK, WHITE = (0.06, 0.06, 0.06), (0.95, 0.95, 0.95)
 KNOBS = json.loads((ROOT / "panels" / "knobs.json").read_text())
 
 
+def entry(key):
+    """knobs.json entry of a model built here: the Davies caps are the printed caps' 'fallback' since panel Task 7
+    (the printed caps themselves: panels/tools/printed_caps.py)."""
+    e = KNOBS[key]
+    return e.get("fallback", e)
+
+
 # --------------------------------------------------------------------------------------------- builders
 def _c(cq, wp):
     """OCC shape of a workplane result, always as a compound (keeps the XCAF colour on read-back)."""
@@ -202,16 +209,16 @@ def main():
               "models": {}}
     for name, (key, build) in MODELS.items():
         path = OUT / f"{name}.step"
-        cqlib.write_step(build(cq), path, product=KNOBS[key]["mpn"])
+        cqlib.write_step(build(cq), path, product=entry(key)["mpn"])
         m = measure(name, path, cqlib)
         exp = EXPECT[name]
         table = [(k, exp.get(k), m[k]) for k in exp]
         worst = max(abs(v - e) for _, e, v in table if e is not None)
-        report["models"][name] = {"knobs_json_key": key, "mpn": KNOBS[key]["mpn"], "step": str(path.relative_to(ROOT)),
+        report["models"][name] = {"knobs_json_key": key, "mpn": entry(key)["mpn"], "step": str(path.relative_to(ROOT)),
                                   "bytes": path.stat().st_size, "measured": m,
                                   "table": [{"feature": k, "drawing": e, "step": v,
                                              "diff": None if e is None else round(v - e, 3)} for k, e, v in table],
-                                  "max_abs_diff": round(worst, 3), "drawing": KNOBS[key]["drawing"]}
+                                  "max_abs_diff": round(worst, 3), "drawing": entry(key)["drawing"]}
         dpng = drawings / {"Davies_1300-F": "d1300-F.png", "Davies_1300-A": "d1300-A.png"}.get(name, "kilo-oej.png")
         render(name, path, dpng, img_dir / f"{name}.png", table, render_mod)
         print(f"{name}: {path.stat().st_size} B, max |diff| {worst:.3f}  {m}")

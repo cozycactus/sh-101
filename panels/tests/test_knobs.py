@@ -55,17 +55,29 @@ def cap_sweep(c, cap):
     return cap_rect(c, cap, -t).union(cap_rect(c, cap, t)).convex_hull
 
 
+def _bought(key, e):
+    assert ENTRY_FIELDS <= set(e), (key, ENTRY_FIELDS - set(e))
+    assert e["distributor"] in ("Mouser", "DigiKey", "LCSC")
+    assert isinstance(e["stock"], int) and e["stock"] > 0, key
+    assert e["date"] == "2026-11-07"
+    assert e["fits"]
+    assert (ROOT / e["step"]).is_file(), e["step"]
+    assert str(e["step"]).startswith("lib/3dmodels/sh101_made/knobs/")
+
+
 def test_knobs_json_entries(knobs):
+    """Knobs from Mouser / DigiKey / LCSC; the slider caps are printed at JLC3DP (spec Amendment 2, the one exception
+    in CLAUDE.md), with the Davies caps kept as their recorded fallback."""
     assert set(knobs) >= {"slider_cap", "slider_cap_ptl", "knob_rotary", "knob_tune"}
-    for key in ("slider_cap", "slider_cap_ptl", "knob_rotary", "knob_tune"):
+    for key in ("knob_rotary", "knob_tune"):
+        _bought(key, knobs[key])
+    for key in ("slider_cap", "slider_cap_ptl"):
         e = knobs[key]
         assert ENTRY_FIELDS <= set(e), (key, ENTRY_FIELDS - set(e))
-        assert e["distributor"] in ("Mouser", "DigiKey", "LCSC")
-        assert isinstance(e["stock"], int) and e["stock"] > 0, key
-        assert e["date"] == "2026-11-07"
-        assert e["fits"]
-        assert (ROOT / e["step"]).is_file(), e["step"]
-        assert str(e["step"]).startswith("lib/3dmodels/sh101_made/knobs/")
+        assert e["maker"].startswith("printed") and e["distributor"] == "JLC3DP" and e["stock"] == "made to order"
+        assert e["date"] == "2026-11-07" and e["fits"]
+        assert (ROOT / e["step"]).is_file() and str(e["step"]).startswith("lib/3dmodels/sh101_made/knobs/")
+        _bought(key + ".fallback", e["fallback"])
 
 
 def test_caps_do_not_collide(ctl, knobs):
@@ -112,18 +124,20 @@ def test_knobs_clear_neighbours(ctl, knobs):
 
 
 def test_caps_fit_their_levers(ctl, knobs):
-    """Seat depth from the cap drawing and the lever datasheet; the cap hides its panel slot over the whole travel."""
+    """Printed caps (Task 7): the lever tip bottoms in the bore (seat = bore depth), the bore clears the lever across
+    and along the travel by the print tolerance (crush ribs grip; test_printed_caps.py has the details); the Davies
+    fallback keeps its drawing-based seat; every cap hides its panel slot over the whole travel."""
     by_mpn = {c.mpn: c for c in ctl if c.kind == "slider"}
+    for key, mpn in (("slider_cap", "PTA3043-2015DPB104"), ("slider_cap_ptl", "PTL30-15O0-105A2")):
+        e, cap = by_mpn[mpn].parts, knobs[key]
+        assert cap["insert_depth"] == cap["slot_depth"]
+        assert cap["slot_w"] >= e["lever_t"] + 2 * 0.3 and cap["slot_len"] >= e["lever_w"] - 0.2 + 2 * 0.3
     pta = by_mpn["PTA3043-2015DPB104"].parts
-    cap = knobs["slider_cap"]
-    assert pta["lever_tip_w"] <= cap["slot_len"] <= pta["lever_w"] + 0.2 and cap["slot_w"] >= pta["lever_t"]
-    # tapered DP blade: the cap stops where the blade is as wide as the slot, or at the slot bottom
-    wedge = (cap["slot_len"] - pta["lever_tip_w"]) / (pta["lever_w"] - pta["lever_tip_w"]) * pta["lever_taper_len"]
-    assert math.isclose(cap["insert_depth"], min(cap["slot_depth"], wedge), abs_tol=0.05)
-    ptl = by_mpn["PTL30-15O0-105A2"].parts
-    capp = knobs["slider_cap_ptl"]
-    assert capp["slot_len"] >= ptl["lever_w"] - 0.1 and capp["slot_w"] >= ptl["lever_t"]
-    assert capp["insert_depth"] == capp["slot_depth"]
+    fb = knobs["slider_cap"]["fallback"]
+    assert pta["lever_tip_w"] <= fb["slot_len"] <= pta["lever_w"] + 0.2 and fb["slot_w"] >= pta["lever_t"]
+    # tapered DP blade: the Davies 1300-F stops where the blade is as wide as the slot, or at the slot bottom
+    wedge = (fb["slot_len"] - pta["lever_tip_w"]) / (pta["lever_w"] - pta["lever_tip_w"]) * pta["lever_taper_len"]
+    assert math.isclose(fb["insert_depth"], min(fb["slot_depth"], wedge), abs_tol=0.05)
     for c in ctl:
         if c.kind != "slider":
             continue
@@ -154,7 +168,7 @@ def test_stack_at_face_11_6(ctl, knobs):
 def test_stack_json_written(ctl, knobs):
     sj = json.loads((ROOT / "panels" / "stack.json").read_text())
     assert sj["ok"] is True and sj["face"] == pytest.approx(11.6) and sj["standoff"]["h"] == 10.0
-    assert sj["panel_t"] == 1.6 and all(g == pytest.approx(1.4) for g in sj["cap_gap"].values())
+    assert sj["panel_t"] == 1.6 and all(g == pytest.approx(1.0) for g in sj["cap_gap"].values())   # P10
     assert sj["standoff"]["mpn"] == "970100321"
     assert sj["cap"]["slider_cap"]["mpn"] == knobs["slider_cap"]["mpn"]
     assert sj["controls"][0].get("board_mpn") is not None or sj["controls"][0]["ref"].startswith("D")
@@ -238,7 +252,8 @@ def test_models_match_their_drawings(knobs):
     """panels/knob_models.json (panels/tools/knob_models.py): every cap/knob STEP, read back from disk, matches the
     dimensions of its drawing within 0.05 mm, and the files stay small."""
     mj = json.loads((ROOT / "panels" / "knob_models.json").read_text())
-    steps = {e["step"] for e in (knobs[k] for k in ("slider_cap", "slider_cap_ptl", "knob_rotary", "knob_tune"))}
+    steps = {e["step"] for e in (knobs["slider_cap"]["fallback"], knobs["slider_cap_ptl"]["fallback"],
+                                 knobs["knob_rotary"], knobs["knob_tune"])}     # the printed caps: test_printed_caps.py
     assert {m["step"] for m in mj["models"].values()} == steps
     for name, m in mj["models"].items():
         assert m["max_abs_diff"] <= 0.05, name

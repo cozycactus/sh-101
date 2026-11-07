@@ -1506,11 +1506,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-F"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTA"
 		(layer "F.Cu")
 		(uuid "736eb325-4954-50e1-a57d-5ce304eca1f1")
 		(at 95.845 185.08)
-		(descr "Davies Molding 1300-F slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-F.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV10"
 			(at 0 0 0)
@@ -1524,7 +1524,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-F"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1536,7 +1536,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1548,7 +1548,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-F slider cap on RV10"
+		(property "Description" "SH101-CAP-PTA slider cap on RV10"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1584,9 +1584,9 @@
 			(uuid "3e62ba22-ebc8-51e4-aede-568f833fa9a3")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -1596,11 +1596,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-F"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTA"
 		(layer "F.Cu")
 		(uuid "6587b8cc-15dc-5894-9e20-81265db6217d")
 		(at 154.292 185.386)
-		(descr "Davies Molding 1300-F slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-F.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV11"
 			(at 0 0 0)
@@ -1614,7 +1614,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-F"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1626,7 +1626,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1638,7 +1638,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-F slider cap on RV11"
+		(property "Description" "SH101-CAP-PTA slider cap on RV11"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1674,9 +1674,9 @@
 			(uuid "4d337219-d86e-5a3a-a648-f20e74950f28")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -1686,11 +1686,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-F"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTA"
 		(layer "F.Cu")
 		(uuid "b6bfbb3e-a7db-518c-adbe-db8da95a55be")
 		(at 209.784 185.431)
-		(descr "Davies Molding 1300-F slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-F.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV12"
 			(at 0 0 0)
@@ -1704,7 +1704,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-F"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1716,7 +1716,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1728,7 +1728,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-F slider cap on RV12"
+		(property "Description" "SH101-CAP-PTA slider cap on RV12"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1764,9 +1764,9 @@
 			(uuid "903ef02a-2cbc-5434-81e9-7138fda6a112")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -1776,11 +1776,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-F"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTA"
 		(layer "F.Cu")
 		(uuid "a70b6457-2f48-5944-b137-54cda78c2fa5")
 		(at 256.185 185.308)
-		(descr "Davies Molding 1300-F slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-F.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV13"
 			(at 0 0 0)
@@ -1794,7 +1794,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-F"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1806,7 +1806,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1818,7 +1818,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-F slider cap on RV13"
+		(property "Description" "SH101-CAP-PTA slider cap on RV13"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1854,9 +1854,9 @@
 			(uuid "02533729-b548-5584-96cb-fb09ceda96f9")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -1866,11 +1866,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-F"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTA"
 		(layer "F.Cu")
 		(uuid "8601e77a-cbe4-59cc-8066-2dc8bb3e906e")
 		(at 271.298 185.42)
-		(descr "Davies Molding 1300-F slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-F.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV14"
 			(at 0 0 0)
@@ -1884,7 +1884,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-F"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1896,7 +1896,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1908,7 +1908,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-F slider cap on RV14"
+		(property "Description" "SH101-CAP-PTA slider cap on RV14"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1944,9 +1944,9 @@
 			(uuid "a8071e08-8e63-5e2f-ba05-2dd6a0d97b3f")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -1956,11 +1956,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-F"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTA"
 		(layer "F.Cu")
 		(uuid "51989866-494f-56ae-82a1-a4df67162c1a")
 		(at 286.243 185.308)
-		(descr "Davies Molding 1300-F slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-F.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV15"
 			(at 0 0 0)
@@ -1974,7 +1974,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-F"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1986,7 +1986,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1998,7 +1998,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-F slider cap on RV15"
+		(property "Description" "SH101-CAP-PTA slider cap on RV15"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2034,9 +2034,9 @@
 			(uuid "26a0ba7b-b778-5e3c-886c-9f038ed187a2")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -2046,11 +2046,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-F"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTA"
 		(layer "F.Cu")
 		(uuid "479f344e-166d-592e-a643-f7f2e04f14d7")
 		(at 330.665 185.567)
-		(descr "Davies Molding 1300-F slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-F.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV16"
 			(at 0 0 0)
@@ -2064,7 +2064,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-F"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2076,7 +2076,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2088,7 +2088,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-F slider cap on RV16"
+		(property "Description" "SH101-CAP-PTA slider cap on RV16"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2124,9 +2124,9 @@
 			(uuid "1ce37b45-edfd-5155-8a35-61973dc5dde6")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -2136,11 +2136,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-F"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTA"
 		(layer "F.Cu")
 		(uuid "82399285-f9ef-5ddf-bc4f-0be05161ea16")
 		(at 356.106 185.658)
-		(descr "Davies Molding 1300-F slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-F.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV17"
 			(at 0 0 0)
@@ -2154,7 +2154,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-F"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2166,7 +2166,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2178,7 +2178,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-F slider cap on RV17"
+		(property "Description" "SH101-CAP-PTA slider cap on RV17"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2214,9 +2214,9 @@
 			(uuid "17cdf2f4-f19d-5f3a-adf6-886642fc8d32")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -2226,11 +2226,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-F"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTA"
 		(layer "F.Cu")
 		(uuid "9c3f2f2c-1b22-5559-a3c8-ebaeb64bc5c5")
 		(at 371.196 185.624)
-		(descr "Davies Molding 1300-F slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-F.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV18"
 			(at 0 0 0)
@@ -2244,7 +2244,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-F"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2256,7 +2256,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2268,7 +2268,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-F slider cap on RV18"
+		(property "Description" "SH101-CAP-PTA slider cap on RV18"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2304,9 +2304,9 @@
 			(uuid "1d08ca0e-09b7-59a3-bd6b-745e0233c82c")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -2316,11 +2316,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-F"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTA"
 		(layer "F.Cu")
 		(uuid "9dce4886-1be2-523a-974e-ee33c04a1ded")
 		(at 392.641 185.516)
-		(descr "Davies Molding 1300-F slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-F.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV19"
 			(at 0 0 0)
@@ -2334,7 +2334,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-F"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2346,7 +2346,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2358,7 +2358,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-F slider cap on RV19"
+		(property "Description" "SH101-CAP-PTA slider cap on RV19"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2394,9 +2394,9 @@
 			(uuid "56e27915-d2c2-528c-81a9-3385a4ce1965")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -2406,11 +2406,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-F"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTA"
 		(layer "F.Cu")
 		(uuid "87348db3-80a2-5002-b67b-02735f0efb74")
 		(at 407.687 185.594)
-		(descr "Davies Molding 1300-F slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-F.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV20"
 			(at 0 0 0)
@@ -2424,7 +2424,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-F"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2436,7 +2436,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2448,7 +2448,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-F slider cap on RV20"
+		(property "Description" "SH101-CAP-PTA slider cap on RV20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2484,9 +2484,9 @@
 			(uuid "99b34cf7-4ad4-5435-a2d5-863d1eb0906a")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -2496,11 +2496,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-F"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTA"
 		(layer "F.Cu")
 		(uuid "085a1ca4-757e-58e9-bd1a-f870f964fa9d")
 		(at 422.694 185.597)
-		(descr "Davies Molding 1300-F slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-F.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV21"
 			(at 0 0 0)
@@ -2514,7 +2514,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-F"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2526,7 +2526,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2538,7 +2538,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-F slider cap on RV21"
+		(property "Description" "SH101-CAP-PTA slider cap on RV21"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2574,9 +2574,9 @@
 			(uuid "53dfbc19-13e5-58ab-ae28-5b7d9e89b206")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -2586,11 +2586,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-A"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTL30"
 		(layer "F.Cu")
 		(uuid "ed1d4d93-ae91-5db7-8059-f45150441b0e")
 		(at 497.122 185.732)
-		(descr "Davies Molding 1300-A slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-A.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTL30 slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTL30.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV22"
 			(at 0 0 0)
@@ -2604,7 +2604,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-A"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTL30"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2616,7 +2616,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-A/7908412"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2628,7 +2628,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-A slider cap on RV22"
+		(property "Description" "SH101-CAP-PTL30 slider cap on RV22"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2643,8 +2643,8 @@
 		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
-			(start -5.5 -7)
-			(end 5.5 7)
+			(start -5 -8)
+			(end 5 8)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -2654,8 +2654,8 @@
 			(uuid "9a2f0e65-df0f-54eb-bddf-9932020d9220")
 		)
 		(fp_line
-			(start 0 -7)
-			(end 0 7)
+			(start -5 0)
+			(end 5 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -2664,9 +2664,9 @@
 			(uuid "1d0033d6-0ee9-5786-8857-0d909e6072f1")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-A.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTL30.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -2676,11 +2676,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-A"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTL30"
 		(layer "F.Cu")
 		(uuid "bae37451-28a8-50bc-aae9-31eacc71ec24")
 		(at 512.183999 185.631)
-		(descr "Davies Molding 1300-A slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-A.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTL30 slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTL30.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV23"
 			(at 0 0 0)
@@ -2694,7 +2694,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-A"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTL30"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2706,7 +2706,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-A/7908412"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2718,7 +2718,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-A slider cap on RV23"
+		(property "Description" "SH101-CAP-PTL30 slider cap on RV23"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2733,8 +2733,8 @@
 		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
-			(start -5.5 -7)
-			(end 5.5 7)
+			(start -5 -8)
+			(end 5 8)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -2744,8 +2744,8 @@
 			(uuid "20188b58-8650-5ca4-9656-4dc04732f78d")
 		)
 		(fp_line
-			(start 0 -7)
-			(end 0 7)
+			(start -5 0)
+			(end 5 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -2754,9 +2754,9 @@
 			(uuid "1b25521f-3c62-5f3e-a17f-0a609d3fb588")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-A.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTL30.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -2766,11 +2766,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-F"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTA"
 		(layer "F.Cu")
 		(uuid "b9d32338-ed94-54c9-921d-93692558f669")
 		(at 527.298616 186.70199)
-		(descr "Davies Molding 1300-F slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-F.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV24"
 			(at 0 0 0)
@@ -2784,7 +2784,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-F"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTA"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2796,7 +2796,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2808,7 +2808,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-F slider cap on RV24"
+		(property "Description" "SH101-CAP-PTA slider cap on RV24"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2844,9 +2844,9 @@
 			(uuid "9536a792-b270-5c1a-98a2-90b6a02a9dcc")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-F.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTA.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -2856,11 +2856,11 @@
 			)
 		)
 	)
-	(footprint "sh-101:Panel_Knob_Davies_1300-A"
+	(footprint "sh-101:Panel_Knob_SH101_cap_PTL30"
 		(layer "F.Cu")
 		(uuid "d15c4227-1d30-51f8-8f45-c929d338f865")
 		(at 542.214 185.54)
-		(descr "Davies Molding 1300-A slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-A.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+		(descr "printed (JLC3DP MJF PA11 black) SH101-CAP-PTL30 slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/SH101_cap_PTL30.step built by panels/tools/printed_caps.py (own design); origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
 		(tags "panel knob cap 3D board-only")
 		(property "Reference" "CAP_RV25"
 			(at 0 0 0)
@@ -2874,7 +2874,7 @@
 				)
 			)
 		)
-		(property "Value" "Davies Molding 1300-A"
+		(property "Value" "printed (JLC3DP MJF PA11 black) SH101-CAP-PTL30"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2886,7 +2886,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-A/7908412"
+		(property "Datasheet" "https://jlc3dp.com/help/article/pa11-hp-nylon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2898,7 +2898,7 @@
 				)
 			)
 		)
-		(property "Description" "1300-A slider cap on RV25"
+		(property "Description" "SH101-CAP-PTL30 slider cap on RV25"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2913,8 +2913,8 @@
 		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
-			(start -5.5 -7)
-			(end 5.5 7)
+			(start -5 -8)
+			(end 5 8)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -2924,8 +2924,8 @@
 			(uuid "51b0e34f-3c87-5280-afd3-eb42982fa57f")
 		)
 		(fp_line
-			(start 0 -7)
-			(end 0 7)
+			(start -5 0)
+			(end 5 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -2934,9 +2934,9 @@
 			(uuid "7f1d40e0-e1d5-5f54-82c7-8f2e0e0f7806")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-A.step"
+		(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/SH101_cap_PTL30.step"
 			(offset
-				(xyz 0 0 1.4)
+				(xyz 0 0 1)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -7633,8 +7633,8 @@
 		(uuid "b17cc9ff-86d3-5c08-8f28-f66587ed3add")
 	)
 	(gr_line
-		(start 491.172 200.732)
-		(end 489.572 200.732)
+		(start 491.672 200.732)
+		(end 490.072 200.732)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7643,8 +7643,8 @@
 		(uuid "1df2ee6a-f16f-5a48-b839-83214155e91b")
 	)
 	(gr_line
-		(start 491.172 197.732)
-		(end 490.172 197.732)
+		(start 491.672 197.732)
+		(end 490.672 197.732)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7653,8 +7653,8 @@
 		(uuid "986dea7e-9e49-5e56-88e1-c62b7fa13a0a")
 	)
 	(gr_line
-		(start 491.172 194.732)
-		(end 490.172 194.732)
+		(start 491.672 194.732)
+		(end 490.672 194.732)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7663,8 +7663,8 @@
 		(uuid "25a1335f-d125-5da2-8254-10a70d266b64")
 	)
 	(gr_line
-		(start 491.172 191.732)
-		(end 490.172 191.732)
+		(start 491.672 191.732)
+		(end 490.672 191.732)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7673,8 +7673,8 @@
 		(uuid "1fe1f532-6e81-5423-b6c6-ca561a70b8a6")
 	)
 	(gr_line
-		(start 491.172 188.732)
-		(end 490.172 188.732)
+		(start 491.672 188.732)
+		(end 490.672 188.732)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7683,8 +7683,8 @@
 		(uuid "4d96fd2a-ad5c-56c8-a4a3-f3cba9ff95b6")
 	)
 	(gr_line
-		(start 491.172 185.732)
-		(end 489.572 185.732)
+		(start 491.672 185.732)
+		(end 490.072 185.732)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7693,8 +7693,8 @@
 		(uuid "778143b5-52be-5eef-81f4-7d10dd1be63e")
 	)
 	(gr_line
-		(start 491.172 182.732)
-		(end 490.172 182.732)
+		(start 491.672 182.732)
+		(end 490.672 182.732)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7703,8 +7703,8 @@
 		(uuid "a5f10372-1ee7-5bd4-9a37-05e5d7fa1e6c")
 	)
 	(gr_line
-		(start 491.172 179.732)
-		(end 490.172 179.732)
+		(start 491.672 179.732)
+		(end 490.672 179.732)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7713,8 +7713,8 @@
 		(uuid "2f5ee9ac-39f6-561a-a6bd-2f5e0614d202")
 	)
 	(gr_line
-		(start 491.172 176.732)
-		(end 490.172 176.732)
+		(start 491.672 176.732)
+		(end 490.672 176.732)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7723,8 +7723,8 @@
 		(uuid "2d16c6e9-1305-5ae9-9caa-740096cb02b9")
 	)
 	(gr_line
-		(start 491.172 173.732)
-		(end 490.172 173.732)
+		(start 491.672 173.732)
+		(end 490.672 173.732)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7733,8 +7733,8 @@
 		(uuid "0bd8aa78-19ed-5213-9d39-76b611723272")
 	)
 	(gr_line
-		(start 491.172 170.732)
-		(end 489.572 170.732)
+		(start 491.672 170.732)
+		(end 490.072 170.732)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7744,16 +7744,16 @@
 	)
 	(gr_poly
 		(pts
-			(xy 488.7532 201.2998) (xy 488.673 201.2727) (xy 488.6083 201.2274) (xy 488.5589 201.1641) (xy 488.5225 201.084) (xy 488.4965 200.9885)
-			(xy 488.4809 200.8777) (xy 488.4757 200.7514) (xy 488.4809 200.6251) (xy 488.4965 200.5141) (xy 488.5225 200.4184) (xy 488.5589 200.338)
-			(xy 488.6083 200.2743) (xy 488.673 200.2288) (xy 488.7532 200.2015) (xy 488.8489 200.1924) (xy 488.9445 200.2015) (xy 489.0248 200.2288)
-			(xy 489.0897 200.2743) (xy 489.1392 200.338) (xy 489.1754 200.4184) (xy 489.2013 200.5141) (xy 489.2168 200.6251) (xy 489.222 200.7514)
-			(xy 489.2168 200.8777) (xy 489.2012 200.9885) (xy 489.1752 201.084) (xy 489.1388 201.1641) (xy 489.0895 201.2274) (xy 489.0247 201.2727)
-			(xy 488.9445 201.2998) (xy 488.8489 201.3089) (xy 488.8489 201.1357) (xy 488.9048 201.1247) (xy 488.9464 201.0916) (xy 488.9735 201.0365)
-			(xy 488.9897 200.961) (xy 488.9994 200.866) (xy 489.0026 200.7514) (xy 488.9993 200.6323) (xy 488.9895 200.5358) (xy 488.9731 200.4619)
-			(xy 488.9462 200.4096) (xy 488.9048 200.3783) (xy 488.8489 200.3678) (xy 488.7928 200.3783) (xy 488.751 200.4096) (xy 488.7235 200.4619)
-			(xy 488.7065 200.5358) (xy 488.6963 200.6323) (xy 488.6929 200.7514) (xy 488.6963 200.866) (xy 488.7065 200.9612) (xy 488.7235 201.0369)
-			(xy 488.751 201.0918) (xy 488.7928 201.1247) (xy 488.8489 201.1357) (xy 488.8489 201.3089)
+			(xy 489.2532 201.2998) (xy 489.173 201.2727) (xy 489.1083 201.2274) (xy 489.0589 201.1641) (xy 489.0225 201.084) (xy 488.9965 200.9885)
+			(xy 488.9809 200.8777) (xy 488.9757 200.7514) (xy 488.9809 200.6251) (xy 488.9965 200.5141) (xy 489.0225 200.4184) (xy 489.0589 200.338)
+			(xy 489.1083 200.2743) (xy 489.173 200.2288) (xy 489.2532 200.2015) (xy 489.3489 200.1924) (xy 489.4445 200.2015) (xy 489.5248 200.2288)
+			(xy 489.5897 200.2743) (xy 489.6392 200.338) (xy 489.6754 200.4184) (xy 489.7013 200.5141) (xy 489.7168 200.6251) (xy 489.722 200.7514)
+			(xy 489.7168 200.8777) (xy 489.7012 200.9885) (xy 489.6752 201.084) (xy 489.6388 201.1641) (xy 489.5895 201.2274) (xy 489.5247 201.2727)
+			(xy 489.4445 201.2998) (xy 489.3489 201.3089) (xy 489.3489 201.1357) (xy 489.4048 201.1247) (xy 489.4464 201.0916) (xy 489.4735 201.0365)
+			(xy 489.4897 200.961) (xy 489.4994 200.866) (xy 489.5026 200.7514) (xy 489.4993 200.6323) (xy 489.4895 200.5358) (xy 489.4731 200.4619)
+			(xy 489.4462 200.4096) (xy 489.4048 200.3783) (xy 489.3489 200.3678) (xy 489.2928 200.3783) (xy 489.251 200.4096) (xy 489.2235 200.4619)
+			(xy 489.2065 200.5358) (xy 489.1963 200.6323) (xy 489.1929 200.7514) (xy 489.1963 200.866) (xy 489.2065 200.9612) (xy 489.2235 201.0369)
+			(xy 489.251 201.0918) (xy 489.2928 201.1247) (xy 489.3489 201.1357) (xy 489.3489 201.3089)
 		)
 		(stroke
 			(width 0)
@@ -7765,14 +7765,14 @@
 	)
 	(gr_poly
 		(pts
-			(xy 488.8407 185.7447) (xy 488.7735 185.7544) (xy 488.7296 185.7799) (xy 488.6981 185.8208) (xy 488.5071 185.8119) (xy 488.5832 185.2141)
-			(xy 489.1795 185.2141) (xy 489.1795 185.3947) (xy 488.7369 185.3947) (xy 488.6981 185.6313) (xy 488.742 185.6046) (xy 488.775 185.5887)
-			(xy 488.8263 185.5758) (xy 488.8877 185.5716) (xy 488.9734 185.5816) (xy 489.0515 185.6117) (xy 489.122 185.6619) (xy 489.1776 185.7312)
-			(xy 489.2109 185.8187) (xy 489.222 185.9245) (xy 489.2113 186.021) (xy 489.1792 186.1103) (xy 489.1257 186.1924) (xy 489.0716 186.244)
-			(xy 489.0056 186.2809) (xy 488.9276 186.303) (xy 488.8377 186.3104) (xy 488.7408 186.3012) (xy 488.6562 186.2735) (xy 488.5839 186.2275)
-			(xy 488.5276 186.1646) (xy 488.4907 186.0862) (xy 488.4735 185.9924) (xy 488.6854 185.9924) (xy 488.7039 186.0539) (xy 488.7339 186.0995)
-			(xy 488.778 186.1278) (xy 488.8384 186.1372) (xy 488.887 186.131) (xy 488.9271 186.1125) (xy 488.9589 186.0816) (xy 488.99 186.0188)
-			(xy 489.0004 185.9417) (xy 488.9907 185.8653) (xy 488.9616 185.8018) (xy 488.9309 185.7701) (xy 488.8906 185.751)
+			(xy 489.3407 185.7447) (xy 489.2735 185.7544) (xy 489.2296 185.7799) (xy 489.1981 185.8208) (xy 489.0071 185.8119) (xy 489.0832 185.2141)
+			(xy 489.6795 185.2141) (xy 489.6795 185.3947) (xy 489.2369 185.3947) (xy 489.1981 185.6313) (xy 489.242 185.6046) (xy 489.275 185.5887)
+			(xy 489.3263 185.5758) (xy 489.3877 185.5716) (xy 489.4734 185.5816) (xy 489.5515 185.6117) (xy 489.622 185.6619) (xy 489.6776 185.7312)
+			(xy 489.7109 185.8187) (xy 489.722 185.9245) (xy 489.7113 186.021) (xy 489.6792 186.1103) (xy 489.6257 186.1924) (xy 489.5716 186.244)
+			(xy 489.5056 186.2809) (xy 489.4276 186.303) (xy 489.3377 186.3104) (xy 489.2408 186.3012) (xy 489.1562 186.2735) (xy 489.0839 186.2275)
+			(xy 489.0276 186.1646) (xy 488.9907 186.0862) (xy 488.9735 185.9924) (xy 489.1854 185.9924) (xy 489.2039 186.0539) (xy 489.2339 186.0995)
+			(xy 489.278 186.1278) (xy 489.3384 186.1372) (xy 489.387 186.131) (xy 489.4271 186.1125) (xy 489.4589 186.0816) (xy 489.49 186.0188)
+			(xy 489.5004 185.9417) (xy 489.4907 185.8653) (xy 489.4616 185.8018) (xy 489.4309 185.7701) (xy 489.3906 185.751)
 		)
 		(stroke
 			(width 0)
@@ -7784,9 +7784,9 @@
 	)
 	(gr_poly
 		(pts
-			(xy 488.1563 171.282) (xy 487.9384 171.282) (xy 487.9384 170.5357) (xy 487.6839 170.5357) (xy 487.6839 170.391) (xy 487.7696 170.3854)
-			(xy 487.825 170.3775) (xy 487.8832 170.3563) (xy 487.9295 170.3208) (xy 487.9537 170.2869) (xy 487.9713 170.2432) (xy 487.9774 170.2178)
-			(xy 487.9795 170.1999) (xy 488.1563 170.1999)
+			(xy 488.6563 171.282) (xy 488.4384 171.282) (xy 488.4384 170.5357) (xy 488.1839 170.5357) (xy 488.1839 170.391) (xy 488.2696 170.3854)
+			(xy 488.325 170.3775) (xy 488.3832 170.3563) (xy 488.4295 170.3208) (xy 488.4537 170.2869) (xy 488.4713 170.2432) (xy 488.4774 170.2178)
+			(xy 488.4795 170.1999) (xy 488.6563 170.1999)
 		)
 		(stroke
 			(width 0)
@@ -7798,16 +7798,16 @@
 	)
 	(gr_poly
 		(pts
-			(xy 488.7532 171.2998) (xy 488.673 171.2727) (xy 488.6083 171.2274) (xy 488.5589 171.1641) (xy 488.5225 171.084) (xy 488.4965 170.9885)
-			(xy 488.4809 170.8777) (xy 488.4757 170.7514) (xy 488.4809 170.6251) (xy 488.4965 170.5141) (xy 488.5225 170.4184) (xy 488.5589 170.338)
-			(xy 488.6083 170.2743) (xy 488.673 170.2288) (xy 488.7532 170.2015) (xy 488.8489 170.1924) (xy 488.9445 170.2015) (xy 489.0248 170.2288)
-			(xy 489.0897 170.2743) (xy 489.1392 170.338) (xy 489.1754 170.4184) (xy 489.2013 170.5141) (xy 489.2168 170.6251) (xy 489.222 170.7514)
-			(xy 489.2168 170.8777) (xy 489.2012 170.9885) (xy 489.1752 171.084) (xy 489.1388 171.1641) (xy 489.0895 171.2274) (xy 489.0247 171.2727)
-			(xy 488.9445 171.2998) (xy 488.8489 171.3089) (xy 488.8489 171.1357) (xy 488.9048 171.1247) (xy 488.9464 171.0916) (xy 488.9735 171.0365)
-			(xy 488.9897 170.961) (xy 488.9994 170.866) (xy 489.0026 170.7514) (xy 488.9993 170.6323) (xy 488.9895 170.5358) (xy 488.9731 170.4619)
-			(xy 488.9462 170.4096) (xy 488.9048 170.3783) (xy 488.8489 170.3678) (xy 488.7928 170.3783) (xy 488.751 170.4096) (xy 488.7235 170.4619)
-			(xy 488.7065 170.5358) (xy 488.6963 170.6323) (xy 488.6929 170.7514) (xy 488.6963 170.866) (xy 488.7065 170.9612) (xy 488.7235 171.0369)
-			(xy 488.751 171.0918) (xy 488.7928 171.1247) (xy 488.8489 171.1357) (xy 488.8489 171.3089)
+			(xy 489.2532 171.2998) (xy 489.173 171.2727) (xy 489.1083 171.2274) (xy 489.0589 171.1641) (xy 489.0225 171.084) (xy 488.9965 170.9885)
+			(xy 488.9809 170.8777) (xy 488.9757 170.7514) (xy 488.9809 170.6251) (xy 488.9965 170.5141) (xy 489.0225 170.4184) (xy 489.0589 170.338)
+			(xy 489.1083 170.2743) (xy 489.173 170.2288) (xy 489.2532 170.2015) (xy 489.3489 170.1924) (xy 489.4445 170.2015) (xy 489.5248 170.2288)
+			(xy 489.5897 170.2743) (xy 489.6392 170.338) (xy 489.6754 170.4184) (xy 489.7013 170.5141) (xy 489.7168 170.6251) (xy 489.722 170.7514)
+			(xy 489.7168 170.8777) (xy 489.7012 170.9885) (xy 489.6752 171.084) (xy 489.6388 171.1641) (xy 489.5895 171.2274) (xy 489.5247 171.2727)
+			(xy 489.4445 171.2998) (xy 489.3489 171.3089) (xy 489.3489 171.1357) (xy 489.4048 171.1247) (xy 489.4464 171.0916) (xy 489.4735 171.0365)
+			(xy 489.4897 170.961) (xy 489.4994 170.866) (xy 489.5026 170.7514) (xy 489.4993 170.6323) (xy 489.4895 170.5358) (xy 489.4731 170.4619)
+			(xy 489.4462 170.4096) (xy 489.4048 170.3783) (xy 489.3489 170.3678) (xy 489.2928 170.3783) (xy 489.251 170.4096) (xy 489.2235 170.4619)
+			(xy 489.2065 170.5358) (xy 489.1963 170.6323) (xy 489.1929 170.7514) (xy 489.1963 170.866) (xy 489.2065 170.9612) (xy 489.2235 171.0369)
+			(xy 489.251 171.0918) (xy 489.2928 171.1247) (xy 489.3489 171.1357) (xy 489.3489 171.3089)
 		)
 		(stroke
 			(width 0)
@@ -7818,8 +7818,8 @@
 		(uuid "2cdbced2-cdb7-5676-9633-f700d2f92526")
 	)
 	(gr_line
-		(start 506.234 200.631)
-		(end 504.634 200.631)
+		(start 506.734 200.631)
+		(end 505.134 200.631)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7828,8 +7828,8 @@
 		(uuid "e4a331ff-5e44-5595-b7af-c98f1d09e6ee")
 	)
 	(gr_line
-		(start 506.234 197.631)
-		(end 505.234 197.631)
+		(start 506.734 197.631)
+		(end 505.734 197.631)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7838,8 +7838,8 @@
 		(uuid "f55e08b3-7fdc-598e-bad7-cabb3db15060")
 	)
 	(gr_line
-		(start 506.234 194.631)
-		(end 505.234 194.631)
+		(start 506.734 194.631)
+		(end 505.734 194.631)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7848,8 +7848,8 @@
 		(uuid "c3a619ad-8052-5945-8e4a-14d2edd33ae6")
 	)
 	(gr_line
-		(start 506.234 191.631)
-		(end 505.234 191.631)
+		(start 506.734 191.631)
+		(end 505.734 191.631)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7858,8 +7858,8 @@
 		(uuid "ec2db182-94bb-5ea8-ae88-ea7944b6ade5")
 	)
 	(gr_line
-		(start 506.234 188.631)
-		(end 505.234 188.631)
+		(start 506.734 188.631)
+		(end 505.734 188.631)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7868,8 +7868,8 @@
 		(uuid "1a9765ee-525d-5c2f-8e31-4105b27b54b9")
 	)
 	(gr_line
-		(start 506.234 185.631)
-		(end 504.634 185.631)
+		(start 506.734 185.631)
+		(end 505.134 185.631)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7878,8 +7878,8 @@
 		(uuid "34d31930-a56c-5e89-9e6e-72c87ee9a823")
 	)
 	(gr_line
-		(start 506.234 182.631)
-		(end 505.234 182.631)
+		(start 506.734 182.631)
+		(end 505.734 182.631)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7888,8 +7888,8 @@
 		(uuid "1921afd5-3075-5ad9-beec-c252f92000f9")
 	)
 	(gr_line
-		(start 506.234 179.631)
-		(end 505.234 179.631)
+		(start 506.734 179.631)
+		(end 505.734 179.631)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7898,8 +7898,8 @@
 		(uuid "7bde19f6-57b4-56df-8607-d8e036d241bd")
 	)
 	(gr_line
-		(start 506.234 176.631)
-		(end 505.234 176.631)
+		(start 506.734 176.631)
+		(end 505.734 176.631)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7908,8 +7908,8 @@
 		(uuid "ed627905-5ed0-50a6-825c-2979520fa2d8")
 	)
 	(gr_line
-		(start 506.234 173.631)
-		(end 505.234 173.631)
+		(start 506.734 173.631)
+		(end 505.734 173.631)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -7918,8 +7918,8 @@
 		(uuid "654a12ba-3b70-5639-9158-e286f68fcbe3")
 	)
 	(gr_line
-		(start 506.234 170.631)
-		(end 504.634 170.631)
+		(start 506.734 170.631)
+		(end 505.134 170.631)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -8038,8 +8038,8 @@
 		(uuid "84d34e94-e33d-5795-91c8-385757ece0f7")
 	)
 	(gr_line
-		(start 536.264 200.54)
-		(end 534.664 200.54)
+		(start 536.764 200.54)
+		(end 535.164 200.54)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -8048,8 +8048,8 @@
 		(uuid "482cccc5-e149-55a2-87cc-db020aebe94e")
 	)
 	(gr_line
-		(start 536.264 197.54)
-		(end 535.264 197.54)
+		(start 536.764 197.54)
+		(end 535.764 197.54)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -8058,8 +8058,8 @@
 		(uuid "82ce8a6c-322a-5c38-91a0-57d275b4c405")
 	)
 	(gr_line
-		(start 536.264 194.54)
-		(end 535.264 194.54)
+		(start 536.764 194.54)
+		(end 535.764 194.54)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -8068,8 +8068,8 @@
 		(uuid "d3719d02-9033-5ad4-a60f-5c616e60083f")
 	)
 	(gr_line
-		(start 536.264 191.54)
-		(end 535.264 191.54)
+		(start 536.764 191.54)
+		(end 535.764 191.54)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -8078,8 +8078,8 @@
 		(uuid "7bc6f16e-bf93-5ec7-a49c-998c21792741")
 	)
 	(gr_line
-		(start 536.264 188.54)
-		(end 535.264 188.54)
+		(start 536.764 188.54)
+		(end 535.764 188.54)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -8088,8 +8088,8 @@
 		(uuid "5e02c96b-85f4-5654-a014-cbf433a7344e")
 	)
 	(gr_line
-		(start 536.264 185.54)
-		(end 534.664 185.54)
+		(start 536.764 185.54)
+		(end 535.164 185.54)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -8098,8 +8098,8 @@
 		(uuid "ac5e3945-d8ee-51a9-bc84-9f8aa11e9559")
 	)
 	(gr_line
-		(start 536.264 182.54)
-		(end 535.264 182.54)
+		(start 536.764 182.54)
+		(end 535.764 182.54)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -8108,8 +8108,8 @@
 		(uuid "11de47fc-7258-5ec3-8a0b-e082dd7f1b42")
 	)
 	(gr_line
-		(start 536.264 179.54)
-		(end 535.264 179.54)
+		(start 536.764 179.54)
+		(end 535.764 179.54)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -8118,8 +8118,8 @@
 		(uuid "63bc3669-3649-5b77-92c6-264c01bcd0bf")
 	)
 	(gr_line
-		(start 536.264 176.54)
-		(end 535.264 176.54)
+		(start 536.764 176.54)
+		(end 535.764 176.54)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -8128,8 +8128,8 @@
 		(uuid "30fdb9ed-8859-5862-96b4-25fe941046e5")
 	)
 	(gr_line
-		(start 536.264 173.54)
-		(end 535.264 173.54)
+		(start 536.764 173.54)
+		(end 535.764 173.54)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -8138,8 +8138,8 @@
 		(uuid "37a444ce-809d-5896-85c6-1c10089470cf")
 	)
 	(gr_line
-		(start 536.264 170.54)
-		(end 534.664 170.54)
+		(start 536.764 170.54)
+		(end 535.164 170.54)
 		(stroke
 			(width 0.2)
 			(type solid)
@@ -10480,8 +10480,8 @@
 	)
 	(gr_poly
 		(pts
-			(xy 505.0622 150.7014) (xy 503.8964 150.7014) (xy 503.8964 151.3185) (xy 505.225 151.3185) (xy 505.225 151.75) (xy 503.4063 151.75)
-			(xy 503.4063 149.35) (xy 505.1664 149.35) (xy 505.1664 149.775) (xy 503.8964 149.775) (xy 503.8964 150.2846) (xy 505.0622 150.2846)
+			(xy 504.8122 150.7014) (xy 503.6464 150.7014) (xy 503.6464 151.3185) (xy 504.975 151.3185) (xy 504.975 151.75) (xy 503.1563 151.75)
+			(xy 503.1563 149.35) (xy 504.9164 149.35) (xy 504.9164 149.775) (xy 503.6464 149.775) (xy 503.6464 150.2846) (xy 504.8122 150.2846)
 		)
 		(stroke
 			(width 0)
@@ -10493,8 +10493,8 @@
 	)
 	(gr_poly
 		(pts
-			(xy 507.5567 151.75) (xy 507.0552 151.75) (xy 506.075 150.0453) (xy 506.075 151.75) (xy 505.6077 151.75) (xy 505.6077 149.35)
-			(xy 506.1336 149.35) (xy 507.0894 151.0254) (xy 507.0894 149.35) (xy 507.5567 149.35)
+			(xy 507.3067 151.75) (xy 506.8052 151.75) (xy 505.825 150.0453) (xy 505.825 151.75) (xy 505.3577 151.75) (xy 505.3577 149.35)
+			(xy 505.8836 149.35) (xy 506.8394 151.0254) (xy 506.8394 149.35) (xy 507.3067 149.35)
 		)
 		(stroke
 			(width 0)
@@ -10506,8 +10506,8 @@
 	)
 	(gr_poly
 		(pts
-			(xy 507.8465 149.35) (xy 508.3822 149.35) (xy 508.9032 151.172) (xy 509.4291 149.35) (xy 509.9501 149.35) (xy 509.1312 151.75)
-			(xy 508.6573 151.75)
+			(xy 507.5965 149.35) (xy 508.1322 149.35) (xy 508.6532 151.172) (xy 509.1791 149.35) (xy 509.7001 149.35) (xy 508.8812 151.75)
+			(xy 508.4073 151.75)
 		)
 		(stroke
 			(width 0)
@@ -10519,7 +10519,7 @@
 	)
 	(gr_line
 		(start 464.0425 150.55)
-		(end 502.4063 150.55)
+		(end 502.1563 150.55)
 		(stroke
 			(width 0.25)
 			(type solid)
@@ -10528,8 +10528,8 @@
 		(uuid "42baf245-b5d3-5f56-a09b-87e074dbd991")
 	)
 	(gr_line
-		(start 510.9501 150.55)
-		(end 549.314 150.55)
+		(start 510.7001 150.55)
+		(end 548.814 150.55)
 		(stroke
 			(width 0.25)
 			(type solid)
@@ -10538,8 +10538,8 @@
 		(uuid "321c57bb-2cc0-598d-a1b1-9c91fb91f96f")
 	)
 	(gr_line
-		(start 549.314 150.55)
-		(end 549.314 211.302)
+		(start 548.814 150.55)
+		(end 548.814 211.302)
 		(stroke
 			(width 0.25)
 			(type solid)
@@ -10548,7 +10548,7 @@
 		(uuid "8fccc3db-75cf-5539-b5fe-a200ffc17975")
 	)
 	(gr_line
-		(start 549.314 211.302)
+		(start 548.814 211.302)
 		(end 464.0425 211.302)
 		(stroke
 			(width 0.25)

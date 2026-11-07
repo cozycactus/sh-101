@@ -34,6 +34,7 @@
 | C | C64 | ESS105M050AB2AA (KEMET) | — | — | 2 выв., нет отверстий |
 | LP | LP1, LP2 | PLP2-125 (Bivar) | — | — | механика, 2 шт., не на плате |
 | SO | SO1, SO2, SO3, SO4, SO5, SO6, SO7, SO8 | 970100321 (Würth Elektronik) | — | — | механика, 8 шт., не на плате |
+| CAP | колпачки RV10–RV25 | SH101-CAP-PTA × 13, SH101-CAP-PTL30 × 3 (печать JLC3DP) | — | — | механика, 16 шт. + 2 запасных + 4 пробных, не на плате |
 | R | 33 шт., 16 номиналов | Yageo MFR-25FBF52-* | 2.43 (артефакт, см. ниже) | — | — |
 
 ## Движковые потенциометры RV10–RV25
@@ -226,6 +227,21 @@ C60 — 10 нФ с шагом 5 мм, C162 — 10 нФ с шагом 2,5 мм (�
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | main | SO1, SO2, SO3, SO4, SO5, SO6, SO7, SO8 | M3 hex standoff 10 mm, female-female, steel, 5.5 AF | [970100321](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970100321/6174761) | Würth Elektronik | DigiKey | 25 860 | Active (DigiKey part status) | — | — | механика, 8 шт., не на плате | — |
 | alt | SO1, SO2, SO3, SO4, SO5, SO6, SO7, SO8 | M3 hex standoff 10 mm, female-female, steel, 5.5 AF | [970100321](https://www.mouser.com/ProductDetail/710-970100321) | Würth Elektronik | Mouser | 17 516 | no EOL/NRND flag (Mouser product page) | — | — | механика, 8 шт., не на плате | — |
+
+## Колпачки движков RV10–RV25 (механика панели, печать JLC3DP)
+
+Решение пользователя 7 ноября 2026 (Дополнение 2 спецификации панели, правила P9–P12): все 16 колпачков печатаются по одному образцу. Это единственное исключение из правила «только Mouser, DigiKey или LCSC». Снаружи колпачок в габарите Davies 1300-F (16 вдоль хода × 10 × 11 мм) с полным средним гребнем 9,2 мм и риской поперёк хода. Внутри два гнезда: под лезвие PTA3043 DP и под рычаг PTL30. Зазор над панелью 1,0 мм, верх всех колпачков на одной высоте. Модель, STL и порядок заказа, окраски риски и пробы посадки — `panels/caps-3dp/README.md`; данные — `panels/knobs.json`. Заказ — в одном заказе с запасными и пробными колпачками (тугие и свободные рёбра). Davies 1300-F / 1300-A остаются записанной заменой (поле `fallback` в `knobs.json`).
+
+| Ранг | Позиции | Номинал | MPN | Производитель | Дистрибьютор | Склад | Статус | откл., мм | kicad_rot | +лишн / −недост. | лапки, мм |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| main | колпачки RV10–RV21, RV24 | slider cap, bore for the PTA3043 DP blade, rib gap 0.75 | SH101-CAP-PTA (`panels/caps-3dp/SH101_cap_PTA.stl`) | печать, MJF PA11-HP, чёрный | [JLC3DP](https://jlc3dp.com/help/article/pa11-hp-nylon) | под заказ | от $1.00 за деталь (страница материала, 2026-11-07) | — | — | механика, 13 + 1 запасной, не на плате | — |
+| test | — | пробные PTA: рёбра 0.60 (1 точка) и 0.90 (2 точки) | `SH101_cap_PTA_tight.stl`, `SH101_cap_PTA_loose.stl` | печать, MJF PA11-HP, чёрный | JLC3DP | под заказ | — | — | — | механика, 1 + 1 | — |
+| main | колпачки RV22, RV23, RV25 | slider cap, bore for the PTL30 lever, rib gap 1.90 | SH101-CAP-PTL30 (`panels/caps-3dp/SH101_cap_PTL30.stl`) | печать, MJF PA11-HP, чёрный | [JLC3DP](https://jlc3dp.com/help/article/pa11-hp-nylon) | под заказ | от $1.00 за деталь (страница материала, 2026-11-07) | — | — | механика, 3 + 1 запасной, не на плате | — |
+| test | — | пробные PTL30: рёбра 1.75 (1 точка) и 2.05 (2 точки) | `SH101_cap_PTL30_tight.stl`, `SH101_cap_PTL30_loose.stl` | печать, MJF PA11-HP, чёрный | JLC3DP | под заказ | — | — | — | механика, 1 + 1 | — |
+| fallback | колпачки RV10–RV21, RV24 | slider cap, molded slot 3.8 × 1.6 | [1300-F](https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417) | Davies Molding | DigiKey | 477 | 2026-11-07 | — | — | механика, 13 шт. | — |
+| fallback | колпачки RV22, RV23, RV25 | slider cap, shaft 6 × 2.2 (line along the travel) | [1300-A](https://www.digikey.com/en/products/detail/davies-molding-llc/1300-A/7908412) | Davies Molding | DigiKey | 68 | 2026-11-07 | — | — | механика, 3 шт. | — |
+
+Доставка колпачков в Израиль отдельно: FedEx около $28,40, 6–9 рабочих дней (2026-11-07), без пошлин и НДС. Ничего не заказано: загрузку и заказ делает пользователь.
 
 ## STEP-модели
 
