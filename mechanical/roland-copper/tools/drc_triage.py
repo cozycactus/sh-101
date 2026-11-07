@@ -2041,8 +2041,8 @@ def report_cli(path):
     text = p.read_text()
     n = 0
     for name, fn in BLOCKS.items():
-        pat = re.compile(rf"(<!-- drc_triage:BEGIN {name} -->\n).*?(\n<!-- drc_triage:END {name} -->)", re.S)
-        text, k = pat.subn(lambda m: m.group(1) + "\n".join(fn(tri)) + m.group(2), text)
+        pat = re.compile(rf"(<!-- drc_triage:BEGIN {name} -->\n).*?(<!-- drc_triage:END {name} -->)", re.S)
+        text, k = pat.subn(lambda m: m.group(1) + "\n".join(fn(tri)) + "\n" + m.group(2), text)
         n += k
     p.write_text(text)
     print(f"{p.name}: {n} block(s) regenerated from triage.json (base {tri['base_sha256'][:8]})")

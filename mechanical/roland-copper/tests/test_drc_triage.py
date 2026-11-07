@@ -231,3 +231,17 @@ def test_check_base(tmp_path):
 def test_contact_rows_copy_matches_assign_nets():
     import assign_nets
     assert dt.CONTACT_ROWS == assign_nets.CONTACT_NET
+
+
+def test_report_blocks_regenerated_and_idempotent(tmp_path, monkeypatch):
+    tri = {"base_sha256": "ab" * 32}
+    monkeypatch.setattr(dt, "BLOCKS", {"x": lambda t: ["line 1", f"sha {t['base_sha256'][:4]}"]})
+    monkeypatch.setattr(dt, "T12", tmp_path)
+    (tmp_path / "triage.json").write_text(__import__("json").dumps(tri))
+    rep = tmp_path / "r.md"
+    rep.write_text("head\n<!-- drc_triage:BEGIN x -->\n<!-- drc_triage:END x -->\ntail\n")
+    dt.report_cli(rep)
+    once = rep.read_text()
+    assert once == "head\n<!-- drc_triage:BEGIN x -->\nline 1\nsha abab\n<!-- drc_triage:END x -->\ntail\n"
+    dt.report_cli(rep)
+    assert rep.read_text() == once
