@@ -6,11 +6,23 @@ Exemptions: bar ends vs cheeks (0.21 mm by design; required 0.2), panel and 1U e
 
 ## Axis match, tilt
 
+- OK   M4 bore Bar 1U bottom 12x8 x0 (dia 3.30, depth 5.000, drill 5.0) lies inside the cheek L hole dia 5.5: offset 0.0001 mm, bore edge to hole edge 1.100 mm
+- OK   M4 bore Bar 1U bottom 12x8 x0: depth 5.000 (5.0 +- 0.05), dia 3.300 (3.3)
 - OK   axis match Bar 1U bottom 12x8 x0: bore axis (Y -83.740, Z 19.650) vs cheek L hole axis (Y -83.740, Z 19.650): offset 0.0001 mm (<= 0.05); cheek hole vs geometry.json m4_cheek (7.006, 58.265): 0.0000 mm; bore dia 3.30/3.30
+- OK   M4 bore Bar 1U bottom 12x8 x1 (dia 3.30, depth 5.000, drill 5.0) lies inside the cheek R hole dia 5.5: offset 0.0001 mm, bore edge to hole edge 1.100 mm
+- OK   M4 bore Bar 1U bottom 12x8 x1: depth 5.000 (5.0 +- 0.05), dia 3.300 (3.3)
 - OK   axis match Bar 1U bottom 12x8 x1: bore axis (Y -83.740, Z 19.650) vs cheek R hole axis (Y -83.740, Z 19.650): offset 0.0001 mm (<= 0.05); cheek hole vs geometry.json m4_cheek (7.006, 58.265): 0.0000 mm; bore dia 3.30/3.30
+- OK   M4 bore Mid bar 20x8 x0 (dia 3.30, depth 5.000, drill 5.0) lies inside the cheek L hole dia 5.5: offset 0.0001 mm, bore edge to hole edge 1.100 mm
+- OK   M4 bore Mid bar 20x8 x0: depth 5.000 (5.0 +- 0.05), dia 3.300 (3.3)
 - OK   axis match Mid bar 20x8 x0: bore axis (Y -45.290, Z 19.650) vs cheek L hole axis (Y -45.290, Z 19.650): offset 0.0001 mm (<= 0.05); cheek hole vs geometry.json m4_cheek (43.137, 71.416): 0.0000 mm; bore dia 3.30/3.30
+- OK   M4 bore Mid bar 20x8 x1 (dia 3.30, depth 5.000, drill 5.0) lies inside the cheek R hole dia 5.5: offset 0.0001 mm, bore edge to hole edge 1.100 mm
+- OK   M4 bore Mid bar 20x8 x1: depth 5.000 (5.0 +- 0.05), dia 3.300 (3.3)
 - OK   axis match Mid bar 20x8 x1: bore axis (Y -45.290, Z 19.650) vs cheek R hole axis (Y -45.290, Z 19.650): offset 0.0001 mm (<= 0.05); cheek hole vs geometry.json m4_cheek (43.137, 71.416): 0.0000 mm; bore dia 3.30/3.30
+- OK   M4 bore Bar 3U top 12x8 x0 (dia 3.30, depth 5.000, drill 5.0) lies inside the cheek L hole dia 5.5: offset 0.0001 mm, bore edge to hole edge 1.100 mm
+- OK   M4 bore Bar 3U top 12x8 x0: depth 5.000 (5.0 +- 0.05), dia 3.300 (3.3)
 - OK   axis match Bar 3U top 12x8 x0: bore axis (Y 82.060, Z 19.650) vs cheek L hole axis (Y 82.060, Z 19.650): offset 0.0001 mm (<= 0.05); cheek hole vs geometry.json m4_cheek (162.807, 114.972): 0.0000 mm; bore dia 3.30/3.30
+- OK   M4 bore Bar 3U top 12x8 x1 (dia 3.30, depth 5.000, drill 5.0) lies inside the cheek R hole dia 5.5: offset 0.0001 mm, bore edge to hole edge 1.100 mm
+- OK   M4 bore Bar 3U top 12x8 x1: depth 5.000 (5.0 +- 0.05), dia 3.300 (3.3)
 - OK   axis match Bar 3U top 12x8 x1: bore axis (Y 82.060, Z 19.650) vs cheek R hole axis (Y 82.060, Z 19.650): offset 0.0001 mm (<= 0.05); cheek hole vs geometry.json m4_cheek (162.807, 114.972): 0.0000 mm; bore dia 3.30/3.30
 - OK   bar end to cheek inner face: L 0.210 mm, R 0.210 mm (0.21 by design)
 - OK   tilt: panel plane vs floor top face 20.000 deg (20 +- 0.2); panel normal (0.0, 0.0, 1.0), floor normal (-0.0, 0.342, 0.9397)

@@ -27,7 +27,7 @@ file is not overwritten, the other scripts here are untouched):
    Rails (z_rails.py, not illustrative): three aluminium bars of 528.3 mm (104HP), 8 mm deep, top face on the panel's
    underside: "Bar 3U top 12x8", "Mid bar 20x8" (on the 3U/1U row boundary), "Bar 1U bottom 12x8" (case spec, Amendment 2),
    each with blind M3 holes (6 mm) in the panel's hole columns (the 1U bars use the same columns: an assumption until the
-   1U panel spec) and an axial M4 hole (12 mm) in each end.  The script measures the bars back from their meshes and stops
+   1U panel spec) and an axial M4 end bore (dia 3.3, 5 mm drill) in each end; M3 holes only where the workshop taps them (case geometry.json: mid bar s = 49.875, 3U-top s = 172.375 without the two end columns; the 1U axes stay solid).  The script measures the bars back from their meshes and stops
    (SystemExit) unless every one of the 12 panel rail holes has a bar hole within 0.05 mm (depth 6 +-0.05), the 1U-row
    holes sit on the spec axes, the bar edges / thickness / top face / M4 holes match the spec, no bar touches the boards,
    standoffs, spacers or synth board, the clearance is >= 0.5 mm and the bars do not touch each other; it prints the
@@ -68,6 +68,7 @@ OUT_END = HERE / "SH-101-rails-end.png"
 OUT_4U = HERE / "SH-101-rails-4U.png"
 OUT_BLEND = HERE / "SH-101-panel-assembly.blend"
 PROFILE = json.loads((HERE / "zrail_profile.json").read_text())
+CASE_GEOM = json.loads((ROOT / "mechanical" / "case" / "out" / "geometry.json").read_text())   # which bar holes the workshop taps
 SCENE = "07 | Front panel 3U"
 
 MM = 0.001
@@ -102,6 +103,24 @@ PATCH = {
 }
 SCALE_ENDS = PANEL_JSON["graphics"]["slider_scale_ends"]   # {ref: {"0": [x, y], "10": [x, y]}} KiCad mm, cap centre
 LEVER_ABOVE = 12.0          # GLB z (mm above the board core bottom) a lever part rises above; slider bodies end < 9
+
+
+def tap_lookup():
+    """{(round(KiCad y, 3), column index): tapped?} from the case geometry.json bars (m3_axes + m3_tap, m3_tap_cols_x)."""
+    out = {}
+    for b in CASE_GEOM["bars"]:
+        cols = {round(c, 3) for c in b["m3_tap_cols_x"]}
+        for s_ax, tap in zip(b["m3_axes"], b["m3_tap"]):
+            for i, c in enumerate(b["m3_cols_x"]):
+                out[(round(294.615 - s_ax, 3), i)] = bool(tap and round(c, 3) in cols)
+    return out
+
+
+def untapped_rail_refs():
+    """Refs of the panel rail holes whose bar hole is not tapped (no screw there)."""
+    tl = tap_lookup()
+    hx = sorted({h["x"] for h in PANEL_JSON["rail_holes"]})
+    return {h["ref"] for h in PANEL_JSON["rail_holes"] if not tl[(round(h["y"], 3), hx.index(h["x"]))]}
 
 
 def kxy(x, y):
@@ -330,11 +349,14 @@ def hardware(col):
         x, y = kxy(s["x"], s["y"])
         mesh_obj(f"07 | standoff {s['id']} - Wurth 970100321 10 mm", prism(5.5 / math.sqrt(3) * MM, STANDOFF_H * MM, 6),
                  steel, col, (x, y, top + STANDOFF_H * MM / 2))
-    heads = [(h["x"], h["y"], h["ref"]) for h in PANEL_JSON["standoff_holes"] + PANEL_JSON["rail_holes"]]
+    skip = untapped_rail_refs()          # case fix B: no screw where the bar is not tapped
+    heads = [(h["x"], h["y"], h["ref"]) for h in PANEL_JSON["standoff_holes"] + PANEL_JSON["rail_holes"] if h["ref"] not in skip]
     for x, y, ref in heads:
         bx, by = kxy(x, y)
         mesh_obj(f"07 | M3 pan head {ref}", pan_head(), screw, col, (bx, by, FACE_Z * MM), smooth=True)
-    for h in PANEL_JSON["rail_holes"]:                      # M3 x 6 shaft from under the head into the bar's blind hole
+    for h in PANEL_JSON["rail_holes"]:
+        if h["ref"] in skip:
+            continue                                          # M3 x 6 shaft from under the head into the bar's blind hole
         bx, by = kxy(h["x"], h["y"])
         o = mesh_obj(f"07 | M3 x 6 shaft {h['ref']}", prism(1.5 * MM, SCREW_L * MM, 24), screw, col,
                      (bx, by, FACE_Z * MM - SCREW_L * MM / 2))
@@ -453,9 +475,14 @@ def make_rails(col, colour):
     hxs = [(h - X0) * MM for h in hx]       # panel hole columns (scene m); the 1U bars use the same: assumption until the 1U panel spec
     f = lambda ky: (Y0 - ky) * MM
     rails = []
+    tl = tap_lookup()
     for name, ya, yb, axes in BARS_SPEC:
-        r = z_rails.build_bar(col, name, PANEL_Z * MM, x0, f((ya + yb) / 2), abs(yb - ya), [f(a) for a in axes], hxs, colour)
+        grid = [(hxs[i], f(a), tl[(round(a, 3), i)]) for a in axes for i in range(len(hxs))]
+        r = z_rails.build_bar(col, name, PANEL_Z * MM, x0, f((ya + yb) / 2), abs(yb - ya), [f(a) for a in axes], hxs, colour,
+                              m3_points=[(x, y) for x, y, tp in grid if tp])
         r["spec"] = (ya, yb, axes)
+        r["y_mid"] = f((ya + yb) / 2)         # the M4 axis (bar centre line)
+        r["grid"] = grid                      # every nominal M3 position (x, y, tapped?) of this bar
         rails.append(r)
     print(f"bars: {colour}, {z_rails.RAIL_LEN} mm, x {x0 / MM:.2f} .. {x0 / MM + z_rails.RAIL_LEN:.2f} (scene mm); "
           + ", ".join(f"{n} y {a:.3f}..{b:.3f} axes " + "/".join(f"{v:.3f}" for v in axes) for n, a, b, axes in BARS_SPEC),
@@ -468,11 +495,12 @@ def measure_rails(rails, bad):
     zt = PANEL_Z * MM
     def panel_hole(kx, ky):
         return next((h for h in PANEL_JSON["rail_holes"] if abs(h["x"] - kx) < 0.5 and abs(h["y"] - ky) < 0.5), None)
-    seen = set()
+    seen, solid_panel = set(), []
     print("bar measurements (from the meshes):")
     for r in rails:
         ya, yb, axes = r["spec"]
-        pts = [(hx, (Y0 - a) * MM) for a in axes for hx in r["holes_x"]]
+        pts = [(gx, gy) for gx, gy, _ in r["grid"]]
+        tapped = [tp for _, _, tp in r["grid"]]
         m = z_rails.measure_bar(r["rail"], zt, pts, (Y0 - (ya + yb) / 2) * MM)
         x0_, x1_, y0_, y1_, z0_, z1_ = m["edges"]
         e_lo, e_hi = Y0 - y1_ / MM, Y0 - y0_ / MM            # scene y up = KiCad y down
@@ -484,10 +512,18 @@ def measure_rails(rails, bad):
                                      ("thickness", (z1_ - z0_) / MM, z_rails.BAR_T, SPEC_TOL)):
             if abs(got - want) > tol:
                 bad.append(f"{r['label']} {what}: {got:.4f}, expected {want:.4f}")
-        worst, n = 0.0, 0
-        for (hx, hy), got in zip(pts, m["m3"]):
+        worst, n, solid = 0.0, 0, 0
+        for (hx, hy), got, tp in zip(pts, m["m3"], tapped):
             kx, ky = hx / MM + X0, Y0 - hy / MM
             ph = panel_hole(kx, ky)
+            if not tp:                                          # workshop does not tap here: must be solid metal
+                if got is not None:
+                    bad.append(f"{r['label']}: hole found at the untapped position x {kx:.2f} y {ky:.3f}")
+                else:
+                    solid += 1
+                    if ph:
+                        solid_panel.append(ph["ref"])
+                continue
             if ph and got is not None:
                 seen.add(ph["ref"])
             where = ph["ref"] if ph else f"spec axis y {ky:.3f}"
@@ -500,8 +536,8 @@ def measure_rails(rails, bad):
             worst, n = max(worst, d), n + 1
             if d > HOLE_TOL or abs(got[3] - z_rails.BAR_M3_DEPTH) > HOLE_TOL or abs(got[2] - z_rails.BAR_M3_D) > 0.1:
                 bad.append(f"{r['label']} M3 hole {where}: centre off {d:.3f} mm, depth {got[3]:.3f}, dia {got[2]:.3f}")
-        n_panel = sum(1 for (hx, hy) in pts if panel_hole(hx / MM + X0, Y0 - hy / MM))
-        print(f"    M3 holes measured {n} ({n_panel} are panel holes), worst centre error {worst:.4f} mm, "
+        n_panel = sum(1 for (hx, hy), tp in zip(pts, tapped) if tp and panel_hole(hx / MM + X0, Y0 - hy / MM))
+        print(f"    M3 holes measured {n} ({n_panel} are panel holes; {solid} untapped positions verified solid), worst centre error {worst:.4f} mm, "
               f"depth {sorted({round(g[3], 3) for g in m['m3'] if g})}, dia {sorted({round(g[2], 3) for g in m['m3'] if g})}")
         yc = (ya + yb) / 2
         for end, y, z, dy, dz, depth in m["m4"]:
@@ -514,8 +550,12 @@ def measure_rails(rails, bad):
             if (abs(ky - yc) > HOLE_TOL or abs(below - z_rails.BAR_M4_BELOW) > HOLE_TOL
                     or abs(depth - z_rails.BAR_M4_DEPTH) > HOLE_TOL):
                 bad.append(f"{r['label']} M4 hole {end}: y {ky:.3f}, {below:.3f} below top, depth {depth:.3f}")
-    missing = [h["ref"] for h in PANEL_JSON["rail_holes"] if h["ref"] not in seen]
-    print(f"  panel rail holes with a measured bar hole: {len(seen)} of {len(PANEL_JSON['rail_holes'])}")
+    skip = untapped_rail_refs()
+    missing = [h["ref"] for h in PANEL_JSON["rail_holes"] if h["ref"] not in seen and h["ref"] not in skip]
+    print(f"  panel rail holes with a measured bar hole: {len(seen)} of {len(PANEL_JSON['rail_holes'])}; "
+          f"verified solid (not tapped): {sorted(solid_panel)}")
+    if set(solid_panel) != skip:
+        bad.append(f"untapped panel positions verified solid {sorted(solid_panel)} differ from the plan {sorted(skip)}")
     if missing:
         bad.append(f"panel rail holes without a bar hole in the mesh: {missing}")
 
@@ -571,14 +611,13 @@ def end_section(scene, rails, hw_col):
     ox = r["rail"].data.vertices[0].co.x
     ox = min(v.co.x for v in r["rail"].data.vertices)
     hx = r["holes_x"][1]
-    shaft = next(o for o in hw_col.objects if o.name.startswith("07 | M3 x 6 shaft RAIL1"))
-    hide = [r["rail"], shaft]
+    hide = [r["rail"]]                   # the end M3 position is not tapped (case fix B): no shaft at the M4 bore
     for o in hide:
         c = o.copy()
         c.data = o.data.copy()
         c.name = o.name + " | section"
         cut.objects.link(c)
-        z_rails.boolean_diff(c, cut_box(ox + 2 * MM, ox + 17 * MM, r["y_axis"], r["y_axis"] + 0.03,
+        z_rails.boolean_diff(c, cut_box(ox + 2 * MM, ox + 17 * MM, r["y_mid"], r["y_mid"] + 0.03,
                                         PANEL_Z * MM - 0.02, PANEL_Z * MM + 0.001), "section")
     return cut, hide, ox, hx
 
@@ -692,7 +731,7 @@ def main():
         cut, hide, ox, hx = end_section(scene, rails, hw_col)
         for o in hide:
             o.hide_render = True
-        ya = rails[0]["y_axis"]
+        ya = rails[0]["y_mid"]
         cam3 = add_camera(scene, "rails end camera", (ox - 0.032, ya + 0.058, PANEL_Z * MM - 0.0015),
                           (ox + 0.0085, ya, PANEL_Z * MM - 0.0042), 58, up=(0, 0, 1))
         ld3 = bpy.data.lights.new(SCENE + " | rail end light", "AREA")

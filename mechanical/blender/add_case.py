@@ -236,6 +236,8 @@ def build_case(scene, bars_bb):
         for (hx, hy, hd, kind) in holes:
             r = hd / 2
             cone_z(cut, hx, hy, (za + zb) / 2, PLY + 2.0, r, r)                      # through hole
+            if kind != "screw":
+                continue                                                              # bar-end M4 holes: plain, no countersink
             depth = r_csk - r + 0.5                                                   # 90-degree countersink, outside
             zface = zout - sgn * 0.5                                                  # start 0.5 mm outside the face
             zc = zface + sgn * depth / 2
@@ -296,7 +298,12 @@ def build_case(scene, bars_bb):
     # countersunk screw heads (cone, flush with the outer face)
     for side, (zout, sgn) in (("L", (zl_out, 1)), ("R", (zr_out, -1))):
         bm = bmesh.new()
+        bm4 = bmesh.new()
         for (hx, hy, hd, kind) in holes:
+            if kind != "screw":                                                   # M4 pan head 7 x 2.8 on a washer 8 x 0.8
+                cone_z(bm4, hx, hy, zout + sgn * 0.4, 0.8, 4.0, 4.0)
+                cone_z(bm4, hx, hy, zout + sgn * 2.2, 2.8, 3.5, 3.5)
+                continue
             h = r_csk - hd / 2
             zc = zout + sgn * h / 2
             if sgn > 0:
@@ -304,6 +311,7 @@ def build_case(scene, bars_bb):
             else:
                 cone_z(bm, hx, hy, zc, h, hd / 2, r_csk)
         case.heads = new_obj(f"Case | screw heads {side} (illustrative)", bm, steel, ill)
+        new_obj(f"Case | M4 pan heads {side} (illustrative)", bm4, steel, ill)
     for o in list(col.objects) + list(ill.objects):
         o.matrix_world = T_M
         o["illustrative"] = o.name.endswith("(illustrative)")
@@ -516,13 +524,19 @@ def main():
             nom = np.array(bg["m4_cheek"])
             v = ch.v
             r = np.linalg.norm(v[:, :2] - nom, axis=1)
-            sel = (np.abs(r - 2.25) < 0.002)
+            hole_d = next(h[2] for h in GEOM["cheek_holes"] if h[3] == "rail_m4" and abs(h[0] - nom[0]) < 1e-6 and abs(h[1] - nom[1]) < 1e-6)
+            sel = (np.abs(r - hole_d / 2) < 0.002)
             cen = v[sel][:, :2].mean(0)
             hole_err = float(np.linalg.norm(cen - nom))
             xc, yc = cen
             sc = T_M @ Vector((xc * MM, yc * MM, 0.0))           # cheek hole axis in the scene: (Y, Z) of the point
             off = math.hypot(sc.y - y, sc.z - z) / MM
             axis_rows.append((key, side, off, hole_err, np.count_nonzero(sel)))
+            bore_r = dy / 2
+            rec(off <= 0.05 and off + bore_r <= hole_d / 2,
+                f"M4 bore {bname} {end} (dia {dy:.2f}, depth {depth:.3f}, drill {z_rails.BAR_M4_DEPTH}) lies inside the cheek {side} hole dia {hole_d}: "
+                f"offset {off:.4f} mm, bore edge to hole edge {hole_d / 2 - off - bore_r:.3f} mm")
+            rec(abs(depth - z_rails.BAR_M4_DEPTH) <= 0.05 and abs(dy - z_rails.BAR_M4_D) <= 0.1, f"M4 bore {bname} {end}: depth {depth:.3f} (5.0 +- 0.05), dia {dy:.3f} (3.3)")
             rec(off <= 0.05 and hole_err <= 0.01,
                 f"axis match {bname} {end}: bore axis (Y {y / MM:.3f}, Z {z / MM:.3f}) vs cheek {side} hole axis "
                 f"(Y {sc.y / MM:.3f}, Z {sc.z / MM:.3f}): offset {off:.4f} mm (<= 0.05); cheek hole vs geometry.json "

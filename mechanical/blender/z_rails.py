@@ -2,7 +2,7 @@
 
 build_bar() makes one bar: RAIL_LEN = 528.3 mm (104HP) along +x, top face on the panel's underside plane (z_ref), 8 mm
 deep, blind M3 holes (visual dia 2.5, 6 mm) from the top face at the panel's hole columns, and an axial M4 hole (dia 3.3,
-12 mm) in each end on the bar's centre line, 4 mm below the top face.  measure_bar() measures all of that back from the
+5 mm) in each end on the bar's centre line, 4 mm below the top face.  Since case fix B only the holes in `m3_points` (the tapped ones) are cut.  measure_bar() measures all of that back from the
 evaluated mesh (rays), so the checks do not depend on how the bar was built.  Also shared: boolean_diff, cylinders,
 world_bvh, clearance, rail_pair_clearance (objects with strip None are handled).
 
@@ -124,7 +124,7 @@ def build(col, prof, rows, z_ref, x0, y_of_k, colour="silver", with_holes=True):
 
 BAR_T = 8.0                 # bar thickness (all three bars are 8 mm deep)
 BAR_M3_D, BAR_M3_DEPTH = 2.5, 6.0      # blind M3 holes from the panel face (visual tap drill)
-BAR_M4_D, BAR_M4_DEPTH, BAR_M4_BELOW = 3.3, 12.0, 4.0   # axial M4 holes from both ends, axis 4 mm below the top face
+BAR_M4_D, BAR_M4_DEPTH, BAR_M4_BELOW = 3.3, 5.0, 4.0    # axial M4 end bores (tap drill 3.3, 5.0 deep = 4 thread + cone), axis 4 mm below the top face
 
 
 def x_cylinders(points, r, x0, x1, segs=24):
@@ -139,7 +139,7 @@ def x_cylinders(points, r, x0, x1, segs=24):
     return bm
 
 
-def build_bar(col, name, z_ref, x0, y_center, width_mm, y_axes, holes_x, colour="silver"):
+def build_bar(col, name, z_ref, x0, y_center, width_mm, y_axes, holes_x, colour="silver", m3_points=None):
     """Aluminium bar width_mm x 8 x RAIL_LEN mm, centred on y_center (scene metres), top face at z_ref (panel underside).
     Blind M3 holes (6 mm) from the top face at (holes_x, y_axes) - the 1U bars use the 3U panel's columns (assumption
     until the 1U panel spec); M4 axial holes (12 mm) from both ends on the bar's centre line, 4 mm below the top face.
@@ -157,7 +157,7 @@ def build_bar(col, name, z_ref, x0, y_center, width_mm, y_axes, holes_x, colour=
     me.materials.append(alu)
     bar = bpy.data.objects.new(name, me)
     col.objects.link(bar)
-    pts = [(hx, ya) for ya in y_axes for hx in holes_x]
+    pts = [(hx, ya) for ya in y_axes for hx in holes_x] if m3_points is None else list(m3_points)   # m3_points: only the tapped ones
     boolean_diff(bar, cylinders(pts, BAR_M3_D / 2 * MM, z_ref - BAR_M3_DEPTH * MM, z_ref + 1 * MM, 24), bar.name)
     zc = z_ref - BAR_M4_BELOW * MM
     d = BAR_M4_DEPTH * MM
@@ -241,7 +241,7 @@ def measure_bar(bar, z_top, m3_points, m4_y_centre):
     m4 = []
     zc = z_top - BAR_M4_BELOW * MM
     for end, (xo, dx) in (("x0", (ex[0] - lead, 1.0)), ("x1", (ex[1] + lead, -1.0))):
-        r = measure_hole(tree, (xo, 0, 0), Vector((dx, 0, 0)), 1, 2, m4_y_centre, zc, thresh=lead + 6 * MM)
+        r = measure_hole(tree, (xo, 0, 0), Vector((dx, 0, 0)), 1, 2, m4_y_centre, zc, thresh=lead + 0.5 * BAR_M4_DEPTH * MM)
         m4.append((end, None, None, None, None, None) if r is None else
                   (end, r[0], r[1], r[2] / MM, r[3] / MM, (r[4] - lead) / MM))
     return {"edges": ex, "m3": m3, "m4": m4}
