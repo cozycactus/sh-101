@@ -34,6 +34,7 @@
 | C | C64 | ESS105M050AB2AA (KEMET) | — | — | 2 выв., нет отверстий |
 | LP | LP1, LP2 | PLP2-125 (Bivar) | — | — | механика, 2 шт., не на плате |
 | SO | SO1, SO2, SO3, SO4, SO5, SO6, SO7, SO8 | 970100321 (Würth Elektronik) | — | — | механика, 8 шт., не на плате |
+| H | H1, H2, H3, H4, H5, H6, H7 | 970120321 (Würth Elektronik) | — | — | механика, 7 шт., не на плате |
 | CAP | колпачки RV10–RV25 | SH101-CAP-PTA × 13, SH101-CAP-PTL30 × 3 (печать JLC3DP) | — | — | механика, 16 шт. + 2 запасных + 4 пробных, не на плате |
 | R | 33 шт., 16 номиналов | Yageo MFR-25FBF52-* | 2.43 (артефакт, см. ниже) | — | — |
 
@@ -227,6 +228,15 @@ C60 — 10 нФ с шагом 5 мм, C162 — 10 нФ с шагом 2,5 мм (�
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | main | SO1, SO2, SO3, SO4, SO5, SO6, SO7, SO8 | M3 hex standoff 10 mm, female-female, steel, 5.5 AF | [970100321](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970100321/6174761) | Würth Elektronik | DigiKey | 25 860 | Active (DigiKey part status) | — | — | механика, 8 шт., не на плате | — |
 | alt | SO1, SO2, SO3, SO4, SO5, SO6, SO7, SO8 | M3 hex standoff 10 mm, female-female, steel, 5.5 AF | [970100321](https://www.mouser.com/ProductDetail/710-970100321) | Würth Elektronik | Mouser | 17 516 | no EOL/NRND flag (Mouser product page) | — | — | механика, 8 шт., не на плате | — |
+
+## Стойки synth–control M3 × 12 мм (механика)
+
+Решение пользователя 7 ноября 2026: 7 стоек Würth 970120321 (WA-SSTII, M3, 12 мм, мама-мама, сталь, под ключ 5,5) между synth и control board в отверстиях H1–H7. Крепёж: 14 шт. M3 × 6, pan head, по одному с каждой стороны каждой стойки; MPN не выбран — открытый пункт.
+
+| Ранг | Позиции | Номинал | MPN | Производитель | Дистрибьютор | Склад | Статус | откл., мм | kicad_rot | +лишн / −недост. | лапки, мм |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| main | H1, H2, H3, H4, H5, H6, H7 | M3 hex standoff 12 mm, female-female, steel, 5.5 AF | [970120321](https://www.digikey.com/en/products/result?keywords=732-10553-ND) | Würth Elektronik | DigiKey | 1 119 | Active (DigiKey part status); $0.45 @1 | — | — | механика, 7 шт., не на плате | — |
+| alt | H1, H2, H3, H4, H5, H6, H7 | M3 hex standoff 12 mm, female-female, steel, 5.5 AF | [970120321](https://www.mouser.com/ProductDetail/710-970120321) | Würth Elektronik | Mouser | 3 656 | no EOL/NRND flag (Mouser product page); $0.44 @1 | — | — | механика, 7 шт., не на плате | — |
 
 ## Колпачки движков RV10–RV25 (механика панели, печать JLC3DP)
 

@@ -52,6 +52,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 import z_rails
+import standoffs
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -670,6 +671,7 @@ def main():
                         new=pnl_new)
     tune_panel_materials(pnl)
     hardware(hw_col)
+    standoffs.replace_standoff_meshes()
     rails = make_rails(hw_col, opt["rails"])
     groups = {"control board": [o for o in ctl_col.all_objects if o.type == "MESH"],
               "synth board": [o for o in bpy.data.collections["SynthBoard"].all_objects if o.type == "MESH"],
