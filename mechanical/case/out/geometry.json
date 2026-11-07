@@ -1,15 +1,44 @@
 {
   "date": "2026-11-07",
   "dimensions_mm": {
-    "cheek_front_height": 46.908,
-    "cheek_back_height": 112.887,
-    "cheek_depth": 266.316,
+    "cheek_front_height": 56.308,
+    "cheek_back_height": 122.287,
+    "cheek_depth": 211.217,
     "outer_width": 552.72,
     "inner_width": 528.72,
-    "y0_panel_plane_at_s0": 50.572,
+    "y0_panel_plane_at_s0": 59.972,
+    "y0_extra": 9.4,
     "plank_inner_x": -2.745,
-    "back_inner_x": 239.571,
+    "back_inner_x": 184.472,
     "top_edge_angle_deg": 20.0
+  },
+  "variants": {
+    "raise": {
+      "cheek_front_height": 56.308,
+      "cheek_back_height": 122.287,
+      "cheek_depth": 211.217,
+      "outer_width": 552.72,
+      "inner_width": 528.72,
+      "y0_panel_plane_at_s0": 59.972,
+      "y0_extra": 9.4,
+      "plank_inner_x": -2.745,
+      "back_inner_x": 184.472,
+      "top_edge_angle_deg": 20.0,
+      "default": true
+    },
+    "tail": {
+      "cheek_front_height": 46.908,
+      "cheek_back_height": 112.887,
+      "cheek_depth": 237.017,
+      "outer_width": 552.72,
+      "inner_width": 528.72,
+      "y0_panel_plane_at_s0": 50.572,
+      "y0_extra": 0.0,
+      "plank_inner_x": -2.745,
+      "back_inner_x": 210.272,
+      "top_edge_angle_deg": 20.0,
+      "note": "ALTERNATIVE: back wall moves back, no extra height"
+    }
   },
   "params": {
     "tilt_deg": 20.0,
@@ -26,13 +55,17 @@
       35.0
     ],
     "cable_pass": 15.0,
-    "max_back_extra": 60.0,
+    "power_zone_mode": "raise",
+    "zone_gap": 5.0,
+    "max_y0_extra": 40.0,
     "bar_t": 8.0,
     "bar_len": 528.3,
     "bar_w_outer": 12.0,
     "bar_w_mid": 20.0,
     "m4_depth": 4.0,
     "m4_edge_min": 5.0,
+    "m3_first_hole": 7.62,
+    "m3_end_min": 2.5,
     "m3_axes": [
       [
         5.4
@@ -66,12 +99,16 @@
       "hole_d": 12.7,
       "max_panel_t": 4.0,
       "flange_d": 16.0,
-      "thread": "M12.7 x 1.0"
+      "thread": "M12.7 x 1.0",
+      "thread_len": 9.0
     },
     "jack_clear": 0.3,
     "jack_remaining": 3.0,
     "jack_cb_d": 22.0,
-    "jack_corner_min": 15.0
+    "jack_corner_min": 15.0,
+    "jack_nut_depth": null,
+    "jack_nut_margin": 2.0,
+    "jack_y_above_floor": 25.0
   },
   "bars": [
     {
@@ -96,12 +133,12 @@
       ],
       "m4_cheek": [
         7.006236298018125,
-        48.86525195359303
+        58.26525195359302
       ],
       "m3_cheek": [
         [
           5.074340152243906,
-          52.41881035074126
+          61.81881035074126
         ]
       ]
     },
@@ -128,16 +165,16 @@
       ],
       "m4_cheek": [
         43.13741756723631,
-        62.01592646446498
+        71.41592646446499
       ],
       "m3_cheek": [
         [
           36.69499684168972,
-          63.927788173650015
+          73.32778817365
         ],
         [
           46.86716946169718,
-          67.63015622515037
+          77.03015622515038
         ]
       ]
     },
@@ -163,12 +200,12 @@
       ],
       "m4_cheek": [
         162.80727282432176,
-        105.57219171698891
+        114.9721917169889
       ],
       "m3_cheek": [
         [
           161.97951550797097,
-          109.5276237825448
+          118.9276237825448
         ]
       ]
     }
@@ -177,27 +214,27 @@
     {
       "name": "floor",
       "w": 528.72,
-      "h": 266.3157377101138,
+      "h": 211.21673771011382,
       "holes": [],
       "pockets": [],
       "standoffs": [
         [
-          180.3157377101138,
+          125.21673771011383,
           210.36,
           2.5
         ],
         [
-          248.3157377101138,
+          193.21673771011382,
           210.36,
           2.5
         ],
         [
-          180.3157377101138,
+          125.21673771011383,
           318.36,
           2.5
         ],
         [
-          248.3157377101138,
+          193.21673771011382,
           318.36,
           2.5
         ]
@@ -207,11 +244,11 @@
     {
       "name": "back",
       "w": 528.72,
-      "h": 100.88659125334401,
+      "h": 110.286591253344,
       "holes": [
         [
           264.36,
-          67.94329562667201,
+          25.0,
           13.0
         ]
       ],
@@ -219,7 +256,7 @@
         {
           "kind": "counterbore",
           "x": 264.36,
-          "y": 67.94329562667201,
+          "y": 25.0,
           "d": 22.0,
           "depth": 9.0,
           "side": "inside"
@@ -230,7 +267,7 @@
     {
       "name": "plank",
       "w": 528.72,
-      "h": 39.2755831853947,
+      "h": 48.6755831853947,
       "holes": [],
       "pockets": [],
       "bevel_top_deg": 20.0
@@ -240,43 +277,47 @@
     "w": 120.0,
     "depth": 80.0,
     "h": 35.0,
-    "x0": 159.571,
-    "x1": 239.571,
-    "u0": 174.3157377101138,
+    "x0": 104.47200000000001,
+    "x1": 184.472,
+    "u0": 119.21673771011383,
     "v0": 204.36,
     "holes": [
       [
-        180.3157377101138,
+        125.21673771011383,
         210.36,
         2.5
       ],
       [
-        248.3157377101138,
+        193.21673771011382,
         210.36,
         2.5
       ],
       [
-        180.3157377101138,
+        125.21673771011383,
         318.36,
         2.5
       ],
       [
-        248.3157377101138,
+        193.21673771011382,
         318.36,
         2.5
       ]
     ],
-    "note": "centred across the width; against the back wall"
+    "mode": "raise",
+    "note": "centred across the width; rear face against the back wall"
   },
   "dc_jack": {
     "x": 264.36,
-    "y": 67.94329562667201,
+    "y": 25.0,
+    "y_abs": 37.0,
     "hole_d": 13.0,
     "cb_d": 22.0,
     "cb_depth": 9.0,
     "remaining": 3.0,
     "max_panel_t": 4.0,
     "side": "inside",
+    "nut_depth": 6.0,
+    "nut_r": 10.0,
     "note": "max_panel_t and cb_d are ASSUMPTIONS (datasheet silent)"
   },
   "cheek": [
@@ -285,38 +326,38 @@
       0.0
     ],
     [
-      251.571,
+      196.472,
       0.0
     ],
     [
-      251.571,
-      112.88659125334401
+      196.472,
+      122.286591253344
     ],
     [
       166.53011574641346,
-      112.88659125334401
+      122.286591253344
     ],
     [
       -14.74473771011382,
-      46.90794037420027
+      56.30794037420027
     ]
   ],
   "cheek_holes": [
     [
       7.006236298018125,
-      48.86525195359303,
+      58.26525195359302,
       4.5,
       "rail_m4"
     ],
     [
       43.13741756723631,
-      62.01592646446498,
+      71.41592646446499,
       4.5,
       "rail_m4"
     ],
     [
       162.80727282432176,
-      105.57219171698891,
+      114.9721917169889,
       4.5,
       "rail_m4"
     ],
@@ -327,32 +368,26 @@
       "screw"
     ],
     [
-      78.02717485992412,
+      90.86363114494308,
       6.0,
       4.0,
       "screw"
     ],
     [
-      158.79908742996207,
+      184.472,
       6.0,
       4.0,
       "screw"
     ],
     [
-      239.571,
-      6.0,
-      4.0,
-      "screw"
-    ],
-    [
-      245.571,
+      190.472,
       24.0,
       4.0,
       "screw"
     ],
     [
-      245.571,
-      100.88659125334401,
+      190.472,
+      110.286591253344,
       4.0,
       "screw"
     ],
@@ -364,7 +399,7 @@
     ],
     [
       -8.74473771011382,
-      37.09176177979749,
+      46.491761779797486,
       4.0,
       "screw"
     ]
@@ -384,19 +419,19 @@
     ],
     [
       "cheek_R",
-      801.0357377101138,
+      745.9367377101139,
       0.0,
       false
     ],
     [
       "back",
-      1070.3514754202276,
+      960.1534754202278,
       0.0,
       false
     ],
     [
       "plank",
-      1602.0714754202277,
+      1491.8734754202278,
       0.0,
       false
     ]
@@ -408,15 +443,15 @@
     "max_panel_t": "4.0 mm ASSUMPTION (CLIFF datasheet silent; parts.json)",
     "jack_remaining": "3.0 mm designed wall after the counterbore, controller ruling M5",
     "jack_cb_d": "22 mm ASSUMPTION: nut AF not stated in the datasheet",
-    "jack_position": "centred across width, mid-height between power zone top and back wall top (the inside nut protrudes ~6 mm toward the 3U envelope, which is only 5 mm away: verify with a sample jack)",
-    "kerf": "3.0 mm ASSUMPTION (parts.json)",
-    "power_zone": "centred across the width, against the back wall; the back wall moves back as far as the 15 mm pass needs (max_back_extra 60 mm)",
-    "max_back_extra": "60 mm: assumption, upper bound on extra case depth (default zone needs ~55)",
+    "jack_position": "centred across the width; axis 25 mm above the floor top, inside the zone height band (below zone top minus flange radius). The nut volume (flange_d/2+2 radius, thread_len - wall = 6 mm deep from the inner face) is checked to stay >= clearance from the 3U envelope. In raise mode the envelope rear face is 5 mm in front of the back wall, so this check is real; in tail mode it is far.",
+    "power_zone": "ruling M7: default mode 'raise' keeps the case compact: zone against the back wall, back wall 5 mm behind the 3U envelope, y0 raised by y0_extra=9.4 mm until zone-to-envelope gap >= zone_gap 5 mm and the vertical gap at the zone rear-top corner >= cable_pass 15 mm. 'tail' (see variants) is the alternative with the back wall moved back.",
+    "max_y0_extra": "40 mm: ASSUMPTION, cap on extra height the zone may cost",
     "standoff_d": "2.5 mm M3 pilot in wood: assumption",
-    "rail_axis_offset": "not used: Amendment 2, all rails are aluminium bars",
     "m3_cols_x": "from panels/sh101-panel-3u/panel.json rail_holes (unique x, sorted); bar left end = first_hole_x - 7.62; ALL three bars use the 3U columns: ASSUMPTION for the 1U bar until the 1U panel spec",
+    "rail_axis_offset": "not used: Amendment 2, all rails are aluminium bars",
     "bars": "plan Global Constraints table; M4 on the bar section centre line",
-    "screws": "regular layout: 12 mm from cheek corners, pitch <= 120 mm, dia 4.0, csk 8",
-    "cheek_L_R": "same contour; the second cheek is the mirror image"
+    "screws": "regular layout: 12 mm from cheek corners, pitch <= 120, dia 4.0, csk 8",
+    "cheek_L_R": "same contour; the second cheek is the mirror image",
+    "kerf": "3.0 mm ASSUMPTION (parts.json)"
   }
 }

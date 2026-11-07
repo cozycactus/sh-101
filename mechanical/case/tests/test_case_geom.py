@@ -45,9 +45,15 @@ def test_inner_width(t):
 def test_tilt():
     c = cg.build(P())
     assert cg.top_edge_angle(c) == pytest.approx(20.0, abs=0.2)
+    # independently written numbers: s=177.8 on the face plane (d=-1.6), cos/sin of 20 deg
+    assert c.cheek[3][0] == pytest.approx(177.8 * 0.9396926 - 1.6 * 0.3420201, abs=1e-3)
+    assert c.cheek[3][1] - c.y0 == pytest.approx(1.6 * 0.9396926 + 177.8 * 0.3420201, abs=1e-3)
 
 
 def test_clearance_envelope():
+    c = cg.build(P(power_zone_mode="tail"))
+    # lowest point of the 1U panel extent: s=2.4, d=35+1.6 -> y0 = 12 + 5 + 36.6 cos - 2.4 sin
+    assert c.y0 == pytest.approx(17.0 + 36.6 * 0.9396926 - 2.4 * 0.3420201, abs=1e-3)
     c = cg.build(P())
     assert c.floor_top == pytest.approx(12.0)
     for name, poly in c.env.items():
@@ -85,12 +91,20 @@ def test_bars():
 
 
 def test_bars_errors():
-    with pytest.raises(cg.CaseError, match="bar"):
+    with pytest.raises(cg.CaseError, match="intersects"):
         cg.build(P(bar_w_outer=40.0))        # crosses the middle bar
-    with pytest.raises(cg.CaseError, match="bar"):
+    with pytest.raises(cg.CaseError, match="leaves its row"):
         cg.build(P(bar_w_outer=200.0))       # leaves its row
-    with pytest.raises(cg.CaseError, match="bar"):
+    with pytest.raises(cg.CaseError, match="intersects"):
         cg.build(P(bar_w_mid=80.0))          # hits both outer bars
+    with pytest.raises(cg.CaseError, match="thicker than rail_depth"):
+        cg.build(P(bar_t=11.0))
+
+
+def test_check_flags_bar_problems():
+    c = cg.build(P())
+    c.bars[0]["s1"] = 40.0                   # now crosses the middle bar
+    assert any("intersects" in m for m in cg.check(c))
 
 
 def test_m4_edge_distance():
@@ -120,29 +134,58 @@ def test_cheek_top_edge():
     assert c.plank_inner <= min(x for x, _ in c.env["1U"]) - 5.0 + 1e-6
 
 
-def test_power_zone():
+@pytest.mark.parametrize("mode", ["raise", "tail"])
+def test_power_zone(mode):
     import shapely.geometry as sg
-    c = cg.build(P())
+    c = cg.build(P(power_zone_mode=mode))
     z = c.power_zone
     assert (z["w"], z["depth"], z["h"]) == (120.0, 80.0, 35.0)
     assert len(z["holes"]) == 4
+    assert z["x1"] == pytest.approx(c.back_inner)          # rear face on the back wall
     box = sg.box(z["x0"], c.floor_top, z["x1"], c.floor_top + 35.0)
     for k in ("3U", "1U"):
-        env = sg.Polygon(c.env[k])
-        assert box.intersection(env).area == pytest.approx(0.0, abs=1e-9)
-        assert box.distance(env) >= 15.0 - 1e-6
-    assert z["x1"] <= c.back_inner + 1e-9
+        assert box.intersection(sg.Polygon(c.env[k])).area == pytest.approx(0.0, abs=1e-9)
+    assert box.distance(sg.Polygon(c.env["3U"])) >= 5.0 - 1e-6
+    # vertical gap at the rear-top corner: underside line of the 3U envelope (d = 42.9)
+    xa, ya = c.env["3U"][3]
+    gap = ya + (z["x1"] - xa) * math.tan(TH) - (c.floor_top + 35.0)
+    assert gap >= 15.0 - 1e-6
+    assert c.inner_w - 120.0 >= 2 * 15.0
+    # back wall stays 5 mm behind the 3U rear face (no tail) in raise mode
+    rear = max(x for x, _ in c.env["3U"])
+    if mode == "raise":
+        assert c.back_inner == pytest.approx(rear + 5.0, abs=1e-3)
+        assert c.y0_extra > 0
+    else:
+        assert c.back_inner > rear + 5.0 and c.y0_extra == 0
+
+
+def test_power_zone_modes_compare():
+    r, t = cg.build(P()), cg.build(P(power_zone_mode="tail"))
+    assert r.front_h > t.front_h and r.depth < t.depth
+    assert r.y0 - t.y0 == pytest.approx(r.y0_extra, abs=1e-6)
 
 
 def test_power_zone_not_fitting():
     with pytest.raises(cg.CaseError, match="power zone"):
         cg.build(P(power_zone=(120.0, 80.0, 90.0)))
+    with pytest.raises(cg.CaseError, match="power zone"):
+        cg.build(P(max_y0_extra=2.0))
+    with pytest.raises(cg.CaseError, match="lateral"):
+        cg.build(P(power_zone=(500.0, 80.0, 35.0)))
 
 
 def test_depth_1u_45():
     c35 = cg.build(P())
     c45 = cg.build(P(depth_1u=45.0))
-    assert c45.front_h > c35.front_h
+    # compact mode: the power zone already forces y0 up by more than 1U depth would, so
+    # the front height is unchanged (within 0.01 mm); it grows when 1U binds (tail mode)
+    assert c45.front_h == pytest.approx(c35.front_h, abs=0.01)
+    assert c45.y0_extra < c35.y0_extra
+    t35 = cg.build(P(power_zone_mode="tail"))
+    t45 = cg.build(P(depth_1u=45.0, power_zone_mode="tail"))
+    assert t45.front_h > t35.front_h
+    assert cg.check(t45) == []
     assert cg.check(c45) == []
 
 
@@ -156,6 +199,15 @@ def test_jack_counterbore():
     assert j["hole_d"] == pytest.approx(12.7 + 0.3)
     back = next(p for p in c.parts if p["name"] == "back")
     assert 15 <= j["x"] <= back["w"] - 15 and 15 <= j["y"] <= back["h"] - 15
+    # nut volume (6 mm deep, radius flange/2+2) clear of the envelope; band placement
+    assert j["nut_depth"] == pytest.approx(9.0 - 3.0) and j["nut_r"] == pytest.approx(10.0)
+    assert c.floor_top + 25.0 == pytest.approx(j["y_abs"])
+    assert j["y_abs"] <= c.floor_top + 35.0 - 8.0
+    import shapely.geometry as sg
+    nut = sg.box(c.back_inner - 6.0, j["y_abs"] - 10.0, c.back_inner, j["y_abs"] + 10.0)
+    for q in c.env.values():
+        assert nut.distance(sg.Polygon(q)) >= 5.0 - 1e-6
+    assert j["x"] - 10 >= 15 and j["y"] - 10 >= 0
     with pytest.raises(cg.CaseError, match="jack"):
         cg.build(P(jack_remaining=1.5))
     with pytest.raises(cg.CaseError, match="jack"):
@@ -199,3 +251,31 @@ def test_m3_cols():
         assert len(cols) == n
         assert cols == sorted(cols)
     assert c.bars[0]["m3_cols_x"] == c.bars[2]["m3_cols_x"]
+
+
+def test_plank_and_screws():
+    c = cg.build(P())
+    plank = next(q for q in c.parts if q["name"] == "plank")
+    assert plank["bevel_top_deg"] == 20.0
+    assert all(q["bevel_top_deg"] == 0.0 for q in c.parts if q["name"] != "plank")
+    import shapely.geometry as sg
+    poly = sg.Polygon(c.cheek)
+    screws = [h for h in c.cheek_holes if h[3] == "screw"]
+    assert all(h[2] == 4.0 for h in screws)
+    assert all(poly.exterior.distance(sg.Point(h[0], h[1])) >= 5.0 for h in screws)
+    floor = sorted(h[0] for h in screws if h[1] == pytest.approx(6.0))
+    back = sorted(h[1] for h in screws if h[0] == pytest.approx(c.back_inner + 6.0))
+    front = sorted(h[1] for h in screws if h[0] == pytest.approx(c.plank_inner - 6.0))
+    assert len(floor) + len(back) + len(front) == len(screws)
+    for line in (floor, back, front):
+        assert len(line) >= 2
+        assert all(b - a <= 120.0 + 1e-6 for a, b in zip(line, line[1:]))
+    assert floor[0] == pytest.approx(c.plank_inner - 12.0 + 12.0)
+    assert back[0] == pytest.approx(c.floor_top + 12.0)
+
+
+def test_hole_spacing_check():
+    c = cg.build(P())
+    x, y, d, k = c.cheek_holes[0]
+    bad = replace(c, cheek_holes=c.cheek_holes + [(x + 3.0, y, 4.0, "screw")])
+    assert any("too close" in m for m in cg.check(bad))

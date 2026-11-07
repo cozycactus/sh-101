@@ -24,6 +24,11 @@ PARTS_JSON = Path(__file__).resolve().parents[1] / "parts.json"
 OUT_JSON = Path(__file__).resolve().parents[1] / "out" / "geometry.json"
 
 
+SPEC_INNER_W = 528.72   # spec invariants, +-0.2 each
+SPEC_TILT = 20.0
+SPEC_TOL = 0.2
+
+
 class CaseError(Exception):
     """Impossible case geometry."""
 
@@ -50,7 +55,9 @@ class Params:
     inner_w: float = 528.72
     power_zone: tuple = (120.0, 80.0, 35.0)   # width, depth (along x), height
     cable_pass: float = 15.0
-    max_back_extra: float = 60.0     # assumption: max extra case depth the zone may cost
+    power_zone_mode: str = "raise"   # "raise": compact, y0 goes up; "tail": back wall moves back
+    zone_gap: float = 5.0            # min distance zone -> 3U envelope
+    max_y0_extra: float = 40.0       # ASSUMPTION: cap on the extra height the zone may cost
     # bars (Amendment 2)
     bar_t: float = 8.0
     bar_len: float = 528.3
@@ -58,6 +65,8 @@ class Params:
     bar_w_mid: float = 20.0
     m4_depth: float = 4.0
     m4_edge_min: float = 5.0
+    m3_first_hole: float = 7.62      # first panel column from the bar's left end
+    m3_end_min: float = 2.5          # last M3 column to the bar end
     m3_axes: tuple = ((5.4,), (39.05, 49.875), (172.375,))
     # rows (s from the lower edge of the 1U row)
     row_1u: float = 44.45
@@ -77,6 +86,9 @@ class Params:
     jack_remaining: float = 3.0      # wall left after the counterbore
     jack_cb_d: float = 22.0          # ASSUMPTION: nut AF not stated in datasheet
     jack_corner_min: float = 15.0
+    jack_nut_depth: float = None     # None -> thread_len - jack_remaining (9.0 - 3.0 = 6.0)
+    jack_nut_margin: float = 2.0     # nut radius = flange_d/2 + margin
+    jack_y_above_floor: float = 25.0 # jack axis height above the floor top (zone band)
 
 
 @dataclass
@@ -86,6 +98,7 @@ class Case:
     outer_w: float
     y0: float
     floor_top: float
+    y0_extra: float
     plank_inner: float
     back_inner: float
     front_h: float
@@ -115,38 +128,42 @@ def _env(p, y0, th):
             {"1U": d1u, "3U": d3u})
 
 
-def _bars(p, th):
-    top = p.row_1u + p.row_3u                 # 177.8
-    mid_c = p.row_1u
-    spec = [("1U-bottom", 0.0, p.bar_w_outer, p.m3_axes[0]),
-            ("mid", mid_c - p.bar_w_mid / 2, mid_c + p.bar_w_mid / 2, p.m3_axes[1]),
-            ("3U-top", top - p.bar_w_outer, top, p.m3_axes[2])]
-    cols = panel_cols()
-    m3_cols = [round(x - cols[0] + 7.62, 3) for x in cols]
-    bars = []
-    for name, s0, s1, axes in spec:
-        bars.append({"name": name, "s0": s0, "s1": s1, "d0": 0.0, "d1": p.bar_t,
-                     "len": p.bar_len, "m3_axes": list(axes), "m4_s": (s0 + s1) / 2,
-                     "m4_d": p.m4_depth, "m3_cols_x": list(m3_cols)})
-        if m3_cols[-1] >= p.bar_len - 2.5:
-            raise CaseError("bar M3 column too close to the bar end")
+def _bar_problems(bars, p) -> list[str]:
+    out = []
+    top = p.row_1u + p.row_3u
     bounds = [(0.0, p.row_1u), (0.0, top), (p.row_1u, top)]
     for b, (lo, hi) in zip(bars, bounds):
         if b["s0"] < lo - 1e-9 or b["s1"] > hi + 1e-9:
-            raise CaseError(f"bar {b['name']} s {b['s0']:.2f}..{b['s1']:.2f} leaves its row {lo}..{hi}")
-        if p.bar_t > p.rail_depth:
-            raise CaseError(f"bar {b['name']} thicker than rail_depth")
+            out.append(f"bar {b['name']} s {b['s0']:.2f}..{b['s1']:.2f} leaves its row {lo}..{hi}")
         for a in b["m3_axes"]:
             if not (b["s0"] < a < b["s1"]):
-                raise CaseError(f"bar {b['name']} does not cover its M3 axis s={a}")
+                out.append(f"bar {b['name']} does not cover its M3 axis s={a}")
     for a, b in zip(bars, bars[1:]):
         if a["s1"] > b["s0"] + 1e-9:
-            raise CaseError(f"bar {a['name']} intersects bar {b['name']}")
+            out.append(f"bar {a['name']} intersects bar {b['name']}")
+    return out
+
+
+def _bars(p, th):
+    top = p.row_1u + p.row_3u                 # 177.8
+    mid_c = p.row_1u
+    if p.bar_t > p.rail_depth:
+        raise CaseError(f"bar thicker than rail_depth ({p.bar_t:g} > {p.rail_depth:g})")
+    cols = panel_cols()
+    m3_cols = [round(x - cols[0] + p.m3_first_hole, 3) for x in cols]
+    if m3_cols[-1] >= p.bar_len - p.m3_end_min:
+        raise CaseError("bar M3 column too close to the bar end")
+    spec = [("1U-bottom", 0.0, p.bar_w_outer, p.m3_axes[0]),
+            ("mid", mid_c - p.bar_w_mid / 2, mid_c + p.bar_w_mid / 2, p.m3_axes[1]),
+            ("3U-top", top - p.bar_w_outer, top, p.m3_axes[2])]
+    bars = [{"name": name, "s0": s0, "s1": s1, "d0": 0.0, "d1": p.bar_t,
+             "len": p.bar_len, "m3_axes": list(axes), "m4_s": (s0 + s1) / 2,
+             "m4_d": p.m4_depth, "m3_cols_x": list(m3_cols)}
+            for name, s0, s1, axes in spec]
+    bad = _bar_problems(bars, p)
+    if bad:
+        raise CaseError("; ".join(bad))
     return bars
-
-
-def _gap_dist(box, polys, y0, p):
-    return min(box.distance(sg.Polygon(q)) for q in polys)
 
 
 def _line_y(x, y0, th, panel_t):
@@ -154,39 +171,68 @@ def _line_y(x, y0, th, panel_t):
     return yf + (x - xf) * math.tan(th)
 
 
+def _underside_y(env3u, x, th):
+    """y of the (extended) 3U envelope underside line at abscissa x."""
+    xa, ya = env3u[3]
+    return ya + (x - xa) * math.tan(th)
+
+
+def _zone_ok(p, th, env, ft, back_inner):
+    zw, zd, zh = p.power_zone
+    box = sg.box(back_inner - zd, ft, back_inner, ft + zh)
+    if box.distance(sg.Polygon(env["3U"])) < p.zone_gap - 1e-9:
+        return False
+    if box.intersection(sg.Polygon(env["1U"])).area > 1e-9:
+        return False
+    return _underside_y(env["3U"], back_inner, th) - (ft + zh) >= p.cable_pass - 1e-9
+
+
 def build(p: Params) -> Case:
+    """Build the case. Side effect: each bar dict gets `m4_cheek` (x, y) and `m3_cheek`
+    (list of (x, y)) in the cheek plane."""
     th = math.radians(p.tilt_deg)
     t = p.ply_t
     floor_top = t
     bars = _bars(p, th)
+    zw, zd, zh = p.power_zone
+    if p.inner_w - zw < 2 * p.cable_pass:
+        raise CaseError(f"power zone {zw:g} wide leaves no lateral wire channels in {p.inner_w:g}")
+    if p.power_zone_mode not in ("raise", "tail"):
+        raise CaseError(f"unknown power_zone_mode {p.power_zone_mode!r}")
 
     # height rule: smallest y0 putting every envelope `clearance` above the floor top
     env0, env_d = _env(p, 0.0, th)
-    y0 = floor_top + p.clearance - min(y for q in env0.values() for _, y in q)
-    env, _ = _env(p, y0, th)
-
-    # horizontal extents
+    y0_base = floor_top + p.clearance - min(y for q in env0.values() for _, y in q)
+    env, _ = _env(p, y0_base, th)
     plank_inner = min(0.0, min(x for x, _ in env["1U"]) - p.clearance)
     x_front = plank_inner - t
     back_inner = max(x for q in env.values() for x, _ in q) + p.clearance
 
-    # power zone, flush against the back wall; the wall moves back if the pass needs it
-    zw, zd, zh = p.power_zone
-    base_back = back_inner
-    while True:
-        box = sg.box(back_inner - zd, floor_top, back_inner, floor_top + zh)
-        ok = all(box.distance(sg.Polygon(q)) >= p.cable_pass - 1e-9 for q in env.values())
-        if ok:
-            break
-        back_inner += 0.1
-        if back_inner - base_back > p.max_back_extra:
-            raise CaseError(f"power zone {zw:g}x{zd:g}x{zh:g} does not fit: back wall would "
-                            f"move more than {p.max_back_extra:g} mm back (pass {p.cable_pass:g} mm)")
-    back_inner = round(back_inner, 3)
+    y0_extra = 0.0
+    if p.power_zone_mode == "raise":
+        step = 0.05
+        for k in range(int(round(p.max_y0_extra / step)) + 1):
+            env, _ = _env(p, y0_base + k * step, th)
+            if _zone_ok(p, th, env, floor_top, back_inner):
+                y0_extra = round(k * step, 2)
+                break
+        else:
+            raise CaseError(f"power zone {zw:g}x{zd:g}x{zh:g} does not fit: needs more than "
+                            f"{p.max_y0_extra:g} mm extra height (gap {p.zone_gap:g}, pass {p.cable_pass:g})")
+        y0 = y0_base + y0_extra
+        env, _ = _env(p, y0, th)
+    else:
+        y0 = y0_base
+        for _ in range(5000):
+            if _zone_ok(p, th, env, floor_top, back_inner):
+                break
+            back_inner += 0.1
+        else:
+            raise CaseError(f"power zone {zw:g}x{zd:g}x{zh:g} does not fit in tail mode")
+    back_inner = math.ceil(back_inner * 1000) / 1000
     x_back = back_inner + t
 
     # cheek contour
-    xf_line = -p.panel_t * math.sin(th)
     s_top = p.row_1u + p.row_3u
     xs_top = s_top * math.cos(th) - p.panel_t * math.sin(th)
     y_top_back = _line_y(xs_top, y0, th, p.panel_t)
@@ -233,20 +279,30 @@ def build(p: Params) -> Case:
     zhs = [(u0 + ins, v0 + ins), (u0 + zd - ins, v0 + ins),
            (u0 + ins, v0 + zw - ins), (u0 + zd - ins, v0 + zw - ins)]
     power_zone = {"w": zw, "depth": zd, "h": zh, "x0": zx0, "x1": zx1, "u0": u0, "v0": v0,
-                  "holes": [(u, v, p.standoff_d) for u, v in zhs],
-                  "note": "centred across the width; against the back wall"}
+                  "holes": [(u, v, p.standoff_d) for u, v in zhs], "mode": p.power_zone_mode,
+                  "note": "centred across the width; rear face against the back wall"}
 
-    # DC jack in the back wall
+    # DC jack in the back wall: axis inside the zone height band, nut volume kept clear
     back_h = y_top_back - floor_top
-    jy = ((floor_top + zh) + y_top_back) / 2 - floor_top
-    jx = p.inner_w / 2
-    cb_depth = t - p.jack_remaining
     mx = p.jack["max_panel_t"]
     if not (2.0 - 1e-9 <= p.jack_remaining <= mx + 1e-9):
         raise CaseError(f"jack counterbore leaves {p.jack_remaining:g} mm wall; need 2.0..{mx:g}")
+    nut_depth = p.jack_nut_depth if p.jack_nut_depth is not None else \
+        p.jack["thread_len"] - p.jack_remaining
+    r_nut = p.jack["flange_d"] / 2 + p.jack_nut_margin
+    jy_abs = max(t + p.jack_y_above_floor, floor_top + r_nut)
+    if jy_abs > floor_top + zh - p.jack["flange_d"] / 2 + 1e-9:
+        raise CaseError("jack axis does not fit inside the power zone height band")
+    nut = sg.box(back_inner - nut_depth, jy_abs - r_nut, back_inner, jy_abs + r_nut)
+    for k, q in env.items():
+        if nut.distance(sg.Polygon(q)) < p.clearance - 1e-9:
+            raise CaseError(f"jack nut volume closer than {p.clearance:g} mm to envelope {k}")
+    jx, jy = p.inner_w / 2, jy_abs - floor_top
+    cb_depth = t - p.jack_remaining
     hole_d = p.jack["hole_d"] + p.jack_clear
-    dc_jack = {"x": jx, "y": jy, "hole_d": hole_d, "cb_d": p.jack_cb_d, "cb_depth": cb_depth,
-               "remaining": t - cb_depth, "max_panel_t": mx, "side": "inside",
+    dc_jack = {"x": jx, "y": jy, "y_abs": jy_abs, "hole_d": hole_d, "cb_d": p.jack_cb_d,
+               "cb_depth": cb_depth, "remaining": t - cb_depth, "max_panel_t": mx,
+               "side": "inside", "nut_depth": nut_depth, "nut_r": r_nut,
                "note": "max_panel_t and cb_d are ASSUMPTIONS (datasheet silent)"}
 
     parts = [
@@ -262,9 +318,9 @@ def build(p: Params) -> Case:
     ]
 
     c = Case(params=p, inner_w=p.inner_w, outer_w=p.inner_w + 2 * t, y0=y0,
-             floor_top=floor_top, plank_inner=plank_inner, back_inner=back_inner,
-             front_h=y_front, back_h=y_top_back, depth=floor_len, cheek=cheek,
-             top_edge=top_edge, cheek_holes=holes, parts=parts, bars=bars,
+             floor_top=floor_top, y0_extra=y0_extra, plank_inner=plank_inner,
+             back_inner=back_inner, front_h=y_front, back_h=y_top_back, depth=floor_len,
+             cheek=cheek, top_edge=top_edge, cheek_holes=holes, parts=parts, bars=bars,
              power_zone=power_zone, dc_jack=dc_jack, env=env, env_d=env_d)
     bad = check(c)
     if bad:
@@ -279,15 +335,16 @@ def top_edge_angle(c: Case) -> float:
 
 def check(c: Case) -> list[str]:
     p = c.params
+    th = math.radians(p.tilt_deg)
     out: list[str] = []
     tol = 1e-6
-    if abs(c.inner_w - 528.72) > 0.2:
-        out.append(f"inner width {c.inner_w:.2f} not 528.72 +-0.2")
+    if abs(c.inner_w - p.inner_w) > tol or abs(c.inner_w - SPEC_INNER_W) > SPEC_TOL:
+        out.append(f"inner width {c.inner_w:.2f} not {SPEC_INNER_W} +-{SPEC_TOL}")
     if abs(c.outer_w - c.inner_w - 2 * p.ply_t) > tol:
         out.append("outer width != inner + 2*ply_t")
     ang = top_edge_angle(c)
-    if abs(ang - 20.0) > 0.2:
-        out.append(f"cheek top edge angle {ang:.2f} deg not 20 +-0.2")
+    if abs(ang - p.tilt_deg) > SPEC_TOL or abs(ang - SPEC_TILT) > SPEC_TOL:
+        out.append(f"cheek top edge angle {ang:.2f} deg not {SPEC_TILT:g} +-{SPEC_TOL}")
     for name, q in c.env.items():
         lo = min(y for _, y in q) - c.floor_top
         if lo < p.clearance - tol:
@@ -300,21 +357,28 @@ def check(c: Case) -> list[str]:
             out.append(f"envelope {name} {fr:.2f} mm from front plank (< {p.clearance:g})")
     if c.plank_inner > tol:
         out.append("front plank rear face passes s=0")
+    out += _bar_problems(c.bars, p)
     poly = sg.Polygon(c.cheek)
     for x, y, d, k in c.cheek_holes:
         if k == "rail_m4" and poly.exterior.distance(sg.Point(x, y)) < p.m4_edge_min - tol:
             out.append(f"M4 hole at ({x:.1f},{y:.1f}) closer than {p.m4_edge_min:g} mm to the edge")
-    for a, b in zip(c.bars, c.bars[1:]):
-        if a["s1"] > b["s0"] + tol:
-            out.append(f"bars {a['name']}/{b['name']} intersect")
+    hs = c.cheek_holes
+    for i, a in enumerate(hs):
+        for b in hs[i + 1:]:
+            if math.hypot(a[0] - b[0], a[1] - b[1]) < 2 * max(a[2], b[2]) - tol:
+                out.append(f"cheek holes ({a[0]:.1f},{a[1]:.1f}) and ({b[0]:.1f},{b[1]:.1f}) too close")
     z = c.power_zone
     box = sg.box(z["x0"], c.floor_top, z["x1"], c.floor_top + z["h"])
-    for name, q in c.env.items():
-        pq = sg.Polygon(q)
-        if box.intersection(pq).area > tol:
-            out.append(f"power zone intersects envelope {name}")
-        if box.distance(pq) < p.cable_pass - tol:
-            out.append(f"power zone pass to {name} < {p.cable_pass:g} mm")
+    p3 = sg.Polygon(c.env["3U"])
+    if box.intersection(p3).area > tol or box.distance(p3) < p.zone_gap - tol:
+        out.append(f"power zone closer than {p.zone_gap:g} mm to the 3U envelope")
+    if box.intersection(sg.Polygon(c.env["1U"])).area > tol:
+        out.append("power zone intersects the 1U envelope")
+    vg = _underside_y(c.env["3U"], z["x1"], th) - (c.floor_top + z["h"])
+    if vg < p.cable_pass - tol:
+        out.append(f"power zone vertical pass {vg:.2f} mm < {p.cable_pass:g}")
+    if p.inner_w - z["w"] < 2 * p.cable_pass - tol:
+        out.append("power zone leaves no lateral wire channels")
     if z["x1"] > c.back_inner + tol or z["x0"] < c.plank_inner:
         out.append("power zone outside the box")
     j = c.dc_jack
@@ -324,6 +388,11 @@ def check(c: Case) -> list[str]:
     if not (p.jack_corner_min <= j["x"] <= back["w"] - p.jack_corner_min
             and p.jack_corner_min <= j["y"] <= back["h"] - p.jack_corner_min):
         out.append("jack closer than 15 mm to the back-wall corners")
+    nut = sg.box(c.back_inner - j["nut_depth"], j["y_abs"] - j["nut_r"], c.back_inner,
+                 j["y_abs"] + j["nut_r"])
+    for k, q in c.env.items():
+        if nut.distance(sg.Polygon(q)) < p.clearance - tol:
+            out.append(f"jack nut volume closer than {p.clearance:g} mm to envelope {k}")
     return out
 
 
@@ -359,23 +428,36 @@ def pack_sheet(parts, sheet_w, sheet_h, kerf):
     return res
 
 
+def _dims(c):
+    return {"cheek_front_height": round(c.front_h, 3), "cheek_back_height": round(c.back_h, 3),
+            "cheek_depth": round(c.depth, 3), "outer_width": round(c.outer_w, 3),
+            "inner_width": c.inner_w, "y0_panel_plane_at_s0": round(c.y0, 3),
+            "y0_extra": c.y0_extra, "plank_inner_x": round(c.plank_inner, 3),
+            "back_inner_x": round(c.back_inner, 3),
+            "top_edge_angle_deg": round(top_edge_angle(c), 4)}
+
+
 def write_geometry(c: Case, path=OUT_JSON):
+    from dataclasses import replace
     pj = json.loads(PARTS_JSON.read_text())
     pl = pj["plywood"]
     pk = pack_sheet(sheet_parts(c), pl["sheet_w"], pl["sheet_h"], pl["kerf"])
     prm = asdict(c.params)
-    prm["jack"] = {k: c.params.jack[k] for k in ("mpn", "hole_d", "max_panel_t", "flange_d", "thread")}
+    prm["jack"] = {k: c.params.jack[k] for k in
+                   ("mpn", "hole_d", "max_panel_t", "flange_d", "thread", "thread_len")}
+    other = "tail" if c.params.power_zone_mode == "raise" else "raise"
+    alt = build(replace(c.params, power_zone_mode=other))
     doc = {
         "date": "2026-11-07",
-        "dimensions_mm": {
-            "cheek_front_height": round(c.front_h, 3), "cheek_back_height": round(c.back_h, 3),
-            "cheek_depth": round(c.depth, 3), "outer_width": round(c.outer_w, 3),
-            "inner_width": c.inner_w, "y0_panel_plane_at_s0": round(c.y0, 3),
-            "plank_inner_x": round(c.plank_inner, 3), "back_inner_x": round(c.back_inner, 3),
-            "top_edge_angle_deg": round(top_edge_angle(c), 4),
+        "dimensions_mm": _dims(c),
+        "variants": {
+            c.params.power_zone_mode: dict(_dims(c), default=True),
+            other: dict(_dims(alt), note="ALTERNATIVE: " + (
+                "back wall moves back, no extra height" if other == "tail"
+                else "compact case, y0 raised")),
         },
         "params": prm,
-        "bars": [{k: v for k, v in b.items()} for b in c.bars],
+        "bars": c.bars,
         "parts": c.parts, "power_zone": c.power_zone, "dc_jack": c.dc_jack,
         "cheek": c.cheek, "cheek_holes": c.cheek_holes,
         "sheet_layout": pk,
@@ -386,19 +468,27 @@ def write_geometry(c: Case, path=OUT_JSON):
             "max_panel_t": "4.0 mm ASSUMPTION (CLIFF datasheet silent; parts.json)",
             "jack_remaining": "3.0 mm designed wall after the counterbore, controller ruling M5",
             "jack_cb_d": "22 mm ASSUMPTION: nut AF not stated in the datasheet",
-            "jack_position": "centred across width, mid-height between power zone top and back "
-                             "wall top (the inside nut protrudes ~6 mm toward the 3U envelope, "
-                             "which is only 5 mm away: verify with a sample jack)",
-            "kerf": "3.0 mm ASSUMPTION (parts.json)",
-            "power_zone": "centred across the width, against the back wall; the back wall moves "
-                          f"back as far as the 15 mm pass needs (max_back_extra {c.params.max_back_extra:g} mm)",
-            "max_back_extra": "60 mm: assumption, upper bound on extra case depth (default zone needs ~55)",
+            "jack_position": "centred across the width; axis 25 mm above the floor top, inside "
+                             "the zone height band (below zone top minus flange radius). The nut "
+                             "volume (flange_d/2+2 radius, thread_len - wall = 6 mm deep from "
+                             "the inner face) is checked to stay >= clearance from the 3U "
+                             "envelope. In raise mode the envelope rear face is 5 mm in front of "
+                             "the back wall, so this check is real; in tail mode it is far.",
+            "power_zone": "ruling M7: default mode 'raise' keeps the case compact: zone against "
+                          "the back wall, back wall 5 mm behind the 3U envelope, y0 raised by "
+                          f"y0_extra={c.y0_extra} mm until zone-to-envelope gap >= zone_gap 5 mm "
+                          "and the vertical gap at the zone rear-top corner >= cable_pass 15 mm. "
+                          "'tail' (see variants) is the alternative with the back wall moved back.",
+            "max_y0_extra": "40 mm: ASSUMPTION, cap on extra height the zone may cost",
             "standoff_d": "2.5 mm M3 pilot in wood: assumption",
+            "m3_cols_x": "from panels/sh101-panel-3u/panel.json rail_holes (unique x, sorted); "
+                         "bar left end = first_hole_x - 7.62; ALL three bars use the 3U columns: "
+                         "ASSUMPTION for the 1U bar until the 1U panel spec",
             "rail_axis_offset": "not used: Amendment 2, all rails are aluminium bars",
-            "m3_cols_x": "from panels/sh101-panel-3u/panel.json rail_holes (unique x, sorted); bar left end = first_hole_x - 7.62; ALL three bars use the 3U columns: ASSUMPTION for the 1U bar until the 1U panel spec",
             "bars": "plan Global Constraints table; M4 on the bar section centre line",
-            "screws": "regular layout: 12 mm from cheek corners, pitch <= 120 mm, dia 4.0, csk 8",
+            "screws": "regular layout: 12 mm from cheek corners, pitch <= 120, dia 4.0, csk 8",
             "cheek_L_R": "same contour; the second cheek is the mirror image",
+            "kerf": "3.0 mm ASSUMPTION (parts.json)",
         },
     }
     Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -409,4 +499,4 @@ def write_geometry(c: Case, path=OUT_JSON):
 if __name__ == "__main__":
     case = build(Params())
     doc = write_geometry(case)
-    print(json.dumps(doc["dimensions_mm"], indent=2))
+    print(json.dumps({"dimensions_mm": doc["dimensions_mm"], "variants": doc["variants"]}, indent=2))
