@@ -40,7 +40,7 @@ PCB = ROOT / "sh101-control" / "sh-101_control_board.kicad_pcb"
 SYNTH = ROOT / "sh-101.kicad_pcb"
 COPPER = ROOT / "mechanical" / "roland-copper" / "work" / "copper.json"
 
-PANEL_T = 2.0                       # aluminium panel (panels/fab.md)
+PANEL_T = 1.6                       # aluminium panel, JLCPCB 1.6 mm (USER decision 2026-11-07; panels/fab.md)
 GAP = (0.5, 1.5)                    # cap underside above the panel face (spec "Высота")
 # Wurth WA-SSTII hex standoff, steel, M3 x 0.5 female-female, 5.5 mm AF: 9701{LL}0321, LL = length (mm).
 # Product pages checked on DigiKey 2026-11-07 (all Active, in stock): 10 25 860, 11 23 444, 12 1 119, 13 9 621,

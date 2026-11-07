@@ -2,7 +2,9 @@
 
 Date 2026-11-07. Basis: USER decision 2026-11-07 and Ruling P5.
 - S2/S3 become Grayhill 56DP30-01-2-AJN.
-- The panel face sits **12.0 mm** above the control board, on 10 mm standoffs.
+- The panel face sits **11.6 mm** above the control board, on 10 mm standoffs (**update 2026-11-07:** USER decision —
+  JLCPCB aluminium **1.6 mm** instead of PCBWay 2.0 mm; the face was 12.0, every height above the face below is now
+  0.4 mm larger, the cap gap 1.0 → **1.4**).
 - Caps are Davies 1300-F on the PTA levers and 1300-A on the PTL30 levers.
 
 All stock figures were read on the distributor product page in the browser on 2026-11-07. Machine-readable data:
@@ -40,7 +42,7 @@ Look:
 - **Knobs:** black matte anodised aluminium, diamond knurl, white line on top, Ø12.7 × 15.9. They are the same knob in two bores, so S2, S3 and RV9 match.
 
 ### Why 1300-F rather than 1300-C on the 0.9 mm PTA blade
-Both caps seat at 8.0 and give a +1.0 gap. Both are made for 1.6 mm-thick levers, so either is 0.7 mm loose across the 0.9 mm blade. 1300-F is the better fit:
+Both caps seat at 8.0 and give a +1.0 gap at face 12.0 (+1.4 at face 11.6). Both are made for 1.6 mm-thick levers, so either is 0.7 mm loose across the 0.9 mm blade. 1300-F is the better fit:
 1. **Defined, gripping seat.**
    - The DP blade widens from 3.0 at the tip to 4.0 at 10 mm. It is exactly 3.8 wide 8.0 mm below the tip.
    - So 1300-F's 3.8 mm slot wedges on the blade edges at the same moment the tip reaches the 8 mm slot bottom.
@@ -52,20 +54,20 @@ Both caps seat at 8.0 and give a +1.0 gap. Both are made for 1.6 mm-thick levers
 
 Check one sample first (see the top of this page).
 
-## Panel stack at face 12.0 (`panels/tools/stack.py` → `stack.json`, ok = true)
+## Panel stack at face 11.6 (`panels/tools/stack.py` → `stack.json`, ok = true; JLCPCB 1.6 mm panel, was 12.0)
 
-- **Standoffs:** Würth **970100321**, 10 mm. The panel underside is at 10.0 and the face at 12.0.
+- **Standoffs:** Würth **970100321**, 10 mm. The panel underside is at 10.0 and the face at 11.6 (1.6 mm aluminium).
 - **What sets the floor:** the S2/S3 Grayhill mounting face at 9.58. The 0.42 gap takes the supplied internal-tooth lockwasher, behind the panel.
 
 | Control group | Part | Top above the PCB | Above the face | Notes |
 |---|---|---:|---:|---|
-| RV10–RV21, RV24 | PTA3043-2015DP + 1300-F | lever 21.0 | lever +9.0 | **cap gap +1.0** (window 0.5–1.5) |
-| RV22, RV23, RV25 | PTL30-15O0-105A2 + 1300-A | lever 22.0 | lever +10.0 | **cap gap +1.0** |
-| S2, S3 | Grayhill 56DP30-01-2-AJN + OEJL-50-4-6 | shaft 25.46 | shaft +13.46, bushing +3.93 | knob underside **2.8** above the face (allowed 2.76–4.47: above the 2.26 mm nut); knob top +18.7; set screw at +10.0 on the flat (+7.1…+13.5); 6.7 mm of shaft held; **no shaft cut** |
-| RV9 | PTV09A-4025F-B104 + OEJL-50-4-7 | shaft 25.0 | +13.0 | knob underside **2.8** (allowed 0.5–4.0), the same height as S2/S3; set screw on the 12 mm flat; **no shaft cut** |
-| SW4, SW5, S7 | L203031MS02Q (actuator 03) | 18.62 | **+6.62** | L203021MS02Q (02) is not stocked (Mouser non-stocked, no DigiKey listing), so the approved 03 stays |
-| S6 | L102021MS02Q (actuator 02) | 17.60 | **+5.60** | DigiKey 1 157 |
-| D36, D37 | WP113IDT + PLP2-125 | lens ≤ 8.0 | dome **+0.8** | pipe lower end 8.83, 0.83 above the lens |
+| RV10–RV21, RV24 | PTA3043-2015DP + 1300-F | lever 21.0 | lever +9.4 | **cap gap +1.4** (window 0.5–1.5; was +1.0) |
+| RV22, RV23, RV25 | PTL30-15O0-105A2 + 1300-A | lever 22.0 | lever +10.4 | **cap gap +1.4** (was +1.0) |
+| S2, S3 | Grayhill 56DP30-01-2-AJN + OEJL-50-4-6 | shaft 25.46 | shaft +13.86, bushing +4.33 | knob underside **2.8** above the face (allowed 2.76–4.87: above the 2.26 mm nut); knob top +18.7; set screw at +10.0 on the flat (+7.5…+13.9); 7.1 mm of shaft held; **no shaft cut** |
+| RV9 | PTV09A-4025F-B104 + OEJL-50-4-7 | shaft 25.0 | +13.4 | knob underside **2.8** (allowed 0.5–4.4), the same height as S2/S3; set screw on the 12 mm flat; **no shaft cut** |
+| SW4, SW5, S7 | L203031MS02Q (actuator 03) | 18.62 | **+7.02** | L203021MS02Q (02) is not stocked (Mouser non-stocked, no DigiKey listing), so the approved 03 stays |
+| S6 | L102021MS02Q (actuator 02) | 17.60 | **+6.00** | DigiKey 1 157 |
+| D36, D37 | WP113IDT + PLP2-125 | lens ≤ 8.0 | dome **+0.8** | pipe lower end 8.43, 0.43 above the lens (PLP2 panel 1.19–2.36 mm: 1.6 fits) |
 
 The 8 standoff places in `standoffs.json` (requested from the control board) stay. They were re-checked against the new openings and the real cap sweeps, and all are fine.
 

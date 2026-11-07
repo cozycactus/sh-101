@@ -9,13 +9,13 @@
         "silk_text_thickness": 0.2
       },
       "rules": {
-        "min_clearance": 0.11,
-        "min_track_width": 0.11,
-        "min_copper_edge_clearance": 0.25,
+        "min_clearance": 0.127,
+        "min_track_width": 0.127,
+        "min_copper_edge_clearance": 0.4,
         "min_hole_clearance": 0.25,
-        "min_hole_to_hole": 0.41,
-        "min_through_hole_diameter": 0.8,
-        "min_text_height": 0.8,
+        "min_hole_to_hole": 0.45,
+        "min_through_hole_diameter": 1.0,
+        "min_text_height": 1.0,
         "min_text_thickness": 0.15,
         "min_silk_clearance": 0.0
       },

@@ -2,7 +2,7 @@
  "generated_by": "panels/tools/stack.py",
  "pcb": "sh101-control/sh-101_control_board.kicad_pcb",
  "bom_plan": "panels/bom_plan.json",
- "panel_t": 2.0,
+ "panel_t": 1.6,
  "gap_range": [
   0.5,
   1.5
@@ -28,13 +28,13 @@
    18.0
   ]
  },
- "face": 12.0,
+ "face": 11.6,
  "underside": 10.0,
  "floor": 9.58,
  "floor_ref": "S3",
  "floor_gap_to_panel": 0.42,
  "cap": {
-  "note": "Panel Task 3 (USER decision 2026-11-07, Ruling P5): slider caps and knobs for the 3U panel, face 12.0 mm above the control board (Wurth 970100321 10 mm standoffs). Stock read on the distributor product page in the browser, 2026-11-07. Dimensions from the manufacturer drawings (links in 'drawing'); insert_depth = lever tip to the lowest point of the cap when seated (caps) / bore depth from the knob underside (knobs). Knob seat heights are computed by panels/tools/stack.py (stack.json 'knob_seat'). STEP models: built from the drawings (no manufacturer STEP found), compared in mechanical/roland-copper/work/models3d/knobs/ and in panels/knobs.md.",
+  "note": "Panel Task 3 (USER decision 2026-11-07, Ruling P5): slider caps and knobs for the 3U panel, face 11.6 mm above the control board (Wurth 970100321 10 mm standoffs, JLCPCB aluminium 1.6 mm panel - USER decision 2026-11-07; was 12.0 with PCBWay 2.0 mm). Stock read on the distributor product page in the browser, 2026-11-07. Dimensions from the manufacturer drawings (links in 'drawing'); insert_depth = lever tip to the lowest point of the cap when seated (caps) / bore depth from the knob underside (knobs). Knob seat heights are computed by panels/tools/stack.py (stack.json 'knob_seat'). STEP models: built from the drawings (no manufacturer STEP found), compared in mechanical/roland-copper/work/models3d/knobs/ and in panels/knobs.md.",
   "slider_cap": {
    "mpn": "1300-F",
    "maker": "Davies Molding",
@@ -142,182 +142,182 @@
  "protrusion": {
   "D36": 0.8,
   "D37": 0.8,
-  "RV9": 13.0,
-  "RV10": 9.0,
-  "RV11": 9.0,
-  "RV12": 9.0,
-  "RV13": 9.0,
-  "RV14": 9.0,
-  "RV15": 9.0,
-  "RV16": 9.0,
-  "RV17": 9.0,
-  "RV18": 9.0,
-  "RV19": 9.0,
-  "RV20": 9.0,
-  "RV21": 9.0,
-  "RV22": 10.0,
-  "RV23": 10.0,
-  "RV24": 9.0,
-  "RV25": 10.0,
-  "S2": 13.46,
-  "S3": 13.46,
-  "S6": 5.6,
-  "S7": 6.62,
-  "SW4": 6.62,
-  "SW5": 6.62
+  "RV9": 13.4,
+  "RV10": 9.4,
+  "RV11": 9.4,
+  "RV12": 9.4,
+  "RV13": 9.4,
+  "RV14": 9.4,
+  "RV15": 9.4,
+  "RV16": 9.4,
+  "RV17": 9.4,
+  "RV18": 9.4,
+  "RV19": 9.4,
+  "RV20": 9.4,
+  "RV21": 9.4,
+  "RV22": 10.4,
+  "RV23": 10.4,
+  "RV24": 9.4,
+  "RV25": 10.4,
+  "S2": 13.86,
+  "S3": 13.86,
+  "S6": 6.0,
+  "S7": 7.02,
+  "SW4": 7.02,
+  "SW5": 7.02
  },
  "cap_gap": {
-  "RV10": 1.0,
-  "RV11": 1.0,
-  "RV12": 1.0,
-  "RV13": 1.0,
-  "RV14": 1.0,
-  "RV15": 1.0,
-  "RV16": 1.0,
-  "RV17": 1.0,
-  "RV18": 1.0,
-  "RV19": 1.0,
-  "RV20": 1.0,
-  "RV21": 1.0,
-  "RV22": 1.0,
-  "RV23": 1.0,
-  "RV24": 1.0,
-  "RV25": 1.0
+  "RV10": 1.4,
+  "RV11": 1.4,
+  "RV12": 1.4,
+  "RV13": 1.4,
+  "RV14": 1.4,
+  "RV15": 1.4,
+  "RV16": 1.4,
+  "RV17": 1.4,
+  "RV18": 1.4,
+  "RV19": 1.4,
+  "RV20": 1.4,
+  "RV21": 1.4,
+  "RV22": 1.4,
+  "RV23": 1.4,
+  "RV24": 1.4,
+  "RV25": 1.4
  },
  "insert_window": {
   "RV10": [
-   7.5,
-   8.5
+   7.9,
+   8.9
   ],
   "RV11": [
-   7.5,
-   8.5
+   7.9,
+   8.9
   ],
   "RV12": [
-   7.5,
-   8.5
+   7.9,
+   8.9
   ],
   "RV13": [
-   7.5,
-   8.5
+   7.9,
+   8.9
   ],
   "RV14": [
-   7.5,
-   8.5
+   7.9,
+   8.9
   ],
   "RV15": [
-   7.5,
-   8.5
+   7.9,
+   8.9
   ],
   "RV16": [
-   7.5,
-   8.5
+   7.9,
+   8.9
   ],
   "RV17": [
-   7.5,
-   8.5
+   7.9,
+   8.9
   ],
   "RV18": [
-   7.5,
-   8.5
+   7.9,
+   8.9
   ],
   "RV19": [
-   7.5,
-   8.5
+   7.9,
+   8.9
   ],
   "RV20": [
-   7.5,
-   8.5
+   7.9,
+   8.9
   ],
   "RV21": [
-   7.5,
-   8.5
+   7.9,
+   8.9
   ],
   "RV22": [
-   8.5,
-   9.5
+   8.9,
+   9.9
   ],
   "RV23": [
-   8.5,
-   9.5
+   8.9,
+   9.9
   ],
   "RV24": [
-   7.5,
-   8.5
+   7.9,
+   8.9
   ],
   "RV25": [
-   8.5,
-   9.5
+   8.9,
+   9.9
   ]
  },
  "bushing_above_face": {
-  "S2": 3.93,
-  "S3": 3.93
+  "S2": 4.33,
+  "S3": 4.33
  },
  "knob_seat": {
   "RV9": {
    "h": 2.8,
    "range": [
     0.5,
-    4.01
+    4.41
    ],
    "limit": "panel gap",
    "knob_top": 18.68,
    "setscrew_at": 10.04,
-   "shaft_above_face": 13.0,
+   "shaft_above_face": 13.4,
    "flat": [
-    1.0,
-    13.0
+    1.4,
+    13.4
    ],
-   "engaged": 6.21
+   "engaged": 6.61
   },
   "S2": {
    "h": 2.8,
    "range": [
     2.76,
-    4.47
+    4.87
    ],
    "limit": "above the nut",
    "knob_top": 18.68,
    "setscrew_at": 10.04,
-   "shaft_above_face": 13.46,
+   "shaft_above_face": 13.86,
    "flat": [
-    7.11,
-    13.46
+    7.51,
+    13.86
    ],
-   "engaged": 6.67
+   "engaged": 7.07
   },
   "S3": {
    "h": 2.8,
    "range": [
     2.76,
-    4.47
+    4.87
    ],
    "limit": "above the nut",
    "knob_top": 18.68,
    "setscrew_at": 10.04,
-   "shaft_above_face": 13.46,
+   "shaft_above_face": 13.86,
    "flat": [
-    7.11,
-    13.46
+    7.51,
+    13.86
    ],
-   "engaged": 6.67
+   "engaged": 7.07
   }
  },
  "light_pipe": {
   "D36": {
    "mpn": "PLP2-125",
    "dome_above_face": 0.8,
-   "lower_end_above_pcb": 8.825,
+   "lower_end_above_pcb": 8.425,
    "led_top_max": 8.0,
-   "clear_of_led": 0.825
+   "clear_of_led": 0.425
   },
   "D37": {
    "mpn": "PLP2-125",
    "dome_above_face": 0.8,
-   "lower_end_above_pcb": 8.825,
+   "lower_end_above_pcb": 8.425,
    "led_top_max": 8.0,
-   "clear_of_led": 0.825
+   "clear_of_led": 0.425
   }
  },
  "standoff_check": [],
@@ -662,13 +662,13 @@
    "kind": "rotary",
    "x": 123.70411,
    "y": 185.168497,
-   "rot": -22.0,
+   "rot": -148.5,
    "axis_dir": null,
    "mid": [
     123.70411,
     185.168497
    ],
-   "board_mpn": "KC34A30.001NPS",
+   "board_mpn": "56DP30-01-2-AJN",
    "pipe_mpn": null
   },
   {
@@ -677,13 +677,13 @@
    "kind": "rotary",
    "x": 182.220862,
    "y": 185.184907,
-   "rot": -21.5,
+   "rot": -148.5,
    "axis_dir": null,
    "mid": [
     182.220862,
     185.184907
    ],
-   "board_mpn": "KC34A30.001NPS",
+   "board_mpn": "56DP30-01-2-AJN",
    "pipe_mpn": null
   },
   {

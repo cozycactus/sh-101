@@ -6,13 +6,16 @@ rail_holes(outline, openings=(), log=None) -> [(x, y)]: Eurorack rail holes (Doe
     A hole closer than OPEN_CLEAR to an opening moves along the 5.08 grid (nearest free n, at most MAX_SHIFT_HP) or
     is dropped; `log` gets one entry per hole {"n", "row", "action": kept|moved|dropped, "to_n"}.
 openings(controls, parts) -> [Opening]: one per control, centred on Control.mid:
-    slider        slot travel + lever_w + 1.0 along the travel axis, lever_t + 0.6 across (Ruling P2);
-    slide_switch  slot travel + act_w + SWITCH_ALONG along, act_t + 0.6 across (see SWITCH_ALONG);
+    slider        slot travel + lever_w + 1.0 along the travel axis, lever_t + 0.6 across (Ruling P2), at least the
+                  fab's minimum slot width MIN_SLOT_W across, and long enough that the lever corner at the travel end
+                  keeps TRAVEL_CLEAR from the router-radius corner arcs (slot_length);
+    slide_switch  slot travel + act_w + SWITCH_ALONG along, act_t + 0.6 across (see SWITCH_ALONG), same two rules;
     rotary        round hole bushing_d + 0.4 (plan table "втулка ... + 0.4");
     pot_rotary    round hole shaft_d + 0.4 (bushingless PTV09: the shaft is what passes the panel);
     led + pipe    round hole = the light pipe's panel_hole_d (press fit, datasheet hole);
     led alone     window d + 0.3 by w + 0.3 along the LED's long side.
     Slot corners are rounded with the router radius ROUTER_R (panels/fab.md).
+Fab: JLCPCB aluminium 1.6 mm (USER decision 2026-11-07, replaces PCBWay 2.0 mm; panels/fab.md).
 standoff_holes(standoffs) -> [(x, y, d)] from panels/standoffs.json.
 opening_geometry(o) -> shapely polygon of an opening (rounded-rectangle slot or circle).
 """
@@ -44,14 +47,21 @@ RAIL_ZONE = 10.0         # rail strip at the top / bottom panel edge; the board 
 
 # ----------------------------------------------------------------------------------------------- openings
 OPEN_CLEAR = 1.5         # opening edge to rail / standoff hole edges and the panel edge (plan Global Constraints)
-ROUTER_R = 0.5           # internal corner radius of milled openings (panels/fab.md: PCBWay, 0.5 assumed)
-MAX_DRILL = 6.0          # PCBWay drills holes up to 6.0 mm; larger ones are CNC-milled -> Edge.Cuts circles
+# JLCPCB aluminium (panels/fab.md, jlcpcb.com/capabilities/pcb-capabilities read 2026-11-07):
+PANEL_T = 1.6            # aluminium 1.6 mm (JLC aluminium: 1.0 / 1.2 / 1.6 mm)
+MIN_SLOT_W = 1.6         # "Minimum slot width for aluminum/copper core PCB: 1.6mm"
+ROUTER_R = 0.8           # internal corner radius of milled openings: not published; the 1.6 mm minimum slot means a
+                         # cutter of at least 1.6 mm, so r = 0.8 is assumed (confirm at the engineering review)
+MAX_DRILL = 6.3          # JLC drills up to 6.3 mm; larger holes are CNC-routed -> Edge.Cuts circles
+MIN_HOLE = 1.0           # aluminium minimum drill: 1.0 in the JLC order form (capabilities page: 0.65), the stricter is used
+TRAVEL_CLEAR = 0.3       # plan: clearance from a moving lever / actuator to the opening edge over the whole travel
 SLIDER_ALONG = 1.0       # Ruling P2: travel + lever extent along the travel + 1.0
 SLIDER_ACROSS = 0.6      # lever extent across the travel + 0.6
 # Slide switches: the plan's table gives travel + act_w + 0.5 along the travel, i.e. 0.25 per end, which cannot keep
-# the plan's own "clearance >= 0.3 over the whole travel"; with the 0.5 router-radius corners and 0.3 across, the
-# actuator corner keeps 0.3 only when the along-travel margin is >= the corner radius (0.5 per end).  So switches
-# get the slider rule: + 1.0 along (0.5 per end), + 0.6 across.
+# the plan's own "clearance >= 0.3 over the whole travel"; with router-radius corners and 0.3 across, the actuator
+# corner keeps 0.3 only when the along-travel margin is >= the corner radius per end (Ruling P6, 0.5 at PCBWay).  So
+# switches get the slider rule + 1.0 along, + 0.6 across, and slot_length lengthens both kinds to the corner radius
+# (0.8 at JLCPCB: + 1.6 along).
 SWITCH_ALONG = 1.0
 SWITCH_ACROSS = 0.6
 ROUND_PLUS = 0.4         # rotary bushing / pot shaft: d + 0.4 (0.2 radial)
@@ -131,6 +141,21 @@ def _angle(v):
     return 0.0 if abs(a - 180.0) < 1e-9 else round(a, 9)
 
 
+def slot_length(travel, part_along, part_across, width, along_margin, r=ROUTER_R, clear=TRAVEL_CLEAR):
+    """Length of a slot for a part (part_along x part_across) moving `travel`: travel + part_along + along_margin, made
+    longer when the part's corner at the travel end would come closer than `clear` to a corner arc of radius r (the
+    arc zone starts r from the slot end and r from its side).  Rounded up to 0.01 mm."""
+    e, h, hw = (travel + part_along) / 2, part_across / 2, width / 2
+    a = e + along_margin / 2
+    k = h - (hw - r)                       # how far the part corner reaches into the corner-arc zone across the slot
+    if k > 1e-12:
+        rc = r - clear
+        if k > rc + 1e-9:
+            raise ValueError(f"slot {width} too narrow for a {part_across} part with {clear} clearance")
+        a = max(a, e + r - math.sqrt(max(rc * rc - k * k, 0.0)))
+    return math.ceil(round(2 * a, 9) * 100 - 1e-6) / 100
+
+
 def _slot(c, length, width, axis, note=""):
     return Opening(ref=c.ref, shape="slot", cx=c.mid[0], cy=c.mid[1], length=round(length, 6), width=round(width, 6),
                    angle=_angle(axis), r=ROUTER_R, kind=c.kind, note=note)
@@ -143,12 +168,18 @@ def _circle(c, d, note=""):
 def opening(c, parts=None):
     """The panel opening of one control (see the module docstring)."""
     e = c.parts
-    if c.kind == "slider":
-        return _slot(c, e["travel"] + e["lever_w"] + SLIDER_ALONG, e["lever_t"] + SLIDER_ACROSS, c.axis_dir,
-                     "Ruling P2: travel + lever_w + 1.0, lever_t + 0.6")
-    if c.kind == "slide_switch":
-        return _slot(c, e["travel"] + e["act_w"] + SWITCH_ALONG, e["act_t"] + SWITCH_ACROSS, c.axis_dir,
-                     f"travel + act_w + {SWITCH_ALONG}, act_t + {SWITCH_ACROSS}")
+    if c.kind in ("slider", "slide_switch"):
+        sl = c.kind == "slider"
+        along, across = (e["lever_w"], e["lever_t"]) if sl else (e["act_w"], e["act_t"])
+        m_along, m_across = (SLIDER_ALONG, SLIDER_ACROSS) if sl else (SWITCH_ALONG, SWITCH_ACROSS)
+        width = max(across + m_across, MIN_SLOT_W)
+        length = slot_length(e["travel"], along, across, width, m_along)
+        what = "lever" if sl else "act"
+        note = (("Ruling P2: " if sl else "") + f"travel + {what}_w + {m_along}, {what}_t + {m_across}"
+                + (f" -> fab minimum slot {MIN_SLOT_W}" if width > across + m_across + 1e-9 else "")
+                + (f"; lengthened to {length} for {TRAVEL_CLEAR} clearance at the r {ROUTER_R} corners"
+                   if length > e["travel"] + along + m_along + 1e-9 else ""))
+        return _slot(c, length, width, c.axis_dir, note)
     if c.kind == "rotary":
         note = f"bushing {e['bushing_d']} ({e.get('thread', '')}) + {ROUND_PLUS}"
         if e.get("antirot"):

@@ -1,4 +1,4 @@
-"""Task 3: slider caps and knobs (panels/knobs.json), the panel stack at face 12 (Ruling P5) and the clearance of every
+"""Task 3: slider caps and knobs (panels/knobs.json), the panel stack at face 11.6 (Ruling P5 with the JLCPCB 1.6 mm panel) and the clearance of every
 top-side part under the panel (panels/clearance.json)."""
 import json
 import math
@@ -133,9 +133,11 @@ def test_caps_fit_their_levers(ctl, knobs):
         assert k["body_w"] >= slot_w + 2.0, c.ref
 
 
-def test_stack_at_face_12(ctl, knobs):
+def test_stack_at_face_11_6(ctl, knobs):
+    """JLCPCB aluminium 1.6 mm (USER 2026-11-07): face 10.0 + 1.6 = 11.6 (was 12.0 with PCBWay 2.0 mm)."""
     st = stack.compute(ctl, knobs)
-    assert st.standoff_h == 10.0 and st.face == 12.0
+    assert stack.PANEL_T == 1.6
+    assert st.standoff_h == 10.0 and st.face == pytest.approx(11.6)
     assert st.ok, [d for d in st.decisions]
     for c in ctl:
         if c.kind == "slider":
@@ -151,7 +153,8 @@ def test_stack_at_face_12(ctl, knobs):
 
 def test_stack_json_written(ctl, knobs):
     sj = json.loads((ROOT / "panels" / "stack.json").read_text())
-    assert sj["ok"] is True and sj["face"] == 12.0 and sj["standoff"]["h"] == 10.0
+    assert sj["ok"] is True and sj["face"] == pytest.approx(11.6) and sj["standoff"]["h"] == 10.0
+    assert sj["panel_t"] == 1.6 and all(g == pytest.approx(1.4) for g in sj["cap_gap"].values())
     assert sj["standoff"]["mpn"] == "970100321"
     assert sj["cap"]["slider_cap"]["mpn"] == knobs["slider_cap"]["mpn"]
     assert sj["controls"][0].get("board_mpn") is not None or sj["controls"][0]["ref"].startswith("D")

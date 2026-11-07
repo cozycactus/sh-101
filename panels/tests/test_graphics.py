@@ -205,7 +205,7 @@ def test_title_text(built):
 
 def test_min_silk(built):
     fab = built["fab"]
-    assert fab["min_line"] == 0.15 and fab["min_text_h"] == 0.8          # panels/fab.md, PCBWay
+    assert fab["min_line"] == 0.15 and fab["min_text_h"] == 1.0          # panels/fab.md, JLCPCB (was PCBWay 0.8)
     pnl = check_panel.read_panel(built["out"])
     lines = [s for s in pnl.silk if s.kind == "line"]
     polys = [s for s in pnl.silk if s.kind == "poly"]

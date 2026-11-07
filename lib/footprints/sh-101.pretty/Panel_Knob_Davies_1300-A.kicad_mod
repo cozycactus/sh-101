@@ -1,0 +1,84 @@
+(footprint "Panel_Knob_Davies_1300-A"
+	(version 20260206)
+	(generator "sh101_make_panel")
+	(layer "F.Cu")
+	(descr "Davies Molding 1300-A slider cap on the 3U front panel, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/sh101_made/knobs/Davies_1300-A.step built from the manufacturer drawing by panels/tools/knob_models.py; origin on the slot / bore axis at the part's lowest point. panels/tools/make_panel.py places it at the lever mid-travel point, length along the travel; z offset = the cap gap (stack.json cap_gap), the height above the panel face; above the control board that is standoff_h + panel thickness + offset. Model path relative to a project in panels/<name>/.")
+	(tags "panel knob cap 3D board-only")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Davies Molding 1300-A"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.digikey.com/en/products/detail/davies-molding-llc/1300-A/7908412"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "1300-A slider cap"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -5.5 -7)
+		(end 5.5 7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 0 -7)
+		(end 0 7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../../lib/3dmodels/sh101_made/knobs/Davies_1300-A.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -23,7 +23,7 @@ render(layout, stem) -> [str]: KiCad 10 top-level F.SilkS items: text as filled 
 draw(controls, labels, openings, fab, **kw) = render(layout(...)).
 
 Font: Helvetica Bold (macOS /System/Library/Fonts/Helvetica.ttc, face 1), TrueType outlines read by the small reader
-below and flattened to FLAT_TOL.  The panel file carries polygons only, so the Gerber made at PCBWay is exactly what
+below and flattened to FLAT_TOL.  The panel file carries polygons only, so the Gerber made at the fab (JLCPCB) is exactly what
 KiCad shows (no font needed on the fab side).  Text sizes are cap heights (height of 'H').
 
 Rules checked before returning (ValueError otherwise): every item >= CLEAR (0.3, task brief) from the openings, the
@@ -451,7 +451,7 @@ def load_labels(path=LABELS):
 
 
 def load_fab(path=FAB_MD):
-    """Silkscreen minimums of the chosen fab from panels/fab.md (PCBWay column of the table)."""
+    """Silkscreen minimums of the chosen fab from panels/fab.md (first numeric column of the table: JLCPCB)."""
     t = Path(path).read_text()
     line = re.search(r"\|\s*Мин\. линия шелкографии\s*\|\s*([\d.]+) мм", t)
     text = re.search(r"\|\s*Мин\. высота текста\s*\|\s*([\d.]+) мм", t)

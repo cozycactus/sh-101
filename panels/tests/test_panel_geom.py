@@ -111,14 +111,25 @@ def test_slider_slot_dims(ctl, opens):
             continue
         o, e = opens[c.ref], c.parts
         assert o.shape == "slot"
-        assert math.isclose(o.length, 30.0 + e["lever_w"] + 1.0, abs_tol=1e-9)      # Ruling P2: along the travel
-        assert math.isclose(o.width, e["lever_t"] + 0.6, abs_tol=1e-9)              # across the travel
+        # Ruling P2 (+1.0 along, +0.6 across), at least the JLCPCB aluminium minimum slot 1.6 across, and only as much
+        # longer as the r 0.8 corner arcs need for 0.3 mm around the lever corner at the travel end
+        assert o.length >= 30.0 + e["lever_w"] + 1.0 - 1e-9                       # along the travel
+        assert math.isclose(o.width, max(e["lever_t"] + 0.6, 1.6), abs_tol=1e-9)   # across the travel
+        swept = check_panel._rect(c.mid, c.axis_dir, 30.0 + e["lever_w"], e["lever_t"])
+        g = panel_geom.opening_geometry(o, quad_segs=256)
+        assert check_panel._clearance(swept, g) >= 0.3 - 1e-3, c.ref
+        if o.length > 30.0 + e["lever_w"] + 1.0 + 0.011:                           # lengthened: not by more than needed
+            g2 = panel_geom.opening_geometry(replace(o, length=o.length - 0.02), quad_segs=256)
+            assert check_panel._clearance(swept, g2) < 0.3, c.ref
         a = math.radians(o.angle)
         assert abs(abs(math.cos(a) * c.axis_dir[0] + math.sin(a) * c.axis_dir[1]) - 1.0) < 1e-9   # along the axis
         assert math.dist((o.cx, o.cy), c.mid) < 1e-9
         assert o.r == panel_geom.ROUTER_R
-    assert math.isclose(opens["RV10"].length, 35.0) and math.isclose(opens["RV10"].width, 1.5)     # PTA DP
-    assert math.isclose(opens["RV22"].length, 37.0) and math.isclose(opens["RV22"].width, 2.65)    # PTL30
+    # by hand: PTA lever 4.0 x 0.9 at 15 from mid -> corner (17.0, 0.45); slot half-width 0.8 = r, so the end arc is
+    # centred 0.8 inside the end: (17.0 - c)^2 + 0.45^2 <= 0.5^2 -> c >= 16.782, half-length >= 17.582 -> 35.17 (0.01 up)
+    assert math.isclose(opens["RV10"].length, 35.17) and math.isclose(opens["RV10"].width, 1.6)    # PTA DP (was 35.0 x 1.5)
+    # PTL lever 6.0 x 2.05 in a 2.65 slot: 0.3 across exactly, so the arcs must start beyond the lever end: 18 + 0.8
+    assert math.isclose(opens["RV22"].length, 37.6) and math.isclose(opens["RV22"].width, 2.65)    # PTL30 (was 37.0)
 
 
 def test_other_opening_dims(ctl, opens):
@@ -126,8 +137,10 @@ def test_other_opening_dims(ctl, opens):
     for ref in ("SW4", "SW5", "S6", "S7"):
         o, e = opens[ref], by[ref].parts
         assert o.shape == "slot"
-        assert math.isclose(o.length, e["travel"] + e["act_w"] + panel_geom.SWITCH_ALONG, abs_tol=1e-9)
-        assert math.isclose(o.width, e["act_t"] + 0.6, abs_tol=1e-9)
+        # 0.3 across exactly -> the r 0.8 corner arcs start beyond the actuator end: + 2 r along (0.01 rounding up)
+        assert e["travel"] + e["act_w"] + 2 * panel_geom.ROUTER_R - 1e-9 <= o.length <= \
+            e["travel"] + e["act_w"] + 2 * panel_geom.ROUTER_R + 0.01
+        assert math.isclose(o.width, max(e["act_t"] + 0.6, panel_geom.MIN_SLOT_W), abs_tol=1e-9)
     assert math.isclose(opens["S2"].d, 6.35 + 0.4) and math.isclose(opens["S3"].d, 6.35 + 0.4)      # 1/4-28 bushing
     assert math.isclose(opens["RV9"].d, 6.0 + 0.4)                                                  # PTV09 shaft
     assert math.isclose(opens["D36"].d, 2.92) and math.isclose(opens["D37"].d, 2.92)               # PLP2-125 hole
@@ -183,10 +196,10 @@ def test_openings_clear_holes_and_edge(outline, opens):
 
 
 def test_writer_cuts(tmp_path, outline, ctl, opens):
-    """Round holes up to 6.0 mm are drilled NPTH pads, larger ones Edge.Cuts circles (PCBWay mills > 6.0); slots are
-    closed Edge.Cuts outlines with router-radius corners; 2.0 mm board."""
+    """Round holes up to 6.3 mm are drilled NPTH pads, larger ones Edge.Cuts circles (JLCPCB routes > 6.3); slots are
+    closed Edge.Cuts outlines with router-radius (0.8) corners; 1.6 mm board (JLCPCB aluminium, USER 2026-11-07)."""
     pnl = check_panel.read_panel(_write(tmp_path, outline, ctl))
-    assert math.isclose(pnl.thickness, 2.0)
+    assert math.isclose(pnl.thickness, 1.6) and panel_geom.MAX_DRILL == 6.3 and panel_geom.ROUTER_R == 0.8
     for h in pnl.holes:
         assert (h.src == "npth") == (2 * h.r <= panel_geom.MAX_DRILL + 1e-9), h
     npth = sorted(round(2 * h.r, 3) for h in pnl.holes if h.src == "npth")

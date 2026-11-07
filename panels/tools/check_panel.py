@@ -2,7 +2,8 @@
 
 Both files are read as TEXT.  The panel's Edge.Cuts are chained into closed contours (the largest is the outline, the
 others are cutouts), NPTH pads and Edge.Cuts circles are round holes.  Checks:
-  * Eurorack (Doepfer): outline 528.0 x 128.5 rectangle centred on the board's Edge.Cuts; thickness 2.0; rail holes
+  * Eurorack (Doepfer): outline 528.0 x 128.5 rectangle centred on the board's Edge.Cuts; thickness panel_geom.PANEL_T
+    (1.6, JLCPCB aluminium); rail holes
     d 3.2, 3.0 from the top / bottom edge, x - x0 = 7.5 + n * 5.08, in top/bottom pairs, as panel_geom.rail_holes
     places them (both ends, every 20HP); the board outline and every opening outside the 10 mm rail strips;
   * standoffs: a d 3.2 hole at every panels/standoffs.json place;
@@ -17,8 +18,8 @@ others are cutouts), NPTH pads and Edge.Cuts circles are round holes.  Checks:
       led alone     the lens inside its window with >= 0.15;
     no opening without a control under it and no unexplained hole;
   * the 1.5 mm rule: every opening >= 1.5 from rail and standoff hole edges, the panel edge and the other openings;
-  * fab (panels/fab.md, PCBWay): cutout width >= 0.8, internal corners rounded with r >= 0.5 (no sharp corners),
-    drilled holes 0.8 .. 6.0 mm;
+  * fab (panels/fab.md, JLCPCB aluminium): cutout width >= 1.6 (minimum slot), internal corners rounded with
+    r >= ROUTER_R 0.8 (no sharp corners), drilled holes 1.0 .. 6.3 mm (panel_geom constants);
   * silkscreen (Task 5): every top-level F.SilkS item (gr_line, gr_poly; anything else on a silk layer is reported)
     >= SILK_CLEAR (0.3, task brief) from every cutout, hole and the panel edge, outside the 10 mm rail strips, lines
     >= the fab minimum (0.15) and filled outlines with no part narrower than it (thin_parts), and >= SILK_CLEAR clear
@@ -45,7 +46,7 @@ PANELS = ROOT / "panels"
 STANDOFFS = PANELS / "standoffs.json"
 KNOBS = PANELS / "knobs.json"
 SILK_CLEAR = 0.3         # task brief: silkscreen >= 0.3 from every cutout / hole (and from caps, knobs, screw heads)
-SILK_MIN_LINE = 0.15     # panels/fab.md, PCBWay minimum silkscreen line
+SILK_MIN_LINE = 0.15     # panels/fab.md, JLCPCB minimum legend line width
 SCREW_HEAD_R = 2.8       # ISO 7045 M3 pan head (dk 5.6) on the panel face at every standoff hole
 
 TOL = 1e-3               # numeric tolerance of the clearance checks (mm)
@@ -54,8 +55,8 @@ TRAVEL_CLEAR = 0.3       # plan: clearance to the opening edge over the whole tr
 ROUND_CLEAR = 0.2        # plan table: bushing / shaft d + 0.4 -> 0.2 radial
 LED_CLEAR = 0.15         # bare LED window: lens + 0.3 -> 0.15 per side
 PIPE_ALIGN = 0.05        # light-pipe hole centre to the LED lens centre
-MIN_SLOT = 0.8           # PCBWay non-plated slot
-MIN_HOLE = 0.8           # PCBWay aluminium minimum hole
+MIN_SLOT = pg.MIN_SLOT_W # JLCPCB aluminium minimum slot width (1.6)
+MIN_HOLE = pg.MIN_HOLE   # JLCPCB aluminium minimum drill (1.0, order form)
 ARC_SEG = 1e-4           # arc discretisation: max chord sagitta (mm), well under TOL
 
 
@@ -387,8 +388,8 @@ def run(board_pcb, panel_pcb, standoffs=STANDOFFS, parts=None, plan=None, knobs=
             msgs.append(f"outline centre {_xy(((px0 + px1) / 2, (py0 + py1) / 2))} != control board centre "
                         f"{_xy(((x0 + x1) / 2, (y0 + y1) / 2))}")
         x0, y0, x1, y1 = px0, py0, px1, py1
-    if abs(pnl.thickness - 2.0) > 1e-6:
-        msgs.append(f"board thickness {pnl.thickness}, panel is 2.0 mm")
+    if abs(pnl.thickness - pg.PANEL_T) > 1e-6:
+        msgs.append(f"board thickness {pnl.thickness}, panel is {pg.PANEL_T} mm")
     bx0, by0, bx1, by1 = pg.board_bbox(board_text)
     if by0 - y0 < pg.RAIL_ZONE - TOL or y1 - by1 < pg.RAIL_ZONE - TOL:
         msgs.append(f"control board {by0 - y0:.2f} / {y1 - by1:.2f} mm from the top / bottom panel edge "
@@ -484,14 +485,14 @@ def run(board_pcb, panel_pcb, standoffs=STANDOFFS, parts=None, plan=None, knobs=
         xy = list(mrr.exterior.coords)
         w = min(math.dist(xy[0], xy[1]), math.dist(xy[1], xy[2]))
         if w < MIN_SLOT - TOL:
-            msgs.append(f"{ref}: cutout {w:.3f} mm wide (< {MIN_SLOT}, PCBWay non-plated slot)")
+            msgs.append(f"{ref}: cutout {w:.3f} mm wide (< {MIN_SLOT}, JLCPCB aluminium minimum slot)")
         if c.sharp_corners:
             msgs.append(f"{ref}: cutout has {c.sharp_corners} sharp corners (router radius {pg.ROUTER_R})")
         if any(r < pg.ROUTER_R - 1e-4 for r in c.arcs):
             msgs.append(f"{ref}: cutout corner radius {min(c.arcs):.3f} < router radius {pg.ROUTER_R}")
     for h in pnl.holes:
         if h.src == "npth" and not (MIN_HOLE - 1e-6 <= 2 * h.r <= pg.MAX_DRILL + 1e-6):
-            msgs.append(f"drilled hole {h.ref} d {2 * h.r:.3f} outside {MIN_HOLE}..{pg.MAX_DRILL} (PCBWay)")
+            msgs.append(f"drilled hole {h.ref} d {2 * h.r:.3f} outside {MIN_HOLE}..{pg.MAX_DRILL} (JLCPCB)")
 
     # ------------------------------------------------------------------ silkscreen (Task 5)
     if pnl.silk:
@@ -542,9 +543,9 @@ def _check_silk(pnl, cs, rect, so_holes, knobs):
             hit = [r for r, c in cov.items() if g.distance(c) < SILK_CLEAR - TOL]
             msgs.append(f"{s.desc}: hidden under / within {SILK_CLEAR} of {hit}")
         if s.kind == "line" and s.width < SILK_MIN_LINE - 1e-9:
-            msgs.append(f"{s.desc}: silk line {s.width} < {SILK_MIN_LINE} (PCBWay)")
+            msgs.append(f"{s.desc}: silk line {s.width} < {SILK_MIN_LINE} (JLCPCB)")
         if s.kind == "poly" and thin_parts(g, SILK_MIN_LINE):
-            msgs.append(f"{s.desc}: silk outline has parts narrower than {SILK_MIN_LINE} (PCBWay)")
+            msgs.append(f"{s.desc}: silk outline has parts narrower than {SILK_MIN_LINE} (JLCPCB)")
     return msgs
 
 
