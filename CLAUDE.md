@@ -11,7 +11,7 @@
 - **Стыковка с synth Rev-A.** Разъёмы J1, J2, J4, J5, J6, J11, J7, J8 и отверстия H1–H7 не двигаются. `tools/check_fit.py` должен давать 67 контактов, 7 отверстий, отклонение 0.000 мм.
 - **Схема control совпадает с листом service manual**, кроме вынесенного S1. Сверка: `mechanical/service-manual-check/` (`compare.py`).
 - **Форм-фактор — Eurorack «4U»:** ряд 3U шириной 104HP (synth и control, высота control не больше 108 мм) плюс ряд Intellijel 1U.
-- **Детали — только Mouser, DigiKey или LCSC.** Утверждённый BOM: `mechanical/roland-copper/bom.md`.
+- **Детали — только Mouser, DigiKey или LCSC.** Утверждённый BOM: `mechanical/roland-copper/bom.md`. Исключение — печатные колпачки движков панели (JLC3DP, решение 7 ноября 2026, Дополнение 2 спецификации панели).
 
 ## Текущая работа
 - **Спецификация:** `docs/superpowers/specs/2026-11-06-control-board-roland-copper-design.md`.
