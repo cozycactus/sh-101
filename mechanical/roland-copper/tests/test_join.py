@@ -240,6 +240,9 @@ def test_joined_copper_is_refused():
 
 
 # ---------------------------------------------------------------- Task 6b: curated joins
+from rc.join import CURATED_TOL_MM, curated_joins  # noqa: E402
+
+
 def label_gap():
     """A track cut by a 5 mm solid label: too long a gap for the automatic joins (GAP_MAX_MM)."""
     tr, sk = canvas(), canvas()
@@ -254,25 +257,28 @@ def end_near(c, x, y, tol=0.6):
     return pts[0]
 
 
+def near(p, d=0.1):
+    return [p[0] + d, p[1] - d]          # a hand-picked point ~0.14 mm off the end
+
+
 def test_curated_join_connects_the_nearest_free_ends():
     m = label_gap()
     cu = vectorize(m.copper, ident)
     _, auto = join_silk_cuts(cu, m, ident)
     assert not auto and len({t.component for t in cu.tracks}) == 2
-    spec = [{"id": "label", "a": [11.6, 10.2], "b": [16.3, 9.8]}]      # within 1 mm of the cut ends
-    out, joins = join_silk_cuts(cu, m, ident, curated=spec)
+    a, b = end_near(cu, 11.5, 10), end_near(cu, 16.5, 10)
+    out, joins = join_silk_cuts(cu, m, ident, curated=[{"id": "label", "a": near(a), "b": near(b)}])
     assert len({t.component for t in out.tracks}) == 1
     j, = joins
     assert j["curated"] is True and j["id"] == "label" and j["target"] == "end" and j["weak"] is False
     assert 4.0 < j["gap"] < 6.0 and j["width"] == pytest.approx(0.7, abs=0.1)
     assert sorted(j["components"]) == sorted({t.component for t in cu.tracks})
-    a, b = end_near(cu, 11.5, 10), end_near(cu, 16.5, 10)
     assert {tuple(j["a"]), tuple(j["b"])} == {tuple(a), tuple(b)}
     joint = [t for t in out.tracks if {tuple(t.pts[0]), tuple(t.pts[-1])} == {tuple(a), tuple(b)}]
     assert len(joint) == 1 and joint[0].width == j["width"]
 
 
-def test_curated_join_after_automatic_joins_merges_components():
+def test_curated_join_after_automatic_joins_merges_components_and_keeps_original_ids():
     tr, sk = canvas(40, 20), canvas(40, 20)
     hbar(tr, 3, 37, 10, 0.7)
     rect(sk, 9.7, 10.3, 8, 12)              # thin stroke: an automatic join
@@ -280,13 +286,62 @@ def test_curated_join_after_automatic_joins_merges_components():
     m = masks(tr, sk)
     cu = vectorize(m.copper, ident)
     assert len({t.component for t in cu.tracks}) == 3
-    out, joins = join_silk_cuts(cu, m, ident, curated=[{"id": "x", "a": [20.0, 10.0], "b": [25.0, 10.0]}])
+    a, b = end_near(cu, 20, 10), end_near(cu, 25, 10)
+    out, joins = join_silk_cuts(cu, m, ident, curated=[{"id": "x", "a": near(a), "b": near(b)}])
     assert [j.get("curated", False) for j in joins] == [False, True]
     assert len({t.component for t in out.tracks}) == 1
+    # original ids: the curated joint names the pre-join components of its end tracks, not the merged id
+    assert joins[1]["components"] == [comp_at(cu, 15, 10), comp_at(cu, 30, 10)]
 
 
 def test_curated_join_without_a_free_end_nearby_fails():
     m = label_gap()
     cu = vectorize(m.copper, ident)
     with pytest.raises(ValueError, match="no free track end"):
-        join_silk_cuts(cu, m, ident, curated=[{"id": "far", "a": [11.6, 10.0], "b": [14.0, 10.0]}])
+        join_silk_cuts(cu, m, ident, curated=[{"id": "far", "a": near(end_near(cu, 11.5, 10)), "b": [14.0, 10.0]}])
+
+
+class _Drawing0:
+    """Stand-in for rc.join._Drawing in the unit tests of curated_joins (silk is not under test)."""
+    def silk_frac(self, p, q, w, own):
+        return 1.0, 1, 0, 1.0
+
+    def label_at(self, p):
+        return 0
+
+
+def T(pts, comp, w=0.6):
+    from rc.vectorize import Track
+    return Track([list(map(float, p)) for p in pts], w, comp)
+
+
+def test_curated_join_ambiguous_end_fails():
+    from rc.vectorize import Copper
+    cu = Copper([T([(0, 0), (5, 0)], 1), T([(5.15, 0.1), (5.15, 3)], 2), T([(10, 0), (15, 0)], 3)], [])
+    assert CURATED_TOL_MM == 0.3
+    with pytest.raises(ValueError, match="ambiguous"):          # ends of comps 1 and 2 both within 0.3 mm
+        curated_joins(cu, [{"id": "amb", "a": [5.05, 0.0], "b": [10.0, 0.0]}], _Drawing0())
+    out, joins, cmap = curated_joins(cu, [{"id": "ok", "a": [4.8, 0.0], "b": [10.0, 0.0]}], _Drawing0())
+    assert joins[0]["components"] == [1, 3] and cmap == {3: 1}
+
+
+def test_curated_join_both_ends_on_one_component_fails():
+    from rc.vectorize import Copper
+    cu = Copper([T([(0, 0), (5, 0)], 1), T([(8, 0), (12, 0)], 1)], [])     # one component, two pieces
+    with pytest.raises(ValueError, match="both ends are on component 1"):
+        curated_joins(cu, [{"id": "same", "a": [5.0, 0.0], "b": [8.0, 0.0]}], _Drawing0())
+
+
+def test_curated_joins_apply_one_after_the_other():
+    from rc.vectorize import Copper
+    cu = Copper([T([(0, 0), (5, 0)], 1), T([(8, 0), (12, 0)], 2), T([(15, 0), (20, 0)], 3)], [])
+    out, joins, cmap = curated_joins(cu, [{"id": "1-2", "a": [5, 0], "b": [8, 0]},
+                                          {"id": "2-3", "a": [12, 0], "b": [15, 0]}], _Drawing0(), orig=[11, 12, 13])
+    assert [j["components"] for j in joins] == [[11, 12], [12, 13]]     # original ids, as the automatic joins
+    assert {t.component for t in out.tracks} == {1} and cmap == {2: 1, 3: 1}
+    with pytest.raises(ValueError, match="no free track end"):         # an end used by an earlier spec
+        curated_joins(cu, [{"id": "1-2", "a": [5, 0], "b": [8, 0]}, {"id": "again", "a": [8, 0], "b": [15, 0]}],
+                      _Drawing0())
+    with pytest.raises(ValueError, match="both ends are on component 1"):   # 1 and 2 are one by then
+        curated_joins(cu, [{"id": "1-2", "a": [5, 0], "b": [8, 0]}, {"id": "1-2 again", "a": [0, 0], "b": [12, 0]}],
+                      _Drawing0())

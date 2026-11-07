@@ -3,6 +3,11 @@
 Method
 ------
 copper  median-5 smoothed grey in [COPPER_LO, COPPER_HI]; then
+          0. (first) curated cuts (holes-curated.json "cuts": [{"id", "a": [x, y], "b": [x, y], "w": mm}])
+             are drawn as paper (neither copper nor solid) along a-b, w wide: necks where light-grey
+             paper between two tracks reads as copper (the scan seam near x 289 mm).
+             "cuts" and "bridge_accept" are in DRAWING mm (rc.geom.mm_to_px, the frame of the holes
+             and contacts of holes-curated.json), not in the warped board frame of copper_geom.json.
           1. (after 2 and 3) black strokes lying across copper are bridged.  Candidates: a silk pixel
              with copper within BRIDGE_MM on BOTH sides of it along the stroke's normal (one of four
              directions 0/45/90/135 deg; text on white or at a copper edge has copper on one side only).
@@ -24,6 +29,10 @@ copper  median-5 smoothed grey in [COPPER_LO, COPPER_HI]; then
                        wide and, over the stroke's whole length (its main axis), the band POUR_EXT_MM
                        wide on each side of it is >= POUR_FILL copper of that side's component.
                        Anything else ("sideways": letters, zigzags, ticks between two tracks) stays silk.
+             Curated accepts (holes-curated.json "bridge_accept": [{"id", "at": [x, y]}]): the one
+             rejected piece within ACCEPT_TOL_MM of "at" is filled ("curated"; ValueError when none
+             or two are there) -- hand-checked crossings the rules cannot see (L-turns under silk,
+             outline junctions inside a pour).
           2. the anti-aliased rim around silk on white paper is removed by a small opening
              (RIM_OPEN_MM) -- it falls in the copper grey range but is 1-2 px wide;
           3. components smaller than MIN_AREA_MM2 (halftone specks) are dropped.
@@ -35,7 +44,7 @@ jumper  silk components that are dashes (long side JUMP_LEN_MM, short side <= JU
 """
 import math
 import warnings
-from collections import namedtuple
+from collections import Counter, namedtuple
 
 import cv2
 import numpy as np
@@ -72,6 +81,7 @@ POUR_W_MM = 1.3                  # both sides at least this wide (measured: ever
 POUR_EXT_MM = 1.0                # controller: both sides extend >= 1 mm away from the stroke along its normal
 POUR_FILL = 0.8                  # measured: straight lines across pours 0.81-1.00 (the band is clipped where the pour
                                  # ends beside the line), outline corners around pad lands 0.68-0.75
+ACCEPT_TOL_MM = 0.3              # controller: a curated accept names the rejected piece within this of its point
 
 
 def _shift(a, dx, dy):
@@ -122,6 +132,11 @@ def _candidates(copper, silk, solid):
     return out & silk
 
 
+def _grow(mask):
+    """mask grown by one pixel (3 x 3, 8-neighbourhood)."""
+    return cv2.dilate(mask.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+
+
 def _axis(pts):
     """Main axis (unit, x/y) and centre of a set of (x, y) points."""
     c = pts.mean(0)
@@ -134,7 +149,7 @@ def _axis(pts):
 def _side(P, X, dt):
     """One side of a piece: P = piece, X = that component's copper, dt = distance to non-copper (px),
     all crops of one window.  -> (width mm, centre px, outward axis) of X near the contact."""
-    C = cv2.dilate(P.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & X
+    C = _grow(P) & X
     dC = ndi.distance_transform_edt(~C) * K
 
     def near(r):
@@ -172,35 +187,48 @@ def _is_pour(P, XA, XB, wa, wb):
     rs, rn = (xs - c[0]) * s[0] + (ys - c[1]) * s[1], (xs - c[0]) * n[0] + (ys - c[1]) * n[1]
     d = ndi.distance_transform_edt(~P) * K
     band = (d > 0) & (d <= POUR_EXT_MM) & (rs >= t.min()) & (rs <= t.max())
-    CA = cv2.dilate(P.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & XA
+    CA = _grow(P) & XA
     if rn[CA].mean() > 0:                            # side a on the negative side of the normal
         rn = -rn
     neg, pos = band & (rn < 0), band & (rn > 0)
     return bool(neg.any() and pos.any() and XA[neg].mean() >= POUR_FILL and XB[pos].mean() >= POUR_FILL)
 
 
-def _bridge(copper, silk, solid, jumper=None, stats=None):
+def _pieces_near(plab, x, y, r):
+    """Labels of the pieces with a pixel within r px of the pixel point (x, y)."""
+    H, W = plab.shape
+    x0, y0, x1, y1 = max(int(x - r) - 1, 0), max(int(y - r) - 1, 0), min(int(x + r) + 2, W), min(int(y + r) + 2, H)
+    if x1 <= x0 or y1 <= y0:
+        return set()
+    ys, xs = np.mgrid[y0:y1, x0:x1]
+    sub = plab[y0:y1, x0:x1]
+    return set(np.unique(sub[(np.hypot(xs - x, ys - y) <= r) & (sub > 0)]).tolist())
+
+
+def _bridge(copper, silk, solid, jumper=None, stats=None, accepts=()):
     """Bridge candidates (_candidates) grouped into pieces; a piece is filled when it touches 0 or 1
     copper components, or 2 that it joins as one track or across a pour and it holds no pixel of a
-    `jumper` dash (+ rim) (module docstring).  `stats`, if a dict, gets the piece counts per rule."""
+    `jumper` dash (+ rim), or when a curated accept names it (module docstring).  accepts: [(id,
+    (x, y) drawing px)].  `stats`, if a dict, gets the piece counts per rule."""
     cand = _candidates(copper, silk, solid) & ~copper
     plab, n = ndi.label(cand, structure=np.ones((3, 3)))
     dash = np.zeros(n + 1, bool)                     # pieces holding jumper-dash (+ rim) pixels
     if jumper is not None:
-        dash[np.unique(plab[cv2.dilate(jumper.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)])] = True
+        dash[np.unique(plab[_grow(jumper)])] = True
     blab, _ = ndi.label(copper, structure=np.ones((3, 3)))
     dt = cv2.distanceTransform(copper.astype(np.uint8), cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
     pad = int(math.ceil((max(SIDE_AXIS_MM[1], SIDE_W_WIN_MM, POUR_EXT_MM) + 0.5) / K))
     H, W = copper.shape
     keep = np.zeros(n + 1, bool)
-    acc = {"fill": 0, "track": 0, "pour": 0}
+    rule_of = [""] * (n + 1)
+    acc = {"fill": 0, "track": 0, "pour": 0, "curated": 0}
     rej = {"sideways": 0, "jumper": 0, "many": 0}
     for i, sl in enumerate(ndi.find_objects(plab), 1):
         y0, x0 = max(sl[0].start - pad, 0), max(sl[1].start - pad, 0)
         y1, x1 = min(sl[0].stop + pad, H), min(sl[1].stop + pad, W)
         P = plab[y0:y1, x0:x1] == i
         bl = blab[y0:y1, x0:x1]
-        ring = cv2.dilate(P.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool) & ~P
+        ring = _grow(P) & ~P
         sides = sorted(set(np.unique(bl[ring]).tolist()) - {0})
         if len(sides) <= 1:
             keep[i], rule = True, "fill"
@@ -217,10 +245,22 @@ def _bridge(copper, silk, solid, jumper=None, stats=None):
                 keep[i], rule = True, "pour"
             else:
                 rule = "sideways"
+        rule_of[i] = rule
         (acc if keep[i] else rej)[rule] += 1
+    r = ACCEPT_TOL_MM / K
+    for name, (x, y) in accepts:
+        near = sorted(i for i in _pieces_near(plab, x, y, r) if not keep[i])
+        if len(near) != 1:
+            raise ValueError(f"bridge_accept {name!r}: {len(near)} rejected bridge pieces within {ACCEPT_TOL_MM} mm "
+                             f"of drawing px ({x:.0f}, {y:.0f}) (need exactly one)")
+        i = near[0]
+        keep[i] = True
+        rej[rule_of[i]] -= 1
+        acc["curated"] += 1
     if stats is not None:
-        stats["bridge"] = {"pieces": n, "touching": {"0-1": acc["fill"], "3+": rej["many"],
-                                                      "2": acc["track"] + acc["pour"] + rej["sideways"] + rej["jumper"]},
+        by = Counter(rule_of[1:])                    # the rules' own verdicts, before the curated accepts
+        stats["bridge"] = {"pieces": n, "touching": {"0-1": by["fill"], "3+": by["many"],
+                                                      "2": n - by["fill"] - by["many"]},
                            "accepted": acc, "rejected": rej, "accepted_px": int(keep[plab].sum())}
     return keep[plab]
 
@@ -308,25 +348,50 @@ def _jumpers(silk):
     return np.isin(lab, list(keep)) if keep else np.zeros(silk.shape, bool)
 
 
-def segment(gray, holes=None, stats=None):
+def _to_px(xy, origin):
+    x, y = mm_to_px(*xy)
+    return x - origin[0], y - origin[1]
+
+
+def draw_cuts(shape, cuts, origin=(0, 0)):
+    """Paper mask of the curated cuts (drawing mm; origin = drawing pixel of the image's top-left)."""
+    m = np.zeros(shape, np.uint8)
+    for c in cuts:
+        a, b = (tuple(int(round(v)) for v in _to_px(c[k], origin)) for k in ("a", "b"))
+        cv2.line(m, a, b, 1, max(1, int(round(c["w"] / K))))
+    return m.astype(bool)
+
+
+def segment(gray, holes=None, stats=None, curated=None, origin=(0, 0)):
     """gray: uint8 drawing (or a crop). holes: optional list of Hole in board mm; default is
     find_holes(gray) with holes-curated.json applied -- only valid for the full drawing.
-    stats: optional dict, gets the bridge piece counts ("bridge")."""
+    stats: optional dict, gets the bridge piece counts ("bridge").
+    curated: dict with "cuts" / "bridge_accept" (drawing mm); default holes-curated.json for the full
+    drawing, none for a crop.  origin: drawing pixel of a crop's top-left corner (for those)."""
+    full = gray.shape == (1296, 8573)
+    if curated is None:
+        if full:
+            from .targets import load_curated
+            curated = load_curated()
+        else:
+            curated = {}
     sm = cv2.medianBlur(gray, MEDIAN)
     # median 5 erases strokes thinner than 3 px (text, resistor symbols) into mid-grey, so silk is
     # taken from a lighter median-3; the silk (+1 px rim) is cut out of the copper candidate
     silk = cv2.medianBlur(gray, SILK_MEDIAN) < SILK_MAX
-    rim = cv2.dilate(silk.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    rim = _grow(silk)
     jumper = _jumpers(silk)
-    copper = (sm >= COPPER_LO) & (sm <= COPPER_HI) & ~rim
+    paper = draw_cuts(gray.shape, curated.get("cuts", []), origin)
+    copper = (sm >= COPPER_LO) & (sm <= COPPER_HI) & ~rim & ~paper
     k = max(1, int(round(RIM_OPEN_MM / K))) | 1
     copper = cv2.morphologyEx(copper.astype(np.uint8), cv2.MORPH_OPEN,
                               cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))).astype(bool)
     copper = _drop_small(copper)          # clean copper first: rims of text must not count as sides
-    copper |= _bridge(copper, rim, (sm <= COPPER_HI) | rim, jumper, stats)
+    accepts = [(a.get("id"), _to_px(a["at"], origin)) for a in curated.get("bridge_accept", [])]
+    copper |= _bridge(copper, rim, ((sm <= COPPER_HI) | rim) & ~paper, jumper, stats, accepts)
     copper = _drop_small(copper)          # bridging can leave / create small pieces
     if holes is None:
-        if gray.shape == (1296, 8573):
+        if full:
             from .holes import find_holes
             from .targets import apply_curation, load_curated
             holes = apply_curation(find_holes(gray), load_curated())

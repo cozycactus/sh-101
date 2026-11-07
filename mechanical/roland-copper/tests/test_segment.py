@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from rc.geom import K, load_ref_gray, mm_to_px  # noqa: E402
+from rc.geom import K, load_ref_gray, mm_to_px, px_to_mm  # noqa: E402
 from rc.segment import segment  # noqa: E402
 
 
@@ -212,8 +212,9 @@ REAL_BAD = {
     "VR12 V": [(2634, 1016), (2623, 1036)],                    # (207.71,205.56) (207.07,206.73)
     "VR15 R": [(3959, 1035), (3986, 1050)],                    # (284.97,206.66) (286.55,207.54)
     "row 57 digit 7": [(3864, 1209), (3859, 1197)],            # (279.43,216.80) (279.13,216.10)
-    "row 62 digits": [(4536, 1195), (4525, 1206)],             # (318.61,215.98) (317.97,216.62)
 }
+# ("row 62 digits" of the inputs is no sideways bridge: it is the P62 land turning into its track under
+# the "2", restored by a curated accept below; the merge there came from the necks, cut below.)
 # GOOD: one track / pour continuing across silk -- must stay one piece.
 REAL_GOOD = {
     "track across undetected J1 dash": [(1107, 347), (1089, 351)],   # (118.70,166.62) (117.65,166.85)
@@ -255,3 +256,67 @@ def test_real_sideways_bridges_not_made(name):
 def test_real_one_track_crossings_still_bridged(name):
     a, b = real_labels(REAL_GOOD[name])
     assert a and a == b, (a, b)
+
+
+# Curated cuts and accepts (holes-curated.json, drawing mm) on the real drawing (fix round 1, R40/R41)
+from rc.targets import load_curated  # noqa: E402
+
+J2_ROW_TRACKS = [((3990, 1212), (3990, 1231)),     # middle / low track left of the necks  (288.1, 217.0 / 218.1)
+                 ((4180, 1219), (4180, 1239))]     # and right of them                      (299.2, 217.4 / 218.6)
+
+
+def real_labels_curated(pts, curated):
+    g = _ref_gray()
+    cx, cy = np.mean(pts, axis=0).astype(int)
+    x0, y0 = max(cx - 2 * HALF_PX, 0), max(cy - HALF_PX, 0)
+    crop = g[y0:min(cy + HALF_PX, g.shape[0]), x0:min(cx + 2 * HALF_PX, g.shape[1])]
+    m = segment(crop, holes=[], curated=curated, origin=(x0, y0))
+    lab = cv2.connectedComponents(m.copper.astype(np.uint8), connectivity=8)[1]
+    return [int(lab[y - y0, x - x0]) for x, y in pts]
+
+
+def test_real_neck_cuts_separate_the_j2_row_tracks():
+    pts = [p for pair in J2_ROW_TRACKS for p in pair]
+    m1, l1, m2, l2 = real_labels_curated(pts, {})
+    assert all((m1, l1, m2, l2)) and m1 == l1 and m2 == l2  # the seam necks fuse the two tracks ...
+    m1, l1, m2, l2 = real_labels_curated(pts, {"cuts": load_curated()["cuts"]})
+    assert all((m1, l1)) and m1 != l1                       # ... the cuts part them, and then each track
+    assert m1 == m2 and l1 == l2                            # crosses the bracket line by the track rule
+
+
+@pytest.mark.parametrize("name, land, track", [
+    ("P62", (4538, 1152), (4500, 1218)),           # land (318.7, 213.5), track left of the "2" (316.5, 217.3)
+    ("P59", (3963, 1154), (3925, 1194)),           # land (285.2, 213.6), track under the bracket (283.0, 215.95)
+])
+def test_real_curated_accept_restores_a_land_turning_under_silk(name, land, track):
+    a, b = real_labels_curated([land, track], {})
+    assert a and b and a != b                               # an L-turn: no rule bridges it
+    acc = [e for e in load_curated()["bridge_accept"] if e["id"].startswith(name)]
+    assert len(acc) == 1
+    a, b = real_labels_curated([land, track], {"bridge_accept": acc})
+    assert a and a == b
+
+
+def test_curated_accept_needs_exactly_one_rejected_piece():
+    img = tracks(blank(), (2.5, 3.8), 1.0)
+    img[mm(3.0) - 1:mm(3.3) + 1, mm(8):mm(10)] = 0    # sideways bar: rejected
+    at = list(px_to_mm(mm(9), mm(3.15)))
+    st = {}
+    m = segment(img, holes=[], stats=st, curated={"bridge_accept": [{"id": "bar", "at": at}]},
+                origin=(0, 0))
+    assert components(m.copper) == 1 and st["bridge"]["accepted"]["curated"] == 1
+    assert st["bridge"]["rejected"]["sideways"] == 0
+    with pytest.raises(ValueError, match="0 rejected bridge pieces"):
+        segment(img, holes=[], curated={"bridge_accept": [{"id": "off", "at": list(px_to_mm(mm(15), mm(7)))}]})
+    two = tracks(blank(), (2.5, 3.8), 1.0)
+    two[mm(3.0) - 1:mm(3.3) + 1, mm(8):mm(9)] = 0      # two sideways bars 4 px apart
+    two[mm(3.0) - 1:mm(3.3) + 1, mm(9) + 4:mm(10)] = 0
+    with pytest.raises(ValueError, match="2 rejected bridge pieces"):
+        segment(two, holes=[], curated={"bridge_accept": [{"id": "two", "at": list(px_to_mm(mm(9) + 2, mm(3.15)))}]})
+
+
+def test_curated_cut_is_paper():
+    img = tracks(blank(), (5.0,), 1.0)
+    cut = {"id": "c", "a": list(px_to_mm(mm(10), mm(4))), "b": list(px_to_mm(mm(10), mm(6))), "w": 0.2}
+    assert components(segment(img, holes=[]).copper) == 1
+    assert components(segment(img, holes=[], curated={"cuts": [cut]}).copper) == 2

@@ -1124,5 +1124,82 @@
     206.84
    ]
   }
+ ],
+ "cuts": [
+  {
+   "id": "neck x289.6: scan seam paper between the J2/J4-row middle and low tracks read as copper (crop work/probe/6b_extra/neck_x288.8_seam.png)",
+   "a": [
+    288.69,
+    217.526
+   ],
+   "b": [
+    290.207,
+    217.642
+   ],
+   "w": 0.17
+  },
+  {
+   "id": "neck x294.5: second seam neck between the same two tracks (crop work/probe/6b_extra/neck_x290-295_stubs.png)",
+   "a": [
+    293.823,
+    217.992
+   ],
+   "b": [
+    295.281,
+    218.167
+   ],
+   "w": 0.17
+  }
+ ],
+ "bridge_accept": [
+  {
+   "id": "P62 land turns into its track under the digit 2 (crop work/probe/6b_rows57-62.png)",
+   "at": [
+    318.201,
+    216.301
+   ]
+  },
+  {
+   "id": "P59 land turns into its track under the J2 bracket line (crop work/probe/6b_rows57-62.png)",
+   "at": [
+    283.85,
+    215.193
+   ]
+  },
+  {
+   "id": "Q39 pin-1 land cut by the TR39 outline arc (crop work/probe/6b_q39_tr39.png)",
+   "at": [
+    82.056,
+    205.395
+   ]
+  },
+  {
+   "id": "R43: outline arcs meeting inside one pour, 3 pieces (crop work/probe/6b_r43_72.7_182.8.png)",
+   "at": [
+    72.724,
+    182.824
+   ]
+  },
+  {
+   "id": "R43: track bends at a vertical line (crop work/probe/6b_r43_150.8_200.4.png)",
+   "at": [
+    150.817,
+    200.438
+   ]
+  },
+  {
+   "id": "R43: diagonal track straight across a vertical line (crop work/probe/6b_r43_253.1_195.0.png)",
+   "at": [
+    253.114,
+    194.955
+   ]
+  },
+  {
+   "id": "R43: track runs into its land across a J dash (crop work/probe/6b_r43_511.8_210.4.png)",
+   "at": [
+    511.772,
+    210.352
+   ]
+  }
  ]
 }

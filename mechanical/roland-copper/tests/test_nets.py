@@ -1,5 +1,8 @@
 import pathlib
+import re
+import subprocess
 import sys
+from collections import Counter
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from rc.nets import assign, drop_artefacts  # noqa: E402
@@ -185,25 +188,34 @@ def test_unconnected_contact_is_own_kind_and_no_net_source():
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
 from assign_nets import virtual_contacts  # noqa: E402
+from splice import blocks_by_ref  # noqa: E402
 
-# contact rows of the drawing -> today's connector pins (R33 + the SW-board rows)
-CONTACT_MAP = [(range(1, 13), "J1", 1), (range(26, 34), "J8", 1), (range(42, 49), "J11", 1),
-               (range(49, 57), "J7", 49), (range(57, 62), "J2", 1), (range(62, 70), "J4", 1),
-               (range(74, 83), "J5", 1), (range(83, 93), "J6", 1)]
+# contact rows of the drawing (dispatch of Task 6b): connector -> (first, last contact); pad numbers run
+# from 1, except J7 whose pads are numbered 49-56 like its contacts
+ROWS = {"J1": (1, 12), "J8": (26, 33), "J11": (42, 48), "J7": (49, 56), "J2": (57, 61), "J4": (62, 69),
+        "J5": (74, 82), "J6": (83, 92)}
+ROW_LEN = {"J1": 12, "J2": 5, "J4": 8, "J5": 9, "J6": 10, "J7": 8, "J8": 8, "J11": 7}
+PAD_NET = re.compile(r'\n\t\t\(pad "([^"]*)" (?:[^\n]*\n)(?:\t\t\t[^\n]*\n)*?\t\t\t\(net "([^"]*)"\)')
 
 
-def test_virtual_contacts_map_to_connector_pins():
-    pads, contacts, want = [], {}, {}
-    for rng, ref, first in CONTACT_MAP:
-        for k, n in enumerate(rng):
-            num = str(first + k)
-            net = f"unconnected-({ref}-Pin_{num}-Pad{num})" if ref == "J1" and num in "1 2 5 6".split() \
-                else f"Net-({ref}-Pin_{num})"
-            pads.append({"ref": ref, "num": num, "x": 0.0, "y": 0.0, "net": net, "w": 1.6, "h": 1.6})
-            contacts[f"P{n}"] = [float(n), 1.0]
-            want[str(n)] = (f"{ref}.{num}", net)
-    out = virtual_contacts({"contacts": contacts}, pads)
-    assert [c["num"] for c in out] == sorted(want, key=int)
-    assert {c["num"]: (c["from"], c["net"]) for c in out} == want
-    assert {c["num"]: c["unconnected"] for c in out if c["unconnected"]} == {"1": True, "2": True, "5": True, "6": True}
-    assert all((c["x"], c["y"]) == (float(c["num"]), 1.0) for c in out)
+def committed_connector_pads():
+    text = subprocess.run(["git", "show", "HEAD:sh101-control/sh-101_control_board.kicad_pcb"], check=True,
+                          capture_output=True, text=True, cwd=pathlib.Path(__file__).resolve().parents[1]).stdout
+    return [{"ref": ref, "num": num, "net": net, "x": 0.0, "y": 0.0, "w": 1.6, "h": 1.6}
+            for ref, blk in blocks_by_ref(text, set(ROWS)).items() for num, net in PAD_NET.findall(blk)]
+
+
+def test_virtual_contacts_map_to_the_real_connector_pins():
+    pads = committed_connector_pads()
+    net_of = {f"{p['ref']}.{p['num']}": p["net"] for p in pads}
+    assert Counter(p["ref"] for p in pads) == ROW_LEN                  # each connector has its row's length
+    contacts = {f"P{n}": [float(n), 1.0] for a, b in ROWS.values() for n in range(a, b + 1)}
+    out = virtual_contacts({"contacts": contacts}, pads)               # KeyError if a mapped pin is missing
+    assert Counter(c["from"].split(".")[0] for c in out) == ROW_LEN
+    assert sorted(c["from"] for c in out) == sorted(net_of)            # every pin reached exactly once
+    for ref, (a, b) in ROWS.items():                                   # rows run in pad order
+        nums = sorted((int(p["num"]) for p in pads if p["ref"] == ref))
+        frm = {int(c["num"]): int(c["from"].split(".")[1]) for c in out if c["from"].startswith(ref + ".")}
+        assert [frm[n] for n in range(a, b + 1)] == nums, ref
+    assert all(c["net"] == net_of[c["from"]] for c in out)
+    assert sorted(int(c["num"]) for c in out if c["unconnected"]) == [1, 2, 5, 6]    # the external S1's pins
