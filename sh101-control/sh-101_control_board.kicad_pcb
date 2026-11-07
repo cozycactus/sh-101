@@ -12546,7 +12546,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1041.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -12557,11 +12557,22 @@
 				)
 			)
 		)
-		(property "Description" "Polarized capacitor"
+		(property "Description" "Polarized capacitor; EEA-GA1H2R2 4 x 7 mm part, leads formed from 1.5 to 2.0 mm pitch for the 5 mm / 2.0 mm footprint (Task 5f)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "20dbe589-0caa-43c6-a01f-bd668eedd1ed")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "EEA-GA1H2R2"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "18dd1adb-0d7e-5f1f-91b8-52f36e1b0312")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13859,7 +13870,7 @@
 			(uuid "9cf55af9-1a9a-4599-8d29-c4047e1389e5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D5.0mm_P2.00mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D4.0mm_P2.00mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13899,7 +13910,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_A4057_ESS"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -13910,11 +13921,22 @@
 				)
 			)
 		)
-		(property "Description" "Polarized capacitor"
+		(property "Description" "Polarized capacitor; ESS105M050AB2AA 4 x 7 mm part, leads formed from 1.5 to 2.0 mm pitch for the 5 mm / 2.0 mm footprint (Task 5f)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "0c3a5e4f-a71a-4e24-b3cf-5efdbe6b3d7b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESS105M050AB2AA"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f23863b-41ab-5d11-89a7-742b1e4cffc4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15212,7 +15234,7 @@
 			(uuid "1b0e81f3-0196-4555-adfe-841f74b00718")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D5.0mm_P2.00mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D4.0mm_P2.00mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20674,7 +20696,7 @@
 		(layer "F.Cu")
 		(uuid "a8629d19-b830-464c-bc66-b6bbde39658e")
 		(at 65.065 185.509 -90)
-		(descr "Bourns PTV09A-4 9 mm potentiometer, horizontal/rear mount, bushingless (PTV09A-4020F-B104); origin = shaft centre. Bourns PTV09 datasheet PTV09.pdf p.1 'Recommended PCB layout (horizontal/rear mount)': pins 1,2,3 at 2.5 (5.0 span), holes 1.0 +0.2/-0 (drilled 1.1); bracket slots 1.8 x 2.2 +0.2/-0 (drilled 1.9 x 2.3), 10.6 over the slot outer edges (8.8 between centres), 7.0 from the pin row; p.2 PTV09A-4 front view: body 10.0 wide, shaft centre on the bracket line, 5.5 to the body top, bracket tabs 11.4 over; 6.5 to the bottom (PTV09A-5/-6 front views, same body); pins 1.5 wide (front view), 0.8 thick (PTV09A-3/-7 views). KiCad's stock PTV09A-1 footprint has pins 1 and 3 swapped relative to this layout; the datasheet is followed, as in the project's previous PTV09A4020FB103 footprint. Bracket slots are unnumbered (no net, R13). No KiCad stock model for -4 (lib/3dmodels has the manufacturer PTV09A-4225F-B104 STEP).")
+		(descr "Bourns PTV09A-4 9 mm potentiometer, horizontal/rear mount, bushingless (PTV09A-4025F-B104, 25 mm F-type shaft, Task 5f; the layout is the same for every PTV09A-4 shaft length); origin = shaft centre. Bourns PTV09 datasheet PTV09.pdf p.1 'Recommended PCB layout (horizontal/rear mount)': pins 1,2,3 at 2.5 (5.0 span), holes 1.0 +0.2/-0 (drilled 1.1); bracket slots 1.8 x 2.2 +0.2/-0 (drilled 1.9 x 2.3), 10.6 over the slot outer edges (8.8 between centres), 7.0 from the pin row; p.2 PTV09A-4 front view: body 10.0 wide, shaft centre on the bracket line, 5.5 to the body top, bracket tabs 11.4 over; 6.5 to the bottom (PTV09A-5/-6 front views, same body); pins 1.5 wide (front view), 0.8 thick (PTV09A-3/-7 views). KiCad's stock PTV09A-1 footprint has pins 1 and 3 swapped relative to this layout; the datasheet is followed, as in the project's previous PTV09A4020FB103 footprint. Bracket slots are unnumbered (no net, R13). No KiCad stock model for -4; 3D model (Task 5f): sh101_made/PTV09A-4025F-B104.step = the Bourns PTV09A-4225F-B104 STEP (tip at 25.5) with 0.5 mm taken out of the round part of the shaft: L=25, F=12 (p.2 F-type table), in this footprint's frame.")
 		(tags "Bourns PTV09A-4 potentiometer 9mm rear mount")
 		(property "Reference" "RV9"
 			(at 0 -6.75 270)
@@ -20722,7 +20744,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTV09A-4020F-B104"
+		(property "MPN" "PTV09A-4025F-B104"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -21041,7 +21063,7 @@
 			(uuid "d56fb18d-6861-4b68-88ea-5d51c986fe53")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3dmodels/sh101_made/PTV09A-4020F-B104.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/sh101_made/PTV09A-4025F-B104.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21655,7 +21677,7 @@
 		(layer "F.Cu")
 		(uuid "5c3674ff-5693-41cc-ac8a-5f0dab9695c8")
 		(at 452.68775 185.450249)
-		(descr "C&K L102011MS02Q slide switch SPDT, PC thru-hole; origin = body centre. C&K L-series catalog (LCSC copy C2817536, pdf p.544 = page I-21) 'MS PC thru-hole, 2 position models': terminals .225 (5.71) columns x .181 (4.60) rows, body .425 x .752 (10.79 x 19.10) centred on the 2-column pattern, holes .065 (1.65) dia; terminal view numbers 3,2,1 (right column, top->bottom) and 6,5,4; an SP model has the 1-2-3 column only (taken as the right column, terminal view read as top view - not stated in the catalog). pdf p.543: L102 SPDT, bridging contact 1-2 / 2-3, common = 2. Pad numbers = C&K numbers = symbol sh-101:OS102011MS2QN1 pins 1,2,3. No KiCad stock 3D model.")
+		(descr "C&K L102021MS02Q slide switch SPDT, actuator 02 (.335 high; Task 5f, ruling P5; the pattern is the same for every L102 MS 02 part, e.g. L102011MS02Q), PC thru-hole; origin = body centre. C&K L-series catalog (LCSC copy C2817536, pdf p.544 = page I-21) 'MS PC thru-hole, 2 position models': terminals .225 (5.71) columns x .181 (4.60) rows, body .425 x .752 (10.79 x 19.10) centred on the 2-column pattern, holes .065 (1.65) dia; terminal view numbers 3,2,1 (right column, top->bottom) and 6,5,4; an SP model has the 1-2-3 column only (taken as the right column, terminal view read as top view - not stated in the catalog). pdf p.543: L102 SPDT, bridging contact 1-2 / 2-3, common = 2. Pad numbers = C&K numbers = symbol sh-101:OS102011MS2QN1 pins 1,2,3. No KiCad stock 3D model; 3D model (Task 5f): sh101_made/L102021MS02Q.step (actuator 02, page I-20), built from pages I-20 / I-21 / I-23.")
 		(tags "slide switch C&K L102 SPDT")
 		(property "Reference" "S6"
 			(at 0 -10.85 0)
@@ -21703,7 +21725,7 @@
 				)
 			)
 		)
-		(property "MPN" "L102011MS02Q"
+		(property "MPN" "L102021MS02Q"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21844,7 +21866,7 @@
 			(uuid "b6e546d4-f07c-421c-b737-c404ab53125b")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3dmodels/sh101_made/L102011MS02Q.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/sh101_made/L102021MS02Q.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21860,7 +21882,7 @@
 		(layer "F.Cu")
 		(uuid "eb94e35c-6c21-4ae8-87e0-872cd17b1e47")
 		(at 479.213 185.42475)
-		(descr "C&K L203011MS02Q slide switch DP3T, PC thru-hole; origin = body centre. C&K L-series catalog (LCSC copy C2817536, pdf p.544 = page I-21) 'MS PC thru-hole, 3 position models': terminals in 2 columns .225 (5.72) x 4 rows .181 (4.60), body .425 x .941 (10.80 x 23.90) centred on the terminals, holes .065 (1.65) dia as in the MS layout; pdf p.543 'Switch and lock function': L203 DP3T, each pole is a 4-terminal BRIDGING contact (positions join 1-2 / 2-3 / 3-4 and 5-6 / 6-7 / 7-8), no single common terminal. No KiCad stock 3D model. Pad numbers for symbol sh-101:SW_DP3T_CenterOpen_CK_L203 (ruling R16; the EG2301B pin numbers kept: pole A common 3, position 1 = 2, position 3 = 4; pole B common 7, 6, 8; the open middle position has no pin): left column = pole A, C&K 8->2, 7->3, 6->3, 5->4; right column = pole B, C&K 4->6, 3->7, 2->7, 1->8. The two middle terminals of each pole are the common (top position 8-7 = 2-3, middle 7-6 = common only = open throw, bottom 6-5 = 3-4). Duplicate pad numbers 3 and 7 must be joined by copper.")
+		(descr "C&K L203031MS02Q slide switch DP3T, actuator 03 (Task 5f; the pattern is the same for every L203 MS 02 part, e.g. L203011MS02Q), PC thru-hole; origin = body centre. C&K L-series catalog (LCSC copy C2817536, pdf p.544 = page I-21) 'MS PC thru-hole, 3 position models': terminals in 2 columns .225 (5.72) x 4 rows .181 (4.60), body .425 x .941 (10.80 x 23.90) centred on the terminals, holes .065 (1.65) dia as in the MS layout; pdf p.543 'Switch and lock function': L203 DP3T, each pole is a 4-terminal BRIDGING contact (positions join 1-2 / 2-3 / 3-4 and 5-6 / 6-7 / 7-8), no single common terminal. No KiCad stock 3D model; 3D model (Task 5f): sh101_made/L203031MS02Q.step (actuator 03 .375 high, page I-20), built from pages I-20 / I-21 / I-23. Pad numbers for symbol sh-101:SW_DP3T_CenterOpen_CK_L203 (ruling R16; the EG2301B pin numbers kept: pole A common 3, position 1 = 2, position 3 = 4; pole B common 7, 6, 8; the open middle position has no pin): left column = pole A, C&K 8->2, 7->3, 6->3, 5->4; right column = pole B, C&K 4->6, 3->7, 2->7, 1->8. The two middle terminals of each pole are the common (top position 8-7 = 2-3, middle 7-6 = common only = open throw, bottom 6-5 = 3-4). Duplicate pad numbers 3 and 7 must be joined by copper.")
 		(tags "slide switch C&K L203 DP3T")
 		(property "Reference" "S7"
 			(at 0 -13.25 0)
@@ -21908,7 +21930,7 @@
 				)
 			)
 		)
-		(property "MPN" "L203011MS02Q"
+		(property "MPN" "L203031MS02Q"
 			(at 4 -1.25 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22096,7 +22118,7 @@
 			(uuid "c01d3ff6-efe7-47d0-81b1-4cf52d4e421a")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3dmodels/sh101_made/L203011MS02Q.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/sh101_made/L203031MS02Q.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22112,7 +22134,7 @@
 		(layer "F.Cu")
 		(uuid "294cd0c5-b4d3-4b5e-bc71-ebcefceabd62")
 		(at 228.743499 185.20025)
-		(descr "C&K L203011MS02Q slide switch DP3T, PC thru-hole; origin = body centre. C&K L-series catalog (LCSC copy C2817536, pdf p.544 = page I-21) 'MS PC thru-hole, 3 position models': terminals in 2 columns .225 (5.72) x 4 rows .181 (4.60), body .425 x .941 (10.80 x 23.90) centred on the terminals, holes .065 (1.65) dia as in the MS layout; pdf p.543 'Switch and lock function': L203 DP3T, each pole is a 4-terminal BRIDGING contact (positions join 1-2 / 2-3 / 3-4 and 5-6 / 6-7 / 7-8), no single common terminal. No KiCad stock 3D model. Wired as an SP3T for symbol Switch:SW_SP3T (common 3, throws 1,2,4) using BOTH poles, because one bridging pole cannot be an SP3T: C&K 4->1 (T1), 3->3 (C), 2->2 (T2), 1->unused; 8->unused, 7->2 (T2), 6->3 (C), 5->4 (T3). Top position joins 4-3 = T1-C, middle 3-2 and 7-6 = C-T2, bottom 6-5 = C-T3. Duplicate pad numbers 2 and 3 must be joined by copper.")
+		(descr "C&K L203031MS02Q slide switch DP3T, actuator 03 (Task 5f; the pattern is the same for every L203 MS 02 part, e.g. L203011MS02Q), PC thru-hole; origin = body centre. C&K L-series catalog (LCSC copy C2817536, pdf p.544 = page I-21) 'MS PC thru-hole, 3 position models': terminals in 2 columns .225 (5.72) x 4 rows .181 (4.60), body .425 x .941 (10.80 x 23.90) centred on the terminals, holes .065 (1.65) dia as in the MS layout; pdf p.543 'Switch and lock function': L203 DP3T, each pole is a 4-terminal BRIDGING contact (positions join 1-2 / 2-3 / 3-4 and 5-6 / 6-7 / 7-8), no single common terminal. No KiCad stock 3D model; 3D model (Task 5f): sh101_made/L203031MS02Q.step (actuator 03 .375 high, page I-20), built from pages I-20 / I-21 / I-23. Wired as an SP3T for symbol Switch:SW_SP3T (common 3, throws 1,2,4) using BOTH poles, because one bridging pole cannot be an SP3T: C&K 4->1 (T1), 3->3 (C), 2->2 (T2), 1->unused; 8->unused, 7->2 (T2), 6->3 (C), 5->4 (T3). Top position joins 4-3 = T1-C, middle 3-2 and 7-6 = C-T2, bottom 6-5 = C-T3. Duplicate pad numbers 2 and 3 must be joined by copper.")
 		(tags "slide switch C&K L203 DP3T")
 		(property "Reference" "SW4"
 			(at 0 -13.25 0)
@@ -22162,7 +22184,7 @@
 				)
 			)
 		)
-		(property "MPN" "L203011MS02Q"
+		(property "MPN" "L203031MS02Q"
 			(at 3.5 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22354,7 +22376,7 @@
 			(uuid "2ed3de74-d242-42fe-9084-c6e9a5c07ee0")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3dmodels/sh101_made/L203011MS02Q.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/sh101_made/L203031MS02Q.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22370,7 +22392,7 @@
 		(layer "F.Cu")
 		(uuid "fd6e0641-6928-46f4-b516-808e786e6dd8")
 		(at 304.316 185.2975)
-		(descr "C&K L203011MS02Q slide switch DP3T, PC thru-hole; origin = body centre. C&K L-series catalog (LCSC copy C2817536, pdf p.544 = page I-21) 'MS PC thru-hole, 3 position models': terminals in 2 columns .225 (5.72) x 4 rows .181 (4.60), body .425 x .941 (10.80 x 23.90) centred on the terminals, holes .065 (1.65) dia as in the MS layout; pdf p.543 'Switch and lock function': L203 DP3T, each pole is a 4-terminal BRIDGING contact (positions join 1-2 / 2-3 / 3-4 and 5-6 / 6-7 / 7-8), no single common terminal. No KiCad stock 3D model. Wired as an SP3T for symbol Switch:SW_SP3T (common 3, throws 1,2,4) using BOTH poles, because one bridging pole cannot be an SP3T: C&K 4->1 (T1), 3->3 (C), 2->2 (T2), 1->unused; 8->unused, 7->2 (T2), 6->3 (C), 5->4 (T3). Top position joins 4-3 = T1-C, middle 3-2 and 7-6 = C-T2, bottom 6-5 = C-T3. Duplicate pad numbers 2 and 3 must be joined by copper.")
+		(descr "C&K L203031MS02Q slide switch DP3T, actuator 03 (Task 5f; the pattern is the same for every L203 MS 02 part, e.g. L203011MS02Q), PC thru-hole; origin = body centre. C&K L-series catalog (LCSC copy C2817536, pdf p.544 = page I-21) 'MS PC thru-hole, 3 position models': terminals in 2 columns .225 (5.72) x 4 rows .181 (4.60), body .425 x .941 (10.80 x 23.90) centred on the terminals, holes .065 (1.65) dia as in the MS layout; pdf p.543 'Switch and lock function': L203 DP3T, each pole is a 4-terminal BRIDGING contact (positions join 1-2 / 2-3 / 3-4 and 5-6 / 6-7 / 7-8), no single common terminal. No KiCad stock 3D model; 3D model (Task 5f): sh101_made/L203031MS02Q.step (actuator 03 .375 high, page I-20), built from pages I-20 / I-21 / I-23. Wired as an SP3T for symbol Switch:SW_SP3T (common 3, throws 1,2,4) using BOTH poles, because one bridging pole cannot be an SP3T: C&K 4->1 (T1), 3->3 (C), 2->2 (T2), 1->unused; 8->unused, 7->2 (T2), 6->3 (C), 5->4 (T3). Top position joins 4-3 = T1-C, middle 3-2 and 7-6 = C-T2, bottom 6-5 = C-T3. Duplicate pad numbers 2 and 3 must be joined by copper.")
 		(tags "slide switch C&K L203 DP3T")
 		(property "Reference" "SW5"
 			(at 0 -13.25 0)
@@ -22420,7 +22442,7 @@
 				)
 			)
 		)
-		(property "MPN" "L203011MS02Q"
+		(property "MPN" "L203031MS02Q"
 			(at 3.5 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22612,7 +22634,7 @@
 			(uuid "87bd35bd-90d2-40cc-80ca-141e8f16ce3b")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/3dmodels/sh101_made/L203011MS02Q.step"
+		(model "${KIPRJMOD}/../lib/3dmodels/sh101_made/L203031MS02Q.step"
 			(offset
 				(xyz 0 0 0)
 			)

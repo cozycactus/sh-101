@@ -152066,7 +152066,7 @@
 				)
 			)
 		)
-		(property "MPN" "L203011MS02Q"
+		(property "MPN" "L203031MS02Q"
 			(at 405.13 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -152326,7 +152326,7 @@
 				)
 			)
 		)
-		(property "MPN" "L203011MS02Q"
+		(property "MPN" "L203031MS02Q"
 			(at 704.85 280.67 0)
 			(hide yes)
 			(show_name no)
@@ -152929,7 +152929,7 @@
 				)
 			)
 		)
-		(property "MPN" "L203011MS02Q"
+		(property "MPN" "L203031MS02Q"
 			(at 481.33 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -155526,7 +155526,7 @@
 				)
 			)
 		)
-		(property "MPN" "L102011MS02Q"
+		(property "MPN" "L102021MS02Q"
 			(at 678.18 280.67 0)
 			(hide yes)
 			(show_name no)
@@ -157173,7 +157173,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTV09A-4020F-B104"
+		(property "MPN" "PTV09A-4025F-B104"
 			(at 143.51 270.51 0)
 			(hide yes)
 			(show_name no)
@@ -157745,7 +157745,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1041.pdf"
 			(at 369.57 280.67 0)
 			(hide yes)
 			(show_name no)
@@ -157756,7 +157756,18 @@
 				)
 			)
 		)
-		(property "Description" "Polarized capacitor"
+		(property "Description" "Polarized capacitor; EEA-GA1H2R2 4 x 7 mm part, leads formed from 1.5 to 2.0 mm pitch for the 5 mm / 2.0 mm footprint (Task 5f)"
+			(at 369.57 280.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "EEA-GA1H2R2"
 			(at 369.57 280.67 0)
 			(hide yes)
 			(show_name no)
@@ -157824,7 +157835,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/KEM_A4057_ESS"
 			(at 631.19 308.61 0)
 			(hide yes)
 			(show_name no)
@@ -157835,7 +157846,18 @@
 				)
 			)
 		)
-		(property "Description" "Polarized capacitor"
+		(property "Description" "Polarized capacitor; ESS105M050AB2AA 4 x 7 mm part, leads formed from 1.5 to 2.0 mm pitch for the 5 mm / 2.0 mm footprint (Task 5f)"
+			(at 631.19 308.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "ESS105M050AB2AA"
 			(at 631.19 308.61 0)
 			(hide yes)
 			(show_name no)
