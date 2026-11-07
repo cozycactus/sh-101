@@ -1,0 +1,95 @@
+{
+  "PTA3043-2015DPA104": {
+    "kind": "slider",
+    "lever_t": 0.9,
+    "lever_w": 4.0,
+    "lever_top": 21.5,
+    "travel": 30.0,
+    "source": "Bourns PTA series datasheet (ds/pta.pdf, 5 pp.): p.1 'Lever Style & Product Dimensions' DP metal lever (4.0 wide top, 3.0 neck; 0.9 thick in p.2 side view), p.2 body drawing (6.5 above body seat to lever base, +L=15) and travel table PTA3043 = 30 mm",
+    "checked": "2026-11-07",
+    "notes": "lever_t = size ACROSS the travel axis (drives slot width); lever_w = size ALONG the travel axis (drives slot length). lever_top = 6.5 (body seat to lever base, p.2) + L 15 (p.1 table) above the PCB seating plane. STEP lib/3dmodels/sh101_made/PTA3043-2015DP.step (homemade) shows 21.0; Bourns CI STEP (10 mm lever) = 6.4 + 10, which supports 21.4-21.5. Tolerance about +-0.5."
+  },
+  "PTA3043-2015DPB104": {
+    "kind": "slider",
+    "lever_t": 0.9,
+    "lever_w": 4.0,
+    "lever_top": 21.5,
+    "travel": 30.0,
+    "source": "Bourns PTA series datasheet (ds/pta.pdf, 5 pp.): p.1 'Lever Style & Product Dimensions' DP metal lever (4.0 wide top, 3.0 neck; 0.9 thick in p.2 side view), p.2 body drawing (6.5 above body seat to lever base, +L=15) and travel table PTA3043 = 30 mm",
+    "checked": "2026-11-07",
+    "notes": "lever_t = size ACROSS the travel axis (drives slot width); lever_w = size ALONG the travel axis (drives slot length). lever_top = 6.5 (body seat to lever base, p.2) + L 15 (p.1 table) above the PCB seating plane. STEP lib/3dmodels/sh101_made/PTA3043-2015DP.step (homemade) shows 21.0; Bourns CI STEP (10 mm lever) = 6.4 + 10, which supports 21.4-21.5. Tolerance about +-0.5."
+  },
+  "PTL30-15O0-105A2": {
+    "kind": "slider",
+    "lever_t": 2.05,
+    "lever_w": 6.0,
+    "lever_top": 22.0,
+    "travel": 30.0,
+    "source": "Bourns PTL series datasheet (ds/ptl.pdf, 6 pp.): p.1 product dimensions (lever 6.0+-0.1 wide, 2.05+-0.1 thick, L=15 above mounting surface, body 7.0 below mounting surface, 6.6 LED window), p.2 '30 mm Length of Travel'",
+    "checked": "2026-11-07",
+    "led_w": 6.6,
+    "led_top": 22.0,
+    "notes": "lever_top = 7.0 + 15 = 22.0 above PCB seating plane, tolerance +-0.5+-0.5. Bourns STEP PTL30-15O0-105A2.STEP shows 23.0 (+1.0 vs datasheet): re-check on a sample. Built-in LED (6.6 mm lamp window, top about the same height as the lever, read off the drawing) is not used per BOM; it still needs clearance in the panel or must be covered."
+  },
+  "PTV09A-4020F-B104": {
+    "kind": "pot_rotary",
+    "bushing_d": 0.0,
+    "bushing_len": 0.0,
+    "thread": "none (bushingless, rear mount)",
+    "shaft_top": 20.0,
+    "shaft_d": 6.0,
+    "shaft_flat": 4.5,
+    "antirot": null,
+    "source": "Bourns PTV09 datasheet (ds/ptv09.pdf, 5 pp.): p.1 'How To Order' (4 = horizontal/rear mount bushingless, 20 = 20 mm shaft, F = flat insulated shaft, 6.0 +0/-0.1 dia) and p.1 dimension drawing (flat 4.5)",
+    "checked": "2026-11-07",
+    "notes": "Panel hole is for the shaft only (D hole 6.0, flat 4.5, use hole 6.0 + 0.4). shaft_top = L 20 +-0.5 above the PCB seating plane: Bourns STEP PTV09A-4225F-B104 (L=25) has the tip at 25.5, so L is measured from the rear seating plane; homemade STEP PTV09A-4020F-B104.step gives 20.0. Collar dia 6.8 behind the shaft. shaft_flat: STEP does not model the flat; value is from the F-type drawing and should be re-checked on a sample."
+  },
+  "KC34A30.001NPS": {
+    "kind": "rotary",
+    "bushing_d": 9.525,
+    "bushing_len": 8.0,
+    "thread": "3/8-32 UNEF-2A",
+    "shaft_top": 52.1,
+    "shaft_d": 6.35,
+    "shaft_flat": 5.5,
+    "antirot": {
+      "r": 9.5,
+      "w": 3.2
+    },
+    "panel_hole_d": 9.8,
+    "bushing_top": 22.1,
+    "source": "E-Switch KC series catalogue (ds/kc.pdf, 3 pp. = catalogue pp.232-234): p.232 general drawing and ordering (KC 34, A = flat actuator, 30.0 mm, 01 = standard 3/8-32 bushing, N, P, S), p.233 actuator A (6.35 dia, 5.5 flat) and bushing 01 (3/8-32 UNEF-2A, 8.00 long; panel hole 9.80 dia, anti-rotation hole 3.2 dia at 9.50 from axis)",
+    "checked": "2026-11-07",
+    "notes": "Datasheet gives the actuator length only relative to the bushing face (L = 30.0). shaft_top 52.1 and bushing_top 22.1 are above the PCB seating plane, measured by script (FreeCAD slice of lib/3dmodels/sh101_made/KC34A30.001NPS.step: thread top 22.1-22.2, shaft tip 52.1 = 22.1 + 30). antirot: r = 9.5 mm from the shaft axis, w = 3.2 mm hole diameter (E-Switch panel-mounting drawing); the angular position of the lug is not given in the catalogue (it follows the switch orientation on the board)."
+  },
+  "L102011MS02Q": {
+    "kind": "slide_switch",
+    "act_w": 5.08,
+    "act_t": 4.0,
+    "act_top": 12.4,
+    "travel": 3.81,
+    "source": "C&K / Littelfuse L series datasheet (Mouser copy l-3050920.pdf, catalogue p.I-19..I-22; Littelfuse 'L Series' datasheet VL 06/03/25, 3 pp.): p.2 actuator option 01 = 0.200 in (5.08) high, p.2 and p.I-21 MS drawing: body height 0.288 (7.32) from seat to top, travel 0.150 (3.81), actuator width 0.200 (5.08)",
+    "checked": "2026-11-07",
+    "notes": "MPN L102 | 01 = actuator 0.200 in | 1 = detent | MS | 02 | Q. act_top = 7.32 + 5.08 = 12.40 above the PCB seating plane. act_w = along travel (5.08, from the drawing). act_t (across travel) is NOT in the datasheet: 4.0 is DERIVED by scaling the top-view drawing (block about 45 px at 11.3 px/mm); the homemade STEP shows 3.2, so 4.0 is the conservative upper bound. The homemade STEP lib/3dmodels/sh101_made/L102011MS02Q.step has the lever tip at 14.17, which is 1.8 mm higher than the datasheet (looks like actuator 02 = 8.51 high). Check the 3D model."
+  },
+  "L203011MS02Q": {
+    "kind": "slide_switch",
+    "act_w": 5.08,
+    "act_t": 4.0,
+    "act_top": 12.4,
+    "travel": 4.06,
+    "source": "C&K / Littelfuse L series catalogue (Mouser copy l-3050920.pdf, p.I-21 'PC thru-hole, 3 position models': .140 (4.06) travel, body .425 x .941 (10.79 x 23.90), .288 (7.32) high, actuator .200 (5.08)); actuator option 01 p.I-20",
+    "checked": "2026-11-07",
+    "notes": "L203 DP3T, 3 positions. Same lever as L102. act_t = 4.0 DERIVED (not in datasheet, see L102011MS02Q). The homemade STEP L203011MS02Q.step has the lever tip at 14.17 (datasheet 12.40)."
+  },
+  "WP113IDT": {
+    "kind": "led",
+    "d": 5.0,
+    "top": 7.0,
+    "w": 2.0,
+    "top_max": 8.0,
+    "source": "Kingbright WP113IDT datasheet (ds/wp113.pdf, 5 pp.): p.1 package dimensions (5 x 2 mm rectangular lens, 7 mm body length, leads 'Max 1.0' shoulder)",
+    "checked": "2026-11-07",
+    "notes": "Rectangular 5.0 x 2.0 mm lens, d = long side (opening 5.0 + 0.3 by 2.0 + 0.3). top = 7.0 above the shoulder; up to 8.0 if the shoulder sits 1.0 above the PCB. KiCad footprint LED_THT:LED_Rectangular_W5.0mm_H2.0mm; BOM D36, D37 (the MPN is not stored on the board footprints)."
+  }
+}
