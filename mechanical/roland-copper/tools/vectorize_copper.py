@@ -1,11 +1,13 @@
 """Task 8 run: copper mask of the full drawing -> work/copper_geom.json (tracks + zones, board mm).
 
-Task 8b step after the vectorisation: track ends cut apart by silk are re-joined (rc.join).  The
+Task 8b step after the vectorisation: track ends cut apart by silk are re-joined (rc.join), then the
+hand-checked joins of holes-curated.json "joins" are applied (Task 6b).  The
 vectoriser's own output is kept as work/copper_geom.prejoin.json; work/copper_geom.json is the joined
 copper, its meta gains "joins" (one dict per joint: a, b, gap, silk, angle, width, components =
-original ids, target, lateral, score, fill, weak), "component_map" (old id -> new id, only the ids that change)
+original ids, target, lateral, score, fill, weak; curated ones also "curated": true and "id"),
+"component_map" (old id -> new id, only the ids that change)
 and "join" (constants and counts).  meta["components"] stays the per-source-component table of the
-vectoriser (original ids).
+vectoriser (original ids).  The summary's "bridge" holds rc.segment's silk-bridge piece counts per rule.
 
 Also prints counts / width histogram / runtime, checks the vectoriser's result (pre-join: the
 joints deliberately cross silk, off the copper mask) against the mask and renders overlays to
@@ -32,6 +34,7 @@ from rc import vectorize as V  # noqa: E402
 from rc.geom import IMG_H, IMG_W, load_ref_gray  # noqa: E402
 from rc.register import REG_JSON, Warp  # noqa: E402
 from rc.segment import segment  # noqa: E402
+from rc.targets import load_curated  # noqa: E402
 
 OUT = ROOT / "work" / "copper_geom.json"
 PREJOIN = ROOT / "work" / "copper_geom.prejoin.json"
@@ -135,7 +138,8 @@ def main():
     VEC.mkdir(parents=True, exist_ok=True)
     gray = load_ref_gray()
     t = time.time()
-    masks = segment(gray)
+    seg_stats = {}
+    masks = segment(gray, stats=seg_stats)
     cu = masks.copper
     t_seg = time.time() - t
     warp = Warp.load(REG_JSON)
@@ -187,6 +191,7 @@ def main():
     report = {
         "runtime_s": {"segment": round(t_seg, 2), "vectorize": round(t_vec, 2),
                       **{k: round(v, 2) for k, v in stats.items() if k.startswith("t_")}},
+        "bridge": seg_stats["bridge"],
         "components": {"total": len(comps), "tracks": sum(1 for x in comps if x["kind"] == "tracks"),
                        "zones": sum(1 for x in comps if x["kind"] == "zone"),
                        "zone_area_share": round(zarea / area, 4), "area_mm2": round(area, 1)},
@@ -211,7 +216,7 @@ def main():
     V.save(c, PREJOIN, meta)
     jstats = {}
     t = time.time()
-    cj, joins = JN.join_silk_cuts(c, masks, warp, jstats)
+    cj, joins = JN.join_silk_cuts(c, masks, warp, jstats, curated=load_curated().get("joins", []))
     cmap = jstats.pop("component_map")
     gaps = np.array([j["gap"] for j in joins])
     report["join"] = {"runtime_s": round(time.time() - t, 2), **jstats,
@@ -225,7 +230,8 @@ def main():
              "join": {"source": "rc.join.join_silk_cuts on the vectoriser output (copper_geom.prejoin.json)",
                       "constants": {k: getattr(JN, k) for k in (
                           "GAP_MAX_MM", "ANGLE_MIN_DEG", "SILK_MIN", "DW_MAX_MM", "TAN_NEAR_MM", "TAN_FAR_MM",
-                          "SIDE_MIN_LEN_MM", "EVIDENCE_FRAC", "WEAK_FILL", "SILK_RIM_PX", "HOLE_PX")},
+                          "SIDE_MIN_LEN_MM", "EVIDENCE_FRAC", "WEAK_FILL", "SILK_RIM_PX", "HOLE_PX",
+                          "CURATED_TOL_MM")},
                       "stats": report["join"]}}
     V.save(cj, OUT, jmeta)
     (VEC / "summary.json").write_text(json.dumps(report, indent=1))

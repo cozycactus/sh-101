@@ -164,3 +164,46 @@ def test_summary_covers_all_components():
     assert s["component_classes"]["only_no_net_pad"] == 1
     assert s["union_classes"]["only_no_net_pad"] == 1
     assert abs(s["assigned_share"] - s["area_assigned_mm2"] / s["area_total_mm2"]) < 1e-3
+
+
+# ---------------------------------------------------------------- Task 6b: S1 contacts, contact -> J-pin map
+def test_unconnected_contact_is_own_kind_and_no_net_source():
+    cu = Copper([Track([[100.0, 50.0], [104.0, 50.0]], 0.5, 1),       # reaches only an S1 contact
+                 Track([[0.0, 0.0], [3.0, 0.0]], 0.5, 2)], [])         # R1.1 (N1) and an S1 contact
+    s1 = [{**contact("1", 104.0, 50.5, "unconnected-(J1-Pin_1-Pad1)"), "unconnected": True},
+          {**contact("2", 3.0, 0.5, "unconnected-(J1-Pin_2-Pad2)"), "unconnected": True}]
+    r = assign_unions(cu, PADS, contacts=s1)
+    kinds = {u["id"]: u["kind"] for u in r["unions"]}
+    assert kinds == {1: "contact_unconnected", 2: "assigned"}
+    assert [(a["component"], a["net"]) for a in r["assigned"]] == [(2, "N1")]     # not multi_net
+    c, = [c for c in r["conflicts"] if c["kind"] == "contact_unconnected"]
+    assert c["component"] == 1 and c["pads"] == ["P.1"] and c["nets"] == []
+    s = summarize(cu, r)
+    assert s["union_classes"]["contact_unconnected"] == 1 and s["component_classes"]["contact_unconnected"] == 1
+    assert sum(s["component_classes"].values()) == 2
+
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
+from assign_nets import virtual_contacts  # noqa: E402
+
+# contact rows of the drawing -> today's connector pins (R33 + the SW-board rows)
+CONTACT_MAP = [(range(1, 13), "J1", 1), (range(26, 34), "J8", 1), (range(42, 49), "J11", 1),
+               (range(49, 57), "J7", 49), (range(57, 62), "J2", 1), (range(62, 70), "J4", 1),
+               (range(74, 83), "J5", 1), (range(83, 93), "J6", 1)]
+
+
+def test_virtual_contacts_map_to_connector_pins():
+    pads, contacts, want = [], {}, {}
+    for rng, ref, first in CONTACT_MAP:
+        for k, n in enumerate(rng):
+            num = str(first + k)
+            net = f"unconnected-({ref}-Pin_{num}-Pad{num})" if ref == "J1" and num in "1 2 5 6".split() \
+                else f"Net-({ref}-Pin_{num})"
+            pads.append({"ref": ref, "num": num, "x": 0.0, "y": 0.0, "net": net, "w": 1.6, "h": 1.6})
+            contacts[f"P{n}"] = [float(n), 1.0]
+            want[str(n)] = (f"{ref}.{num}", net)
+    out = virtual_contacts({"contacts": contacts}, pads)
+    assert [c["num"] for c in out] == sorted(want, key=int)
+    assert {c["num"]: (c["from"], c["net"]) for c in out} == want
+    assert {c["num"]: c["unconnected"] for c in out if c["unconnected"]} == {"1": True, "2": True, "5": True, "6": True}
+    assert all((c["x"], c["y"]) == (float(c["num"]), 1.0) for c in out)

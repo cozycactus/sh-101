@@ -23,8 +23,10 @@ UNANCHORED = [(251.6, 300.6), (447.8, 546.0)]
 TASK5 = {f"RV{i}" for i in range(9, 26)} | {"S2", "S3", "SW4", "SW5", "S6", "S7"}
 NOT_SOURCE_RE = re.compile(r"^[JH]\d+$")
 NOT_SOURCE = TASK5 | {"D37"}
-CONTACT_NET = {"P1": ("J1", 1, 12), "P42": ("J11", 42, 48), "P57": ("J2", 57, 61), "P62": ("J4", 62, 69),
-               "P74": ("J5", 74, 82), "P83": ("J6", 83, 92)}
+# contact row -> (connector, first contact, last contact, pad number of the first contact)
+CONTACT_NET = {"P1": ("J1", 1, 12, 1), "P26": ("J8", 26, 33, 1), "P42": ("J11", 42, 48, 1), "P49": ("J7", 49, 56, 49),
+               "P57": ("J2", 57, 61, 1), "P62": ("J4", 62, 69, 1), "P74": ("J5", 74, 82, 1), "P83": ("J6", 83, 92, 1)}
+UNCONNECTED = "unconnected-"     # KiCad's pseudo-net of a pin wired to nothing (J1 pins of the external S1)
 CONTACT_R = 0.8
 RES = 4.0   # px per mm in the overview
 
@@ -72,6 +74,9 @@ def render(cu, assigned, conflicts, pads, outline, path):
         if c["kind"] in ("multi_net", "floating", "overlap"):
             for it in c["geom"]:
                 paint(it, (0, 0, 230))
+        elif c["kind"] == "contact_unconnected":
+            for it in c["geom"]:
+                paint(it, (160, 160, 160))
     for p in pads:
         cx, cy = px([[p["x"], p["y"]]])[0]
         cv2.circle(img, (int(cx), int(cy)), max(1, int(max(p["w"], p["h"]) / 2 * RES)), (60, 60, 60), 1, cv2.LINE_AA)
@@ -89,15 +94,18 @@ def not_source(ref):
 
 
 def virtual_contacts(curated, pads):
-    """Original contact positions with the net of today's connector pin of the same index in the row."""
+    """Original contact positions with the net of today's connector pin of the same index in the row.
+    A contact whose pin has only a pseudo-net "unconnected-(...)" is flagged "unconnected" (rc.nets: own
+    kind, no net source)."""
     by = {(p["ref"], p["num"]): p for p in pads}
     out = []
     for name, (xy) in sorted(curated["contacts"].items(), key=lambda kv: int(kv[0][1:])):
         n = int(name[1:])
-        ref, first = next((r, f) for k, (r, f, l) in CONTACT_NET.items() if f <= n <= l)
-        pin = by[(ref, str(n - first + 1))]
+        ref, first, pad1 = next((r, f, p1) for r, f, l, p1 in CONTACT_NET.values() if f <= n <= l)
+        pin = by[(ref, str(n - first + pad1))]
         out.append({"ref": "P", "num": str(n), "x": xy[0], "y": xy[1], "net": pin["net"],
-                    "w": 2 * CONTACT_R, "h": 2 * CONTACT_R, "shape": "circle", "from": f"{ref}.{pin['num']}"})
+                    "w": 2 * CONTACT_R, "h": 2 * CONTACT_R, "shape": "circle", "from": f"{ref}.{pin['num']}",
+                    "unconnected": pin["net"].startswith(UNCONNECTED)})
     return out
 
 
@@ -172,10 +180,12 @@ def main():
 
     print(json.dumps(summary, indent=1))
     print("before (Task 9 rule, same data):", json.dumps(before))
-    for k in ("multi_net", "floating", "touches_no_net_pad", "overlap"):
+    for k in ("multi_net", "contact_unconnected", "floating", "touches_no_net_pad", "overlap"):
         print(f"{k}: before {b_kinds.get(k, 0)} -> after {summary['conflict_entries'].get(k, 0)} entries "
               f"({summary['conflict_unions'].get(k, 0)} unions)")
     print("\ncontacts:", ", ".join(f"P{c['num']}={c['net']}" for c in contacts[:3]), "...")
+    print("contacts without a net (own kind contact_unconnected):",
+          ", ".join(f"P{c['num']}={c['from']}" for c in contacts if c["unconnected"]))
     print("\npots (original pin index 0/1 = lower left/right, 2 = top):")
     for r in rows:
         print(f"  {r['ref']}[{r['orig_index']}] ({r['x']},{r['y']}) nets {r['nets']} {r['kinds']} today pins "

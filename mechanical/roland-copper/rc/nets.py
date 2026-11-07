@@ -18,6 +18,10 @@ artefacts    drop_artefacts() runs first: zero-length tracks are dropped and rep
              width <= ART_WIDTH_MM, length < ART_LEN_MM, with a free end (an endpoint shared with no
              other track of its component and lying in no zone of it) and no pad within ART_PAD_MM
              is a segmentation artefact and is excluded.
+unconnected  a source flagged "unconnected" (a virtual contact whose connector pin has only KiCad's
+             pseudo-net "unconnected-(...)": the pins of the external S1, Task 6b) gives no net and never
+             makes a multi_net; a piece whose only sources are such contacts is the conflict kind
+             "contact_unconnected" (pads = those contacts) instead of "floating".
 """
 from collections import defaultdict
 
@@ -157,7 +161,8 @@ def _assign(copper, pads, group_of):
         touched = set()
         for g in info["parts"]:
             touched.update(int(i) for i in tree.query(g, predicate="intersects"))
-        nets = sorted({pads[i]["net"] for i in touched if pads[i]["net"]})
+        nets = sorted({pads[i]["net"] for i in touched if pads[i]["net"] and not pads[i].get("unconnected")})
+        unc = sorted(pad_id(pads[i]) for i in touched if pads[i].get("unconnected"))
         nonet = sorted(pad_id(pads[i]) for i in touched if not pads[i]["net"])
         pids = sorted(pad_id(pads[i]) for i in touched)
         whole = [g for g in info["parts"] if not g.is_empty]
@@ -170,6 +175,8 @@ def _assign(copper, pads, group_of):
                                  **({"union": cid} if group_of is not None else {})})
         elif len(nets) >= 2:
             conflicts.append({**base, "kind": "multi_net"})
+        elif unc:
+            conflicts.append({**base, "kind": "contact_unconnected", "pads": unc})
         elif not touched:
             conflicts.append({**base, "kind": "floating"})
         if nonet:
@@ -202,7 +209,7 @@ def _assign(copper, pads, group_of):
 # ------------------------------------------------------------------ Task 9b
 PIN_TOUCH_MM = 0.8         # an original pin position touches copper within this distance
 TODAY_PAD_MM = 1.0         # today's pads of a replaced part this close to the copper are listed for Task 12
-CLASSES = ("assigned", "multi_net", "floating", "only_no_net_pad")
+CLASSES = ("assigned", "multi_net", "contact_unconnected", "floating", "only_no_net_pad")
 
 
 def _find(parent, x):
@@ -236,7 +243,7 @@ def assign_unions(copper, pads, contacts=(), jumpers=(), pins=None, replaced_pad
     `replaced_pads` are today's pads of those parts: neither gives a net; both are listed as connection
     points of the union that reaches them.
     -> {"assigned", "conflicts", "unions", "skipped_jumpers"}; unions: one dict per union with id, components,
-    net (None unless one net), kind (assigned/multi_net/floating/only_no_net_pad), nets, area,
+    net (None unless one net), kind (assigned/multi_net/contact_unconnected/floating/only_no_net_pad), nets, area,
     connection_points [{"ref","x","y"}], today_pads [{"ref","num","x","y","net"}]."""
     sources = list(pads) + list(contacts)
     comp_ids = sorted({t.component for t in copper.tracks} | {z.component for z in copper.zones},
@@ -268,6 +275,8 @@ def assign_unions(copper, pads, contacts=(), jumpers=(), pins=None, replaced_pad
             kind = "assigned"
         elif "multi_net" in kinds[uid]:
             kind = "multi_net"
+        elif "contact_unconnected" in kinds[uid]:
+            kind = "contact_unconnected"
         elif "floating" in kinds[uid]:
             kind = "floating"
         else:

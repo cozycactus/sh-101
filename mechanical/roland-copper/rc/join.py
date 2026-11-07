@@ -67,6 +67,11 @@ joint        a straight track a -> b with the NARROWER width of the two ends (a 
              writes junctions (and rc.nets does not see the joint's end as free).
 components   joined components merge into the smallest original id (component_map: old -> new for
              the ids that change); each join records the original ids.
+curated      hand-checked joins (holes-curated.json "joins": [{"id", "a": [x, y], "b": [x, y]}], board mm;
+             Task 6b) are applied after the automatic ones: the free track end nearest a and the one
+             nearest b (each within CURATED_TOL_MM, else ValueError) are joined end to end with the
+             narrower width; the record has "curated": True and the spec's "id", components = the ids of
+             the two ends after the automatic joins, weak = False (hand-checked).
 
 Precondition: `copper` is rc.vectorize.vectorize(masks.copper, warp) output, i.e. component ids are
 the 8-connected labels of masks.copper (used to leave the joined components' own copper out of the
@@ -98,6 +103,7 @@ WEAK_FILL = 0.9           # a join whose gap is more than this share raw silk is
 SILK_RIM_PX = 1           # rc.segment cuts silk grown by 1 px out of the copper
 HOLE_PX = 2               # an end within this of a drill-hole pixel is a pad end
 KEY_NDIGITS = 4           # as rc.nets
+CURATED_TOL_MM = 1.0      # controller: a curated join's end is the free track end within this of its point
 EPS = 1e-9
 
 End = namedtuple("End", "id track side p t w comp length")
@@ -463,10 +469,51 @@ def _split(pts, at):
     return [[[float(x), float(y)] for x, y in s] for s in out]
 
 
-def join_silk_cuts(copper, masks, warp, stats=None):
+def _record(e, f, drawing, w):
+    """Joint dict for an end - end pair (angle, lateral, silk measured as for the automatic joins)."""
+    g = f.p - e.p
+    u = e.t - f.t
+    u = u / math.hypot(*u) if math.hypot(*u) > EPS else g / max(math.hypot(*g), EPS)
+    silk, _, _, fill = drawing.silk_frac(e.p, f.p, w, {drawing.label_at(e.p), drawing.label_at(f.p)})
+    ang = _angle(e.t, f.t)
+    gap = math.hypot(*g)
+    return {"a": [float(e.p[0]), float(e.p[1])], "b": [float(f.p[0]), float(f.p[1])], "gap": round(gap, 4),
+            "silk": round(silk, 4), "angle": round(ang, 2), "width": w, "components": [int(e.comp), int(f.comp)],
+            "target": "end", "lateral": round(abs(float(g[0] * u[1] - g[1] * u[0])), 4),
+            "score": round(_score(silk, gap, ang), 4), "fill": round(fill, 4)}
+
+
+def curated_joins(copper, specs, drawing):
+    """Apply hand-checked joins (module docstring, "curated") -> (Copper, joins, component_map)."""
+    ends = free_ends(copper)
+    P = np.array([e.p for e in ends]) if ends else np.zeros((0, 2))
+    joins, new = [], []
+    for sp in specs:
+        pick = []
+        for key in ("a", "b"):
+            d = np.hypot(*(P - np.asarray(sp[key], float)).T) if len(P) else np.zeros(0)
+            if not len(d) or d.min() > CURATED_TOL_MM:
+                raise ValueError(f"curated join {sp.get('id')!r}: no free track end within {CURATED_TOL_MM} mm "
+                                 f"of {key} = {sp[key]}")
+            pick.append(ends[int(np.argmin(d))])
+        e, f = pick
+        if e.comp == f.comp:
+            raise ValueError(f"curated join {sp.get('id')!r}: both ends are on component {e.comp}")
+        w = min(e.w, f.w)
+        joins.append({**_record(e, f, drawing, w), "weak": False, "curated": True, "id": sp.get("id")})
+        new.append(([joins[-1]["a"], joins[-1]["b"]], w, e.comp))
+    cmap = component_map(joins)
+    tracks = [Track(t.pts, t.width, cmap.get(t.component, t.component)) for t in copper.tracks]
+    tracks.extend(Track(p, w, cmap.get(c, c)) for p, w, c in new)
+    zones = [Zone(z.polygon, z.holes, cmap.get(z.component, z.component)) for z in copper.zones]
+    return Copper(tracks, zones), joins, cmap
+
+
+def join_silk_cuts(copper, masks, warp, stats=None, curated=()):
     """-> (Copper with the joints added and the components merged, joins).  joins: one dict per
     joint {"a", "b" (board mm), "gap", "silk", "angle", "width", "components": [i, j] (original ids),
-    "target": "end" | "track" | "zone", "lateral", "score", "fill", "weak"}.  `stats`, if a dict, gets counts."""
+    "target": "end" | "track" | "zone", "lateral", "score", "fill", "weak"}; the `curated` joins
+    (holes-curated.json "joins") follow the automatic ones.  `stats`, if a dict, gets counts."""
     stats = {} if stats is None else stats
     drawing = _Drawing(masks, warp)
     ends = free_ends(copper)
@@ -508,7 +555,15 @@ def join_silk_cuts(copper, masks, warp, stats=None):
         tracks.extend(Track(p, t.width, cid) for p in parts)
     tracks.extend(Track(p, w, cmap.get(c, c)) for p, w, c in new_tracks)
     zones = [Zone(z.polygon, z.holes, cmap.get(z.component, z.component)) for z in copper.zones]
+    out = Copper(tracks, zones)
+    if curated:
+        out, cjoins, cmap2 = curated_joins(out, curated, drawing)
+        joins.extend(cjoins)
+        orig = {t.component for t in copper.tracks} | {z.component for z in copper.zones}
+        final = {c: cmap2.get(cmap.get(c, c), cmap.get(c, c)) for c in orig}
+        cmap = {c: n for c, n in final.items() if n != c}
     stats["joins"] = len(joins)
+    stats["curated"] = len(curated)
     stats["weak"] = sum(j["weak"] for j in joins)
     stats["component_map"] = cmap
-    return Copper(tracks, zones), joins
+    return out, joins

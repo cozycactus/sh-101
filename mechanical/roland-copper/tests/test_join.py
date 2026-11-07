@@ -237,3 +237,56 @@ def test_joined_copper_is_refused():
     assert len(joins) == 1
     with pytest.raises(ValueError):
         join_silk_cuts(out, m, ident)
+
+
+# ---------------------------------------------------------------- Task 6b: curated joins
+def label_gap():
+    """A track cut by a 5 mm solid label: too long a gap for the automatic joins (GAP_MAX_MM)."""
+    tr, sk = canvas(), canvas()
+    hbar(tr, 3, 25, 10, 0.7)
+    rect(sk, 11.5, 16.5, 9, 11)
+    return masks(tr, sk)
+
+
+def end_near(c, x, y, tol=0.6):
+    pts = [p for t in c.tracks for p in (t.pts[0], t.pts[-1]) if np.hypot(p[0] - x, p[1] - y) < tol]
+    assert pts, (x, y)
+    return pts[0]
+
+
+def test_curated_join_connects_the_nearest_free_ends():
+    m = label_gap()
+    cu = vectorize(m.copper, ident)
+    _, auto = join_silk_cuts(cu, m, ident)
+    assert not auto and len({t.component for t in cu.tracks}) == 2
+    spec = [{"id": "label", "a": [11.6, 10.2], "b": [16.3, 9.8]}]      # within 1 mm of the cut ends
+    out, joins = join_silk_cuts(cu, m, ident, curated=spec)
+    assert len({t.component for t in out.tracks}) == 1
+    j, = joins
+    assert j["curated"] is True and j["id"] == "label" and j["target"] == "end" and j["weak"] is False
+    assert 4.0 < j["gap"] < 6.0 and j["width"] == pytest.approx(0.7, abs=0.1)
+    assert sorted(j["components"]) == sorted({t.component for t in cu.tracks})
+    a, b = end_near(cu, 11.5, 10), end_near(cu, 16.5, 10)
+    assert {tuple(j["a"]), tuple(j["b"])} == {tuple(a), tuple(b)}
+    joint = [t for t in out.tracks if {tuple(t.pts[0]), tuple(t.pts[-1])} == {tuple(a), tuple(b)}]
+    assert len(joint) == 1 and joint[0].width == j["width"]
+
+
+def test_curated_join_after_automatic_joins_merges_components():
+    tr, sk = canvas(40, 20), canvas(40, 20)
+    hbar(tr, 3, 37, 10, 0.7)
+    rect(sk, 9.7, 10.3, 8, 12)              # thin stroke: an automatic join
+    rect(sk, 20, 25, 9, 11)                 # 5 mm label: curated
+    m = masks(tr, sk)
+    cu = vectorize(m.copper, ident)
+    assert len({t.component for t in cu.tracks}) == 3
+    out, joins = join_silk_cuts(cu, m, ident, curated=[{"id": "x", "a": [20.0, 10.0], "b": [25.0, 10.0]}])
+    assert [j.get("curated", False) for j in joins] == [False, True]
+    assert len({t.component for t in out.tracks}) == 1
+
+
+def test_curated_join_without_a_free_end_nearby_fails():
+    m = label_gap()
+    cu = vectorize(m.copper, ident)
+    with pytest.raises(ValueError, match="no free track end"):
+        join_silk_cuts(cu, m, ident, curated=[{"id": "far", "a": [11.6, 10.0], "b": [14.0, 10.0]}])

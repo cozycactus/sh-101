@@ -904,17 +904,6 @@
     519.8,
     187.9
    ]
-  },
-  {
-   "id": "j11x: short 4.8 mm jumper, top hole under dashes, bottom hole (confirm_j11)",
-   "a": [
-    265.0,
-    181.85
-   ],
-   "b": [
-    265.23,
-    186.67
-   ]
   }
  ],
  "contacts": {
@@ -1122,5 +1111,18 @@
    516.052,
    212.991
   ]
- }
+ },
+ "joins": [
+  {
+   "id": "VR12: R175 pin 1 track cut by the label, joined to the track that runs on to contact P48 (5.8 mm, crop work/probe/6b_vr12.png)",
+   "a": [
+    207.01,
+    206.67
+   ],
+   "b": [
+    212.79,
+    206.84
+   ]
+  }
+ ]
 }
