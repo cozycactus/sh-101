@@ -1123,6 +1123,61 @@
     212.79,
     206.84
    ]
+  },
+  {
+   "id": "Task 9c, 57 row: the RV12 wiper track (line 4) runs on under the '5' of the label '57' into the stub that 8b joins to P59 (1.6 mm; crop work/probe/9c_join_57.png)",
+   "a": [
+    277.21,
+    216.097
+   ],
+   "b": [
+    278.843,
+    215.922
+   ]
+  },
+  {
+   "id": "Task 9c, VR14 '100KB': the RV13 wiper track runs on under the '1' into lane L3 (to P67); 8b angle 149 deg (1.7 mm; crop work/probe/9c_join_vr14_1.png)",
+   "a": [
+    270.519,
+    194.206
+   ],
+   "b": [
+    272.036,
+    193.39
+   ]
+  },
+  {
+   "id": "Task 9c, scan seam x~300: lane L4 (RV14 wiper) continues across the light-grey seam (paper, no silk), lateral 0.07 mm (1.6 mm; crop work/probe/9c_join_seam.png)",
+   "a": [
+    299.491,
+    206.372
+   ],
+   "b": [
+    300.54,
+    207.595
+   ]
+  },
+  {
+   "id": "Task 9c, j13 dash line: lane L4 runs on past the hook glyph and the dash to P66 (2.3 mm; crop work/probe/9c_join_j13.png)",
+   "a": [
+    312.316,
+    211.146
+   ],
+   "b": [
+    314.648,
+    210.913
+   ]
+  },
+  {
+   "id": "Task 9c, VR12 label: the TUNE track from the C162 side runs on under 'VR12' to the track to P62, parallel to the R175.1 join below it (5.3 mm; crop work/probe/9c_join_vr12_tune.png)",
+   "a": [
+    207.712,
+    205.912
+   ],
+   "b": [
+    213.019,
+    205.737
+   ]
   }
  ],
  "cuts": [
@@ -1147,6 +1202,42 @@
    "b": [
     295.281,
     218.167
+   ],
+   "w": 0.17
+  },
+  {
+   "id": "Task 9c, 57 neck: the mask neck under the '5' of the J2-row label '57' fuses the RV12 wiper track (line 4) with the TUNE track (line 5, to P62); cut along the paper gap between them (crop work/probe/9c_cut_57.png)",
+   "a": [
+    276.85,
+    216.48
+   ],
+   "b": [
+    278.65,
+    216.51
+   ],
+   "w": 0.17
+  },
+  {
+   "id": "Task 9c, VR15 right outline, lanes L2/L3: the outline's grey halo in the paper gap reads as copper and fuses the lanes (and through them the '1' of '100KB'); cut along the gap into the outline core (crop work/probe/9c_cut_vr15.png)",
+   "a": [
+    288.4,
+    193.2
+   ],
+   "b": [
+    289.6,
+    193.75
+   ],
+   "w": 0.17
+  },
+  {
+   "id": "Task 9c, VR15 right outline, lanes L3/L4 (VR13 wiper / RV14 wiper): as above, the second gap (crop work/probe/9c_cut_vr15.png)",
+   "a": [
+    288.4,
+    194.72
+   ],
+   "b": [
+    289.6,
+    195.1
    ],
    "w": 0.17
   }

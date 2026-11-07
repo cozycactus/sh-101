@@ -4,11 +4,16 @@ tools/vectorize_copper.py) -> work/join/report.json and crops work/join/*.png; p
 nets       rc.nets.drop_artefacts + assign on both versions (rc.nets / tools/assign_nets.py unchanged):
            components with each conflict kind before / after.  "new multi_net" = after-components
            with conflict multi_net none of whose source components was multi_net before.
-per join   the nets each source component touches (pads of work/board.json met by its copper):
-           same_net, floating (one side touches no net pad), different_nets (both one net, not the
-           same: a bad join or a pad moved since the drawing), with_multi_net (a side already touches
-           2+ nets: inconclusive).  Only joins whose two sides BOTH touch a net ("net_checkable")
-           are tested by nets at all; the others rest on the geometry alone.
+per join   the nets each source component touches, from the NET SOURCES of Task 9b (R33,
+           tools/assign_nets.py): today's pads of the kept parts (not RV9-RV25, S2, S3, SW4, SW5, S6,
+           S7, D37, J*, H*) and the virtual connector contacts (holes-curated "contacts", the pin's net;
+           the S1 "unconnected" ones carry none).  A replaced part's today pad sits mm away from the
+           original pin (Task 5d moved the sliders), so it says nothing about a join (Task 9c):
+           same_net, floating (one side touches no net source), different_nets (both one net, not the
+           same: a bad join), with_multi_net (a side already touches 2+ nets: inconclusive).  Only joins
+           whose two sides BOTH touch a net ("net_checkable") are tested by nets at all; the others rest
+           on the geometry alone.  The "nets_before" / "nets_after" summaries keep the Task 9 rule
+           (every today pad).
 weak       joins marked weak by rc.join (gap > WEAK_FILL raw silk), for review in Task 12.
 examples   the free ends of the components named in the Task 9 diagnosis, joined or not.
 crops      named windows (R176, R18x/R189/R191, J dash at x~194.7) and sheets of every join: the
@@ -26,12 +31,15 @@ from shapely.strtree import STRtree
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
 from rc.geom import load_ref_gray  # noqa: E402
 from rc.join import free_ends, inverse_warp, _Drawing  # noqa: E402
 from rc.nets import assign, drop_artefacts, pad_circle, track_geom, zone_geom  # noqa: E402
 from rc.register import REG_JSON, Warp  # noqa: E402
 from rc.segment import segment  # noqa: E402
 from rc.vectorize import Copper, Track, Zone  # noqa: E402
+from rc.targets import load_curated  # noqa: E402
+from assign_nets import not_source, virtual_contacts  # noqa: E402
 
 WORK = ROOT / "work"
 OUT = WORK / "join"
@@ -73,6 +81,12 @@ def touched_nets(cu, pads):
     for z in cu.zones:
         out[z.component].update(pads[int(i)]["net"] for i in tree.query(zone_geom(z), predicate="intersects"))
     return {c: sorted(n for n in v if n) for c, v in out.items()}
+
+
+def net_sources(pads, curated):
+    """Task 9b net sources (R33): kept parts' pads + the virtual connector contacts that carry a net."""
+    return ([p for p in pads if not not_source(p["ref"])]
+            + [c for c in virtual_contacts(curated, pads) if not c["unconnected"]])
 
 
 def net_class(na, nb):
@@ -141,7 +155,7 @@ def main():
         members[cmap.get(c, c)].add(c)
     new_multi = sorted(c for c in ka.get("multi_net", ()) if not members[c] & kb.get("multi_net", set()))
 
-    nets = touched_nets(pre, pads)
+    nets = touched_nets(pre, net_sources(pads, load_curated()))
     per_join = []
     for k, j in enumerate(joins):
         a, b = j["components"]

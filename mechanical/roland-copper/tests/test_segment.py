@@ -284,6 +284,34 @@ def test_real_neck_cuts_separate_the_j2_row_tracks():
     assert m1 == m2 and l1 == l2                            # crosses the bracket line by the track rule
 
 
+
+def _px(*xy):
+    return tuple(int(round(v)) for v in mm_to_px(*xy))
+
+
+def test_real_task9c_57_cut_parts_the_rv12_wiper_track_from_tune():
+    # drawing mm: line 4 (RV12 wiper) and line 5 (TUNE) left of the "57" label, line 5 right of it
+    pts = [_px(276.0, 216.0), _px(276.0, 216.9), _px(279.2, 216.95)]
+    old = [c for c in load_curated()["cuts"] if not c["id"].startswith("Task 9c")]
+    a, b, c = real_labels_curated(pts, {"cuts": old})
+    assert a and a == b == c                    # the neck under the "5" fuses them (diag12 cause (d))
+    a, b, c = real_labels_curated(pts, {"cuts": load_curated()["cuts"]})
+    assert a and b and a != b and b == c        # cut: two tracks, TUNE still one piece past the label
+
+
+def test_real_task9c_vr15_outline_cuts_part_lanes_l2_l3_l4():
+    # drawing mm, left of VR15's right outline / right of it / far left (L3 above, L4 below the "1" of "100KB")
+    left = [_px(288.3, 192.4), _px(288.3, 194.0), _px(288.3, 195.35)]
+    right = [_px(291.5, 194.6), _px(292.0, 196.6), _px(291.5, 197.9)]
+    far = [_px(284.5, 193.3), _px(284.5, 194.5)]
+    old = [c for c in load_curated()["cuts"] if not c["id"].startswith("Task 9c")]
+    l2, l3, l4, r2, r3, r4, f3, f4 = real_labels_curated(left + right + far, {"cuts": old})
+    assert l2 == l3 == l4 and f3 == f4          # the outline's grey halo fuses the lanes (diag12 F1-F3)
+    l2, l3, l4, r2, r3, r4, f3, f4 = real_labels_curated(left + right + far, {"cuts": load_curated()["cuts"]})
+    assert all((l2, l3, l4)) and len({l2, l3, l4}) == 3
+    assert (l2, l3, l4) == (r2, r3, r4)         # each lane crosses the outline by the track rule
+    assert (f3, f4) == (l3, l4)                 # and the "1" glyph between L3 and L4 is no bridge any more
+
 @pytest.mark.parametrize("name, land, track", [
     ("P62", (4538, 1152), (4500, 1218)),           # land (318.7, 213.5), track left of the "2" (316.5, 217.3)
     ("P59", (3963, 1154), (3925, 1194)),           # land (285.2, 213.6), track under the bracket (283.0, 215.95)
