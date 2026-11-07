@@ -1,6 +1,6 @@
 {
- "about": "Task 12 rule 1 (net-less unions): nets read from the 052H398-1 drawing where the transfer split one trace at a silk legend. Union ids are those of the frozen base below (work/copper.json); net null = delete. Crops: work/t12b/draw_j11_hi.png, draw_bot_mid.png, draw_rv13_14.png.",
- "base_sha256": "24fac158309aaf962a0e9460a337add6fc86950567b5bb0b85802d8cc5aadcb4",
+ "about": "Task 12 rule 1 (net-less unions): nets read from the 052H398-1 drawing where the transfer split one trace at a silk legend. Union ids are those of the frozen base below (work/copper.json); net null = delete. Crops: work/t12b/draw_j11_hi.png, draw_bot_mid.png, draw_rv13_14.png. Task 5h (base 3a42a581): union ids re-checked - work/nets.json has the same unions (ids, components, kind, net) as on base 24fac158, and work/copper.json is byte-identical, so each override names the same copper.",
+ "base_sha256": "3a42a5813f0439195e1a39a55a4aa4dfeabd6b87006ef22b698eea372d6058ba",
  "overrides": [
   {"union": 611, "net": "Net-(J2-Pin_4)", "window": "pilot",
    "reason": "one trace on the drawing, split only where a silk legend crosses it (\"42\" / \"48\" contact legends): J2-Pin_4 from C61.2 along y 216.3 runs under the P42-P48 row"},
