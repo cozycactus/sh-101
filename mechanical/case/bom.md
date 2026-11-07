@@ -27,10 +27,10 @@ Rows 2 to 4 and 8 are DigiKey or Mouser parts. Row 5 is an Israeli shop: no Mous
 | Currency | Subtotal | Notes |
 |---|---|---|
 | ILS | 354 | rows 1, 5, 7 |
-| USD | 13.99 | rows 2, 3, 4, 8 |
+| USD | 14.00 | rows 2, 3, 4, 8 |
 | GBP | 0 | none (rails row removed) |
-| **Total, USD** | **121.26** | 354 ILS / 3.30 + 13.99 |
-| **Total, ILS** | **400.17** | 354 + 13.99 x 3.30 |
+| **Total, USD** | **121.27** | 354 ILS / 3.30 + 14.00 |
+| **Total, ILS** | **400.20** | 354 + 14.00 x 3.30 |
 
 Excludes row 6 (glue, not read) and row 9 (bars, no readable price; workshop tapping is a quote), plus shipping, VAT and duty.
 
