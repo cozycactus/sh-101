@@ -198,7 +198,10 @@ class Editor:
     def __init__(self, base_text, pads=(), seed="t12", footprints=()):
         self.base_text = base_text
         self.items = parse_copper(base_text)
+        self.base_items = {u: replace(it) for u, it in self.items.items()}   # copies: rules may set .net tentatively
         self.base_ids = set(self.items)
+        self._replaying = False
+        self.window = seed
         self.pads = {p.uuid: p for p in pads}
         self.footprints = list(footprints)
         self.ns = uuidlib.uuid5(uuidlib.NAMESPACE_URL, f"sh-101/task12/{seed}")
@@ -212,6 +215,8 @@ class Editor:
 
     @contextlib.contextmanager
     def op(self, oid, reason, where):
+        if oid in self.ops and "replayed" in self.ops[oid] and not self._replaying:
+            oid = f"{oid}#{self.window}"                # an earlier window used this id: this window's own entry
         if oid not in self.ops:
             self.ops[oid] = {"id": oid, "where": [round(where[0], 3), round(where[1], 3)], "reason": reason,
                              "remove": [], "add": []}
@@ -256,19 +261,43 @@ class Editor:
 
     def replay(self, entries):
         """Apply the adaptations of earlier windows as they are; everything they add is frozen (a later window's
-        rules cannot change it), and adaptations() writes them back byte for byte, first."""
-        for e in entries:
-            with self.op(e["id"], e["reason"], e["where"]) as o:
-                for u in e["remove"]:
-                    self.remove(u)
-                for blk in e["add"]:
-                    (it,) = parse_copper("(kicad_pcb" + blk + "\n)").values()
-                    self._put(it)
-                    self.frozen.add(it.uuid)
-                o["replayed"] = e
+        rules cannot change it, Frozen), and adaptations() writes them back byte for byte, first."""
+        self._replaying = True
+        try:
+            for e in entries:
+                if e["id"] in self.ops:
+                    raise ValueError(f"replayed id {e['id']} is used twice")
+                with self.op(e["id"], e["reason"], e["where"]) as o:
+                    for u in e["remove"]:
+                        self.remove(u)
+                    for blk in e["add"]:
+                        (it,) = parse_copper("(kicad_pcb" + blk + "\n)").values()
+                        self._put(it)
+                        self.frozen.add(it.uuid)
+                    o["replayed"] = e
+        finally:
+            self._replaying = False
+
+    def restore_base(self, u):
+        """Take back every edit of base block u (it must be live as the base block re-netted, same uuid): the base
+        text comes back and the op that re-netted it loses both the remove and the add."""
+        if u in self.frozen:
+            raise Frozen(f"{u} belongs to an earlier window's adaptation")
+        cop = self.creator.get(u)
+        if u not in self.base_ids or cop is None:
+            raise ValueError(f"{u} is not an edited base block")
+        if "replayed" in self.ops[cop]:
+            raise Frozen(f"{u} belongs to an earlier window's adaptation")
+        self.ops[cop]["add"].remove(u)
+        self.ops[cop]["remove"].remove(u)
+        del self.creator[u]
+        self.items[u] = replace(self.base_items[u])
+        self._tree = None
 
     def _put(self, it):
         op = self._need_op()
+        if "replayed" in op and not self._replaying:
+            raise Frozen(f"{self.cur} is an earlier window's entry: no new edits go there")
         if it.net not in self.nets:
             raise ValueError(f"{self.cur}: net {it.net!r} is not on the board")
         self.items[it.uuid] = it
@@ -308,6 +337,8 @@ class Editor:
         if owner is None or owner == self.cur or u in self.base_ids:
             yield
             return
+        if u in self.frozen or "replayed" in self.ops[owner]:
+            raise Frozen(f"{self.cur}: {u} belongs to an earlier window's adaptation")
         later, self.cur = self.cur, owner
         also = self.ops[owner].setdefault("also", [])
         if later not in also:

@@ -2,10 +2,13 @@
 
 Covered: narrow-instead-of-cut at a non-source pad, cut through a pad, kept pads left to narrowing, the
 original-geometry narrowing (deficit taken by the wider track, never below MIN_W), the jumper_via rule (a via
-on a foreign pad is removed and its F.Cu jumper shortened), dangling-stub pruning (a stub up to max_len goes, a
-longer dead end stays whole, net-less copper only as a whole short piece), free ends, pad categories; fix round 1:
-floating pieces (<= 2.5 mm deleted, longer kept and linked), re-use of net-less original copper before routing,
-B.Cu at every width before F.Cu, and on the real base: PTA bands at RV12, R51 at RV15.1, the audit trail.
+on a foreign pad is removed and its F.Cu jumper shortened), dangling-stub pruning (a stub up to max_len = 2.5 mm
+goes, a longer dead end stays whole, net-less copper only as a whole short piece), free ends, pad categories; fix round 1:
+floating pieces (<= 2.5 mm deleted, longer kept), re-use of net-less original copper before routing, B.Cu at every
+width before F.Cu, and on the real base: PTA bands at RV12, R51 at RV15.1, the audit trail; fix round 2: a kept
+pad-less piece is linked only as a bridge to a pad or when it reaches out of the window (else recorded), no rule
+re-fires on its own output, frozen copper of an earlier window is a fixed obstacle, prune at 2.5 mm, and the strip
+x 300-345 builds on the real base after replaying the pilot.
 """
 import collections
 import math
@@ -164,7 +167,7 @@ def test_floating_pieces_short_deleted_long_kept_and_linked():
     P.connect_net(cx, "A")
     assert "short" not in cx.ed.items and "long" in cx.ed.items       # 1 mm debris goes, 5 mm original stays
     assert any(e["id"].startswith("DEL-stub-A-") for e in cx.ed.adaptations())
-    assert _ncomp(cx, "A") == 1                                         # ... and is linked, not deleted
+    assert [d["uuids"] for d in cx.log["dead_end"]] == [["long"]]       # R60: a dead end, left for 12c
 
 
 def test_netless_lane_reused_before_routing():
@@ -265,3 +268,75 @@ def test_windows_registry_merge_keeps_earlier_entries(tmp_path, monkeypatch):
     with pytest.raises(SystemExit):
         P.register("pilot", (0, 0, 1, 1))                            # a window keeps its box
     P.set_window(P.PILOT)
+
+
+# --- fix round 2 (review 2, R60) ---------------------------------------------------------------------------------
+
+def test_dead_end_piece_is_left_unlinked_and_recorded():
+    p1, p2 = pad("R1", "1", "A", 220, 190), pad("R1", "2", "A", 230, 190)
+    text = board(seg("main", 220, 190, 230, 190, "A"), seg("dead", 222, 194, 228, 194, "A"))
+    cx = cx_for(text, [p1, p2])
+    P.connect_net(cx, "A")
+    assert "dead" in cx.ed.items and _ncomp(cx, "A") == 2           # kept, not linked
+    assert [d["uuids"] for d in cx.log["dead_end"]] == [["dead"]]
+    assert not any(e["id"].startswith("LINK") for e in cx.ed.adaptations())
+
+
+def test_bridge_piece_is_linked():
+    p1, p2 = pad("R1", "1", "A", 220, 190), pad("R2", "1", "A", 250, 190)
+    cx = cx_for(board(seg("bridge", 222, 194, 248, 194, "A")), [p1, p2])
+    P.connect_net(cx, "A")
+    assert _ncomp(cx, "A") == 1 and not cx.log["dead_end"]
+
+
+def test_piece_reaching_out_of_the_window_is_linked():
+    p1 = pad("R1", "1", "A", 290, 190)
+    cx = cx_for(board(seg("out", 292, 194, 299.8, 194, "A")), [p1])     # its east end is at the window edge
+    P.connect_net(cx, "A")
+    assert _ncomp(cx, "A") == 1 and not cx.log["dead_end"]
+
+
+def test_cut_rule_does_not_refire_on_its_own_output():
+    p = pad("J11", "1", "B", 250, 190)
+    cx = cx_for(board(seg("s1", 240, 190, 260, 190, "A"), seg("s2", 240, 191.6, 260, 191.6, "A")), [p])
+    P.cut_at_nonsource_pads(cx)
+    before = cx.ed.adaptations()
+    P.cut_at_nonsource_pads(cx)                                         # a second pass finds nothing to do
+    assert cx.ed.adaptations() == before
+
+
+def test_rules_skip_frozen_copper():
+    p = pad("SW5", "", "", 250, 190, r=1.25)
+    ed0 = fl.Editor(board(seg("s1", 240, 190, 260, 190, "A")), [p], seed="w1")
+    with ed0.op("W1-x", "conflict", (245, 191)):
+        ed0.add_seg((240, 191.5), (260, 191.5), 0.6, "B.Cu", "A")      # an earlier window's copper, 0.0 mm off
+    cx = cx_for(board(seg("s1", 240, 190, 260, 190, "A")), [p])
+    cx.ed.replay(ed0.adaptations())
+    P.cut_at_nonsource_pads(cx)
+    P.narrow_pass(cx)
+    P.prune_pass(cx)
+    own = cx.ed.adaptations(own_only=True)
+    assert all(not (set(e["remove"]) & cx.ed.frozen) for e in own)
+    assert cx.ed.adaptations()[0] == ed0.adaptations()[0]             # the replayed entry is unchanged
+
+
+def test_prune_keeps_a_netless_piece_over_2_5_mm():
+    cx = cx_for(board(seg("p1", 240, 185, 242.6, 185, "")), [])        # 2.6 mm
+    P.prune_pass(cx)
+    assert "p1" in cx.ed.items
+
+
+@pytest.mark.skipif(not (REAL and (ROOT / "adaptations" / "pilot.json").exists()), reason="base or pilot list missing")
+def test_strip_next_to_the_pilot_builds_after_replaying_it():
+    pilot = json.loads((ROOT / "adaptations" / "pilot.json").read_text())
+    try:
+        cx = P.Ctx("strip-test", (300.0, 150.0, 345.0, 222.0), [pilot])
+        P.run_rules(cx)
+    finally:
+        P.set_window(P.PILOT)
+    full = cx.ed.adaptations()
+    assert full[:len(pilot)] == pilot                                   # the pilot's entries, byte for byte
+    own = cx.ed.adaptations(own_only=True)
+    assert own and not ({e["id"] for e in own} & {e["id"] for e in pilot})
+    frozen_or_pilot = {u for e in pilot for u in e["remove"]} | cx.ed.frozen
+    assert all(not (set(e["remove"]) & frozen_or_pilot) for e in own)

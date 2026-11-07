@@ -278,3 +278,33 @@ def test_reshaping_new_copper_stays_with_the_entry_that_cut_the_base():
     assert ad[0]["remove"] == ["s-1"] and len(ad[0]["add"]) == 4 and ad[0]["also"] == ["NARROW-1"]
     out = adapt.apply(BASE, ad)
     assert adapt.revert(out, ad[0], BASE) == BASE
+
+
+# --- fix round 2 (review 2, R60) -----------------------------------------------------------------------------------
+
+def test_restore_base_undoes_a_renet():
+    ed = fitlib.Editor(BASE, pads=[], seed="t")
+    with ed.op("NET-1", "netless_multinet", (5, 3)):
+        ed.renet("s-3", "A")
+        ed.renet("s-1", "B")
+    ed.restore_base("s-3")
+    assert ed.items["s-3"].net == "" and fitlib.block_text(ed.items["s-3"]) in BASE
+    ad = ed.adaptations()
+    assert ad[0]["remove"] == ["s-1"] and len(ad[0]["add"]) == 1
+
+
+def test_no_edit_is_filed_under_a_replayed_entry():
+    ed = fitlib.Editor(BASE, pads=[], seed="t")
+    with ed.op("W1-A", "conflict", (10, 2)):
+        n = ed.add_seg((10, 0), (12, 2), 0.5, "B.Cu", "A")
+    ed2 = fitlib.Editor(BASE, pads=[], seed="t2")
+    ed2.replay(ed.adaptations())
+    with ed2.op("W2-A", "conflict", (0, 0)):
+        with pytest.raises(fitlib.Frozen):
+            ed2.renet(n, "B")
+        with pytest.raises(fitlib.Frozen):
+            ed2.narrow(n, 0.2, 0.8, 0.3)
+    assert ed2.adaptations(own_only=True) == []
+    with ed2.op("W1-A", "conflict", (0, 0)):                     # an earlier window's id: this window's own entry
+        ed2.add_seg((0, 0), (1, 1), 0.3, "B.Cu", "A")
+    assert [e["id"] for e in ed2.adaptations(own_only=True)] == ["W1-A#t2"]   # not dropped, not merged

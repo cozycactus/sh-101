@@ -59,6 +59,15 @@ SLIDERS = {f"RV{i}" for i in range(10, 26)}
 REMOVED_5H = {"J7", "J8", "J20"}
 
 
+EPS = 1e-4               # a rule acts only on a real shortfall (gap < CLEAR - EPS): it never re-fires on its own
+                         # output, whose gaps are CLEAR + SAFE minus the polygon error of a buffered circle
+
+
+def live(ed, u):
+    """A live item that this window may change: not copper of an earlier window (frozen, a fixed obstacle)."""
+    return u in ed.items and u not in ed.frozen
+
+
 def category(ref):
     if ref in REPLACED:
         return "replaced"
@@ -111,6 +120,7 @@ class Ctx:
         self.pads = load_pads(self.geom)
         self.fps = {f["ref"]: f for f in self.geom["footprints"]}
         self.ed = fl.Editor(text, self.pads, seed="t12b" if name == "pilot" else f"t12-{name}")
+        self.ed.window = name
         import drc_triage as dt
         self.board = dt.Board(text, self.geom, json.loads((WORK / "copper.json").read_text()),
                               json.loads((WORK / "nets.json").read_text()))
@@ -317,6 +327,8 @@ def decide_netless(cx, overrides):
     for u, it in list(ed.items.items()):
         if it.net == "" and in_scope(it) and u not in ed.frozen:
             unions[cx.union.get(u)].append(u)
+    for un in [k for k in unions if any(u in ed.frozen for u in cx.union_items(k))]:
+        del unions[un]                                  # an earlier window decided it
     decided = {}
     for un in sorted(k for k in unions if k is not None):
         if un in overrides:
@@ -416,7 +428,7 @@ def pta_rules(cx):
                 if key[0] != "item":
                     continue
                 it = ed.items.get(key[1])
-                if it is None:
+                if it is None or not live(ed, it.uuid):
                     continue
                 if it.net == "" and (it.kind == "via" or (it.kind == "segment" and it.layer == "F.Cu")):
                     with ed.op(f"PTA-{ref}-{side}-netless", "netless_multinet", band.centroid.coords[0]):
@@ -438,13 +450,13 @@ def pta_rules(cx):
                     if key[0] != "item":
                         continue
                     it = ed.items.get(key[1])
-                    if it is None or it.kind != "segment":
+                    if it is None or it.kind != "segment" or not live(ed, it.uuid):
                         continue
                     with ed.op(f"PTA-{ref}-old-land-{pin}", "part_pinout", t["xy_board"]):
                         ed.cut_at(it.uuid, land)
         # 4
         for u, it in list(ed.items.items()):
-            if it.kind == "zone" and not it.net and g["frame"].contains(Polygon(it.outline).centroid):
+            if it.kind == "zone" and not it.net and live(ed, u) and g["frame"].contains(Polygon(it.outline).centroid):
                 with ed.op(f"PTA-{ref}-centre-land", "netless_multinet", Polygon(it.outline).centroid.coords[0]):
                     ed.remove(u)
 
@@ -464,12 +476,12 @@ def cut_at_nonsource_pads(cx):
                 if key[0] != "item":
                     continue
                 it = ed.items.get(key[1])
-                if it is None or it.kind != "segment" or it.layer != ly:
+                if it is None or it.kind != "segment" or it.layer != ly or not live(ed, it.uuid):
                     continue
                 if it.net == p.net and p.net:
                     continue
                 d = g.distance(sh)
-                if src and d > 1e-6:
+                if d >= fl.CLEAR - EPS or (src and d > 1e-6):
                     continue
                 reason = {"replaced": "part_pinout", "connector": "connector_shift", "mount": "connector_shift",
                           "kept": "transfer_geometry"}[cx.padcat[p.uuid]]
@@ -486,7 +498,7 @@ def cut_at_nonsource_pads(cx):
                 if key[0] != "item":
                     continue
                 it = ed.items.get(key[1])
-                if it is None or it.kind != "segment":
+                if it is None or it.kind != "segment" or not live(ed, it.uuid) or g.distance(hole) >= fl.CLEAR - EPS:
                     continue
                 with ed.op(f"CUT-{p.ref}-hole", "connector_shift", p.at):
                     ed.cut_at(it.uuid, hole.buffer(fl.CLEAR + it.w / 2 + fl.SAFE, 32))
@@ -503,7 +515,10 @@ def r51_rv15(cx):
     if not WBOX.contains(hole):
         return
     jump = [u for u, it in ed.items.items() if it.kind == "segment" and it.layer == "F.Cu" and it.net == "GNDPWR"
+            and live(ed, u)
             and min(math.dist(it.a, hole.coords[0]), math.dist(it.b, hole.coords[0])) < 9.0 and WBOX.contains(Point(it.a))]
+    if not jump:
+        return                                          # done (an earlier window) or not in this base
     if len(jump) != 1:
         raise SystemExit(f"R51: expected one GNDPWR jumper by RV15, found {len(jump)}")
     j = ed.items[jump[0]]
@@ -511,7 +526,7 @@ def r51_rv15(cx):
     bar = box(min(hole.x, low[0]) - 0.5, min(hole.y, low[1]) - 1.2, max(hole.x, low[0]) + 1.2, max(hole.y, low[1]) + 1.2)
     with ed.op("R51-RV15.1", "pinout", t["xy_board"]):
         for u, it in list(ed.items.items()):
-            if it.net != "GNDPWR":
+            if it.net != "GNDPWR" or not live(ed, u):
                 continue
             if u == j.uuid:
                 ed.remove(u)
@@ -528,10 +543,13 @@ def via_pass(cx):
     the rules allow (never on a non-source pad)."""
     ed = cx.ed
     for u, it in sorted(ed.items.items()):
-        if it.kind != "via" or not WBOX.contains(Point(it.at)):
+        if it.kind != "via" or not WBOX.contains(Point(it.at)) or not live(ed, u):
             continue
         hit = []
-        for key, g in ed.near(Point(it.at).buffer(it.size / 2), fl.CLEAR):
+        vg = Point(it.at).buffer(it.size / 2)
+        for key, g in ed.near(vg, fl.CLEAR):
+            if g.distance(vg) >= fl.CLEAR - EPS:
+                continue
             if key[0] == "item":
                 o = ed.items[key[1]]
                 if key[1] == u or o.kind == "zone" or (o.net == it.net and it.net) or (not o.net and not it.net):
@@ -554,7 +572,8 @@ def via_pass(cx):
         with ed.op(f"VIA-{it.at[0]:.1f},{it.at[1]:.1f}", "jumper_via", it.at):
             ed.remove(u)
             for v, s in list(ed.items.items()):
-                if s.kind == "segment" and s.layer == "F.Cu" and (math.dist(s.a, it.at) < 1e-3 or math.dist(s.b, it.at) < 1e-3):
+                if s.kind == "segment" and s.layer == "F.Cu" and live(ed, v) and \
+                        (math.dist(s.a, it.at) < 1e-3 or math.dist(s.b, it.at) < 1e-3):
                     ed.cut_at(v, bad.buffer(fl.CLEAR + 0.6 + s.w / 2))
 
 
@@ -585,14 +604,15 @@ def narrow_pass(cx, rounds=4):
             else:
                 o, osh, ow = None, ed.pads[key[1]].shapes[key[2]], 0
             gap = it.shape().distance(osh)
-            if gap >= fl.CLEAR - 1e-4:
+            if gap >= fl.CLEAR - EPS:
                 continue
             need = fl.CLEAR - gap + fl.SAFE
-            mine = min(need, (it.w - fl.MIN_W) / 2)
-            if o is not None and o.kind == "segment" and o.w > it.w:
+            mine_ok, other_ok = live(ed, u), o is not None and o.kind == "segment" and live(ed, o.uuid)
+            mine = min(need, (it.w - fl.MIN_W) / 2) if mine_ok else 0.0   # frozen copper is a fixed obstacle
+            if mine_ok and other_ok and o.w > it.w:
                 continue                                          # the wider one is handled from its side
             rest = need - mine
-            if rest > 1e-6 and (o is None or o.kind != "segment" or (o.w - fl.MIN_W) / 2 < rest - 1e-9):
+            if rest > 1e-6 and (not other_ok or (o.w - fl.MIN_W) / 2 < rest - 1e-9):
                 unfixed.append((round(gap, 3), u, key))
                 continue
             with ed.op(f"NARROW-{rnd}-{u[:8]}", "original_geometry", _mid(it)):
@@ -771,32 +791,59 @@ def link_reason(cx, comps_pads):
 
 
 def netless_pieces(ed, region, min_len=2.5):
-    """Connected pieces of net-less original copper (segments only, pads not followed) that lie within region:
-    [{"uuids", "len", "ends": [free end points], "geom"}], pieces shorter than min_len left out."""
-    segs = {u: it for u, it in ed.items.items() if it.kind == "segment" and not it.net}
+    """Connected pieces of net-less original copper (segments only, pads not followed) that lie within region and
+    belong to this window (no frozen copper): [{"uuids", "len", "geom"}], pieces shorter than min_len left out.
+    The walk starts only from segments in the region and gives a piece up as soon as it leaves it."""
+    tree, keys, geoms = ed.tree()
+    start = [keys[k][1] for k in tree.query(region) if keys[k][0] == "item"]
+    segs = {u: ed.items[u] for u in start if ed.items[u].kind == "segment" and not ed.items[u].net}
     seen, out = set(), []
     for u0 in sorted(segs):
         if u0 in seen:
             continue
-        piece, todo = [], [u0]
+        piece, todo, ok = [], [u0], True
         seen.add(u0)
         while todo:
             u = todo.pop()
             piece.append(u)
-            it = segs[u]
+            it = ed.items[u]
+            if not region.contains(it.shape()) or u in ed.frozen:
+                ok = False
             for k, g in ed.near(it.shape(), 1e-3):
-                if k[0] == "item" and k[1] in segs and k[1] not in seen and segs[k[1]].layer == it.layer:
+                if k[0] != "item" or k[1] in seen:
+                    continue
+                o = ed.items[k[1]]
+                if o.kind == "segment" and not o.net and o.layer == it.layer:
                     seen.add(k[1])
                     todo.append(k[1])
-        geom = unary_union([segs[u].shape() for u in piece])
-        if not region.contains(geom):
+        if not ok:
             continue
-        L = sum(math.dist(segs[u].a, segs[u].b) for u in piece)
+        L = sum(math.dist(ed.items[u].a, ed.items[u].b) for u in piece)
         if L < min_len:
             continue
-        ends = [e for u in piece for e in topo_free_ends(ed, segs[u], "")]
-        out.append({"uuids": sorted(piece), "len": L, "ends": ends, "geom": geom})
+        out.append({"uuids": sorted(piece), "len": L, "geom": unary_union([ed.items[u].shape() for u in piece])})
     return out
+
+
+class PieceIndex:
+    """The net-less pieces of the window (+3 mm), built once per connect pass and indexed (STRtree), so re-use
+    looks only at pieces near a pair; a piece that a re-use netted drops out."""
+
+    def __init__(self, ed, region):
+        from shapely import STRtree
+        self.ed = ed
+        self.pieces = netless_pieces(ed, region)
+        self.tree = STRtree([p["geom"] for p in self.pieces]) if self.pieces else None
+
+    def near(self, geom, dist):
+        if self.tree is None:
+            return []
+        out = []
+        for k in self.tree.query(geom.buffer(dist)):
+            P = self.pieces[int(k)]
+            if all(u in self.ed.items and not self.ed.items[u].net for u in P["uuids"]):
+                out.append(P)
+        return out
 
 
 def _anchors(cx, info):
@@ -847,7 +894,11 @@ def try_reuse(cx, net, ia, ib, tol=None):
     if not aa or not ab:
         return False
     best = None
-    for P in netless_pieces(ed, WBOX.buffer(3.0)):
+    if getattr(cx, "pieces", None) is None:
+        cx.pieces = PieceIndex(ed, WBOX.buffer(3.0))
+    near = cx.pieces.near(ia["g"], tol + 6.0)            # + 6: an anchor may be a replaced pad's old hole
+    near_b = {id(P) for P in cx.pieces.near(ib["g"], tol + 6.0)}
+    for P in [P for P in near if id(P) in near_b]:
         segs = [ed.items[u] for u in P["uuids"]]
         ends = [x for it in segs for x in _ends_dir(ed, it)]
         ma = [(math.dist(f, a), f, a) for f, df in ends for a, da in aa if _facing(f, df, a, da, tol)]
@@ -901,6 +952,86 @@ def try_reuse(cx, net, ia, ib, tol=None):
     return True
 
 
+def _mst(nodes, info, max_d):
+    """Degrees in the Euclidean MST (Kruskal over component distances <= max_d) of the given nodes."""
+    pairs = sorted((info[a]["g"].distance(info[b]["g"]), a, b) for i, a in enumerate(nodes) for b in nodes[i + 1:])
+    parent = {k: k for k in nodes}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    deg = collections.Counter()
+    for d, a, b in pairs:
+        if d <= max_d and find(a) != find(b):
+            parent[find(a)] = find(b)
+            deg[a] += 1
+            deg[b] += 1
+    return deg
+
+
+def dead_ends(cx, net, info, region, max_d):
+    """R60: a kept pad-less piece (no pad, no zone, inside the window, not an earlier window's copper) is linked
+    only when it leads to a pad or out of the window: it reaches out when one of its ends lies within 0.5 mm of
+    the window edge; it leads to a pad when it is a bridge (degree >= 2) in the distance MST of the net's
+    components, after the other dead ends are taken out.  The rest is left unlinked and recorded for 12c; when
+    its net came only from the 12a triage list (a one-sided drawing join), the net is taken back (net-less, as
+    in the base) so that it adds no unconnected item."""
+    ed = cx.ed
+    inner = region.buffer(-0.5)
+
+    def anchored(i):
+        if i["pads"] or i.get("zone") or i.get("frozen") or not region.contains(i["g"]):
+            return True
+        ends = [e for u in i["c"] if u in ed.items and ed.items[u].kind == "segment"
+                for e in topo_free_ends(ed, ed.items[u])]
+        return any(not inner.contains(Point(e)) for e in ends)
+    nodes = list(range(len(info)))
+    floating = {k for k in nodes if not anchored(info[k])}
+    dead = set()
+    while True:
+        alive = [k for k in nodes if k not in dead]
+        deg = _mst(alive, info, max_d)
+        drop = {k for k in alive if k in floating and deg[k] <= 1}
+        if not drop:
+            break
+        dead |= drop
+    why = {x["union"]: x["why"] for x in cx.log.get("netless", [])}
+    for k in sorted(dead, key=lambda k: info[k]["g"].bounds):
+        i = info[k]
+        items = sorted(u for u in i["c"] if u in ed.items)
+        unions = sorted({_union_of(cx, u) for u in items} - {None})
+        weak = bool(unions) and all(why.get(un, "").startswith("12a triage") for un in unions)
+        rec = {"net": net, "uuids": items, "unions": unions, "length_mm": round(sum(
+            math.dist(ed.items[u].a, ed.items[u].b) for u in items if ed.items[u].kind == "segment"), 2),
+            "bbox": [round(v, 2) for v in i["g"].bounds], "net_taken_back": weak}
+        if weak:
+            at = _where(ed, items)
+            with ed.op(f"DEADEND-{net}-{at[0]:.1f},{at[1]:.1f}", "netless_multinet", at):
+                for u in items:
+                    if u in ed.base_ids and ed.items[u].text is not None and \
+                            fl.renet_text(ed.items[u].text, "") == fl.block_text(ed.base_items[u]):
+                        ed.restore_base(u)              # the re-net is taken back: the base block as it was
+                    else:
+                        ed.renet(u, "")
+        cx.log["dead_end"].append(rec)
+    return [i for k, i in enumerate(info) if k not in dead]
+
+
+def _union_of(cx, u):
+    """The transfer union of a live item: its own (base block) or that of the base blocks its entry removed."""
+    if u in cx.union:
+        return cx.union[u]
+    op = cx.ed.creator.get(u)
+    if op is None:
+        return None
+    for b in cx.ed.ops[op]["remove"]:
+        if cx.union.get(b) is not None:
+            return cx.union[b]
+    return None
+
+
 def connect_net(cx, net, region=None, max_d=30.0, min_float_len=2.5):
     """Every component of `net` that has copper or a pad in the region is joined to the rest of the net.
     Floating pieces (no pad, no zone) of at most min_float_len inside the region are deleted, one entry each;
@@ -924,7 +1055,9 @@ def connect_net(cx, net, region=None, max_d=30.0, min_float_len=2.5):
         return []
     for i in info:
         has_zone = any(u.split("#")[0] in ed.items and ed.items[u.split("#")[0]].kind == "zone" for u in i["c"])
-        if i["pads"] or has_zone or not i["inside"] or not region.contains(i["g"]):
+        i["zone"] = has_zone
+        i["frozen"] = any(u in ed.frozen for u in i["c"])
+        if i["pads"] or has_zone or not i["inside"] or not region.contains(i["g"]) or i["frozen"]:
             continue
         segs = [ed.items[u] for u in i["c"] if u in ed.items and ed.items[u].kind == "segment"]
         if sum(math.dist(x.a, x.b) for x in segs) <= min_float_len:
@@ -935,6 +1068,7 @@ def connect_net(cx, net, region=None, max_d=30.0, min_float_len=2.5):
                         ed.remove(u)
             i["gone"] = True
     info = [i for i in info if not i.get("gone")]
+    info = dead_ends(cx, net, info, region, max_d)
     n = len(info)
     pairs = []
     for a in range(n):
@@ -987,6 +1121,7 @@ def connect_pass(cx, nets=None):
     pin_nets = set()
     for g in getattr(cx, "pta", {}).values():
         pin_nets |= g["pin_nets"]["bottom"] | g["pin_nets"]["top"]
+    cx.pieces = PieceIndex(ed, WBOX.buffer(3.0))      # net-less pieces, once per pass (R60: indexed)
     open_ = []
     for net in sorted(nets, key=lambda n: (n not in pin_nets, n in zone_nets, n)):
         if net.startswith("/SWB_"):
@@ -1061,7 +1196,7 @@ def _netless_piece(ed, u, max_len):
     while todo:
         v = todo.pop()
         it = ed.items[v]
-        if it.kind != "segment" or not WBOX.contains(LineString([it.a, it.b])):
+        if it.kind != "segment" or not WBOX.contains(LineString([it.a, it.b])) or not live(ed, v):
             return None
         total += math.dist(it.a, it.b)
         if total > max_len:
@@ -1078,7 +1213,7 @@ def _netless_piece(ed, u, max_len):
     return sorted(seen)
 
 
-def prune_pass(cx, max_len=3.0):
+def prune_pass(cx, max_len=2.5):
     """Dangling stubs inside the window (cut leftovers, debris): a segment with a free end is removed when the
     length already removed from that stub plus its own stays within max_len; repeated until nothing changes.
     Longer dead ends (original copper with no evidence) stay as they are."""
@@ -1089,7 +1224,7 @@ def prune_pass(cx, max_len=3.0):
     while changed:
         changed = False
         for u, it in sorted(ed.items.items()):
-            if it.kind != "segment" or not WBOX.contains(LineString([it.a, it.b])):
+            if it.kind != "segment" or not WBOX.contains(LineString([it.a, it.b])) or not live(ed, u):
                 continue
             fe = free_ends(ed, it)
             if not fe:
