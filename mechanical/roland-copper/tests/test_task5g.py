@@ -44,8 +44,15 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT))
+import apply_5h  # noqa: E402
 import make_footprints as mf  # noqa: E402
 from splice import blocks_by_ref  # noqa: E402
+
+# Changed after Task 5g (R39: these tests take later tasks' changes out of the comparison).  Task 5h: J7, J8, J20 and
+# their schematic labels / note deleted (whole blocks: the base is compared with them taken out by tools/apply_5h);
+# the sliders RV10-RV25 moved to RV24's level, R185 moved along its axis, RV10 / RV18 Footprint field (Lug2.2).
+LATER_BLOCKS_5H = tuple(f"RV{i}" for i in range(10, 26)) + ("R185",)
+LATER_SYMBOLS_5H = ("RV10", "RV18")
 
 PROJ = pathlib.Path(os.environ.get("T5G_PROJ", REPO / "sh101-control"))
 BASE_REV = "5fe7903"             # Task 5f (C2) working PCB / schematic: the last board before Task 5g
@@ -160,7 +167,7 @@ def old_board():
     old = git_show(BASE_REV, f"sh101-control/{PCB}")
     if old is None:
         pytest.skip(f"needs git and commit {BASE_REV}")
-    return old
+    return apply_5h.remove_pcb(old)[0]                                 # Task 5h deletions taken out
 
 
 @pytest.fixture(scope="module")
@@ -168,7 +175,7 @@ def old_sch():
     old = git_show(BASE_REV, f"sh101-control/{SCH}")
     if old is None:
         pytest.skip(f"needs git and commit {BASE_REV}")
-    return old
+    return apply_5h.remove_sch(old)[0]                                 # Task 5h deletions taken out
 
 
 # ------------------------------------------------------------------------------- 1. library footprint
@@ -314,6 +321,9 @@ def test_board_identical_outside_s2_s3(board, old_board):
         assert ob[ref].startswith(f'\n\t(footprint "sh-101:{OLD_NAME}"'), ref
         assert old.count(ob[ref]) == 1 and new.count(nb[ref]) == 1, ref
         old, new = old.replace(ob[ref], f"<{ref}>"), new.replace(nb[ref], f"<{ref}>")
+    ol, nl = blocks_by_ref(old, set(LATER_BLOCKS_5H)), blocks_by_ref(new, set(LATER_BLOCKS_5H))
+    for ref in LATER_BLOCKS_5H:
+        old, new = old.replace(ol[ref], f"<{ref}>"), new.replace(nl[ref], f"<{ref}>")
     assert old == new
 
 
@@ -356,6 +366,8 @@ def test_schematic_changes_only_the_s2_s3_fields(old_sch):
         assert prop(new[ref], "Footprint") == f"sh-101:{NAME}" and prop(new[ref], "MPN") == MPN, ref
         assert prop(new[ref], "Datasheet") == DS and "Grayhill" in prop(new[ref], "Description"), ref
         assert "1-4" in prop(new[ref], "Description"), ref                     # stops set to positions 1-4
+        o_text, n_text = o_text.replace(old[ref], f"<{ref}>"), n_text.replace(new[ref], f"<{ref}>")
+    for ref in LATER_SYMBOLS_5H:
         o_text, n_text = o_text.replace(old[ref], f"<{ref}>"), n_text.replace(new[ref], f"<{ref}>")
     assert o_text == n_text
 

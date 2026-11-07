@@ -6,7 +6,8 @@ Checked here:
   * the new library footprints match the datasheets (pads, lugs, body, 30 mm travel, mid-travel point);
   * the footprints' pads match the manufacturer STEP pin tips under a proper rotation (chirality);
   * on the board (T5D_PROJ, default sh101-control) every RV10-RV25 lever mid-travel point and axis is within
-    0.2 mm of the original's (RV24: of the original moved by its recorded R48 exception, rc.axes.SLIDER_SHIFT),
+    0.2 mm of its target on the original axis (rc.axes.slider_axis: RV24 moved by its recorded R48 exception,
+    rc.axes.SLIDER_SHIFT; since Task 5h / Amendment 3 every other slider at RV24's level),
     with the Amendment 2 part, footprint, value and MPN in schematic and PCB; RV24 clears H6;
   * outside the RV10-RV25 blocks the PCB and the schematic are byte-identical to the last commit before Task 5d
     (git BASE_REV), and the pads keep their nets;
@@ -49,6 +50,14 @@ for _r in (22, 23, 25):
     PART[f"RV{_r}"] = ("PTL30-15O0-105A2", PTL_FP, "1MA")
 TOL = 0.2
 PTA_RV = [r for r in REFS if PART[r][1] == PTA_FP]
+# Task 5h (R59): RV10 and RV18 take the 2.2 mm lug-land variant of the PTA3043 footprint (tests/test_task5h.py)
+LUG_FP = "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5_Lug2.2"
+SMALL_LUG = {"RV10": 2.2, "RV18": 2.2}
+
+
+def board_fp(ref):
+    """The footprint the board / schematic carry today (Task 5h variant for RV10 / RV18)."""
+    return LUG_FP if ref in SMALL_LUG else PART[ref][1]
 
 
 # ------------------------------------------------------------------------------------- text helpers
@@ -260,7 +269,7 @@ def test_placed_on_original_axis(pcb_blocks):
     for ref in REFS:
         blk = pcb_blocks[ref]
         mpn, fp, _ = PART[ref]
-        assert blk.startswith(f'\n\t(footprint "sh-101:{fp}"'), ref
+        assert blk.startswith(f'\n\t(footprint "sh-101:{board_fp(ref)}"'), ref
         at = fp_at(blk)
         a, b, mid = travel_line(blk, "\t\t")
         A, B, M = to_board(at, [a, b, mid])
@@ -280,7 +289,8 @@ def test_placed_on_original_axis(pcb_blocks):
 
 
 def test_r48_exception_is_rv24_only():
-    """User decision 2026-11-07: RV24 1.14 mm towards pin 1 (clears H6); no other slider leaves R48."""
+    """User decision 2026-11-07: RV24 1.14 mm towards pin 1 (clears H6), the one typed shift.  Since Task 5h
+    (Amendment 3) every other slider sits at RV24's level, its shift computed from it (tests/test_task5h.py)."""
     assert SLIDER_SHIFT == {"RV24": -1.14}
     ax = slider_axis("RV24", CURATED)
     pins = np.array(CURATED["parts"]["RV24"])
@@ -310,9 +320,10 @@ def test_rv_courtyards_clear_mounting_holes(pcb_blocks):
 
 
 def test_lug_lands_clear_resistor_pads(pcb_blocks):
-    """PTA3043 lug land 2.5 mm (0.4 mm ring on 1.7): >= 0.4 mm from the R184 / R185 / R190 pads (Task 5d fix 1)."""
+    """PTA3043 lug land 2.5 mm (0.4 mm ring on 1.7): >= 0.4 mm from the R184 / R185 / R190 pads (Task 5d fix 1);
+    Task 5h: RV10 / RV18 2.2 mm (0.25 mm ring), R14 joins the list (RV10's lug)."""
     text = (PROJ / PCB).read_text()
-    res = blocks_by_ref(text, {"R184", "R185", "R190"})
+    res = blocks_by_ref(text, {"R184", "R185", "R190", "R14"})
     rpads = []
     for r, blk in res.items():
         at = fp_at(blk)
@@ -321,12 +332,13 @@ def test_lug_lands_clear_resistor_pads(pcb_blocks):
             rpads.append(to_board(at, [(x, y)])[0])
     for ref in PTA_RV:
         blk = pcb_blocks[ref]
-        assert blk.count("(size 2.5 2.5)\n\t\t\t(drill 1.7)") == 4 and "(size 2.7 2.7)" not in blk, ref
+        land = SMALL_LUG.get(ref, 2.5)
+        assert blk.count(f"(size {land:g} {land:g})\n\t\t\t(drill 1.7)") == 4 and "(size 2.7 2.7)" not in blk, ref
         at = fp_at(blk)
         for n, x, y, _, mech in pads(blk, "\t\t"):
             if mech:
                 q = to_board(at, [(x, y)])[0]
-                gap = min(np.linalg.norm(q - rp) for rp in rpads) - 1.25 - 0.8
+                gap = min(np.linalg.norm(q - rp) for rp in rpads) - land / 2 - 0.8
                 assert gap >= 0.4, (ref, gap)
 
 
@@ -335,7 +347,7 @@ def test_fields_schematic_and_pcb(pcb_blocks):
     for ref in REFS:
         mpn, fp, value = PART[ref]
         s, f = syms[ref], pcb_blocks[ref]
-        assert prop(s, "Footprint") == f"sh-101:{fp}", ref
+        assert prop(s, "Footprint") == f"sh-101:{board_fp(ref)}", ref
         assert prop(s, "MPN") == mpn and prop(f, "MPN") == mpn, ref
         assert prop(s, "Value") == value and prop(f, "Value") == value, ref
         assert prop(s, "Description") == prop(f, "Description") and "30 mm travel" in prop(s, "Description"), ref
@@ -350,12 +362,14 @@ needs_base = pytest.mark.skipif(base(PCB) is None, reason=f"needs git and commit
 # replaced after Task 5d: S2/S3 by Task 9c fix round 2 (R55, tools/apply_s23.py) and Task 5e (KC34 per G510460);
 # RV9, S6, S7, SW4, SW5 by Task 5e (3D model entries only; the RV10-RV25 blocks are compared as a whole anyway);
 # Task 5f: those five again plus C63 / C64 (model, descr and fields; tests/test_task5f.py); Task 5g: S2 / S3 Grayhill
-LATER_BLOCKS = ("S2", "S3", "RV9", "S6", "S7", "SW4", "SW5", "C63", "C64", "C61")
+LATER_BLOCKS = ("S2", "S3", "RV9", "S6", "S7", "SW4", "SW5", "C63", "C64", "C61",
+                "R185")                         # Task 5h: R185 along its axis (RV18's lug, R59)
 
 
 @needs_base
 def test_pcb_identical_outside_rv_blocks(pcb_blocks):
-    old, new = base(PCB), (PROJ / PCB).read_text()
+    import apply_5h                             # Task 5h: J7 / J8 / J20 deleted - taken out of the base as well
+    old, new = apply_5h.remove_pcb(base(PCB))[0], (PROJ / PCB).read_text()
     ob = blocks_by_ref(old, set(REFS) | set(LATER_BLOCKS))
     nb = {**blocks_by_ref(new, set(LATER_BLOCKS)), **pcb_blocks}
     for ref in tuple(REFS) + LATER_BLOCKS:
@@ -385,7 +399,8 @@ LATER_SYMBOLS = ("RV9", "S6", "S7", "SW4", "SW5", "C63", "C64", "C61", "S2", "S3
 
 @needs_base
 def test_schematic_changes_only_rv_fields():
-    o_text, n_text = base(SCH), (PROJ / SCH).read_text()
+    import apply_5h                             # Task 5h: J7 / J8 / J20, labels, note - taken out of the base as well
+    o_text, n_text = apply_5h.remove_sch(base(SCH))[0], (PROJ / SCH).read_text()
     old, new = sym_blocks(o_text), sym_blocks(n_text)
     for ref in LATER_SYMBOLS:
         o_text, n_text = o_text.replace(old[ref], f"<{ref}>"), n_text.replace(new[ref], f"<{ref}>")

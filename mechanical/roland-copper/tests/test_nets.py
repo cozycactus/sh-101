@@ -190,11 +190,12 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
 from assign_nets import virtual_contacts  # noqa: E402
 from splice import blocks_by_ref  # noqa: E402
 
-# contact rows of the drawing (dispatch of Task 6b): connector -> (first, last contact); pad numbers run
-# from 1, except J7 whose pads are numbered 49-56 like its contacts
-ROWS = {"J1": (1, 12), "J8": (26, 33), "J11": (42, 48), "J7": (49, 56), "J2": (57, 61), "J4": (62, 69),
+# contact rows of the drawing (dispatch of Task 6b): connector -> (first, last contact); pad numbers run from 1.
+# Task 5h: J8 (contacts 26-33) and J7 (49-56) left the control board; their contacts are no net sources any more
+ROWS = {"J1": (1, 12), "J11": (42, 48), "J2": (57, 61), "J4": (62, 69),
         "J5": (74, 82), "J6": (83, 92)}
-ROW_LEN = {"J1": 12, "J2": 5, "J4": 8, "J5": 9, "J6": 10, "J7": 8, "J8": 8, "J11": 7}
+GONE_5H = {"J8": (26, 33), "J7": (49, 56)}
+ROW_LEN = {"J1": 12, "J2": 5, "J4": 8, "J5": 9, "J6": 10, "J11": 7}
 PAD_NET = re.compile(r'\n\t\t\(pad "([^"]*)" (?:[^\n]*\n)(?:\t\t\t[^\n]*\n)*?\t\t\t\(net "([^"]*)"\)')
 
 
@@ -209,8 +210,9 @@ def test_virtual_contacts_map_to_the_real_connector_pins():
     pads = committed_connector_pads()
     net_of = {f"{p['ref']}.{p['num']}": p["net"] for p in pads}
     assert Counter(p["ref"] for p in pads) == ROW_LEN                  # each connector has its row's length
-    contacts = {f"P{n}": [float(n), 1.0] for a, b in ROWS.values() for n in range(a, b + 1)}
+    contacts = {f"P{n}": [float(n), 1.0] for a, b in {**ROWS, **GONE_5H}.values() for n in range(a, b + 1)}
     out = virtual_contacts({"contacts": contacts}, pads)               # KeyError if a mapped pin is missing
+    assert not {int(c["num"]) for c in out} & {n for a, b in GONE_5H.values() for n in range(a, b + 1)}
     assert Counter(c["from"].split(".")[0] for c in out) == ROW_LEN
     assert sorted(c["from"] for c in out) == sorted(net_of)            # every pin reached exactly once
     for ref, (a, b) in ROWS.items():                                   # rows run in pad order

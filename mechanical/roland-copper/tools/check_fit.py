@@ -15,8 +15,10 @@ synth = pcbnew.LoadBoard(f"{ROOT}/sh-101.kicad_pcb")
 control = pcbnew.LoadBoard(f"{CTL_DIR}/sh-101_control_board.kicad_pcb")
 
 DX, YSUM = 28.1, 393.6
+# Task 5h (user decision 2026-11-07): the 1U tile cables plug straight into synth J7 / J8, so the control board has no
+# J7 / J8 any more: 6 pairs, 51 contacts (67 before).
 PAIRS = [("J15", "J1"), ("J5", "J2"), ("J3", "J4"), ("J2", "J5"), ("J1", "J6"),
-         ("J11", "J11"), ("J7", "J7"), ("J8", "J8")]
+         ("J11", "J11")]
 
 
 def mm(v):

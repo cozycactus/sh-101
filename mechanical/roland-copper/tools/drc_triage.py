@@ -400,7 +400,7 @@ def _measure_strip(ftext, fblocks, geom, shapes, netof, a, b, tag, depth=0):
 
 REPLACED = {f"RV{i}" for i in range(9, 26)} | {"S2", "S3", "SW4", "SW5", "S6", "S7"}       # R33: other pinout
 MOVED = {"D37"}                                                                          # Amendment 1, item 2
-CONNECTORS = {"J1", "J2", "J4", "J5", "J6", "J11", "J7", "J8", "J20"}
+CONNECTORS = {"J1", "J2", "J4", "J5", "J6", "J11"}                                       # Task 5h: J7 / J8 / J20 gone
 UNANCHORED = [(251.6, 300.6), (447.8, 546.0)]                                            # CLAUDE.md, R27
 PILOT = (200.0, 300.0, 150.0, 222.0)                                                     # Task 12b window
 CLEARANCE = 0.4
@@ -917,7 +917,7 @@ def site_stats(records, groups):
 
 # --- fix round 1: re-net list, worklist (data for the Task 12b rules) ----------------------------------------
 
-CONTACT_ROWS = {"P1": ("J1", 1, 12, 1), "P26": ("J8", 26, 33, 1), "P42": ("J11", 42, 48, 1), "P49": ("J7", 49, 56, 49),
+CONTACT_ROWS = {"P1": ("J1", 1, 12, 1), "P42": ("J11", 42, 48, 1),
                 "P57": ("J2", 57, 61, 1), "P62": ("J4", 62, 69, 1), "P74": ("J5", 74, 82, 1),
                 "P83": ("J6", 83, 92, 1)}       # = tools/assign_nets.CONTACT_NET (test_drc_triage checks the copy)
 PTA = [f"RV{i}" for i in list(range(10, 22)) + [24]]                                     # 13 PTA3043 (Task 5d)
@@ -1151,15 +1151,19 @@ def worklist(board, recs, replaced, copper):
                  "min_gap": {"gap_mm": worst["evidence"]["board_gap"], "loc": worst["loc"], "items": worst["items"],
                              "uuids": worst["uuids"]} if worst else None}
 
-    # j11b (R47): the via next to J7.53 / J7.54
-    j7 = [pads[("J7", n)] for n in ("53", "54")]
+    # j11b (R47): the via next to J7.53 / J7.54 (none since Task 5h: J7 left the board)
+    j7 = [pads[("J7", n)] for n in ("53", "54") if ("J7", n) in pads]
     vias = [u for u, i in board.info.items() if i["cls"] == "via"]
-    v = min(vias, key=lambda u: min(math.dist(seg[u]["at"], p["at"]) for p in j7))
-    vs = board.shapes.shape(v)
-    out["j11b"] = {"via": v, "at": seg[v]["at"], "net": board.info[v]["net"], "union": board.info[v]["union"],
-                   "gap_to": {f"J7.{p['num']}": round(vs.distance(board.shapes.shape(p["uuid"])), 3) for p in j7},
-                   "jumper": [u for u, i in board.info.items() if i["cls"] == "jumper" and
-                              min(math.dist(seg[u]["start"], seg[v]["at"]), math.dist(seg[u]["end"], seg[v]["at"])) < 0.01]}
+    if j7:
+        v = min(vias, key=lambda u: min(math.dist(seg[u]["at"], p["at"]) for p in j7))
+        vs = board.shapes.shape(v)
+        out["j11b"] = {"via": v, "at": seg[v]["at"], "net": board.info[v]["net"], "union": board.info[v]["union"],
+                       "gap_to": {f"J7.{p['num']}": round(vs.distance(board.shapes.shape(p["uuid"])), 3) for p in j7},
+                       "jumper": [u for u, i in board.info.items() if i["cls"] == "jumper" and
+                                  min(math.dist(seg[u]["start"], seg[v]["at"]),
+                                      math.dist(seg[u]["end"], seg[v]["at"])) < 0.01]}
+    else:
+        out["j11b"] = None
 
     # R38: R197 <-> P85 (the one multi_net union): neck between the two sources
     mu = sorted({i["union"] for i in board.info.values() if i.get("ukind") == "multi_net"})
@@ -1978,7 +1982,8 @@ def worklist_md(tri):
               f"{l1['clearance_gap_hist']}; smallest {l1['min_gap']['gap_mm'] if l1['min_gap'] else None} mm at "
               f"{l1['min_gap']['loc'] if l1['min_gap'] else None}.", ""]
     j = w["j11b"]
-    L += [f"j11b: via {j['via'][:8]} at {j['at']} ({j['net'] or 'no net'}), gaps {j['gap_to']}.", ""]
+    L += [f"j11b: via {j['via'][:8]} at {j['at']} ({j['net'] or 'no net'}), gaps {j['gap_to']}." if j else
+          "j11b: none (J7 left the board in Task 5h).", ""]
     for r in w["r38"]:
         nk = (r["neck"] or {}).get("neck")
         L.append(f"R38 union {r['union']} {r['from']} -> {r['to']}: neck {nk}")

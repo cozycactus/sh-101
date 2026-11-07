@@ -77,20 +77,49 @@ def axis_for(ref, curated, targets):
 # sliders is moved along the original axis by this many mm (+ = towards pin 3, - = towards pin 1).
 # RV24: 1.14 mm towards pin 1 so that its courtyard clears the courtyard (r 3.45) of the fixed M3 hole H6.
 SLIDER_SHIFT = {"RV24": -1.14}
+# Spec Amendment 3 (user decision 2026-11-07, Task 5h part B, ruling R59): all 16 sliders' mid-travel points sit at
+# the height (board y) of LEVEL_REF's mid-travel point, each moved along its OWN original axis.  LEVEL_REF keeps its
+# SLIDER_SHIFT; every other shift is computed from that level (level_shift), never typed in.
+LEVEL_REF = "RV24"
 
 
-def slider_axis(ref, curated):
+def _along(centre, direction_deg, shift):
+    a = math.radians(direction_deg)
+    return (centre[0] + shift * math.cos(a), centre[1] + shift * math.sin(a))
+
+
+def slider_level(curated):
+    """Board y of LEVEL_REF's mid-travel target: its original body centre moved by SLIDER_SHIFT along its axis."""
+    b = curated["bodies"]["parts"][LEVEL_REF]
+    return _along(b["centre"], b["direction_deg"], SLIDER_SHIFT.get(LEVEL_REF, 0.0))[1]
+
+
+def level_shift(centre, direction_deg, level):
+    """Shift along the axis (+ = towards pin 3, the axis direction) that puts the mid-travel point at board
+    y = level.  The slider axes are near vertical (|sin| ~ 1); a near-horizontal axis has no such shift."""
+    s = math.sin(math.radians(direction_deg))
+    if abs(s) < 0.5:
+        raise ValueError(f"axis {direction_deg:.2f} deg is not a lever axis that can reach a height")
+    return (level - centre[1]) / s
+
+
+def slider_axis(ref, curated, level=None):
     """Lever axis of an original 30 mm slide pot (Task 5d, ruling R48): holes-curated "bodies" (written by
     tools/slider_bodies.py): the line through the 2 lug holes, mid-point = original body centre on it.
-    'target' = where the new part's mid-travel point goes: the centre, moved by SLIDER_SHIFT along the axis."""
+    'target' = where the new part's mid-travel point goes: on that axis, at board y = level (Amendment 3; default
+    slider_level, LEVEL_REF's height).  'shift' = the distance along the axis from the centre (+ = towards pin 3):
+    SLIDER_SHIFT for LEVEL_REF, computed from the level (level_shift) for every other slider."""
     b = curated["bodies"]["parts"][ref]
     lugs = [tuple(p) for p in curated["lugs"][ref]]
-    shift = SLIDER_SHIFT.get(ref, 0.0)
-    a = math.radians(b["direction_deg"])
-    target = (b["centre"][0] + shift * math.cos(a), b["centre"][1] + shift * math.sin(a))
+    if ref in SLIDER_SHIFT:
+        shift = SLIDER_SHIFT[ref]
+    else:
+        shift = level_shift(b["centre"], b["direction_deg"], slider_level(curated) if level is None else level)
+    target = _along(b["centre"], b["direction_deg"], shift)
     return {"kind": "lever", "centre": tuple(b["centre"]), "direction": b["direction_deg"], "lugs": lugs,
             "shift": shift, "target": target,
-            "source": "holes-curated bodies: lug line, body centre from the drawn outline (Task 5d)"}
+            "source": "holes-curated bodies: lug line, body centre from the drawn outline (Task 5d); mid-travel at "
+                      f"{LEVEL_REF}'s height (Amendment 3, Task 5h)"}
 
 
 def axis_line_err(centre, direction_deg, placed_centre, placed_dir, half_travel=15.0):

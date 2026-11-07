@@ -34,12 +34,17 @@ sys.path.insert(0, str(ROOT))
 import bom_fields  # noqa: E402
 from apply_footprints import copy_props, copy_units, sym_blocks  # noqa: E402
 from splice import block_uuid, blocks_by_ref  # noqa: E402
-from rc.axes import axis_line_err, kicad_rotate, place_on_axis, slider_axis  # noqa: E402
+from rc.axes import LEVEL_REF, axis_line_err, kicad_rotate, place_on_axis, slider_axis, slider_level  # noqa: E402
 
 CURATED = ROOT / "holes-curated.json"
 LIB = "sh-101"
 PTA = "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
+PTA_LUG = "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5_Lug2.2"
 PTL = "Potentiometer_Bourns_PTL30_Single_Slide_LED"
+# Task 5h part B (R59): at RV24's level the 2.5 mm lug land of RV10 comes 0.279 mm from R14.1 and RV18's 0.200 mm from
+# R185.2 (KiCad shape collision, tools/pad_clearance.py; rule 0.4) -> those two take the 2.2 mm land (0.25 mm ring on
+# the 1.7 mm hole); every other PTA3043 keeps >= 0.4 with 2.5 (tests/test_task5h.py checks both ways).
+SMALL_LUG = {"RV10", "RV18"}
 PART = {}
 for _r in (12, 13, 14, 15, 16, 17, 18, 19, 21, 24):
     PART[f"RV{_r}"] = ("PTA3043-2015DPB104", PTA)
@@ -47,7 +52,10 @@ for _r in (10, 11, 20):
     PART[f"RV{_r}"] = ("PTA3043-2015DPA104", PTA)
 for _r in (22, 23, 25):
     PART[f"RV{_r}"] = ("PTL30-15O0-105A2", PTL)
-CENTRE = {PTA: (21.75, 1.75), PTL: (20.0, 1.25)}      # mid-travel point, local (the footprints' F.Fab tick)
+for _r in SMALL_LUG:
+    PART[_r] = (PART[_r][0], PTA_LUG)
+CENTRE = {PTA: (21.75, 1.75), PTA_LUG: (21.75, 1.75), PTL: (20.0, 1.25)}   # mid-travel point, local (F.Fab tick)
+SLIDER_FPS = tuple(CENTRE)
 LEVER = (1.0, 0.0)                                     # lever travel direction, local
 HALF_TRAVEL = 15.0
 # Original hole of each pin function (holes-curated parts order: 0 lower-left, 1 lower-right, 2 top).  Copper
@@ -59,7 +67,7 @@ ORIG_HOLE = {"1": 1, "2": 0, "3": 2}
 # 1/2 order cannot be kept on the PTA3043: its pin 3 is in line with pin 1 on the other side of the axis (mirror
 # image of the original), so pin 1 and the wiper cross over (Task 5d report, "Pin-1/wiper crossing").  The PTL30
 # order matches the original.
-FUNC = {PTA: {"3": {2}}, PTL: {"3": {2}}}
+FUNC = {PTA: {"3": {2}}, PTA_LUG: {"3": {2}}, PTL: {"3": {2}}}
 
 _PAD = re.compile(r'\n\t\t\(pad "([^"]*)" [^\n]*\n((?:\t\t\t[^\n]*\n)*?)\t\t\)')
 
@@ -89,14 +97,32 @@ def lib_dir(pcb):
     return (pathlib.Path(pcb).resolve().parent / ".." / "lib" / "footprints" / f"{LIB}.pretty").resolve()
 
 
-def plan(cur, loaded):
-    """Rotation and position of every new footprint (mid-travel on the original body centre + SLIDER_SHIFT)."""
+def board_level(text, ref=LEVEL_REF):
+    """Board y of `ref`'s mid-travel point as placed on the board (Task 5h part B, R59: the level is read from the
+    board): the middle of the 30 mm F.Fab travel line of its block, rotated and moved by the block's (at x y r)."""
+    blk = blocks_by_ref(text, {ref})[ref]
+    m = re.search(r"\n\t\t\(at (-?[\d.]+) (-?[\d.]+)(?: (-?[\d.]+))?\)", blk)
+    x, y, r = float(m.group(1)), float(m.group(2)), float(m.group(3) or 0)
+    lines = [tuple(float(v) for v in m.groups()) for m in re.finditer(
+        r"\n\t\t\(fp_line\n\t\t\t\(start (-?[\d.]+) (-?[\d.]+)\)\n\t\t\t\(end (-?[\d.]+) (-?[\d.]+)\)\n"
+        r"(?:\t\t\t[^\n]*\n)*?\t\t\t\(layer \"F\.Fab\"\)", blk)]
+    travel = [ln for ln in lines if abs(math.dist(ln[:2], ln[2:]) - 2 * HALF_TRAVEL) < 1e-6]
+    if len(travel) != 1:
+        raise SystemExit(f"{ref}: no single 30 mm F.Fab travel line in the board block")
+    a, b, c, d = travel[0]
+    mid = kicad_rotate([((a + c) / 2, (b + d) / 2)], r)[0]
+    return float(mid[1] + y)
+
+
+def plan(cur, loaded, level=None):
+    """Rotation and position of every new footprint: mid-travel on the original lever axis at board y = level
+    (Amendment 3; default rc.axes.slider_level), LEVEL_REF on its centre + SLIDER_SHIFT."""
     out = {}
     for ref, (mpn, name) in sorted(PART.items()):
         fp = loaded[ref]
         pads = [(p.GetNumber(), mm(p.GetFPRelativePosition().x), mm(p.GetFPRelativePosition().y))
                 for p in fp.Pads() if p.GetNumber()]
-        axis = slider_axis(ref, cur)
+        axis = slider_axis(ref, cur, level)
         func = {i: FUNC[name][n] for i, (n, _, _) in enumerate(pads) if n in FUNC[name]}
         fit = place_on_axis([(x, y) for _, x, y in pads], cur["parts"][ref], CENTRE[name],
                             dict(axis, centre=axis["target"]), lever_local=LEVER, func=func)
@@ -132,8 +158,9 @@ def build_blocks(pcb, text, placed, refs=None, update=False):
     for ref in refs:
         name = PART[ref][1]
         fp, ob, pl = loaded[ref], old[ref], placed[ref]
-        if ob.startswith(f'\n\t(footprint "{LIB}:{name}"') != update:
-            raise SystemExit(f"{ref}: {'does not use' if update else 'already uses'} {name} "
+        uses = any(ob.startswith(f'\n\t(footprint "{LIB}:{n}"') for n in SLIDER_FPS)
+        if uses != update:
+            raise SystemExit(f"{ref}: {'does not use' if update else 'already uses'} a 30 mm slider footprint "
                              f"({'--update needs the Task 5d board' if update else 'run on fresh copies'})")
         op = old_pads(ob)
         fp.SetFPIDAsString(f"{LIB}:{name}")
@@ -165,11 +192,18 @@ def build_blocks(pcb, text, placed, refs=None, update=False):
     return old, loaded, new
 
 
+LEVEL_TOL = 1e-3      # the board's LEVEL_REF mid-travel y vs rc.axes.slider_level (placed there by Task 5d fix 1)
+
+
 def apply_pcb(pcb, report, refs=None, update=False):
     cur = json.loads(CURATED.read_text())
     text = pathlib.Path(pcb).read_text()
+    level = board_level(text)
+    if abs(level - slider_level(cur)) > LEVEL_TOL:
+        raise SystemExit(f"{LEVEL_REF} mid-travel on the board y={level:.4f} != its target {slider_level(cur):.4f}")
+    report["level"] = {"ref": LEVEL_REF, "board_y": level, "target_y": slider_level(cur)}
     _, loaded, _ = build_blocks(pcb, text, None)
-    placed = plan(cur, loaded)
+    placed = plan(cur, loaded, level)
     old, _, new = build_blocks(pcb, text, placed, refs, update)
     for ref in sorted(refs or PART):
         ob, nb = old[ref], new[ref]
@@ -186,7 +220,8 @@ def apply_pcb(pcb, report, refs=None, update=False):
 
 def apply_fields(pcb, sch, report, update=False):
     """bom_fields FIELDS on both files, then the schematic Footprint field of RV10-RV25 (text level).
-    update: everything is expected to be set already (no change allowed)."""
+    update: everything is expected to be set already (no change allowed), except the Footprint field of a slider
+    that moves between the two PTA3043 lug lands (Task 5h: SMALL_LUG)."""
     s, p, log = bom_fields.apply(pathlib.Path(sch).read_text(), pathlib.Path(pcb).read_text())
     log = [ln for ln in log if not ln.endswith(": ")]
     spans = {r: (i, j) for i, j, r in sym_blocks(s) if r in PART}
@@ -194,12 +229,15 @@ def apply_fields(pcb, sch, report, update=False):
         i, j = spans[ref]
         blk = s[i:j]
         new, k = re.subn(r'(\n\t\t\(property "Footprint" )"[^"]*"', r'\1"' + f"{LIB}:{PART[ref][1]}" + '"', blk, 1)
-        if k != 1 or (new == blk) != update:
+        lug_swap = update and {re.search(r'\n\t\t\(property "Footprint" "[^":]*:([^"]*)"', b).group(1)
+                                for b in (blk, new)} == {PTA, PTA_LUG}
+        if k != 1 or ((new == blk) != update and not lug_swap):
             raise SystemExit(f"{ref}: Footprint field {'changed' if update else 'not changed'}")
         s = s[:i] + new + s[j:]
-        if not update:
+        if not update or lug_swap:
             log.append(f"sch {ref}: Footprint -> {LIB}:{PART[ref][1]}")
-    if update and log:
+    if update and [ln for ln in log if not (ln.startswith("sch ") and ln.endswith(f"{LIB}:{PTA_LUG}"))
+                   and not (ln.startswith("sch ") and ln.endswith(f"{LIB}:{PTA}"))]:
         raise SystemExit(f"--update: fields would change: {log}")
     pathlib.Path(sch).write_text(s)
     pathlib.Path(pcb).write_text(p)

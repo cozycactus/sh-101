@@ -22,15 +22,24 @@ PIN2NET = {p: n for n, ps in K_NETS.items() for p in ps}
 CONTACTS = {}
 for k in range(1, 13): CONTACTS[k] = f"J1.{k}"
 for k in range(42, 49): CONTACTS[k] = f"J11.{k-41}"
-for k in range(49, 57): CONTACTS[k] = f"J7.{k}"
 for k in range(57, 62): CONTACTS[k] = f"J2.{k-56}"
 for k in range(62, 70): CONTACTS[k] = f"J4.{k-61}"
 for k in range(74, 83): CONTACTS[k] = f"J5.{k-73}"
 for k in range(83, 93): CONTACTS[k] = f"J6.{k-82}"
 extra = json.loads(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].startswith('{') else {}
 CONTACTS.update({int(k): v for k, v in extra.items()})
+# Declared out, like S1 (Task 5h, user decision 2026-11-07): the SW-board connectors J7 (contacts 49-56) and J8
+# (26-33) left the control board; the 1U tile cable plugs straight into synth J7 / J8.  J7 / J8 are reported as missing
+# parts; their contacts are read at the tile end of the cable, J1_tile (verify_summary union: the tile's J1, pin k =
+# tools/swboard_split.RIBBON[k-1]: 1-8 -> J7.49-56, 9-16 -> J8.1-8; Task 14 re-cuts the tile into two 1x8 cables and
+# must update this map), so the switch and LED wiring of the tile stays anchored to the contacts.
+DECLARED_OUT = {**{k: "J7" for k in range(49, 57)}, **{k: "J8" for k in range(26, 34)}}
+TILE_CABLE = {**{k: f"J1_tile.{k - 48}" for k in range(49, 57)}, **{k: f"J1_tile.{k - 17}" for k in range(26, 34)}}
+if set(DECLARED_OUT) & set(CONTACTS):
+    raise SystemExit(f"contacts {sorted(set(DECLARED_OUT) & set(CONTACTS))} are declared out (Task 5h)")
 
 RAILS = {"+5V", "+14V", "+15V", "GND", "+9V", "-15V"}
+DECLARED = set()            # declared-out connectors whose contacts the scan names (Task 5h: J7, J8)
 
 
 ALIAS = {"R_TR42E": "R195"}
@@ -64,6 +73,9 @@ def translate(member):
     m = re.match(r"P(\d+)$", member)
     if m:
         n = int(m.group(1))
+        if n in DECLARED_OUT:
+            DECLARED.add(DECLARED_OUT[n])
+            return ("fixed", TILE_CABLE[n])
         return ("fixed", CONTACTS[n]) if n in CONTACTS else ("contact", n)
     ref, _, role = member.partition(".")
     r = kref(ref)
@@ -218,7 +230,8 @@ for r, p in sorted(scan_parts.items()):
     k = kref(r)
     if k in K_PARTS:
         report["values"].append((r, p.get("value"), K_PARTS[k]["value"]))
-report["missing_parts"] = sorted(report["missing_parts"] | {kref(r) for r in scan_parts if kref(r) not in K_PARTS})
+report["missing_parts"] = sorted(report["missing_parts"] | {kref(r) for r in scan_parts if kref(r) not in K_PARTS}
+                                | DECLARED)
 json.dump(report, open(HERE / "diff.json", "w"), indent=1, default=list)
 print(f"scan groups {len(scan_groups)}  split {len(report['split'])}  merged {len(report['merged'])}  "
       f"unmatched {len(report['unmatched_scan'])}  missing parts {report['missing_parts']}  extra parts {report['extra_parts']}")

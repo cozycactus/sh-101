@@ -5,7 +5,11 @@
   drc <drc.json>                        -> prints "DRC errors=N shorts=N unconnected=N parity=N"
   merge <control.json> <tile.json> <out.json> [ctl_ref tile_ref]
                                         -> one netlist of both boards: the net on control J20 pin k and
-                                           the net on tile J1 pin k are one net; J20 / J1 are dropped
+                                           the net on tile J1 pin k are one net; J20 / J1 are dropped (Task 5a)
+  union <control.json> <tile.json> <out.json> [tile_ref]
+                                        -> one netlist of both boards with no ribbon between them (Task 5h:
+                                           the tile's cable connector goes to the synth board J7 / J8; it stays,
+                                           renamed J1_tile, as the end of the cable; the tile's nets are prefixed)
 """
 import json
 import sys
@@ -66,6 +70,30 @@ def merge_netlists(ctl, tile, a="J20", b="J1", prefix="sw1u:"):
     return {"parts": parts, "nets": nets}
 
 
+def union_netlists(ctl, tile, b="J1", prefix="sw1u:", cable="J1_tile"):
+    """Both boards' netlists side by side (Task 5h): control as it is, the tile's nets prefixed, the tile connector b
+    renamed `cable` (its cable goes to synth J7 / J8: compare.py reads the SW-board contacts there)."""
+    ren = {b: cable}
+    dup = set(ctl["parts"]) & {ren.get(r, r) for r in tile["parts"]}
+    if dup:
+        raise ValueError(f"references on both boards: {sorted(dup)}")
+
+    def node(p):
+        r, pin = p.split(".", 1)
+        return f"{ren.get(r, r)}.{pin}"
+    nets = {n: list(ps) for n, ps in ctl["nets"].items()}
+    for n, ps in tile["nets"].items():
+        nets[prefix + n] = sorted(node(p) for p in ps)
+    parts = dict(ctl["parts"])
+    parts.update({ren.get(r, r): v for r, v in tile["parts"].items()})
+    return {"parts": parts, "nets": nets}
+
+
+def union(ctl_path, tile_path, dst, b="J1"):
+    m = union_netlists(json.load(open(ctl_path)), json.load(open(tile_path)), b)
+    json.dump(m, open(dst, "w"), indent=1)
+
+
 def merge(ctl_path, tile_path, dst, a="J20", b="J1"):
     m = merge_netlists(json.load(open(ctl_path)), json.load(open(tile_path)), a, b)
     json.dump(m, open(dst, "w"), indent=1)
@@ -109,3 +137,5 @@ if __name__ == "__main__":
         drc(sys.argv[2])
     elif cmd == "merge":
         merge(*sys.argv[2:])
+    elif cmd == "union":
+        union(*sys.argv[2:])

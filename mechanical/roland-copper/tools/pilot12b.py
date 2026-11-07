@@ -621,8 +621,9 @@ def narrow_pass(cx, rounds=4):
                 if rest > 1e-6:
                     _narrow_near(ed, o.uuid, it.shape(), round(o.w - 2 * rest, 3))
             done.add(u)
-            if o is not None:
-                done.add(o.uuid)
+            if o is not None and rest > 1e-6:
+                done.add(o.uuid)        # Task 5h: only an item this op changed is done for the round; an untouched
+                                        # other side keeps its next conflict (a long lane beside many short pieces)
     cx.log["narrow_unfixed"] = unfixed
     return unfixed
 
@@ -733,35 +734,43 @@ def make_router(cx, net, bb, zones_hard=True, frames=True):
     return r
 
 
+def attempts(margin, allow_f=True):
+    """[(use F.Cu, foreign zone fills hard, box margin)] in the order route_pair tries them: B.Cu only, fills hard
+    then soft, box +margin then +2 margin; then F.Cu and vias in the same order (R58); last (Task 5h) a wider box,
+    +3 margin, fills hard then soft - only a link that fails every narrower look gets there, so no earlier route
+    changes.  (The sliders at RV24's level leave the hops under RV13 a corridor below j11's lower end, y ~216, out
+    of the +8 mm box.)"""
+    out = [(f, zh, m) for f in ((False, True) if allow_f else (False,)) for zh in (True, False)
+           for m in (margin, margin * 2)]
+    return out + [(allow_f, zh, margin * 3) for zh in (True, False)]
+
+
 def route_pair(cx, net, ga, gb, widths, margin=4.0, oid=None, reason="conflict", allow_f=True, dry=False):
-    """Route one link between two copper sets [(layer, geom)] of the same net.  Order of attempts (R58: keep the
-    single-sided look): B.Cu only at every width, foreign zone fills hard then soft, box +margin then +2 margin;
-    only then F.Cu and vias, in the same order.  -> added uuids, or (with dry) the solution dict, or None."""
+    """Route one link between two copper sets [(layer, geom)] of the same net, trying `attempts` in order, every
+    width at each.  -> added uuids, or (with dry) the solution dict, or None."""
     from shapely.ops import nearest_points
     ua = unary_union([g for _, g in ga])
     ub = unary_union([g for _, g in gb])
     pa, pb = nearest_points(ua, ub)
-    for use_f in ((False, True) if allow_f else (False,)):
-        for zones_hard in (True, False):
-            for m in (margin, margin * 2):
-                bb = box(min(pa.x, pb.x) - m, min(pa.y, pb.y) - m, max(pa.x, pb.x) + m, max(pa.y, pb.y) + m)
-                for w in widths:
-                    r = make_router(cx, net, bb, zones_hard=zones_hard)
-                    if not use_f:
-                        r.block("F.Cu", bb.buffer(2), 0.0)
-                    for ly, g in ga:
-                        if g.intersects(bb):
-                            r.source_geom(ly, g.intersection(bb))
-                    for ly, g in gb:
-                        if g.intersects(bb):
-                            r.target_geom(ly, g.intersection(bb))
-                    res = r.solve(w)
-                    if res is None:
-                        continue
-                    res.update(w=w, zones_hard=zones_hard, pa=pa, pb=pb)
-                    if dry:
-                        return res
-                    return commit_route(cx, net, res, oid or f"LINK-{net}-{pa.x:.1f},{pa.y:.1f}", reason)
+    for use_f, zones_hard, m in attempts(margin, allow_f):
+        bb = box(min(pa.x, pb.x) - m, min(pa.y, pb.y) - m, max(pa.x, pb.x) + m, max(pa.y, pb.y) + m)
+        for w in widths:
+            r = make_router(cx, net, bb, zones_hard=zones_hard)
+            if not use_f:
+                r.block("F.Cu", bb.buffer(2), 0.0)
+            for ly, g in ga:
+                if g.intersects(bb):
+                    r.source_geom(ly, g.intersection(bb))
+            for ly, g in gb:
+                if g.intersects(bb):
+                    r.target_geom(ly, g.intersection(bb))
+            res = r.solve(w)
+            if res is None:
+                continue
+            res.update(w=w, zones_hard=zones_hard, pa=pa, pb=pb)
+            if dry:
+                return res
+            return commit_route(cx, net, res, oid or f"LINK-{net}-{pa.x:.1f},{pa.y:.1f}", reason)
     if not dry:
         cx.log["link_failed"].append({"net": net, "a": [round(pa.x, 2), round(pa.y, 2)],
                                       "b": [round(pb.x, 2), round(pb.y, 2)]})
@@ -1118,18 +1127,45 @@ def connect_pass(cx, nets=None):
             if p.net and WBOX.contains(Point(p.at)):
                 nets.add(p.net)
     zone_nets = {it.net for it in ed.items.values() if it.kind == "zone" and it.net}
-    pin_nets = set()
-    for g in getattr(cx, "pta", {}).values():
-        pin_nets |= g["pin_nets"]["bottom"] | g["pin_nets"]["top"]
+    pin_nets = slider_pin_nets(cx)
     cx.pieces = PieceIndex(ed, WBOX.buffer(3.0))      # net-less pieces, once per pass (R60: indexed)
     open_ = []
-    for net in sorted(nets, key=lambda n: (n not in pin_nets, n in zone_nets, n)):
+    for net in link_order(nets, pin_nets, zone_nets):
         if net.startswith("/SWB_"):
             continue                                    # removed in Task 5h with J7 / J8 / J20
         open_ += connect_net(cx, net)
     for net, pa, pb in open_:
-        if net not in zone_nets:                        # zone contacts are approximate (fill model): no rip-up
+        if ripup_wanted(cx, net, pa, pb, zone_nets):
             rip_up(cx, net, pa, pb, exclude=zone_nets)
+
+
+def slider_pin_nets(cx):
+    out = set()
+    for g in getattr(cx, "pta", {}).values():
+        out |= g["pin_nets"]["bottom"] | g["pin_nets"]["top"]
+    return out
+
+
+def link_order(nets, pin_nets, zone_nets):
+    """The order nets are linked in, in the first pass and (Task 5h) when rip-up links its victims again: slider pin
+    nets first, zone nets last within each group, then by name."""
+    return sorted(nets, key=lambda n: (n not in pin_nets, n in zone_nets, n))
+
+
+def ripup_wanted(cx, net, pa, pb, zone_nets):
+    """Is an open gap re-tried by rip-up?  Not when it is closed already (an earlier rip-up of the same net closed it).
+    A non-zone net: yes.  A zone net (zone contacts are approximate, fill model): only when one end lies on a slider
+    pin pad of the net (Task 5h: a pin drop such as RV12.1 +5V, blocked by the wiper's re-join on B.Cu - the pad
+    side has no zone, so the fill model does not decide it).  Zone nets are never victims (rip_up exclude)."""
+    ends = (Point(pa.x, pa.y), Point(pb.x, pb.y))
+    for c in fl.components(cx.ed, net):
+        g = unary_union([x for _, x in comp_geom(cx.ed, c)] or [Point()])
+        if all(g.distance(e) < 0.01 for e in ends):
+            return False
+    if net not in zone_nets:
+        return True
+    return any(p.ref in SLIDERS and p.num and p.net == net and
+               any(sh.distance(e) < 0.05 for sh in p.shapes.values() for e in ends) for p in cx.pads)
 
 
 def rip_up(cx, net, pa, pb, margin=4.0, exclude=()):
@@ -1142,7 +1178,7 @@ def rip_up(cx, net, pa, pb, margin=4.0, exclude=()):
                and any(u in ed.items for u in L["uuids"])]
     if not victims:
         return
-    vnets = sorted({L["net"] for L in victims})
+    vnets = link_order({L["net"] for L in victims}, slider_pin_nets(cx), set(exclude))   # pin nets first (Task 5h)
 
     def take_out(links):
         with ed.op("RIPUP", "conflict", (pa.x, pa.y)):

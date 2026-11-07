@@ -340,3 +340,55 @@ def test_strip_next_to_the_pilot_builds_after_replaying_it():
     assert own and not ({e["id"] for e in own} & {e["id"] for e in pilot})
     frozen_or_pilot = {u for e in pilot for u in e["remove"]} | cx.ed.frozen
     assert all(not (set(e["remove"]) & frozen_or_pilot) for e in own)
+
+
+# ------------------------------------------------------------------------------- Task 5h: rules after the rebuild
+def test_narrow_pass_fixes_a_long_lane_beside_many_pieces():
+    """An untouched other side is not 'done' for the round: a lane beside five short pieces of another net (each
+    0.38 mm away, equal widths) gets all five gaps fixed, not four (the rounds limit hid the 5th one in the rebuild,
+    J2-Pin_3 by J4-Pin_1 at the J2 row)."""
+    pieces = [seg(f"p{k}", 210 + 4 * k, 180.98, 211 + 4 * k, 180.98, "B") for k in range(6)]
+    cx = cx_for(board(seg("zlane", 208, 180, 236, 180, "A"), *pieces), [])
+    P.narrow_pass(cx)
+    a = [it for it in cx.ed.items.values() if it.net == "A"]
+    for b in (it for it in cx.ed.items.values() if it.net == "B"):
+        assert min(b.shape().distance(x.shape()) for x in a) >= fl.CLEAR - 1e-3, b.uuid
+    assert not cx.log["narrow_unfixed"]
+
+
+def test_route_pair_ends_with_a_wider_look():
+    """R58 order kept (B.Cu at +4 / +8 mm, then F.Cu), then one last look at +12 mm - only for a link every
+    narrower look failed."""
+    got = P.attempts(4.0)
+    assert got[:8] == [(f, zh, m) for f in (False, True) for zh in (True, False) for m in (4.0, 8.0)]
+    assert got[8:] == [(True, True, 12.0), (True, False, 12.0)]
+    assert P.attempts(4.0, allow_f=False)[-2:] == [(False, True, 12.0), (False, False, 12.0)]
+
+
+def test_ripup_wanted_for_a_zone_net_only_at_a_slider_pin_pad():
+    """A zone net's gap is re-tried by rip-up only when it ends on a slider pin pad of the net (the RV12.1 +5V drop);
+    a closed gap never; a non-zone net always."""
+    pin = pad("RV12", "1", "+5V", 220, 200, r=1.0)
+    lug = pad("RV12", "", "", 224, 196, r=1.1, drill=1.7)
+    other = pad("R1", "1", "+5V", 240, 200)
+    text = board(seg("lane", 215, 190, 230, 190, "+5V"), seg("far", 232, 200, 238, 200, "+5V"),
+                 seg("b1", 215, 205, 218, 205, "B"), seg("b2", 225, 205, 228, 205, "B"))
+    text = text.replace('(net 2 "B")', '(net 2 "B")\n\t(net 3 "+5V")')
+    cx = cx_for(text, [pin, lug, other])
+    Pt = SimpleNamespace
+    zones = {"+5V"}
+    assert P.ripup_wanted(cx, "+5V", Pt(x=220, y=199), Pt(x=220, y=190.3), zones)          # pin pad <-> lane
+    assert not P.ripup_wanted(cx, "+5V", Pt(x=230, y=190), Pt(x=232, y=200), zones)       # lane <-> lane
+    assert not P.ripup_wanted(cx, "+5V", Pt(x=239.15, y=200), Pt(x=238, y=200), zones)    # a kept part's pad
+    assert P.ripup_wanted(cx, "B", Pt(x=218, y=205), Pt(x=225, y=205), zones)             # a non-zone net
+    assert not P.ripup_wanted(cx, "B", Pt(x=215, y=205), Pt(x=218, y=205), zones)         # closed: one piece
+
+
+def test_link_order_pin_nets_first_in_the_pass_and_in_rip_up():
+    """Rip-up links its victims again in the first pass's order: a slider's wiper (J2-Pin_3 at RV12) before the
+    foreign J11 hops that would otherwise take the F.Cu under the frame first."""
+    got = P.link_order({"Net-(J11-Pin_7)", "Net-(J2-Pin_3)", "+5V", "GNDPWR", "Net-(J11-Pin_3)"},
+                       {"Net-(J2-Pin_3)", "+5V"}, {"+5V", "GNDPWR"})
+    assert got == ["Net-(J2-Pin_3)", "+5V", "Net-(J11-Pin_3)", "Net-(J11-Pin_7)", "GNDPWR"]
+    import inspect
+    assert "link_order(" in inspect.getsource(P.rip_up) and "link_order(" in inspect.getsource(P.connect_pass)

@@ -3,11 +3,13 @@
 #        tools/verify.sh --init-baseline <proj_dir>     (writes baseline/erc.json from the project's ERC set)
 # Prints ERC / ERC tile / DRC / FIT / COMPARE lines.
 # Exit codes: 0 = criteria met, 1 = criteria not met, 2 = could not evaluate (tool failure, missing baseline, bad args).
-# part1: ERC set == baseline/erc.json, tile ERC errors=0, parity=0, FIT 67/7/0.000,
-#        COMPARE split=2 merged=0 missing=['S1']
+# part1: ERC set == baseline/erc.json, tile ERC errors=0, parity=0, FIT 51/7/0.000,
+#        COMPARE split=2 merged=0 missing=['J7', 'J8', 'S1']
 # final: part1 + DRC errors=0 and unconnected=0
 # The SW-board tile project (Task 5a) is the sibling folder sh101-sw-1u of <proj_dir> (override: SW1U=<dir>).
-# COMPARE runs on one netlist of both projects: control J20 pin k and tile J1 pin k are one net.
+# COMPARE runs on one netlist of both projects, side by side (Task 5h: no ribbon between them any more; the tile's
+# J1 is its cable to synth J7 / J8 and is left out).  Declared differences: S1 (wired out) and J7 / J8 (the SW-board
+# contacts P26-P33 / P49-P56 are on the synth board now, user decision 2026-11-07).
 # The project is never saved: kicad-cli writes only into a temp dir.
 set -u
 INIT=0
@@ -31,7 +33,6 @@ SCH="$PROJ/sh-101_control_board.kicad_sch"
 PCB="$PROJ/sh-101_control_board.kicad_pcb"
 TILE_DIR=${SW1U:-$(dirname "$PROJ")/sh101-sw-1u}
 TILE_SCH="$TILE_DIR/sh101-sw-1u.kicad_sch"
-SWAPS='{"26":"J8.1","27":"J8.2","28":"J8.3","29":"J8.4","30":"J8.5","31":"J8.6","32":"J8.7","33":"J8.8"}'
 
 if [ $INIT = 0 ] && [ ! -f "$BASE" ]; then
   echo "ERROR: ERC baseline missing: $BASE (create it deliberately with: verify.sh --init-baseline <proj_dir>)" >&2
@@ -101,7 +102,7 @@ m = max([p.get("max_xy_error_mm", 99) for p in d["pairs"]] + [v["error_mm"] for 
 print(f"FIT contacts={d['contacts']} holes={len(holes)} max={m:.3f}")
 PY
 FIT=$(cat "$T/fit.sum"); echo "$FIT"
-[ "$FIT" = "FIT contacts=67 holes=7 max=0.000" ] || { echo "FAIL: FIT"; fail=1; }
+[ "$FIT" = "FIT contacts=51 holes=7 max=0.000" ] || { echo "FAIL: FIT"; fail=1; }
 
 # --- COMPARE (scratch copy, committed cmp/*.json untouched) ---
 mkdir -p "$T/cmp" && cp "$SMC/cmp/compare.py" "$T/cmp/" && ln -s "$SMC/scan" "$T/scan" || { echo "ERROR: cannot set up compare scratch dir" >&2; exit 2; }
@@ -111,9 +112,9 @@ run "kicad-cli sch export netlist (tile)" "$T/nett.log" "$CLI" sch export netlis
 need "$T/nett.xml" "kicad-cli sch export netlist (tile)"
 run "netlist conversion" "$T/nl.log" python3 "$HERE/verify_summary.py" netlist "$T/net.xml" "$T/ctl.json"
 run "netlist conversion (tile)" "$T/nlt.log" python3 "$HERE/verify_summary.py" netlist "$T/nett.xml" "$T/tile.json"
-run "netlist merge (J20 <-> tile J1)" "$T/mg.log" python3 "$HERE/verify_summary.py" merge "$T/ctl.json" "$T/tile.json" "$T/cmp/control.json"
+run "netlist union (control + tile)" "$T/mg.log" python3 "$HERE/verify_summary.py" union "$T/ctl.json" "$T/tile.json" "$T/cmp/control.json"
 cd "$T/cmp" || { echo "ERROR: cannot cd $T/cmp" >&2; exit 2; }
-run "compare.py" "$T/cmp.out" python3 compare.py "$SWAPS" --swap17 .
+run "compare.py" "$T/cmp.out" python3 compare.py --swap17 .
 cd "$HERE" || exit 2
 LINE=$(tail -1 "$T/cmp.out")
 run "COMPARE summary" "$T/cmp.sum" python3 - "$LINE" <<'PY'
@@ -127,7 +128,7 @@ names = [n for n in names if re.fullmatch(r"[A-Z]+[0-9]+", n)]
 print(f"COMPARE split={split} merged={merged} missing={names}")
 PY
 CMP=$(cat "$T/cmp.sum"); echo "$CMP"
-[ "$CMP" = "COMPARE split=2 merged=0 missing=['S1']" ] || { echo "FAIL: COMPARE"; fail=1; }
+[ "$CMP" = "COMPARE split=2 merged=0 missing=['J7', 'J8', 'S1']" ] || { echo "FAIL: COMPARE"; fail=1; }
 
 if [ $fail = 0 ]; then echo "PASS ($MODE)"; else echo "FAIL ($MODE)"; fi
 exit $fail

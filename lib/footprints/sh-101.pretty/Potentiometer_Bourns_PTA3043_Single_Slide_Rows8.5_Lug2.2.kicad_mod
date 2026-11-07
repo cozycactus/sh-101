@@ -1,0 +1,269 @@
+(footprint "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5_Lug2.2"
+	(version 20260206)
+	(generator "sh101_make_footprints")
+	(layer "F.Cu")
+	(descr "Bourns PTA3043 single-gang slide potentiometer, 30 mm travel (PTA3043-2015DPA104 / -2015DPB104, 15 mm DP metal lever). Bourns PTA datasheet pta.pdf REV. 08/25 p.2 'PTAxx43' PCB layout + 'Single Gang Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min (pins), 1.7 min (mount; land 2.2 = 0.25 mm ring, the datasheet gives no land size; Task 5h variant for the sliders whose 2.5 mm land comes closer than 0.4 mm to a resistor pad once all sliders sit at RV24's level), mount tabs 1.5 x 0.5. Layout read as the component-side view: the manufacturer STEP (lib file PTA3043-2010CIB104.STEP, internally PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 rows; the datasheet 8.5 is used (ruling R14). Mount lugs are unnumbered (no net, ruling R13). Mid-travel = (21.75, 1.75), F.Fab tick; F.Fab line = 30 mm lever travel. 3D model (Task 5e): sh101_made/PTA3043-2015DP.step = the Bourns PTA3043-2010CIB104 STEP with its 10.4 mm CP lever replaced by the 15 mm DP metal lever (p.1: L=15 from the 6.6 x 1.0 flange bottom, placed like Bourns' CP-lever foot at 6.0 above the seat: tip 21.0), in this footprint's frame. https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
+	(tags "Bourns PTA3043 slide potentiometer 30mm")
+	(property "Reference" "REF**"
+		(at 21.75 -4 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5_Lug2.2"
+		(at 21.75 7.5 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start 44.37 -2.87)
+		(end 39.4586 -2.87)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 36.8414 -2.87)
+		(end 6.6586 -2.87)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 4.0414 -2.87)
+		(end -0.87 -2.87)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.87 -2.87)
+		(end -0.87 -1.26)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.87 1.26)
+		(end -0.87 2.5886)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.87 4.4114)
+		(end -0.87 6.37)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.87 6.37)
+		(end 2.8414 6.37)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 5.4586 6.37)
+		(end 38.0414 6.37)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 40.6586 6.37)
+		(end 44.37 6.37)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 44.37 6.37)
+		(end 44.37 0.9114)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 44.37 -0.9114)
+		(end 44.37 -2.87)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1.6 -1.6)
+		(end -0.6 -1.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1.6 -1.6)
+		(end -1.6 -0.6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_rect
+		(start -1 -3)
+		(end 44.5 6.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_rect
+		(start -0.75 -2.75)
+		(end 44.25 6.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 6.75 1.75)
+		(end 36.75 1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_circle
+		(center 6.75 1.75)
+		(end 7.25 1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 21.75 0.75)
+		(end 21.75 2.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 21.75 1.75 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2 2)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "2" thru_hole circle
+		(at 0 3.5)
+		(size 2 2)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "3" thru_hole circle
+		(at 43.5 0)
+		(size 2 2)
+		(drill 1.2)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "" thru_hole circle
+		(at 5.35 -2.5)
+		(size 2.2 2.2)
+		(drill 1.7)
+		(property pad_prop_mechanical)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "" thru_hole circle
+		(at 38.15 -2.5)
+		(size 2.2 2.2)
+		(drill 1.7)
+		(property pad_prop_mechanical)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "" thru_hole circle
+		(at 4.15 6)
+		(size 2.2 2.2)
+		(drill 1.7)
+		(property pad_prop_mechanical)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "" thru_hole circle
+		(at 39.35 6)
+		(size 2.2 2.2)
+		(drill 1.7)
+		(property pad_prop_mechanical)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/3dmodels/sh101_made/PTA3043-2015DP.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

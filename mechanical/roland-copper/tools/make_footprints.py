@@ -227,13 +227,22 @@ LIB3D = "${KIPRJMOD}/../lib/3dmodels/Potentiometer_THT.3dshapes/"
 MADE3D = "${KIPRJMOD}/../lib/3dmodels/sh101_made/"
 
 
-def pta3043():
-    """Bourns PTA3043, datasheet pta.pdf (REV. 08/25) p.2 (Task 5d)."""
+PTA_LUG = 2.5                         # land: 0.4 mm ring on the 1.7 mm hole (Task 5d fix 1; 2.7 was 0.32 mm from R184/R190)
+# Task 5h part B (spec Amendment 3, R59): with all sliders at RV24's level, RV10's lug comes 0.279 mm from R14.1 and
+# RV18's 0.200 mm from R185.2 (board rule 0.4).  Those two get this smaller land first: the datasheet gives only the
+# 1.7 mm minimum hole and no land, so the hole stays 1.7 and the ring goes to 0.25 mm, the floor of this project
+# (the Task 5d review's reference); what is still short is closed by moving the resistor (tools/apply_5h.py clear).
+PTA_LUG_SMALL = 2.2
+PTA_LUG_SMALL_NAME = "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5_Lug2.2"
+
+
+def pta3043(lug=PTA_LUG, name="Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"):
+    """Bourns PTA3043, datasheet pta.pdf (REV. 08/25) p.2 (Task 5d); `lug`: the mount-lug land (Task 5h variant)."""
     E, C, D, ROWS, A, W, TRAVEL = 43.5, 32.8, 35.2, 8.5, 45.0, 9.0, 30.0
     cy = 3.5 / 2                      # body centreline: between pin 1 and pin 2
     cx = E / 2                        # body / lever mid-travel: midway pin column .. pin 3
     pads = [Pad("1", 0, 0, 2.0, 1.2, "rect"), Pad("2", 0, 3.5, 2.0, 1.2), Pad("3", E, 0, 2.0, 1.2)]
-    LUG = 2.5                         # land: 0.4 mm ring on the 1.7 mm hole (Task 5d fix 1; 2.7 was 0.32 mm from R184/R190)
+    LUG = lug
     for x in (cx - C / 2, cx + C / 2):
         pads.append(Pad("", x, cy - ROWS / 2, LUG, 1.7, mech=True, lead=(1.5, 0.5)))
     for x in (cx - D / 2, cx + D / 2):
@@ -245,7 +254,11 @@ def pta3043():
              "Dimensions' table: E=43.5 (pin 1/2 column to pin 3), pin 1-2 3.5, mount holes C=32.8 (pin 1 side) / "
              "D=35.2 on rows 8.5 apart, symmetric about the body centre, pins 1 and 3 on one line; body A=45 x 9.0 "
              "centred on the pins; lever travel 30 centred on the body (p.2 side and top views); holes 1.2 min "
-             "(pins), 1.7 min (mount; land 2.5 = 0.4 mm ring, the datasheet gives no land size), mount tabs 1.5 x 0.5. "
+             "(pins), 1.7 min (mount; " + (
+                 "land 2.5 = 0.4 mm ring, the datasheet gives no land size" if lug == PTA_LUG else
+                 f"land {lug:g} = {(lug - 1.7) / 2:.2f} mm ring, the datasheet gives no land size; Task 5h variant "
+                 "for the sliders whose 2.5 mm land comes closer than 0.4 mm to a resistor pad once all sliders sit "
+                 "at RV24's level") + "), mount tabs 1.5 x 0.5. "
              "Layout read as the component-side view: the manufacturer STEP (lib file PTA3043-2010CIB104.STEP, "
              "internally PTA3043-2010CPB103) has pin 3 in line with pin 1 and the C tabs on that side. "
              "KiCad's stock Potentiometer_Bourns_PTA3043_Single_Slide (and this library's older copy) uses 8.4 "
@@ -255,7 +268,7 @@ def pta3043():
              "the 15 mm DP metal lever (p.1: L=15 from the 6.6 x 1.0 flange bottom, placed like Bourns' CP-lever foot at "
              "6.0 above the seat: tip 21.0), in this footprint's frame. "
              "https://www.bourns.com/docs/Product-Datasheets/pta.pdf")
-    return footprint("Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5", descr,
+    return footprint(name, descr,
                      "Bourns PTA3043 slide potentiometer 30mm", pads, body, travel_fab(cx, cy, TRAVEL), mark,
                      model=MADE3D + "PTA3043-2015DP.step")
 
@@ -537,6 +550,7 @@ FOOTPRINTS = {
     "Potentiometer_Bourns_PTA2043_Single_Slide_E33.5": pta2043,
     "Potentiometer_Bourns_PTL20_Single_Slide_LED": ptl20,
     "Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5": pta3043,
+    PTA_LUG_SMALL_NAME: lambda: pta3043(PTA_LUG_SMALL, PTA_LUG_SMALL_NAME),
     "Potentiometer_Bourns_PTL30_Single_Slide_LED": ptl30,
     "Potentiometer_Bourns_PTV09A-4_Single_RearMount": ptv09a4,
     "SW_Rotary_E-Switch_KC34_3P4T_SR1712F-pinmap": kc34,

@@ -65,6 +65,10 @@ CP_MODEL = "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D4.0mm_P2.00
 C61_FP = "C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying"
 ALL = REFS + tuple(CAPS) + ("C61",)
 LATER = ("S2", "S3")              # changed after Task 5f: Task 5g (Grayhill 56DP30-01-2-AJN, tests/test_task5g.py)
+# Task 5h: J7 / J8 / J20 deleted (whole blocks, taken out of the base by tools/apply_5h); sliders and R185 moved;
+# RV10 / RV18 Footprint field (tests/test_task5h.py)
+LATER_BLOCKS_5H = tuple(f"RV{i}" for i in range(10, 26)) + ("R185",)
+LATER_SYMBOLS_5H = ("RV10", "RV18")
 MODEL = {L203_SP3T: "L203031MS02Q.step", L203_EG: "L203031MS02Q.step", L102: "L102021MS02Q.step",
          PTV: "PTV09A-4025F-B104.step"}
 
@@ -126,7 +130,8 @@ def old_board():
     old = git_show(BASE_REV, f"sh101-control/{PCB}")
     if old is None:
         pytest.skip(f"needs git and commit {BASE_REV}")
-    return old
+    import apply_5h
+    return apply_5h.remove_pcb(old)[0]                                 # Task 5h deletions taken out
 
 
 @pytest.fixture(scope="module")
@@ -134,7 +139,8 @@ def old_sch():
     old = git_show(BASE_REV, f"sh101-control/{SCH}")
     if old is None:
         pytest.skip(f"needs git and commit {BASE_REV}")
-    return old
+    import apply_5h
+    return apply_5h.remove_sch(old)[0]                                 # Task 5h deletions taken out
 
 
 # ------------------------------------------------------------------------------- 1. MPN and footprint
@@ -207,9 +213,10 @@ def test_ptv09a_4025f_shaft():
 
 # ------------------------------------------------------------------------------- 3. nothing else changed
 def test_board_identical_outside_the_5f_blocks(board, old_board):
-    ob, nb = blocks_by_ref(old_board, set(ALL + LATER)), blocks_by_ref(board, set(ALL + LATER))
+    keys = tuple(ALL) + LATER + tuple(r for r in LATER_BLOCKS_5H if r not in ALL)
+    ob, nb = blocks_by_ref(old_board, set(keys)), blocks_by_ref(board, set(keys))
     old, new = old_board, board
-    for ref in ALL + LATER:
+    for ref in keys:
         assert old.count(ob[ref]) == 1 and new.count(nb[ref]) == 1, ref
         old, new = old.replace(ob[ref], f"<{ref}>"), new.replace(nb[ref], f"<{ref}>")
     assert old == new
@@ -244,7 +251,7 @@ def test_schematic_changes_only_the_mpn_of_the_five(old_sch):
     for ref in ("C61",):                              # C61 (C2): also the Footprint field
         assert blank_fp(strip_fields(old[ref])) == blank_fp(strip_fields(new[ref])), ref
         o_text, n_text = o_text.replace(old[ref], f"<{ref}>"), n_text.replace(new[ref], f"<{ref}>")
-    for ref in LATER:
+    for ref in LATER + LATER_SYMBOLS_5H:
         o_text, n_text = o_text.replace(old[ref], f"<{ref}>"), n_text.replace(new[ref], f"<{ref}>")
     assert o_text == n_text
 

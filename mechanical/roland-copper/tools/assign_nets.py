@@ -23,8 +23,10 @@ UNANCHORED = [(251.6, 300.6), (447.8, 546.0)]
 TASK5 = {f"RV{i}" for i in range(9, 26)} | {"S2", "S3", "SW4", "SW5", "S6", "S7"}
 NOT_SOURCE_RE = re.compile(r"^[JH]\d+$")
 NOT_SOURCE = TASK5 | {"D37"}
-# contact row -> (connector, first contact, last contact, pad number of the first contact)
-CONTACT_NET = {"P1": ("J1", 1, 12, 1), "P26": ("J8", 26, 33, 1), "P42": ("J11", 42, 48, 1), "P49": ("J7", 49, 56, 49),
+# contact row -> (connector, first contact, last contact, pad number of the first contact).  Task 5h: the SW-board
+# rows P26-P33 (J8) and P49-P56 (J7) are no net sources any more - J7 / J8 left the control board (the 1U tile cables
+# go to synth J7 / J8); 51 contacts.
+CONTACT_NET = {"P1": ("J1", 1, 12, 1), "P42": ("J11", 42, 48, 1),
                "P57": ("J2", 57, 61, 1), "P62": ("J4", 62, 69, 1), "P74": ("J5", 74, 82, 1), "P83": ("J6", 83, 92, 1)}
 UNCONNECTED = "unconnected-"     # KiCad's pseudo-net of a pin wired to nothing (J1 pins of the external S1)
 CONTACT_R = 0.8
@@ -101,7 +103,10 @@ def virtual_contacts(curated, pads):
     out = []
     for name, (xy) in sorted(curated["contacts"].items(), key=lambda kv: int(kv[0][1:])):
         n = int(name[1:])
-        ref, first, pad1 = next((r, f, p1) for r, f, l, p1 in CONTACT_NET.values() if f <= n <= l)
+        row = next(((r, f, p1) for r, f, l, p1 in CONTACT_NET.values() if f <= n <= l), None)
+        if row is None:                 # a contact of a connector that left the board (Task 5h: P26-P33, P49-P56)
+            continue
+        ref, first, pad1 = row
         pin = by[(ref, str(n - first + pad1))]
         out.append({"ref": "P", "num": str(n), "x": xy[0], "y": xy[1], "net": pin["net"],
                     "w": 2 * CONTACT_R, "h": 2 * CONTACT_R, "shape": "circle", "from": f"{ref}.{pin['num']}",
