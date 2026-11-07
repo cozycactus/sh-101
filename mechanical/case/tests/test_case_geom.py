@@ -131,6 +131,11 @@ def test_cheek_top_edge():
     assert dist == pytest.approx(0.0, abs=1e-6)
     # plank rear face does not pass s=0 on the bar's face side
     assert c.plank_inner <= 0.0 + 1e-9
+    # M13: horizontal distance plank face -> bar front-bottom (s=0,d=0) and front-top
+    # (s=0,d=8: x = 8 sin 20) corners is at least the clearance
+    for dd in (0.0, 8.0):
+        assert 0.0 + dd * 0.3420201 - c.plank_inner >= 5.0 - 1e-6
+    assert c.plank_inner == pytest.approx(-5.0, abs=1e-6)
     assert c.plank_inner <= min(x for x, _ in c.env["1U"]) - 5.0 + 1e-6
 
 

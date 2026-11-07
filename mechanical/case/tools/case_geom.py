@@ -204,7 +204,10 @@ def build(p: Params) -> Case:
     env0, env_d = _env(p, 0.0, th)
     y0_base = floor_top + p.clearance - min(y for q in env0.values() for _, y in q)
     env, _ = _env(p, y0_base, th)
-    plank_inner = min(0.0, min(x for x, _ in env["1U"]) - p.clearance)
+    # plank rear face: clearance from the 1U envelope AND from the 1U-bottom bar, whose
+    # most forward point is (s=0, d=0) -> x = 0 (M13); the stricter rule wins
+    bar_front_x = min(_xy(s_, d_, 0.0, th)[0] for s_ in (0.0,) for d_ in (0.0, p.bar_t))
+    plank_inner = min(bar_front_x, min(x for x, _ in env["1U"])) - p.clearance
     x_front = plank_inner - t
     back_inner = max(x for q in env.values() for x, _ in q) + p.clearance
 
@@ -361,8 +364,10 @@ def check(c: Case) -> list[str]:
         fr = min(x for x, _ in q) - c.plank_inner
         if fr < p.clearance - tol:
             out.append(f"envelope {name} {fr:.2f} mm from front plank (< {p.clearance:g})")
-    if c.plank_inner > tol:
-        out.append("front plank rear face passes s=0")
+    bar_front = min(_xy(0.0, d_, 0.0, th)[0] for d_ in (0.0, p.bar_t))
+    if bar_front - c.plank_inner < p.clearance - tol:
+        out.append(f"front plank rear face {bar_front - c.plank_inner:.2f} mm from the 1U-bottom bar "
+                   f"(< {p.clearance:g})")
     out += _bar_problems(c.bars, p)
     poly = sg.Polygon(c.cheek)
     for x, y, d, k in c.cheek_holes:

@@ -290,6 +290,6 @@ def test_cutting_supersedes_and_assumed(tmp_path):
     assert "ЗАМЕНЯЕТ" in t and "sheet_layout" in t and "допущение" in t and "```" not in t
     co.write_template_pdf(c, tmp_path / "t.pdf")
     raw = (tmp_path / "t.pdf").read_bytes().decode("latin-1")
-    assert "assumed" in raw and "ASSUMED" in raw and "DXF point \\(-14.745" in raw
+    assert "assumed" in raw and "ASSUMED" in raw and ("DXF point \\(%.3f" % c.cheek[0][0]) in raw
     co.write_dxf(c, tmp_path / "c.dxf")
     assert "CENTER" not in (tmp_path / "c.dxf").read_text()
