@@ -30,7 +30,9 @@ import case_geom as cg  # noqa: E402
 
 OUT = HERE.parent / "out"
 PT = 72.0 / 25.4
-M4_CSK_D = 8.5            # ASSUMPTION: no generator value for the rail M4 countersink; 90 deg
+# ASSUMED (no generator value, not from a datasheet): rail M4 countersink dia, 90 deg.
+# Shown as "(assumed)" on the template; verify against the real bar screw before drilling.
+M4_CSK_D = 8.5
 M3_TAP_D = 2.5            # tap drill, M3
 M3_DEPTH = 6.0
 M4_TAP_D = 3.3            # tap drill, M4
@@ -308,8 +310,7 @@ def write_dxf(c, path):
     for hid, kind, x, y, dia, csk in _hole_rows(c):
         d.circle(x, y, dia / 2, "HOLES_M4" if kind == "rail_m4" else "HOLES_SCREW")
         d.circle(x, y, csk / 2, "CSK")
-        d.cross(x, y, csk / 2 + 2, "CENTER")
-    write_dxf_file(d, path, {"CHEEK": 7, "HOLES_M4": 1, "HOLES_SCREW": 3, "CSK": 5, "CENTER": 8})
+    write_dxf_file(d, path, {"CHEEK": 7, "HOLES_M4": 1, "HOLES_SCREW": 3, "CSK": 5})
 
 
 def _draw_cheek(d: Drawing, c, tf, labels=True):
@@ -344,12 +345,14 @@ def _cheek_notes(c):
         "PRINT AT 100% - DO NOT SCALE (page scaling off). Check the 100 mm ruler with a rule before use.",
         "View of the OUTER face of cheek A (front of the case / 1U plank at the left). Datum for the table: "
         "front-bottom corner of the cheek bounding box.",
-        "COUNTERSINK ON THIS (OUTER) FACE: dia %.1f for screws S, dia %.1f for rail screws R, 90 deg. "
+        "COUNTERSINK ON THIS (OUTER) FACE: dia %.1f for screws S, dia %.1f (ASSUMED, verify with the bar screw) for rail screws R, 90 deg. "
         "Holes dia %.1f (R, M4 rail screws) and dia %.1f (S, wood screws)."
         % (c.params.screw_csk_d, M4_CSK_D, c.params.m4_hole_d, c.params.screw_hole_d),
         "MIRROR FOR THE SECOND CHEEK: it is the mirror image. Turn this sheet over (printed side down) "
         "and lay it on the second cheek, or drill both cheeks together as a stack; hole positions are "
         "symmetric in the cheek plane, only the countersink side differs.",
+        "Datum of the table = front-bottom corner of the cheek = DXF point (%.3f, %.3f); DXF x = table x %+.3f."
+        % (_bbox(c.cheek)[0], _bbox(c.cheek)[1], _bbox(c.cheek)[0]),
         "Plywood %.1f mm (nominal: measure the sheet and regenerate). Raise y0 = %.2f mm (extra %.2f), "
         "power zone mode: %s." % (t, c.y0, c.y0_extra, c.power_zone["mode"]),
     ]
@@ -364,7 +367,7 @@ def _table(d, c, x, ytop, rows, step=3.1, size=6.5):
     dx0, dy0 = _bbox(c.cheek)[:2]
     for hid, kind, hx, hy, dia, csk in rows:
         vals = [hid, "rail M4" if kind == "rail_m4" else "screw", f"{hx - dx0:.2f}", f"{hy - dy0:.2f}",
-                f"{dia:.1f}", f"{csk:.1f}"]
+                f"{dia:.1f}", f"{csk:.1f}" + (" (assumed)" if kind == "rail_m4" else "")]
         for cx, v in zip(cols, vals):
             d.text(x + cx, y, v.strip(), size, "l", "TABLE")
         y -= step
@@ -415,6 +418,8 @@ def write_template_pdf(c, path, page=(297.0, 210.0), margin=10.0):
         boxes.append(d.box)
         tiles = []
     else:
+        # Accepted limitation: tiling is horizontal only and dimension lines are drawn only in
+        # single-page mode.
         usable = pw - 2 * m
         overlap = 20.0
         if chh > ph - 2 * m:
@@ -545,7 +550,7 @@ def write_parts_pdf(c, path):
         d.circle(X, Y, max(sd * S / 2, 0.6), "HOLES", 0.3)
         d.cross(X, Y, 2.5, "CENTER")
         left = v < W / 2
-        d.text(X + (2 if left else -2), Y - 4, "v%.1f u%.1f" % (v, u), 5.5, "l" if left else "r", "DIM")
+        d.text(X + (-5 if left else 5), Y - 1, "v%.1f u%.1f" % (v, u), 5.5, "r" if left else "l", "DIM")
     d.text(ox + W * S / 2, oy + 2, "FRONT EDGE (plank side)", 6.5, "c", "NOTE")
     d.text(ox + W * S / 2, oy + fh * S - 4, "BACK EDGE (back wall side)", 6.5, "c", "NOTE")
     d.dim_h(ox, ox + W * S, oy - 6, "%.2f (nominal) / %.2f (order)" % (W, W - 1.0))
@@ -654,6 +659,11 @@ def write_cutting_md(c, path):
              f"измерить лист и передать толщину в генератор). Рез {kerf:.1f} мм: ДОПУЩЕНИЕ из parts.json, "
              "страница магазина его не называет, уточнить в магазине.")
     L.append("")
+    L.append("**Этот раскрой (детали уже на 1 мм уже) ЗАМЕНЯЕТ `sheet_layout` в geometry.json "
+             "(там номинальные размеры). geometry.json хранит номинальные данные.**")
+    L.append("")
+    L.append("Зенковка под винты M4 реек диаметром 8.5 мм (допущение, сверить с настоящим винтом шины).")
+    L.append("")
     L.append("## Детали")
     L.append("")
     L.append("| Деталь | Название | Шт. | Размер, мм (ширина x высота/глубина) | Примечание |")
@@ -678,24 +688,6 @@ def write_cutting_md(c, path):
         if rot:
             w, h = h, w
         L.append(f"| {name} | {x:.1f} | {y:.1f} | {'да' if rot else 'нет'} | {w:.2f} x {h:.2f} |")
-    L.append("")
-    L.append("```")
-    cols, rws = 96, 24
-    grid = [["." for _ in range(cols)] for _ in range(rws)]
-    letter = {"cheek_L": "L", "cheek_R": "R", "floor": "F", "back": "B", "plank": "P"}
-    for name, x, y, rot in layout:
-        w, h = dims[name]
-        if rot:
-            w, h = h, w
-        for i in range(int(x / sw * cols), min(cols, int(math.ceil((x + w) / sw * cols)))):
-            for j in range(int(y / sh * rws), min(rws, int(math.ceil((y + h) / sh * rws)))):
-                grid[j][i] = letter[name]
-    for row in grid:
-        L.append("".join(row))
-    L.append("```")
-    L.append("")
-    L.append(f"Схема: лист {sw} x {sh} мм, символ = {sw / cols:.0f} x {sh / rws:.0f} мм; L, R боковины, F дно, "
-             "B задняя стенка, P планка.")
     L.append("")
     L.append("## Планка со скосом")
     L.append("")

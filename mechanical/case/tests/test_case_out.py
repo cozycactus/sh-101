@@ -259,3 +259,37 @@ def test_step(mode, tmp_path):
     cheek_a = sg.Polygon(c.cheek).area * t * 2
     upper = cheek_a + sum(q["w"] * q["h"] * t for q in c.parts)
     assert 0.9 * upper < vol <= upper + 1.0
+
+
+def test_geometry_json_is_current():
+    """out/geometry.json (input of case_step.py) must equal a fresh build from its own params."""
+    doc = json.loads((HERE.parent / "out" / "geometry.json").read_text())
+    prm = dict(doc["params"])
+    prm.pop("jack")
+    for k in ("power_zone", "m3_axes", "panel_1u", "panel_3u"):
+        prm[k] = tuple(tuple(v) if isinstance(v, list) else v for v in prm[k]) if k == "m3_axes" else tuple(prm[k])
+    c = cg.build(cg.Params(**prm))
+    for a, b in zip(doc["cheek"], c.cheek):
+        assert a == pytest.approx(list(b), abs=1e-6)
+    assert len(doc["cheek"]) == len(c.cheek)
+    assert len(doc["cheek_holes"]) == len(c.cheek_holes)
+    for a, b in zip(doc["cheek_holes"], c.cheek_holes):
+        assert a[:3] == pytest.approx(list(b[:3]), abs=1e-6) and a[3] == b[3]
+    for a, b in zip(doc["parts"], c.parts):
+        assert a["name"] == b["name"]
+        assert a["w"] == pytest.approx(b["w"], abs=1e-6) and a["h"] == pytest.approx(b["h"], abs=1e-6)
+    for a, b in zip(doc["bars"], c.bars):
+        assert a["name"] == b["name"] and a["m3_cols_x"] == pytest.approx(b["m3_cols_x"], abs=1e-6)
+        assert a["m4_cheek"] == pytest.approx(list(b["m4_cheek"]), abs=1e-6)
+
+
+def test_cutting_supersedes_and_assumed(tmp_path):
+    c = mk()
+    co.write_cutting_md(c, tmp_path / "c.md")
+    t = (tmp_path / "c.md").read_text()
+    assert "ЗАМЕНЯЕТ" in t and "sheet_layout" in t and "допущение" in t and "```" not in t
+    co.write_template_pdf(c, tmp_path / "t.pdf")
+    raw = (tmp_path / "t.pdf").read_bytes().decode("latin-1")
+    assert "assumed" in raw and "ASSUMED" in raw and "DXF point \\(-14.745" in raw
+    co.write_dxf(c, tmp_path / "c.dxf")
+    assert "CENTER" not in (tmp_path / "c.dxf").read_text()

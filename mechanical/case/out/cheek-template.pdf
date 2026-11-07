@@ -12,7 +12,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 841.8898 595.2756] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
 endobj
 5 0 obj
-<< /Length 13202 >>
+<< /Length 13438 >>
 stream
 1 J 1 j 0 G 0 g
 1.4173 w
@@ -221,13 +221,14 @@ BT /F1 11 Tf 1 0 0 1 28.3465 555.5906 Tm (SH-101 CASE - CHEEK DRILLING TEMPLATE,
 BT /F1 7.5 Tf 1 0 0 1 28.3465 538.5827 Tm (PRINT AT 100% - DO NOT SCALE \(page scaling off\). Check the 100 mm ruler with a rule before use.) Tj ET
 BT /F1 7.5 Tf 1 0 0 1 28.3465 528.6614 Tm (View of the OUTER face of cheek A \(front of the case / 1U plank at the left\). Datum for the table: front-bottom corner) Tj ET
 BT /F1 7.5 Tf 1 0 0 1 28.3465 518.7402 Tm (of the cheek bounding box.) Tj ET
-BT /F1 7.5 Tf 1 0 0 1 28.3465 508.8189 Tm (COUNTERSINK ON THIS \(OUTER\) FACE: dia 8.0 for screws S, dia 8.5 for rail screws R, 90 deg. Holes dia 4.5 \(R,) Tj ET
-BT /F1 7.5 Tf 1 0 0 1 28.3465 498.8976 Tm (M4 rail screws\) and dia 4.0 \(S, wood screws\).) Tj ET
+BT /F1 7.5 Tf 1 0 0 1 28.3465 508.8189 Tm (COUNTERSINK ON THIS \(OUTER\) FACE: dia 8.0 for screws S, dia 8.5 \(ASSUMED, verify with the bar screw\) for) Tj ET
+BT /F1 7.5 Tf 1 0 0 1 28.3465 498.8976 Tm (rail screws R, 90 deg. Holes dia 4.5 \(R, M4 rail screws\) and dia 4.0 \(S, wood screws\).) Tj ET
 BT /F1 7.5 Tf 1 0 0 1 28.3465 488.9764 Tm (MIRROR FOR THE SECOND CHEEK: it is the mirror image. Turn this sheet over \(printed side down\) and lay it on) Tj ET
 BT /F1 7.5 Tf 1 0 0 1 28.3465 479.0551 Tm (the second cheek, or drill both cheeks together as a stack; hole positions are symmetric in the cheek plane, only) Tj ET
 BT /F1 7.5 Tf 1 0 0 1 28.3465 469.1339 Tm (the countersink side differs.) Tj ET
-BT /F1 7.5 Tf 1 0 0 1 28.3465 459.2126 Tm (Plywood 12.0 mm \(nominal: measure the sheet and regenerate\). Raise y0 = 59.97 mm \(extra 9.40\), power zone) Tj ET
-BT /F1 7.5 Tf 1 0 0 1 28.3465 449.2913 Tm (mode: raise.) Tj ET
+BT /F1 7.5 Tf 1 0 0 1 28.3465 459.2126 Tm (Datum of the table = front-bottom corner of the cheek = DXF point \(-14.745, 0.000\); DXF x = table x -14.745.) Tj ET
+BT /F1 7.5 Tf 1 0 0 1 28.3465 449.2913 Tm (Plywood 12.0 mm \(nominal: measure the sheet and regenerate\). Raise y0 = 59.97 mm \(extra 9.40\), power zone) Tj ET
+BT /F1 7.5 Tf 1 0 0 1 28.3465 439.3701 Tm (mode: raise.) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 447.874 538.5827 Tm (ID) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 473.3858 538.5827 Tm (TYPE) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 544.252 538.5827 Tm (X mm) Tj ET
@@ -239,19 +240,19 @@ BT /F1 6.5 Tf 1 0 0 1 473.3858 530.8518 Tm (rail M4) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 544.252 530.8518 Tm (21.75) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 598.1102 530.8518 Tm (58.27) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 651.9685 530.8518 Tm (4.5) Tj ET
-BT /F1 6.5 Tf 1 0 0 1 688.8189 530.8518 Tm (8.5) Tj ET
+BT /F1 6.5 Tf 1 0 0 1 688.8189 530.8518 Tm (8.5 \(assumed\)) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 447.874 523.121 Tm (R2) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 473.3858 523.121 Tm (rail M4) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 544.252 523.121 Tm (57.88) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 598.1102 523.121 Tm (71.42) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 651.9685 523.121 Tm (4.5) Tj ET
-BT /F1 6.5 Tf 1 0 0 1 688.8189 523.121 Tm (8.5) Tj ET
+BT /F1 6.5 Tf 1 0 0 1 688.8189 523.121 Tm (8.5 \(assumed\)) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 447.874 515.3901 Tm (R3) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 473.3858 515.3901 Tm (rail M4) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 544.252 515.3901 Tm (177.55) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 598.1102 515.3901 Tm (114.97) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 651.9685 515.3901 Tm (4.5) Tj ET
-BT /F1 6.5 Tf 1 0 0 1 688.8189 515.3901 Tm (8.5) Tj ET
+BT /F1 6.5 Tf 1 0 0 1 688.8189 515.3901 Tm (8.5 \(assumed\)) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 447.874 507.6593 Tm (S1) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 473.3858 507.6593 Tm (screw) Tj ET
 BT /F1 6.5 Tf 1 0 0 1 544.252 507.6593 Tm (12.00) Tj ET
@@ -326,5 +327,5 @@ xref
 trailer
 << /Size 6 /Root 1 0 R /Info << /Title (SH-101 CASE - CHEEK DRILLING TEMPLATE, A4 1:1) >> >>
 startxref
-13603
+13839
 %%EOF

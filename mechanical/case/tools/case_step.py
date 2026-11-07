@@ -15,9 +15,11 @@ from __future__ import annotations
 import json
 import math
 import sys
+import warnings
 from pathlib import Path
 
-import cadquery as cq
+warnings.filterwarnings("ignore", category=FutureWarning)
+import cadquery as cq  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "out"
@@ -88,6 +90,11 @@ def main(argv):
     gj = Path(argv[1]) if len(argv) > 1 else OUT / "geometry.json"
     out = Path(argv[2]) if len(argv) > 2 else OUT / "case.step"
     doc = json.loads(gj.read_text())
+    need = ["params", "cheek", "cheek_holes", "parts", "dc_jack", "power_zone", "dimensions_mm"]
+    missing = [k for k in need if k not in doc]
+    if missing:
+        sys.exit(f"{gj}: missing keys {missing}; regenerate with case_geom.py")
+    print("geometry.json date:", doc.get("date"), "mode:", doc["power_zone"].get("mode"))
     parts = build(doc)
     assy = cq.Assembly(name="sh101_case")
     for name, shp in parts:
