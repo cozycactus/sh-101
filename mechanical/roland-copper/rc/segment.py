@@ -36,6 +36,22 @@ copper  median-5 smoothed grey in [COPPER_LO, COPPER_HI]; then
           2. the anti-aliased rim around silk on white paper is removed by a small opening
              (RIM_OPEN_MM) -- it falls in the copper grey range but is 1-2 px wide;
           3. components smaller than MIN_AREA_MM2 (halftone specks) are dropped.
+          4. (last, after the holes and the zigzag filter) curated fill boxes (holes-curated.json "fill":
+             [{"id", "box": [x0, y0, x1, y1]}], DRAWING mm; Task 9c, R54): letters printed over the GND pour (the
+             board number, the Roland logo, the board title) are holes in it.  Inside each box every 4-connected
+             non-copper region R that does not touch the box border is filled together with everything it
+             encloses (scipy binary_fill_holes(R)) when that area holds no drill-hole pixel, its outer boundary
+             is ONE copper component, and every copper island inside it (a letter's counter: the grey inside an
+             "O", "8", "R") is at most FILL_ISLAND_MM2.  With 8-connected copper and 4-connected paper the outer
+             boundary of a bounded region is always one component; the island limit and the drill-hole check
+             are what keep a separate pour or a pad in its clearance ring from being joined.  Pure hole
+             filling: a gap between two components that reach outside it is never closed.
+             Second pass, for a glyph that touches the pour's own edge (its region then reaches the paper
+             outside and the box border): the glyph part of such a region -- its silk (+ rim) pixels -- is
+             taken alone, 4-connected; one that does not touch the box border is filled (with what it
+             encloses, under the same drill-hole / island checks) when its outer boundary is copper of ONE
+             component for at least FILL_EDGE_COPPER of its length (the rest being paper).  A glyph on paper
+             beside a track, or one between two tracks, fails that test and stays silk.
 silk    median-3 grey < SILK_MAX (raw layer, before the bridge).
 holes   find_holes() result with holes-curated.json add/remove applied (apply_curation), drawn as
         filled discs of radius r (curated "add" holes have r=0 and get ADD_R_MM) in pixel space.
@@ -82,6 +98,8 @@ POUR_EXT_MM = 1.0                # controller: both sides extend >= 1 mm away fr
 POUR_FILL = 0.8                  # measured: straight lines across pours 0.81-1.00 (the band is clipped where the pour
                                  # ends beside the line), outline corners around pad lands 0.68-0.75
 ACCEPT_TOL_MM = 0.3              # controller: a curated accept names the rejected piece within this of its point
+FILL_ISLAND_MM2 = 4.0            # Task 9c (R54): letter counters on the drawing measure up to ~3 mm^2 ("D", "0")
+FILL_EDGE_COPPER = 0.7           # Task 9c (R54): measured ring copper share: "H", "9" of the number 0.90-0.96, "D" of BOARD 0.75 (a scan line), "O" of BOARD on the pour edge 0.60, "B" over a track (2 components)
 
 
 def _shift(a, dx, dy):
@@ -362,11 +380,92 @@ def draw_cuts(shape, cuts, origin=(0, 0)):
     return m.astype(bool)
 
 
+def _fill_area(area, cu, hs, ls, st, outer_min=None):
+    """Shared checks of the curated fill: no drill hole inside `area`, the copper on its outer ring is ONE
+    component (and, with `outer_min`, at least that share of the ring), every copper island inside <=
+    FILL_ISLAND_MM2.
+    -> (ok, reason, islands)."""
+    if hs[area].any():
+        return False, "drill", 0
+    ring = _grow(area) & ~area
+    rl = ls[ring]
+    outer = set(np.unique(rl).tolist()) - {0}
+    inner = set(np.unique(ls[area & cu]).tolist()) - {0} - outer     # the pour itself may reach in diagonally
+    if len(outer) != 1 or (outer_min is not None and (rl > 0).mean() < outer_min):
+        return False, "outer", 0
+    if any(st[k, cv2.CC_STAT_AREA] * K * K > FILL_ISLAND_MM2 for k in inner):
+        return False, "island", 0
+    return True, "", len(inner)
+
+
+def fill_boxes(copper, holes, boxes, stats=None, glyph=None):
+    """Curated fill (module docstring, step 4).  boxes: [(x0, y0, x1, y1)] in pixels of `copper`; glyph: the
+    silk (+ rim) mask for the second pass (None: hole filling only)."""
+    n_lab, lab, st, _ = cv2.connectedComponentsWithStats(copper.astype(np.uint8), connectivity=8)
+    out = copper.copy()
+    H, W = copper.shape
+    n_reg = n_px = n_isl = n_edge = 0
+    skipped = {"border": 0, "drill": 0, "outer": 0, "island": 0}
+
+    def touches(sl, h, w):
+        return sl[0].start == 0 or sl[1].start == 0 or sl[0].stop == h or sl[1].stop == w
+
+    for bx in boxes:
+        x0, y0, x1, y1 = (int(round(v)) for v in bx)
+        x0, y0, x1, y1 = max(min(x0, x1), 0), max(min(y0, y1), 0), min(max(x0, x1), W), min(max(y0, y1), H)
+        if x1 - x0 < 3 or y1 - y0 < 3:
+            continue
+        h, w = y1 - y0, x1 - x0
+        cu, hs, ls = copper[y0:y1, x0:x1], holes[y0:y1, x0:x1], lab[y0:y1, x0:x1]
+        n, bl = cv2.connectedComponents((~cu).astype(np.uint8), connectivity=4)
+        done = np.zeros(cu.shape, bool)
+        edge = np.zeros(cu.shape, bool)                       # regions that reach the box border
+        for i, sl in enumerate(ndi.find_objects(bl), 1):
+            if sl is None:
+                continue
+            reg = bl == i
+            if touches(sl, h, w):
+                skipped["border"] += 1
+                edge |= reg
+                continue
+            if done[reg].any():
+                continue                                      # already filled inside an outer region
+            area = ndi.binary_fill_holes(reg)
+            ok, why, isl = _fill_area(area, cu, hs, ls, st)
+            if not ok:
+                skipped[why] += 1
+                continue
+            out[y0:y1, x0:x1][area] = True
+            done |= area
+            n_reg += 1
+            n_isl += isl
+            n_px += int((area & ~cu).sum())
+        if glyph is None:
+            continue
+        g = edge & glyph[y0:y1, x0:x1]
+        ng, gl = cv2.connectedComponents(g.astype(np.uint8), connectivity=4)
+        for i, sl in enumerate(ndi.find_objects(gl), 1):
+            if sl is None or touches(sl, h, w):
+                continue
+            area = ndi.binary_fill_holes(gl == i)
+            ok, why, isl = _fill_area(area, cu, hs, ls, st, outer_min=FILL_EDGE_COPPER)
+            if not ok:
+                continue
+            out[y0:y1, x0:x1][area] = True
+            n_edge += 1
+            n_isl += isl
+            n_px += int((area & ~cu).sum())
+    if stats is not None:
+        stats["fill"] = {"boxes": len(boxes), "regions": n_reg, "edge_glyphs": n_edge, "islands_absorbed": n_isl,
+                         "px": n_px, "skipped": skipped}
+    return out
+
+
 def segment(gray, holes=None, stats=None, curated=None, origin=(0, 0)):
     """gray: uint8 drawing (or a crop). holes: optional list of Hole in board mm; default is
     find_holes(gray) with holes-curated.json applied -- only valid for the full drawing.
     stats: optional dict, gets the bridge piece counts ("bridge").
-    curated: dict with "cuts" / "bridge_accept" (drawing mm); default holes-curated.json for the full
+    curated: dict with "cuts" / "bridge_accept" / "fill" (drawing mm); default holes-curated.json for the full
     drawing, none for a crop.  origin: drawing pixel of a crop's top-left corner (for those)."""
     full = gray.shape == (1296, 8573)
     if curated is None:
@@ -401,4 +500,11 @@ def segment(gray, holes=None, stats=None, curated=None, origin=(0, 0)):
             holes = []
     hm = draw_holes(gray.shape, holes)
     copper = _drop_zigzags(copper, hm)
+    fills = curated.get("fill", [])
+    if fills:
+        boxes = []
+        for f in fills:
+            (ax, ay), (bx_, by) = _to_px(f["box"][:2], origin), _to_px(f["box"][2:], origin)
+            boxes.append((ax, ay, bx_, by))
+        copper = fill_boxes(copper, hm, boxes, stats, glyph=rim)
     return Masks(copper, silk, hm, jumper)

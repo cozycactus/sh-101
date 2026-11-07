@@ -1,6 +1,27 @@
 {
  "add": [],
- "remove": [],
+ "remove": [
+  {
+   "id": "Task 9c fix 1 (R54): counter between '3' and '9' of '052H398-1', not a drill hole (crop work/probe/9c_r1_false_holes.png)",
+   "x": 472.772,
+   "y": 159.3
+  },
+  {
+   "id": "Task 9c fix 1 (R54): counter of the 'o' of 'Roland', not a drill hole (crop work/probe/9c_r1_false_holes.png)",
+   "x": 501.453,
+   "y": 161.259
+  },
+  {
+   "id": "Task 9c fix 1 (R54): counter of the 'D' of 'BOARD', not a drill hole (crop work/probe/9c_r1_false_holes.png)",
+   "x": 479.97,
+   "y": 166.654
+  },
+  {
+   "id": "Task 9c fix 1 (R54): counter of the 'O' of 'BOARD', not a drill hole (crop work/probe/9c_r1_false_holes.png)",
+   "x": 472.348,
+   "y": 167.126
+  }
+ ],
  "parts": {
   "RV20": [
    [
@@ -1178,6 +1199,72 @@
     213.019,
     205.737
    ]
+  },
+  {
+   "id": "Task 9c fix 1, L1 at VR15's left outline: the R180.2 land tapers right across the outline into lane L1 (3.9 mm; crop work/probe/9c_r1_join_l1_r180.png)",
+   "a": [
+    283.934,
+    189.431
+   ],
+   "b": [
+    280.027,
+    189.198
+   ]
+  },
+  {
+   "id": "Task 9c fix 1, L1 under the 'R5' glyphs at the TR41 box corner: the lane runs on diagonally into the piece towards TR41 (2.3 mm; crop work/probe/9c_r1_join_l1_glyph.png)",
+   "a": [
+    299.437,
+    199.851
+   ],
+   "b": [
+    301.185,
+    201.307
+   ]
+  },
+  {
+   "id": "Task 9c fix 1, L1 under the 'R' of 'TR41': the lane runs on to the fragment beside the TR41 outline (2.1 mm; crop work/probe/9c_r1_join_l1_tr41.png)",
+   "a": [
+    304.623,
+    205.44
+   ],
+   "b": [
+    306.488,
+    206.372
+   ]
+  },
+  {
+   "id": "Task 9c fix 1, L1 into TR41: the fragment crosses the TR41 outline into the base land (1.6 mm; crop work/probe/9c_r1_join_l1_tr41.png)",
+   "a": [
+    306.896,
+    207.362
+   ],
+   "b": [
+    308.296,
+    206.605
+   ]
+  },
+  {
+   "id": "Task 9c fix 1, TUNE below C162: the track from the C162.1 land runs on as a faint, continuous track (no silk) to the piece at x 199.5 (2.3 mm; crop work/probe/9c_r1_join_tune_faint.png)",
+   "a": [
+    199.034,
+    191.706
+   ],
+   "b": [
+    199.499,
+    193.977
+   ]
+  },
+  {
+   "id": "Task 9c fix 1, TUNE across the j07 dash: the track crosses the dash and bends right towards VR12 (R32: a dash across a track is a cut; 8b angle 117 deg) (1.0 mm; crop work/probe/9c_r1_join_tune_dash.png)",
+   "a": [
+    199.96,
+    201.953
+   ],
+   "b": [
+    199.959,
+    202.943
+   ]
   }
  ],
  "cuts": [
@@ -1238,6 +1325,18 @@
    "b": [
     289.6,
     195.1
+   ],
+   "w": 0.17
+  },
+  {
+   "id": "Task 9c fix 1, seam corner at the TR41 box: the light-grey scan seam (x 299.7-300.1) between the end of the vertical outline and the box line fuses lane L1 (R180.2 -> TR41.B) with the GND pour; cut across the corner (crops work/probe/9c_seam_corner_L1_*.png)",
+   "a": [
+    299.35,
+    199.33
+   ],
+   "b": [
+    300.25,
+    199.3
    ],
    "w": 0.17
   }
@@ -1722,5 +1821,43 @@
     "rect_lateral": 0.033
    }
   }
- }
+ },
+ "no_joins": [
+  {
+   "id": "Task 9c fix 1, TR41 box corner: the 8b end-to-side joint from the Q41.E land (GNDPWR) into lane L1 crosses a 0.4 mm paper gap, silk 0.65 only from the outline corner; it would re-ground L1 (crop work/probe/9c_seam_corner_L1_join144.png)",
+   "at": [
+    300.032,
+    199.666
+   ]
+  }
+ ],
+ "fill": [
+  {
+   "id": "Task 9c fix 1 (R54): board number '052H398-1' printed over the GND pour (crop work/probe/9c_logo_before.png / _after.png)",
+   "box": [
+    457.0,
+    155.6,
+    484.0,
+    161.3
+   ]
+  },
+  {
+   "id": "Task 9c fix 1 (R54): Roland logo and 'Roland' printed over the GND pour (crop work/probe/9c_logo_before.png / _after.png)",
+   "box": [
+    488.6,
+    157.0,
+    514.0,
+    163.3
+   ]
+  },
+  {
+   "id": "Task 9c fix 1 (R54): title 'SH-101 CONTROL BOARD' (x 436.4-480.6, y 165.0-167.8), over the pour and the diagonal tracks (crop work/probe/9c_title_before.png / _after.png)",
+   "box": [
+    435.8,
+    164.5,
+    481.3,
+    168.4
+   ]
+  }
+ ]
 }

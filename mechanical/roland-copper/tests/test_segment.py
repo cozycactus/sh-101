@@ -348,3 +348,110 @@ def test_curated_cut_is_paper():
     cut = {"id": "c", "a": list(px_to_mm(mm(10), mm(4))), "b": list(px_to_mm(mm(10), mm(6))), "w": 0.2}
     assert components(segment(img, holes=[]).copper) == 1
     assert components(segment(img, holes=[], curated={"cuts": [cut]}).copper) == 2
+
+
+# ---------------------------------------------------------------- Task 9c fix round 1 (R54): curated fill boxes
+def _fill(box_mm):
+    (x0, y0), (x1, y1) = px_to_mm(mm(box_mm[0]), mm(box_mm[1])), px_to_mm(mm(box_mm[2]), mm(box_mm[3]))
+    return {"fill": [{"id": "box", "box": [x0, y0, x1, y1]}]}
+
+
+def test_curated_fill_closes_letter_holes_in_one_pour():
+    img = blank()
+    img[mm(1.5):mm(8.5), mm(2):mm(18)] = 150                  # a pour
+    img[mm(4):mm(6), mm(6):mm(8)] = 0                          # a 2 mm solid glyph: wider than any bridge
+    img[mm(4):mm(6), mm(11):mm(11.6)] = 0                      # a 0.6 mm stroke
+    st = {}
+    plain = segment(img, holes=[])
+    assert not plain.copper[mm(5), mm(7)]                      # the glyph is a hole in the pour
+    m = segment(img, holes=[], curated=_fill((4, 3, 14, 7)), stats=st)
+    assert m.copper[mm(5), mm(7)] and m.copper[mm(5), mm(11.3)] and components(m.copper) == 1
+    assert st["fill"]["regions"] >= 1
+    assert not m.copper[mm(0.5), mm(10)]                       # paper outside the pour is untouched
+
+
+def test_curated_fill_absorbs_a_letter_counter():
+    img = blank()
+    img[mm(1.5):mm(8.5), mm(2):mm(18)] = 150                  # a pour
+    img[mm(3.5):mm(6.5), mm(8):mm(11)] = 0                     # an "O": a solid glyph ring ...
+    img[mm(4.3):mm(5.7), mm(8.9):mm(10.1)] = 150               # ... with its grey counter (an island of copper)
+    m0 = segment(img, holes=[])
+    assert components(m0.copper) == 2                          # pour + counter
+    m = segment(img, holes=[], curated=_fill((4, 3, 15, 7)))
+    assert components(m.copper) == 1 and m.copper[mm(3.8), mm(9.5)]
+
+
+def test_curated_fill_never_joins_a_larger_island():
+    img = blank()
+    img[mm(1):mm(9), mm(2):mm(18)] = 150                       # outer pour ...
+    img[mm(3):mm(7), mm(6):mm(14)] = 255                       # ... a paper ring ...
+    img[mm(4):mm(6), mm(8):mm(12)] = 150                       # ... around an 8 mm^2 island: a separate pour
+    m0 = segment(img, holes=[])
+    assert components(m0.copper) == 2
+    m = segment(img, holes=[], curated=_fill((4, 2, 16, 8)))
+    assert components(m.copper) == 2 and not m.copper[mm(3.5), mm(10)]
+
+
+def test_curated_fill_never_joins_a_pad_in_its_clearance_ring():
+    from rc.holes import Hole
+    img = blank()
+    img[mm(1.5):mm(8.5), mm(2):mm(18)] = 150
+    img[mm(3.5):mm(6.5), mm(8.5):mm(11.5)] = 255               # clearance ring ...
+    img[mm(4.3):mm(5.7), mm(9.3):mm(10.7)] = 150               # ... around a small land ...
+    img[mm(4.85):mm(5.15), mm(9.85):mm(10.15)] = 255           # ... with its drill hole
+    hx, hy = px_to_mm(mm(10), mm(5))
+    m = segment(img, holes=[Hole(hx, hy, 0.2, 0.0)], curated=_fill((4, 3, 15, 7)))
+    assert components(m.copper) == 2 and not m.copper[mm(3.8), mm(10)]
+
+
+def test_curated_fill_leaves_the_gap_between_two_pours():
+    img = blank()
+    img[mm(1.5):mm(8.5), mm(2):mm(9.6)] = 150
+    img[mm(1.5):mm(8.5), mm(10.4):mm(18)] = 150
+    img[mm(4):mm(6), mm(5):mm(7)] = 0                          # a glyph in the left pour (to be filled)
+    m0 = segment(img, holes=[])
+    m = segment(img, holes=[], curated=_fill((4, 3, 16, 7)))
+    assert components(m0.copper) == components(m.copper) == 2 and m.copper[mm(5), mm(6)]
+    assert not m.copper[mm(5), mm(10)]                         # the paper gap stays
+
+
+def test_curated_fill_leaves_regions_touching_the_box_and_drill_holes():
+    from rc.holes import Hole
+    img = blank()
+    img[mm(1.5):mm(8.5), mm(2):mm(18)] = 150
+    img[mm(4.6):mm(5.4), mm(6.6):mm(7.4)] = 255                # a drill hole in the pour
+    img[mm(4):mm(6), mm(12):mm(16.5)] = 0                      # a glyph cut by the box edge at x 15
+    hx, hy = px_to_mm(mm(7), mm(5))
+    m = segment(img, holes=[Hole(hx, hy, 0.4, 0.0)], curated=_fill((4, 3, 15, 7)))
+    assert not m.copper[mm(5), mm(7)] and not m.copper[mm(5), mm(14)]
+
+
+def test_curated_fill_closes_a_glyph_touching_the_pour_edge_but_not_one_beside_a_track():
+    img = blank()
+    img[mm(3):mm(8.5), mm(2):mm(12)] = 150                     # a pour whose top edge is at y 3 ...
+    img[mm(3.4):mm(5.5), mm(5):mm(7.5)] = 0                    # ... with a glyph whose top stroke
+    img[mm(2.9):mm(3.4), mm(6):mm(6.4)] = 0                    # ... just touches that edge (paper above)
+    img[mm(1.5):mm(2.1), mm(12.5):mm(18)] = 150                # a track on paper ...
+    img[mm(2.1):mm(4.5), mm(14):mm(16)] = 0                    # ... with a glyph below it, on paper
+    m0 = segment(img, holes=[])
+    assert not m0.copper[mm(4), mm(6)]
+    st = {}
+    m = segment(img, holes=[], curated=_fill((3, 1, 17, 7.5)), stats=st)
+    assert m.copper[mm(4), mm(6)] and not m.copper[mm(2.5), mm(6)]          # glyph filled, paper above stays
+    assert not m.copper[mm(3.5), mm(15)] and components(m.copper) == components(m0.copper)
+
+
+def test_curated_fill_never_absorbs_a_track_piece_between_letters():
+    img = blank()
+    img[mm(1):mm(4), mm(2):mm(18)] = 150                       # a pour above ...
+    img[mm(6):mm(6.6), mm(2):mm(18)] = 150                     # ... a track below, paper between
+    for x in (7, 11):                                          # two letters bridging pour, paper and track
+        img[mm(3.4):mm(7.2), mm(x):mm(x + 0.6)] = 0
+    img[mm(3.4):mm(3.9), mm(7):mm(11.6)] = 0                   # joined at the top ...
+    img[mm(6.7):mm(7.2), mm(7):mm(11.6)] = 0                   # ... and at the bottom: the track piece between
+    m0 = segment(img, holes=[])                                #     them is enclosed by the letters
+    m = segment(img, holes=[], curated=_fill((4, 2, 16, 8)))
+    assert not m.copper[mm(5), mm(9)]                          # the paper between pour and track stays
+    lab = cv2.connectedComponents(m.copper.astype(np.uint8), connectivity=8)[1]
+    assert lab[mm(2), mm(9)] != lab[mm(6.3), mm(3)]            # the track is not joined to the pour
+    assert components(m.copper) >= components(m0.copper) - 1
