@@ -219,3 +219,23 @@ def test_virtual_contacts_map_to_the_real_connector_pins():
         assert [frm[n] for n in range(a, b + 1)] == nums, ref
     assert all(c["net"] == net_of[c["from"]] for c in out)
     assert sorted(int(c["num"]) for c in out if c["unconnected"]) == [1, 2, 5, 6]    # the external S1's pins
+
+
+# ---------------------------------------------------------------- Task 9c fix round 1 (R52): artefact rule pads
+def test_artefact_pads_are_sources_contacts_and_original_holes():
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
+    import assign_nets as an
+    pads = [{"ref": "R1", "num": "1", "x": 0.0, "y": 0.0, "net": "N1", "w": 1.6, "h": 1.6, "shape": "circle"},
+            {"ref": "RV12", "num": "1", "x": 20.0, "y": 0.0, "net": "+5V", "w": 1.8, "h": 1.8, "shape": "circle"},
+            {"ref": "J2", "num": "1", "x": 40.0, "y": 0.0, "net": "C", "w": 1.7, "h": 1.7, "shape": "circle"}]
+    cur = {"contacts": {"P57": [40.0, 10.0]}, "parts": {"RV12": [[30.0, 0.0]]}, "lugs": {"RV12": [[30.0, 5.0]]}}
+    ap = an.artefact_pads(pads, cur, to_board=lambda xy: (xy[0] + 0.1, xy[1]))
+    assert [(p["ref"], p["num"]) for p in ap] == [("R1", "1"), ("P", "57"), ("RV12", "orig0"), ("RV12", "lug0")]
+    assert ap[2]["x"] == 30.1 and ap[2]["w"] == ap[2]["h"] == an.ORIG_LAND_MM
+    # a stub beside today's (moved) RV12 pad is an artefact now; one beside the ORIGINAL hole is kept
+    stub_today = Track([[20.5, 1.2], [21.5, 1.2]], 0.3, 1)
+    stub_orig = Track([[30.5, 1.2], [31.5, 1.2]], 0.3, 2)
+    cu, art, _ = drop_artefacts(Copper([stub_today, stub_orig], []), ap)
+    assert [a["component"] for a in art] == [1] and [t.component for t in cu.tracks] == [2]
+    cu, art, _ = drop_artefacts(Copper([stub_today, stub_orig], []), pads)          # the old rule: the opposite
+    assert [a["component"] for a in art] == [2]

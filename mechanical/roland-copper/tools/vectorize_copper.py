@@ -1,7 +1,8 @@
 """Task 8 run: copper mask of the full drawing -> work/copper_geom.json (tracks + zones, board mm).
 
 Task 8b step after the vectorisation: track ends cut apart by silk are re-joined (rc.join), then the
-hand-checked joins of holes-curated.json "joins" are applied (Task 6b).  The
+hand-checked joins of holes-curated.json "joins" are applied (Task 6b); automatic joints named in
+"no_joins" are dropped (Task 9c fix round 1).  The
 vectoriser's own output is kept as work/copper_geom.prejoin.json; work/copper_geom.json is the joined
 copper, its meta gains "joins" (one dict per joint: a, b, gap, silk, angle, width, components =
 original ids, target, lateral, score, fill, weak; curated ones also "curated": true and "id"),
@@ -216,7 +217,9 @@ def main():
     V.save(c, PREJOIN, meta)
     jstats = {}
     t = time.time()
-    cj, joins = JN.join_silk_cuts(c, masks, warp, jstats, curated=load_curated().get("joins", []))
+    cur = load_curated()
+    cj, joins = JN.join_silk_cuts(c, masks, warp, jstats, curated=cur.get("joins", []),
+                                  no_joins=cur.get("no_joins", []))
     cmap = jstats.pop("component_map")
     gaps = np.array([j["gap"] for j in joins])
     report["join"] = {"runtime_s": round(time.time() - t, 2), **jstats,
@@ -231,7 +234,7 @@ def main():
                       "constants": {k: getattr(JN, k) for k in (
                           "GAP_MAX_MM", "ANGLE_MIN_DEG", "SILK_MIN", "DW_MAX_MM", "TAN_NEAR_MM", "TAN_FAR_MM",
                           "SIDE_MIN_LEN_MM", "EVIDENCE_FRAC", "WEAK_FILL", "SILK_RIM_PX", "HOLE_PX",
-                          "CURATED_TOL_MM")},
+                          "CURATED_TOL_MM", "NO_JOIN_TOL_MM")},
                       "stats": report["join"]}}
     V.save(cj, OUT, jmeta)
     (VEC / "summary.json").write_text(json.dumps(report, indent=1))

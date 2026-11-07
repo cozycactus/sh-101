@@ -345,3 +345,53 @@ def test_curated_joins_apply_one_after_the_other():
     with pytest.raises(ValueError, match="both ends are on component 1"):   # 1 and 2 are one by then
         curated_joins(cu, [{"id": "1-2", "a": [5, 0], "b": [8, 0]}, {"id": "1-2 again", "a": [0, 0], "b": [12, 0]}],
                       _Drawing0())
+
+
+# ---------------------------------------------------------------- Task 9c fix round 1 (R52): curated no_joins
+from rc.join import NO_JOIN_TOL_MM  # noqa: E402
+
+
+def two_cuts():
+    """One track cut twice by thin strokes: two automatic joins, midpoints near x 10 and x 20."""
+    tr, sk = canvas(30, 20), canvas(30, 20)
+    hbar(tr, 3, 27, 10, 0.7)
+    rect(sk, 9.7, 10.3, 8, 12)
+    rect(sk, 19.7, 20.3, 8, 12)
+    return masks(tr, sk)
+
+
+def test_no_join_drops_the_automatic_joint_at_its_point():
+    m = two_cuts()
+    cu = vectorize(m.copper, ident)
+    _, auto = join_silk_cuts(cu, m, ident)
+    assert len(auto) == 2
+    st = {}
+    out, joins = join_silk_cuts(cu, m, ident, stats=st, no_joins=[{"id": "x20", "at": [20.2, 10.1]}])
+    mids = [(np.asarray(j["a"]) + np.asarray(j["b"])) / 2 for j in joins]
+    assert len(joins) == 1 and abs(mids[0][0] - 10) < 0.5            # the joint at x 10 stays
+    assert len({t.component for t in out.tracks}) == 2                # the piece right of x 20 stays apart
+    assert st["no_joins"] == 1
+    assert st["dropped"] == [{"id": "x20", "a": auto[1]["a"], "b": auto[1]["b"], "components": auto[1]["components"]}]
+
+
+def test_no_join_that_matches_nothing_fails():
+    m = two_cuts()
+    cu = vectorize(m.copper, ident)
+    with pytest.raises(ValueError, match="no_joins 'nowhere'"):
+        join_silk_cuts(cu, m, ident, no_joins=[{"id": "nowhere", "at": [15.0, 10.0]}])
+    assert NO_JOIN_TOL_MM == 0.5
+
+
+def test_no_join_matching_two_joints_fails():
+    tr, sk = canvas(30, 20), canvas(30, 20)
+    hbar(tr, 3, 27, 10.0, 0.4)
+    hbar(tr, 3, 27, 10.7, 0.4)                 # a parallel neighbour 0.7 mm away, cut by the same stroke
+    rect(sk, 9.8, 10.2, 8, 12.5)
+    m = masks(tr, sk)
+    cu = vectorize(m.copper, ident)
+    _, auto = join_silk_cuts(cu, m, ident)
+    mids = [(np.asarray(j["a"]) + np.asarray(j["b"])) / 2 for j in auto]
+    assert len(auto) == 2 and np.hypot(*(mids[0] - mids[1])) < 2 * NO_JOIN_TOL_MM
+    at = ((mids[0] + mids[1]) / 2).tolist()
+    with pytest.raises(ValueError, match="2 automatic joints"):
+        join_silk_cuts(cu, m, ident, no_joins=[{"id": "both", "at": at}])

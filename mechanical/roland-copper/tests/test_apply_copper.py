@@ -1,12 +1,12 @@
 """Task 11: transferred copper written into the candidate PCB (tools/build_copper.py -> work/copper.json,
 tools/apply_copper.py -> candidate PCB), rulings R45 / R46.
 
-Unit tests use synthetic geometry and PCB text.  The real-data tests compare the candidate PCB before the
-LATEST apply_copper.py run with its frozen result, both matching today's work/copper.json: since Task 9c (pipeline
-rerun) that is before/task9c/sh-101_control_board.kicad_pcb (the candidate refreshed from the working project) and
-work/t12/base.kicad_pcb (the Task 12 base, a copy taken right after apply_copper.py: the candidate itself moves on
-in Task 12, Ruling R39).  Task 11's own pair (before/task11/, work/t11/) matches the Task 11 copper.json only.
-They are skipped without those files.
+Unit tests use synthetic geometry and PCB text.  The real-data tests compare the frozen pair of the LATEST
+apply_copper.py run, which always matches today's work/copper.json: work/t12/base.pre_apply.kicad_pcb (the
+candidate refreshed from the working project, copied right before the apply) and work/t12/base.kicad_pcb (the Task 12
+base, copied right after it; the candidate itself moves on in Task 12, Ruling R39).  Freezing a new base refreshes
+both files, so a pipeline rerun needs no test edit (Task 9c fix round 1).  Task 11's own pair (before/task11/,
+work/t11/) matches the Task 11 copper.json only.  The tests are skipped without those files.
 """
 import json
 import pathlib
@@ -27,12 +27,13 @@ from build_copper import (jumper_net, land_centre, resolve_end, simplify, source
 from rc.geom import ORIG_REGION  # noqa: E402
 from splice import block_uuid, iter_blocks, remove_blocks  # noqa: E402
 
-OLD_PCB = ROOT / "before" / "task9c" / "sh-101_control_board.kicad_pcb"      # Task 9c: the latest apply
-NEW_PCB = ROOT / "work" / "t12" / "base.kicad_pcb"
+T12 = ROOT / "work" / "t12"
+OLD_PCB = T12 / "base.pre_apply.kicad_pcb"         # the latest apply's input ...
+NEW_PCB = T12 / "base.kicad_pcb"                   # ... and its result (the frozen Task 12 base)
 COPPER = ROOT / "work" / "copper.json"
 CONFLICTS = ROOT / "work" / "conflicts.json"
 REAL = pytest.mark.skipif(not (OLD_PCB.exists() and NEW_PCB.exists() and COPPER.exists() and CONFLICTS.exists()),
-                          reason="needs before/task9c/, work/t12/base.kicad_pcb, work/copper.json, work/conflicts.json")
+                          reason="needs work/t12/base.pre_apply.kicad_pcb, base.kicad_pcb, work/copper.json, conflicts.json")
 COPPER_KINDS = ("segment", "arc", "via", "zone")
 UNION_KINDS = ("floating", "multi_net", "contact_unconnected")
 

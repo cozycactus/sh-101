@@ -109,6 +109,33 @@ def virtual_contacts(curated, pads):
     return out
 
 
+ORIG_LAND_MM = 1.6   # an original hole of a replaced part stands for a land of this diameter (as a virtual contact)
+
+
+def artefact_pads(pads, curated, to_board=None):
+    """Task 9c fix round 1 (R52): the pads the artefact rule (R29, "no pad within 1 mm") looks at: the net sources
+    (today's pads of the kept parts, R33), the virtual connector contacts, and the ORIGINAL holes (pins and lugs,
+    holes-curated "parts" / "lugs", drawing mm -> board mm by `to_board`, default the registration) of the replaced
+    parts as ORIG_LAND_MM lands.  A replaced part's today pad sits mm away from the copper it replaces (Task 5d moved
+    the sliders), so it must not keep a sliver of original copper alive."""
+    if to_board is None:
+        import numpy as np
+        from rc.geom import mm_to_px
+        from rc.register import REG_JSON, Warp
+        warp = Warp.load(REG_JSON)
+
+        def to_board(xy):
+            return tuple(float(v) for v in warp.apply(np.array([mm_to_px(*xy)], float))[0])
+    out = [p for p in pads if not not_source(p["ref"])] + virtual_contacts(curated, pads)
+    for kind, tag in (("parts", "orig"), ("lugs", "lug")):
+        for ref in sorted(TASK5):
+            for k, xy in enumerate(curated.get(kind, {}).get(ref, [])):
+                x, y = to_board(xy)
+                out.append({"ref": ref, "num": f"{tag}{k}", "x": round(x, 4), "y": round(y, 4), "net": "",
+                            "w": ORIG_LAND_MM, "h": ORIG_LAND_MM, "shape": "circle"})
+    return out
+
+
 def function_report(res, curated, pads):
     """Per slide pot (and RV9): the nets that reached each original pin and the pin(s) of today's part that
     carry that net (1/3 = end, 2 = wiper).  The original wiper position is not assumed: it is the modal
@@ -144,7 +171,7 @@ def main():
     cu, pads, outline = load()
     curated = json.loads((ROOT / "holes-curated.json").read_text())
     jumpers = json.loads((WORK / "jumpers.json").read_text())
-    cu2, art, zero = drop_artefacts(cu, pads)
+    cu2, art, zero = drop_artefacts(cu, artefact_pads(pads, curated))      # R52: not the replaced parts' today pads
 
     # before: Task 9 rule on the same data (every today pad is a source, no unions)
     b_assigned, b_conflicts = assign(cu2, pads)

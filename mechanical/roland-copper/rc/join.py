@@ -77,6 +77,11 @@ curated      hand-checked joins (holes-curated.json "joins": [{"id", "a": [x, y]
              narrower width; the record has "curated": True, the spec's "id", components = the
              ORIGINAL ids of the two end tracks (as the automatic joins), weak = False (hand-checked).
 
+no_joins     hand-checked vetoes (holes-curated.json "no_joins": [{"id", "at": [x, y]}], board mm; Task 9c fix
+             round 1, R52): the automatic joint whose midpoint lies within NO_JOIN_TOL_MM of "at" is dropped
+             after the matching (its ends are not re-matched); ValueError when no automatic joint or more than
+             one lies there.  The dropped joints are reported in stats["dropped"].
+
 Precondition: `copper` is rc.vectorize.vectorize(masks.copper, warp) output, i.e. component ids are
 the 8-connected labels of masks.copper (used to leave the joined components' own copper out of the
 band); join_silk_cuts checks it at the free ends (>= 90 % on their own label) and raises
@@ -108,6 +113,7 @@ SILK_RIM_PX = 1           # rc.segment cuts silk grown by 1 px out of the copper
 HOLE_PX = 2               # an end within this of a drill-hole pixel is a pad end
 KEY_NDIGITS = 4           # as rc.nets
 CURATED_TOL_MM = 0.3      # controller (fix round 1): a curated end lies within this of its point, alone
+NO_JOIN_TOL_MM = 0.5      # controller (Task 9c fix round 1): a no_joins point names the joint whose midpoint is this close
 EPS = 1e-9
 
 End = namedtuple("End", "id track side p t w comp length")
@@ -525,11 +531,33 @@ def curated_joins(copper, specs, drawing, orig=None):
     return Copper(tracks, zones), joins, component_map(pairs)
 
 
-def join_silk_cuts(copper, masks, warp, stats=None, curated=()):
+def _drop_no_joins(chosen, ends, no_joins):
+    """Remove from `chosen` the automatic joint named by each no_joins spec (module docstring) -> dropped."""
+    def mid(c):
+        b = ends[c["b"]].p if c["target"] == "end" else np.asarray(c["b_pt"], float)
+        return (ends[c["a"]].p + b) / 2
+    dropped = []
+    for sp in no_joins:
+        q = np.asarray(sp["at"], float)
+        hit = [c for c in chosen if math.hypot(*(mid(c) - q)) <= NO_JOIN_TOL_MM]
+        if len(hit) != 1:
+            raise ValueError(f"no_joins {sp.get('id')!r}: {len(hit)} automatic joints within {NO_JOIN_TOL_MM} mm of "
+                             f"{[float(v) for v in q]} (need exactly one)")
+        c = hit[0]
+        chosen.remove(c)
+        b = ends[c["b"]].p if c["target"] == "end" else np.asarray(c["b_pt"], float)
+        tgt = ends[c["b"]].comp if c["target"] == "end" else c["target_component"]
+        dropped.append({"id": sp.get("id"), "a": [float(v) for v in ends[c["a"]].p], "b": [float(v) for v in b],
+                        "components": [int(ends[c["a"]].comp), int(tgt)]})
+    return dropped
+
+
+def join_silk_cuts(copper, masks, warp, stats=None, curated=(), no_joins=()):
     """-> (Copper with the joints added and the components merged, joins).  joins: one dict per
     joint {"a", "b" (board mm), "gap", "silk", "angle", "width", "components": [i, j] (original ids),
     "target": "end" | "track" | "zone", "lateral", "score", "fill", "weak"}; the `curated` joins
-    (holes-curated.json "joins") follow the automatic ones.  `stats`, if a dict, gets counts."""
+    (holes-curated.json "joins") follow the automatic ones; `no_joins` (holes-curated.json "no_joins") veto
+    automatic joints.  `stats`, if a dict, gets counts."""
     stats = {} if stats is None else stats
     drawing = _Drawing(masks, warp)
     ends = free_ends(copper)
@@ -547,6 +575,8 @@ def join_silk_cuts(copper, masks, warp, stats=None, curated=()):
     es = end_side_candidates(copper, ends, drawing, stats)
     stats["candidates"] = {"end": len(ee), "side": len(es)}
     chosen = match(ee + list(es.values()))
+    stats["dropped"] = _drop_no_joins(chosen, ends, no_joins)
+    stats["no_joins"] = len(no_joins)
     joins, splits, new_tracks = [], defaultdict(list), []
     for c in chosen:
         e = ends[c["a"]]
