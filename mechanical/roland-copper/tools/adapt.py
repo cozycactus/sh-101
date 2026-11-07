@@ -2,7 +2,7 @@
 
 usage: adapt.py <base.kicad_pcb> <adaptations.json> <out.kicad_pcb>
 
-  <base>   the frozen Task 11 result (work/t12/base.kicad_pcb); if <base>.sha256 exists it must match;
+  <base>   the frozen Task 11 result (work/t12/base.kicad_pcb); <base>.sha256 must exist and match;
   <list>   [{"id", "where": [x, y], "reason", "remove": [uuid, ...], "add": [block text, ...]}, ...]
   <out>    written from scratch on every run: base + every adaptation, in list order (same input -> same bytes).
 
@@ -37,7 +37,8 @@ COPPER_KINDS = TRACK_KINDS + ("zone",)
 TAIL_KINDS = ("group", "generated", "embedded_fonts")
 FIELDS = ("id", "where", "reason", "remove", "add")
 REPO = HERE.parents[2]
-PROTECTED = (REPO / "sh101-control", REPO / "sh101-sw-1u")            # working projects: replaced in Task 13
+PROTECTED = (REPO / "sh101-control", REPO / "sh101-sw-1u",            # working projects: replaced in Task 13
+             HERE.parent / "before")                                      # backups ("before" copies) are read-only
 _TOP = re.compile(r"\n\t\(([a-z_]+)[ \n]")
 _UUID = re.compile(r'\n\t\t\(uuid "([^"]*)"\)')
 _NET = re.compile(r'\(net "((?:[^"\\]|\\.)*)"\)')
@@ -242,14 +243,16 @@ def main(argv):
     if out_p == base_p:
         raise SystemExit("refusing to overwrite the base")
     if any(out_p == p or p in out_p.parents for p in PROTECTED) or out_p.parent == REPO:
-        raise SystemExit(f"refusing to write {out_p}: working files are replaced only after verify.sh (Task 13)")
+        raise SystemExit(f"refusing to write {out_p}: working files are replaced only after verify.sh (Task 13), "
+                         "backups in before/ are never written")
     data = base_p.read_bytes()
     sha_p = base_p.with_name(base_p.name + ".sha256")
-    if sha_p.exists():
-        want = sha_p.read_text().split()[0]
-        got = hashlib.sha256(data).hexdigest()
-        if got != want:
-            raise SystemExit(f"base sha256 {got} != {sha_p.name} {want}")
+    if not sha_p.exists():
+        raise SystemExit(f"base not frozen: {sha_p.name} (its sha256) must sit next to it")
+    want = sha_p.read_text().split()[0]
+    got = hashlib.sha256(data).hexdigest()
+    if got != want:
+        raise SystemExit(f"base sha256 {got} != {sha_p.name} {want}")
     if "candidate" in out_p.parts:
         running = kicad_running()
         if running:

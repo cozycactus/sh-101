@@ -148,17 +148,27 @@ def test_duplicate_ids_and_missing_fields_refused():
         adapt.apply(BASE, [dict(E1, reason="")])
 
 
-def test_cli_rerun_same_file_and_refuses_working_files(tmp_path):
+def frozen_base(tmp_path, text=BASE):
     base = tmp_path / "base.kicad_pcb"
-    base.write_text(BASE)
+    base.write_text(text)
+    (tmp_path / "base.kicad_pcb.sha256").write_text(hashlib.sha256(text.encode()).hexdigest() + "  base.kicad_pcb\n")
+    return base
+
+
+def run_cli(*args):
+    return subprocess.run([sys.executable, str(ROOT / "tools" / "adapt.py"), *map(str, args)],
+                          capture_output=True, text=True)
+
+
+def test_cli_rerun_same_file_and_refuses_working_files(tmp_path):
+    base = frozen_base(tmp_path)
     lst = tmp_path / "adaptations.json"
     lst.write_text(json.dumps([E1, E2]))
     out = tmp_path / "out" / "cand.kicad_pcb"
     out.parent.mkdir()
     shas = []
     for _ in range(2):
-        r = subprocess.run([sys.executable, str(ROOT / "tools" / "adapt.py"), str(base), str(lst), str(out)],
-                           capture_output=True, text=True)
+        r = run_cli(base, lst, out)
         assert r.returncode == 0, r.stderr
         shas.append(hashlib.sha256(out.read_bytes()).hexdigest())
     assert shas[0] == shas[1]
@@ -171,14 +181,32 @@ def test_cli_rerun_same_file_and_refuses_working_files(tmp_path):
 
 
 def test_cli_checks_base_sha(tmp_path):
-    base = tmp_path / "base.kicad_pcb"
-    base.write_text(BASE)
+    base = frozen_base(tmp_path)
     (tmp_path / "base.kicad_pcb.sha256").write_text("0" * 64 + "  base.kicad_pcb\n")
     lst = tmp_path / "a.json"
     lst.write_text("[]")
-    r = subprocess.run([sys.executable, str(ROOT / "tools" / "adapt.py"), str(base), str(lst),
-                        str(tmp_path / "o.kicad_pcb")], capture_output=True, text=True)
+    r = run_cli(base, lst, tmp_path / "o.kicad_pcb")
     assert r.returncode != 0 and "sha256" in (r.stderr + r.stdout)
+
+
+def test_cli_refuses_base_without_sha(tmp_path):
+    """Fix round 1: the base must be frozen (base.kicad_pcb.sha256 next to it); no silent un-pinned base."""
+    base = tmp_path / "base.kicad_pcb"
+    base.write_text(BASE)
+    lst = tmp_path / "a.json"
+    lst.write_text("[]")
+    r = run_cli(base, lst, tmp_path / "o.kicad_pcb")
+    assert r.returncode != 0 and "sha256" in (r.stderr + r.stdout)
+    assert not (tmp_path / "o.kicad_pcb").exists()
+
+
+def test_cli_refuses_before_folder(tmp_path):
+    base = frozen_base(tmp_path)
+    lst = tmp_path / "a.json"
+    lst.write_text("[]")
+    r = run_cli(base, lst, ROOT / "before" / "t12a-test-never-written.kicad_pcb")
+    assert r.returncode != 0 and "refus" in (r.stderr + r.stdout).lower()
+    assert not (ROOT / "before" / "t12a-test-never-written.kicad_pcb").exists()
 
 
 # --- real data (frozen base of Task 12a) -------------------------------------------------------------------
