@@ -238,8 +238,9 @@ def test_parts_pdf(tmp_path):
         assert len(boxes) == 3 and info["sheets"] == 3
         for s in streams:
             assert len(rulers(s)) == 1
-        for needle in ("FLOOR", "BACK WALL", "FRONT PLANK", "SCALE 1:2", "528.72"):
+        for needle in ("FLOOR", "BACK WALL", "FRONT PLANK", "SCALE 1:2", "528.72", "529.72"):
             assert needle in raw
+        assert "527.72" not in raw          # M18: parts are ordered +1 mm, never 1 mm short
         assert all(ord(ch) < 128 for ch in raw)
 
 

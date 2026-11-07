@@ -82,7 +82,7 @@
     - `tilt_deg=20.0`, `ply_t=12.0`, `depth_3u=41.3`, `depth_1u=35.0`, `rail_depth=10.0`, `clearance=5.0`;
     - `panel_t=1.6`, `inner_w=528.72`;
     - `power_zone=(120.0, 80.0, 35.0)`, `cable_pass=15.0`;
-    - шины (Дополнение 2): `bar_t=8.0`, `bar_len=528.3`, `bar_w_outer=12.0`, `bar_w_mid=20.0`, `m4_depth=4.0` (глубина оси), `m3_axes` и `m4` по таблице Global Constraints;
+    - шины (Дополнение 2): `bar_t=8.0`, `bar_len=528.3`, `bar_w_outer=12.0`, `bar_w_mid=20.0`, `m4_axis_depth=4.0` (глубина оси), `m3_axes` и `m4` по таблице Global Constraints;
     - `jack` — из `parts.json`.
   - `build(p: Params) -> Case` со списками:
     - `cheek` — контур (x, y) в мм в плоскости боковины, y вверх от низа дна;

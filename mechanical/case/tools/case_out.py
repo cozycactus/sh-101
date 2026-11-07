@@ -558,7 +558,7 @@ def write_parts_pdf(c, path):
         d.text(X + (-5 if left else 5), Y - 1, "v%.1f u%.1f" % (v, u), 5.5, "r" if left else "l", "DIM")
     d.text(ox + W * S / 2, oy + 2, "FRONT EDGE (plank side)", 6.5, "c", "NOTE")
     d.text(ox + W * S / 2, oy + fh * S - 4, "BACK EDGE (back wall side)", 6.5, "c", "NOTE")
-    d.dim_h(ox, ox + W * S, oy - 6, "%.2f (nominal) / %.2f (order)" % (W, W - 1.0))
+    d.dim_h(ox, ox + W * S, oy - 6, "%.2f (nominal) / %.2f (order)" % (W, W + ORDER_ALLOW_W))
     d.dim_v(ox - 6, oy, oy + fh * S, "%.2f" % fh)
     d.dim_h(zx0, zx0 + pz["w"] * S, oy + fh * S + 6, "%g" % pz["w"])
     edge_face(d, 24.0, 22.0, fh, "EDGE FACE against a cheek (1:1), pilot holes dia %.1f at %.1f mm "
@@ -584,7 +584,7 @@ def write_parts_pdf(c, path):
     d.text(X + j["cb_d"] * S / 2 + 3, Y + 1, "counterbore dia %g x %g deep (inside)" % (j["cb_d"], j["cb_depth"]),
            6.5, "l", "NOTE")
     d.text(X + j["cb_d"] * S / 2 + 3, Y - 4, "hole dia %g through" % j["hole_d"], 6.5, "l", "NOTE")
-    d.dim_h(ox, ox + W * S, oy - 6, "%.2f (nominal) / %.2f (order)" % (W, W - 1.0))
+    d.dim_h(ox, ox + W * S, oy - 6, "%.2f (nominal) / %.2f (order)" % (W, W + ORDER_ALLOW_W))
     d.dim_v(ox - 6, oy, oy + bh * S, "%.2f" % bh)
     d.dim_h(ox, X, oy + bh * S + 6, "%.2f" % j["x"])
     d.dim_h(X, ox + W * S, oy + bh * S + 6, "%.2f" % (W - j["x"]))
@@ -600,12 +600,12 @@ def write_parts_pdf(c, path):
     header(d, "FRONT PLANK (1 pc), BEVELLED",
            ["Top edge bevel %.1f deg: the face toward the INSIDE is %.2f high, the front (outer) face "
             "%.2f high. Order the blank %.2f x %.2f and bevel the top edge." %
-            (c.params.tilt_deg, ph_back, ph_front, W - 1.0, ph_back)])
+            (c.params.tilt_deg, ph_back, ph_front, W + ORDER_ALLOW_W, ph_back)])
     ox, oy = 24.0, 120.0
     d.poly([(ox, oy), (ox + W * S, oy), (ox + W * S, oy + ph_back * S), (ox, oy + ph_back * S)], "OUTLINE", 0.5)
     d.line(ox, oy + ph_front * S, ox + W * S, oy + ph_front * S, "BEVEL", 0.3, dash=(2.0, 1.2))
     d.text(ox + 3, oy + ph_front * S - 4, "front (outer) arris %.2f" % ph_front, 6.5, "l", "NOTE")
-    d.dim_h(ox, ox + W * S, oy - 6, "%.2f (nominal) / %.2f (order)" % (W, W - 1.0))
+    d.dim_h(ox, ox + W * S, oy - 6, "%.2f (nominal) / %.2f (order)" % (W, W + ORDER_ALLOW_W))
     d.dim_v(ox - 6, oy, oy + ph_back * S, "%.2f" % ph_back)
     # section at 1:1: trapezoid, front face left
     sx, sy = 24.0, 40.0
