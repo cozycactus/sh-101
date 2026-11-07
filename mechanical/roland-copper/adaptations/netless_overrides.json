@@ -13,6 +13,8 @@
   {"union": 414, "net": "+5V", "window": "pilot",
    "reason": "one trace on the drawing, split only where a silk legend crosses it (\"S4\" legend): the +5V lane from VR12 continues through jumper 10 to the Y land by VR13"},
   {"union": 505, "net": "+5V", "window": "pilot",
-   "reason": "one trace on the drawing, split only where a silk legend crosses it (\"VR13\" / \"VR14\" legends): the +5V lane that feeds the slider ends, on to x 275"}
+   "reason": "one trace on the drawing, split only where a silk legend crosses it (\"VR13\" / \"VR14\" legends): the +5V lane that feeds the slider ends, on to x 275"},
+  {"union": 411, "net": "Net-(J2-Pin_4)", "window": "e1",
+   "reason": "one trace on the drawing: union 104 (J2-Pin_4 by the R49 gate at RV16's old pin-3 hole) runs down the left side of VR16 and on, unbroken on the drawing, into union 411 (327.1, 196.6 -> west along y 204); the transfer lost 3.2 mm of it (no base copper at 327.7, 195). The silk-gap rule had netted 411 Q41-C from its west end, which faces Q41's collector lane across Q41's outline. Crop: work/t12c/e1_r1/draw_q41.png"}
  ]
 }

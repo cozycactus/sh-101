@@ -143,7 +143,19 @@ def renet_text(text, net):
 
 
 def renet_zone_text(text, net):
-    return _ZNET.sub(lambda m: f'\n\t\t(net "{net}")', text, count=1)
+    """The zone with net `net`.  A net-less zone has no (net ...) line at all (KiCad leaves it out): it is put in
+    as the zone's first line, where KiCad writes it (Task 12c: re-netting a net-less zone used to change nothing in
+    the text - union 60's zone at 381, 177 kept no net); net "" takes the line out again."""
+    if _ZNET.search(text):
+        if not net:
+            return _ZNET.sub("", text, count=1)
+        return _ZNET.sub(lambda m: f'\n\t\t(net "{net}")', text, count=1)
+    if not net:
+        return text
+    head = "\n\t(zone"
+    if not text.startswith(head):
+        raise ValueError("not a zone block")
+    return head + f'\n\t\t(net "{net}")' + text[len(head):]
 
 
 # --- pure geometry -----------------------------------------------------------------------------------------------
@@ -215,11 +227,12 @@ class Editor:
 
     @contextlib.contextmanager
     def op(self, oid, reason, where):
-        if oid in self.ops and "replayed" in self.ops[oid] and not self._replaying:
+        if oid in self.ops and not self._replaying and \
+                ("replayed" in self.ops[oid] or self.ops[oid].get("win", self.window) != self.window):
             oid = f"{oid}#{self.window}"                # an earlier window used this id: this window's own entry
         if oid not in self.ops:
             self.ops[oid] = {"id": oid, "where": [round(where[0], 3), round(where[1], 3)], "reason": reason,
-                             "remove": [], "add": []}
+                             "remove": [], "add": [], "win": self.window}
         prev, self.cur = self.cur, oid
         try:
             yield self.ops[oid]
@@ -378,6 +391,20 @@ class Editor:
                     out.append(e["replayed"])
                 continue
             if not e["remove"] and not e["add"]:
+                continue
+            d = {"id": e["id"], "where": e["where"], "reason": e["reason"], "remove": list(e["remove"]),
+                 "add": [block_text(self.items[u]) for u in e["add"]]}
+            if e.get("also"):
+                d["also"] = list(e["also"])
+            out.append(d)
+        return out
+
+    def window_entries(self, window):
+        """The non-empty entries of the ops one window opened (Task 12c sequential build), in op order; copper a
+        later window derived from them (cut, narrowed) stays in them, as in one window ('also' names the later op)."""
+        out = []
+        for e in self.ops.values():
+            if e.get("win") != window or "replayed" in e or not (e["remove"] or e["add"]):
                 continue
             d = {"id": e["id"], "where": e["where"], "reason": e["reason"], "remove": list(e["remove"]),
                  "add": [block_text(self.items[u]) for u in e["add"]]}

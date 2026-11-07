@@ -1,10 +1,13 @@
 """Task 12b/12c (.venv): fit one window of the board by rules -> adaptations/<name>.json, merged into
 adaptations/adaptations.json (the list adapt.py applies to the frozen base).
 
-usage: pilot12b.py build [--name pilot] [--window x0 y0 x1 y1]
-           the window's rules -> adaptations/<name>.json (registered in adaptations/windows.json; the windows
-           registered before it are replayed first and stay frozen), merge -> adaptations/adaptations.json,
-           adapt.py -> work/t12b/cand/ (a scratch copy for DRC)
+usage: pilot12b.py build [--name pilot] [--window x0 y0 x1 y1] [--stop-at <window>]
+           registers the window in adaptations/windows.json, then (Task 12c) builds every registered window in
+           registry order in one editor from the base: a finished window's copper inside its box (1 mm in) is
+           frozen, its copper outside stays editable by the window that owns the place (seam rule; such an edit
+           stays in the earlier window's entry).  Each window's entries -> adaptations/<window>.json, merged ->
+           adaptations/adaptations.json, adapt.py + board_extras.py -> work/t12b/cand/ (a scratch copy for DRC).
+           --stop-at: only the windows up to that one (a quicker look; the merged list then holds only those)
        pilot12b.py merge        adaptations/windows.json -> adaptations/adaptations.json
        pilot12b.py install      adapt.py base + adaptations/adaptations.json -> the candidate PCB (waits for KiCad)
 
@@ -59,8 +62,11 @@ SLIDERS = {f"RV{i}" for i in range(10, 26)}
 REMOVED_5H = {"J7", "J8", "J20"}
 
 
-EPS = 1e-4               # a rule acts only on a real shortfall (gap < CLEAR - EPS): it never re-fires on its own
-                         # output, whose gaps are CLEAR + SAFE minus the polygon error of a buffered circle
+EPS = -0.006             # a rule acts on a shortfall (gap < CLEAR - EPS): it never re-fires on its own output, whose
+                         # model gaps are CLEAR + SAFE minus the polygon error of a buffered track (<= 0.002).
+                         # Task 12c: -0.006, not 1e-4 - pad and track shapes are inscribed polygons (a 1.7 mm pad
+                         # has 32 sides: 0.004 inside the circle), so a gap the model puts at 0.4030 is 0.3988 for
+                         # KiCad (J4.6 / union 606 in window e1)
 
 
 def live(ed, u):
@@ -136,6 +142,29 @@ class Ctx:
         for e in earlier:                               # earlier windows' entries, as they are (frozen)
             self.ed.replay(e)
 
+    def next_window(self, name, win):
+        """Task 12c sequential build: the same editor goes on to the next registered window.  The copper the
+        finished window made inside its box (1 mm in from its edges) is frozen, a fixed obstacle; copper it made
+        outside (a union it re-netted whole, a link that ran out of the box) stays editable by the window that owns
+        the place, and such an edit stays in the earlier window's entry (parked 12c item a, seam rule)."""
+        self.freeze_done()
+        set_window(win)
+        self.name = name
+        self.ed.window = name
+        self.log = collections.defaultdict(list)
+        self.links = []
+        self.pieces = None
+        self.pta = {}
+
+    def freeze_done(self):
+        inner = WBOX.buffer(-1.0)
+        for u, op in self.ed.creator.items():
+            if self.ed.ops[op].get("win") != self.name or u not in self.ed.items:
+                continue
+            it = self.ed.items[u]
+            if inner.contains(Polygon(it.outline) if it.kind == "zone" else it.shape()):
+                self.ed.frozen.add(u)
+
     def frame(self, ref):
         cy = self.fps[ref]["courtyard"][0]
         return Polygon(cy)
@@ -185,7 +214,7 @@ def conflicts(ed, uuids=None, pads_too=True, region=None):
             if not shared:
                 continue
             d = g.distance(og)
-            if d < fl.CLEAR - 1e-4:
+            if d < fl.CLEAR - EPS:
                 out.append((round(d, 4), u, key, sorted(shared)[0]))
     return out
 
@@ -536,6 +565,68 @@ def r51_rv15(cx):
                 ed.remove(u)
 
 
+R38_NECK = (497.479, 208.922)     # drc_triage.neck: union 82's 0.6 mm neck between R197.2's lane and the P85 land
+R38_UNION = 82
+
+
+def r38_neck(cx):
+    """R38 (the schematic wins): union 82 ties R197.2's lane to the original contact P85 (J6.3 today) through a
+    0.6 mm neck.  The neck segment is removed and the R197 side is cut back until it is CLEAR from the P85 side;
+    the P85 side takes Net-(J6-Pin_3) and the R197 side Net-(R197-Pad2).  Found by geometry (the union's segment
+    through the neck midpoint), so it survives a re-run of the transfer."""
+    ed = cx.ed
+    mid = Point(R38_NECK)
+    if not WBOX.contains(mid):
+        return
+    items = [u for u, it in ed.items.items() if cx.union.get(u) == R38_UNION and live(ed, u) and not it.net]
+    neck = [u for u in items if ed.items[u].kind == "segment"
+            and LineString([ed.items[u].a, ed.items[u].b]).distance(mid) < 0.05]
+    if not neck:
+        return
+    p85 = Point(498.06, 210.15)                         # the P85 land (the 1.4 mm segments past the neck)
+    with ed.op("R38-R197-P85", "pinout", R38_NECK):
+        for u in neck:
+            ed.remove(u)
+        rest = [u for u in items if u in ed.items]
+        parts = fl_parts(ed, rest)
+        far = [c for c in parts if unary_union([ed.items[u].shape() for u in c]).distance(p85) < 1.0]
+        if len(far) != 1:
+            raise SystemExit(f"R38: expected one P85-side part of union 82, found {len(far)}")
+        side_b = far[0]
+        gb = unary_union([ed.items[u].shape() for u in side_b])
+        for c in parts:
+            if c is side_b:
+                continue
+            for u in sorted(c):
+                it = ed.items[u]
+                if it.kind == "segment" and it.shape().distance(gb) < fl.CLEAR - EPS:
+                    ed.cut_at(u, gb.buffer(fl.CLEAR + it.w / 2 + fl.SAFE, 32))
+        for u in sorted(side_b):
+            ed.renet(u, "Net-(J6-Pin_3)")
+        for u in sorted(u for u in ed.items if not ed.items[u].net and _union_of(cx, u) == R38_UNION):
+            ed.renet(u, "Net-(R197-Pad2)")
+    cx.log["r38"].append({"neck": [u[:8] for u in neck], "p85_side": len(side_b)})
+
+
+def fl_parts(ed, uuids):
+    """Connected parts (touching copper on a shared layer) of the given items: [set(uuid)]."""
+    left, out = set(uuids), []
+    while left:
+        u0 = min(left)
+        part, todo = {u0}, [u0]
+        left.discard(u0)
+        while todo:
+            u = todo.pop()
+            g = ed.items[u].shape()
+            for v in sorted(left):
+                if set(ed.items[v].layers) & set(ed.items[u].layers) and ed.items[v].shape().distance(g) < 1e-6:
+                    left.discard(v)
+                    part.add(v)
+                    todo.append(v)
+        out.append(part)
+    return out
+
+
 def via_pass(cx):
     """jumper_via (R47): a via in the window that is closer than CLEAR to copper or a pad of another net (or none),
     or closer than HOLE_CLEAR to a hole, is removed, and the F.Cu jumper that ends on it is shortened until its end
@@ -650,6 +741,10 @@ def _narrow_near(ed, u, other, w_new):
 BOARD_POLY = box(39.4, 132.4, 562.4, 234.58)
 STANDOFFS = json.loads((ROOT.parents[1] / "panels" / "standoffs.json").read_text())
 POWER = {"+5V", "GNDPWR", "+14V", "-15V", "+15V", "GND", "-14V"}
+REUSE_MAX_D = 120.0      # Task 12c (parked b): a pair farther apart than max_d is joined by re-use of a net-less
+                         # original lane that continues both (R190-Pad2 / +14V lanes of 50-80 mm); the router is used
+                         # for it only when both sides hold pads (the schematic needs the link), logged as far_links
+FAR_MAX_D = 70.0
 REUSE_TOL = 3.0          # a re-used net-less piece must end within this of each component it joins (R58)
 
 
@@ -758,14 +853,15 @@ def detour_ok(res):
     return res["len_mm"] <= DETOUR_MAX_X * res["straight_mm"] + DETOUR_MAX_ADD
 
 
-def route_pair(cx, net, ga, gb, widths, margin=4.0, oid=None, reason="conflict", allow_f=True, dry=False):
+def route_pair(cx, net, ga, gb, widths, margin=4.0, oid=None, reason="conflict", allow_f=True, dry=False, far=False):
     """Route one link between two copper sets [(layer, geom)] of the same net, trying `attempts` in order, every
     width at each.  -> added uuids, or (with dry) the solution dict, or None."""
     from shapely.ops import nearest_points
     ua = unary_union([g for _, g in ga])
     ub = unary_union([g for _, g in gb])
     pa, pb = nearest_points(ua, ub)
-    for use_f, zones_hard, m in attempts(margin, allow_f):
+    looks = [(False, True, margin), (True, True, margin), (True, True, 2 * margin)] if far else attempts(margin, allow_f)
+    for use_f, zones_hard, m in looks:
         bb = box(min(pa.x, pb.x) - m, min(pa.y, pb.y) - m, max(pa.x, pb.x) + m, max(pa.y, pb.y) + m)
         for w in widths:
             r = make_router(cx, net, bb, zones_hard=zones_hard)
@@ -860,14 +956,33 @@ def netless_pieces(ed, region, min_len=2.5):
     return out
 
 
+def netless_parts(ed, uuids):
+    g = unary_union([ed.items[u].shape() for u in uuids if u in ed.items])
+    return list(getattr(g, "geoms", [g]))
+
+
 class PieceIndex:
     """The net-less pieces of the window (+3 mm), built once per connect pass and indexed (STRtree), so re-use
     looks only at pieces near a pair; a piece that a re-use netted drops out."""
 
-    def __init__(self, ed, region):
+    def __init__(self, ed, region, union_of=None):
         from shapely import STRtree
         self.ed = ed
         self.pieces = netless_pieces(ed, region)
+        if union_of is not None:
+            # Task 12c: the parts of one transfer union that a rule cut apart (a lane cut at a slider's pin band,
+            # R190-Pad2's union 42 at RV17 / RV18) are also offered whole: re-netted together, the cuts become gaps
+            # of the net that the next pass hops
+            by = collections.defaultdict(list)
+            for P in self.pieces:
+                uns = {union_of(u) for u in P["uuids"]} - {None}
+                if len(uns) == 1:
+                    by[next(iter(uns))].append(P)
+            for un, ps in sorted(by.items()):
+                if len(ps) > 1:
+                    self.pieces.append({"uuids": sorted(u for P in ps for u in P["uuids"]),
+                                        "len": sum(P["len"] for P in ps),
+                                        "geom": unary_union([P["geom"] for P in ps]), "union": un})
         self.tree = STRtree([p["geom"] for p in self.pieces]) if self.pieces else None
 
     def near(self, geom, dist):
@@ -930,7 +1045,7 @@ def try_reuse(cx, net, ia, ib, tol=None):
         return False
     best = None
     if getattr(cx, "pieces", None) is None:
-        cx.pieces = PieceIndex(ed, WBOX.buffer(3.0))
+        cx.pieces = PieceIndex(ed, WBOX.buffer(3.0), lambda u: _union_of(cx, u))
     near = cx.pieces.near(ia["g"], tol + 6.0)            # + 6: an anchor may be a replaced pad's old hole
     near_b = {id(P) for P in cx.pieces.near(ib["g"], tol + 6.0)}
     for P in [P for P in near if id(P) in near_b]:
@@ -980,6 +1095,7 @@ def try_reuse(cx, net, ia, ib, tol=None):
         if r is not None:
             commit_route(cx, net, r, f"{oid}-link{k}", "netless_multinet")
     cx.log["reuse"].append({"op": oid, "net": net, "unions": un, "length_mm": round(P["len"], 2),
+                            "parts": 1 if "union" not in P else len(netless_parts(ed, P["uuids"])),
                             "end_a": [round(e1[0], 2), round(e1[1], 2)], "faces_a": [round(a1[0], 2), round(a1[1], 2)],
                             "gap_a_mm": round(d1, 2), "end_b": [round(e2[0], 2), round(e2[1], 2)],
                             "faces_b": [round(a2[0], 2), round(a2[1], 2)], "gap_b_mm": round(d2, 2),
@@ -1004,6 +1120,10 @@ def _mst(nodes, info, max_d):
             deg[a] += 1
             deg[b] += 1
     return deg
+
+
+DEAD_LINK_MM = 3.0
+WEAK_WHY = ("12a triage", "silk gap", "R49 gate")
 
 
 def dead_ends(cx, net, info, region, max_d):
@@ -1032,12 +1152,20 @@ def dead_ends(cx, net, info, region, max_d):
         if not drop:
             break
         dead |= drop
+    # Task 12c: a dead end within DEAD_LINK_MM of live copper of its net is linked after all (a short B.Cu link
+    # costs less than an unconnected item: U17A-C at 328, 175 is 1.5 mm from its lane)
+    alive = [k for k in nodes if k not in dead]
+    for k in sorted(dead):
+        if alive and min(info[k]["g"].distance(info[j]["g"]) for j in alive) <= DEAD_LINK_MM:
+            dead.discard(k)
     why = {x["union"]: x["why"] for x in cx.log.get("netless", [])}
     for k in sorted(dead, key=lambda k: info[k]["g"].bounds):
         i = info[k]
         items = sorted(u for u in i["c"] if u in ed.items)
         unions = sorted({_union_of(cx, u) for u in items} - {None})
-        weak = bool(unions) and all(why.get(un, "").startswith("12a triage") for un in unions)
+        # Task 12c: every net this run gave a dead end is one-sided evidence for a piece that carries nothing
+        # (triage list, silk gap, R49 gate): it is taken back; only a drawing override keeps its net
+        weak = bool(unions) and all(why.get(un, "").startswith(WEAK_WHY) for un in unions)
         rec = {"net": net, "uuids": items, "unions": unions, "length_mm": round(sum(
             math.dist(ed.items[u].a, ed.items[u].b) for u in items if ed.items[u].kind == "segment"), 2),
             "bbox": [round(v, 2) for v in i["g"].bounds], "net_taken_back": weak}
@@ -1067,7 +1195,7 @@ def _union_of(cx, u):
     return None
 
 
-def connect_net(cx, net, region=None, max_d=30.0, min_float_len=2.5):
+def connect_net(cx, net, region=None, max_d=30.0, min_float_len=2.5, far=False):
     """Every component of `net` that has copper or a pad in the region is joined to the rest of the net.
     Floating pieces (no pad, no zone) of at most min_float_len inside the region are deleted, one entry each;
     longer floating pieces are original copper and stay (R58).  Candidate pairs are taken shortest first
@@ -1111,7 +1239,7 @@ def connect_net(cx, net, region=None, max_d=30.0, min_float_len=2.5):
             if not (info[a]["inside"] or info[b]["inside"]):
                 continue
             d = info[a]["g"].distance(info[b]["g"])
-            if d <= max_d:
+            if d <= REUSE_MAX_D:
                 pairs.append((round(d, 4), a, b))
     pairs.sort()
     parent = {k: k for k in range(n)}
@@ -1132,6 +1260,23 @@ def connect_net(cx, net, region=None, max_d=30.0, min_float_len=2.5):
             continue                                    # a gap outside the window: Task 12c
         if d > 0.3 and try_reuse(cx, net, info[a], info[b]):
             parent[find2(a)] = find2(b)
+            continue
+        if d > max_d:
+            # Task 12c: a far pair is routed only when both sides hold pads (the schematic needs the link: +14V
+            # U17 -> U18, +5V RV16.1 -> the RV19 zone); looks at the gap's box + 4 mm (B.Cu, then F.Cu) and + 8 mm
+            # (F.Cu); never a rip-up
+            if not (info[a]["pads"] and info[b]["pads"]):
+                continue
+            if not (region.buffer(1.0).contains(pa) and region.buffer(1.0).contains(pb)) or d > FAR_MAX_D:
+                continue                                # both ends in this window (a seam pair waits for the
+                                                        # last, board-wide window) and at most FAR_MAX_D
+            if not far:                                 # routed after the whole pass (connect_pass), so a long
+                cx.__dict__.setdefault("far_nets", set()).add(net)    # link takes no room from the near ones
+                continue
+            n_links = len(cx.log["links"])
+            if route_pair(cx, net, info[a]["gs"], info[b]["gs"], [0.5, 0.4], reason="conflict", far=True):
+                parent[find2(a)] = find2(b)
+                cx.log["far_links"].append(cx.log["links"][n_links])
             continue
         reason = link_reason(cx, info[a]["pads"] + info[b]["pads"])
         got = route_pair(cx, net, info[a]["gs"], info[b]["gs"], widths, reason=reason)
@@ -1154,15 +1299,21 @@ def connect_pass(cx, nets=None):
                 nets.add(p.net)
     zone_nets = {it.net for it in ed.items.values() if it.kind == "zone" and it.net}
     pin_nets = slider_pin_nets(cx)
-    cx.pieces = PieceIndex(ed, WBOX.buffer(3.0))      # net-less pieces, once per pass (R60: indexed)
+    cx.pieces = PieceIndex(ed, WBOX.buffer(3.0), lambda u: _union_of(cx, u))   # once per pass (R60: indexed)
     open_ = []
     for net in link_order(nets, pin_nets, zone_nets):
         if net.startswith("/SWB_"):
             continue                                    # removed in Task 5h with J7 / J8 / J20
+        n_reuse = len(cx.log["reuse"])
         open_ += connect_net(cx, net)
+        if any(r.get("parts", 1) > 1 for r in cx.log["reuse"][n_reuse:]):
+            open_ += connect_net(cx, net)               # the cut parts of a re-used union are linked now
     for net, pa, pb in open_:
         if ripup_wanted(cx, net, pa, pb, zone_nets):
             rip_up(cx, net, pa, pb, exclude=zone_nets)
+    for net in sorted(set(getattr(cx, "far_nets", ())) & set(nets)):
+        connect_net(cx, net, far=True)                  # Task 12c: the far pad-to-pad pairs, last
+    cx.far_nets = set()
 
 
 def slider_pin_nets(cx):
@@ -1387,10 +1538,13 @@ def earlier_windows(name):
     return out
 
 
-def merge():
+STOP_AT = None
+
+
+def merge(reg=None):
     """adaptations/adaptations.json = the registered windows' lists, in registry order."""
     ad = []
-    for r in registry():
+    for r in (registry() if reg is None else reg):
         ad += json.loads((ADIR / r["file"]).read_text())
     ids = [e["id"] for e in ad]
     if len(ids) != len(set(ids)):
@@ -1424,6 +1578,10 @@ def apply_to(target, ad=None):
     if r.returncode != 0:
         raise SystemExit(r.stderr)
     print(r.stdout.strip())
+    import board_extras                         # Task 12c: standoff holes SO1-SO8, J7-row silk "49" / "56" out
+    text, rep = board_extras.apply(target.read_text())
+    target.write_text(text)
+    print("board extras", json.dumps(rep))
     ad = ad if ad is not None else json.loads(OUT.read_text())
     reasons = collections.Counter(e["reason"] for e in ad)
     print(json.dumps({"adaptations": len(ad), "by_reason": dict(reasons)}, indent=1))
@@ -1431,6 +1589,7 @@ def apply_to(target, ad=None):
 
 
 def run_rules(cx):
+    r38_neck(cx)
     decide_netless(cx, load_overrides(cx))
     r51_rv15(cx)
     pta_rules(cx)
@@ -1438,20 +1597,48 @@ def run_rules(cx):
     cut_at_nonsource_pads(cx)
     narrow_pass(cx)
     connect_pass(cx)
+    relink_zone_nets(cx)
     narrow_pass(cx)
     prune_pass(cx)
     return cx
 
 
+def relink_zone_nets(cx):
+    """Task 12c: a zone's fill is split when a later link of another net is laid across it (fills soft), so a zone
+    net linked early in the pass can fall apart again.  The nets that own a zone in the window are linked once more
+    after the pass (only their new gaps get links; a net still whole adds nothing)."""
+    nets = {it.net for it in cx.ed.items.values() if it.kind == "zone" and it.net and in_scope(it, 0.0)}
+    if nets:
+        connect_pass(cx, nets=nets)
+
+
 def build(name="pilot", win=PILOT):
-    register(name, win)
-    cx = Ctx(name, win, earlier_windows(name))
+    """Task 12c: every registered window is built in registry order in one editor (Ctx.next_window), from the
+    base, so a seam between windows is fitted as one board would be; each window's entries go to its own file."""
+    reg = register(name, win)
+    if STOP_AT:                                         # a quicker look: the windows up to STOP_AT only
+        reg = reg[:[r["name"] for r in reg].index(STOP_AT) + 1]
+    cx = None
+    for r in reg:
+        if cx is None:
+            cx = Ctx(r["name"], r["window"])
+        else:
+            cx.next_window(r["name"], r["window"])
+        report_window(cx)
+    write_all(cx, reg)
+    return cx
+
+
+def report_window(cx):
+    name = cx.name
+    print("=== window", name, WIN, flush=True)
     run_rules(cx)
     left = conflicts(cx.ed)
     print("links", len(cx.log["links"]), "failed", len(cx.log["link_failed"]), "rip-up", cx.log["ripup"])
     for f in cx.log["link_failed"]:
         print("  failed", f)
     print("wide look (+3 margin) links", cx.log["wide_look"], "rejected detours", cx.log["detour_rejected"])
+    print("far links", cx.log["far_links"])
     print("re-used net-less pieces", len(cx.log["reuse"]))
     for r in cx.log["reuse"]:
         print("  reuse", r)
@@ -1459,8 +1646,17 @@ def build(name="pilot", win=PILOT):
     print("own check: conflicts left", len(left), collections.Counter(round(c[0], 1) for c in left).most_common(8))
     (WORK / "t12b").mkdir(parents=True, exist_ok=True)
     (WORK / "t12b" / f"log_{name}.json").write_text(json.dumps(cx.log, indent=1, default=str))
-    write(cx)
     return cx
+
+
+def write_all(cx, reg, target=SCRATCH_PCB):
+    """Every registered window's own entries -> adaptations/<window>.json, the merged list, adapt.py -> target."""
+    ADIR.mkdir(parents=True, exist_ok=True)
+    for r in reg:
+        (ADIR / r["file"]).write_text(json.dumps(cx.ed.window_entries(r["name"]), indent=1) + "\n")
+    ad = merge(reg)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    return apply_to(target, ad)
 
 
 def main(argv):
@@ -1470,6 +1666,9 @@ def main(argv):
         name, win = "pilot", PILOT
         if "--name" in argv:
             name = argv[argv.index("--name") + 1]
+        global STOP_AT
+        if "--stop-at" in argv:
+            STOP_AT = argv[argv.index("--stop-at") + 1]
         if "--window" in argv:
             k = argv.index("--window")
             win = tuple(float(v) for v in argv[k + 1:k + 5])

@@ -308,3 +308,15 @@ def test_no_edit_is_filed_under_a_replayed_entry():
     with ed2.op("W1-A", "conflict", (0, 0)):                     # an earlier window's id: this window's own entry
         ed2.add_seg((0, 0), (1, 1), 0.3, "B.Cu", "A")
     assert [e["id"] for e in ed2.adaptations(own_only=True)] == ["W1-A#t2"]   # not dropped, not merged
+
+
+def test_renet_a_netless_zone_puts_the_net_line_in():
+    """Task 12c: a net-less zone has no (net ...) line; re-netting it must add one where KiCad writes it (union 60's
+    zone kept no net in the text before), and parse_copper reads the net back; net "" takes it out again."""
+    z = ('\n\t(zone\n\t\t(layer "B.Cu")\n\t\t(uuid "z-9")\n\t\t(hatch edge 0.5)\n\t\t(polygon\n\t\t\t(pts\n'
+         '\t\t\t\t(xy 0 0) (xy 1 0) (xy 1 1)\n\t\t\t)\n\t\t)\n\t)')
+    t = fitlib.renet_zone_text(z, "GNDPWR")
+    assert t.startswith('\n\t(zone\n\t\t(net "GNDPWR")\n\t\t(layer "B.Cu")')
+    (it,) = fitlib.parse_copper("(kicad_pcb" + t + "\n)").values()
+    assert it.net == "GNDPWR"
+    assert fitlib.renet_zone_text(t, "") == z

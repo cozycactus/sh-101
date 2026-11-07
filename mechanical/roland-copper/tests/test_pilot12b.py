@@ -501,3 +501,108 @@ def test_slider_pin_nets_cover_ptl30_sliders():
         assert P.link_order({"Z", "N1", "A"}, P.slider_pin_nets(cx), set()) == ["N1", "A", "Z"]
     finally:
         P.set_window(P.PILOT)
+
+
+def test_sequential_windows_seam_edit_stays_in_the_earlier_entry_and_applies():
+    """Task 12c seam rule (parked a): window A re-nets a lane that runs on past its box; window B cuts that part at
+    a replaced part's pad.  The part inside A's box stays frozen; the outside part is cut by B, and the base block
+    moves from A's re-net to B's cut, so the merged list applies with each base block changed once."""
+    import adapt
+
+    class C(P.Ctx):
+        def __init__(self, cx):
+            self.__dict__.update(cx.__dict__)
+    text = board(seg("inA", 250, 190, 290, 190, ""), seg("out", 290, 190, 320, 190, ""),
+                 seg("nA", 250, 180, 251, 180, "A"), seg("nB", 250, 175, 251, 175, "B"))   # nets in use
+    p = pad("RV16", "1", "B", 310, 190)                         # a replaced part's pad on the lane, net B
+    cx = C(cx_for(text, [p]))
+    cx.name = cx.ed.window = "A"
+    try:
+        P.set_window((200.0, 150.0, 300.0, 222.0))
+        with cx.ed.op("NET-uX", "netless_multinet", (270, 190)):
+            for u in ("inA", "out"):
+                cx.ed.renet(u, "A")
+        cx.next_window("B", (300.0, 150.0, 400.0, 222.0))
+        assert "inA" in cx.ed.frozen and "out" not in cx.ed.frozen
+        P.cut_at_nonsource_pads(cx)
+    finally:
+        P.set_window(P.PILOT)
+    a, b = cx.ed.window_entries("A"), cx.ed.window_entries("B")
+    assert [e["id"] for e in a] == ["NET-uX"] and a[0]["remove"] == ["inA"]
+    assert len(b) == 1 and b[0]["id"].startswith("CUT-RV16.1") and b[0]["remove"] == ["out"]
+    assert all('(net "A")' in blk for blk in b[0]["add"]) and len(b[0]["add"]) == 2
+    out = adapt.apply(text, a + b)                             # each base block changed by one entry
+    assert out.count('(net "A")') == 4
+
+
+def test_op_ids_of_a_later_window_get_its_suffix():
+    ed = fl.Editor(board(seg("s", 0, 0, 1, 0, "A")), [], seed="t")
+    ed.window = "A"
+    with ed.op("RIPUP", "conflict", (0, 0)):
+        ed.add_seg((0, 1), (1, 1), 0.6, "B.Cu", "A")
+    ed.window = "B"
+    with ed.op("RIPUP", "conflict", (0, 0)) as o:
+        ed.add_seg((0, 2), (1, 2), 0.6, "B.Cu", "A")
+    assert o["id"] == "RIPUP#B"
+    assert [e["id"] for e in ed.window_entries("A")] == ["RIPUP"]
+    assert [e["id"] for e in ed.window_entries("B")] == ["RIPUP#B"]
+
+
+# ------------------------------------------------------------------------------------- Task 12c rules for the windows
+def test_far_pair_with_pads_on_both_sides_is_routed_and_logged():
+    """Parked b: two pad components 38 mm apart (> max_d 30) that no original lane joins get a router link, logged
+    as a far link; before, the pair was never tried and stayed unconnected."""
+    p1, p2 = pad("R1", "1", "A", 210, 190), pad("R2", "1", "A", 250, 190)
+    cx = cx_for(board(), [p1, p2])
+    assert P.connect_net(cx, "A") == [] and _ncomp(cx, "A") == 2     # not in the pass itself: after it
+    P.connect_pass(cx, nets={"A"})
+    assert _ncomp(cx, "A") == 1 and len(cx.log["far_links"]) == 1
+
+
+def test_union_parts_cut_apart_are_reused_whole():
+    """A net-less lane that a rule cut in two (one transfer union, a gap at a slider band) continues pad to pad only
+    as a whole: it is re-netted whole, its ends are joined to the pads and its own gap is linked."""
+    p1, p2 = pad("R1", "1", "A", 220, 190), pad("R2", "1", "A", 250, 190)
+    cx = cx_for(board(seg("p1", 221.6, 190, 234, 190, ""), seg("p2", 237, 190, 248.4, 190, "")), [p1, p2])
+    cx.union = {"p1": 7, "p2": 7}
+    P.connect_pass(cx, nets={"A"})
+    assert cx.ed.items["p1"].net == "A" and cx.ed.items["p2"].net == "A"
+    assert any(r["parts"] == 2 for r in cx.log["reuse"])
+    assert _ncomp(cx, "A") == 1
+
+
+def test_dead_end_within_3_mm_of_its_net_is_linked():
+    """A pad-less piece 1.4 mm from its lane is linked (cheaper than an unconnected item, U17A-C at 328, 175)."""
+    p1, p2 = pad("R1", "1", "A", 220, 190), pad("R1", "2", "A", 230, 190)
+    text = board(seg("main", 220, 190, 230, 190, "A"), seg("near", 222, 192, 228, 192, "A"))
+    cx = cx_for(text, [p1, p2])
+    P.connect_net(cx, "A")
+    assert not cx.log["dead_end"] and _ncomp(cx, "A") == 1
+
+
+def test_near_miss_at_a_pad_is_cut():
+    """A track whose model gap to a non-source pad is 0.402 mm (KiCad measures less: the pad polygon is inscribed)
+    is fixed; one at 0.41 (a rule's own output) is not touched."""
+    p = pad("J4", "6", "B", 250, 190)                         # r 0.85
+    y_near, y_ok = 190 + 0.85 + 0.402 + 0.35, 190 - (0.85 + 0.412 + 0.35)
+    cx = cx_for(board(seg("s1", 240, y_near, 260, y_near, "A", w=0.7), seg("s2", 240, y_ok, 260, y_ok, "A", w=0.7)), [p])
+    P.cut_at_nonsource_pads(cx)
+    assert "s1" not in cx.ed.items and "s2" in cx.ed.items
+    assert all(it.shape().distance(p.shapes["B.Cu"]) >= fl.CLEAR for it in cx.ed.items.values())
+
+
+@pytest.mark.skipif(not REAL, reason="frozen base not present")
+def test_r38_neck_cut_and_both_sides_netted():
+    """R38: union 82's neck is removed; the P85 side becomes J6-Pin_3, the R197 side R197-Pad2, CLEAR apart."""
+    from shapely.ops import unary_union
+    try:
+        cx = P.Ctx("t38", (480.0, 132.0, 563.0, 235.0))
+        P.r38_neck(cx)
+    finally:
+        P.set_window(P.PILOT)
+    mine = [it for it in cx.ed.items.values() if P._union_of(cx, it.uuid) == 82]
+    a = [it for it in mine if it.net == "Net-(J6-Pin_3)"]
+    b = [it for it in mine if it.net == "Net-(R197-Pad2)"]
+    assert a and b and len(a) + len(b) == len(mine)
+    assert unary_union([i.shape() for i in a]).distance(unary_union([i.shape() for i in b])) >= fl.CLEAR
+    assert cx.log["r38"][0]["neck"] == ["fc9178b3"]
