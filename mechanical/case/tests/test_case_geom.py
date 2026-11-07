@@ -1,0 +1,201 @@
+import json
+import math
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "tools"))
+import case_geom as cg  # noqa: E402
+
+PARTS = json.loads((HERE.parent / "parts.json").read_text())
+TH = math.radians(20.0)
+
+
+def P(**kw):
+    return cg.Params(**kw)
+
+
+def bar(c, name):
+    return next(b for b in c.bars if b["name"] == name)
+
+
+def test_rail_axes():
+    c = cg.build(P())
+    axes = [a for b in c.bars for a in b["m3_axes"]]
+    for got, want in zip(axes, [5.4, 39.05, 49.875, 172.375]):
+        assert got == pytest.approx(want, abs=0.001)
+    pts = [pt for b in c.bars for pt in b["m3_cheek"]]
+    for a, b in zip(pts, pts[1:]):
+        ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+        assert ang == pytest.approx(20.0, abs=0.01)
+
+
+@pytest.mark.parametrize("t", [11.5, 12.0, 12.3])
+def test_inner_width(t):
+    c = cg.build(P(ply_t=t))
+    assert c.inner_w == pytest.approx(528.72, abs=1e-6)
+    assert c.outer_w == pytest.approx(528.72 + 2 * t, abs=1e-6)
+    assert cg.check(c) == []
+    assert all(p["w"] == pytest.approx(528.72) for p in c.parts)
+
+
+def test_tilt():
+    c = cg.build(P())
+    assert cg.top_edge_angle(c) == pytest.approx(20.0, abs=0.2)
+
+
+def test_clearance_envelope():
+    c = cg.build(P())
+    assert c.floor_top == pytest.approx(12.0)
+    for name, poly in c.env.items():
+        assert min(y for _, y in poly) >= c.floor_top + 5.0 - 1e-6, name
+        assert max(x for x, _ in poly) <= c.back_inner - 5.0 + 1e-6, name
+        assert min(x for x, _ in poly) >= c.plank_inner + 5.0 - 1e-6, name
+    assert c.env["3U"] and c.env["1U"]
+    # depth rectangles: panel_t extra margin, from the panel underside
+    assert c.env_d["3U"] == pytest.approx(41.3 + 1.6)
+    assert c.env_d["1U"] == pytest.approx(35.0 + 1.6)
+
+
+def test_bars():
+    c = cg.build(P())
+    assert [b["name"] for b in c.bars] == ["1U-bottom", "mid", "3U-top"]
+    b1, bm, b3 = c.bars
+    assert (b1["s0"], b1["s1"]) == pytest.approx((0, 12))
+    assert (bm["s0"], bm["s1"]) == pytest.approx((34.45, 54.45))
+    assert (b3["s0"], b3["s1"]) == pytest.approx((165.8, 177.8))
+    assert [b["m4_s"] for b in c.bars] == pytest.approx([6.0, 44.45, 171.8])
+    for b in c.bars:
+        assert b["d0"] == 0 and b["d1"] == 8.0 and b["m4_d"] == 4.0 and b["len"] == 528.3
+    assert bm["m3_axes"] == pytest.approx([39.05, 49.875])
+    m4 = [h for h in c.cheek_holes if h[3] == "rail_m4"]
+    assert len(m4) == 3 and all(h[2] == 4.5 for h in m4)
+    assert cg.check(c) == []
+    # outer bar 15x8: M3 axes stay, edges and M4 change
+    c15 = cg.build(P(bar_w_outer=15.0))
+    assert (c15.bars[0]["s0"], c15.bars[0]["s1"]) == pytest.approx((0, 15))
+    assert c15.bars[0]["m4_s"] == pytest.approx(7.5)
+    assert (c15.bars[2]["s0"], c15.bars[2]["s1"]) == pytest.approx((162.8, 177.8))
+    assert c15.bars[2]["m4_s"] == pytest.approx(170.3)
+    assert [b["m3_axes"] for b in c15.bars] == [b["m3_axes"] for b in c.bars]
+    assert cg.check(c15) == []
+
+
+def test_bars_errors():
+    with pytest.raises(cg.CaseError, match="bar"):
+        cg.build(P(bar_w_outer=40.0))        # crosses the middle bar
+    with pytest.raises(cg.CaseError, match="bar"):
+        cg.build(P(bar_w_outer=200.0))       # leaves its row
+    with pytest.raises(cg.CaseError, match="bar"):
+        cg.build(P(bar_w_mid=80.0))          # hits both outer bars
+
+
+def test_m4_edge_distance():
+    c = cg.build(P())
+    import shapely.geometry as sg
+    poly = sg.Polygon(c.cheek)
+    for x, y, d, k in c.cheek_holes:
+        if k == "rail_m4":
+            assert poly.exterior.distance(sg.Point(x, y)) >= 5.0 - 1e-6
+    # shrink the allowed distance -> error
+    with pytest.raises(cg.CaseError, match="M4"):
+        cg.build(P(m4_edge_min=6.0))
+
+
+def test_cheek_top_edge():
+    c = cg.build(P())
+    # top edge lies in the panel face plane: panel_t above the bar-top plane.
+    # Bar top plane point s=0,d=0 -> (0, y0); face plane point s=0,d=-1.6.
+    xf, yf = -1.6 * math.sin(TH), c.y0 + 1.6 * math.cos(TH)
+    top = c.top_edge
+    (xa, ya), (xb, yb) = top
+    # distance of the face-plane point from the top edge line
+    dist = abs((xb - xa) * (ya - yf) - (xa - xf) * (yb - ya)) / math.hypot(xb - xa, yb - ya)
+    assert dist == pytest.approx(0.0, abs=1e-6)
+    # plank rear face does not pass s=0 on the bar's face side
+    assert c.plank_inner <= 0.0 + 1e-9
+    assert c.plank_inner <= min(x for x, _ in c.env["1U"]) - 5.0 + 1e-6
+
+
+def test_power_zone():
+    import shapely.geometry as sg
+    c = cg.build(P())
+    z = c.power_zone
+    assert (z["w"], z["depth"], z["h"]) == (120.0, 80.0, 35.0)
+    assert len(z["holes"]) == 4
+    box = sg.box(z["x0"], c.floor_top, z["x1"], c.floor_top + 35.0)
+    for k in ("3U", "1U"):
+        env = sg.Polygon(c.env[k])
+        assert box.intersection(env).area == pytest.approx(0.0, abs=1e-9)
+        assert box.distance(env) >= 15.0 - 1e-6
+    assert z["x1"] <= c.back_inner + 1e-9
+
+
+def test_power_zone_not_fitting():
+    with pytest.raises(cg.CaseError, match="power zone"):
+        cg.build(P(power_zone=(120.0, 80.0, 90.0)))
+
+
+def test_depth_1u_45():
+    c35 = cg.build(P())
+    c45 = cg.build(P(depth_1u=45.0))
+    assert c45.front_h > c35.front_h
+    assert cg.check(c45) == []
+
+
+def test_jack_counterbore():
+    c = cg.build(P())
+    j = c.dc_jack
+    mx = PARTS["dc_jack"]["max_panel_t"]
+    assert 2.0 <= j["remaining"] <= mx
+    assert j["remaining"] == pytest.approx(3.0)
+    assert j["cb_depth"] == pytest.approx(12.0 - 3.0)
+    assert j["hole_d"] == pytest.approx(12.7 + 0.3)
+    back = next(p for p in c.parts if p["name"] == "back")
+    assert 15 <= j["x"] <= back["w"] - 15 and 15 <= j["y"] <= back["h"] - 15
+    with pytest.raises(cg.CaseError, match="jack"):
+        cg.build(P(jack_remaining=1.5))
+    with pytest.raises(cg.CaseError, match="jack"):
+        cg.build(P(jack_remaining=4.5))
+
+
+def test_fits_one_sheet():
+    c = cg.build(P())
+    pl = PARTS["plywood"]
+    items = cg.sheet_parts(c)
+    assert sorted(i["name"] for i in items) == ["back", "cheek_L", "cheek_R", "floor", "plank"]
+    out = cg.pack_sheet(items, pl["sheet_w"], pl["sheet_h"], pl["kerf"])
+    assert len(out) == 5
+    boxes = []
+    by = {i["name"]: i for i in items}
+    for name, x, y, rot in out:
+        w, h = (by[name]["h"], by[name]["w"]) if rot else (by[name]["w"], by[name]["h"])
+        assert x >= 0 and y >= 0 and x + w <= pl["sheet_w"] and y + h <= pl["sheet_h"]
+        boxes.append((x, y, x + w + pl["kerf"], y + h + pl["kerf"]))
+    for i, a in enumerate(boxes):
+        for b in boxes[i + 1:]:
+            assert a[2] <= b[0] + 1e-9 or b[2] <= a[0] + 1e-9 or a[3] <= b[1] + 1e-9 or b[3] <= a[1] + 1e-9
+    with pytest.raises(cg.CaseError, match="sheet"):
+        cg.pack_sheet(items, 300, 300, 3.0)
+
+
+def test_check_detects_problems():
+    c = cg.build(P())
+    bad = replace(c, cheek=[(x, y * 0.5) if i == 4 else (x, y) for i, (x, y) in enumerate(c.cheek)])
+    assert cg.check(bad) != []
+
+
+def test_m3_cols():
+    d = json.loads((HERE.parents[2] / "panels/sh101-panel-3u/panel.json").read_text())
+    n = len({round(h["x"], 3) for h in d["rail_holes"]})
+    c = cg.build(P())
+    for b in c.bars:
+        cols = b["m3_cols_x"]
+        assert cols[0] == pytest.approx(7.62)
+        assert cols[-1] < b["len"] - 2.5
+        assert len(cols) == n
+        assert cols == sorted(cols)
+    assert c.bars[0]["m3_cols_x"] == c.bars[2]["m3_cols_x"]
