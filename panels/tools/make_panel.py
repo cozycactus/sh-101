@@ -11,8 +11,9 @@ write(pcb_out, outline, holes, openings, graphics=None, project=True)
 Board: 2.0 mm, stackup F.Mask black / F.SilkS white / 1 oz F.Cu (unused) / aluminium core; paper A2 (the control
 board's), coordinates = the control board's.
 
-main(): builds panels/sh101-panel-3u/ from the working control board, panels/parts.json, panels/bom_plan.json and
-panels/standoffs.json, writes panel.json (outline, holes, openings, rail-hole log) and prints a summary.
+main(): builds panels/sh101-panel-3u/ from the working control board, panels/parts.json, panels/bom_plan.json,
+panels/standoffs.json and (Task 5) the SH-101-style silkscreen of panels/tools/graphics.py from panels/labels.json,
+writes panel.json (outline, holes, openings, rail-hole log, graphics summary) and prints a summary.
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ import uuid
 from pathlib import Path
 
 import controls as ctl_mod
+import graphics as gfx
 import panel_geom as pg
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -358,11 +360,21 @@ def build(board_pcb=PCB, standoffs=STANDOFFS, parts=None, plan=None):
     return ol, holes, ops, log
 
 
+def build_graphics(ol, holes, ops, board_pcb=PCB, parts=None, plan=None):
+    """Layout of the panel graphics (graphics.layout) for the panel geometry of build()."""
+    parts = ctl_mod.load_parts() if parts is None else parts
+    plan = (ctl_mod.load_plan() if ctl_mod.PLAN.exists() else None) if plan is None else plan
+    cs = ctl_mod.read_controls(board_pcb, parts, plan)
+    return gfx.layout(cs, gfx.load_labels(), ops, gfx.load_fab(), board_pcb=board_pcb, outline=ol, holes=holes)
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     out = Path(argv[0]) if argv else OUT
     ol, holes, ops, log = build()
-    write(out, ol, holes, ops)
+    lay = build_graphics(ol, holes, ops)
+    silk = gfx.render(lay, out.stem)
+    write(out, ol, holes, ops, graphics=silk)
     summary = {
         "generated_by": "panels/tools/make_panel.py",
         "board": str(PCB.relative_to(ROOT)),
@@ -371,6 +383,14 @@ def main(argv=None):
         "rail_log": log,
         "standoff_holes": [{"ref": h[3], "x": h[0], "y": h[1], "d": h[2]} for h in holes if h[3].startswith("SO")],
         "openings": [dict(vars(o), cut=o.cut) for o in ops],
+        "graphics": {
+            "labels": "panels/labels.json",
+            "font": {"name": lay.font, "file": str(gfx.FONT_FILE), "face": gfx.FONT_FACE, "sha256": lay.font_sha256,
+                     "output": "filled F.SilkS outlines (gr_poly), no font needed to plot"},
+            "items": len(silk),
+            "frames": {k: [round(v, 3) for v in f] for k, f in lay.frames.items()},
+            "rotary_positions_cw_from_12": {r: [round(a, 2) for a in v] for r, v in lay.detents.items()},
+        },
     }
     out.with_name("panel.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n")
     kinds = {}
@@ -384,6 +404,7 @@ def main(argv=None):
         acts[e["action"]] = acts.get(e["action"], 0) + 1
     print(f"  rail holes {len([h for h in holes if h[3].startswith('RAIL')])}: {acts}")
     print(f"  standoff holes {len([h for h in holes if h[3].startswith('SO')])}")
+    print(f"  silkscreen items {len(silk)} ({lay.font}); frames {', '.join(lay.frames)}")
 
 
 if __name__ == "__main__":

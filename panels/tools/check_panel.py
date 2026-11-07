@@ -18,7 +18,12 @@ others are cutouts), NPTH pads and Edge.Cuts circles are round holes.  Checks:
     no opening without a control under it and no unexplained hole;
   * the 1.5 mm rule: every opening >= 1.5 from rail and standoff hole edges, the panel edge and the other openings;
   * fab (panels/fab.md, PCBWay): cutout width >= 0.8, internal corners rounded with r >= 0.5 (no sharp corners),
-    drilled holes 0.8 .. 6.0 mm.
+    drilled holes 0.8 .. 6.0 mm;
+  * silkscreen (Task 5): every top-level F.SilkS item (gr_line, gr_poly; anything else on a silk layer is reported)
+    >= SILK_CLEAR (0.3, task brief) from every cutout, hole and the panel edge, outside the 10 mm rail strips, lines
+    >= the fab minimum (0.15) and filled outlines with no part narrower than it (thin_parts), and >= SILK_CLEAR clear
+    of what covers the face so it stays visible: slider caps over the whole travel and knobs (panels/knobs.json),
+    standoff screw heads (M3 pan head r 2.8), light-pipe domes.
 """
 from __future__ import annotations
 
@@ -38,6 +43,10 @@ import panel_geom as pg
 ROOT = Path(__file__).resolve().parents[2]
 PANELS = ROOT / "panels"
 STANDOFFS = PANELS / "standoffs.json"
+KNOBS = PANELS / "knobs.json"
+SILK_CLEAR = 0.3         # task brief: silkscreen >= 0.3 from every cutout / hole (and from caps, knobs, screw heads)
+SILK_MIN_LINE = 0.15     # panels/fab.md, PCBWay minimum silkscreen line
+SCREW_HEAD_R = 2.8       # ISO 7045 M3 pan head (dk 5.6) on the panel face at every standoff hole
 
 TOL = 1e-3               # numeric tolerance of the clearance checks (mm)
 POS_TOL = 0.01           # position / size tolerance of the Eurorack and standoff checks (mm)
@@ -78,6 +87,67 @@ class Panel:
     cutouts: list
     holes: list
     problems: list
+    silk: list = field(default_factory=list)
+
+
+@dataclass
+class Silk:
+    kind: str                # "line" | "poly"
+    geom: object             # shapely geometry of the printed area (lines with their width, round ends)
+    width: float             # line width (0 for a filled outline)
+    desc: str
+
+
+_SILK = re.compile(r"\n\t\((gr_\w+)\n(.*?)\n\t\)(?=\n)", re.S)
+
+
+def read_silk(text):
+    """(silk items, problems) of the top-level F.SilkS / B.SilkS graphics; footprint silk is reported."""
+    items, problems = [], []
+    for m in _SILK.finditer(text):
+        kind, body = m.group(1), m.group(2)
+        lm = re.search(r'\n\t\t\(layer "([^"]*)"\)', body)
+        if not lm or not lm.group(1).endswith(".SilkS"):
+            continue
+        if lm.group(1) != "F.SilkS":
+            problems.append(f"silk: {kind} on {lm.group(1)} (the panel prints the front only)")
+            continue
+        wm = re.search(r"\(stroke\s*\(width ([-\d.]+)\)", body)
+        w = float(wm.group(1)) if wm else 0.0
+        if kind == "gr_line":
+            a, b = pg._pt(body, "start"), pg._pt(body, "end")
+            items.append(Silk("line", LineString([a, b]).buffer(w / 2, quad_segs=8), w,
+                              f"silk line {_xy(a)}-{_xy(b)}"))
+        elif kind == "gr_poly" and re.search(r"\(fill (yes|solid)\)", body):
+            pts = [(float(a), float(b)) for a, b in re.findall(pg._XY % "xy", body)]
+            g = Polygon(pts).buffer(0)
+            if w > 0:
+                g = g.buffer(w / 2)
+            items.append(Silk("poly", g, w, f"silk outline at {_xy(pts[0])}"))
+        else:
+            problems.append(f"silk: {kind} on F.SilkS is not checked by check_panel (use gr_line / filled gr_poly)")
+    for fp in ctl_mod.footprints(text):
+        block = fp.block[:fp.block.find("\n\t)", 1) + 3]
+        for lm in re.finditer(r'\((fp_\w+)\n(?:(?!\n\t\t\)).)*?\(layer "([FB]\.SilkS)"\)', block, re.S):
+            problems.append(f"silk: footprint {fp.ref} has {lm.group(1)} on {lm.group(2)} (not checked)")
+    return items, problems
+
+
+def thin_parts(geom, w):
+    """Parts of a filled outline narrower than w: what an opening with a disc of diameter w removes, apart from the
+    slivers it always takes at convex corners (a corner sliver stays within ~4 r of its corner and under ~3 r^2 even
+    at 30 deg; a w x 2w strip of half the width is ~8 r^2 and ~4.5 r long)."""
+    r = w / 2
+    opened = geom.buffer(-r, quad_segs=16).buffer(r, quad_segs=16)
+    lost = geom.difference(opened.buffer(1e-4, quad_segs=16))
+    out = []
+    for g in getattr(lost, "geoms", [lost]):
+        if g.is_empty:
+            continue
+        x0, y0, x1, y1 = g.bounds
+        if g.area > 3.0 * r * r or math.hypot(x1 - x0, y1 - y0) > 4.0 * r:
+            out.append(g)
+    return out
 
 
 # ----------------------------------------------------------------------------------------------- parsing
@@ -202,8 +272,10 @@ def read_panel(panel_pcb):
             dm = re.search(r"\(drill ([-\d.]+)\)", pm.group(8))
             x, y = fp.to_board((float(pm.group(4)), float(pm.group(5))))
             holes.append(Hole(x, y, float(dm.group(1)) / 2, "npth", fp.ref))
+    silk, sp = read_silk(text)
+    problems += sp
     if not contours:
-        return Panel(thickness, None, None, [], holes, problems + ["Edge.Cuts: no outline"])
+        return Panel(thickness, None, None, [], holes, problems + ["Edge.Cuts: no outline"], silk)
     contours.sort(key=lambda c: -c[0].poly.area)
     outer, rect = contours[0]
     cutouts = [c for c, _ in contours[1:]]
@@ -213,7 +285,7 @@ def read_panel(panel_pcb):
     for h in holes:
         if not outer.poly.contains(Point(h.cx, h.cy)):
             problems.append(f"hole {h.ref or ''} at {_xy((h.cx, h.cy))} outside the outline")
-    return Panel(thickness, outer.poly, rect, cutouts, holes, problems)
+    return Panel(thickness, outer.poly, rect, cutouts, holes, problems, silk)
 
 
 def _xy(p):
@@ -291,7 +363,7 @@ def _check_control(c, item, parts):
     return msgs
 
 
-def run(board_pcb, panel_pcb, standoffs=STANDOFFS, parts=None, plan=None):
+def run(board_pcb, panel_pcb, standoffs=STANDOFFS, parts=None, plan=None, knobs=KNOBS):
     msgs = []
     parts = ctl_mod.load_parts() if parts is None else parts
     plan = (ctl_mod.load_plan() if ctl_mod.PLAN.exists() else None) if plan is None else plan
@@ -420,6 +492,59 @@ def run(board_pcb, panel_pcb, standoffs=STANDOFFS, parts=None, plan=None):
     for h in pnl.holes:
         if h.src == "npth" and not (MIN_HOLE - 1e-6 <= 2 * h.r <= pg.MAX_DRILL + 1e-6):
             msgs.append(f"drilled hole {h.ref} d {2 * h.r:.3f} outside {MIN_HOLE}..{pg.MAX_DRILL} (PCBWay)")
+
+    # ------------------------------------------------------------------ silkscreen (Task 5)
+    if pnl.silk:
+        k = json.loads(Path(knobs).read_text()) if knobs else None
+        msgs += _check_silk(pnl, cs, (x0, y0, x1, y1), so_holes, k)
+    return msgs
+
+
+def _face_covers(cs, so_holes, knobs):
+    """{name: geometry} of what covers the panel face: slider caps over the whole travel (knobs.json body_l along the
+    travel, body_w across), knobs, standoff screw heads, light-pipe domes."""
+    out = {}
+    for c in cs:
+        if c.kind == "slider" and knobs:
+            k = knobs["slider_cap_ptl"] if c.mpn.startswith("PTL") and knobs.get("slider_cap_ptl") \
+                else knobs["slider_cap"]
+            out[c.ref] = _rect(c.mid, c.axis_dir, c.parts["travel"] + k["body_l"], k["body_w"])
+        elif c.kind == "rotary" and knobs:
+            out[c.ref] = Point(c.mid).buffer(knobs["knob_rotary"]["d"] / 2, quad_segs=32)
+        elif c.kind == "pot_rotary" and knobs:
+            out[c.ref] = Point(c.mid).buffer(knobs["knob_tune"]["d"] / 2, quad_segs=32)
+        elif c.kind == "led" and c.pipe:
+            out[c.ref] = Point(c.mid).buffer(c.pipe["dome_d"] / 2, quad_segs=16)
+    for h in so_holes:
+        out[h.ref or _xy((h.cx, h.cy))] = Point(h.cx, h.cy).buffer(SCREW_HEAD_R, quad_segs=16)
+    return out
+
+
+def _check_silk(pnl, cs, rect, so_holes, knobs):
+    from shapely.ops import unary_union
+    x0, y0, x1, y1 = rect
+    msgs = []
+    cuts = unary_union([c.poly for c in pnl.cutouts] + [h.geom for h in pnl.holes])
+    cov = _face_covers(cs, so_holes, knobs)
+    allcov = unary_union(list(cov.values()))
+    edge = pnl.outline.exterior
+    for s in pnl.silk:
+        g = s.geom
+        d = g.distance(cuts)
+        if d < SILK_CLEAR - TOL:
+            msgs.append(f"{s.desc}: {d:.3f} mm from a cutout / hole (< {SILK_CLEAR})")
+        if not pnl.outline.contains(g) or edge.distance(g) < SILK_CLEAR - TOL:
+            msgs.append(f"{s.desc}: {edge.distance(g):.3f} mm from the panel edge (< {SILK_CLEAR})")
+        b = g.bounds
+        if b[1] < y0 + pg.RAIL_ZONE - TOL or b[3] > y1 - pg.RAIL_ZONE + TOL:
+            msgs.append(f"{s.desc}: in the {pg.RAIL_ZONE} mm rail strip")
+        if g.distance(allcov) < SILK_CLEAR - TOL:
+            hit = [r for r, c in cov.items() if g.distance(c) < SILK_CLEAR - TOL]
+            msgs.append(f"{s.desc}: hidden under / within {SILK_CLEAR} of {hit}")
+        if s.kind == "line" and s.width < SILK_MIN_LINE - 1e-9:
+            msgs.append(f"{s.desc}: silk line {s.width} < {SILK_MIN_LINE} (PCBWay)")
+        if s.kind == "poly" and thin_parts(g, SILK_MIN_LINE):
+            msgs.append(f"{s.desc}: silk outline has parts narrower than {SILK_MIN_LINE} (PCBWay)")
     return msgs
 
 

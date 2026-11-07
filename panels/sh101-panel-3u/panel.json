@@ -556,5 +556,68 @@
    "note": "travel + act_w + 1.0, act_t + 0.6",
    "cut": "edge"
   }
- ]
+ ],
+ "graphics": {
+  "labels": "panels/labels.json",
+  "font": {
+   "name": "Helvetica Bold",
+   "file": "/System/Library/Fonts/Helvetica.ttc",
+   "face": 1,
+   "sha256": "658718d77497145281cb0ec45ff2fe7c6e18062b2a38f837d0d792d9be3a9ba3",
+   "output": "filled F.SilkS outlines (gr_poly), no font needed to plot"
+  },
+  "items": 452,
+  "frames": {
+   "MODULATOR": [
+    85.307,
+    150.55,
+    132.478,
+    211.302
+   ],
+   "VCO": [
+    143.754,
+    150.55,
+    237.246,
+    211.302
+   ],
+   "SOURCE MIXER": [
+    245.647,
+    150.55,
+    337.265,
+    211.302
+   ],
+   "VCF": [
+    345.568,
+    150.55,
+    429.294,
+    211.302
+   ],
+   "VCA": [
+    441.256,
+    150.55,
+    458.17,
+    211.302
+   ],
+   "ENV": [
+    464.042,
+    150.55,
+    549.314,
+    211.302
+   ]
+  },
+  "rotary_positions_cw_from_12": {
+   "S2": [
+    253.5,
+    283.5,
+    313.5,
+    343.5
+   ],
+   "S3": [
+    253.5,
+    283.5,
+    313.5,
+    343.5
+   ]
+  }
+ }
 }

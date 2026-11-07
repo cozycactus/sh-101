@@ -1,0 +1,84 @@
+{
+  "note": "Panel Task 5: wording and grouping of the SH-101-style graphics on the 3U panel (panels/tools/graphics.py). Functions come from the pot trace (mechanical/roland-copper/work/sim12/trace_auto.txt, the 17-pot table of report.md), the labels printed on the board drawing 052H398-1 (mechanical/routing/kicad_pcb-reference-1.png) and the service-manual transcript (mechanical/service-manual-check/scan/region_*.json). Switch positions: the throw pads of each footprint (pad numbers and nets read from sh101-control/sh-101_control_board.kicad_pcb after control-board Task 5g, 4ff5d0a) mapped to the contact names of the service-manual sheet through those nets. Slide-switch positions are listed from the footprint's local -y end of the travel (the footprint descr's 'top position'), rotary positions from position 1 (fully CCW) clockwise. No Roland logo or Roland brand text (spec 'Графика').",
+  "title": "SH-101",
+  "title_source": "USER decision 2026-11-07 (spec 'Название модуля'): 'SH-101' in the ordinary panel font, no maker lettering; no Roland logo",
+  "scale_numbers": [0, 5, 10],
+  "scale_source": "spec 'Графика': 0-10 scale of 11 ticks along every slider travel; 0 at the travel end where the wiper is at pin 1, 10 at the pin-3 end (task-5 brief). Numbers 0 / 5 / 10 (longer ticks) on the first slider of each section (all sliders of a section run the same way; the 1300-A caps on the PTL30 leave only 4.06 mm between RV22 and RV23, too little for a column of numbers on every slider)",
+  "rotary": {
+    "pointer_offset_deg": 0.0,
+    "source": "Grayhill Series 56 datasheet rev 2024/10: p.1 PC Mount front view, POS. 1 at Angle A = 105 deg clockwise from the bushing-flat line (30 deg throw), i.e. right, 15 deg below the horizontal; p.2 circuits viewed from the shaft end: terminals and positions advance clockwise, 30 deg apart; stops set to positions 1-4, position 1 fully CCW (control-board task-5g-report.md). The footprint carries the same direction as its F.Fab 'POS. 1' line; the legends sit on the rays POS. 1 + 30 deg x (k - 1) rotated by the footprint orientation read from the PCB.",
+    "pointer_assumption": "The Kilo OEJL-50-4-6 line is assumed to point along the datasheet's POS. direction of the D shaft (pointer_offset_deg 0). Pointer vs flat: confirm on a sample. The datasheet puts the shaft flat opposite the pole-1 contact, Grayhill's STEP draws it towards terminal 1, and Kilo does not give the line-to-set-screw angle (panels/knobs.md). If the sample shows the line on the other side, set pointer_offset_deg to 180 and regenerate."
+  },
+  "sections": [
+    {"name": "MODULATOR", "refs": ["RV10", "D36", "S2"], "source": "SH-101 panel order (spec 'Графика'); service manual: VR10 RATE, S2 WAVEFORM; drawing 052H398-1 'LFO/CLK RATE', 'WAVE FORM' with D36 beside RATE"},
+    {"name": "VCO", "refs": ["RV11", "S3", "RV12", "SW4"], "source": "SH-101 panel order; trace: RV11 wiper -> J1-12 (VCO mod depth), RV12 wiper -> J2-3 -> CEM3340 PWM (sim12 report); service manual: S3 RANGE, VR12 PULSE WIDTH, S4 PWM source LFO/MAN/ENV"},
+    {"name": "SOURCE MIXER", "refs": ["RV13", "RV14", "RV15", "SW5", "RV16"], "source": "SH-101 panel order; trace: RV13/RV14/RV15/RV16 wipers -> R110/R111/R112/R109 -> mixer node C45 (sim12 trace_auto.txt); service manual VR13-VR16 mixer levels, S5 SUB osc mode"},
+    {"name": "VCF", "refs": ["RV17", "RV18", "RV19", "RV20", "RV21"], "source": "SH-101 panel order; service manual region C: VR17 FREQ, VR18 RES, VR19 ENV, VR20 MOD, VR21 KYBD; drawing labels FREQ RES ENV MOD KYBD"},
+    {"name": "VCA", "refs": ["S6"], "source": "SH-101 panel order; service manual region C: S6 ENV / GATE (VCA mode); drawing labels ENV, GATE beside S6"},
+    {"name": "ENV", "refs": ["S7", "RV22", "RV23", "RV24", "RV25"], "source": "SH-101 panel order; service manual region C: S7 GATE+TRIG / GATE / LFO (envelope trigger), VR22-VR25 A D S R; drawing labels GATE+TRIG GATE LFO and A D S R"}
+  ],
+  "controls": {
+    "RV9":  {"label": "TUNE", "scale": null, "positions": null, "source": "drawing 052H398-1 'TUNE' beside VR9; service manual VR9 TUNE; trace: wiper -> J4-1 <-> synth P62 -> R90 4M7 -> VCO summing amp U12B (sim12 trace_auto.txt)"},
+    "RV10": {"label": "RATE", "scale": "0-10", "positions": null, "source": "drawing 052H398-1 'LFO/CLK RATE' over VR10; service manual VR10 RATE; trace: wiper -> J1-8 -> R15 -> LFO integrator Q4/U3 (sim12 trace_auto.txt)"},
+    "RV11": {"label": "MOD", "scale": "0-10", "positions": null, "source": "drawing 052H398-1 'MOD' over VR11; trace: wiper -> J1-12 <-> synth J14-1 (VCO modulation depth; pin 3 = LFO buffer U18A, shared with RV20)"},
+    "RV12": {"label": "PULSE WIDTH", "scale": "0-10", "positions": null, "source": "drawing 052H398-1 'PULSE WIDTH'; service manual VR12 PULSE WIDTH; sim12 report: wiper -> J2-3 -> Q25 -> CEM3340 PWM, MAN 49-94 %"},
+    "RV13": {"label": null, "icon": "square", "scale": "0-10", "positions": null, "source": "drawing 052H398-1: square-wave symbol over VR13; service manual 'Mixer level, printed symbol = pulse/square waveform'; trace: pin 3 = J2-2 (pulse out Q24), wiper -> R110 -> mixer"},
+    "RV14": {"label": null, "icon": "saw", "scale": "0-10", "positions": null, "source": "drawing 052H398-1: sawtooth symbol over VR14; service manual 'Mixer level, printed symbol = sawtooth'; trace: pin 3 = J2-1 (CEM3340 SAW), wiper -> R111 -> mixer"},
+    "RV15": {"label": "SUB OSC", "scale": "0-10", "positions": null, "source": "drawing 052H398-1 'SUB OSC' bracket over VR15 and S5; service manual 'Mixer level, printed SUB'; trace: pin 3 = SW5 common, wiper -> R112 -> mixer"},
+    "RV16": {"label": "NOISE", "scale": "0-10", "positions": null, "source": "drawing 052H398-1 'NOISE' over VR16; service manual VR16 NOISE (mixer level); trace: pin 3 = J2-4 (noise), wiper -> R109 -> mixer"},
+    "RV17": {"label": "FREQ", "scale": "0-10", "positions": null, "source": "drawing 052H398-1 'FREQ'; service manual VR17 FREQ (VCF cutoff); trace: GND .. +15V, wiper -> R186"},
+    "RV18": {"label": "RES", "scale": "0-10", "positions": null, "source": "drawing 052H398-1 'RES'; service manual VR18 RES (VCF resonance); trace: wiper -> J5-3 /VCF_RES_POT_WIPER"},
+    "RV19": {"label": "ENV", "scale": "0-10", "positions": null, "source": "drawing 052H398-1 'ENV' over VR19; service manual VR19 ENV (VCF env depth, printed 'VP19'); trace: pin 3 = J6-3 (envelope), wiper -> R189"},
+    "RV20": {"label": "MOD", "scale": "0-10", "positions": null, "source": "drawing 052H398-1 'MOD' over VR20; service manual VR20 MOD (VCF mod depth); trace: pin 3 = LFO buffer U18A, wiper -> R191"},
+    "RV21": {"label": "KYBD", "scale": "0-10", "positions": null, "source": "drawing 052H398-1 'KYBD'; service manual VR21 KYBD (VCF keyboard follow); trace: wiper -> Q42 base, pin 3 = J5-6"},
+    "RV22": {"label": "A", "scale": "0-10", "positions": null, "source": "drawing 052H398-1 'A' over VR22; service manual VR22 A (attack, rheostat); trace: wiper/pin 3 = J6-4 /ENV_A_WIPER"},
+    "RV23": {"label": "D", "scale": "0-10", "positions": null, "source": "drawing 052H398-1 'D' over VR23; service manual VR23 D (decay, rheostat); trace: pin 1 = J6-10 /ENV_D"},
+    "RV24": {"label": "S", "scale": "0-10", "positions": null, "source": "drawing 052H398-1 'S' over VR24; service manual VR24 S (sustain); trace: wiper -> J6-9 /ENV_S_WIPER"},
+    "RV25": {"label": "R", "scale": "0-10", "positions": null, "source": "drawing 052H398-1 'R' over VR25; service manual VR25 R (release, rheostat); trace: pin 1 = J6-5 /ENV_R"},
+    "S2": {"label": "WAVEFORM", "scale": null,
+           "positions": [
+             {"name": "TRIANGLE", "icon": "triangle", "pads": ["5", "9"], "nets": ["Net-(S2-NC_1)", "Net-(S2-NO_6)"]},
+             {"name": "SQUARE", "icon": "square", "pads": ["4", "8"], "nets": ["unconnected-(S2-NO_2-Pad4)", "Net-(J1-Pin_11)"]},
+             {"name": "RANDOM", "icon": "random", "pads": ["3", "7"], "nets": ["Net-(S2-NC_1)", "Net-(S2-NO_4)"]},
+             {"name": "NOISE", "icon": "noise", "pads": ["2", "6"], "nets": ["Net-(S2-NC_1)", "Net-(S2-NC_2)"]}
+           ],
+           "source": "drawing 052H398-1 'WAVE FORM'; service manual S2 WAVEFORM (region A): pole 2 TRIANGLE -> R170, SQUARE -> P11 / pole-1 common, RANDOM -> R175, NOISE -> C60/R172; pole 1 SQUARE contact unconnected. Board pads (footprint descr: position k = T_k, pole 1 pads 5,4,3,2, pole 2 pads 9,8,7,6): pad 9 net R170 = TRIANGLE at position 1, pad 4 unconnected / pad 8 P11 = SQUARE, pad 7 R175 = RANDOM, pad 6 R172/C60 = NOISE; position 1 = TRIANGLE fully CCW as on the SH-101 (R53/R55, spec)"},
+    "S3": {"label": "RANGE", "scale": null,
+           "positions": [
+             {"name": "16'", "text": "16'", "pads": ["5", "9"], "nets": ["Net-(J11-Pin_3)", "Net-(J11-Pin_4)"]},
+             {"name": "8'", "text": "8'", "pads": ["4", "8"], "nets": ["Net-(J11-Pin_3)", "unconnected-(S3-NO_5-Pad8)"]},
+             {"name": "4'", "text": "4'", "pads": ["3", "7"], "nets": ["unconnected-(S3-NO_1-Pad3)", "Net-(J11-Pin_4)"]},
+             {"name": "2'", "text": "2'", "pads": ["2", "6"], "nets": ["unconnected-(S3-NC_1-Pad2)", "unconnected-(S3-NC_2-Pad6)"]}
+           ],
+           "source": "drawing 052H398-1 'RANGE'; service manual S3 RANGE (region A/B): 16' = P44 + P45, 8' = P44, 4' = P45, 2' = none (P44 = J11-3, P45 = J11-4). Board pads: position 1 pads 5/9 on J11-3 and J11-4 = 16', position 2 pad 4 J11-3 only = 8', position 3 pad 7 J11-4 only = 4', position 4 none = 2'; 16' fully CCW as on the SH-101 (R53/R55, spec)"},
+    "SW4": {"label": null, "scale": null, "legend_side": "right",
+            "positions": [
+              {"name": "LFO", "text": "LFO", "pads": ["1"], "nets": ["Net-(R176-Pad1)"]},
+              {"name": "MAN", "text": "MAN", "pads": ["2"], "nets": ["Net-(R178-Pad2)"]},
+              {"name": "ENV", "text": "ENV", "pads": ["4"], "nets": ["Net-(R190-Pad2)"]}
+            ],
+            "source": "service manual region B: S4 (PULSE WIDTH source) contacts LFO (R176), MAN (R178), ENV (R190); footprint SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T descr: top position T1 = pad 1, middle T2 = pad 2, bottom T3 = pad 4; board nets pad 1 R176, pad 2 R178, pad 4 R190"},
+    "SW5": {"label": null, "scale": null, "legend_side": "right", "icon_side": "left",
+            "positions": [
+              {"name": "1 OCT DOWN square", "text": "1 OCT DOWN", "icon": "square", "pads": ["1"], "nets": ["Net-(D38-A)"]},
+              {"name": "2 OCT DOWN square", "text": "2 OCT DOWN", "icon": "square", "pads": ["2"], "nets": ["Net-(D39-A)"]},
+              {"name": "2 OCT DOWN pulse", "text": "2 OCT DOWN", "icon": "pulse", "pads": ["4"], "nets": ["Net-(D38-K)"]}
+            ],
+            "source": "service manual region B: S5 (SUB osc mode) '1OCT DOWN' + square icon (D38 A), '2OCT DOWN' + square icon (D39 A), '2OCT DOWN' + narrow-pulse icon (D38/D39 K); footprint as SW4 (top pad 1, middle pad 2, bottom pad 4); board nets pad 1 D38-A, pad 2 D39-A, pad 4 D38-K"},
+    "S6": {"label": null, "scale": null, "legend_side": "left",
+           "positions": [
+             {"name": "ENV", "text": "ENV", "pads": ["3"], "nets": ["Net-(R197-Pad2)"]},
+             {"name": "GATE", "text": "GATE", "pads": ["1"], "nets": ["Net-(J6-Pin_1)"]}
+           ],
+           "source": "service manual region C: S6 throws ENV (-> R197) upper, GATE (-> P83 = J6-1) lower; drawing 052H398-1 ENV above GATE beside S6; footprint SW_Slide_CK_L102011MS02Q_SPDT: bridging 1-2 / 2-3, pad 3 at local -y; board nets pad 3 R197, pad 1 J6-1"},
+    "S7": {"label": null, "scale": null, "legend_side": "left",
+           "positions": [
+             {"name": "GATE+TRIG", "text": "GATE+TRIG", "pads": ["2", "6"], "nets": ["Net-(J11-Pin_1)", "Net-(J1-Pin_7)"]},
+             {"name": "GATE", "text": "GATE", "pads": [], "nets": []},
+             {"name": "LFO", "text": "LFO", "pads": ["4", "8"], "nets": ["Net-(J11-Pin_2)", "Net-(J5-Pin_9)"]}
+           ],
+           "source": "service manual region B/C: S7 GATE+TRIG (pole 1 -> P42 = J11-1, pole 2 -> P7 = J1-7), GATE (both contacts open), LFO (pole 1 -> P43 = J11-2, pole 2 -> P82 = J5-9); drawing 052H398-1 GATE+TRIG / GATE / LFO top to bottom; footprint ..._DP3T_EG2301B-pinmap descr: top position = pads 2 / 6, middle open, bottom = pads 4 / 8"},
+    "D36": {"label": null, "scale": null, "positions": null, "indicator": "LFO", "source": "service manual region A: D36 shunted by TR40, whose base (R171) follows D35 from the LFO square output U3B (J1-9, RV10 pin 3); drawing 052H398-1 shows D36 beside 'LFO/CLK RATE'. The SH-101 rate LED: no text, it sits in MODULATOR next to RATE"},
+    "D37": {"label": null, "scale": null, "positions": null, "indicator": null, "source": "UNRESOLVED: not on drawing 052H398-1 (control-board Ruling R25: likely off-board like S1); service manual region A draws it beside S1 POWER, in series with D36 from a TR39 current source (P3 = +14V), shunted by TR38 whose base (R198) comes from J1-4 <-> synth D7 / U4A (a comparator on the LFO square line Q5/Q6 collector). No printed function, so no legend is drawn; to be decided by the user (panel Task 5 report)."}
+  }
+}
