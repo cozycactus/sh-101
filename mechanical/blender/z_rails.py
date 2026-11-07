@@ -1,4 +1,7 @@
-"""Tiptop Z-rails (3U and Intellijel 1U rows) for the SH-101 Blender assembly; imported by add_panel.py.
+"""NOTE: build() (Tiptop Z-rails) is not used since Dopolnenie 2 of the case spec; build_bar() makes the three aluminium
+bars.  Shared helpers (boolean_diff, cylinders, world_bvh, clearance, pair checks) are in use.
+
+Tiptop Z-rails (3U and Intellijel 1U rows) for the SH-101 Blender assembly; imported by add_panel.py.
 
 Profile: zrail_profile.json (from the community DXF, see dxf_to_zrail_profile.py), 104HP length 528.3 mm (Tiptop data
 sheet).  A rail is built in the scene frame (metres): along +x, the profile's v axis = scene z (flange outer face v = +5
@@ -122,6 +125,55 @@ def build(col, prof, rows, z_ref, x0, y_of_k, colour="silver", with_holes=True):
     return out
 
 
+BAR_W, BAR_T = 20.0, 8.0     # middle aluminium bar 20 x 8 mm (spec, Dopolnenie 1)
+BAR_M3_D, BAR_M3_DEPTH = 2.5, 6.0      # blind M3 holes from the panel face (visual tap drill)
+BAR_M4_D, BAR_M4_DEPTH, BAR_M4_BELOW = 3.3, 12.0, 4.0   # axial M4 holes from both ends, axis 4 mm below the top face
+
+
+def x_cylinders(points, r, x0, x1, segs=24):
+    """One bmesh with a cylinder along x (radius r, x0..x1, metres) at every (y, z) of points."""
+    bm = bmesh.new()
+    for (y, z) in points:
+        g = bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=segs, radius1=r, radius2=r, depth=x1 - x0)
+        vs = list(g["verts"])
+        bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=__import__("mathutils").Matrix.Rotation(math.pi / 2, 3, "Y"),
+                         verts=vs)
+        bmesh.ops.translate(bm, vec=((x0 + x1) / 2, y, z), verts=vs)
+    return bm
+
+
+def build_bar(col, name, z_ref, x0, y_center, width_mm, y_axes, holes_x, colour="silver"):
+    """Aluminium bar width_mm x 8 x RAIL_LEN mm, centred on y_center (scene metres), top face at z_ref (panel underside).
+    Blind M3 holes (6 mm) from the top face at (holes_x, y_axes) - the 1U bars use the 3U panel's columns (assumption
+    until the 1U panel spec); M4 axial holes (12 mm) from both ends on the bar's centre line, 4 mm below the top face.
+    Returns a rail dict with strip None, y_axis = first M3 axis, y_axes = all."""
+    rgb, met, rough = COLOURS[colour]
+    alu = material(f"Z-rail anodised matt ({colour})", rgb, met, rough)
+    L = RAIL_LEN * MM
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    bmesh.ops.scale(bm, vec=(L, width_mm * MM, BAR_T * MM), verts=bm.verts)
+    bmesh.ops.translate(bm, vec=(x0 + L / 2, y_center, z_ref - BAR_T * MM / 2), verts=bm.verts)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(alu)
+    bar = bpy.data.objects.new(name, me)
+    col.objects.link(bar)
+    pts = [(hx, ya) for ya in y_axes for hx in holes_x]
+    boolean_diff(bar, cylinders(pts, BAR_M3_D / 2 * MM, z_ref - BAR_M3_DEPTH * MM, z_ref + 1 * MM, 24), bar.name)
+    zc = z_ref - BAR_M4_BELOW * MM
+    d = BAR_M4_DEPTH * MM
+    boolean_diff(bar, x_cylinders([(y_center, zc)], BAR_M4_D / 2 * MM, x0 - 1 * MM, x0 + d, 24), bar.name)
+    boolean_diff(bar, x_cylinders([(y_center, zc)], BAR_M4_D / 2 * MM, x0 + L - d, x0 + L + 1 * MM, 24), bar.name)
+    for p in bar.data.polygons:
+        p.use_smooth = False
+    bar["illustrative"] = False
+    bar["source"] = "plywood case spec, Dopolnenie 2: aluminium bar"
+    return {"label": name, "rail": bar, "strip": None, "y_axis": y_axes[0], "y_axes": list(y_axes),
+            "holes_x": list(holes_x), "sgn": 0}
+
+
 # ---------------------------------------------------------------------------------------------------- clearance
 
 def world_bvh(obj, dg):
@@ -154,7 +206,7 @@ def clearance(rails, groups, reach=0.015):
     bboxes = {t: obj_bbox(t) for _, t in targets}
     rows = []
     for r in rails:
-        bodies = [world_bvh(o, dg) for o in (r["rail"], r["strip"])]
+        bodies = [world_bvh(o, dg) for o in (r["rail"], r["strip"]) if o is not None]
         bb = obj_bbox(r["rail"])
         samples = []
         for _, vs in bodies:
@@ -209,7 +261,7 @@ def rail_pair_clearance(rails):
     dg = bpy.context.evaluated_depsgraph_get()
     data = {}
     for r in rails:
-        bv = [world_bvh(o, dg) for o in (r["rail"], r["strip"])]
+        bv = [world_bvh(o, dg) for o in (r["rail"], r["strip"]) if o is not None]
         pts = []
         for _, vs in bv:
             for v in vs:

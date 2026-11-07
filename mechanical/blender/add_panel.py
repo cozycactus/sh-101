@@ -431,21 +431,29 @@ MIN_CLEAR = 0.5                            # mm
 
 
 def make_rails(col, colour):
-    """Four Z-rails: 3U top / bottom at the panel's rail-hole rows, the 1U row directly below the 3U row."""
+    """Three aluminium bars (case spec, Dopolnenie 2), top face on the panel underside, 8 mm deep: 'Bar 3U top 12x8',
+    'Mid bar 20x8' (on the 3U/1U row boundary), 'Bar 1U bottom 12x8'.  KiCad y of the M3 axes: 3U top / 3U bottom
+    from the panel's rail holes, 1U top / 1U bottom from the row geometry.  Order: 3U top first (end-section render)."""
     ys = sorted({h["y"] for h in PANEL_JSON["rail_holes"]})
     top3, bot3 = ys[0], ys[-1]
     assert abs((bot3 - top3) - ROW3_AXES) < 0.01, (top3, bot3)
     env_bottom = bot3 + (ROW3_H - ROW3_AXES) / 2
     top1 = env_bottom + (ROW1_H - ROW1_AXES) / 2
-    # body direction (scene y): 3U pair +1 (up), 1U pair -1 (down): the 3U-bottom and 1U-top lips meet at the row boundary
-    rows = [("3U top", top3, +1), ("3U bottom", bot3, +1), ("1U top", top1, -1), ("1U bottom", top1 + ROW1_AXES, -1)]
+    bot1 = top1 + ROW1_AXES
     hx = sorted({h["x"] for h in PANEL_JSON["rail_holes"]})
-    x0 = (hx[0] - z_rails.FIRST_HOLE - z_rails.PITCH - X0) * MM        # panel hole column 0 is strip hole 1
-    rails = z_rails.build(col, PROFILE, rows, PANEL_Z * MM, x0, lambda ky: (Y0 - ky) * MM, colour)
-    print(f"Z-rails: {colour}, {z_rails.RAIL_LEN} mm, thread axis u = {z_rails.AXIS_U} mm = "
-          f"{z_rails.AXIS_U - PROFILE['lip_end_u']:.2f} mm from the lip end; rail x {x0 / MM:.2f} .. "
-          f"{x0 / MM + z_rails.RAIL_LEN:.2f} (scene mm), axes at KiCad y "
-          + ", ".join(f"{r[0]} {r[1]:.3f}" for r in rows), flush=True)
+    x0 = (hx[0] - z_rails.FIRST_HOLE - z_rails.PITCH - X0) * MM        # same rail ends as the former Z-rails
+    hxs = [(h - X0) * MM for h in hx]       # panel hole columns (scene m); the 1U bars use the same: assumption until the 1U panel spec
+    f = lambda ky: (Y0 - ky) * MM
+    mid = bot3 + 5.425                       # row boundary, KiCad y 250.165 (spec: bar 240.165..260.165)
+    # bar centre lines: 12 mm bars sit 0.575 mm off their M3 axis (spec: 116.815..128.815 for axis 122.24)
+    spec = [("Bar 3U top 12x8", top3 + 0.575, 12.0, [top3]),
+            ("Mid bar 20x8", mid, 20.0, [bot3, top1]),
+            ("Bar 1U bottom 12x8", bot1 - 0.6, 12.0, [bot1])]
+    rails = [z_rails.build_bar(col, n, PANEL_Z * MM, x0, f(c), w, [f(a) for a in axes], hxs, colour)
+             for n, c, w, axes in spec]
+    print(f"bars: {colour}, {z_rails.RAIL_LEN} mm, x {x0 / MM:.2f} .. {x0 / MM + z_rails.RAIL_LEN:.2f} (scene mm); "
+          + ", ".join(f"{n} centre y {c:.3f} axes " + "/".join(f"{a:.3f}" for a in axes) for n, c, w, axes in spec),
+          flush=True)
     return rails
 
 
@@ -456,7 +464,7 @@ def check_rails(rails, groups, allow=False):
     worst = 0.0
     for h in PANEL_JSON["rail_holes"]:
         bx, by = kxy(h["x"], h["y"])
-        d = min(math.hypot(bx - hx, by - r["y_axis"]) for r in rails for hx in r["holes_x"]) / MM
+        d = min(math.hypot(bx - hx, by - ya) for r in rails for ya in r["y_axes"] for hx in r["holes_x"]) / MM
         worst = max(worst, d)
         if d > 0.05:
             bad.append(f"{h['ref']} {d:.3f} mm from the nearest strip hole axis")
@@ -509,7 +517,7 @@ def end_section(scene, rails, hw_col):
     ox = min(v.co.x for v in r["rail"].data.vertices)
     hx = r["holes_x"][1]
     shaft = next(o for o in hw_col.objects if o.name.startswith("07 | M3 x 8 shaft RAIL1"))
-    hide = [r["rail"], r["strip"], shaft]
+    hide = [o for o in (r["rail"], r["strip"], shaft) if o is not None]
     for o in hide:
         c = o.copy()
         c.data = o.data.copy()
