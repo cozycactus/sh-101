@@ -614,6 +614,8 @@ def r38_neck(cx):
         for u in sorted(u for u in ed.items if not ed.items[u].net and _union_of(cx, u) == R38_UNION):
             ed.renet(u, "Net-(R197-Pad2)")
     cx.log["r38"].append({"neck": [u[:8] for u in neck], "p85_side": len(side_b)})
+    cx.log["netless"].append({"union": R38_UNION, "decision": "Net-(J6-Pin_3) / Net-(R197-Pad2)",
+                              "why": "R38: the schematic wins at the neck"})     # strong: not taken back
 
 
 def fl_parts(ed, uuids):

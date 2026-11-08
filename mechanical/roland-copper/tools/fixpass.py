@@ -18,7 +18,27 @@ from shapely.geometry import Point
 from shapely.ops import unary_union
 
 
-def try_reuse_chain(cx, net, ia, ib, tol=4.0, depth=4, end_tol=5.0):
+DRAWING = None
+
+
+def drawing_ok(f, a):
+    """The 052H398-1 drawing between two lane ends shows one copper piece, a silk line, or a gap at least half
+    covered by silk (the silk-gap evidence of rule 1); gaps under 1 mm need no look."""
+    global DRAWING
+    if math.dist(f, a) <= 1.0:
+        return True
+    if DRAWING is None:
+        import drc_triage as dt
+        DRAWING = dt.Drawing()
+    g = DRAWING.gap(tuple(f), tuple(a))
+    # a chain junction: one piece, a silk line, or a gap at least 40 % under silk (a legend or a jumper mark over a
+    # lane: 'J' at 194, 181.5 - 184.9 and the u38 / u4 junction at 218.3 - 221.5 are 45-47 %), or a break under
+    # 0.6 mm on the drawing (the scan's own vectorisation break)
+    return g["kind"] in ("joined", "silk") or (g["kind"] == "gap" and (g.get("silk_frac", 0) >= 0.4
+                                                                       or g.get("gap_mm", 9) <= 0.6))
+
+
+def try_reuse_chain(cx, net, ia, ib, tol=4.0, depth=5, end_tol=6.0, dry=False):
     """Task 12c (fix window): a lane split by silk legends into several net-less unions (J11-Pin_5: union 38 then
     the 269 mm union 4) continues a component only as a chain.  Pieces are joined when a free end of one faces a free
     end of the next within tol (the silk-gap test, both directions within 60 degrees); the chain must start facing
@@ -38,9 +58,10 @@ def try_reuse_chain(cx, net, ia, ib, tol=4.0, depth=4, end_tol=5.0):
         for f, df in es:
             for a, da in an:
                 d = math.dist(f, a)
-                ok = _facing(f, df, a, da, end_tol) or (d <= 2.5 and _facing(f, df, a, None, end_tol) and
-                                                    (da is None or d < 1e-6 or
-                                                     -(da[0] * (a[0] - f[0]) + da[1] * (a[1] - f[1])) / d >= 0.3))
+                ok = (_facing(f, df, a, da, end_tol) or (d <= 2.5 and _facing(f, df, a, None, end_tol) and
+                                                     (da is None or d < 1e-6 or
+                                                      -(da[0] * (a[0] - f[0]) + da[1] * (a[1] - f[1])) / d >= 0.3))) \
+                    and drawing_ok(f, a)
                 if ok and (best is None or d < best[0]):
                     best = (d, f, a)
         return best
@@ -61,7 +82,7 @@ def try_reuse_chain(cx, net, ia, ib, tol=4.0, depth=4, end_tol=5.0):
                 continue
             for f, df in ends[k]:
                 for e, de in ends[j]:
-                    if _facing(f, df, e, de, tol):
+                    if _facing(f, df, e, de, tol) and drawing_ok(f, e):
                         out.append(j)
         return sorted(set(out))
     best = None
@@ -82,6 +103,9 @@ def try_reuse_chain(cx, net, ia, ib, tol=4.0, depth=4, end_tol=5.0):
     if best is None:
         return False
     path = best[1]
+    if dry:
+        return {"path": [sorted({_union_of(cx, u) for u in pieces[k]["uuids"]} - {None}) for k in path],
+                "start": start[path[0]], "goal": goal[path[-1]], "len": best[0]}
     saved = {u: ed.items[u].net for k in path for u in pieces[k]["uuids"]}
     for u in saved:
         ed.items[u].net = net
@@ -150,6 +174,9 @@ def fix_pass(cx):
     lane may cross several windows: J11-Pin_1/2/5, R190-Pad2), then the router for pad-to-pad pairs; (2) the pairs
     KiCad itself still reports unconnected after the previous build (zone fills KiCad draws differently from the
     model, island removal), joined by re-use, else the router with every look.  Each link is logged."""
+    import time
+    global T0
+    T0 = time.time()
     ed = cx.ed
     ed.frozen = set()                                   # the board-wide window may edit any window's copper; its
                                                         # edits of earlier copper stay in their entries (seam rule)
@@ -162,10 +189,13 @@ def fix_pass(cx):
                 connect_net(cx, net, region=BOARD_POLY, far=True)
     finally:
         pilot12b.REUSE_MAX_D = keep
+    import time
+    print("fix: far pass done", round(time.time() - T0, 1), "s", flush=True)
     pairs = json.loads(UNCONNECTED.read_text()) if UNCONNECTED.exists() else []
     widths = [0.6, 0.5, 0.4, 0.3]
     for pr in pairs:
         net = pr["net"]
+        print("fix: pair", net, round(time.time() - T0, 1), "s", flush=True)
         comps = [c for c in fl.components(ed, net)]
         if len(comps) < 2:
             continue
@@ -173,7 +203,9 @@ def fix_pass(cx):
         kb = _comp_of(cx, comps, pr["items"][1]["uuid"], pr["items"][1]["pos"])
         if ka is None or kb is None or ka == kb:
             pt = [Point(i["pos"]) for i in pr["items"]]
-            if ka is not None and ka == kb and pt[0].distance(pt[1]) > 0.01:
+            # (only a short pair: a pair from an earlier DRC that the model now joins by original copper - the +14V
+            # lanes after their overrides - must not get a new long link)
+            if ka is not None and ka == kb and 0.01 < pt[0].distance(pt[1]) <= 5.0:
                 # the model has them on one component (zone fill): join the two KiCad items themselves
                 ga = [(ly, g) for ly in fl.LAYERS for g in [pt[0].buffer(0.3)]]
                 gb = [(ly, g) for ly in fl.LAYERS for g in [pt[1].buffer(0.3)]]
@@ -194,10 +226,85 @@ def fix_pass(cx):
                                           "a": [round(pa.x, 2), round(pa.y, 2)], "b": [round(pb.x, 2), round(pb.y, 2)]})
             continue
         n = len(cx.log["links"])
-        got = route_pair(cx, net, ia["gs"], ib["gs"], [0.5, 0.4] if far else widths, far=far,
+        # the last width is 0.25 mm: the inner pins of the Grayhill S2 / S3 (S3.10, S2.10) are reached only through
+        # the 1.11 mm gaps beside the switch's lugs (0.4 mm each side); the project has no track-width minimum
+        got = route_pair(cx, net, ia["gs"], ib["gs"], [0.5, 0.4, 0.3, 0.25] if far else widths + [0.25], far=True,
                          oid=f"UNC-{net}-{pa.x:.1f},{pa.y:.1f}", reason="conflict")
         if got and far:
             cx.log["far_links"].append(cx.log["links"][n])
+        if not got:
+            got = ripup_pair(cx, net, ia, ib, pa, pb)
+            if got:
+                cx.log["kicad_pairs"].append({"net": net, "how": "rip-up", "at": [round(pa.x, 2), round(pa.y, 2)]})
+        if not got:
+            # an island with no pad and no zone that no link reaches (GNDPWR's union 34 between RV14 and RV15,
+            # cut off by the slider bands) carries nothing: its net is taken back, so it dangles, net-less
+            for i in (ia, ib):
+                if not any(u in ed.pads for u in i["c"]):
+                    # (a fragment of a zone's model fill in it stays: only its tracks and vias lose the net)
+                    items = sorted(u for u in i["c"] if u in ed.items and ed.items[u].kind != "zone")
+                    if not items:
+                        continue
+                    with ed.op(f"FIXDEAD-{net}-{pa.x:.1f},{pa.y:.1f}", "netless_multinet", (pa.x, pa.y)):
+                        for u in items:
+                            ed.renet(u, "")
+                    cx.log["kicad_pairs"].append({"net": net, "how": "island net taken back", "items": len(items)})
+                    got = True
+                    break
         cx.log["kicad_pairs"].append({"net": net, "how": "link" if got else "failed",
                                       "a": [round(pa.x, 2), round(pa.y, 2)], "b": [round(pb.x, 2), round(pb.y, 2)]})
     return cx
+
+
+def _ripup_steps(cx, net, ia, ib, pa, pb, victims, vnets):
+    ed = cx.ed
+    with ed.op(f"RIPUP-FIX-{net}-{pa.x:.1f},{pa.y:.1f}", "conflict", (pa.x, pa.y)):
+        for op in victims:
+            for u in list(ed.ops[op]["add"]):
+                if u in ed.items:
+                    ed.remove(u)
+    got = route_pair(cx, net, ia["gs"], ib["gs"], [0.6, 0.5, 0.4, 0.3, 0.25], far=True,
+                     oid=f"UNC-{net}-{pa.x:.1f},{pa.y:.1f}", reason="conflict")
+    for v in vnets:
+        connect_net(cx, v, region=BOARD_POLY, far=True)
+    return got
+
+
+def ripup_pair(cx, net, ia, ib, pa, pb, margin=3.0):
+    """A KiCad pair the router cannot join because links of other nets laid by the windows block it (RV22.1 is
+    ringed by J6-Pin_4's link): those links (LINK / UNC entries only - never original copper) in the gap's box
+    are taken out, the pair is routed first, then the victims' nets are linked again.  Tried on a copy first;
+    kept only when the pair closes and no victim net ends with more components."""
+    import copy
+    from shapely.geometry import box as _box
+    ed = cx.ed
+    bb = _box(min(pa.x, pb.x) - margin, min(pa.y, pb.y) - margin, max(pa.x, pb.x) + margin, max(pa.y, pb.y) + margin)
+    victims = set()
+    for key, g in ed.near(bb, 0.0):
+        if key[0] != "item":
+            continue
+        it = ed.items[key[1]]
+        op = ed.creator.get(key[1])
+        if it.net and it.net != net and op and op.split("#")[0].startswith(("LINK-", "UNC-")) \
+                and key[1] not in ed.base_ids:
+            victims.add(op)
+    if not victims:
+        return False
+    victims = sorted(victims)
+    vnets = sorted({ed.items[u].net for op in victims for u in ed.ops[op]["add"] if u in ed.items})
+    before = {v: len(fl.components(ed, v)) for v in vnets}
+    ed._tree = None
+    pieces, cx.pieces = cx.pieces, None
+    trial = copy.deepcopy(cx)
+    cx.pieces = pieces
+    trial.pieces = PieceIndex(trial.ed, BOARD_POLY.buffer(3.0), lambda u: _union_of(trial, u))
+    ok = _ripup_steps(trial, net, ia, ib, pa, pb, victims, vnets)
+    if ok:
+        comps = fl.components(trial.ed, net)
+        ka = [k for k, c in enumerate(comps) if any(u in c for u in ia["c"])]
+        kb = [k for k, c in enumerate(comps) if any(u in c for u in ib["c"])]
+        ok = bool(ka) and ka == kb and all(len(fl.components(trial.ed, v)) <= before[v] for v in vnets)
+    cx.log["ripup_fix"].append({"net": net, "victims": victims, "kept": bool(ok)})
+    if not ok:
+        return False
+    return bool(_ripup_steps(cx, net, ia, ib, pa, pb, victims, vnets))

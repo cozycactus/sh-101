@@ -457,7 +457,9 @@ def zone_fill(ed, z, clearance=CLEAR, min_thick=0.25):
             cut.append(Point(p.at).buffer(p.drill / 2 + HOLE_CLEAR))
     fill = out.difference(unary_union(cut)) if cut else out
     fill = fill.buffer(-min_thick / 2).buffer(min_thick / 2)
-    return [g for g in getattr(fill, "geoms", [fill]) if not g.is_empty and g.area > 1e-4]
+    # Task 12c: islands under 0.5 mm2 are left out - KiCad's own fill does not keep such slivers (J6-Pin_6's zone
+    # at 499.3, 204.8: a link into a 0.23 mm2 model island stayed unconnected for KiCad)
+    return [g for g in getattr(fill, "geoms", [fill]) if not g.is_empty and g.area > 0.5]
 
 
 def components(ed, net, region=None):

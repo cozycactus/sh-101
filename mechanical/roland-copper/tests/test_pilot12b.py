@@ -608,7 +608,7 @@ def test_r38_neck_cut_and_both_sides_netted():
     assert cx.log["r38"][0]["neck"] == ["fc9178b3"]
 
 
-def test_chain_of_netless_pieces_split_by_silk_is_reused():
+def test_chain_of_netless_pieces_split_by_silk_is_reused(monkeypatch):
     """Fix window: a lane split into two net-less unions by a legend (2.5 mm gap) joins two pads 60 mm apart only as
     a chain; both pieces take the net and the gaps between them and the pads are linked."""
     from shapely.ops import unary_union
@@ -621,6 +621,9 @@ def test_chain_of_netless_pieces_split_by_silk_is_reused():
         i["g"] = unary_union([g for _, g in i["gs"]])
     assert P.try_reuse(cx, "A", infos[0], infos[1]) is False             # no single piece continues both
     import fixpass
+    monkeypatch.setattr(fixpass, "drawing_ok", lambda f, a: False)        # the drawing shows a real gap: refused
+    assert not fixpass.try_reuse_chain(cx, "A", infos[0], infos[1])
+    monkeypatch.setattr(fixpass, "drawing_ok", lambda f, a: True)         # one trace or silk on the drawing
     assert fixpass.try_reuse_chain(cx, "A", infos[0], infos[1])
     assert cx.ed.items["c1"].net == "A" and cx.ed.items["c2"].net == "A" and _ncomp(cx, "A") == 1
     assert cx.log["reuse"][-1]["parts"] == 2
