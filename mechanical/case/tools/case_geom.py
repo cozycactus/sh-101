@@ -77,6 +77,12 @@ class Params:
     m4_edge_min: float = 5.0
     m3_first_hole: float = 7.62      # first panel column from the bar's left end
     m3_end_min: float = 2.5          # last M3 column to the bar end
+    # 1U tile panel (docs/superpowers/specs/2026-11-08-panel-1u-and-tile-design.md): left edge of the 1U
+    # panel at tile_1u_x from the 3U panel's left edge (21HP), its two M3 holes at 7.5 and 134.5 from its edge
+    tile_1u_x: float = 106.68
+    tile_1u_hole_a: float = 7.5
+    tile_1u_hole_b: float = 134.5
+    m3_hole_wall_min: float = 2.0    # min metal between M3 holes, and between an M3 hole and a bar edge
     m3_axes: tuple = ((5.4,), (39.05, 49.875), (172.375,))
     # rows (s from the lower edge of the 1U row)
     row_1u: float = 44.45
@@ -152,25 +158,58 @@ def _bar_problems(bars, p) -> list[str]:
         if a["s1"] > b["s0"] + 1e-9:
             out.append(f"bar {a['name']} intersects bar {b['name']}")
     out += _wall_problems(bars, p)
+    out += _hole_spacing_problems(bars, p)
+    return out
+
+
+def _planned_holes(b) -> list:
+    """(axis s, column x, machined by the workshop) for every M3 hole of the bar, the home-tapped
+    1U-axis holes included."""
+    out = []
+    for a, cols, tap in zip(b["m3_axes"], b["m3_axis_cols_x"], b["m3_tap"]):
+        for col in cols:
+            out.append((a, col, bool(tap and col in b["m3_tap_cols_x"])))
     return out
 
 
 def _wall_problems(bars, p) -> list[str]:
-    """Metal wall between each tapped M3 hole and the M4 end bore (C1 / M16).
+    """Metal wall between each tapped M3 hole and the M4 end bore (C1 / M16). The home-tapped 1U
+    holes are checked as well (they will exist, only the tapping is done later).
     M3: vertical cylinder r=m3_drill_r, d 0..m3_thread_len. M4: bore along x from the end,
     r=m4_drill_r, up to m4_drill_len + m4_cone, axis at d=m4_axis_depth."""
     out = []
     reach = p.m4_drill_len + p.m4_cone
     for b in bars:
         dd = max(0.0, b["m4_d"] - p.m3_thread_len)
-        for a in b["m3_tap_axes"]:
-            for col in b["m3_tap_cols_x"]:
-                for end, x in (("left", col), ("right", b["len"] - col)):
-                    dist = math.hypot(max(x - reach, 0.0), a - b["m4_s"], dd)
-                    wall = dist - p.m3_drill_r - p.m4_drill_r
-                    if wall < p.m3_wall_min - 1e-9:
-                        out.append(f"bar {b['name']}: M3 hole at x={col:.2f}, s={a} leaves {wall:.2f} mm "
-                                   f"of metal to the {end} M4 bore (< {p.m3_wall_min:g})")
+        for a, col, _ in _planned_holes(b):
+            if a in b["m3_tap_axes"] and col not in b["m3_tap_cols_x"]:
+                continue                          # deliberately untapped end column of a tapped axis
+            for end, x in (("left", col), ("right", b["len"] - col)):
+                dist = math.hypot(max(x - reach, 0.0), a - b["m4_s"], dd)
+                wall = dist - p.m3_drill_r - p.m4_drill_r
+                if wall < p.m3_wall_min - 1e-9:
+                    out.append(f"bar {b['name']}: M3 hole at x={col:.2f}, s={a} leaves {wall:.2f} mm "
+                               f"of metal to the {end} M4 bore (< {p.m3_wall_min:g})")
+    return out
+
+
+def _hole_spacing_problems(bars, p) -> list[str]:
+    """Metal wall >= m3_hole_wall_min between M3 holes of one bar and between a hole and the bar edge
+    (all planned holes, home-tapped ones included; untapped end columns of a tapped axis are skipped)."""
+    out = []
+    for b in bars:
+        holes = [(a, col) for a, col, _ in _planned_holes(b)
+                 if not (a in b["m3_tap_axes"] and col not in b["m3_tap_cols_x"])]
+        for a, col in holes:
+            edge = min(a - b["s0"], b["s1"] - a) - p.m3_drill_r
+            if edge < p.m3_hole_wall_min - 1e-9:
+                out.append(f"bar {b['name']}: M3 hole at x={col:.2f}, s={a} leaves {edge:.2f} mm to the bar edge")
+        for i, (a1, c1) in enumerate(holes):
+            for a2, c2 in holes[i + 1:]:
+                wall = math.hypot(a1 - a2, c1 - c2) - 2 * p.m3_drill_r
+                if wall < p.m3_hole_wall_min - 1e-9:
+                    out.append(f"bar {b['name']}: M3 holes ({c1:.2f}, {a1}) and ({c2:.2f}, {a2}) leave "
+                               f"{wall:.2f} mm of metal")
     return out
 
 
@@ -186,13 +225,21 @@ def _bars(p, th):
     spec = [("1U-bottom", 0.0, p.bar_w_outer, p.m3_axes[0]),
             ("mid", mid_c - p.bar_w_mid / 2, mid_c + p.bar_w_mid / 2, p.m3_axes[1]),
             ("3U-top", top - p.bar_w_outer, top, p.m3_axes[2])]
+    # 1U panel columns: panel edge -> bar x. The 3U panel's first hole sits e = first_hole - outline_left
+    # from the panel edge, the bar's left end is m3_first_hole before that hole.
+    outline_left = json.loads(PANEL_JSON.read_text())["outline"][0]
+    e = cols[0] - outline_left
+    edge_x = p.m3_first_hole - e                 # bar x of the 3U panel's left edge
+    cols_1u = [round(edge_x + p.tile_1u_x + h, 3) for h in (p.tile_1u_hole_a, p.tile_1u_hole_b)]
     bars = []
     for (name, s0, s1, axes), tap in zip(spec, p.m3_tap):
         outer = name != "mid"
         k = p.m3_end_untapped if outer else 0
         tcols = m3_cols[k:len(m3_cols) - k]
+        axis_cols = [list(cols_1u) if a < p.row_1u else list(m3_cols) for a in axes]
         bars.append({"name": name, "s0": s0, "s1": s1, "d0": 0.0, "d1": p.bar_t,
                      "len": p.bar_len, "m3_axes": list(axes), "m3_tap": list(tap),
+                     "m3_axis_cols_x": axis_cols,
                      "m3_tap_axes": [a for a, t_ in zip(axes, tap) if t_],
                      "m3_untapped_axes": [a for a, t_ in zip(axes, tap) if not t_],
                      "m4_s": (s0 + s1) / 2, "m4_d": p.m4_axis_depth,
@@ -534,9 +581,15 @@ def write_geometry(c: Case, path=OUT_JSON):
                           "'tail' (see variants) is the alternative with the back wall moved back.",
             "max_y0_extra": "40 mm: ASSUMPTION, cap on extra height the zone may cost",
             "standoff_d": "2.5 mm M3 pilot in wood: assumption",
-            "m3_cols_x": "from panels/sh101-panel-3u/panel.json rail_holes (unique x, sorted); "
-                         "bar left end = first_hole_x - 7.62; ALL three bars use the 3U columns: "
-                         "ASSUMPTION for the 1U bar until the 1U panel spec",
+            "m3_cols_x": "the 3U panel columns, from panels/sh101-panel-3u/panel.json rail_holes (unique "
+                         "x, sorted); bar left end = first_hole_x - 7.62. Kept on every bar as the 3U grid "
+                         "(Blender tap_lookup indexes the panel columns by it); it is NOT the column list "
+                         "of the 1U axes, use m3_axis_cols_x for that",
+            "m3_axis_cols_x": "per bar, parallel to m3_axes: the M3 columns (x from the bar's left end) "
+                              "of each axis. 3U axes = the 3U grid; 1U axes (s < row_1u) = the two holes "
+                              "of the 1U tile panel (spec 2026-11-08-panel-1u-and-tile-design.md): "
+                              "tile panel left edge tile_1u_x=106.68 from the 3U panel edge, holes at "
+                              "7.5 and 134.5 from its edge -> 114.30 and 241.30; tapped at home",
             "rail_axis_offset": "not used: Amendment 2, all rails are aluminium bars",
             "bars": "plan Global Constraints table; M4 on the bar section centre line",
             "m4_end_thread": "ruling M16: M4 tapped 4 mm full (m4_thread_len), tap drill 5 mm deep "

@@ -339,3 +339,41 @@ def test_m3_m4_wall_errors():
     c = cg.build(P())
     c.bars[2]["m3_tap_cols_x"] = c.bars[2]["m3_cols_x"]
     assert any("M4 bore" in m for m in cg.check(c))
+
+
+def test_1u_columns():
+    """1U tile panel holes (spec 2026-11-08): 114.30 and 241.30 from the bar's left end, derived
+    independently from panel.json (outline left edge, first rail hole) and the 21HP offset."""
+    d = json.loads((HERE.parents[2] / "panels/sh101-panel-3u/panel.json").read_text())
+    first = min(h["x"] for h in d["rail_holes"])
+    edge = d["outline"][0]
+    bar_left = first - 7.62                               # bar's left end in KiCad x
+    want = [edge + 106.68 + 7.5 - bar_left, edge + 106.68 + 134.5 - bar_left]
+    assert want == pytest.approx([114.30, 241.30], abs=0.005)
+    c = cg.build(P())
+    grid = bar(c, "mid")["m3_cols_x"]
+    for b in c.bars:
+        assert len(b["m3_axis_cols_x"]) == len(b["m3_axes"]) == len(b["m3_tap"])
+        for a, cols in zip(b["m3_axes"], b["m3_axis_cols_x"]):
+            if a < 44.45:                                  # 1U axes: s = 5.4, 39.05
+                assert cols == pytest.approx(want, abs=0.001)
+            else:                                          # 3U axes keep the 3U grid
+                assert cols == grid
+    # m3_cols_x stays the 3U grid on every bar (Blender tap_lookup indexes the panel columns by it)
+    assert all(b["m3_cols_x"] == grid for b in c.bars)
+    # the 1U holes stay home-tapped (M17): not in the tapped columns, axes not tapped
+    assert bar(c, "1U-bottom")["m3_tap_axes"] == [] and bar(c, "mid")["m3_untapped_axes"] == [39.05]
+
+
+def test_1u_columns_checked():
+    # a 1U hole 4 mm from the bar end is inside the M4 bore of the 1U-bottom bar even though it is home-tapped
+    with pytest.raises(cg.CaseError, match="M4 bore"):
+        cg.build(P(tile_1u_x=-3.62))
+    # a 1U axis too close to the bar edge: s=3.0 on the 12 mm bar leaves 3.0 - 1.25 = 1.75 mm
+    with pytest.raises(cg.CaseError, match="bar edge"):
+        cg.build(P(m3_axes=((3.0,), (39.05, 49.875), (172.375,))))
+    # hole-to-hole wall, synthetic bar
+    b = {"name": "x", "s0": 0.0, "s1": 20.0, "m3_axes": [5.0, 8.0], "m3_axis_cols_x": [[50.0], [50.0]],
+         "m3_tap": [True, False], "m3_tap_axes": [5.0], "m3_tap_cols_x": [50.0]}
+    msgs = cg._hole_spacing_problems([b], P())
+    assert any("leave 0.50 mm of metal" in m for m in msgs)      # 3.0 - 2.5

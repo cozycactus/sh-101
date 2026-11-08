@@ -723,8 +723,9 @@ def write_cutting_md(c, path):
 BAR_LAYERS = {"1U-bottom": "BAR_1U_BOTTOM", "mid": "BAR_MID", "3U-top": "BAR_3U_TOP"}
 
 
-def cols_mid(b):
-    return (b["m3_cols_x"][0] + b["m3_cols_x"][-1]) / 2
+def cols_mid(b, cols=None):
+    cols = b["m3_cols_x"] if cols is None else cols
+    return (cols[0] + cols[-1]) / 2
 
 
 def _bars_drawing(c, pdf: bool):
@@ -760,7 +761,7 @@ def _bars_drawing(c, pdf: bool):
         d.text(10, y - 4, "BAR %s: %.1f x %.1f x %.1f" % (b["name"], w, p.bar_t, L), 8, "l", lay)
         # top view
         d.poly([(ox, yb), (ox + L, yb), (ox + L, yb + w), (ox, yb + w)], lay + "_TOP", 0.5)
-        for a in b["m3_axes"]:
+        for a, acols in zip(b["m3_axes"], b["m3_axis_cols_x"]):
             ya = yb + (a - b["s0"])
             if a in b["m3_tap_axes"]:
                 d.line(ox - 3, ya, ox + L + 3, ya, lay, 0.12)
@@ -769,22 +770,31 @@ def _bars_drawing(c, pdf: bool):
                     d.cross(ox + xc, ya, 2.5, lay, 0.12)
             else:
                 d.line(ox - 3, ya, ox + L + 3, ya, lay, 0.12, dash=(4.0, 2.0))
-                d.text(ox + cols_mid(b), ya + 1.0, "NOT MACHINED: tap at home after the 1U panel spec",
-                       6, "c", lay)
+                for xc in acols:                  # planned home-tapped holes: crosses only, no circles
+                    d.cross(ox + xc, ya, 2.5, lay + "_HOME", 0.12)
+                d.text(ox + cols_mid(b, acols), ya + 1.0,
+                       "NOT MACHINED: tap at home after the 1U panel spec (planned x = %s)" %
+                       ", ".join("%.2f" % v for v in acols), 6, "c", lay)
         # M3 axis offsets from the edges
         for k, a in enumerate(b["m3_axes"]):
             d.text(ox, yb - 5 - 4 * k, "M3 axis s=%.3f: %.3f from the lower edge, %.3f from the upper edge%s" %
                    (a, a - b["s0"], b["s1"] - a, "" if a in b["m3_tap_axes"] else "  (NOT MACHINED)"),
                    6, "l", lay)
         # column dimensions
-        cols = b["m3_cols_x"]
+        # the dimensioned columns belong to the first machined axis; a bar with none (1U-bottom) shows
+        # its home-tapped columns instead
+        ax_i = next((i for i, a in enumerate(b["m3_axes"]) if a in b["m3_tap_axes"]), 0)
+        cols = b["m3_axis_cols_x"][ax_i]
+        home = b["m3_axes"][ax_i] not in b["m3_tap_axes"]
         d.dim_h(ox, ox + cols[0], yb + w + 4, "%.2f" % cols[0], lay, 6)
         pitch = cols[1] - cols[0]
         d.dim_h(ox + cols[0], ox + cols[1], yb + w + 4, "%.2f" % pitch, lay, 6)
         d.dim_h(ox + cols[-1], ox + L, yb + w + 4, "%.2f" % (L - cols[-1]), lay, 6)
         d.dim_h(ox, ox + L, yb + w + 11, "%.1f" % L, lay, 7)
-        d.text(ox + cols[1] + (cols[2] - cols[1]) / 2, yb + w + 4.2, "columns at x = " +
-               ", ".join("%.2f" % v for v in cols), 6, "c", lay)
+        xm = cols[1] + (cols[2] - cols[1]) / 2 if len(cols) > 2 else cols_mid(b, cols)
+        d.text(ox + xm, yb + w + (4.2 if len(cols) > 2 else 8.3), ("HOME-TAPPED columns (not machined) at x = " if home
+                                       else "columns at x = ") + ", ".join("%.2f" % v for v in cols),
+               6, "c", lay)
         # hidden M4 holes in the top view (from both ends)
         for xe, sgn in ((ox, 1), (ox + L, -1)):
             ym = yb + (b["m4_s"] - b["s0"])
@@ -836,7 +846,7 @@ def write_bars_dxf(c, path):
     layers = {"TEXT": 7, "TITLE": 7, "NOTE": 7, "DIM": 8}
     for b in c.bars:
         lay = BAR_LAYERS[b["name"]]
-        for suf, col in (("", 3), ("_TOP", 7), ("_END", 5), ("_HIDDEN", 8)):
+        for suf, col in (("", 3), ("_TOP", 7), ("_END", 5), ("_HIDDEN", 8), ("_HOME", 6)):
             layers[lay + suf] = col
     write_dxf_file(d, path, layers, with_text=True)
 

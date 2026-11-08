@@ -211,8 +211,15 @@ def test_bars_drawing(mode, tmp_path):
     assert len(circles) == sum(len(b["m3_tap_cols_x"]) * len(b["m3_tap_axes"]) + 2 for b in c.bars)
     assert sum(1 for b in c.bars for _ in b["m3_tap_axes"]) == 2
     texts = [e["text"] for e in ents if e["type"] == "TEXT"]
-    # NOT MACHINED labelled construction lines for the two 1U axes
+    # NOT MACHINED labelled construction lines for the two 1U axes, with the planned home columns
     assert sum(t.startswith("NOT MACHINED: tap at home after the 1U panel spec") for t in texts) == 2
+    assert sum("planned x = 114.30, 241.30" in t for t in texts) == 2
+    # the planned home-tapped holes are crosses on a _HOME layer (no circles: nothing to drill)
+    for name in ("BAR_1U_BOTTOM", "BAR_MID"):
+        home = [e for e in ents if e["type"] == "LINE" and e["layer"] == name + "_HOME"]
+        assert len(home) == 4                         # 2 crosses x 2 lines
+        assert not [e for e in circles if e["layer"] == name + "_HOME"]
+    assert not [e for e in ents if e["layer"] == "BAR_3U_TOP_HOME"]
     assert any("thread >= 5 mm full from the TOP face, drill 8 mm deep" in t for t in texts)
     assert any("thread 4 mm full, tap drill 3.3 x 5 mm deep" in t and "axis 4 mm below the top face" in t
                for t in texts)
@@ -302,6 +309,7 @@ def test_geometry_json_is_current():
         assert a["name"] == b["name"] and a["m3_cols_x"] == pytest.approx(b["m3_cols_x"], abs=1e-6)
         assert a["m4_cheek"] == pytest.approx(list(b["m4_cheek"]), abs=1e-6)
         assert a["m3_tap_axes"] == b["m3_tap_axes"]
+        assert a["m3_axis_cols_x"] == [pytest.approx(r, abs=1e-6) for r in b["m3_axis_cols_x"]]
         assert a["m3_tap_cols_x"] == pytest.approx(b["m3_tap_cols_x"], abs=1e-6)
     for k in ("x", "y", "y_abs", "hole_d", "cb_d", "cb_depth", "remaining", "nut_depth", "nut_r"):
         assert doc["dc_jack"][k] == pytest.approx(c.dc_jack[k], abs=1e-6), k
