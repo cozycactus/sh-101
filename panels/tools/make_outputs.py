@@ -1,5 +1,5 @@
-"""Task 6 outputs of the 3U front panel panels/sh101-panel-3u/ (run after make_panel.py; reads the panel, never the
-control board):
+"""Task 6 outputs of the front panels panels/sh101-panel-3u/ (default) and panels/sh101-panel-1u/ (Task 5); run after
+make_panel.py / make_panel_1u.py.  Reads the panel, never the control board.
 
   fab       fab/  Gerbers + drill + zip for JLCPCB aluminium 1.6 mm (USER decision 2026-11-07) and README.md with the
             order parameters.  Settings follow JLCPCB's "how to generate gerber and drill files in KiCad 9": Protel
@@ -9,13 +9,14 @@ control board):
             holes), F.Silkscreen (white graphics), Edge.Cuts (outline + every milled slot / hole as a closed contour);
             KiCad's .gbrjob is left out (it declares 2 copper layers).
             Nothing is ordered or uploaded.
-  step      sh101-panel-3u.step: board (with mask and silkscreen faces) + the cap / knob models.
+  step      <stem>.step: board (with mask and silkscreen faces) + the cap / knob models.
   renders   render_front.png, render_iso.png (full panel, >= 6000 px wide) and render_closeup_<section>.png, made with
             kicad-cli pcb render --quality high on a transparent background, then put on a light studio backdrop with
             the cut-outs filled dark (what an opening shows in the assembled module) and a soft shadow.
 
-usage: mechanical/roland-copper/.venv/bin/python panels/tools/make_outputs.py [fab] [step] [renders | front iso closeups]
-       (default: fab step renders)
+usage: mechanical/roland-copper/.venv/bin/python panels/tools/make_outputs.py [--project 3u|1u|PATH]
+       [fab] [step] [renders | front iso closeups]
+       (default: the 3U project, fab step renders; behaviour of the 3U project is unchanged)
 """
 from __future__ import annotations
 
@@ -25,12 +26,14 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PANELS = ROOT / "panels"
-PROJECT = PANELS / "sh101-panel-3u"
-STEM = "sh101-panel-3u"
+PROJECTS = {"3u": PANELS / "sh101-panel-3u", "1u": PANELS / "sh101-panel-1u"}
+PROJECT = PROJECTS["3u"]
+STEM = PROJECT.name
 PCB = PROJECT / f"{STEM}.kicad_pcb"
 FAB = PROJECT / "fab"
 STEP = PROJECT / f"{STEM}.step"
@@ -40,6 +43,43 @@ MODEL_VARS = ["-D", f"KICAD9_3DMODEL_DIR={MODELS}", "-D", f"KICAD10_3DMODEL_DIR=
 LAYERS = ["F.Cu", "F.Mask", "F.Silkscreen", "Edge.Cuts"]
 ZIP = FAB / f"{STEM}-jlcpcb.zip"
 MAX_COMMIT = 5 * 1024 * 1024
+
+
+@dataclass(frozen=True)
+class Paths:
+    """Files of one panel project; default is the 3U panel (unchanged)."""
+    dir: Path
+    stem: str
+
+    @property
+    def pcb(self):
+        return self.dir / f"{self.stem}.kicad_pcb"
+
+    @property
+    def fab(self):
+        return self.dir / "fab"
+
+    @property
+    def step(self):
+        return self.dir / f"{self.stem}.step"
+
+    @property
+    def zip(self):
+        return self.fab / f"{self.stem}-jlcpcb.zip"
+
+
+def paths(project=None):
+    """Paths of the 3U project (None / "3u"), the 1U project ("1u"), or an explicit project directory / PCB."""
+    if project is None or project == "3u":
+        d = PROJECT
+    elif project == "1u":
+        d = PROJECTS["1u"]
+    elif project in PROJECTS:
+        d = PROJECTS[project]
+    else:
+        d = Path(project)
+        d = d.parent if d.suffix == ".kicad_pcb" else d
+    return Paths(d.resolve(), d.name)
 
 PAN_MM = 41.22          # kicad-cli render: one --pan unit in board millimetres (measured on this board, any zoom)
 PX_PER_MM_ZOOM_H = 0.00187   # panel pixels per mm per (zoom x image height), measured (top view, orthographic)
@@ -53,8 +93,8 @@ def cli(*args):
 
 
 # ----------------------------------------------------------------------------------------------- fab
-def _panel_facts():
-    pj = json.loads((PROJECT / "panel.json").read_text())
+def _panel_facts(P=Paths(PROJECT, STEM)):
+    pj = json.loads((P.dir / "panel.json").read_text())
     x0, y0, x1, y1 = pj["outline"]
     ops = pj["openings"]
     milled = [o for o in ops if o["cut"] == "edge"]
@@ -62,10 +102,11 @@ def _panel_facts():
     return {"w": round(x1 - x0, 3), "h": round(y1 - y0, 3), "slots": [o for o in milled if o["shape"] == "slot"],
             "milled_round": [o for o in milled if o["shape"] == "circle"], "drilled": drilled,
             "rail": len(pj["rail_holes"]), "standoff": len(pj["standoff_holes"]),
-            "pipe": [o for o in ops if o["kind"] == "led"]}
+            "pipe": [o for o in ops if o["kind"] == "led" and o["cut"] == "npth"],
+            "label": "1U 28HP" if P.stem.endswith("-1u") else "3U 104HP"}
 
 
-def _readme(files, facts):
+def _readme(files, facts, P=Paths(PROJECT, STEM)):
     import panel_geom as pg
     slots = facts["slots"]
     sw = sorted({o["width"] for o in slots})
@@ -74,15 +115,31 @@ def _readme(files, facts):
     for h in facts["drilled"]:
         ds[h["d"]] = ds.get(h["d"], 0) + 1
     drilled = ", ".join(f"{n} × ⌀{d:g}" for d, n in sorted(ds.items()))
+    detail = f"Eurorack rail holes ({facts['rail']}), panel standoff holes ({facts['standoff']})"
+    if facts["pipe"]:
+        detail += f", Bivar PLP2-125 light-pipe holes ({len(facts['pipe'])})"
+    slots_tail = (f"  (slots {', '.join(f'{w:g}' for w in sw)} mm wide; JLC aluminium minimum slot width 1.6 mm) "
+                  f"and the milled round\n  holes {mr} (JLC drills only up to {pg.MAX_DRILL:g} mm)."
+                  if mr else
+                  f"  (slots {', '.join(f'{w:g}' for w in sw)} mm wide; JLC aluminium minimum slot width 1.6 mm);\n"
+                  f"  no milled round holes (JLC drills only up to {pg.MAX_DRILL:g} mm).")
+    drilled_body = (f"Eurorack rail holes ({facts['rail']}), panel standoff holes\n"
+                    f"  ({facts['standoff']}), Bivar PLP2-125 light-pipe holes ({len(facts['pipe'])}). Do not plate."
+                    if facts["pipe"] else
+                    f"Eurorack rail holes ({facts['rail']}), panel standoff holes ({facts['standoff']}). Do not plate.")
+    final_check = (f"the outline is {facts['w']:g} × {facts['h']:g}, all {len(slots)} slots and "
+                   f"{len(facts['milled_round'])} large\nround holes are cut" if facts["milled_round"] else
+                   f"the outline is {facts['w']:g} × {facts['h']:g}, all {len(slots)} slots are cut")
+    maker = ("make_panel.py" if P.stem.endswith("-3u") else "make_panel_1u.py")
     flist = "\n".join(f"| `{f.name}` | {_what(f.name)} |" for f in files)
-    return f"""# SH-101 front panel 3U 104HP — files for JLCPCB
+    return f"""# SH-101 front panel {facts['label']} — files for JLCPCB
 
-Generated by `panels/tools/make_outputs.py fab` from `panels/sh101-panel-3u/{STEM}.kicad_pcb`
-(itself generated by `panels/tools/make_panel.py`). **Nothing has been ordered or uploaded** — the order is placed by
+Generated by `panels/tools/make_outputs.py fab` from `panels/{P.stem}/{P.stem}.kicad_pcb`
+(itself generated by `panels/tools/{maker}`). **Nothing has been ordered or uploaded** — the order is placed by
 the user. Fab choice: USER decision 2026-11-07 — JLCPCB, aluminium 1.6 mm, black mask, white silkscreen
 (`panels/fab.md`; PCBWay 2.0 mm stays the documented alternative).
 
-Upload: `{ZIP.name}` (all Gerbers and both drill files, plain English names, as JLCPCB asks).
+Upload: `{P.zip.name}` (all Gerbers and both drill files, plain English names, as JLCPCB asks).
 
 ## Order parameters (cart.jlcpcb.com/quote)
 
@@ -90,7 +147,7 @@ Upload: `{ZIP.name}` (all Gerbers and both drill files, plain English names, as 
 |---|---|
 | Base Material | **Aluminum** |
 | Layers | 1 |
-| Dimensions | **528 × 128.5 mm** (Edge.Cuts {facts['w']:g} × {facts['h']:g}; JLC aluminium max 602 × 506) |
+| Dimensions | **{facts['w']:g} × {facts['h']:g} mm** (Edge.Cuts {facts['w']:g} × {facts['h']:g}; JLC aluminium max 602 × 506) |
 | PCB Qty (Quantity) | — left to the user |
 | Product Type | Industrial / Consumer electronics |
 | Different Design | 1 |
@@ -110,13 +167,11 @@ Upload: `{ZIP.name}` (all Gerbers and both drill files, plain English names, as 
 |---|---|
 {flist}
 
-- **NPTH milled slots/holes on Edge.Cuts** (`*-Edge_Cuts.gm1`): the 528 × 128.5 outline plus {len(slots)} slots
-  (slots {', '.join(f'{w:g}' for w in sw)} mm wide; JLC aluminium minimum slot width 1.6 mm) and the milled round
-  holes {mr} (JLC drills only up to {pg.MAX_DRILL:g} mm). Corners of the slots are rounded with r {pg.ROUTER_R:g} mm
+- **NPTH milled slots/holes on Edge.Cuts** (`*-Edge_Cuts.gm1`): the {facts['w']:g} × {facts['h']:g} outline plus {len(slots)} slots
+{slots_tail} Corners of the slots are rounded with r {pg.ROUTER_R:g} mm
   (JLC does not publish the aluminium router radius; a 1.6 mm cutter is assumed from the 1.6 mm minimum slot —
   confirm at the engineering review).
-- **Drilled, non-plated** (`*-NPTH.drl`): {drilled} — Eurorack rail holes ({facts['rail']}), panel standoff holes
-  ({facts['standoff']}), Bivar PLP2-125 light-pipe holes ({len(facts['pipe'])}). Do not plate. `*-PTH.drl` is empty
+- **Drilled, non-plated** (`*-NPTH.drl`): {drilled} — {drilled_body} `*-PTH.drl` is empty
   (KiCad writes it with separate PTH / NPTH files; JLC asks for both).
 - **F.Mask** (`*-F_Mask.gts`): black mask over the whole face; openings only at the drilled holes.
 - **F.Silkscreen** (`*-F_Silkscreen.gto`): white SH-101 graphics as filled outlines (no fonts needed): lines ≥ 0.15 mm,
@@ -125,8 +180,7 @@ Upload: `{ZIP.name}` (all Gerbers and both drill files, plain English names, as 
 - Gerber X2 with netlist attributes, Protel extensions, 4.6 mm; Excellon mm, decimal, absolute origin. No Gerber job
   file: KiCad's would declare 2 copper layers (KiCad always has two), which contradicts the 1-layer order.
 
-Before paying, open the zip in JLC's Gerber viewer and check: the outline is 528 × 128.5, all 20 slots and 3 large
-round holes are cut, the silkscreen is complete and no order number is placed on the face.
+Before paying, open the zip in JLC's Gerber viewer and check: {final_check}, the silkscreen is complete and no order number is placed on the face.
 """
 
 
@@ -140,34 +194,36 @@ def _what(name):
     return ""
 
 
-def fab():
-    if FAB.exists():
-        shutil.rmtree(FAB)
-    FAB.mkdir(parents=True)
-    out = str(FAB) + "/"
-    cli("pcb", "export", "gerbers", "-o", out, "--layers", ",".join(LAYERS), "--precision", "6", str(PCB))
+def fab(project=None):
+    P = paths(project)
+    if P.fab.exists():
+        shutil.rmtree(P.fab)
+    P.fab.mkdir(parents=True)
+    out = str(P.fab) + "/"
+    cli("pcb", "export", "gerbers", "-o", out, "--layers", ",".join(LAYERS), "--precision", "6", str(P.pcb))
     cli("pcb", "export", "drill", "-o", out, "--format", "excellon", "--drill-origin", "absolute",
         "--excellon-zeros-format", "decimal", "--excellon-oval-format", "alternate", "--excellon-units", "mm",
-        "--excellon-separate-th", str(PCB))
-    for p in FAB.glob("*.gbrjob"):              # KiCad's job file says LayerNumber 2 (KiCad's two copper layers): left
+        "--excellon-separate-th", str(P.pcb))
+    for p in P.fab.glob("*.gbrjob"):            # KiCad's job file says LayerNumber 2 (KiCad's two copper layers): left
         p.unlink()                              # out so that nothing contradicts the 1-layer aluminium order
-    files = sorted(p for p in FAB.iterdir() if p.is_file())
-    with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
+    files = sorted(p for p in P.fab.iterdir() if p.is_file())
+    with zipfile.ZipFile(P.zip, "w", zipfile.ZIP_DEFLATED) as z:
         for p in files:
             z.write(p, p.name)
-    (FAB / "README.md").write_text(_readme(files + [ZIP], _panel_facts()))
-    print("fab:", ", ".join(p.name for p in sorted(FAB.iterdir())))
+    (P.fab / "README.md").write_text(_readme(files + [P.zip], _panel_facts(P), P))
+    print("fab:", ", ".join(p.name for p in sorted(P.fab.iterdir())))
 
 
 # ----------------------------------------------------------------------------------------------- step
-def step():
-    cli("pcb", "export", "step", *MODEL_VARS, "-f", "--include-silkscreen", "--include-soldermask", "-o", str(STEP),
-        str(PCB))
-    size = STEP.stat().st_size
+def step(project=None):
+    P = paths(project)
+    cli("pcb", "export", "step", *MODEL_VARS, "-f", "--include-silkscreen", "--include-soldermask", "-o", str(P.step),
+        str(P.pcb))
+    size = P.step.stat().st_size
     if size >= MAX_COMMIT:                      # the silkscreen faces are the bulk: drop them rather than the knobs
-        cli("pcb", "export", "step", *MODEL_VARS, "-f", "--include-soldermask", "-o", str(STEP), str(PCB))
-        size = STEP.stat().st_size
-    print(f"step: {STEP.name} {size / 1e6:.2f} MB")
+        cli("pcb", "export", "step", *MODEL_VARS, "-f", "--include-soldermask", "-o", str(P.step), str(P.pcb))
+        size = P.step.stat().st_size
+    print(f"step: {P.step.name} {size / 1e6:.2f} MB")
 
 
 # ----------------------------------------------------------------------------------------------- renders
@@ -182,9 +238,9 @@ LIGHT_ANGLED = ("--light-side", "0.12", "--light-side-elevation", "70", "--light
 LIGHT_CLOSE = ("--light-side", "0.1", "--light-side-elevation", "75", "--light-top", "0.5", "--light-camera", "0.3")
 
 
-def _render(out, width, height, *view):
+def _render(out, width, height, pcb, *view):
     cli("pcb", "render", *MODEL_VARS, "--use-board-stackup-colors", "--quality", "high", "--background",
-        "transparent", "--width", str(width), "--height", str(height), *view, "-o", str(out), str(PCB))
+        "transparent", "--width", str(width), "--height", str(height), *view, "-o", str(out), str(pcb))
 
 
 def _studio(src, dst, flood="all", margin=0.03, shadow=True, crop=True):
@@ -223,64 +279,97 @@ def _studio(src, dst, flood="all", margin=0.03, shadow=True, crop=True):
     return base.size
 
 
-def _panel_frame():
-    pj = json.loads((PROJECT / "panel.json").read_text())
+def _panel_frame(P):
+    pj = json.loads((P.dir / "panel.json").read_text())
     x0, y0, x1, y1 = pj["outline"]
     return pj, ((x0 + x1) / 2, (y0 + y1) / 2)
 
 
-CLOSEUPS = {                       # name: (sections, extra margin mm)
-    "vco_mixer": (("VCO", "SOURCE MIXER"), 6.0),
-    "vcf": (("VCF",), 8.0),
-    "env": (("VCA", "ENV"), 6.0),
+# Close-ups: names are either section frames of panel.json (3U) or button openings (1U).  The 3U numbers keep the
+# approved renders; the 1U zoom is measured on its 6000 x 3200 tilted view (0.0068 panel px per mm per zoom x height,
+# the section ~90 % of the width).
+RENDER = {
+    "sh101-panel-3u": {
+        "front_h": 0.26, "closeup_px": PX_PER_MM_ZOOM_H, "closeup_fill": 1.0,
+        "closeups": {"vco_mixer": (("VCO", "SOURCE MIXER"), 6.0), "vcf": (("VCF",), 8.0),
+                     "env": (("VCA", "ENV"), 6.0)},
+    },
+    "sh101-panel-1u": {
+        "front_h": 0.30, "closeup_px": 0.0068, "closeup_fill": 0.9,
+        "closeups": {"buttons": (("SW13", "SW12", "SW11"), 6.0)},
+    },
 }
 
 
-def renders(parts=("front", "iso", "closeups"), width=8000):
-    pj, (cx, cy) = _panel_frame()
-    frames = pj["graphics"]["frames"]
+def _closeup_span(pj, secs, extra):
+    """x range (mm) of a close-up: section frames, or opening centres + half the slot length for button refs."""
+    frames = pj.get("graphics", {}).get("frames", {})
+    if all(s in frames for s in secs):
+        return (min(frames[s][0] for s in secs) - extra, max(frames[s][2] for s in secs) + extra)
+    ops = {o["ref"]: o for o in pj["openings"]}
+    spans = [(ops[s]["cx"] - ops[s]["length"] / 2, ops[s]["cx"] + ops[s]["length"] / 2) for s in secs]
+    return min(a for a, _ in spans) - extra, max(b for _, b in spans) + extra
+
+
+def renders(parts=("front", "iso", "closeups"), width=8000, project=None):
+    P = paths(project)
+    cfg = RENDER.get(P.stem, RENDER["sh101-panel-3u"])
+    pj, (cx, cy) = _panel_frame(P)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         # front: orthographic top view, the panel ~90 % of the width
-        h = int(width * 0.26)
+        h = int(width * cfg["front_h"])
         if "front" in parts:
-            _render(tmp / "front.png", width, h, "--side", "top", "--zoom", "3.6", *LIGHT_FRONT)
-            print("render_front.png", _studio(tmp / "front.png", PROJECT / "render_front.png", margin=0.02))
+            _render(tmp / "front.png", width, h, P.pcb, "--side", "top", "--zoom", "3.6", *LIGHT_FRONT)
+            print("render_front.png", _studio(tmp / "front.png", P.dir / "render_front.png", margin=0.02))
         # angled: perspective 3/4 view from the front, slightly from the right
         if "iso" in parts:
-            _render(tmp / "iso.png", 9000, 4500, "--side", "top", "--rotate", "-50,0,8", "--perspective", "--zoom",
-                    "1.6", *LIGHT_ANGLED)
-            print("render_iso.png", _studio(tmp / "iso.png", PROJECT / "render_iso.png", margin=0.02))
+            _render(tmp / "iso.png", 9000, 4500, P.pcb, "--side", "top", "--rotate", "-50,0,8", "--perspective",
+                    "--zoom", "1.6", *LIGHT_ANGLED)
+            print("render_iso.png", _studio(tmp / "iso.png", P.dir / "render_iso.png", margin=0.02))
         # close-ups: orthographic, tilted 30 deg, panned to the sections (full panel height in the frame)
-        for name, (secs, extra) in (CLOSEUPS.items() if "closeups" in parts else ()):
-            fx0 = min(frames[s][0] for s in secs) - extra
-            fx1 = max(frames[s][2] for s in secs) + extra
+        for name, (secs, extra) in (cfg["closeups"].items() if "closeups" in parts else ()):
+            fx0, fx1 = _closeup_span(pj, secs, extra)
             cw, ch = 6000, 3200
-            zoom = cw / (fx1 - fx0) / (PX_PER_MM_ZOOM_H * ch)
+            zoom = cfg["closeup_fill"] * cw / (fx1 - fx0) / (cfg["closeup_px"] * ch)
             pan = -((fx0 + fx1) / 2 - cx) / PAN_MM
-            _render(tmp / f"{name}.png", cw, ch, "--side", "top", "--rotate", "-30,0,0", "--zoom", f"{zoom:.3f}",
-                    "--pan", f"{pan:.4f},0,0", *LIGHT_CLOSE)
+            _render(tmp / f"{name}.png", cw, ch, P.pcb, "--side", "top", "--rotate", "-30,0,0", "--zoom",
+                    f"{zoom:.3f}", "--pan", f"{pan:.4f},0,0", *LIGHT_CLOSE)
             print(f"render_closeup_{name}.png",
-                  _studio(tmp / f"{name}.png", PROJECT / f"render_closeup_{name}.png", flood="rows", shadow=False,
+                  _studio(tmp / f"{name}.png", P.dir / f"render_closeup_{name}.png", flood="rows", shadow=False,
                           crop=False))
-    for p in sorted(PROJECT.glob("render_*.png")):
+    for p in sorted(P.dir.glob("render_*.png")):
         if p.stat().st_size >= MAX_COMMIT:
             print(f"WARNING {p.name} {p.stat().st_size / 1e6:.1f} MB >= 5 MB (not for git)")
 
 
-def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
+def main(argv=None, project=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    for flag in ("--project", "-p"):
+        if flag in argv:
+            i = argv.index(flag)
+            if i + 1 >= len(argv):
+                raise SystemExit(f"{flag} needs a project: 3u, 1u or a path")
+            project = argv[i + 1]
+            del argv[i:i + 2]
+    project = next((a.split("=", 1)[1] for a in argv if a.startswith("--project=")), project)
+    argv = [a for a in argv if not a.startswith("--project=")]
+    if project is None:
+        pos = next((a for a in argv if a in PROJECTS), None)     # also accept `make_outputs.py 1u fab`
+        if pos:
+            project = pos
+            argv.remove(pos)
     what = argv or ["fab", "step", "renders"]
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     if "fab" in what:
-        fab()
+        fab(project)
     if "step" in what:
-        step()
+        step(project)
     if "renders" in what:
-        renders()
+        renders(project=project)
     sub = [w for w in what if w in ("front", "iso", "closeups")]
     if sub:
-        renders(sub)
+        renders(sub, project=project)
 
 
 if __name__ == "__main__":

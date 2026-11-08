@@ -1835,6 +1835,622 @@
 		(layer "Edge.Cuts")
 		(uuid "5a8ae0ed-c869-53f4-bf33-ac295cb00884")
 	)
+	(footprint "sh-101:Panel_Knob_B32-1310"
+		(layer "F.Cu")
+		(uuid "e0476be8-b692-522e-a788-c91e041f8e49")
+		(at 116.66 115)
+		(descr "Omron 12.0 x 12.0 x 5.5 mm black cap on SW14, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/black_cap_12mm_b32-1310.stp; origin at the middle of the underside, height along +y. Place it at the button axis; z offset = cap top above the panel face (1.4 mm) - cap height = -4.1 mm.")
+		(tags "panel knob cap 3D board-only")
+		(property "Reference" "CAP_SW14"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7f5b4302-5162-5f8f-b441-1203f7bd6a95")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Omron B32-1310 black cap"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8ef96491-d4ab-57a1-8b22-9e2da3b2f025")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/en/ProductDetail/Aratas/B32-1310"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0384fc49-6802-5bc2-8e73-d6a2307e6b7b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "B32-1310 button cap on SW14"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71585a1d-3b54-5ba0-8b6c-836b504aaeef")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -6 -6)
+			(end 6 6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+		)
+		(fp_line
+			(start -6 0)
+			(end 6 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../lib/3dmodels/black_cap_12mm_b32-1310.stp"
+			(offset
+				(xyz 0 0 -4.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
+	)
+	(footprint "sh-101:Panel_Knob_B32-1310"
+		(layer "F.Cu")
+		(uuid "0c4b3916-bfbf-5e32-aa4b-6c5cef0ea786")
+		(at 134.44 115)
+		(descr "Omron 12.0 x 12.0 x 5.5 mm black cap on SW13, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/black_cap_12mm_b32-1310.stp; origin at the middle of the underside, height along +y. Place it at the button axis; z offset = cap top above the panel face (1.4 mm) - cap height = -4.1 mm.")
+		(tags "panel knob cap 3D board-only")
+		(property "Reference" "CAP_SW13"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78cdae21-9aec-5475-a6c4-36af6deebbf0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Omron B32-1310 black cap"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "45c97e2e-72ca-587a-a60d-2061741648b4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/en/ProductDetail/Aratas/B32-1310"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "301b3bfe-1517-56b0-8686-d4fff371edfb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "B32-1310 button cap on SW13"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "81e2c83d-99b9-568f-819b-5ff84bf5a95e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -6 -6)
+			(end 6 6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+		)
+		(fp_line
+			(start -6 0)
+			(end 6 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../lib/3dmodels/black_cap_12mm_b32-1310.stp"
+			(offset
+				(xyz 0 0 -4.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
+	)
+	(footprint "sh-101:Panel_Knob_B32-1310"
+		(layer "F.Cu")
+		(uuid "979662c1-56d0-5a30-8832-6417e699c89e")
+		(at 152.22 115)
+		(descr "Omron 12.0 x 12.0 x 5.5 mm black cap on SW12, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/black_cap_12mm_b32-1310.stp; origin at the middle of the underside, height along +y. Place it at the button axis; z offset = cap top above the panel face (1.4 mm) - cap height = -4.1 mm.")
+		(tags "panel knob cap 3D board-only")
+		(property "Reference" "CAP_SW12"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "545f9e69-af98-512a-9f87-2110d5398ad1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Omron B32-1310 black cap"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9bdc49a1-027e-5158-8a21-52eb2673e82d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/en/ProductDetail/Aratas/B32-1310"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e21f0ac3-bfba-51f2-928b-a744a98bed9c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "B32-1310 button cap on SW12"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d06d8c6-e4cc-5a2d-b434-abed88deafad")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -6 -6)
+			(end 6 6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+		)
+		(fp_line
+			(start -6 0)
+			(end 6 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../lib/3dmodels/black_cap_12mm_b32-1310.stp"
+			(offset
+				(xyz 0 0 -4.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
+	)
+	(footprint "sh-101:Panel_Knob_B32-1310"
+		(layer "F.Cu")
+		(uuid "513c3d2a-18d2-53ee-a37f-d5b26446bcca")
+		(at 170 115)
+		(descr "Omron 12.0 x 12.0 x 5.5 mm black cap on SW11, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/black_cap_12mm_b32-1310.stp; origin at the middle of the underside, height along +y. Place it at the button axis; z offset = cap top above the panel face (1.4 mm) - cap height = -4.1 mm.")
+		(tags "panel knob cap 3D board-only")
+		(property "Reference" "CAP_SW11"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "20dca776-2a6c-5050-bc1e-cdb206d7c3a4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Omron B32-1310 black cap"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e8ae2fdf-0dc3-5fd3-bc10-9cfdb1848487")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/en/ProductDetail/Aratas/B32-1310"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "030ac2df-c25f-54ac-a419-43cce6ba8eb1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "B32-1310 button cap on SW11"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6996df8c-5a45-5d5f-9539-828ffe207936")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -6 -6)
+			(end 6 6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+		)
+		(fp_line
+			(start -6 0)
+			(end 6 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../lib/3dmodels/black_cap_12mm_b32-1310.stp"
+			(offset
+				(xyz 0 0 -4.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
+	)
+	(footprint "sh-101:Panel_Knob_B32-1310"
+		(layer "F.Cu")
+		(uuid "5e11f2f4-330e-59a4-ad45-13ae56ff7e43")
+		(at 187.78 115)
+		(descr "Omron 12.0 x 12.0 x 5.5 mm black cap on SW10, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/black_cap_12mm_b32-1310.stp; origin at the middle of the underside, height along +y. Place it at the button axis; z offset = cap top above the panel face (1.4 mm) - cap height = -4.1 mm.")
+		(tags "panel knob cap 3D board-only")
+		(property "Reference" "CAP_SW10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f934ce92-4fb5-56a7-abef-76ccaf83d860")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Omron B32-1310 black cap"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6f96fc83-ee56-512b-9b2c-d3ebef66aed7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/en/ProductDetail/Aratas/B32-1310"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "28964cef-c2ab-5695-b79c-d18bb532d847")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "B32-1310 button cap on SW10"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b512ebf5-cdd1-540d-9249-05b40abbc191")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -6 -6)
+			(end 6 6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+		)
+		(fp_line
+			(start -6 0)
+			(end 6 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../lib/3dmodels/black_cap_12mm_b32-1310.stp"
+			(offset
+				(xyz 0 0 -4.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
+	)
+	(footprint "sh-101:Panel_Knob_B32-1310"
+		(layer "F.Cu")
+		(uuid "b034607a-c732-54b8-afbe-1514682f947a")
+		(at 205.56 115)
+		(descr "Omron 12.0 x 12.0 x 5.5 mm black cap on SW9, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/black_cap_12mm_b32-1310.stp; origin at the middle of the underside, height along +y. Place it at the button axis; z offset = cap top above the panel face (1.4 mm) - cap height = -4.1 mm.")
+		(tags "panel knob cap 3D board-only")
+		(property "Reference" "CAP_SW9"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b6e355d7-3d21-5ca3-b6e7-ea35d8f9d6eb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Omron B32-1310 black cap"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7a255a5a-025b-5f46-ab18-9596cd2b16fe")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/en/ProductDetail/Aratas/B32-1310"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "20268a1d-fa7b-5248-9f3b-e8b14e767dfd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "B32-1310 button cap on SW9"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "07779ae5-75e0-57f0-8fb8-6736d98fb4a3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -6 -6)
+			(end 6 6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+		)
+		(fp_line
+			(start -6 0)
+			(end 6 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../lib/3dmodels/black_cap_12mm_b32-1310.stp"
+			(offset
+				(xyz 0 0 -4.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
+	)
+	(footprint "sh-101:Panel_Knob_B32-1310"
+		(layer "F.Cu")
+		(uuid "bda8dc27-ba01-5d10-9212-c84718cfe5d0")
+		(at 223.34 115)
+		(descr "Omron 12.0 x 12.0 x 5.5 mm black cap on SW8, 3D model only (board-only: no pads, no copper, no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/black_cap_12mm_b32-1310.stp; origin at the middle of the underside, height along +y. Place it at the button axis; z offset = cap top above the panel face (1.4 mm) - cap height = -4.1 mm.")
+		(tags "panel knob cap 3D board-only")
+		(property "Reference" "CAP_SW8"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "72660940-7cc5-5535-9697-73c9150140ed")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "Omron B32-1310 black cap"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "24e36fbd-f146-54de-9a56-806f2698684d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/en/ProductDetail/Aratas/B32-1310"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "039cc6a5-bca5-5d1a-91fc-c336c5dbcd80")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "B32-1310 button cap on SW8"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "795d328c-adf6-5e02-8ff5-37facf8ff8f9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -6 -6)
+			(end 6 6)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+		)
+		(fp_line
+			(start -6 0)
+			(end 6 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../lib/3dmodels/black_cap_12mm_b32-1310.stp"
+			(offset
+				(xyz 0 0 -4.1)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz -90 0 0)
+			)
+		)
+	)
 	(gr_poly
 		(pts
 			(xy 113.2591 122.1) (xy 113.6352 122.1) (xy 113.6352 123.5764) (xy 114.5266 123.5764) (xy 114.5266 123.9) (xy 113.2591 123.9)

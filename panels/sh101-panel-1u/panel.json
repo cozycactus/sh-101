@@ -257,6 +257,71 @@
    "cut": "edge"
   }
  ],
+ "caps": [
+  {
+   "ref": "CAP_SW14",
+   "control": "SW14",
+   "x": 116.66,
+   "y": 115.0,
+   "z_above_face": -4.1,
+   "top_above_face": 1.4,
+   "model": "lib/3dmodels/black_cap_12mm_b32-1310.stp"
+  },
+  {
+   "ref": "CAP_SW13",
+   "control": "SW13",
+   "x": 134.44,
+   "y": 115.0,
+   "z_above_face": -4.1,
+   "top_above_face": 1.4,
+   "model": "lib/3dmodels/black_cap_12mm_b32-1310.stp"
+  },
+  {
+   "ref": "CAP_SW12",
+   "control": "SW12",
+   "x": 152.22,
+   "y": 115.0,
+   "z_above_face": -4.1,
+   "top_above_face": 1.4,
+   "model": "lib/3dmodels/black_cap_12mm_b32-1310.stp"
+  },
+  {
+   "ref": "CAP_SW11",
+   "control": "SW11",
+   "x": 170.0,
+   "y": 115.0,
+   "z_above_face": -4.1,
+   "top_above_face": 1.4,
+   "model": "lib/3dmodels/black_cap_12mm_b32-1310.stp"
+  },
+  {
+   "ref": "CAP_SW10",
+   "control": "SW10",
+   "x": 187.78,
+   "y": 115.0,
+   "z_above_face": -4.1,
+   "top_above_face": 1.4,
+   "model": "lib/3dmodels/black_cap_12mm_b32-1310.stp"
+  },
+  {
+   "ref": "CAP_SW9",
+   "control": "SW9",
+   "x": 205.56,
+   "y": 115.0,
+   "z_above_face": -4.1,
+   "top_above_face": 1.4,
+   "model": "lib/3dmodels/black_cap_12mm_b32-1310.stp"
+  },
+  {
+   "ref": "CAP_SW8",
+   "control": "SW8",
+   "x": 223.34,
+   "y": 115.0,
+   "z_above_face": -4.1,
+   "top_above_face": 1.4,
+   "model": "lib/3dmodels/black_cap_12mm_b32-1310.stp"
+  }
+ ],
  "graphics": {
   "labels": "panels/labels_1u.json",
   "font": {

@@ -4,6 +4,8 @@ write(pcb_out=OUT, graphics=None) builds the panel from the tile board and panel
     outline   panel_1u_geom.outline(tile) 141.90 x 39.65 at (99.05, 91.975);
     holes     4 Intellijel rail holes + 4 standoff holes H1..H4, d 3.2 -> NPTH pads;
     openings  SW8..SW14 button slots 12.6 x 12.6 and D40..D46 LED slots 5.6 x 2.6, r 0.8 -> Edge.Cuts outlines;
+    caps      CAP_SW8..CAP_SW14, the Omron B32-1310 cap model on every button (Task 5): board-only footprints
+              Panel_Knob_B32-1310, model z offset -4.1 mm so the cap top is 1.4 mm above the panel face;
     graphics  [str] extra top-level S-expression items, inserted verbatim.
 build_graphics(outline, holes, openings) (Task 4) lays out panels/labels_1u.json in the style of the 3U panel:
     a button's name below its window, the SEQUENCER / ARPEGGIO frames around their LED + button + name columns, the
@@ -11,12 +13,14 @@ build_graphics(outline, holes, openings) (Task 4) lays out panels/labels_1u.json
 The board text, layers, stackup, JLCPCB rules and S-expression helpers are the 3U panel's (panels/tools/make_panel.py):
 the 3U output is not touched.  Board: aluminium 1.6 mm, black mask, white silk, no copper.
 
-main() writes panels/sh101-panel-1u/ (PCB, .kicad_pro, .kicad_dru, panel.json) and prints a summary.
+main() writes panels/sh101-panel-1u/ (PCB, .kicad_pro, .kicad_dru, panel.json, the Panel_Knob_B32-1310 library
+footprint) and prints a summary.
 """
 from __future__ import annotations
 
 import json
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 from shapely.geometry import Point, box
@@ -58,6 +62,112 @@ def build(tile_pcb=TILE, parts=None):
     holes = [(x, y, g1.RAIL_D, f"RAIL{i + 1}") for i, (x, y) in enumerate(g1.rail_holes(ol))]
     holes += [(x, y, d, f"H{i + 1}") for i, (x, y, d) in enumerate(g1.standoff_holes(tile_pcb))]
     return ol, holes, ops
+
+
+# ------------------------------------------------------------------------------------------------ cap models (Task 5)
+# Omron B32-1310 on every B3F-4050.  Model frame (lib/3dmodels/black_cap_12mm_b32-1310.stp): origin at the middle of
+# the underside, 12 x 12, height 5.5 along +y; rotate -90 about x stands it up (+y -> +z), so a footprint at the
+# button axis with model offset z = (cap top above the panel face) - cap height puts the cap top 1.4 mm above the face.
+# Face above the tile PCB = standoff 7.0 + aluminium 1.6 = 8.6; assembled cap top 10.0 -> 1.4 mm proud of the face.
+CAP_FP = "Panel_Knob_B32-1310"
+CAP_MODEL = f"{mp.REPO_FROM_PROJECT}/lib/3dmodels/black_cap_12mm_b32-1310.stp"
+CAP_ROT = (-90.0, 0.0, 0.0)
+
+
+@dataclass(frozen=True)
+class CapPlace:
+    ref: str            # CAP_<button>
+    control: str        # SW8..SW14
+    x: float
+    y: float
+    z: float            # model z offset = height of the cap underside above the panel face
+
+
+def cap_face_above_tile(parts):
+    """Panel face above the tile PCB: standoff length + panel thickness (8.6 mm)."""
+    return parts["970070321"]["length"] + THICKNESS
+
+
+def cap_top_above_face(parts=None):
+    """Assembled cap top above the panel face (10.0 - 8.6 = 1.4 mm), from the datasheet values in parts_1u.json."""
+    parts = load_parts() if parts is None else parts
+    return parts[g1.CAP_MPN]["assembled_top"] - cap_face_above_tile(parts)
+
+
+def cap_z(parts=None):
+    """Model z offset: cap underside above the panel face (1.4 - 5.5 = -4.1 mm)."""
+    parts = load_parts() if parts is None else parts
+    return cap_top_above_face(parts) - parts[g1.CAP_MPN]["h"]
+
+
+def cap_places(openings, parts=None):
+    """[CapPlace] for every button window, at the window centre = the button axis."""
+    parts = load_parts() if parts is None else parts
+    z = cap_z(parts)
+    return [CapPlace(f"CAP_{o.ref}", o.ref, o.cx, o.cy, z) for o in openings if o.kind == "button"]
+
+
+def _cap_model_item(t, z):
+    return (f'{t}(model "{CAP_MODEL}"\n{t}\t(offset\n{t}\t\t(xyz 0 0 {mp._n(z)})\n{t}\t)\n'
+            f"{t}\t(scale\n{t}\t\t(xyz 1 1 1)\n{t}\t)\n"
+            f"{t}\t(rotate\n{t}\t\t(xyz {mp._n(CAP_ROT[0])} {mp._n(CAP_ROT[1])} {mp._n(CAP_ROT[2])})\n{t}\t)\n"
+            f"{t})\n")
+
+
+def _cap_descr(parts, at="on the 1U front panel"):
+    e = parts[g1.CAP_MPN]
+    return (f"Omron {e['w']} x {e['w']} x {e['h']} mm black cap {at}, 3D model only (board-only: no pads, no copper, "
+            f"no silkscreen; excluded from the BOM and the position files). Model lib/3dmodels/"
+            f"black_cap_12mm_b32-1310.stp; origin at the middle of the underside, height along +y. Place it at the "
+            f"button axis; z offset = cap top above the panel face ({cap_top_above_face(parts):g} mm) - cap height = "
+            f"{cap_z(parts):g} mm.")
+
+
+def cap_library_text(parts=None):
+    """lib/footprints/sh-101.pretty/Panel_Knob_B32-1310.kicad_mod: model only, model z offset 0 (the generator sets
+    the offset per button)."""
+    parts = load_parts() if parts is None else parts
+    t = "\t"
+    return (f'(footprint "{CAP_FP}"\n{t}(version 20260206)\n{t}(generator "sh101_make_panel")\n{t}(layer "F.Cu")\n'
+            f'{t}(descr "{_cap_descr(parts)}")\n{t}(tags "panel knob cap 3D board-only")\n'
+            + mp._prop_t(t, "Reference", "REF**", 0)
+            + mp._prop_t(t, "Value", f"Omron {g1.CAP_MPN} black cap", 0)
+            + mp._prop_t(t, "Datasheet", parts[g1.CAP_MPN]["url"], 0)
+            + mp._prop_t(t, "Description", f"{g1.CAP_MPN} button cap", 0)
+            + f"{t}(attr board_only exclude_from_pos_files exclude_from_bom)\n"
+            f"{t}(duplicate_pad_numbers_are_jumpers no)\n"
+            f"{t}(fp_rect\n{t}\t(start -6 -6)\n{t}\t(end 6 6)\n{t}\t(stroke\n{t}\t\t(width 0.1)\n"
+            f"{t}\t\t(type solid)\n{t}\t)\n{t}\t(fill no)\n{t}\t(layer \"F.Fab\")\n{t})\n"
+            f"{t}(fp_line\n{t}\t(start -6 0)\n{t}\t(end 6 0)\n{t}\t(stroke\n{t}\t\t(width 0.1)\n"
+            f"{t}\t\t(type solid)\n{t}\t)\n{t}\t(layer \"F.Fab\")\n{t})\n"
+            f"{t}(embedded_fonts no)\n" + _cap_model_item(t, 0.0) + ")\n")
+
+
+def write_cap_library(parts=None, lib_dir=mp.LIB_FP):
+    p = Path(lib_dir) / f"{CAP_FP}.kicad_mod"
+    p.write_text(cap_library_text(parts))
+    return p
+
+
+def cap_footprint(stem, p, parts):
+    """Board instance of Panel_Knob_B32-1310 at CapPlace p (model z offset = p.z)."""
+    e = parts[g1.CAP_MPN]
+    t = "\t\t"
+    return (f'\t(footprint "sh-101:{CAP_FP}"\n{t}(layer "F.Cu")\n{t}(uuid "{mp._uid(stem, p.ref)}")\n'
+            f'{t}(at {mp._n(p.x)} {mp._n(p.y)})\n{t}(descr "{_cap_descr(parts, f"on {p.control}")}")\n'
+            f'{t}(tags "panel knob cap 3D board-only")\n'
+            + mp._prop_t(t, "Reference", p.ref, 0, mp._uid(stem, p.ref + "/Reference"))
+            + mp._prop_t(t, "Value", f"Omron {g1.CAP_MPN} black cap", 0, mp._uid(stem, p.ref + "/Value"))
+            + mp._prop_t(t, "Datasheet", e["url"], 0, mp._uid(stem, p.ref + "/Datasheet"))
+            + mp._prop_t(t, "Description", f"{g1.CAP_MPN} button cap on {p.control}", 0,
+                         mp._uid(stem, p.ref + "/Description"))
+            + f"{t}(attr board_only exclude_from_pos_files exclude_from_bom)\n"
+            f"{t}(duplicate_pad_numbers_are_jumpers no)\n"
+            f"{t}(fp_rect\n{t}\t(start -6 -6)\n{t}\t(end 6 6)\n{t}\t(stroke\n{t}\t\t(width 0.1)\n"
+            f"{t}\t\t(type solid)\n{t}\t)\n{t}\t(fill no)\n{t}\t(layer \"F.Fab\")\n{t})\n"
+            f"{t}(fp_line\n{t}\t(start -6 0)\n{t}\t(end 6 0)\n{t}\t(stroke\n{t}\t\t(width 0.1)\n"
+            f"{t}\t\t(type solid)\n{t}\t)\n{t}\t(layer \"F.Fab\")\n{t})\n"
+            f"{t}(embedded_fonts no)\n" + _cap_model_item(t, p.z) + "\t)\n")
 
 
 def _section_items(frames, top, bot):
@@ -160,15 +270,19 @@ def validate(lay, outline, holes, openings, fab):
     return msgs
 
 
-def write(pcb_out=OUT, graphics=None, outline=None, holes=None, openings=None, tile_pcb=TILE, parts=None):
-    """Write the panel PCB and its KiCad project next to it.  outline / holes / openings override build() (tests)."""
+def write(pcb_out=OUT, graphics=None, outline=None, holes=None, openings=None, tile_pcb=TILE, parts=None, caps=None):
+    """Write the panel PCB and its KiCad project next to it.  outline / holes / openings / caps override build()
+    (tests)."""
     pcb_out = Path(pcb_out)
     pcb_out.parent.mkdir(parents=True, exist_ok=True)
     stem = pcb_out.stem
+    parts = load_parts() if parts is None else parts
     if outline is None:
         outline = g1.outline(tile_pcb)
     if openings is None:
-        openings = g1.openings(tile_pcb, load_parts() if parts is None else parts)
+        openings = g1.openings(tile_pcb, parts)
+    if caps is None:
+        caps = cap_places(openings, parts)
     if holes is None:
         holes = ([(x, y, g1.RAIL_D, f"RAIL{i + 1}") for i, (x, y) in enumerate(g1.rail_holes(outline))]
                  + [(x, y, d, f"H{i + 1}") for i, (x, y, d) in enumerate(g1.standoff_holes(tile_pcb))])
@@ -189,6 +303,8 @@ def write(pcb_out=OUT, graphics=None, outline=None, holes=None, openings=None, t
             items.append(mp.npth(stem, f"OPEN_{o.ref}", o.cx, o.cy, o.d, f"opening {o.ref}: {o.note}"))
         else:
             items.append(mp.gr_circle(stem, f"open/{o.ref}", (o.cx, o.cy), o.d / 2))
+    for c in caps:
+        items.append(cap_footprint(stem, c, parts))
     for g in graphics or []:
         items.append(g if g.endswith("\n") else g + "\n")
     tb = "".join(f'\t\t(comment {i + 1} "{c}")\n' for i, c in enumerate(COMMENTS))
@@ -210,6 +326,10 @@ def summary(outline, holes, openings, tile_pcb=TILE, lay=None, silk=None, labels
         "rail_holes": [{"ref": h[3], "x": h[0], "y": h[1], "d": h[2]} for h in holes if h[3].startswith("RAIL")],
         "standoff_holes": [{"ref": h[3], "x": h[0], "y": h[1], "d": h[2]} for h in holes if h[3].startswith("H")],
         "openings": [dict(vars(o), cut=o.cut) for o in openings],
+        "caps": [{"ref": c.ref, "control": c.control, "x": c.x, "y": c.y, "z_above_face": c.z,
+                  "top_above_face": round(c.z + load_parts()["B32-1310"]["h"], 6),
+                  "model": CAP_MODEL.replace(mp.REPO_FROM_PROJECT + "/", "")}
+                 for c in cap_places(openings)],
     }
     if lay is not None:
         data["graphics"] = {
@@ -228,10 +348,14 @@ def summary(outline, holes, openings, tile_pcb=TILE, lay=None, silk=None, labels
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     out = Path(argv[0]) if argv else OUT
+    parts = load_parts()
     ol, holes, ops = build()
     lay = build_graphics(ol, holes, ops)
     silk = gfx.render(lay, out.stem)
-    write(out, outline=ol, holes=holes, openings=ops, graphics=silk)
+    caps = cap_places(ops, parts)
+    if not argv:
+        write_cap_library(parts)
+    write(out, outline=ol, holes=holes, openings=ops, graphics=silk, caps=caps, parts=parts)
     data = summary(ol, holes, ops, lay=lay, silk=silk)
     (out.parent / "panel.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
     kinds = {}
@@ -242,6 +366,7 @@ def main(argv=None):
         print(f"  {k:20s} {len(v):2d}  {' '.join(v)}")
     print(f"  rail holes {len(data['rail_holes'])}, standoff holes {len(data['standoff_holes'])}")
     print(f"  silkscreen items {len(silk)} ({lay.font}); frames {', '.join(lay.frames)}")
+    print(f"  cap models {len(caps)}: " + ", ".join(f"{c.ref} z{c.z:+g}" for c in caps))
     return out
 
 
