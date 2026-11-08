@@ -79,19 +79,20 @@
       "note": "Pan head with O-ring goes in a dia 5.5 clearance hole, NO countersink (ruling M15), with a flat washer. Assembly order: screw the panel to the bars first, then tighten the M4s."
     },
     "m3_panel": {
-      "mpn": "APM HEXSEAL RM3X6MM 2701",
-      "description": "M3 x 6 mm stainless pan head, Phillips, with silicone O-ring (seal screw)",
-      "distributor": "Mouser",
-      "distributor_pn": "608-RM3X6MM2701",
-      "url": "https://www.mouser.com/ProductDetail/APM-HEXSEAL/RM3X6MM-2701",
+      "mpn": "ISO 7380-1 M3 x 6, black",
+      "description": "M3 x 6 mm black button head (ISO 7380-1) hex socket screw, panel to bars, both panels",
+      "distributor": "any fastener shop (outside Mouser/DigiKey/LCSC: user decision, 8 Nov 2026)",
+      "distributor_pn": null,
+      "url": null,
       "qty": 12,
-      "unit_price": 0.473,
-      "price_break_note": "Mouser tier 10+ price, qty 12",
-      "ext_price": 5.68,
+      "unit_price": null,
+      "price_status": "не проверено",
+      "ext_price": null,
       "currency": "USD",
-      "stock": 19951,
-      "date": "2026-11-07",
-      "note": "12 for the 3U panel (per spec). The 1U panel count is set by its own spec. Seal screw with O-ring, same caveat as M4."
+      "stock": null,
+      "date": "2026-11-08",
+      "note": "User decision 8 Nov 2026 (relayed by the 1U panel session): all panel-to-bar screws are black ISO 7380 M3 x 6 on BOTH panels. 12 for the 3U panel = 10 used (mid bar s=49.875: 6 columns, 3U-top bar s=172.375: 4 columns, ruling M19) + 2 spare. The 1U panel's 4 screws are in the 1U BOM (same screw, buy together: 16). Length unchanged: 6 mm - 1.6 mm panel = 4.4 mm into the thread. Not browsed: no price, no stock.",
+      "replaces": "APM HEXSEAL RM3X6MM 2701 (Mouser 608-RM3X6MM2701, stainless pan head with O-ring, 0.473 USD at 10+, 19,951 in stock on 2026-11-07)"
     },
     "wood": {
       "description": "Torx wood screw 4 x 35 mm, 200 pcs (star / Torx head)",
@@ -224,7 +225,7 @@
     "notes": "Workshop machining (tapping) is a quote, not a catalogue price. No readable price for 20 x 8 or 12 x 8 bar was found, so the bar total is excluded from the BOM totals. Colour: black anodising or paint is preferred, because about 2.4 mm of the outer bars and the 4.8 mm gap show."
   },
   "not_yet_in_bom": [
-    "M3 screws for the 1U row (count after the 1U panel spec; +12 if the 3U grid is reused)",
+    "M3 screws for the 1U row: 4 black ISO 7380 M3 x 6 are in the 1U panel BOM (buy together with row m3_panel: 16 in all)",
     "power-board standoffs and screws (power spec; 4 pilot holes dia 2.5 exist in the floor)",
     "foot height (Essentra ASPR-8-062 datasheet not read)",
     "glue price (473 ml price not read from the page)",
