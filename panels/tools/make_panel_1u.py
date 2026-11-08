@@ -3,7 +3,7 @@
 write(pcb_out=OUT, graphics=None) builds the panel from the tile board and panels/parts_1u.json:
     outline   panel_1u_geom.outline(tile) 141.90 x 39.65 at (99.05, 91.975);
     holes     4 Intellijel rail holes + 4 standoff holes H1..H4, d 3.2 -> NPTH pads;
-    openings  SW8..SW14 button slots 12.6 x 12.6 and D40..D46 LED slots 5.3 x 2.3, r 0.8 -> Edge.Cuts outlines;
+    openings  SW8..SW14 button slots 12.6 x 12.6 and D40..D46 LED slots 5.6 x 2.6, r 0.8 -> Edge.Cuts outlines;
     graphics  [str] extra top-level S-expression items (Task 4), inserted verbatim.
 The board text, layers, stackup, JLCPCB rules and S-expression helpers are the 3U panel's (panels/tools/make_panel.py):
 the 3U output is not touched.  Board: aluminium 1.6 mm, black mask, white silk, no copper.

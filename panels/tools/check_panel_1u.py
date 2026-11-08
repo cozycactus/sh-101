@@ -5,9 +5,10 @@ Checks:
   * outline 141.90 x 39.65 at panel_1u_geom.outline(tile), panel thickness 1.6 mm (JLCPCB aluminium);
   * rail holes d 3.2 at x 7.5 / 134.5, y 3.0 / 36.65; standoff holes H1..H4 d 3.2; no other holes;
   * every button SW8..SW14 and LED D40..D46 has its milled window at the expected place and size (12.6 x 12.6,
-    5.3 x 2.3, r 0.8); a 0.5 mm shift is reported with the reference;
-  * the B32-1310 cap (12.0 x 12.0, r 0.5) and the WP113IDT lens (5.0 x 2.0) lie inside their window with at least
-    0.2 / 0.15 mm (the spec's >= 0.2 with tolerance is met by the cap; the LED window is lens + 0.3);
+    5.6 x 2.6, r 0.8); a 0.5 mm shift is reported with the reference;
+  * the B32-1310 cap (12.0 x 12.0, r 0.5) lies inside its window with at least 0.2 mm, and the whole WP113IDT lens
+    rectangle (5.0 x 2.0), sharp corners included, lies inside the rounded LED window (the r 0.8 corner arcs, not
+    the window's nominal rectangle); an intruding lens corner is reported;
   * windows >= 1.5 mm from the panel edge and the rail / standoff hole edges; the LED-to-button web is >= 1.2 mm;
   * ISO 7380 M3 button heads (dk 5.7) at every standoff are >= 0.3 mm from every window;
   * silkscreen, when present (Task 4), >= 0.3 mm from windows, holes, screw heads and the panel edge, and at the
@@ -40,7 +41,7 @@ PARTS = ROOT / "panels" / "parts_1u.json"
 POS_TOL = 0.01            # position / size / shape tolerance (mm)
 TOL = 1e-3
 OPEN_CLEAR = 1.5          # window to panel edge and rail / standoff hole edge (spec)
-WEB_MIN = 1.2             # LED-to-button web, lower limit (spec 1.35 - 0.15)
+WEB_MIN = 1.2             # LED-to-button web, lower limit (spec: 1.2 is the minimum)
 HEAD_R = 5.7 / 2          # ISO 7380 M3 button head dk 5.7
 HEAD_CLEAR = 0.3
 BAR_CLEAR = 0.2
@@ -50,6 +51,7 @@ SILK_CLEAR = 0.3          # silk to windows / holes / heads / edge (spec)
 SILK_MIN_LINE = 0.15      # JLCPCB minimum legend line width
 CAP_SIZE, CAP_R = 12.0, 0.5
 LED_SIZE = (5.0, 2.0)
+LED_CORNER_CLEAR = 0.0    # sharp lens corner must stay inside the r 0.8 window corner (5.6 x 2.6 leaves ~0.09 mm)
 
 
 def _round_rect(cx, cy, w, h, r):
@@ -136,14 +138,14 @@ def _check_openings(pnl, ol, tile_pcb, parts, msgs):
             if clear < 0.2 - TOL:
                 msgs.append(f"{o.ref}: {CAP_SIZE} mm cap has {clear:.3f} mm to its window edge (< 0.2)")
         else:
-            # The lens is a plain rectangle; compare it with the window's nominal rectangle (the r 0.8 corner arcs
-            # are router geometry inside that rectangle, not a narrower window - the spec's 5.3 x 2.3 window is
-            # sized lens + 0.3 and its rounded corners must not shrink the LED's side gap).
+            # The lens is a plain rectangle.  Check the whole rectangle against the actual rounded window, so a
+            # sharp lens corner cutting into the r 0.8 corner arc is caught (the nominal 5.6 x 2.6 rectangle would
+            # hide it; the window is lens + 0.6 so the corner keeps ~0.09 mm).
             part = _rect((o.cx, o.cy), o.angle, LED_SIZE[0], LED_SIZE[1])
-            clear = check_panel._clearance(part, box(*c.poly.bounds))
-            if clear < 0.15 - TOL:
-                msgs.append(f"{o.ref}: LED lens {LED_SIZE[0]} x {LED_SIZE[1]} has {clear:.3f} mm to its window "
-                            f"edge (< 0.15)")
+            clear = check_panel._clearance(part, c.poly)
+            if clear < LED_CORNER_CLEAR - TOL:
+                msgs.append(f"{o.ref}: LED lens {LED_SIZE[0]} x {LED_SIZE[1]} corner intrudes {-clear:.3f} mm "
+                            f"into the r {o.r:g} window corner")
     for i, c in enumerate(pnl.cutouts):
         if i not in owner:
             msgs.append(f"cutout at ({c.poly.centroid.x:.3f}, {c.poly.centroid.y:.3f}): no button or LED over it")

@@ -8,7 +8,8 @@ rail_holes(outline) -> [(x, y)]: the four Intellijel 1U rail holes, d 3.2, x = 7
 standoff_holes(tile_pcb) -> [(x, y, d)]: H1..H4 from the tile board (pads, not footprint origins), d 3.2.
 openings(tile_pcb, parts) -> [Opening]: one milled slot per button SW8..SW14 and one per LED D40..D46:
     button 12.6 x 12.6 (B32-1310 cap 12.0 + 0.6: JLC outline tolerance +-0.2 and router radius 0.8), LED
-    5.3 x 2.3 (WP113IDT lens 5.0 x 2.0 + 0.3), both with r 0.8 (panel_geom.ROUTER_R).  Positions are the middle
+    5.6 x 2.6 (WP113IDT lens 5.0 x 2.0 + 0.6: the sharp lens corner stays inside the r 0.8 window corner), both
+    with r 0.8 (panel_geom.ROUTER_R).  Positions are the middle
     of the footprint's numbered pads (B3F origin is pad 1, the button centre is origin + (6.25, 2.5); the LED centre
     is the pad row), so they stay right if the footprint origins change.  A missing part raises KeyError naming it.
 
@@ -32,7 +33,7 @@ RAIL_D = 3.2
 STANDOFF_D = 3.2
 CAP_MPN = "B32-1310"     # Omron cap on every B3F-4050 button (spec)
 BUTTON_PLUS = 0.6        # 12.0 cap + 0.6 (JLC +-0.2, r 0.8); spec window 12.6
-LED_PLUS = 0.3           # WP113IDT lens + 0.3 -> 5.3 x 2.3
+LED_PLUS = 0.6           # WP113IDT lens + 0.6 -> 5.6 x 2.6; the sharp lens corner clears the r 0.8 window corner
 ROUTER_R = pg.ROUTER_R   # 0.8
 
 

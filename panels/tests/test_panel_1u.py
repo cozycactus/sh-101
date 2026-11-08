@@ -4,7 +4,7 @@ The panel frame is the tile board's frame: the panel's left-top corner is (99.05
 (the board is 1.0 mm above the panel centre).  The brief's control values are panel coordinates from that corner;
 the geometry functions return tile coordinates (like panel_geom does for the 3U panel), so the tests subtract the
 outline origin.  Windows are milled slots with router radius 0.8: buttons 12.6 x 12.6 (B32-1310 cap 12.0 + 0.6),
-LEDs 5.3 x 2.3 (WP113IDT lens 5.0 x 2.0 + 0.3)."""
+LEDs 5.6 x 2.6 (WP113IDT lens 5.0 x 2.0 + 0.6, so the sharp lens corner clears the r 0.8 window corner)."""
 import json
 import math
 import subprocess
@@ -37,7 +37,7 @@ BUTTON_X = 17.61
 BUTTON_PITCH = 17.78
 BUTTON_Y = 23.025
 LED_Y = 14.225
-WEB = 1.35
+WEB = 1.20
 HEAD_R = 5.7 / 2
 
 
@@ -130,7 +130,7 @@ def test_led_windows(outline, opens):
         o = opens[ref]
         assert o.shape == "slot" and o.kind == "led"
         assert _local(outline, o.cx, o.cy) == pytest.approx((BUTTON_X + BUTTON_PITCH * k, LED_Y), abs=POS_TOL)
-        assert (o.length, o.width, o.r, o.angle) == pytest.approx((5.3, 2.3, 0.8, 0.0), abs=POS_TOL)
+        assert (o.length, o.width, o.r, o.angle) == pytest.approx((5.6, 2.6, 0.8, 0.0), abs=POS_TOL)
 
 
 def test_not_mirrored(outline, opens):
@@ -172,6 +172,16 @@ def test_check_flags_shift(tmp_path, opens):
         make_panel_1u.write(out, openings=shifted)
         msgs = check_panel_1u.run(TILE, out, GEOMETRY)
         assert msgs and any(ref in m for m in msgs), (ref, msgs)
+
+
+def test_check_flags_lens_corner(tmp_path, opens):
+    """A window whose r 0.8 corner arc cuts the sharp lens corner is reported (the old 5.3 x 2.3 window)."""
+    o = opens["D46"]
+    small = [replace(x, length=5.3, width=2.3) if x.ref == "D46" else x for x in opens.values()]
+    out = tmp_path / "panel-lens-corner.kicad_pcb"
+    make_panel_1u.write(out, openings=small)
+    msgs = check_panel_1u.run(TILE, out, GEOMETRY)
+    assert any("D46" in m and "corner" in m for m in msgs), (o, msgs)
 
 
 def test_writer_cuts(generated):
