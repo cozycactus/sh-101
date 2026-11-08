@@ -27,6 +27,8 @@
 | U18 | U18 | TL022CP (Texas Instruments) | 1.65 | 270 | +6 / −0 |
 | D35/38/39 | D35, D38, D39 | 1N4148TR (onsemi) | 0.17 | 0 | +0 / −0 |
 | LED | D36, D37, D40, D41, D42, D43, D44, D45, D46 | WP113IDT (Kingbright) | 0.18 | 0 | +0 / −1 |
+| J плитки | J1, J2 (плитка `sh101-sw-1u`); synth J7, J8 | 61300811021 (Würth Elektronik), 4 шт. | — | — | новые отверстия / отверстия synth Rev-A |
+| Кабель | плитка J1 → synth J7, J2 → synth J8 | Adafruit 266 (F/F, 40 жил, 152 мм; нужно 2 × 8 жил) | — | — | механика, не на плате |
 | C | C60 | FG28X7R1H103KNT06 (TDK) | 0.08 | 270 | +0 / −0 |
 | C | C162 | K103K15X7RF5TL2 (Vishay) | 0.34 | 270 | +0 / −0 |
 | C | C61 | ECE-A1HN100U (Panasonic) | 0.00 | 0 | +1 / −0 |
@@ -157,6 +159,16 @@ TL022 у TI в статусе ACTIVE (NRND только у TL022M). TL022CP на
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | main | D36, D37, D40, D41, D42, D43, D44, D45, D46 | red 2x5 mm rectangular | [WP113IDT](https://www.mouser.com/en/ProductDetail/Kingbright/WP113IDT?qs=58z0TXQGVSSYC9ESc8gjkQ%3D%3D) | Kingbright | Mouser | 4 998 | no EOL/NRND flag (Mouser listing) | 0.18 | 0 | +0 / −1 | — |
 | alt | D36, D37, D40, D41, D42, D43, D44, D45, D46 | red 2x5 mm rectangular | SSL-LX2573SID ([поиск Mouser](https://www.mouser.com/c/?q=SSL-LX2573SID)) | Lumex | Mouser | не проверено (в списке поиска: 10 642) | no EOL/NRND flag (Mouser listing) | 0.18 | 0 | +0 / −1 | — |
+
+## Разъёмы плитки 1U и кабели к synth J7, J8 (задача 14)
+
+Дополнение 4 спецификации (решение пользователя 7 ноября 2026): плитка Intellijel 1U (`sh101-sw-1u`) соединяется с synth Rev-A двумя кабелями 1×8 с шагом 2,54 мм. На обеих платах стоят одинаковые угловые штыревые разъёмы 1×8: на плитке это J1 и J2 (B.Cu, штыри вверх, к ряду 3U), на synth — J7 и J8 в существующих отверстиях (сама плата Rev-A не меняется). Кабель прямой: вывод k к выводу k. Подходит 8 жил из ленты Adafruit 266 с одиночными гнёздами F/F. Можно и обжать свой кабель с корпусом 1×8. Наличие проверено на страницах товаров 8 ноября 2026.
+
+| Ранг | Позиции | Номинал | MPN | Производитель | Дистрибьютор | Склад | Статус | откл., мм | kicad_rot | +лишн / −недост. | лапки, мм |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| main | J1, J2 (плитка); J7, J8 (synth Rev-A), 4 шт. | header 1x8 2.54 mm, right angle, pin 6.0 mm | [61300811021](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300811021/4846838) (DigiKey 732-5341-ND) | Würth Elektronik | DigiKey | 2 052 | Active (DigiKey part status) | — | — | новые отверстия (плитка) | — |
+| alt | J1, J2 (плитка); J7, J8 (synth Rev-A), 4 шт. | header 1x8 2.54 mm, right angle | [61300811021](https://www.mouser.com/ProductDetail/710-61300811021) (Mouser 710-61300811021) | Würth Elektronik | Mouser | 3 178 | no EOL/NRND flag (Mouser product page) | — | — | новые отверстия (плитка) | — |
+| main | кабели J1–J7, J2–J8 | jumper wire F/F, 40 жил, 152.4 мм, 1 шт. на 2 кабеля по 8 жил | [266](https://www.digikey.com/en/products/detail/adafruit-industries-llc/266/5629427) (DigiKey 1528-1379-ND) | Adafruit | DigiKey | 50 | Active (DigiKey part status) | — | — | механика, не на плате | — |
 
 ## Резисторы (33 шт.)
 

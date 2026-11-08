@@ -8,7 +8,7 @@
 # final: part1 + DRC errors=0 and unconnected=0
 # The SW-board tile project (Task 5a) is the sibling folder sh101-sw-1u of <proj_dir> (override: SW1U=<dir>).
 # COMPARE runs on one netlist of both projects, side by side (Task 5h: no ribbon between them any more; the tile's
-# J1 is its cable to synth J7 / J8 and is left out).  Declared differences: S1 (wired out) and J7 / J8 (the SW-board
+# J1 / J2 are its cables to synth J7 / J8 and are left out).  Declared differences: S1 (wired out) and J7 / J8 (the SW-board
 # contacts P26-P33 / P49-P56 are on the synth board now, user decision 2026-11-07).
 # The project is never saved: kicad-cli writes only into a temp dir.
 set -u

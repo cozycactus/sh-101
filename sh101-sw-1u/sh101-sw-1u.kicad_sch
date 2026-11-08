@@ -9,7 +9,7 @@
 		(date "2026-11-06")
 		(rev "A")
 		(comment 1 "SW8-SW14, D40-D46 moved from sh101-control (SW BOARD OPH177-3)")
-		(comment 2 "J1 pin k = sh101-control J20 pin k (16-way ribbon)")
+		(comment 2 "J1 = synth J7.49-56, J2 = synth J8.1-8 (two 1x8 cables, pin k = pin k)")
 	)
 	(lib_symbols
 		(symbol "Device:LED"
@@ -363,7 +363,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_02x08_Odd_Even"
+		(symbol "Connector_Generic:Conn_01x08"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -374,7 +374,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at 1.27 10.16 0)
+				(at 0 10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -383,8 +383,8 @@
 					)
 				)
 			)
-			(property "Value" "Conn_02x08_Odd_Even"
-				(at 1.27 -12.7 0)
+			(property "Value" "Conn_01x08"
+				(at 0 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -415,7 +415,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -437,7 +437,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "Connector*:*_2x??_*"
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -448,10 +448,10 @@
 					)
 				)
 			)
-			(symbol "Conn_02x08_Odd_Even_1_1"
+			(symbol "Conn_01x08_1_1"
 				(rectangle
 					(start -1.27 8.89)
-					(end 3.81 -11.43)
+					(end 1.27 -11.43)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -548,94 +548,6 @@
 						(type none)
 					)
 				)
-				(rectangle
-					(start 3.81 7.747)
-					(end 2.54 7.493)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 5.207)
-					(end 2.54 4.953)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 2.667)
-					(end 2.54 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 0.127)
-					(end 2.54 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 -2.413)
-					(end 2.54 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 -4.953)
-					(end 2.54 -5.207)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 -7.493)
-					(end 2.54 -7.747)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(rectangle
-					(start 3.81 -10.033)
-					(end 2.54 -10.287)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
 				(pin passive line
 					(at -5.08 7.62 0)
 					(length 3.81)
@@ -655,7 +567,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 7.62 180)
+					(at -5.08 5.08 0)
 					(length 3.81)
 					(name "Pin_2"
 						(effects
@@ -673,7 +585,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 5.08 0)
+					(at -5.08 2.54 0)
 					(length 3.81)
 					(name "Pin_3"
 						(effects
@@ -691,7 +603,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 5.08 180)
+					(at -5.08 0 0)
 					(length 3.81)
 					(name "Pin_4"
 						(effects
@@ -709,7 +621,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 2.54 0)
+					(at -5.08 -2.54 0)
 					(length 3.81)
 					(name "Pin_5"
 						(effects
@@ -727,7 +639,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 2.54 180)
+					(at -5.08 -5.08 0)
 					(length 3.81)
 					(name "Pin_6"
 						(effects
@@ -745,7 +657,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 0 0)
+					(at -5.08 -7.62 0)
 					(length 3.81)
 					(name "Pin_7"
 						(effects
@@ -763,7 +675,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 0 180)
+					(at -5.08 -10.16 0)
 					(length 3.81)
 					(name "Pin_8"
 						(effects
@@ -773,150 +685,6 @@
 						)
 					)
 					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -2.54 180)
-					(length 3.81)
-					(name "Pin_10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -5.08 0)
-					(length 3.81)
-					(name "Pin_11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -5.08 180)
-					(length 3.81)
-					(name "Pin_12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -7.62 0)
-					(length 3.81)
-					(name "Pin_13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -7.62 180)
-					(length 3.81)
-					(name "Pin_14"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "14"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -10.16 0)
-					(length 3.81)
-					(name "Pin_15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 7.62 -10.16 180)
-					(length 3.81)
-					(name "Pin_16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "16"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3069,7 +2837,7 @@
 		(uuid "d6e9c913-4836-5aa2-a30a-ade785c9118b")
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_02x08_Odd_Even")
+		(lib_id "Connector_Generic:Conn_01x08")
 		(at 119.38 147.32 0)
 		(unit 1)
 		(body_style 1)
@@ -3080,7 +2848,7 @@
 		(dnp no)
 		(uuid "81f3cbbd-80df-5e6b-a93e-0b7b8b060d03")
 		(property "Reference" "J1"
-			(at 120.65 137.16 0)
+			(at 119.38 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3089,8 +2857,8 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x08_Odd_Even"
-			(at 120.65 160.02 0)
+		(property "Value" "Conn_01x08"
+			(at 119.38 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3099,7 +2867,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_IDC:IDC-Header_2x08_P2.54mm_Vertical"
+		(property "Footprint" "sh-101:PinHeader_1x08_P2.54mm_Horizontal_Mirror"
 			(at 119.38 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -3110,7 +2878,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61201621621.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61300811021.pdf"
 			(at 119.38 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -3121,7 +2889,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers). Ribbon to the control board (sh101-control J20): shrouded IDC box header 2x08, 2.54 mm, vertical"
+		(property "Description" "Generic connector, single row, 01x08. Cable to synth Rev-A J7 (contacts 49-56, LED lines): pin k = J7 contact 48+k. Wurth 61300811021, right angle, on B.Cu."
 			(at 119.38 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -3132,7 +2900,7 @@
 				)
 			)
 		)
-		(property "MPN" "61201621621"
+		(property "MPN" "61300811021"
 			(at 119.38 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -3167,30 +2935,6 @@
 		(pin "8"
 			(uuid "e8739123-90b0-59e4-8f59-9c0c9afa685d")
 		)
-		(pin "9"
-			(uuid "c71c4517-6d7f-5f21-89ec-1a15ae39974d")
-		)
-		(pin "10"
-			(uuid "89566055-ba19-5ce2-bb60-85792d1faa4d")
-		)
-		(pin "11"
-			(uuid "d3cf8453-f22f-5a0c-a63b-314b024eac33")
-		)
-		(pin "12"
-			(uuid "b50db89d-9692-59a6-bc58-9c0b6707e89a")
-		)
-		(pin "13"
-			(uuid "e3c27ae0-9a90-5f87-bc06-0c482684e409")
-		)
-		(pin "14"
-			(uuid "eea6abb5-b9a7-5643-b24c-f55247d536f9")
-		)
-		(pin "15"
-			(uuid "918dd20a-e33c-5d25-85ac-6143c5506eea")
-		)
-		(pin "16"
-			(uuid "e024c3a3-4f59-5f28-a00d-418f616649c7")
-		)
 		(instances
 			(project "sh101-sw-1u"
 				(path "/f1b6185a-aff9-5f42-ba65-bb11a2a3c80d"
@@ -3200,8 +2944,116 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x08")
+		(at 149.86 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3caddcb7-1681-5d4a-8806-9e66fcf19d6f")
+		(property "Reference" "J2"
+			(at 149.86 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x08"
+			(at 149.86 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "sh-101:PinHeader_1x08_P2.54mm_Horizontal_Mirror"
+			(at 149.86 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61300811021.pdf"
+			(at 149.86 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x08. Cable to synth Rev-A J8 (contacts 1-8, switch lines): pin k = J8 contact k. Wurth 61300811021, right angle, on B.Cu."
+			(at 149.86 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "61300811021"
+			(at 149.86 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "27e6b008-1658-53ee-936e-83fbf66514e5")
+		)
+		(pin "2"
+			(uuid "1ca6c011-eae9-5bbf-bbd0-bdf1752088bc")
+		)
+		(pin "3"
+			(uuid "ae5840f0-b289-51e9-9188-a7a24a51b32a")
+		)
+		(pin "4"
+			(uuid "c548cd9c-9796-5868-9112-5badc1fb5dd6")
+		)
+		(pin "5"
+			(uuid "c37904d3-7ca3-5ae4-9f0e-c2259dece84e")
+		)
+		(pin "6"
+			(uuid "2ff1dbcc-dd8d-5c85-8859-e3ff3628e155")
+		)
+		(pin "7"
+			(uuid "826aa5cb-fb3d-592c-b845-86189a9dd057")
+		)
+		(pin "8"
+			(uuid "8c6a27f1-e1e4-55ff-9a73-0c453fc604e5")
+		)
+		(instances
+			(project "sh101-sw-1u"
+				(path "/f1b6185a-aff9-5f42-ba65-bb11a2a3c80d"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(label "SWB_J7_49"
-		(at 114.3 139.7 180)
+		(at 114.30 139.70 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3211,17 +3063,17 @@
 		(uuid "d364a7f4-5b68-5500-951a-2d4e28481f15")
 	)
 	(label "SWB_J7_50"
-		(at 127 139.7 0)
+		(at 114.30 142.24 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "297e8d15-fe70-5555-9c9e-1ca3afc0dd06")
 	)
 	(label "SWB_J7_51"
-		(at 114.3 142.24 180)
+		(at 114.30 144.78 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3231,17 +3083,17 @@
 		(uuid "e4d59a91-e55b-5d78-9763-57b2470e45fd")
 	)
 	(label "SWB_J7_52"
-		(at 127 142.24 0)
+		(at 114.30 147.32 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "93fa89bb-6673-5c9f-a87d-8866694739e3")
 	)
 	(label "SWB_J7_53"
-		(at 114.3 144.78 180)
+		(at 114.30 149.86 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3251,17 +3103,17 @@
 		(uuid "6b9fe00a-697f-5bb3-9a2e-cf9267874c8d")
 	)
 	(label "SWB_J7_54"
-		(at 127 144.78 0)
+		(at 114.30 152.40 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "ffb256a3-2824-5d57-942a-f52ef438cf39")
 	)
 	(label "SWB_J7_55"
-		(at 114.3 147.32 180)
+		(at 114.30 154.94 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3271,17 +3123,17 @@
 		(uuid "c4f509bb-86fa-586a-9160-2aa036b7114c")
 	)
 	(label "SWB_J7_56"
-		(at 127 147.32 0)
+		(at 114.30 157.48 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "e3ebbd79-41af-5bd3-9f15-97e81d17be3f")
 	)
 	(label "SWB_J8_1"
-		(at 114.3 149.86 180)
+		(at 144.78 139.70 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3291,17 +3143,17 @@
 		(uuid "c742fc08-c907-5d15-8dc5-bcac102df511")
 	)
 	(label "SWB_J8_2"
-		(at 127 149.86 0)
+		(at 144.78 142.24 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "8772002a-b912-55fa-9f61-36ac10c5433b")
 	)
 	(label "SWB_J8_3"
-		(at 114.3 152.4 180)
+		(at 144.78 144.78 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3311,17 +3163,17 @@
 		(uuid "480fb199-1ef7-5f1c-8d9e-afe32e36e4c1")
 	)
 	(label "SWB_J8_4"
-		(at 127 152.4 0)
+		(at 144.78 147.32 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "d0b5727f-3f00-59ba-b223-016837930f28")
 	)
 	(label "SWB_J8_5"
-		(at 114.3 154.94 180)
+		(at 144.78 149.86 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3331,17 +3183,17 @@
 		(uuid "f2677b08-e273-57bb-a2f9-bb0447af1b0e")
 	)
 	(label "SWB_J8_6"
-		(at 127 154.94 0)
+		(at 144.78 152.40 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "2c299e06-0d9e-5a2a-b474-30e3c1246f52")
 	)
 	(label "SWB_J8_7"
-		(at 114.3 157.48 180)
+		(at 144.78 154.94 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3351,16 +3203,16 @@
 		(uuid "17da3253-5404-5872-91f5-02d6a6dced57")
 	)
 	(label "SWB_J8_8"
-		(at 127 157.48 0)
+		(at 144.78 157.48 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "b186ab13-46d4-56b7-b9f4-f3adacac0d19")
 	)
-	(text "to the control board: sh101-control J20 (16-way IDC ribbon, pin k = pin k)"
+	(text "J1: cable to synth Rev-A J7 (pin k = J7 contact 48+k); J2: cable to synth Rev-A J8 (pin k = J8 contact k); two 1x8 2.54 mm cables, pin k = pin k"
 		(exclude_from_sim no)
 		(at 100.33 165.1 0)
 		(effects

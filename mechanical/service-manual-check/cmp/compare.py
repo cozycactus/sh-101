@@ -36,12 +36,12 @@ for k in range(83, 93): CONTACTS[k] = f"J6.{k-82}"
 extra = json.loads(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].startswith('{') else {}
 CONTACTS.update({int(k): v for k, v in extra.items()})
 # Declared out, like S1 (Task 5h, user decision 2026-11-07): the SW-board connectors J7 (contacts 49-56) and J8
-# (26-33) left the control board; the 1U tile cable plugs straight into synth J7 / J8.  J7 / J8 are reported as missing
-# parts; their contacts are read at the tile end of the cable, J1_tile (verify_summary union: the tile's J1, pin k =
-# tools/swboard_split.RIBBON[k-1]: 1-8 -> J7.49-56, 9-16 -> J8.1-8; Task 14 re-cuts the tile into two 1x8 cables and
-# must update this map), so the switch and LED wiring of the tile stays anchored to the contacts.
+# (26-33) left the control board; the 1U tile's two 1x8 cables plug straight into synth J7 / J8.  J7 / J8 are reported
+# as missing parts; their contacts are read at the tile end of each cable (Task 14, verify_summary union): tile J1
+# pin k = synth J7 contact 48+k (J1_tile), tile J2 pin k = synth J8 contact k = scan contact 25+k (J2_tile), so the
+# switch and LED wiring of the tile stays anchored to the contacts.
 DECLARED_OUT = {**{k: "J7" for k in range(49, 57)}, **{k: "J8" for k in range(26, 34)}}
-TILE_CABLE = {**{k: f"J1_tile.{k - 48}" for k in range(49, 57)}, **{k: f"J1_tile.{k - 17}" for k in range(26, 34)}}
+TILE_CABLE = {**{k: f"J1_tile.{k - 48}" for k in range(49, 57)}, **{k: f"J2_tile.{k - 25}" for k in range(26, 34)}}
 if set(DECLARED_OUT) & set(CONTACTS):
     raise SystemExit(f"contacts {sorted(set(DECLARED_OUT) & set(CONTACTS))} are declared out (Task 5h)")
 
