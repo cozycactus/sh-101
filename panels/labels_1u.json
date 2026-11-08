@@ -1,0 +1,16 @@
+{
+  "note": "Panel Task 4: the seven button names and the two section frames of the 1U 28HP button tile, printed like the 3U panel (Helvetica Bold outlines, white on black). Names and order: spec 'Панель 1U' table (from the SW BOARD OPH177-3 sheet; the order follows the control board's copper, which shows S8-S14 but not their place on the panel). The words SEQUENCER and ARPEGGIO are the SH-101 panel's (not on the sheet). A button's name is printed below its window; no maker logo.",
+  "controls": {
+    "SW14": {"label": "LOAD", "led": "D46", "positions": null, "source": "spec 'Панель 1U' table k=0: SW14 LOAD, D46; name from SW BOARD OPH177-3; order from the control board's copper"},
+    "SW13": {"label": "PLAY", "led": "D45", "positions": null, "source": "spec 'Панель 1U' table k=1: SW13 PLAY, D45; name from SW BOARD OPH177-3; order from the control board's copper"},
+    "SW12": {"label": "DOWN", "led": "D44", "positions": null, "source": "spec 'Панель 1U' table k=2: SW12 DOWN, D44; name from SW BOARD OPH177-3; order from the control board's copper"},
+    "SW11": {"label": "U&D", "led": "D43", "positions": null, "source": "spec 'Панель 1U' table k=3: SW11 U&D, D43; name from SW BOARD OPH177-3; order from the control board's copper"},
+    "SW10": {"label": "UP", "led": "D42", "positions": null, "source": "spec 'Панель 1U' table k=4: SW10 UP, D42; name from SW BOARD OPH177-3; order from the control board's copper"},
+    "SW9": {"label": "HOLD", "led": "D41", "positions": null, "source": "spec 'Панель 1U' table k=5: SW9 HOLD, D41; name from SW BOARD OPH177-3; order from the control board's copper"},
+    "SW8": {"label": "KEY TRANSP.", "led": "D40", "positions": null, "source": "spec 'Панель 1U' table k=6: SW8 KEY TRANSP., D40; name from SW BOARD OPH177-3; order from the control board's copper"}
+  },
+  "sections": [
+    {"name": "SEQUENCER", "refs": ["SW14", "SW13"], "source": "spec 'Панель 1U': frame SEQUENCER around buttons 0 and 1 (SW14, SW13); the word is from the SH-101 panel, the sheet has no section names"},
+    {"name": "ARPEGGIO", "refs": ["SW12", "SW11", "SW10"], "source": "spec 'Панель 1U': frame ARPEGGIO around buttons 2, 3 and 4 (SW12, SW11, SW10); the word is from the SH-101 panel, the sheet has no section names"}
+  ]
+}

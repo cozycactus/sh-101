@@ -256,5 +256,67 @@
    "note": "B3F-4050 + B32-1310 cap 12.0 + 0.6",
    "cut": "edge"
   }
- ]
+ ],
+ "graphics": {
+  "labels": "panels/labels_1u.json",
+  "font": {
+   "name": "Helvetica Bold",
+   "file": "/System/Library/Fonts/Helvetica.ttc",
+   "face": 1,
+   "sha256": "658718d77497145281cb0ec45ff2fe7c6e18062b2a38f837d0d792d9be3a9ba3",
+   "output": "filled F.SilkS outlines (gr_poly), no font needed to plot"
+  },
+  "items": 58,
+  "frames": {
+   "SEQUENCER": [
+    108.76,
+    98.65,
+    142.34,
+    125.55
+   ],
+   "ARPEGGIO": [
+    144.32,
+    98.65,
+    195.68,
+    125.55
+   ]
+  },
+  "control_labels": {
+   "SW14": {
+    "text": "LOAD",
+    "x": 116.785,
+    "y": 123.059
+   },
+   "SW13": {
+    "text": "PLAY",
+    "x": 134.25,
+    "y": 122.987
+   },
+   "SW12": {
+    "text": "DOWN",
+    "x": 152.234,
+    "y": 122.982
+   },
+   "SW11": {
+    "text": "U&D",
+    "x": 169.998,
+    "y": 123.06
+   },
+   "SW10": {
+    "text": "UP",
+    "x": 187.704,
+    "y": 122.949
+   },
+   "SW9": {
+    "text": "HOLD",
+    "x": 205.469,
+    "y": 123.032
+   },
+   "SW8": {
+    "text": "KEY TRANSP.",
+    "x": 223.456,
+    "y": 122.959
+   }
+  }
+ }
 }
