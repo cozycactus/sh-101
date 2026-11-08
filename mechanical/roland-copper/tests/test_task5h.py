@@ -17,7 +17,8 @@ Part B:
     (KiCad's own shape collision, tools/pad_clearance.py);
   * the two tight spots (R59): RV10 / RV18 get the 2.2 mm lug land (0.25 mm ring on the 1.7 mm hole) - exactly the
     sliders that need it -, and R185 moves along its own axis by the smallest step that clears RV18's lug.
-The board / schematic tests read the working project (T5H_PROJ names another one, e.g. the candidate).
+The board / schematic tests read the working project (T5H_PROJ names another one, e.g. the candidate), except the
+PCB diff and courtyard tests: Task 13 replaced the working PCB, so they read Task 5h's own board (POST_5H_REV, R71).
 """
 import functools
 import json
@@ -43,6 +44,7 @@ from splice import blocks_by_ref, iter_blocks  # noqa: E402
 PROJ = pathlib.Path(os.environ.get("T5H_PROJ", REPO / "sh101-control"))
 TILE = REPO / "sh101-sw-1u"
 BASE_REV = "6f2bb3e"            # last commit before Task 5h (its sh101-control files = Task 5g, 4ff5d0a)
+POST_5H_REV = "6b9c8f2"         # Task 5h's own PCB (R71): Task 13 has since put fitted copper on the working board
 PCB, SCH = "sh-101_control_board.kicad_pcb", "sh-101_control_board.kicad_sch"
 KICAD_CLI = pathlib.Path("/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
 KPY = pathlib.Path("/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3")
@@ -64,9 +66,9 @@ needs_kicad = pytest.mark.skipif(not (KICAD_CLI.exists() and KPY.exists()), reas
 
 
 @functools.lru_cache(maxsize=None)
-def git_base(path):
+def git_base(path, rev=BASE_REV):
     try:
-        return subprocess.run(["git", "show", f"{BASE_REV}:{path}"], cwd=ROOT, check=True, capture_output=True,
+        return subprocess.run(["git", "show", f"{rev}:{path}"], cwd=ROOT, check=True, capture_output=True,
                               text=True).stdout
     except (OSError, subprocess.CalledProcessError):
         return None
@@ -198,9 +200,9 @@ def test_pcb_has_no_j7_j8_j20_nor_swb(pcb):
 
 
 @needs_base
-def test_pcb_is_the_base_minus_blocks(pcb):
+def test_pcb_is_the_base_minus_blocks():
     """J7 / J8 / J20 deleted; the slider blocks (part B) and R185 (R59) replaced in place; nothing else changes."""
-    old, new = git_base(f"sh101-control/{PCB}"), pcb
+    old, new = git_base(f"sh101-control/{PCB}"), git_base(f"sh101-control/{PCB}", POST_5H_REV)
     gone = blocks_by_ref(old, set(REMOVED))
     assert set(gone) == set(REMOVED)
     for b in gone.values():
@@ -356,7 +358,8 @@ def geom(tmp_path_factory):
         pytest.skip("needs KiCad")
     t = tmp_path_factory.mktemp("geom")
     out = {}
-    for name, text in (("new", (PROJ / PCB).read_text()), ("old", git_base(f"sh101-control/{PCB}"))):
+    for name, text in (("new", (PROJ / PCB).read_text()), ("old", git_base(f"sh101-control/{PCB}")),
+                       ("post", git_base(f"sh101-control/{PCB}", POST_5H_REV))):
         if text is None:
             continue
         (t / name).mkdir()
@@ -385,7 +388,7 @@ def courtyard_overlaps(g):
 
 
 def test_slider_courtyards_no_new_overlap(geom):
-    new = courtyard_overlaps(geom["new"][0])
+    new = courtyard_overlaps(geom["post"][0])
     assert not [k for k in new if k[1].startswith("H")]
     if "old" in geom:
         old = courtyard_overlaps(geom["old"][0])
