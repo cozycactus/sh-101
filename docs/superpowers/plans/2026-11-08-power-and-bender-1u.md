@@ -1,0 +1,210 @@
+# Питание и замена BENDER BOARD — план реализации
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Цель:** довести до заказа плату питания `sh101-power`, плату `sh101-io-1u` и панель 55HP, с которыми SH-101 включается и играет от CV IN и GATE IN, не меняя synth Rev-A и control board.
+
+**Архитектура:** сначала закрываются детали (задача 1) и схемы проверяются в ngspice (задача 2). Схемы KiCad и тест соответствия Rev-A — задача 3, затем обе платы (задачи 4, 5) и панель по координатам платы (задача 6). Кабельная карта, BOM, инструкция, файлы заказа и согласование с корпусом замыкают работу.
+
+**Технологии:** Python venv `mechanical/roland-copper/.venv` (pytest, shapely), ngspice (`/opt/homebrew/bin/ngspice`), KiCad Python и `kicad-cli` (пути в `CLAUDE.md`), генераторы панелей `panels/tools/`.
+
+**Спецификация:** `docs/superpowers/specs/2026-11-08-power-and-bender-1u-design.md`. Числа и таблицы берутся оттуда. **Журнал:** `.superpowers/sdd/2026-11-08-power-bender/progress.md`.
+
+## Global Constraints
+
+- Файлы synth Rev-A и `sh101-control/*` не меняются; `tools/check_fit.py` и `verify.sh sh101-control final` проходят.
+- Файлы сессии case-4u (`mechanical/case/*`, `add_case.py`) меняет только эта сессия, по задаче 9.
+- Детали только Mouser, DigiKey, LCSC, наличие со страницы товара. Шнур 230 В — только по решению пользователя (задача 1).
+- Шины: сырая + 17,5 В (LM317, 240 Ом, 2,87 кОм + подстроечный 500 Ом), сырая − −10 В (TPS7A3001, запасной LM337 −9,5 В), +9 В (LM317, 240 Ом и 1,5 кОм).
+- Плата питания 120 × 80 мм, отверстия M3 (6; 6), (114; 6), (6; 74), (114; 74) от угла платы (шаг 108 × 68 из `geometry.json`).
+- Панель 279,06 × 39,65 мм, 1,6 мм, отверстия x = 10,06; 139,53; 269,00, y = 3,0 и 36,65, нормы `panels/fab.md`. Ось ряда y = 18,85 от верха панели; окно между шинами y = 7,6…30,05.
+- Плата 1U на глубине не меньше 11 мм от задней плоскости панели, сборка с разъёмами не глубже 30 мм.
+- Ветка `fit-control-to-rev-a`, без push, коммиты явными путями, файлы до 5 МБ, строка `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. `mechanical/power/sim/work/` в git не идёт.
+- Модели — по разделу «Агенты и модели» `CLAUDE.md`. Заказ, загрузка на заводы — только пользователем.
+
+## Review Focus
+
+1. **Перевёрнутый разъём на кабеле.** Контакт 1 корпуса Mini-PV у Rev-A не совпадает с контактом 1 платы 1U: сигналы приходят в зеркальном порядке. Тест в задаче 7.
+2. **Стопка модулей перепутана.** Выход − M1 должен быть на +12S, выход + M2 — на GND; иначе шины неверного знака. Тест в задаче 3.
+3. **Шины без нагрузки или при коротком замыкании стабилизатора.** Сырая − не должна превысить 16 В модуля (C8), сырая + — 25 В. Тест в задаче 2.
+4. **J10.5 оказался на земле или октавные линии разомкнуты.** Тест в задаче 3.
+5. **Гнездо CV IN при вставленном штекере.** Размыкание должно отключать CV OUT от входа; при обратном порядке контактов CV IN не работает. Тест в задаче 3.
+
+---
+
+### Task 1. Детали
+
+**Исполнитель:** Haiku (браузер, цифры со страницы товара), данные и тест DeepSeek. Ревью: контроллер.
+
+**Файлы:** создать `mechanical/power/parts.json`, `mechanical/power/tests/test_parts.py`.
+
+**Produces:** `parts.json` — `{"<MPN>": {"kind", "source", "stock", "price", ...}}`. Виды: `dcdc` (`min_load_ma`, `ripple_mv`, `fsw_khz`, `isolated_v`), `reg`, `opamp`, `jfet` (`vp_v`, `idss_ma`), `jack` (`bushing_d`, `body`, `height_from_pcb`, `pins`), `pot` (`r`, `taper`, `height`), `switch` (`positions`, `act_top`), `tvs`, `ptc`, `housing`, `contact`, `adapter`, `cord`.
+
+- [ ] **Шаг 1.** Тест `test_every_part_has_source`: есть MEE1S1212SC, GST18A12-P1J, TL074, SMAJ18A, SMAJ13A; у каждого `source`; `height_from_pcb ≥ 11` у гнёзд; `min_load_ma` заполнен у `dcdc`. Запустить: FAIL.
+- [ ] **Шаг 2.** Открыть даташиты и страницы товара для: MEE1S1212SC (минимальная нагрузка, пульсации, допускается ли соединять выход с входом); TPS7A3001 или LM337 (падение при 15 мА); замены JFET 2SK30A-GR (Vp −0,4…−3 В, Idss 1–6 мА); гнезда 3,5 мм TS с размыканием; PTV09 100 кОм A и 2 МОм A; C&K L-series ON-OFF и на 3 положения; TL074 в DIP-14; PTC 0,5 А, 100 мА, 50 мА; корпусов Mini-PV на 3, 4, 5, 8 и 10 контактов.
+- [ ] **Шаг 3.** Если потенциометра 2 МОм A нет: 1 МОм A и C10 0,68 мкФ. Если TPS7A3001 нет: LM337 −9,5 В. Обе замены записать в `progress.md`.
+- [ ] **Шаг 4.** Лист JACK BOARD A (PDF стр. 7): подтвердить размыкания EXT CLK (на CLK) и HOLD (на GND) и соответствие J13. При расхождении — остановиться и спросить пользователя.
+- [ ] **Шаг 5.** Шнур: спросить пользователя о шнуре C13 с вилкой SI-32. Записать решение в `parts.json` и `progress.md`.
+- [ ] **Шаг 6.** Заполнить `parts.json`, прогнать тест: PASS. Коммит.
+
+### Task 2. Симуляция
+
+**Исполнитель:** DeepSeek. Ревью: DeepSeek, контроллер проверяет результаты запуском.
+
+**Файлы:** создать `mechanical/power/sim/circuits/{psu,portamento,vco_mod,audio}.cir`, `mechanical/power/sim/sim.py`, `mechanical/power/tests/test_sim.py`.
+
+**Interfaces:** Produces `sim.run(name: str, params: dict) -> dict[str, float]` (запуск ngspice `-b`). Consumes модели деталей из `parts.json`.
+
+- [ ] **Шаг 1.** Тесты, значения спецификации:
+
+```python
+@pytest.mark.parametrize("vin", [11, 12, 13])
+@pytest.mark.parametrize("i_ma", [5, 45, 60])
+def test_raw_plus(vin, i_ma):
+    assert sim.run("psu", dict(vin=vin, ip=i_ma))["vp"] == approx(17.5, abs=0.5)
+
+def test_no_load_limits():
+    r = sim.run("psu", dict(vin=13, ip=0, im=0))
+    assert r["vp_max"] < 25.0 and abs(r["vm_max"]) < 16.0
+
+def test_shorted_pos_regulator_stays_under_c1():
+    assert sim.run("psu", dict(vin=12.6, short="u_pos"))["vp_max"] < 25.0
+
+def test_vco_mod():
+    r = sim.run("vco_mod", dict(v13=5.0))
+    assert r["v72"] == approx(5.0, abs=0.01)
+    r2 = sim.run("vco_mod", dict(v13=6.5))
+    assert (r2["v72"] - 5.0) / 1.5 == approx(-0.667, rel=0.02)
+
+def test_portamento_modes():
+    assert sim.run("portamento", dict(mode="off"))["tau_ms"] < 5
+    assert sim.run("portamento", dict(mode="on", vr=2e6))["tau_ms"] == approx(660, rel=0.2)
+
+def test_audio_output_dc():
+    assert abs(sim.run("audio", dict(vca=5.0))["vout_dc"]) < 0.005
+```
+
+- [ ] **Шаг 2.** Запустить: FAIL.
+- [ ] **Шаг 3.** Написать схемы и `sim.run`. Схема портаменто — по листу и таблице спецификации, с JFET из задачи 1. Модули DC-DC — источник напряжения с сопротивлением и пульсацией из `parts.json`.
+- [ ] **Шаг 4.** Запустить: PASS. Если JFET не даёт режимов, остановиться и выбрать другой с пользователем.
+- [ ] **Шаг 5.** Коммит.
+
+### Task 3. Схемы KiCad и тест соответствия Rev-A
+
+**Исполнитель:** Opus (high). Ревью: Opus (high), второе DeepSeek.
+
+**Файлы:** создать `sh101-power/sh101-power.kicad_{pro,sch}`, `sh101-io-1u/sh101-io-1u.kicad_{pro,sch}`, `mechanical/power/tools/netlist.py`, `mechanical/power/tests/test_netlists.py`.
+
+**Interfaces:** Produces `netlist.load(path) -> dict[tuple[str, str], str]` (`(ref, pin) → net`, через `kicad-cli sch export netlist`); ref платы: `M1`, `M2`, `J_RAW`, `J_12V`, `J_POWER`, `J_9V`, `J_OP` (питание) и `J_J14`, `J_J10`, `J_J4`, `J_J6`, `J_J13`, `J_OP` (1U).
+
+- [ ] **Шаг 1.** Тесты:
+
+```python
+def test_module_stack(power):
+    assert power["M1", "-Vo"] == power["M1", "+Vin"] == "+12S"
+    assert power["M2", "+Vo"] == "GND" and power["M2", "-Vo"] == "-12RAW"
+
+def test_oct_links_and_not_ground(io):
+    assert io["J_J10", "2"] == io["J_J10", "3"] == io["J_J10", "5"]
+    assert io["J_J10", "5"] != "GND"
+
+def test_cv_in_jack_normal(io):
+    assert io["J_CVIN", "T"] == io["J_J13", "7"]
+    assert io["J_CVIN", "TN"] == io["J_J13", "9"]
+
+def test_unused_inputs_at_5v(io):
+    assert io["J_J4", "1"] == io["J_J4", "2"] == io["J_J14", "4"]
+
+def test_vco_mod_values(io_comps):
+    assert io_comps["R_MODIN"]["value"] == "150k" and io_comps["R_MODFB"]["value"] == "100k"
+
+def test_opamp_on_raw_rails(io):
+    assert io["U1", "4"] == "RAW+" and io["U1", "11"] == "RAW-"
+
+def test_rev_a_files_unchanged():
+    assert subprocess.run(["git", "diff", "--exit-code", "Rev-A", "--", "sh-101.kicad_sch", "sh-101.kicad_pcb"]).returncode == 0
+```
+
+- [ ] **Шаг 2.** Запустить: FAIL.
+- [ ] **Шаг 3.** Нарисовать обе схемы по разделам спецификации: питание и защита; пункты 1–6 схемы 1U; органы панели. Портаменто и приглушение — номиналы с листа, сверить с PDF стр. 7. Все разъёмы и органы панели — с полем MPN из `parts.json`.
+- [ ] **Шаг 4.** ERC 0 для обеих. Тесты: PASS.
+- [ ] **Шаг 5.** Коммит.
+
+### Task 4. Плата питания
+
+**Исполнитель:** Opus (high). Ревью: Opus (high), второе DeepSeek.
+
+**Файлы:** создать `sh101-power/sh101-power.kicad_pcb`, тест `mechanical/power/tests/test_power_pcb.py`.
+
+- [ ] **Шаг 1.** Тесты: контур 120 × 80, четыре отверстия на координатах из Global Constraints, высота деталей до 25 мм, разъёмы у края со стороны прохода проводов.
+- [ ] **Шаг 2.** Запустить: FAIL.
+- [ ] **Шаг 3.** Разместить и развести. Токи импульсов модулей замыкаются на своей плате; модули и LC отдельно от стабилизаторов; провод земли J_RAW от узла стабилизаторов.
+- [ ] **Шаг 4.** DRC `--schematic-parity` 0/0/0, шелкография без предупреждений, тесты PASS.
+- [ ] **Шаг 5.** Коммит.
+
+### Task 5. Плата 1U
+
+**Исполнитель:** Opus (high). Ревью: Opus (high), второе DeepSeek.
+
+**Файлы:** создать `sh101-io-1u/sh101-io-1u.kicad_pcb`, тест `mechanical/power/tests/test_io_pcb.py`.
+
+**Produces:** положения органов (`J_*`, `RV_VOL`, `RV_PORT`, `S_POWER`, `S_PORT`) — их читает задача 6. Координаты центров, x от левого края панели: POWER 20, VOLUME 46, OUT 68, PORTAMENTO 98, OFF/ON/AUTO 122, CV IN 152, GATE IN 174, EXT CLK 196, HOLD 218, CV OUT 240, GATE OUT 262.
+
+- [ ] **Шаг 1.** Тесты: контур не шире панели; центр каждого органа на оси ряда и на x из списка, ±0,05; тело каждого органа целиком внутри окна y = 7,6…30,05; глубина с разъёмами ≤ 30 мм; узел 2 МОм с охранным кольцом и без шелкографии.
+- [ ] **Шаг 2.** Запустить: FAIL.
+- [ ] **Шаг 3.** Разместить и развести. ОУ и цепь портаменто вдали от разъёмов шин; земля 1U — только от J_J13 и J_J6.
+- [ ] **Шаг 4.** DRC `--schematic-parity` 0/0/0, тесты PASS.
+- [ ] **Шаг 5.** Коммит.
+
+### Task 6. Панель 55HP
+
+**Исполнитель:** DeepSeek. Ревью: DeepSeek, контроллер выборочно проверяет diff.
+
+**Файлы:** создать `panels/tools/panel_io_geom.py`, `panels/tools/make_panel_io.py`, `panels/tools/check_panel_io.py`, проект `panels/sh101-panel-io/`, тест `panels/tests/test_panel_io.py`.
+
+**Interfaces:** Consumes `panel_geom.Opening`, `opening_geometry`, `make_panel.gr_rect`, `npth`, `LAYERS`, `SETUP`, `DRU`, `_pro`; `sh101-io-1u.kicad_pcb`. Produces `panel_io_geom.outline(pcb)`, `rail_holes(outline)`, `openings(pcb, parts)`.
+
+- [ ] **Шаг 1.** Тесты: размер панели; шесть отверстий на заданных x, y; каждое окно над своим органом; окна ≥ 1,5 мм до края и отверстий; панель не зеркальна (POWER слева, GATE OUT справа); шелкография не заходит в окна, отступ ≥ 0,3 мм.
+- [ ] **Шаг 2.** Запустить: FAIL.
+- [ ] **Шаг 3.** Генератор по образцу `make_panel_1u.py`. Подписи органов — как в таблице спецификации, группы рамками: BENDER отсутствует, логотипа Roland нет. Минимальные размеры `fab.md`.
+- [ ] **Шаг 4.** DRC 0, `check_panel_io` пуст, тесты PASS.
+- [ ] **Шаг 5.** Коммит.
+
+### Task 7. Кабели, BOM, инструкция
+
+**Исполнитель:** DeepSeek. Ревью: DeepSeek, контроллер.
+
+**Файлы:** создать `mechanical/power/cables.json`, `mechanical/power/tests/test_cables.py`, `mechanical/power/README.md`; изменить `mechanical/roland-copper/tools/make_bom.py` и его таблицу, `mechanical/roland-copper/bom.md`.
+
+**Produces:** `cables.json`: `[{"name", "from_ref", "to_ref", "pairs": [[from_pin, to_pin]], "length_mm"}]`.
+
+- [ ] **Шаг 1.** Тесты: каждая строка таблицы контактов спецификации соответствует цепи netlist Rev-A и цепи платы 1U; у каждого кабеля контакт 1 с обоих концов указан в `cables.json`, порядок проверен по координатам разъёмов (нет зеркала); длины не меньше расчётных по `geometry.json` (150–250 мм).
+- [ ] **Шаг 2.** Запустить: FAIL.
+- [ ] **Шаг 3.** Заполнить `cables.json`, рассчитать длины. В README: ручные соединения на Rev-A (C1, C8, стяжка, перемычки J15, пустой J13.1), обжим кабелей, порядок первого включения из спецификации дословно по шагам.
+- [ ] **Шаг 4.** BOM через `make_bom.py`: новые строки, существующие разделы не теряются (тест сравнивает строки до и после).
+- [ ] **Шаг 5.** Тесты PASS. Коммит.
+
+### Task 8. Файлы заказа и рендеры
+
+**Исполнитель:** DeepSeek. Ревью: контроллер смотрит рендеры, пользователь утверждает.
+
+**Файлы:** `sh101-power/fab/`, `sh101-io-1u/fab/`, `panels/sh101-panel-io/fab/`, `mechanical/blender/add_power_io.py`.
+
+- [ ] **Шаг 1.** Gerber и сверловка `kicad-cli` по образцу `make_outputs.py`; проверка: файлы не пустые, контур совпадает с размером платы.
+- [ ] **Шаг 2.** Рендеры KiCad двух плат и панели. Сцена Blender: плата питания, плата 1U, панель, кабели; существующие скрипты не ломаются.
+- [ ] **Шаг 3.** Показать рендеры пользователю, получить утверждение.
+- [ ] **Шаг 4.** Коммит файлов до 5 МБ.
+
+### Task 9. Корпус
+
+**Исполнитель:** сессия case-4u; контроллер передаёт числа и проверяет результат.
+
+**Файлы:** правит только case-4u: `mechanical/case/tools/case_geom.py`, `mechanical/case/out/*`.
+
+- [ ] **Шаг 1.** Передать case-4u: колонки M3 на осях s = 5,4 и s = 39,05: x = 259,10; 388,57; 518,04. Глубина платы 1U и панель из задач 5, 6.
+- [ ] **Шаг 2.** Проверить: в `geometry.json` появились колонки, `add_case.py --no-render` даёт код 0, проверки стенок проходят.
+- [ ] **Шаг 3.** Итоговая проверка: `tools/check_fit.py`, `verify.sh sh101-control final`, `test_rev_a_files_unchanged`. Коммит журнала.
+
+## После задач
+
+Отчёт об ошибках по каждому исполнителю (раздел «Агенты и модели» в `CLAUDE.md`), строка `Task N: errors — …` в журнале. Финальное ревью всей ветки — Opus. Первое включение делается после изготовления, порядок в `mechanical/power/README.md`.
