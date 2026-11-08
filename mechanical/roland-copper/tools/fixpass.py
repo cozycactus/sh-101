@@ -192,6 +192,7 @@ def fix_pass(cx):
     import time
     print("fix: far pass done", round(time.time() - T0, 1), "s", flush=True)
     r66_rv22(cx)
+    r67_plus14v(cx)
     pairs = json.loads(UNCONNECTED.read_text()) if UNCONNECTED.exists() else []
     widths = [0.6, 0.5, 0.4, 0.3]
     for pr in pairs:
@@ -329,3 +330,39 @@ def r66_rv22(cx):
             for u in sorted(gone):
                 ed.remove(u)
     cx.log["r66"].append({"p85_land_removed": len(gone)})
+
+
+def r67_plus14v(cx, width=0.6, via_cost=25.0, margin=16.0, max_len=90.0):
+    """Ruling R67: the +14V group of U17 / R177 / R178 / R183 and that of U18 / C64 / J5.8 have no Roland lane
+    between them that the drawing supports (union 35 ends at R190.2).  One new link, at the width the +14V
+    copper mostly has (0.6 mm: 33.5 mm of the base's +14V centre line), fewer vias preferred over length
+    (via cost 25 instead of 3; up to max_len), fills hard, box + 16 mm."""
+    ed = cx.ed
+    comps = fl.components(ed, "+14V")
+    infos = []
+    for c in comps:
+        gs = comp_geom(ed, c)
+        refs = {ed.pads[u].ref for u in c if u in ed.pads}
+        infos.append({"c": c, "gs": gs, "g": unary_union([g for _, g in gs]), "refs": refs})
+    a = next((i for i in infos if "U17" in i["refs"]), None)
+    b = next((i for i in infos if "U18" in i["refs"]), None)
+    if a is None or b is None or a is b:
+        return
+    orig_mr, orig_at = pilot12b.make_router, pilot12b.attempts
+
+    def mr(*k, **kw):
+        r = orig_mr(*k, **kw)
+        r.via_cost = via_cost
+        return r
+    pilot12b.make_router = mr
+    pilot12b.attempts = lambda m, allow_f=True: [(True, True, margin), (True, False, margin)]
+    try:
+        res = route_pair(cx, "+14V", a["gs"], b["gs"], [width], dry=True)
+    finally:
+        pilot12b.make_router, pilot12b.attempts = orig_mr, orig_at
+    if res is None or res["len_mm"] > max_len:
+        cx.log["r67"].append({"laid": False, "len_mm": res and round(res["len_mm"], 1)})
+        return
+    commit_route(cx, "+14V", res, "R67-+14V-U17-U18", "conflict")
+    cx.log["r67"].append({"laid": True, "len_mm": round(res["len_mm"], 1), "vias": len(res["vias"]),
+                          "f_segments": sum(1 for x in res["segs"] if x[3] == "F.Cu"), "w": width})

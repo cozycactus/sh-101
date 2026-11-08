@@ -18056,6 +18056,27 @@
   "add": []
  },
  {
+  "id": "R67-+14V-U17-U18",
+  "where": [
+   356.503,
+   178.566
+  ],
+  "reason": "conflict",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 325.49769 164.81588)\n\t\t(end 325.54769 164.71588)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"+14V\")\n\t\t(uuid \"2964f99e-68e2-523e-b4d1-43c956cccc4c\")\n\t)",
+   "\n\t(segment\n\t\t(start 325.54769 164.71588)\n\t\t(end 325.64769 163.71588)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"+14V\")\n\t\t(uuid \"c3ac2e98-161e-5bfe-9803-853bf309005d\")\n\t)",
+   "\n\t(segment\n\t\t(start 325.64769 163.71588)\n\t\t(end 326.24769 163.56588)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"+14V\")\n\t\t(uuid \"67d0bbcd-e0a9-550c-87a8-669a992907ef\")\n\t)",
+   "\n\t(segment\n\t\t(start 326.24769 163.56588)\n\t\t(end 329.39769 163.16588)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"+14V\")\n\t\t(uuid \"b4b759ac-9660-51b3-bce6-112a77212072\")\n\t)",
+   "\n\t(segment\n\t\t(start 329.39769 163.16588)\n\t\t(end 375.74769 163.21588)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"+14V\")\n\t\t(uuid \"da26f1fe-5d4a-561d-b40c-7125562f5b2f\")\n\t)",
+   "\n\t(segment\n\t\t(start 375.74769 163.21588)\n\t\t(end 376.34769 163.96588)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"+14V\")\n\t\t(uuid \"8d6fbc85-38f9-59e0-8441-2e58187b9202\")\n\t)",
+   "\n\t(segment\n\t\t(start 376.34769 163.96588)\n\t\t(end 380.89769 177.81588)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"+14V\")\n\t\t(uuid \"d7bbc6da-8e5f-5d1c-be3f-263196bb1271\")\n\t)",
+   "\n\t(segment\n\t\t(start 380.89769 177.81588)\n\t\t(end 381.74769 178.31588)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"+14V\")\n\t\t(uuid \"687555c6-28b1-51ae-983a-7c0c62adef6f\")\n\t)",
+   "\n\t(segment\n\t\t(start 381.74769 178.31588)\n\t\t(end 384.74769 179.11588)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"+14V\")\n\t\t(uuid \"41fb5bf5-7fb7-5cb6-8017-a7b72838efc9\")\n\t)",
+   "\n\t(via\n\t\t(at 325.54769 164.71588)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"+14V\")\n\t\t(uuid \"37ec21d8-b4e8-5751-a2b8-75d409335784\")\n\t)"
+  ]
+ },
+ {
   "id": "UNC-Net-(J6-Pin_3)-509.6,214.3",
   "where": [
    495.292,
