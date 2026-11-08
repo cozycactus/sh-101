@@ -1,0 +1,91 @@
+.title KiCad schematic
+.model __D38 D
+.model __D39 D
+.model __D35 D
+R190 Net-_J6-Pin_3_ Net-_R190-Pad2_ 18k
+C162 Net-_J4-Pin_1_ GNDPWR 10n
+U17 __U17
+S7 __S7
+Q39 __Q39
+Q40 Net-_D36-K_ Net-_D36-A_ Net-_Q40-B_ 2SC1815
+R176 Net-_R176-Pad1_ Net-_J1-Pin_10_ 82k
+RV12 __RV12
+SW4 __SW4
+R177 +14V Net-_R176-Pad1_ 150k
+R178 +14V Net-_R178-Pad2_ 120k
+RV25 __RV25
+J6 __J6
+RV24 __RV24
+RV22 __RV22
+RV23 __RV23
+S6 __S6
+RV21 __RV21
+Q42 __Q42
+Q41 GNDPWR Net-_Q41-C_ Net-_Q41-B_ 2SC1815
+R196 +14V Net-_J6-Pin_3_ 120k
+R195 Net-_Q42-E_ +14V 33k
+R197 Net-_J6-Pin_3_ Net-_R197-Pad2_ 3.3k
+R180 GNDPWR Net-_Q41-B_ 33k
+RV13 __RV13
+RV14 __RV14
+RV15 __RV15
+R179 Net-_J2-Pin_1_ Net-_Q41-B_ 220k
+RV18 __RV18
+RV17 __RV17
+RV16 __RV16
+R183 Net-_Q41-C_ +14V 68k
+R181 Net-_U17A-C_ Net-_D38-A_ 47k
+C64 +14V GNDPWR 1u 50V
+U18 __U18
+R192 Net-_J5-Pin_5_ Net-_U18B--_ 33k
+RV19 __RV19
+RV20 __RV20
+R189 Net-_U18B--_ Net-_R189-Pad2_ 100k
+R191 Net-_U18B--_ Net-_R191-Pad2_ 100k
+J5 __J5
+R193 Net-_U18B--_ Net-_Q42-E_ 150k
+J2 __J2
+D38 Net-_D38-A_ Net-_D38-K_ __D38
+D39 Net-_D39-A_ Net-_D38-K_ __D39
+R182 Net-_D39-A_ Net-_U17A-Q_ 47k
+SW5 __SW5
+R188 Net-_S2-COMMON_2_ +5V 47k
+R187 Net-_U18B--_ +15V 680k
+R186 Net-_U18B--_ Net-_R186-Pad2_ 200k
+R184 Net-_J4-Pin_3_ Net-_U18B--_ 220k
+R185 Net-_J4-Pin_2_ Net-_U18B--_ 100k
+J4 __J4
+S2 __S2
+R170 Net-_J1-Pin_10_ Net-_S2-NO_6_ 47k
+R169 +5V Net-_S2-NC_1_ 47k
+C63 +5V GNDPWR 2.2u 50V
+D36 Net-_D36-K_ Net-_D36-A_ LED
+C61 Net-_C61-Pad1_ Net-_J2-Pin_4_ 10u 16V BP
+Q38 Net-_D36-A_ Net-_D37-A_ Net-_Q38-B_ 2SC1815
+RV9 __RV9
+R198 Net-_Q38-B_ Net-_J1-Pin_4_ 120k
+R168 Net-_R168-Pad1_ +5V 220
+RV10 __RV10
+D35 Net-_D35-A_ Net-_D35-K_ __D35
+R171 Net-_D35-K_ Net-_Q40-B_ 120k
+R172 Net-_C61-Pad1_ Net-_S2-NC_2_ 1k
+C60 Net-_S2-NC_2_ GNDPWR 10n
+H7 __H7
+R175 Net-_J11-Pin_7_ Net-_S2-NO_4_ 33k
+H6 __H6
+S3 __S3
+RV11 __RV11
+J11 __J11
+R174 GNDPWR Net-_C61-Pad1_ 2.2Meg
+R173 +5V Net-_C61-Pad1_ 100k
+J1 __J1
+H5 __H5
+H2 __H2
+H3 __H3
+H4 __H4
+H1 __H1
+D37 Net-_D36-A_ Net-_D37-A_ LED
+R14 Net-_J1-Pin_3_ Net-_Q39-E_ 270
+R13 Net-_J1-Pin_3_ Net-_Q39-B_ 47k
+R167 Net-_Q39-B_ GNDPWR 220k
+.end

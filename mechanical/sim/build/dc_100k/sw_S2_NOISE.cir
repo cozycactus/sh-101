@@ -1,0 +1,197 @@
+.title SH-101 CONTROL switch S2=NOISE, load=100k
+* ------------------------------------------------------------
+* Models: 2SC1815 / 2SA1015 are COMMUNITY Gummel-Poon models
+* (rounded values recollected from common DIY/LTspice libraries,
+* not vendor datasheet models).  1N4148 and the LED are generic.
+* ------------------------------------------------------------
+.model Q2SC1815 NPN(IS=1E-14 BF=200 VAF=100 IKF=0.3 ISE=1E-13
++ NE=1.5 BR=4 NR=1 VAR=100 IKR=0.1 ISC=1E-13 NC=1.5 RB=10
++ IRB=1E-4 RBM=1 RE=0.1 RC=1 CJE=2.5E-11 VJE=0.75 MJE=0.33
++ CJC=3.5E-12 VJC=0.75 MJC=0.33 FC=0.5 TF=4E-10 XTF=2 VTF=2
++ ITF=0.3 PTF=0 TR=1E-7 XTB=1.5 EG=1.11 XTI=3)
+.model Q2SA1015 PNP(IS=1E-14 BF=180 VAF=100 IKF=0.3 ISE=1E-13
++ NE=1.5 BR=4 NR=1 VAR=100 IKR=0.1 ISC=1E-13 NC=1.5 RB=10
++ IRB=1E-4 RBM=1 RE=0.1 RC=1 CJE=3.0E-11 VJE=0.75 MJE=0.33
++ CJC=4.0E-12 VJC=0.75 MJC=0.33 FC=0.5 TF=5E-10 XTF=2 VTF=2
++ ITF=0.3 PTF=0 TR=1E-7 XTB=1.5 EG=1.11 XTI=3)
+.model D1N4148 D(IS=2.52E-9 N=1.752 RS=0.568 CJO=4P M=0.4 TT=20N)
+.model DLED D(IS=1E-20 N=1.8 RS=10 CJO=10P)
+* TL022: GENERIC behavioural op-amp, GBW~0.5MHz, slew~0.5V/us,
+* single supply +14V/GND, output rail-limited to 0.5..13.5V.
+.subckt TL022 inp inn out vcc vee
+B1 0 x I = 398u*tanh((V(inp)-V(inn))/0.159)
+R1 x 0 10Meg
+C1 x 0 796p
+B2 out 0 V = max(V(vee)+0.5, min(V(vcc)-0.5, V(x)))
+Rout out 0 1Meg
+.ends TL022
+.options gmin=1e-12 abstol=1e-10 vntol=1e-6 reltol=1e-4
++ itl1=500 itl2=500 rshunt=1e12
+
+* ---- resistors, capacitors, diodes, transistors ------------
+C60 nS2_NC_2 0 1e-08
+C61 nC61_Pad1 nJ2_Pin_4 1e-05
+C63 n5v 0 2.2e-06
+C64 n14v 0 1e-06
+C162 nJ4_Pin_1 0 1e-08
+R13 nJ1_Pin_3 nQ39_B 47k
+R14 nJ1_Pin_3 nQ39_E 270
+R167 nQ39_B 0 220k
+R168 nR168_Pad1 n5v 220
+R169 n5v nS2_NC_1 47k
+R170 nJ1_Pin_10 nS2_NO_6 47k
+R171 nD35_K nQ40_B 120k
+R172 nC61_Pad1 nS2_NC_2 1k
+R173 n5v nC61_Pad1 100k
+R174 0 nC61_Pad1 2.2Meg
+R175 nJ11_Pin_7 nS2_NO_4 33k
+R176 nR176_Pad1 nJ1_Pin_10 82k
+R177 n14v nR176_Pad1 150k
+R178 n14v nR178_Pad2 120k
+R179 nJ2_Pin_1 nQ41_B 220k
+R180 0 nQ41_B 33k
+R181 nU17A_C nD38_A 47k
+R182 nD39_A nU17A_Q 47k
+R183 nQ41_C n14v 68k
+R184 nJ4_Pin_3 nU18B 220k
+R185 nJ4_Pin_2 nU18B 100k
+R186 nU18B nR186_Pad2 200k
+R187 nU18B n15v 680k
+R188 nS2_COMMON_2 n5v 47k
+R189 nU18B nR189_Pad2 100k
+R190 nJ6_Pin_3 nR190_Pad2 18k
+R191 nU18B nR191_Pad2 100k
+R192 nJ5_Pin_5 nU18B 33k
+R193 nU18B nQ42_E 150k
+R195 nQ42_E n14v 33k
+R196 n14v nJ6_Pin_3 120k
+R197 nJ6_Pin_3 nR197_Pad2 3.3k
+R198 nQ38_B nJ1_Pin_4 120k
+D35 nD35_A nD35_K D1N4148
+D36 nD36_A nD36_K DLED
+D37 nD37_A nD36_A DLED
+D38 nD38_A nD38_K D1N4148
+D39 nD39_A nD38_K D1N4148
+Q38 nD37_A nQ38_B nD36_A Q2SC1815
+Q39 nD37_A nQ39_B nQ39_E Q2SA1015
+Q40 nD36_A nQ40_B nD36_K Q2SC1815
+Q41 nQ41_C nQ41_B 0 Q2SC1815
+Q42 0 nQ42_B nQ42_E Q2SA1015
+
+* ---- potentiometers / sliders ------------------------------
+Rpot_RV9_1W n5v nJ4_Pin_1 50k
+Rpot_RV9_W3 nJ4_Pin_1 0 50k
+Rpot_RV10_1W nR168_Pad1 nJ1_Pin_8 90k
+Rpot_RV10_W3 nJ1_Pin_8 nD35_A 10k
+Rpot_RV11_1W n5v nJ1_Pin_12 90k
+Rpot_RV11_W3 nJ1_Pin_12 nU18A 10k
+Rpot_RV12_1W n5v nJ2_Pin_3 50k
+Rpot_RV12_W3 nJ2_Pin_3 nRV12_Pad3 50k
+Rpot_RV13_1W n5v nJ4_Pin_6 50k
+Rpot_RV13_W3 nJ4_Pin_6 nJ2_Pin_2 50k
+Rpot_RV14_1W n5v nJ4_Pin_5 50k
+Rpot_RV14_W3 nJ4_Pin_5 nJ2_Pin_1 50k
+Rpot_RV15_1W n5v nJ4_Pin_4 50k
+Rpot_RV15_W3 nJ4_Pin_4 nRV15_Pad3 50k
+Rpot_RV16_1W n5v nJ4_Pin_7 50k
+Rpot_RV16_W3 nJ4_Pin_7 nJ2_Pin_4 50k
+Rpot_RV17_1W 0 nR186_Pad2 50k
+Rpot_RV17_W3 nR186_Pad2 n15v 50k
+Rpot_RV18_1W 0 nJ5_Pin_3 50k
+Rpot_RV18_W3 nJ5_Pin_3 nJ5_Pin_2 50k
+Rpot_RV19_1W n5v nR189_Pad2 50k
+Rpot_RV19_W3 nR189_Pad2 nJ6_Pin_3 50k
+Rpot_RV20_1W n5v nR191_Pad2 90k
+Rpot_RV20_W3 nR191_Pad2 nU18A 10k
+Rpot_RV21_1W 0 nQ42_B 50k
+Rpot_RV21_W3 nQ42_B nJ5_Pin_6 50k
+Rpot_RV22_1W nJ6_Pin_6 nJ6_Pin_4 900k
+Rpot_RV23_1W nJ6_Pin_10 nJ6_Pin_6 900k
+Rpot_RV24_1W nJ6_Pin_7 nJ6_Pin_9 50k
+Rpot_RV24_W3 nJ6_Pin_9 nJ6_Pin_8 50k
+Rpot_RV25_1W nJ6_Pin_5 nJ6_Pin_6 900k
+
+* ---- switches ---------------------------------------------
+Rsw_S2_0 nJ1_Pin_11 nS2_NC_1 1e-3
+Rsw_S2_1 nS2_COMMON_2 nS2_NC_2 1e-3
+Rsw_S3_0 nJ11_Pin_5 nJ11_Pin_3 1e-3
+Rsw_S3_1 nJ11_Pin_5 nJ11_Pin_4 1e-3
+Rsw_S6_0 nJ5_Pin_7 nR197_Pad2 1e-3
+Rsw_S7_0 nJ11_Pin_5 nJ11_Pin_1 1e-3
+Rsw_S7_1 nJ6_Pin_2 nJ1_Pin_7 1e-3
+Rsw_SW4_0 nRV12_Pad3 nR178_Pad2 1e-3
+Rsw_SW5_0 nRV15_Pad3 nD38_A 1e-3
+
+* ---- U18 TL022 (generic macro) ------------------------------
+XU18A nS2_COMMON_2 nU18A nU18A n14v 0 TL022
+XU18B n5v nU18B nJ5_Pin_5 n14v 0 TL022
+
+* ---- U17 CD4013 held static for the DC sweep ---------------
+* q(U17B)=0 V, q(U17A)=0 V; the transient deck simulates the FF.
+VU17BQ nU17A_C 0 0
+VU17AQ nU17A_Q 0 0
+VU17BQB u17b_qb_a 0 14
+VU17AQB u17a_qb_a 0 14
+Ru17b_qb u17b_qb_a 0 1Meg
+Ru17a_qb u17a_qb_a 0 1Meg
+
+* ---- external network: rails, synth-side sources, loads -----
+V5 n5v 0 5
+V14 n14v 0 14
+V15 n15v 0 15
+Vext_00 nJ1_Pin_3 0 14
+Vext_01 src_01 0 14
+Rext_01 src_01 nJ1_Pin_4 68k
+Vext_02 nJ1_Pin_7 0 0
+Vext_03 src_03 0 2.5
+Rext_03 src_03 nJ1_Pin_10 10k
+Vext_04 src_04 0 2.5
+Rext_04 src_04 nJ1_Pin_11 47k
+Vext_05 nJ2_Pin_1 0 2.5
+Vext_06 nJ2_Pin_2 0 2.5
+Vext_07 nJ2_Pin_4 0 2.5
+Vext_08 nJ4_Pin_2 0 2.5
+Vext_09 nJ4_Pin_3 0 2.5
+Vext_10 nJ5_Pin_2 0 5
+Vext_11 src_11 0 2.5
+Rext_11 src_11 nJ5_Pin_6 47k
+Vext_12 nJ5_Pin_9 0 2.5
+Vext_13 nJ6_Pin_1 0 0
+Vext_14 src_14 0 5
+Rext_14 src_14 nJ6_Pin_3 100k
+Vext_15 nJ6_Pin_6 0 5
+Vext_16 nJ6_Pin_7 0 5
+Vext_17 src_17 0 2.5
+Rext_17 src_17 nJ11_Pin_7 100k
+Vext_18 src_18 0 5
+Rext_18 src_18 nJ11_Pin_5 150
+Rload_00 nJ1_Pin_12 0 100k
+Rload_01 nJ1_Pin_8 0 100k
+Rload_02 nD35_A 0 100k
+Rload_03 nJ11_Pin_1 0 100k
+Rload_04 nJ11_Pin_2 0 100k
+Rload_05 nJ11_Pin_3 0 100k
+Rload_06 nJ11_Pin_4 0 100k
+Rload_07 nD36_K 0 100k
+Rload_08 nJ2_Pin_3 0 100k
+Rload_09 nJ4_Pin_1 0 100k
+Rload_10 nJ4_Pin_4 0 100k
+Rload_11 nJ4_Pin_5 0 100k
+Rload_12 nJ4_Pin_6 0 100k
+Rload_13 nJ4_Pin_7 0 100k
+Rload_14 nJ5_Pin_3 0 100k
+Rload_15 nJ5_Pin_5 0 100k
+Rload_16 nJ5_Pin_7 0 100k
+Rload_17 nJ6_Pin_10 0 100k
+Rload_18 nJ6_Pin_2 0 100k
+Rload_19 nJ6_Pin_4 0 100k
+Rload_20 nJ6_Pin_5 0 100k
+Rload_21 nJ6_Pin_8 0 100k
+Rload_22 nJ6_Pin_9 0 100k
+
+Vdummy dummy 0 0
+.control
+dc Vdummy 0 1 1
+wrdata build/dc_100k/sw_S2_NOISE.csv v(nJ1_Pin_3) v(nJ1_Pin_4) v(nJ1_Pin_7) v(nJ1_Pin_8) v(nD35_A) v(nJ1_Pin_10) v(nJ1_Pin_11) v(nJ1_Pin_12) v(nJ2_Pin_1) v(nJ2_Pin_2) v(nJ2_Pin_3) v(nJ2_Pin_4) v(n5v) v(nJ4_Pin_1) v(nJ4_Pin_2) v(nJ4_Pin_3) v(nJ4_Pin_4) v(nJ4_Pin_5) v(nJ4_Pin_6) v(nJ4_Pin_7) v(n15v) v(nJ5_Pin_2) v(nJ5_Pin_3) v(nJ5_Pin_5) v(nJ5_Pin_6) v(nJ5_Pin_7) v(n14v) v(nJ5_Pin_9) v(nJ6_Pin_1) v(nJ6_Pin_2) v(nJ6_Pin_3) v(nJ6_Pin_4) v(nJ6_Pin_5) v(nJ6_Pin_6) v(nJ6_Pin_7) v(nJ6_Pin_8) v(nJ6_Pin_9) v(nJ6_Pin_10) v(nJ11_Pin_1) v(nJ11_Pin_2) v(nJ11_Pin_3) v(nJ11_Pin_4) v(nJ11_Pin_5) v(nD36_K) v(nJ11_Pin_7) v(nRV12_Pad3) v(nR176_Pad1) v(nR178_Pad2) v(nR190_Pad2) v(nRV15_Pad3) v(nD38_A) v(nD39_A) v(nD38_K) v(nU18A) v(nU18B) v(nQ42_E)
+.endc
+.end
