@@ -356,9 +356,15 @@ def r67_plus14v(cx, width=0.6, via_cost=25.0, margin=16.0, max_len=90.0):
         r.via_cost = via_cost
         return r
     pilot12b.make_router = mr
-    pilot12b.attempts = lambda m, allow_f=True: [(True, True, margin), (True, False, margin)]
+    res = None
     try:
-        res = route_pair(cx, "+14V", a["gs"], b["gs"], [width], dry=True)
+        # 0.6 mm first; if the board has changed round it, a step narrower or a wider box (still <= max_len)
+        for w, m in ((width, margin), (width, margin * 1.5), (0.5, margin * 1.5), (0.4, margin * 1.5)):
+            pilot12b.attempts = lambda mm, allow_f=True, m=m: [(True, True, m), (True, False, m)]
+            res = route_pair(cx, "+14V", a["gs"], b["gs"], [w], dry=True)
+            if res is not None and res["len_mm"] <= max_len:
+                width = w
+                break
     finally:
         pilot12b.make_router, pilot12b.attempts = orig_mr, orig_at
     if res is None or res["len_mm"] > max_len:

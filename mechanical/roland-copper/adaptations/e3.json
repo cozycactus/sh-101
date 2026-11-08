@@ -421,11 +421,11 @@
    "c1ada142-8876-42d9-9339-96fb1ea8c11d"
   ],
   "add": [
-   "\n\t(segment\n\t\t(start 493.89447 209.44699)\n\t\t(end 494.41706 209.56294)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J6-Pin_2)\")\n\t\t(uuid \"51cbc7ad-42a9-5ced-bcf2-faa27900639e\")\n\t)",
-   "\n\t(segment\n\t\t(start 497.86812 209.44699)\n\t\t(end 497.97362 210.0285)\n\t\t(width 1.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"05381057-0d33-5d46-97d5-f96ccec8f0a2\")\n\t)"
+   "\n\t(segment\n\t\t(start 493.89447 209.44699)\n\t\t(end 494.41706 209.56294)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J6-Pin_2)\")\n\t\t(uuid \"51cbc7ad-42a9-5ced-bcf2-faa27900639e\")\n\t)"
   ],
   "also": [
-   "DEADEND-Net-(R197-Pad2)-498.2,210.8"
+   "DEADEND-Net-(R197-Pad2)-498.2,210.8",
+   "R66-RV22-P85-land"
   ]
  },
  {
@@ -500,16 +500,16 @@
    "3e43917e-1fa1-48e6-a213-2c043fbdd7d3",
    "688caba7-a222-4fe0-ad26-dedacaad7a16",
    "a821720b-f2f0-40dd-bf19-ce448fa546ed",
+   "078859ca-2817-4204-b981-995093328603",
    "5cb0c563-a193-4db6-9c9f-e000cbb7bd23",
    "b272b223-af96-40e0-ba73-cf692d2840c0",
-   "078859ca-2817-4204-b981-995093328603",
    "df935ef4-7dec-408c-acb6-82cdc964bce7",
+   "7f0d98b7-28ef-4cd7-a08f-bf972e97e670",
+   "d3c6dcc9-2e07-4201-b37f-a087709a0785",
+   "ad4febf1-ccb5-40db-b41f-543438ad4551",
    "bda6d971-09ab-4352-86a3-331695465c12",
    "8bd80865-63c5-4ad4-9b23-caac9b489f56",
    "db81100e-8f13-41f2-94e3-c3cb3ad1c572",
-   "d3c6dcc9-2e07-4201-b37f-a087709a0785",
-   "7f0d98b7-28ef-4cd7-a08f-bf972e97e670",
-   "ad4febf1-ccb5-40db-b41f-543438ad4551",
    "63c9a31b-9aaf-48be-8820-a274e66310d0",
    "3614bbd2-77b1-4f64-b146-3e5ffd17d2e9",
    "22d15bae-2463-404a-b9d3-3f0997067303",
