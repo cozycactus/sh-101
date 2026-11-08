@@ -103,6 +103,13 @@ print(f"FIT contacts={d['contacts']} holes={len(holes)} max={m:.3f}")
 PY
 FIT=$(cat "$T/fit.sum"); echo "$FIT"
 [ "$FIT" = "FIT contacts=51 holes=7 max=0.000" ] || { echo "FAIL: FIT"; fail=1; }
+# Contact-to-contact map locked (read by hand against Rev-A in the final review): positions alone miss a swapped pair
+run "FIT pin map" "$T/fit.map" python3 - "$T/fit.json" <<'PY'
+import hashlib, json, sys
+d = json.load(open(sys.argv[1]))
+print(hashlib.sha256(json.dumps(sorted((p["synth"], p["control"], p["pin_map"]) for p in d["pairs"])).encode()).hexdigest()[:16])
+PY
+[ "$(cat "$T/fit.map")" = "c9e7b8a81b18ae93" ] || { echo "FAIL: FIT pin map changed"; fail=1; }
 
 # --- COMPARE (scratch copy, committed cmp/*.json untouched) ---
 mkdir -p "$T/cmp" && cp "$SMC/cmp/compare.py" "$T/cmp/" && ln -s "$SMC/scan" "$T/scan" || { echo "ERROR: cannot set up compare scratch dir" >&2; exit 2; }

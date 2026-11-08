@@ -199,7 +199,8 @@ def test_every_top_side_part_clears_the_panel():
         else:
             assert cj["underside"] - p["top"] >= cj["min_clearance"] - 1e-9, p
     text = PCB.read_text()
-    f_side = {fp.ref for fp in controls.footprints(text) if fp.layer == "F.Cu"}
+    so = {f"SO{i}" for i in range(1, 9)}                      # SO1-SO8: bare mounting holes (Task 13), no body height
+    f_side = {fp.ref for fp in controls.footprints(text) if fp.layer == "F.Cu"} - so
     assert f_side == set(refs), f_side ^ set(refs)
 
 

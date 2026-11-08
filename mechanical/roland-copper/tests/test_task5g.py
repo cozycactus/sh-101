@@ -314,7 +314,8 @@ def test_place_rotation_and_pin_distances(board, old_board):
         assert max(d.values()) < 6.7, (ref, d)                       # panel survey estimate ~6.5 mm
 
 
-def test_board_identical_outside_s2_s3(board, old_board):
+def test_board_identical_outside_s2_s3(old_board):
+    board = git_show("6b9c8f2", f"sh101-control/{PCB}")       # Task 13 replaced the working copper (same as R71)
     ob, nb = blocks_by_ref(old_board, set(REFS)), blocks_by_ref(board, set(REFS))
     old, new = old_board, board
     for ref in REFS:

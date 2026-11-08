@@ -1,5 +1,7 @@
 # COPPER control board против service manual, 8 ноября 2026
 
+> **Устарело (запись 8 ноября 2026, финальное ревью).** Отчёт ниже снят с промежуточной платы задачи 12c, поэтому в нём есть обрывы. На установленной плате (`4d41dc5`) `copper_netlist.py` даёт 0 замыканий и 0 обрывов.
+
 Сравнивается медь платы управления с транскриптом service manual (`scan/region_*.json`).
 Плата: `mechanical/roland-copper/work/view-12c-2026-11-08/sh101-control/sh-101_control_board.kicad_pcb`,
 SHA256 `0ab07385976ae2be347804748f505b8312cf04ccdc837900a1f88188e6547889`.

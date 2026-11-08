@@ -125,7 +125,9 @@ def drc(path):
     # Task 12c ruling R65): they carry "excluded": true and are counted apart, not as errors
     v = [x for x in d.get("violations", []) if not x.get("excluded")]
     ex = sum(1 for x in d.get("violations", []) if x.get("excluded"))
-    e = sum(1 for x in v if x.get("severity") == "error")
+    # R65 allows only courtyard exclusions: anything else excluded is an error
+    e = sum(1 for x in v if x.get("severity") == "error") + sum(
+        1 for x in d.get("violations", []) if x.get("excluded") and x.get("type") != "courtyards_overlap")
     sh = sum(1 for x in v if x.get("type") == "shorting_items")
     un = len(d.get("unconnected_items", []))
     pa = len(d.get("schematic_parity", []))

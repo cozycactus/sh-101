@@ -369,9 +369,12 @@ LATER_BLOCKS = ("S2", "S3", "RV9", "S6", "S7", "SW4", "SW5", "C63", "C64", "C61"
 @needs_base
 def test_pcb_identical_outside_rv_blocks(pcb_blocks):
     import apply_5h                             # Task 5h: J7 / J8 / J20 deleted - taken out of the base as well
-    old, new = apply_5h.remove_pcb(base(PCB))[0], (PROJ / PCB).read_text()
+    # Task 13 replaced the copper of the working PCB, so this reads Task 5h's own board (same as R71)
+    new = subprocess.run(["git", "show", f"6b9c8f2:sh101-control/{PCB}"], cwd=ROOT, check=True, capture_output=True,
+                         text=True).stdout
+    old = apply_5h.remove_pcb(base(PCB))[0]
     ob = blocks_by_ref(old, set(REFS) | set(LATER_BLOCKS))
-    nb = {**blocks_by_ref(new, set(LATER_BLOCKS)), **pcb_blocks}
+    nb = blocks_by_ref(new, set(REFS) | set(LATER_BLOCKS))
     for ref in tuple(REFS) + LATER_BLOCKS:
         assert old.count(ob[ref]) == 1 and new.count(nb[ref]) == 1
         old, new = old.replace(ob[ref], f"<{ref}>"), new.replace(nb[ref], f"<{ref}>")

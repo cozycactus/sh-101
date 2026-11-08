@@ -28,6 +28,7 @@
 | D35/38/39 | D35, D38, D39 | 1N4148TR (onsemi) | 0.17 | 0 | +0 / −0 |
 | LED | D36, D37, D40, D41, D42, D43, D44, D45, D46 | WP113IDT (Kingbright) | 0.18 | 0 | +0 / −1 |
 | J плитки | J1, J2 (плитка `sh101-sw-1u`); synth J7, J8 | 61300811021 (Würth Elektronik), 4 шт. | — | — | новые отверстия / отверстия synth Rev-A |
+| Гнёзда | J1, J2, J4, J5, J6, J11 (control board) | PPTC…LFBN-RC (Sullins), 6 шт., 1×12/5/8/9/10/7 | — | — | штыри synth Rev-A |
 | Кабель | плитка J1 → synth J7, J2 → synth J8 | Adafruit 266 (F/F, 40 жил, 152 мм; нужно 2 × 8 жил) | — | — | механика, не на плате |
 | C | C60 | FG28X7R1H103KNT06 (TDK) | 0.08 | 270 | +0 / −0 |
 | C | C162 | K103K15X7RF5TL2 (Vishay) | 0.34 | 270 | +0 / −0 |
@@ -169,6 +170,19 @@ TL022 у TI в статусе ACTIVE (NRND только у TL022M). TL022CP на
 | main | J1, J2 (плитка); J7, J8 (synth Rev-A), 4 шт. | header 1x8 2.54 mm, right angle, pin 6.0 mm | [61300811021](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300811021/4846838) (DigiKey 732-5341-ND) | Würth Elektronik | DigiKey | 2 052 | Active (DigiKey part status) | — | — | новые отверстия (плитка) | — |
 | alt | J1, J2 (плитка); J7, J8 (synth Rev-A), 4 шт. | header 1x8 2.54 mm, right angle | [61300811021](https://www.mouser.com/ProductDetail/710-61300811021) (Mouser 710-61300811021) | Würth Elektronik | Mouser | 3 178 | no EOL/NRND flag (Mouser product page) | — | — | новые отверстия (плитка) | — |
 | main | кабели J1–J7, J2–J8 | jumper wire F/F, 40 жил, 152.4 мм, 1 шт. на 2 кабеля по 8 жил | [266](https://www.digikey.com/en/products/detail/adafruit-industries-llc/266/5629427) (DigiKey 1528-1379-ND) | Adafruit | DigiKey | 50 | Active (DigiKey part status) | — | — | механика, не на плате | — |
+
+## Гнёзда control board к synth Rev-A (финальное ревью)
+
+Наличие и цены — страницы DigiKey, 8 ноября 2026. Корпус 8,5 мм (чертёж Sullins 10492), хвост 3,20 × 0,75 × 0,40 мм (диагональ ~0,85 мм) в отверстие 1,0 мм; производитель рекомендует 1,02 ± 0,05 мм. Стек: корпус гнезда 8,5 + пластик штыревой линейки 2,54 = 11,04 мм, значит при зазоре плат 12 мм между корпусами остаётся около 0,96 мм. Глубина контакта в гнезде у Sullins не указана: проверить вхождение штырей synth на образце.
+
+| Вариант | Позиция | Описание | Деталь | Производитель | Дистрибьютор | Наличие | Статус; цена | откл., мм | kicad_rot | Примечание | STEP |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| main | J2 | female socket 1x05 2.54 mm, straight, 8.5 mm | [PPTC051LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC051LFBN-RC/807239) | Sullins | DigiKey S6103-ND | 50 121 | Active; $0.44 @1 | — | — | посадка на штыри synth Rev-A | — |
+| main | J11 | female socket 1x07 2.54 mm, straight, 8.5 mm | [PPTC071LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC071LFBN-RC/810146) | Sullins | DigiKey S7005-ND | 1 470 | Active; $0.56 @1 | — | — | посадка на штыри synth Rev-A | — |
+| main | J4 | female socket 1x08 2.54 mm, straight, 8.5 mm | [PPTC081LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC081LFBN-RC/810147) | Sullins | DigiKey S7006-ND | 79 186 | Active; $0.58 @1 | — | — | посадка на штыри synth Rev-A | — |
+| main | J5 | female socket 1x09 2.54 mm, straight, 8.5 mm | [PPTC091LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC091LFBN-RC/810148) | Sullins | DigiKey S7007-ND | 3 342 | Active; $0.69 @1 | — | — | посадка на штыри synth Rev-A | — |
+| main | J6 | female socket 1x10 2.54 mm, straight, 8.5 mm | [PPTC101LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC101LFBN-RC/810149) | Sullins | DigiKey S7008-ND | 26 108 | Active; $0.64 @1 | — | — | посадка на штыри synth Rev-A | — |
+| main | J1 | female socket 1x12 2.54 mm, straight, 8.5 mm | [PPTC121LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC121LFBN-RC/807231) | Sullins | DigiKey S6100-ND | 18 455 | Active; $0.75 @1 | — | — | посадка на штыри synth Rev-A | — |
 
 ## Резисторы (33 шт.)
 

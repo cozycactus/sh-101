@@ -212,7 +212,8 @@ def test_ptv09a_4025f_shaft():
 
 
 # ------------------------------------------------------------------------------- 3. nothing else changed
-def test_board_identical_outside_the_5f_blocks(board, old_board):
+def test_board_identical_outside_the_5f_blocks(old_board):
+    board = git_show("6b9c8f2", f"sh101-control/{PCB}")       # Task 13 replaced the working copper (same as R71)
     keys = tuple(ALL) + LATER + tuple(r for r in LATER_BLOCKS_5H if r not in ALL)
     ob, nb = blocks_by_ref(old_board, set(keys)), blocks_by_ref(board, set(keys))
     old, new = old_board, board

@@ -33,8 +33,7 @@ import pcbnew
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
-DEFAULT_BOARD = (REPO / "mechanical/roland-copper/work/view-12c-2026-11-08"
-                 / "sh101-control/sh-101_control_board.kicad_pcb")
+DEFAULT_BOARD = REPO / "sh101-control/sh-101_control_board.kicad_pcb"
 DEFAULT_CONTROL = HERE / "cmp/control.json"
 DEFAULT_OUT = HERE / "cmp/control-copper.json"
 DEFAULT_DIAG = HERE / "cmp/control-copper-islands.json"
