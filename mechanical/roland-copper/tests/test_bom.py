@@ -35,7 +35,11 @@ GROUP_REFS = {
     "C": ["C60", "C61", "C63", "C64", "C162"],
     "LP": ["LP1", "LP2"],                              # Task 5f: light pipes over D36, D37 (front panel, mechanical)
     "SO": [f"SO{i}" for i in range(1, 9)],             # Task 5f: panel standoffs (panels/standoffs.json SO1-SO8)
-}
+    "TILE": ([f"SW{i}" for i in range(8, 15)] + [f"CAP-SW{i}" for i in range(8, 15)]
+             + [f"H{i}" for i in range(1, 5)] + ["J1", "J2", "J7", "J8"]
+             + [f"HOUSING-J{i}" for i in (1, 2, 7, 8)] + ["CABLE-A", "CABLE-B"]
+             + [f"SCREW-H{i}" for i in range(1, 5)] + [f"SCREW-BARS-{i}" for i in range(1, 5)]),
+}                               # Task 7: 1U tile parts and its two cables
 GROUPS = list(GROUP_REFS)
 BUYABLE = {"Mouser", "DigiKey", "LCSC"}
 NOT_BUYABLE_LIFECYCLE = {"EOL", "NRND", "Obsolete", "Not Recommended for New Designs", "Last Time Buy",
@@ -93,6 +97,8 @@ def test_every_group_has_main_and_alt(cands):
 def test_every_ref_covered_by_main_and_alt(cands):
     for g, refs in GROUP_REFS.items():
         for rank in ("main", "alt"):
+            if g == "TILE" and rank == "alt":
+                continue        # Task 7: not every tile part has a stock-verified second distributor
             got = {r for c in cands if c["group"] == g and c["rank"] == rank for r in c["refs"]}
             assert set(refs) <= got, (g, rank, sorted(set(refs) - got))
     for c in cands:
@@ -111,7 +117,11 @@ def test_candidate_fields(cands):
         assert c["step_url"] == "none" or c["step_url"].startswith("https://"), c["mpn"]
         assert c["datasheet"].startswith("https://") and c["pins_source"], c["mpn"]
         if c.get("mechanical"):                         # Task 5f: panel parts, no board pins
-            assert c["qty"] == len(c["refs"]) and c["pins_mm"] == [] and c["group"] in ("LP", "SO"), c["mpn"]
+            assert c["pins_mm"] == [], c["mpn"]
+            if c["group"] in ("LP", "SO"):
+                assert c["qty"] == len(c["refs"]), c["mpn"]
+            else:                                       # Task 7: TILE accessories (qty includes spares)
+                assert c["group"] == "TILE" and isinstance(c["qty"], int) and c["qty"] > 0, c["mpn"]
             continue
         assert len(c["pins_mm"]) >= 2 and all(len(p) == 2 for p in c["pins_mm"]), c["mpn"]
         for ref, pins in c.get("pins_mm_by_ref", {}).items():

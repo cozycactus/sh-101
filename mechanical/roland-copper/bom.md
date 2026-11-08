@@ -1,6 +1,6 @@
 # BOM платы управления SH-101 (медь Roland 052H398-1)
 
-Дата проверки наличия: 2026-11-06; движки RV10–RV25 — 2026-11-07 (Дополнение 2); RV9, SW4, SW5, S6, S7, световоды и стойки — 2026-11-07 (задача 5f); S2/S3 — 2026-11-07 (задача 5g); крепёж — 2026-11-07. Каждая строка — деталь у Mouser, DigiKey или LCSC, на складе, без пометок EOL/NRND. Строки, которые нарушают другие требования (номинал, ход), помечены и перечислены в «Решениях». Данные: `candidates.json`. Таблица для заказа: `bom.csv`.
+Дата проверки наличия: 2026-11-06; движки RV10–RV25 — 2026-11-07 (Дополнение 2); RV9, SW4, SW5, S6, S7, световоды и стойки — 2026-11-07 (задача 5f); S2/S3 — 2026-11-07 (задача 5g); крепёж — 2026-11-07; плитка 1U — 2026-11-08. Каждая строка — деталь у Mouser, DigiKey или LCSC, на складе, без пометок EOL/NRND. Строки, которые нарушают другие требования (номинал, ход), помечены и перечислены в «Решениях». Данные: `candidates.json`. Таблица для заказа: `bom.csv`.
 
 Как читать столбцы:
 - **откл., мм** — `best_fit(pins_mm, исходные отверстия).max_dev`, худшее по позициям строки. Это насколько далеко хотя бы один вывод детали окажется от отверстия оригинала при лучшем повороте (0/90/180/270°) и сдвиге.
@@ -27,9 +27,6 @@
 | U18 | U18 | TL022CP (Texas Instruments) | 1.65 | 270 | +6 / −0 |
 | D35/38/39 | D35, D38, D39 | 1N4148TR (onsemi) | 0.17 | 0 | +0 / −0 |
 | LED | D36, D37, D40, D41, D42, D43, D44, D45, D46 | WP113IDT (Kingbright) | 0.18 | 0 | +0 / −1 |
-| J плитки | J1, J2 (плитка `sh101-sw-1u`); synth J7, J8 | 61300811021 (Würth Elektronik), 4 шт. | — | — | новые отверстия / отверстия synth Rev-A |
-| Гнёзда | J1, J2, J4, J5, J6, J11 (control board) | PPTC…LFBN-RC (Sullins), 6 шт., 1×12/5/8/9/10/7 | — | — | штыри synth Rev-A |
-| Кабель | плитка J1 → synth J7, J2 → synth J8 | Adafruit 266 (F/F, 40 жил, 152 мм; нужно 2 × 8 жил) | — | — | механика, не на плате |
 | C | C60 | FG28X7R1H103KNT06 (TDK) | 0.08 | 270 | +0 / −0 |
 | C | C162 | K103K15X7RF5TL2 (Vishay) | 0.34 | 270 | +0 / −0 |
 | C | C61 | ECE-A1HN100U (Panasonic) | 0.00 | 0 | +1 / −0 |
@@ -37,10 +34,22 @@
 | C | C64 | ESS105M050AB2AA (KEMET) | — | — | 2 выв., нет отверстий |
 | LP | LP1, LP2 | PLP2-125 (Bivar) | — | — | механика, 2 шт., не на плате |
 | SO | SO1, SO2, SO3, SO4, SO5, SO6, SO7, SO8 | 970100321 (Würth Elektronik) | — | — | механика, 8 шт., не на плате |
+| TILE | SW8, SW9, SW10, SW11, SW12, SW13, SW14 | B3F-4050 (Aratas (Omron)) | — | — | механика, 7 шт., не на плате |
+| TILE | CAP-SW8, CAP-SW9, CAP-SW10, CAP-SW11, CAP-SW12, CAP-SW13, CAP-SW14 | B32-1310 (Aratas (Omron)) | — | — | механика, 7 шт., не на плате |
+| TILE | H1, H2, H3, H4 | 970070321 (Würth Elektronik) | — | — | механика, 4 шт., не на плате |
+| TILE | J1, J2 | 61300811121 (Würth Elektronik) | — | — | механика, 2 шт., не на плате |
+| TILE | J7, J8 | 61300811021 (Würth Elektronik) | — | — | механика, 2 шт., не на плате |
+| TILE | HOUSING-J1, HOUSING-J2, HOUSING-J7, HOUSING-J8 | 65039-029LF (Amphenol CS (FCI)) | — | — | механика, 4 шт., не на плате |
+| TILE | CABLE-A, CABLE-B | 47217-000LF (Amphenol CS (FCI)) | — | — | механика, 36 шт., не на плате |
+| TILE | CABLE-A, CABLE-B | 3801/08 (3M) | — | — | механика, 1 шт., не на плате |
+| TILE | SCREW-H1, SCREW-H2, SCREW-H3, SCREW-H4 | RM3X4MM-2701 (APM Hexseal) | — | — | механика, 4 шт., не на плате |
+| TILE | SCREW-BARS-1, SCREW-BARS-2, SCREW-BARS-3, SCREW-BARS-4 | RM3X6MM 2701 (APM Hexseal) | — | — | механика, 4 шт., не на плате |
+| Гнёзда | J1, J2, J4, J5, J6, J11 (control board) | PPTC…LFBN-RC (Sullins), 6 шт., 1×12/5/8/9/10/7 | — | — | штыри synth Rev-A |
 | H | H1, H2, H3, H4, H5, H6, H7 | 970120321 (Würth Elektronik) | — | — | механика, 7 шт., не на плате |
 | Винты H/SO | H1–H7 (обе стороны), SO1–SO8 (сторона control board) | RM3X6MM 2701 (APM Hexseal) | — | — | механика, 22 шт. + 3 запасных, не на плате |
 | Шайбы H | H1–H7 | MFW030A (Essentra) | — | — | механика, 14 шт. + 6 запасных, не на плате |
 | Винты SO | SO1–SO8 (лицевая сторона) | ISO 7380 M3×6, чёрная сталь | — | — | механика, 8 шт. + 2 запасных, не на плате |
+| Винты плитки | H1–H4 (лицевая сторона плитки 1U) | ISO 7380 M3×5, чёрная сталь | — | — | механика, 4 шт., не на плате |
 | CAP | колпачки RV10–RV25 | SH101-CAP-PTA × 13, SH101-CAP-PTL30 × 3 (печать JLC3DP) | — | — | механика, 16 шт. + 2 запасных + 4 пробных, не на плате |
 | R | 33 шт., 16 номиналов | Yageo MFR-25FBF52-* | 2.43 (артефакт, см. ниже) | — | — |
 
@@ -161,29 +170,6 @@ TL022 у TI в статусе ACTIVE (NRND только у TL022M). TL022CP на
 | main | D36, D37, D40, D41, D42, D43, D44, D45, D46 | red 2x5 mm rectangular | [WP113IDT](https://www.mouser.com/en/ProductDetail/Kingbright/WP113IDT?qs=58z0TXQGVSSYC9ESc8gjkQ%3D%3D) | Kingbright | Mouser | 4 998 | no EOL/NRND flag (Mouser listing) | 0.18 | 0 | +0 / −1 | — |
 | alt | D36, D37, D40, D41, D42, D43, D44, D45, D46 | red 2x5 mm rectangular | SSL-LX2573SID ([поиск Mouser](https://www.mouser.com/c/?q=SSL-LX2573SID)) | Lumex | Mouser | не проверено (в списке поиска: 10 642) | no EOL/NRND flag (Mouser listing) | 0.18 | 0 | +0 / −1 | — |
 
-## Разъёмы плитки 1U и кабели к synth J7, J8 (задача 14)
-
-Дополнение 4 спецификации (решение пользователя 7 ноября 2026): плитка Intellijel 1U (`sh101-sw-1u`) соединяется с synth Rev-A двумя кабелями 1×8 с шагом 2,54 мм. На обеих платах стоят одинаковые угловые штыревые разъёмы 1×8: на плитке это J1 и J2 (B.Cu, штыри вверх, к ряду 3U), на synth — J7 и J8 в существующих отверстиях (сама плата Rev-A не меняется). Кабель прямой: вывод k к выводу k. Подходит 8 жил из ленты Adafruit 266 с одиночными гнёздами F/F. Можно и обжать свой кабель с корпусом 1×8. Наличие проверено на страницах товаров 8 ноября 2026.
-
-| Ранг | Позиции | Номинал | MPN | Производитель | Дистрибьютор | Склад | Статус | откл., мм | kicad_rot | +лишн / −недост. | лапки, мм |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| main | J1, J2 (плитка); J7, J8 (synth Rev-A), 4 шт. | header 1x8 2.54 mm, right angle, pin 6.0 mm | [61300811021](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300811021/4846838) (DigiKey 732-5341-ND) | Würth Elektronik | DigiKey | 2 052 | Active (DigiKey part status) | — | — | новые отверстия (плитка) | — |
-| alt | J1, J2 (плитка); J7, J8 (synth Rev-A), 4 шт. | header 1x8 2.54 mm, right angle | [61300811021](https://www.mouser.com/ProductDetail/710-61300811021) (Mouser 710-61300811021) | Würth Elektronik | Mouser | 3 178 | no EOL/NRND flag (Mouser product page) | — | — | новые отверстия (плитка) | — |
-| main | кабели J1–J7, J2–J8 | jumper wire F/F, 40 жил, 152.4 мм, 1 шт. на 2 кабеля по 8 жил | [266](https://www.digikey.com/en/products/detail/adafruit-industries-llc/266/5629427) (DigiKey 1528-1379-ND) | Adafruit | DigiKey | 50 | Active (DigiKey part status) | — | — | механика, не на плате | — |
-
-## Гнёзда control board к synth Rev-A (финальное ревью)
-
-Наличие и цены — страницы DigiKey, 8 ноября 2026. Корпус 8,5 мм (чертёж Sullins 10492), хвост 3,20 × 0,75 × 0,40 мм (диагональ ~0,85 мм) в отверстие 1,0 мм; производитель рекомендует 1,02 ± 0,05 мм. Стек: корпус гнезда 8,5 + пластик штыревой линейки 2,54 = 11,04 мм, значит при зазоре плат 12 мм между корпусами остаётся около 0,96 мм. Глубина контакта в гнезде у Sullins не указана: проверить вхождение штырей synth на образце.
-
-| Вариант | Позиция | Описание | Деталь | Производитель | Дистрибьютор | Наличие | Статус; цена | откл., мм | kicad_rot | Примечание | STEP |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| main | J2 | female socket 1x05 2.54 mm, straight, 8.5 mm | [PPTC051LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC051LFBN-RC/807239) | Sullins | DigiKey S6103-ND | 50 121 | Active; $0.44 @1 | — | — | посадка на штыри synth Rev-A | — |
-| main | J11 | female socket 1x07 2.54 mm, straight, 8.5 mm | [PPTC071LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC071LFBN-RC/810146) | Sullins | DigiKey S7005-ND | 1 470 | Active; $0.56 @1 | — | — | посадка на штыри synth Rev-A | — |
-| main | J4 | female socket 1x08 2.54 mm, straight, 8.5 mm | [PPTC081LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC081LFBN-RC/810147) | Sullins | DigiKey S7006-ND | 79 186 | Active; $0.58 @1 | — | — | посадка на штыри synth Rev-A | — |
-| main | J5 | female socket 1x09 2.54 mm, straight, 8.5 mm | [PPTC091LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC091LFBN-RC/810148) | Sullins | DigiKey S7007-ND | 3 342 | Active; $0.69 @1 | — | — | посадка на штыри synth Rev-A | — |
-| main | J6 | female socket 1x10 2.54 mm, straight, 8.5 mm | [PPTC101LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC101LFBN-RC/810149) | Sullins | DigiKey S7008-ND | 26 108 | Active; $0.64 @1 | — | — | посадка на штыри synth Rev-A | — |
-| main | J1 | female socket 1x12 2.54 mm, straight, 8.5 mm | [PPTC121LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC121LFBN-RC/807231) | Sullins | DigiKey S6100-ND | 18 455 | Active; $0.75 @1 | — | — | посадка на штыри synth Rev-A | — |
-
 ## Резисторы (33 шт.)
 
 Металлоплёночные 1/4 Вт Yageo MFR-25FBF52 (1 %, корпус 2,4 × 6,3 мм). Запасной — UNI-ROYAL MFR0W4F (LCSC); где его нет на складе, взят Yageo CFR-25 (углеродные, 5 %). Шаг формовки — 10,16 мм для всех, у R189 — 12,7 мм (пара отверстий оригинала — 12,79 мм). Отклонения 1,9–2,4 мм у R168, R179, R187 и 0,87 мм у R13 — артефакт автоматических отверстий: на кропах эти резисторы стоят с шагом ~10 мм ровно на сегодняшних площадках, а в пару попало отверстие соседа.
@@ -258,6 +244,57 @@ C60 — 10 нФ с шагом 5 мм, C162 — 10 нФ с шагом 2,5 мм (�
 | main | SO1, SO2, SO3, SO4, SO5, SO6, SO7, SO8 | M3 hex standoff 10 mm, female-female, steel, 5.5 AF | [970100321](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970100321/6174761) | Würth Elektronik | DigiKey | 25 860 | Active (DigiKey part status) | — | — | механика, 8 шт., не на плате | — |
 | alt | SO1, SO2, SO3, SO4, SO5, SO6, SO7, SO8 | M3 hex standoff 10 mm, female-female, steel, 5.5 AF | [970100321](https://www.mouser.com/ProductDetail/710-970100321) | Würth Elektronik | Mouser | 17 516 | no EOL/NRND flag (Mouser product page) | — | — | механика, 8 шт., не на плате | — |
 
+## Плитка 1U и кабели к synth J7, J8 (задача 7)
+
+Задача 7 (решение пользователя 7 ноября 2026, Дополнение 4): плитка Intellijel 1U `sh101-sw-1u` соединяется с synth Rev-A двумя кабелями 1×8 с шагом 2,54 мм, вывод k к выводу k. На плитке стоят прямые штыревые разъёмы Würth 61300811121 (J1, J2; B.Cu, штыри назад), на synth Rev-A остаются угловые 61300811021 в существующих отверстиях J7 и J8 — плата Rev-A не меняется. Кабели обжимаются вручную: корпуса Amphenol Mini-PV 65039-029LF (4 шт., по два на кабель) и контакты 47217-000LF (32 шт. + 4 запасных) на проводе 26 AWG; готовых F/F-перемычек нет. Провод — плоский 3M 3801/08, 8 жил, шаг 1,27 мм: жилы перед обжимом разделяют и разводят на 2,54 мм; запасной вариант — одиночный Alpha Wire 3049 VI005 (16 отрезков по ~70 мм, всего 1,2 м). Контакт 1 — слева при виде спереди, помечен цветом провода. Кнопки B3F-4050 (7) с колпачками B32-1310 (7), стойки 970070321 (4), винты со стороны платы RM3X4MM 2701 (4), панель к шинам — RM3X6MM 2701 (4, тот же винт, что у панели 3U). Чёрные винты лица панели — ISO 7380 M3 × 5, 4 шт., записанное исключение (любой магазин крепежа), см. раздел ниже. Наличие — страницы товаров 8 ноября 2026, винты RM3X6MM — 7 ноября 2026.
+
+| Ранг | Позиции | Номинал | MPN | Производитель | Дистрибьютор | Склад | Статус | откл., мм | kicad_rot | +лишн / −недост. | лапки, мм |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| main | SW8, SW9, SW10, SW11, SW12, SW13, SW14 | tact switch 12 × 12 mm, 7.3 mm plunger, 1.27 N, for cap B32-1310 | [B3F-4050](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/B3F-4050/95200) | Aratas (Omron) | DigiKey | 19 604 | Active (DigiKey part status) | — | — | механика, 7 шт., не на плате | — |
+| alt | SW8, SW9, SW10, SW11, SW12, SW13, SW14 | tact switch 12 × 12 mm, 7.3 mm plunger, 1.27 N, for cap B32-1310 | [B3F-4050](https://www.mouser.com/en/ProductDetail/Aratas/B3F-4050?qs=B3tblJ0Nlt9ObBVoLmesBQ%3D%3D) | Aratas (Omron) | Mouser | 19 485 | no EOL/NRND flag (Mouser product page) | — | — | механика, 7 шт., не на плате | — |
+| main | CAP-SW8, CAP-SW9, CAP-SW10, CAP-SW11, CAP-SW12, CAP-SW13, CAP-SW14 | black square cap 12 × 12 × 5.5 mm for B3F-4050 | [B32-1310](https://www.mouser.com/en/ProductDetail/Aratas/B32-1310) | Aratas (Omron) | Mouser | 2 852 | no EOL/NRND flag (Mouser product page) | — | — | механика, 7 шт., не на плате | — |
+| alt | CAP-SW8, CAP-SW9, CAP-SW10, CAP-SW11, CAP-SW12, CAP-SW13, CAP-SW14 | black square cap 12 × 12 × 5.5 mm for B3F-4050 | [B32-1310](https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/B32-1310/11535) | Aratas (Omron) | DigiKey | 11 874 | Active (DigiKey part status) | — | — | механика, 7 шт., не на плате | — |
+| main | H1, H2, H3, H4 | M3 hex standoff 7 mm, female-female, steel, 5.5 AF | [970070321](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/970070321) | Würth Elektronik | Mouser | 12 922 | no EOL/NRND flag (Mouser product page) | — | — | механика, 4 шт., не на плате | — |
+| main | J1, J2 | header 1x8 2.54 mm, straight, 0.64 mm square pins, 6.0 mm mating | [61300811121](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300811121/4846839) | Würth Elektronik | DigiKey | 37 141 | Active (DigiKey part status) | — | — | механика, 2 шт., не на плате | — |
+| main | J7, J8 | header 1x8 2.54 mm, right angle, pin 6.0 mm | [61300811021](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300811021/4846838) | Würth Elektronik | DigiKey | 2 052 | Active (DigiKey part status) | — | — | механика, 2 шт., не на плате | — |
+| alt | J7, J8 | header 1x8 2.54 mm, right angle, pin 6.0 mm | [61300811021](https://www.mouser.com/ProductDetail/710-61300811021) | Würth Elektronik | Mouser | 3 178 | no EOL/NRND flag (Mouser product page) | — | — | механика, 2 шт., не на плате | — |
+| main | HOUSING-J1, HOUSING-J2, HOUSING-J7, HOUSING-J8 | Mini-PV housing 1x8 2.54 mm, keyed latch, 2.55 mm thick | [65039-029LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-029LF/1002650) | Amphenol CS (FCI) | DigiKey | 13 505 | Active (DigiKey part status) | — | — | механика, 4 шт., не на плате | — |
+| main | CABLE-A, CABLE-B | Mini-PV socket contact, 22–26 AWG, tin | [47217-000LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/47217-000LF/1486911) | Amphenol CS (FCI) | DigiKey | 52 345 | Active (DigiKey part status) | — | — | механика, 36 шт., не на плате | — |
+| main | CABLE-A, CABLE-B | 26 AWG flat ribbon, 8 conductors, 1.27 mm pitch (1.2 m needed) | [3801/08](https://www.digikey.com/en/products/detail/3m/3801-08/3867687) | 3M | DigiKey | 30 | Active (DigiKey part status) | — | — | механика, 1 шт., не на плате | — |
+| alt | CABLE-A, CABLE-B | 26 AWG single wire, violet, 1.3 mm insulation (1.2 m needed) | [3049 VI005](https://www.mouser.com/en/ProductDetail/Alpha-Wire/3049-VI005?qs=ETn8ZDIeaQf%252B%2FYwu6rKsBg%3D%3D) | Alpha Wire | Mouser | 85 | no EOL/NRND flag (Mouser product page) | — | — | механика, 1 шт., не на плате | — |
+| main | SCREW-H1, SCREW-H2, SCREW-H3, SCREW-H4 | M3 × 4 pan head Phillips, 18-8 stainless, silicone O-ring | [RM3X4MM-2701](https://www.digikey.com/en/products/detail/apm-hexseal/RM3X4MM-2701/3712298) | APM Hexseal | DigiKey | 34 868 | Active (DigiKey part status) | — | — | механика, 4 шт., не на плате | — |
+| main | SCREW-BARS-1, SCREW-BARS-2, SCREW-BARS-3, SCREW-BARS-4 | M3 × 6 pan head Phillips, 18-8 stainless, silicone O-ring | [RM3X6MM 2701](https://www.mouser.com/ProductDetail/APM-HEXSEAL/RM3X6MM-2701) | APM Hexseal | Mouser | 19 951 | no EOL/NRND flag (Mouser product page) | — | — | механика, 4 шт., не на плате | — |
+| alt | SCREW-BARS-1, SCREW-BARS-2, SCREW-BARS-3, SCREW-BARS-4 | M3 × 6 pan head Phillips, 18-8 stainless, silicone O-ring | [RM3X6MM 2701](https://www.digikey.com/en/products/detail/apm-hexseal/RM3X6MM-2701/612968) | APM Hexseal | DigiKey | 57 954 | Active (DigiKey part status) | — | — | механика, 4 шт., не на плате | — |
+
+## STEP-модели
+
+Прямых ссылок на STEP-файлы производителей или дистрибьюторов проверить не удалось: Bourns, C&K и E-Switch отдают модели через страницы продукта, Mouser — через свой ECAD-загрузчик. Поэтому `step_url = none` во всех строках. В `candidates.json` в поле `step_note` записано, где модель есть: для стандартных корпусов (DIP, TO-92, аксиальные R и D, радиальные C, светодиод 2 × 5) — модели стандартной библиотеки KiCad. Для движков, галетников и движковых переключателей модели нужно будет скачать вручную с сайтов производителей.
+
+## Решения для пользователя
+
+1. **Крепёжные выводы движков — решено 6 ноября 2026:** четыре лапки PTA остаются свободными (без GNDPWR, правило R13), у PTL30 лапок нет.
+2. **RV22, RV23, RV25 — решено 7 ноября 2026 (Дополнение 2):** PTL30-15O0-105A2, 1 МОм A, ход 30 мм; прежний вариант PTL20-10O0-105B2 (20 мм, линейный) снят вместе с остальными движками 20 мм.
+3. **Движки 100 кОм — решено 7 ноября 2026 (Дополнение 2):** PTA3043-2015DPB104 / -2015DPA104 с ходом 30 мм, поставлены по оси и середине корпуса оригинала (R48), а не по выводам (подгонка по выводам дала бы 6.08 мм); медь у выводов подгоняется в задаче 12.
+4. **RV9: 8.11 мм — принято 6 ноября 2026** (локальная переделка меди под PTV09A); 7 ноября вал 25 мм: PTV09A-4025F-B104.
+5. **S2/S3 — решено 7 ноября 2026 (задача 5g):** Grayhill 56DP30-01-2-AJN (монтажная плоскость 9,58 мм, панель на 12 мм) вместо KC34A30.001NPS (14,2 мм). Выводы на кольце ⌀9,3 лежат в 4,3–6,7 мм от отверстий оригинала, медь подгоняется в задаче 12; при сборке упоры ставят на положения 1–4.
+6. **SW4/SW5 и S7 — решено:** 6 ноября 2026 C&K L203011MS02Q (без перекрытия), 7 ноября по высоте панели L203031MS02Q с рычагом 03 (2.33 / 2.29 мм, лапок нет); рычага 02 (правило P5) нет на складе. Запасной L203011MS02Q (рычаг 01) — только как замена при отсутствии на складе.
+7. **S6 — решено:** 6 ноября L102011MS02Q, 7 ноября по высоте панели L102021MS02Q (рычаг 02, то же посадочное место; 0.52 мм, 3 из 6 отверстий оригинала).
+8. **К сведению, решение не нужно.** Отклонения > 1 мм у R (R168, R179, R187), Q42 и U18 — артефакты автоматического поиска отверстий, проверено на кропах. R167 и R184 из той же строки 220K — тоже артефакт: у них найдено по одному отверстию. Сами детали стандартные.
+9. **К сведению: несовпадение числа выводов у остальных групп** (U17 −3, светодиоды −1, C61/C63 +1, R ±1) объясняется неполным автоматическим поиском отверстий, а не деталями. «+1» — детектор нашёл только одно отверстие из двух (C61, C63, R14, R167, R169, R171, R173, R178, R183, R184, R186, R188, R191, R192, R193, R196). «−1» / «−3» — к детали приписаны чужие или ложные отверстия. У U17 на кропе найдены все 14 отверстий DIP-14, ни одно не пропущено. Три лишних: (316,05; 204,63) и (318,64; 204,78) — ложные срабатывания на надписи «IC17», (313,78; 205,59) — отверстие соседней площадки ниже корпуса. Лишнее отверстие у D36 (104,23; 156,61) — от соседа (на кропе не проверялось). У R170, R172, R174, R180, R182, R198 — по одному отверстию соседа.
+
+## Гнёзда control board к synth Rev-A (финальное ревью)
+
+Наличие и цены — страницы DigiKey, 8 ноября 2026. Корпус 8,5 мм (чертёж Sullins 10492), хвост 3,20 × 0,75 × 0,40 мм (диагональ ~0,85 мм) в отверстие 1,0 мм; производитель рекомендует 1,02 ± 0,05 мм. Стек: корпус гнезда 8,5 + пластик штыревой линейки 2,54 = 11,04 мм, значит при зазоре плат 12 мм между корпусами остаётся около 0,96 мм. Глубина контакта в гнезде у Sullins не указана: проверить вхождение штырей synth на образце.
+
+| Вариант | Позиция | Описание | Деталь | Производитель | Дистрибьютор | Наличие | Статус; цена | откл., мм | kicad_rot | Примечание | STEP |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| main | J2 | female socket 1x05 2.54 mm, straight, 8.5 mm | [PPTC051LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC051LFBN-RC/807239) | Sullins | DigiKey S6103-ND | 50 121 | Active; $0.44 @1 | — | — | посадка на штыри synth Rev-A | — |
+| main | J11 | female socket 1x07 2.54 mm, straight, 8.5 mm | [PPTC071LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC071LFBN-RC/810146) | Sullins | DigiKey S7005-ND | 1 470 | Active; $0.56 @1 | — | — | посадка на штыри synth Rev-A | — |
+| main | J4 | female socket 1x08 2.54 mm, straight, 8.5 mm | [PPTC081LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC081LFBN-RC/810147) | Sullins | DigiKey S7006-ND | 79 186 | Active; $0.58 @1 | — | — | посадка на штыри synth Rev-A | — |
+| main | J5 | female socket 1x09 2.54 mm, straight, 8.5 mm | [PPTC091LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC091LFBN-RC/810148) | Sullins | DigiKey S7007-ND | 3 342 | Active; $0.69 @1 | — | — | посадка на штыри synth Rev-A | — |
+| main | J6 | female socket 1x10 2.54 mm, straight, 8.5 mm | [PPTC101LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC101LFBN-RC/810149) | Sullins | DigiKey S7008-ND | 26 108 | Active; $0.64 @1 | — | — | посадка на штыри synth Rev-A | — |
+| main | J1 | female socket 1x12 2.54 mm, straight, 8.5 mm | [PPTC121LFBN-RC](https://www.digikey.com/en/products/detail/sullins-connector-solutions/PPTC121LFBN-RC/807231) | Sullins | DigiKey S6100-ND | 18 455 | Active; $0.75 @1 | — | — | посадка на штыри synth Rev-A | — |
+
 ## Стойки synth–control M3 × 12 мм (механика)
 
 Решение пользователя 7 ноября 2026: 7 стоек Würth 970120321 (WA-SSTII, M3, 12 мм, мама-мама, сталь, под ключ 5,5) между synth и control board в отверстиях H1–H7. Крепёж: 14 винтов M3 × 6, pan head (APM Hexseal RM3X6MM 2701, строка «Винты M3 × 6 мм» ниже), по одному с каждой стороны каждой стойки, под них 14 нейлоновых шайб MFW030A (строка «Нейлоновые шайбы M3» ниже).
@@ -308,18 +345,10 @@ C60 — 10 нФ с шагом 5 мм, C162 — 10 нФ с шагом 2,5 мм (�
 
 Доставка колпачков в Израиль отдельно: FedEx около $28,40, 6–9 рабочих дней (2026-11-07), без пошлин и НДС. Ничего не заказано: загрузку и заказ делает пользователь.
 
-## STEP-модели
+## Винты лицевой стороны панели плитки 1U (механика)
 
-Прямых ссылок на STEP-файлы производителей или дистрибьюторов проверить не удалось: Bourns, C&K и E-Switch отдают модели через страницы продукта, Mouser — через свой ECAD-загрузчик. Поэтому `step_url = none` во всех строках. В `candidates.json` в поле `step_note` записано, где модель есть: для стандартных корпусов (DIP, TO-92, аксиальные R и D, радиальные C, светодиод 2 × 5) — модели стандартной библиотеки KiCad. Для движков, галетников и движковых переключателей модели нужно будет скачать вручную с сайтов производителей.
+Решение пользователя 7 ноября 2026 (спецификация 1U, раздел «Крепёж»): на лицевой стороне панели плитки в стойки H1–H4 — 4 чёрных винта ISO 7380 **M3 × 5** с шестигранным углублением (button head). Это **M3 × 5, а не M3 × 6**, как у панели 3U: лицевой винт входит в стойку на 3,4 мм, задний на 2,4 мм, между ними остаётся 1,2 мм; при M3 × 6 зазор был бы 0,2 мм при допуске винта. Чёрные ISO 7380 M3 × 5 на Mouser, DigiKey и LCSC не выбирались: это записанное исключение из правила, винты покупают в любом магазине крепежа (решение пользователя 7 ноября 2026). MPN не выбран, наличие отдельно не проверялось.
 
-## Решения для пользователя
-
-1. **Крепёжные выводы движков — решено 6 ноября 2026:** четыре лапки PTA остаются свободными (без GNDPWR, правило R13), у PTL30 лапок нет.
-2. **RV22, RV23, RV25 — решено 7 ноября 2026 (Дополнение 2):** PTL30-15O0-105A2, 1 МОм A, ход 30 мм; прежний вариант PTL20-10O0-105B2 (20 мм, линейный) снят вместе с остальными движками 20 мм.
-3. **Движки 100 кОм — решено 7 ноября 2026 (Дополнение 2):** PTA3043-2015DPB104 / -2015DPA104 с ходом 30 мм, поставлены по оси и середине корпуса оригинала (R48), а не по выводам (подгонка по выводам дала бы 6.08 мм); медь у выводов подгоняется в задаче 12.
-4. **RV9: 8.11 мм — принято 6 ноября 2026** (локальная переделка меди под PTV09A); 7 ноября вал 25 мм: PTV09A-4025F-B104.
-5. **S2/S3 — решено 7 ноября 2026 (задача 5g):** Grayhill 56DP30-01-2-AJN (монтажная плоскость 9,58 мм, панель на 12 мм) вместо KC34A30.001NPS (14,2 мм). Выводы на кольце ⌀9,3 лежат в 4,3–6,7 мм от отверстий оригинала, медь подгоняется в задаче 12; при сборке упоры ставят на положения 1–4.
-6. **SW4/SW5 и S7 — решено:** 6 ноября 2026 C&K L203011MS02Q (без перекрытия), 7 ноября по высоте панели L203031MS02Q с рычагом 03 (2.33 / 2.29 мм, лапок нет); рычага 02 (правило P5) нет на складе. Запасной L203011MS02Q (рычаг 01) — только как замена при отсутствии на складе.
-7. **S6 — решено:** 6 ноября L102011MS02Q, 7 ноября по высоте панели L102021MS02Q (рычаг 02, то же посадочное место; 0.52 мм, 3 из 6 отверстий оригинала).
-8. **К сведению, решение не нужно.** Отклонения > 1 мм у R (R168, R179, R187), Q42 и U18 — артефакты автоматического поиска отверстий, проверено на кропах. R167 и R184 из той же строки 220K — тоже артефакт: у них найдено по одному отверстию. Сами детали стандартные.
-9. **К сведению: несовпадение числа выводов у остальных групп** (U17 −3, светодиоды −1, C61/C63 +1, R ±1) объясняется неполным автоматическим поиском отверстий, а не деталями. «+1» — детектор нашёл только одно отверстие из двух (C61, C63, R14, R167, R169, R171, R173, R178, R183, R184, R186, R188, R191, R192, R193, R196). «−1» / «−3» — к детали приписаны чужие или ложные отверстия. У U17 на кропе найдены все 14 отверстий DIP-14, ни одно не пропущено. Три лишних: (316,05; 204,63) и (318,64; 204,78) — ложные срабатывания на надписи «IC17», (313,78; 205,59) — отверстие соседней площадки ниже корпуса. Лишнее отверстие у D36 (104,23; 156,61) — от соседа (на кропе не проверялось). У R170, R172, R174, R180, R182, R198 — по одному отверстию соседа.
+| Ранг | Позиции | Номинал | MPN | Производитель | Дистрибьютор | Склад | Статус | откл., мм | kicad_rot | +лишн / −недост. | лапки, мм |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| main | H1, H2, H3, H4 (лицевая сторона плитки) | M3 × 5 button head hex socket (ISO 7380), чёрная сталь | — | — | любой магазин крепежа | не проверено | исключение из правила, решение пользователя 7 ноября 2026 | — | — | механика, 4 шт., не на плате | — |

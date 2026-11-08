@@ -20,7 +20,7 @@ from rc.targets import load_curated, lugs_for  # noqa: E402
 CSV_COLS = ["group", "refs", "rank", "mpn", "maker", "distributor", "url", "stock", "checked", "lifecycle",
             "max_dev_mm", "step_url"]
 GROUP_ORDER = ["RV10-25", "RV9", "S2/S3", "SW4/SW5", "S6", "S7", "Q", "U17", "U18", "D35/38/39", "LED", "R", "C",
-               "LP", "SO"]      # LP, SO: mechanical items for the front panel (Task 5f), not on the board
+               "LP", "SO", "TILE"]  # LP, SO: front panel (Task 5f); TILE: 1U tile and its cables (Task 7)
 
 
 def load_targets():
@@ -42,6 +42,10 @@ def transform(pts, fit):
 
 def evaluate(cand, curated, tg):
     """Per-ref fits -> dict with worst deviation and the details bom.md shows."""
+    if cand.get("mechanical") or not cand.get("pins_mm"):
+        # Mechanical groups (LP, SO, TILE) and other rows without a footprint have no
+        # board pins to fit; their refs are not in the control-board targets.
+        return dict(dev=None, worst=None, rots=[], extra=0, missing=0, lug=None, n_orig_lugs=0)
     per = []
     for ref in cand["refs"]:
         if ref not in tg:
@@ -91,6 +95,7 @@ GROUP_TITLE = {
     "C": "Конденсаторы C60, C61, C63, C64, C162",
     "LP": "Световоды над D36, D37 (механика панели)",
     "SO": "Стойки панели M3 × 15 мм (механика)",
+    "TILE": "Плитка 1U и кабели к synth J7, J8 (задача 7)",
 }
 GROUP_TEXT = {
     "RV10-25": (
@@ -189,7 +194,30 @@ GROUP_TEXT = {
         "Решение пользователя 7 ноября 2026 (высоты панели, задача 5f, правило P5): 8 стоек Würth 970100321 "
         "(WA-SSTII, M3, 10 мм, мама-мама, сталь, под ключ 5,5) держат панель над платой, лицевая сторона на "
         "12,0 мм. Места SO1–SO8 — `panels/standoffs.json`; отверстия M3 в плате добавляет задача 12c."),
+    "TILE": (
+        "Задача 7 (решение пользователя 7 ноября 2026, Дополнение 4): плитка Intellijel 1U `sh101-sw-1u` "
+        "соединяется с synth Rev-A двумя кабелями 1×8 с шагом 2,54 мм, вывод k к выводу k. На плитке стоят "
+        "прямые штыревые разъёмы Würth 61300811121 (J1, J2; B.Cu, штыри назад), на synth Rev-A остаются "
+        "угловые 61300811021 в существующих отверстиях J7 и J8 — плата Rev-A не меняется. Кабели обжимаются "
+        "вручную: корпуса Amphenol Mini-PV 65039-029LF (4 шт., по два на кабель) и контакты 47217-000LF "
+        "(32 шт. + 4 запасных) на проводе 26 AWG; готовых F/F-перемычек нет. Провод — плоский 3M 3801/08, "
+        "8 жил, шаг 1,27 мм: жилы перед обжимом разделяют и разводят на 2,54 мм; запасной вариант — одиночный "
+        "Alpha Wire 3049 VI005 (16 отрезков по ~70 мм, всего 1,2 м). Контакт 1 — слева при виде спереди, "
+        "помечен цветом провода. Кнопки B3F-4050 (7) с колпачками B32-1310 (7), стойки 970070321 (4), винты "
+        "со стороны платы RM3X4MM 2701 (4), панель к шинам — RM3X6MM 2701 (4, тот же винт, что у панели 3U). "
+        "Чёрные винты лица панели — ISO 7380 M3 × 5, 4 шт., записанное исключение (любой магазин крепежа), "
+        "см. раздел ниже. Наличие — страницы товаров 8 ноября 2026, винты RM3X6MM — 7 ноября 2026."),
 }
+
+STATIC_SUMMARY = [
+    "| Гнёзда | J1, J2, J4, J5, J6, J11 (control board) | PPTC…LFBN-RC (Sullins), 6 шт., 1×12/5/8/9/10/7 | — | — | штыри synth Rev-A |",
+    "| H | H1, H2, H3, H4, H5, H6, H7 | 970120321 (Würth Elektronik) | — | — | механика, 7 шт., не на плате |",
+    "| Винты H/SO | H1–H7 (обе стороны), SO1–SO8 (сторона control board) | RM3X6MM 2701 (APM Hexseal) | — | — | механика, 22 шт. + 3 запасных, не на плате |",
+    "| Шайбы H | H1–H7 | MFW030A (Essentra) | — | — | механика, 14 шт. + 6 запасных, не на плате |",
+    "| Винты SO | SO1–SO8 (лицевая сторона) | ISO 7380 M3×6, чёрная сталь | — | — | механика, 8 шт. + 2 запасных, не на плате |",
+    "| Винты плитки | H1–H4 (лицевая сторона плитки 1U) | ISO 7380 M3×5, чёрная сталь | — | — | механика, 4 шт., не на плате |",
+    "| CAP | колпачки RV10–RV25 | SH101-CAP-PTA × 13, SH101-CAP-PTL30 × 3 (печать JLC3DP) | — | — | механика, 16 шт. + 2 запасных + 4 пробных, не на плате |",
+]
 
 
 COMPROMISE_RU = {
@@ -211,7 +239,7 @@ def fmt_pins(c, e):
     if c.get("mechanical"):
         return f"механика, {c['qty']} шт., не на плате"
     if e["dev"] is None:
-        return f"{len(c['pins_mm'])} выв., нет отверстий"
+        return f"{len(c.get('pins_mm', []))} выв., нет отверстий"
     return f"+{e['extra']} / −{e['missing']}"
 
 
@@ -227,7 +255,8 @@ def write_md(cands, evals, path):
     by_group = {g: [(c, e) for c, e in zip(cands, evals) if c["group"] == g] for g in GROUP_ORDER}
     L = ["# BOM платы управления SH-101 (медь Roland 052H398-1)", "",
          "Дата проверки наличия: 2026-11-06; движки RV10–RV25 — 2026-11-07 (Дополнение 2); RV9, SW4, SW5, S6, S7, "
-         "световоды и стойки — 2026-11-07 (задача 5f); S2/S3 — 2026-11-07 (задача 5g). Каждая строка — деталь у Mouser, DigiKey или LCSC, на складе, без "
+         "световоды и стойки — 2026-11-07 (задача 5f); S2/S3 — 2026-11-07 (задача 5g); крепёж — 2026-11-07; "
+         "плитка 1U — 2026-11-08. Каждая строка — деталь у Mouser, DigiKey или LCSC, на складе, без "
          "пометок EOL/NRND. Строки, которые нарушают другие требования (номинал, ход), помечены и перечислены в "
          "«Решениях». Данные: `candidates.json`. Таблица для заказа: `bom.csv`.", "",
          "Как читать столбцы:",
@@ -251,6 +280,7 @@ def write_md(cands, evals, path):
                 continue
             L.append(f"| {g} | {', '.join(c['refs'])} | {c['mpn']} ({c['maker']}) | {fmt_dev(e)} | "
                      f"{fmt_rot(e)} | {fmt_pins(c, e)} |")
+    L.extend(STATIC_SUMMARY)
     rmain = [(c, e) for c, e in by_group["R"] if c["rank"] == "main"]
     rdev = max((e["dev"] for _, e in rmain if e["dev"] is not None), default=None)
     L.append(f"| R | 33 шт., 16 номиналов | Yageo MFR-25FBF52-* | {rdev:.2f} (артефакт, см. ниже) | — | — |")
@@ -328,7 +358,13 @@ def write_md(cands, evals, path):
         "корпуса. Лишнее отверстие у D36 (104,23; 156,61) — от соседа (на кропе не проверялось). У R170, R172, "
         "R174, R180, R182, R198 — по одному отверстию соседа.",
         ""]
-    path.write_text("\n".join(L))
+    text = "\n".join(L)
+    static_path = ROOT / "bom_static.md"
+    if static_path.exists():
+        static = static_path.read_text()
+        if static:
+            text += "\n" + static
+    path.write_text(text)
 
 
 def main():

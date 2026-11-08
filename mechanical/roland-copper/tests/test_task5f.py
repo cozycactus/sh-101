@@ -422,7 +422,7 @@ def test_bom_carries_the_5f_parts():
             assert c["checked"] == "2026-11-07" and int(c["stock"]) > 0, c["mpn"]
             assert "product page" in c["stock_source"], c["mpn"]
             assert "/ProductDetail/" in c["url"] or "/products/detail/" in c["url"], c["mpn"]
-    mech = {c["mpn"]: c for c in cands if c.get("mechanical")}
+    mech = {c["mpn"]: c for c in cands if c.get("mechanical") and c["group"] != "TILE"}
     assert set(mech) == {"PLP2-125", "970100321"}
     assert mech["PLP2-125"]["qty"] == 2 and mech["970100321"]["qty"] == 8
     for gone in ("L202031MS02Q", "PLP2-350", "970150321"):                   # first 5f scope, replaced by P5

@@ -50,14 +50,21 @@ Front view (F side towards the panel), left to right: SW14 LOAD, SW13 PLAY, SW12
 
 ## Cables: tile J1 to synth J7, tile J2 to synth J8
 
-There are two separate cables, wired straight through: pin k to pin k. Each is 1×8 with a 2.54 mm pitch, crimped by hand: Amphenol Mini-PV housing 65039-029LF and contacts 47217-000LF on 26 AWG wire, about 70 mm of wire (see `panels/parts_1u.json` and the spec). Pin 1 is marked by the wire colour. Synth Rev-A gets Würth 61300811021 right-angle headers in its existing J7 and J8 holes, on the side facing the control board, pins pointing down towards the 1U row. Rev-A itself is not changed.
+There are two separate cables, wired straight through: pin k to pin k. Each is 1×8 with a 2.54 mm pitch, crimped by hand: Amphenol Mini-PV housing 65039-029LF and contacts 47217-000LF on 26 AWG wire (see `panels/parts_1u.json` and the spec). Wire length is about 70 mm per conductor, 1.2 m in total for both cables with cutting allowance: cut 16 pieces of 70 mm, not one 16-way ribbon. Synth Rev-A gets Würth 61300811021 right-angle headers in its existing J7 and J8 holes, on the side facing the control board, pins pointing down towards the 1U row. Rev-A itself is not changed.
 
-Both ends have pin 1 on the left in the front view, so the ribbon runs flat with no twist:
+Crimping (the tool is not in the BOM):
+
+1. Cut 16 pieces of 26 AWG wire, about 70 mm each (1.2 m total). With the main 3M 3801/08 ribbon the pitch is 1.27 mm: split the 8 conductors and re-space them to 2.54 mm before crimping. The Alpha Wire 3049 VI005 alternate is single wire, so no splitting is needed.
+2. Strip 1.5–2 mm at each end. Crimp a Mini-PV contact 47217-000LF with a Mini-PV hand tool (Amphenol/FCI "Basics handtool PV"; any 26–22 AWG Mini-PV / 2.54 mm crimper with the correct nest will do). Check the crimp by pulling gently on the wire.
+3. Insert each contact into the housing 65039-029LF until the latch clicks; the housing is keyed. Pull-test every wire.
+4. Mark pin 1 at both ends in a different wire colour before the contacts go in. Pin 1 is on the left in the front view at both ends, so the ribbon runs flat with no twist. The order is straight through, J1.k = J7.(48 + k) and J2.k = J8.k; the full order is in the table below.
+
+Both ends have pin 1 on the left in the front view:
 
 - On the synth, J7.49 is at control-frame x 238.52 and J8.1 at x 177.00 (`x_control = x_synth + 28.1`).
 - On the tile, J1 pin 1 sits 61.5 mm right of J2 pin 1, the same spacing as J7.49 to J8.1, so the two cables hang parallel (J1.1 is at control-frame x 238.50, 0.02 mm off J7.49).
 
-Part numbers and stock are in `mechanical/roland-copper/bom.md`, section "Разъёмы плитки 1U и кабели к synth J7, J8".
+Part numbers and stock are in `mechanical/roland-copper/bom.md`, section "Плитка 1U и кабели к synth J7, J8 (задача 7)".
 
 Synth contact numbers are the pad numbers of the synth Rev-A footprints (`sh-101.kicad_pcb`, read only). J7 pads are numbered 49–56, J8 pads 1–8, left to right in the front view. Each net is a local label on the tile sheet. The name carries the synth contact.
 
