@@ -1,31 +1,71 @@
 * SH-101 portamento - task 2 ngspice model
-* J14.6 -> R17/VR2 -> C10 -> follower -> J4 pad 73.  TR1 (MMBFJ202) is
-* across VR2; R17 connects its gate to the left end of VR2.  The S3 /
-* TR4 / TR5 gate drive is represented by a behavioural gate source:
-* OFF holds the gate at +14 V, ON and AUTO drive it below pinch-off.
-* The sheet's ON contact is 0 V; the consequence at the MMBFJ202
-* Vp = -0.8 V limit is documented in the task-2 report.
+* J14.6 -> R17/VR2 -> C10 -> follower -> J4 pad 73.  TR1 (2SK208-GR)
+* is across VR2; R17 connects its gate to the left end of VR2.
+*
+* Gate network per the spec, sheet BENDER BOARD OPH178-1:
+*   TR4 2SA1015 PNP, emitter +14 V (J10.1), base via R18 22k to +14 V
+*   and R19 100k to TR5 collector; R14 100k from TR4 collector to -5 V
+*   (J13.12).  TR5 2SC1815 NPN, emitter ground, base R23 100k to ground,
+*   D2 cathode on the base / anode on ground.  D1 anode on the JFET gate,
+*   cathode on the TR4 collector.
+*   S3 common is the TR5 base: OFF through R24 220k to +14 V, ON to
+*   ground, AUTO to the R15 47k + C11 4.7 nF (series) node from J14.8
+*   with R16 220k from J10.4 PORTA OFF.
+* The JFET models come from models/2sk208.lib (Toshiba 2SK208, rank GR).
 .options method=gear reltol=0.003 abstol=1e-9 vntol=1e-6 itl1=500 itl4=100
-.param vp={{VP}}
+.include 2sk208.lib
 
-* CV step at the gate edge
+* Rails from Rev-A: J10.1 +14 V, J13.12 -5 V.
+V14 p14 0 {{V14}}
+Vm5 m5 0 {{V_M5}}
+
+* CV step (AUTO: delayed until the gate differentiator has settled)
 Vin cv 0 {{CV_PWL}}
 
-* Gate branch: J14.8 -> R15 -> C11 -> R16 / J10.4 PORTA OFF
+* J14.8 GATE IN and J10.4 PORTA OFF
 Vgsig gsig 0 {{GATE_PWL}}
 Vpo po 0 {{PORTA_OFF_V}}
-R17 cv gate {{R17}}
-R24 gate gdrive {{R24}}
-{{GATE_DRIVE}}
 
-* Portamento resistance and capacitor
+* S3, three positions.  Only one control voltage is high at a time.
+Vcoff coff 0 {{S3_OFF}}
+Vcon con 0 {{S3_ON}}
+Vcauto cauto 0 {{S3_AUTO}}
+R24 noff p14 {{R24}}
+Soff b5 noff coff 0 SW
+Son b5 0 con 0 SW
+R15 gsig n1 {{R15}}
+C11 n1 nauto {{C11}}
+R16 nauto po {{R16}}
+Sauto b5 nauto cauto 0 SW
+
+* TR5 NPN and TR4 PNP
+Q5 c5 b5 0 Q2SC1815
+R23 b5 0 {{R23}}
+D2 0 b5 D1N4148
+R19 b4 c5 {{R19}}
+R18 p14 b4 {{R18}}
+Q4 c4 b4 p14 Q2SA1015
+R14 c4 m5 {{R14}}
+D1 gate c4 D1N4148
+R17 cv gate {{R17}}
+
+* Portamento resistance and capacitor, JFET shunt
+J1 cv gate op_plus {{JFET_MODEL}}
 Rvr cv op_plus {{VR2}}
 C10 op_plus 0 {{C10}}
-J1 cv gate op_plus JMOD
-.model JMOD NJF(VTO={{VP}} BETA={{BETA}} LAMBDA=0 RD=0 RS=0)
 
 * M5218 follower
 Bout out 0 V=V(op_plus)
+
+* S3 behavioural switches
+.model SW SW(Ron=0.01 Roff=1e12 Vt=0.5)
+* 1S2473 replacement (project BOM: 1N4148)
+.model D1N4148 D(IS=2.682n N=1.836 RS=0.5666 CJO=4p M=0.3333 VJ=0.5 TT=20n BV=100 IBV=1u)
+* Toshiba 2SC1815 / 2SA1015, LTwiki/KiCad-Spice-Library models
+* (Models/Transistor/BJT/BJT.lib, "MFG=Toshiba").  MJC of the PNP is
+* limited to 0.999, the physical maximum accepted by ngspice.
+.model Q2SC1815 NPN(Is=2.04f Xti=3 Eg=1.11 Vaf=6 Bf=400 Ikf=20m Xtb=1.5 Br=3.377 Rc=1 Cjc=1p Mjc=.3333 Vjc=.75 Fc=.5 Cje=25p Mje=.3333 Vje=.75 Tr=450n Tf=20n)
+.model Q2SA1015 PNP(Is=295.1E-18 Xti=3 Eg=1.11 Vaf=100 Bf=110 Xtb=1.5 Br=10.45 Rc=15 Cjc=66.2p Mjc=.999 Vjc=.75 Fc=.5 Cje=5p Mje=.3333 Vje=.75 Tr=10n Tf=1.661n)
 
 {{CONTROL}}
 .end

@@ -122,27 +122,53 @@
   "supply_max_v": 40,
   "notes": "The current TI datasheet allows 40 V total (+-20 V), so +15/-10 V (25 V total) is well inside; the spec's '+-18 V' limit comes from older datasheets. DigiKey TL074CN $0.84 was read earlier (not re-opened)."
  },
- "MMBFJ202": {
+ "2SK208-GR": {
   "kind": "jfet",
-  "maker": "onsemi",
-  "source": "onsemi MMBFJ202/D datasheet rev 5 (April 2026): VGS(off) -0.8..-4.0 V at VDS=20 V, ID=10 nA; IDSS 0.9..4.5 mA at VDS=20 V, VGS=0; LCSC C891688 product page read in browser 2026-11-09 (stock 270, min order 5)",
-  "distributor": "LCSC",
-  "distributor_pn": "C891688",
-  "stock": 270,
-  "price": 0.2649,
-  "price_qty": 5,
+  "maker": "Toshiba",
+  "source": "Toshiba 2SK208 datasheet (English, 2014-03-01; docget.jsp?did=19660): N-channel junction FET, VGDS -50 V, IDSS rank GR 2.6-6.5 mA at VDS=10 V / VGS=0, VGS(off) -0.4..-5.0 V at VDS=10 V / ID=0.1 uA, |Yfs| min 1.2 mS, Ciss 8.2 pF, Crss 2.6 pF, SOT-346 (S-Mini). Distributor pages read 2026-11-09: Mouser 2SK208-GR(TE85L,F), 11,340 in stock, $0.66; DigiKey 2SK208-GR(TE85L,F) (4305044), 14,927 in stock, $0.66; LCSC C2999170, 2,150 in stock.",
+  "distributor": "Mouser",
+  "distributor_pn": "2SK208-GR(TE85L,F)",
+  "stock": 11340,
+  "price": 0.66,
+  "price_qty": 1,
   "date": "2026-11-09",
-  "url": "https://www.lcsc.com/product-detail/C891688.html",
+  "url": "https://www.mouser.com/ProductDetail/Toshiba/2SK208-GRTE85LF",
+  "distributors": [
+   {
+    "name": "Mouser",
+    "pn": "2SK208-GR(TE85L,F)",
+    "stock": 11340,
+    "price": 0.66,
+    "price_qty": 1,
+    "date": "2026-11-09"
+   },
+   {
+    "name": "DigiKey",
+    "pn": "2SK208-GR(TE85L,F)",
+    "stock": 14927,
+    "price": 0.66,
+    "price_qty": 1,
+    "date": "2026-11-09",
+    "url": "https://www.digikey.com/en/products/detail/toshiba-semiconductor-and-storage/2SK208-GR-TE85L-F/4305044"
+   },
+   {
+    "name": "LCSC",
+    "pn": "C2999170",
+    "stock": 2150,
+    "date": "2026-11-09",
+    "url": "https://www.lcsc.com/product-detail/C2999170.html"
+   }
+  ],
   "vp_v": [
-   -4.0,
-   -0.8
+   -5.0,
+   -0.4
   ],
   "idss_ma": [
-   0.9,
-   4.5
+   2.6,
+   6.5
   ],
-  "package": "SOT-23 (SMD)",
-  "notes": "Replacement for 2SK30A-GR (discontinued) - no through-hole JFET found in stock: 2N5457 (onsemi, DigiKey Obsolete, 0 stock), J202 and BF245A (DigiKey Not Available), LCSC has no through-hole JFET of this class. Fit to the target: Idss 0.9-4.5 mA is inside 1-6 mA except the 0.9 min; Vp -0.8..-4.0 V is wider than the target -0.4..-3 V (upper end -4 V). Sim must cover Vp -4..-0.8 V and Idss 0.9..4.5 mA. Alternates read: MMBFJ201 (Idss 0.2-1 mA, too low), MMBFJ113 (Idss min 2 mA, Vp up to -3 V, listing only)."
+  "package": "SOT-346 (S-Mini) / SC-59 (SMD)",
+  "notes": "Replacement for 2SK30A-GR (discontinued), SMD version of the same part family per the spec. Rank GR: IDSS 2.6-6.5 mA, VGS(off) -0.4..-5.0 V. Simulation models 2SK208_GR_MIN/TYP/MAX are in mechanical/power/sim/models/2sk208.lib (fitted from the datasheet curves)."
  },
  "ACJM-MV35-2S": {
   "kind": "jack",

@@ -22,8 +22,16 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 CIRCUITS = HERE / "circuits"
+MODELS = HERE / "models"
 WORK = HERE / "work"
 NGSPICE = "/opt/homebrew/bin/ngspice"
+
+# AUTO portamento: the gate edge charges C11 and turns the JFET on for a
+# few ms.  The CV step is placed after that transient so the test models a
+# legato note (gate already high) rather than a staccato key press, which
+# the real circuit deliberately does not glide.
+AUTO_CV_DELAY = 10e-3
+JFET_MODELS = ("2SK208_GR_MIN", "2SK208_GR_TYP", "2SK208_GR_MAX")
 
 _PLACEHOLDER = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
 
@@ -64,6 +72,18 @@ def _mean(seq):
     return sum(seq) / len(seq) if seq else 0.0
 
 
+def _cv_step_time(name: str, params: dict) -> float:
+    """Time of the CV step used by the portamento metric."""
+    if name != "portamento":
+        return 0.0
+    gate = params.get("gate")
+    if gate:
+        t_edge = min(float(t) for t, v in gate if float(v) > 2.5) / 1000.0
+    else:
+        t_edge = 1e-3
+    return t_edge + (AUTO_CV_DELAY if params.get("mode", "on") == "auto" else 0.0)
+
+
 def _render(name: str, params: dict):
     """Build a netlist and its control block for one simulation."""
     env = values()
@@ -89,6 +109,8 @@ def _render(name: str, params: dict):
         if not params.get("tvs", True):
             env["TVS_P_VBR"] = 1000.0
             env["TVS_M_VBR"] = 1000.0
+        if not params.get("preload", True):
+            env["R_PRELOAD"] = 1e12
         control = (
             "tran 10u 100m\n"
             f"wrdata {{DAT}} v(rawp_p) v(rawm_m) v(v9) v(v15) v(v24) v(vmraw) v(rawp)"
@@ -96,37 +118,28 @@ def _render(name: str, params: dict):
 
     elif name == "portamento":
         mode = params.get("mode", "on")
-        vp = float(params.get("vp", env["JFET_VP_MAX"]))  # worst limit
-        idss = float(params.get("idss", env["JFET_IDSS"]))
+        model = params.get("model", "2SK208_GR_TYP")
+        if model not in JFET_MODELS:
+            raise ValueError(f"unknown JFET model: {model!r}")
         cv = float(params.get("cv", 0.4))
         porta_off = int(params.get("porta_off", 0))
         gate = params.get("gate")
         if gate:
-            t_edge = min(float(t) for t, _ in gate if float(_) > 2.5) / 1000.0
+            t_edge = min(float(t) for t, v in gate if float(v) > 2.5) / 1000.0
             pts = " ".join(f"{float(t) / 1000.0:.12g} {_fmt(v)}" for t, v in gate)
             gate_pwl = f"PWL({pts})"
         else:
             t_edge = 1e-3
             gate_pwl = "0"
-        env["VP"] = vp
-        env["BETA"] = idss / (vp * vp)
-        env["VG_ON"] = vp - 1.5
-        env["CV_PWL"] = f"PWL(0 0 {t_edge:.12g} 0 {t_edge + 1e-6:.12g} {_fmt(cv)})"
+        t_cv = t_edge + (AUTO_CV_DELAY if mode == "auto" else 0.0)
+        env["JFET_MODEL"] = model
+        env["CV_PWL"] = f"PWL(0 0 {t_cv:.12g} 0 {t_cv + 1e-6:.12g} {_fmt(cv)})"
         env["GATE_PWL"] = gate_pwl
         env["PORTA_OFF_V"] = 5.0 if porta_off else 0.0
-        if mode == "off":
-            env["GATE_DRIVE"] = "Vg gdrive 0 14"
-        elif mode == "on":
-            env["GATE_DRIVE"] = "Vg gdrive 0 {{VG_ON}}"
-        elif mode == "auto":
-            env["GATE_DRIVE"] = (
-                "Bgd gdrive 0 V = { 14 + ({{VG_ON}}-14)"
-                "*min(max((V(gsig)-2.5)*10,0),1)"
-                "*min(max((2.5-V(po))*10,0),1) }"
-            )
-        else:
-            raise ValueError(f"unknown portamento mode: {mode!r}")
-        control = "tran 50u 5\nwrdata {DAT} v(out) v(op_plus) v(gate)"
+        env["S3_OFF"] = 5.0 if mode == "off" else 0.0
+        env["S3_ON"] = 5.0 if mode == "on" else 0.0
+        env["S3_AUTO"] = 5.0 if mode == "auto" else 0.0
+        control = "tran 50u 5\nwrdata {DAT} v(out) v(op_plus) v(gate) v(b5)"
 
     elif name == "vco_mod":
         env["V13"] = float(params.get("v13", 5.0))
@@ -174,7 +187,7 @@ def _render(name: str, params: dict):
         return _fmt(env[key])
 
     netlist = _PLACEHOLDER.sub(repl, template)
-    # Resolve placeholders inside generated blocks (GATE_DRIVE uses VG_ON).
+    # Resolve placeholders inside generated blocks (none currently nest).
     for _ in range(4):
         expanded = _PLACEHOLDER.sub(repl, netlist)
         if expanded == netlist:
@@ -182,6 +195,8 @@ def _render(name: str, params: dict):
         netlist = expanded
 
     tmpdir = pathlib.Path(tempfile.mkdtemp(prefix=f"{name}_", dir=str(WORK)))
+    if name == "portamento":
+        shutil.copy(MODELS / "2sk208.lib", tmpdir / "2sk208.lib")
     dat = tmpdir / "c.dat"
     control = (
         ".control\nset filetype=ascii\n"
@@ -213,16 +228,14 @@ def _metrics(name: str, params: dict, time, vectors):
             "vp_max": max(vp[i] for i in after_start),
             "vm_min": min(vm[i] for i in after_start),
             "v24": _mean([vectors[4][i] for i in steady]),
+            "v24_max": max(vectors[4][i] for i in after_start),
+            "vmraw_min": min(vectors[5][i] for i in after_start),
         }
 
     if name == "portamento":
         out = vectors[0]
-        gate = params.get("gate")
-        if gate:
-            t_edge = min(float(t) for t, v in gate if float(v) > 2.5) / 1000.0
-        else:
-            t_edge = 1e-3
-        before = [i for i, t in enumerate(time) if t < t_edge]
+        t_cv = _cv_step_time(name, params)
+        before = [i for i, t in enumerate(time) if t < t_cv]
         idx0 = before[-1] if before else 0
         v0 = out[idx0]
         vf = out[-1]
@@ -233,9 +246,9 @@ def _metrics(name: str, params: dict, time, vectors):
             target = v0 + 0.632 * span
             crossing = [i for i in range(idx0 + 1, len(out)) if out[i] >= target]
             if crossing:
-                tau = (time[crossing[0]] - t_edge) * 1e3
+                tau = (time[crossing[0]] - t_cv) * 1e3
             else:
-                tau = (time[-1] - t_edge) * 1e3
+                tau = (time[-1] - t_cv) * 1e3
         return {
             "tau_ms": tau,
             "glide_on_gate_edge": bool(tau > 5.0),

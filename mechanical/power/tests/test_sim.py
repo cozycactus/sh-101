@@ -31,7 +31,9 @@ def test_rails_regulate(vin, i_ma):
 
 @pytest.mark.parametrize("vin", [11.0, 13.0])
 def test_no_damage_out_of_range(vin):
-    r = sim.run("psu", dict(vin=vin, ip=0, im=0))
+    # No external load and no module preload: the MEE1 rises towards 1.25x
+    # open circuit (the board bias still loads it).  Limit check only.
+    r = sim.run("psu", dict(vin=vin, ip=0, im=0, preload=False))
     assert 0 < r["vp_max"] < 25.0
     assert -16.0 < r["vm_min"] < 0
 
@@ -40,6 +42,10 @@ def test_no_damage_out_of_range(vin):
 @pytest.mark.parametrize("short", ["u_pos", "u_neg", "u_9"])
 def test_regulator_short_with_ptc_and_tvs(short, vin):
     r = sim.run("psu", dict(vin=vin, short=short, ptc=True, tvs=True))
+    print(
+        f"{short} vin={vin}: raw+ peak {r['vp_max']:.3f} V, "
+        f"raw- peak {r['vm_min']:.3f} V"
+    )
     assert r["vp_max"] < 25.0
     assert -16.0 < r["vm_min"]
 
@@ -51,23 +57,35 @@ def test_vco_mod():
     )
 
 
-@pytest.mark.parametrize("vp", [-0.8, -4.0])
-def test_portamento_modes(vp):
+@pytest.mark.parametrize("model", ["2SK208_GR_MIN", "2SK208_GR_TYP", "2SK208_GR_MAX"])
+def test_portamento_modes(model):
     v = values()  # values.json: VR2 and C10
+    ideal_ms = v["VR2"] * v["C10"] * 1e3
     for cv in (0.4, 2.5, 7.0):
         # JFET must stay on (no glide) across the whole CV range.
-        assert sim.run("portamento", dict(mode="off", cv=cv, vp=vp))["tau_ms"] < 5
-    assert sim.run("portamento", dict(mode="on", cv=0.4, vp=vp))[
-        "tau_ms"
-    ] == pytest.approx(v["VR2"] * v["C10"] * 1e3, rel=0.2)
-    auto = sim.run(
-        "portamento",
-        dict(mode="auto", gate=[(0, 0), (1, 5)], porta_off=0, vp=vp),
-    )
-    assert auto["glide_on_gate_edge"] is True
-    assert sim.run(
-        "portamento", dict(mode="auto", porta_off=1, vp=vp)
-    )["tau_ms"] < 5
+        assert sim.run("portamento", dict(mode="off", cv=cv, model=model))[
+            "tau_ms"
+        ] < 5
+    for cv in (0.4, 2.5, 7.0):
+        # JFET off: the glide is VR2 * C10.
+        assert sim.run("portamento", dict(mode="on", cv=cv, model=model))[
+            "tau_ms"
+        ] == pytest.approx(ideal_ms, rel=0.2)
+    for cv in (0.4, 2.5, 7.0):
+        auto = sim.run(
+            "portamento",
+            dict(
+                mode="auto",
+                cv=cv,
+                gate=[(0, 0), (1, 5)],
+                porta_off=0,
+                model=model,
+            ),
+        )
+        assert auto["glide_on_gate_edge"] is True
+        assert sim.run(
+            "portamento", dict(mode="auto", cv=cv, porta_off=1, model=model)
+        )["tau_ms"] < 5
 
 
 def test_audio():

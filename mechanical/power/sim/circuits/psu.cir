@@ -20,9 +20,10 @@ Rpre1 v24 p12s {{R_PRELOAD}}
 Xdcdc2 0 vmraw p12s dcdc params: vnom={{MODULE_V_NOM}} vlight={{MODULE_V_LIGHT}} ilight={{MODULE_ILIGHT}} rout={{MODULE_ROUT}} ilim={{MODULE_ILIM}}
 Rpre2 0 vmraw {{R_PRELOAD}}
 
-* Raw + regulator (LM317, 240/3.12k -> 17.5 V)
+* Raw + regulator (LM317, 240/3.12k -> 17.5 V).  A failure short
+* (ctrlp high) connects the input v24 to the output rawp.
 Vsenp rawp_i rawp 0
-Bregp rawp_i 0 V = { min({{V_RAW_P}}, V(v24)-{{DROPOUT_LM317}}) - max(i(Vsenp)-{{ILIM_LM317}},0)*1000 - i(Vsenp)*0.01 }
+Bregp rawp_i 0 V = { (V(ctrlp) > 0.5) ? V(v24) : (min({{V_RAW_P}}, V(v24)-{{DROPOUT_LM317}}) - max(i(Vsenp)-{{ILIM_LM317}},0)*1000 - i(Vsenp)*0.01) }
 Rdivp rawp 0 {{R_RAW_DIV}}
 Xptcp rawp rawp_p ptc params: rmin={{PTC_RAW_P_RMIN}} rhot={{PTC_RAW_P_RHOT}} ihold={{PTC_RAW_P_IHOLD}} itrip={{PTC_RAW_P_ITRIP}} tau={{PTC_TAU}}
 C1 rawp_p 0 {{C_RAW_P}}
@@ -32,7 +33,7 @@ Dsp 0 rawp_p DSCH
 * +9 regulator (LM317, 120/750 -> 9.0625 V) fed after the raw+ PTC
 Xptc9 rawp_p v9in ptc params: rmin={{PTC_9_RMIN}} rhot={{PTC_9_RHOT}} ihold={{PTC_9_IHOLD}} itrip={{PTC_9_ITRIP}} tau={{PTC_TAU}}
 Vsen9 v9_i v9 0
-Breg9 v9_i 0 V = { min({{V_9}}, V(v9in)-{{DROPOUT_LM317}}) - max(i(Vsen9)-{{ILIM_LM317}},0)*1000 - i(Vsen9)*0.01 }
+Breg9 v9_i 0 V = { (V(ctrl9) > 0.5) ? V(v9in) : (min({{V_9}}, V(v9in)-{{DROPOUT_LM317}}) - max(i(Vsen9)-{{ILIM_LM317}},0)*1000 - i(Vsen9)*0.01) }
 Rdiv9 v9 0 {{R_9_DIV}}
 Rload9 v9 0 {{R_9_LOAD}}
 C9 v9 0 {{C_9}}
@@ -43,9 +44,10 @@ Breg15 v15_i 0 V = { min({{V_15}}, V(rawp_p)-{{DROPOUT_78L15}}) - max(i(Vsen15)-
 Rload15 v15 0 {{R_15_LOAD}}
 C15 v15 0 {{C_15}}
 
-* Raw - regulator (TPS7A3001, -10 V)
+* Raw - regulator (TPS7A3001, -10 V).  A failure short (ctrlm high)
+* connects the input vmraw to the output rawm.
 Vsenm rawm_i rawm 0
-Bregm rawm_i 0 V = { max({{V_RAW_M}}, V(vmraw)+{{DROPOUT_TPS}}) + max(-i(Vsenm)-{{ILIM_TPS}},0)*1000 - i(Vsenm)*0.01 }
+Bregm rawm_i 0 V = { (V(ctrlm) > 0.5) ? V(vmraw) : (max({{V_RAW_M}}, V(vmraw)+{{DROPOUT_TPS}}) + max(-i(Vsenm)-{{ILIM_TPS}},0)*1000 - i(Vsenm)*0.01) }
 Xptcm rawm rawm_m ptc params: rmin={{PTC_RAW_M_RMIN}} rhot={{PTC_RAW_M_RHOT}} ihold={{PTC_RAW_M_IHOLD}} itrip={{PTC_RAW_M_ITRIP}} tau={{PTC_TAU}}
 C8 rawm_m 0 {{C_RAW_M}}
 Dtvsm rawm_m 0 DTVSM
@@ -56,13 +58,14 @@ Riqm rawm 0 180k
 Rlp rawp_p 0 {{RLP}}
 Rlm rawm_m 0 {{RLM}}
 
-* Regulator output shorts, closed at 10 ms (0 = no short)
+* Regulator input-to-output failure shorts, closed at 10 ms (0 = no short):
+* the raw rail then sees the module voltage and the PTC/TVS must act.
 Vcp ctrlp 0 PWL(0 0 9.9m 0 10m {{SHORT_P}})
 Vcm ctrlm 0 PWL(0 0 9.9m 0 10m {{SHORT_M}})
 Vc9 ctrl9 0 PWL(0 0 9.9m 0 10m {{SHORT_9}})
-Sp rawp_p 0 ctrlp 0 SWP
-Sm rawm_m 0 ctrlm 0 SWM
-S9 v9 0 ctrl9 0 SW9
+Sp v24 rawp ctrlp 0 SWP
+Sm vmraw rawm ctrlm 0 SWM
+S9 v9in v9 ctrl9 0 SW9
 
 * PTC: self-heating threshold model.  Below Ihold the thermal node stays at 0;
 * above Itrip it heats up and R moves from Rmin towards Rhot.  The long tau
