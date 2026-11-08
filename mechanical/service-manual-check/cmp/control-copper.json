@@ -1,0 +1,1093 @@
+{
+ "parts": {
+  "C60": {
+   "value": "10n",
+   "fp": "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
+  },
+  "C61": {
+   "value": "10u 16V BP",
+   "fp": "Capacitor_THT:C_Radial_D6.3mm_H7.0mm_P2.50mm"
+  },
+  "C63": {
+   "value": "2.2u 50V",
+   "fp": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
+  },
+  "C64": {
+   "value": "1u 50V",
+   "fp": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
+  },
+  "C162": {
+   "value": "10n",
+   "fp": "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm"
+  },
+  "D35": {
+   "value": "D",
+   "fp": "Diode_THT:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D36": {
+   "value": "LED",
+   "fp": "LED_THT:LED_Rectangular_W5.0mm_H2.0mm"
+  },
+  "D37": {
+   "value": "LED",
+   "fp": "LED_THT:LED_Rectangular_W5.0mm_H2.0mm"
+  },
+  "D38": {
+   "value": "D",
+   "fp": "Diode_THT:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D39": {
+   "value": "D",
+   "fp": "Diode_THT:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D40": {
+   "value": "LED",
+   "fp": "LED_THT:LED_Rectangular_W5.0mm_H2.0mm"
+  },
+  "D41": {
+   "value": "LED",
+   "fp": "LED_THT:LED_Rectangular_W5.0mm_H2.0mm"
+  },
+  "D42": {
+   "value": "LED",
+   "fp": "LED_THT:LED_Rectangular_W5.0mm_H2.0mm"
+  },
+  "D43": {
+   "value": "LED",
+   "fp": "LED_THT:LED_Rectangular_W5.0mm_H2.0mm"
+  },
+  "D44": {
+   "value": "LED",
+   "fp": "LED_THT:LED_Rectangular_W5.0mm_H2.0mm"
+  },
+  "D45": {
+   "value": "LED",
+   "fp": "LED_THT:LED_Rectangular_W5.0mm_H2.0mm"
+  },
+  "D46": {
+   "value": "LED",
+   "fp": "LED_THT:LED_Rectangular_W5.0mm_H2.0mm"
+  },
+  "H1": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "H2": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "H3": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "H4": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "H5": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "H6": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "H7": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "H8": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "J1": {
+   "value": "Conn_01x12",
+   "fp": "Connector_PinSocket_2.54mm:PinSocket_1x12_P2.54mm_Vertical"
+  },
+  "J2": {
+   "value": "Conn_01x05",
+   "fp": "Connector_PinSocket_2.54mm:PinSocket_1x05_P2.54mm_Vertical"
+  },
+  "J4": {
+   "value": "Conn_01x08",
+   "fp": "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"
+  },
+  "J5": {
+   "value": "Conn_01x09",
+   "fp": "Connector_PinSocket_2.54mm:PinSocket_1x09_P2.54mm_Vertical"
+  },
+  "J6": {
+   "value": "Conn_01x10",
+   "fp": "Connector_PinSocket_2.54mm:PinSocket_1x10_P2.54mm_Vertical"
+  },
+  "J7": {
+   "value": "Conn_01x08",
+   "fp": "sh-101:PinSocket_1x08_P2.54mm_Vertical_SW_BOARD"
+  },
+  "J8": {
+   "value": "Conn_01x08",
+   "fp": "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"
+  },
+  "J11": {
+   "value": "Conn_01x07",
+   "fp": "Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical"
+  },
+  "Q38": {
+   "value": "2SC1815",
+   "fp": "Package_TO_SOT_THT:TO-92_Inline"
+  },
+  "Q39": {
+   "value": "2SA1015",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q40": {
+   "value": "2SC1815",
+   "fp": "Package_TO_SOT_THT:TO-92_Inline"
+  },
+  "Q41": {
+   "value": "2SC1815",
+   "fp": "Package_TO_SOT_THT:TO-92_Inline"
+  },
+  "Q42": {
+   "value": "2SA1015",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "R13": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R14": {
+   "value": "270",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R167": {
+   "value": "220k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R168": {
+   "value": "220",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R169": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R170": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R171": {
+   "value": "120k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R172": {
+   "value": "1k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R173": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R174": {
+   "value": "2M2",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R175": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R176": {
+   "value": "82k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R177": {
+   "value": "150k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R178": {
+   "value": "120k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R179": {
+   "value": "220k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R180": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R181": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R182": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R183": {
+   "value": "68k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R184": {
+   "value": "220k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R185": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R186": {
+   "value": "200k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R187": {
+   "value": "680k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R188": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R189": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R190": {
+   "value": "18k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R191": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R192": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R193": {
+   "value": "150k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R195": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R196": {
+   "value": "120k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R197": {
+   "value": "3k3",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R198": {
+   "value": "120k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "RV9": {
+   "value": "100kB",
+   "fp": "sh-101:PTV09A4020FB103"
+  },
+  "RV10": {
+   "value": "100kA",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV11": {
+   "value": "100kA",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV12": {
+   "value": "100kB",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV13": {
+   "value": "100kB",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV14": {
+   "value": "100kB",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV15": {
+   "value": "100kB",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV16": {
+   "value": "100kB",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV17": {
+   "value": "100kB",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV18": {
+   "value": "100kB",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV19": {
+   "value": "100kB",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV20": {
+   "value": "100kA",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV21": {
+   "value": "100kB",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV22": {
+   "value": "1MA",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV23": {
+   "value": "1MA",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV24": {
+   "value": "100kB",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "RV25": {
+   "value": "1MA",
+   "fp": "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide"
+  },
+  "S2": {
+   "value": "SR1712F-0204-20F0A-N9-N-027",
+   "fp": "SR1712F020420F0AN9N027"
+  },
+  "S3": {
+   "value": "SR1712F-0204-20F0A-N9-N-027",
+   "fp": "SR1712F020420F0AN9N027"
+  },
+  "S6": {
+   "value": "OS102011MS2QN1",
+   "fp": "sh-101:SW_OS102011MS2QN1"
+  },
+  "S7": {
+   "value": "EG2301B",
+   "fp": "sh-101:SW_Slide_DP3T_EG2301B"
+  },
+  "SW4": {
+   "value": "SW_SP3T",
+   "fp": "sh-101:SW_Slide_SP3T_Straight_CK_OS103012MU1QP1"
+  },
+  "SW5": {
+   "value": "SW_SP3T",
+   "fp": "sh-101:SW_Slide_SP3T_Straight_CK_OS103012MU1QP1"
+  },
+  "SW8": {
+   "value": "SW_SPST",
+   "fp": "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+  },
+  "SW9": {
+   "value": "SW_SPST",
+   "fp": "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+  },
+  "SW10": {
+   "value": "SW_SPST",
+   "fp": "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+  },
+  "SW11": {
+   "value": "SW_SPST",
+   "fp": "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+  },
+  "SW12": {
+   "value": "SW_SPST",
+   "fp": "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+  },
+  "SW13": {
+   "value": "SW_SPST",
+   "fp": "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+  },
+  "SW14": {
+   "value": "SW_SPST",
+   "fp": "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+  },
+  "U17": {
+   "value": "4013",
+   "fp": "Package_DIP:DIP-14_W7.62mm"
+  },
+  "U18": {
+   "value": "TL022",
+   "fp": "Package_DIP:DIP-8_W7.62mm"
+  }
+ },
+ "nets": {
+  "isl_1": [
+   "C60.1",
+   "R172.2",
+   "S2.6"
+  ],
+  "isl_2": [
+   "C60.2",
+   "C63.2",
+   "C64.2",
+   "C162.2",
+   "J4.8",
+   "Q41.1",
+   "Q42.2",
+   "R167.2",
+   "R174.1",
+   "R180.1",
+   "RV9.3",
+   "RV17.1",
+   "RV18.1",
+   "RV21.1",
+   "U17.4",
+   "U17.6",
+   "U17.7",
+   "U17.8",
+   "U17.10",
+   "U18.4"
+  ],
+  "isl_3": [
+   "C61.1",
+   "R172.1",
+   "R173.2",
+   "R174.2"
+  ],
+  "isl_4": [
+   "C61.2",
+   "J2.4",
+   "RV16.3"
+  ],
+  "isl_5": [
+   "C63.1",
+   "J2.5",
+   "J5.4",
+   "R168.2",
+   "R169.1",
+   "R173.1",
+   "R188.2",
+   "RV9.1",
+   "RV11.1",
+   "RV12.1",
+   "RV13.1",
+   "RV14.1",
+   "RV15.1",
+   "RV16.1",
+   "RV19.1",
+   "RV20.1",
+   "U18.5"
+  ],
+  "isl_6": [
+   "C64.1",
+   "J5.8",
+   "R195.2",
+   "R196.1",
+   "U18.8"
+  ],
+  "isl_7": [
+   "C162.1",
+   "J4.1",
+   "RV9.2"
+  ],
+  "isl_8": [
+   "D35.1",
+   "R171.1"
+  ],
+  "isl_9": [
+   "D35.2",
+   "J1.9",
+   "RV10.3"
+  ],
+  "isl_10": [
+   "D36.1",
+   "J11.6",
+   "Q40.1"
+  ],
+  "isl_11": [
+   "D36.2",
+   "D37.1",
+   "Q38.1",
+   "Q40.2"
+  ],
+  "isl_12": [
+   "D37.2",
+   "Q38.2",
+   "Q39.2"
+  ],
+  "isl_13": [
+   "D38.1",
+   "D39.1",
+   "SW5.4"
+  ],
+  "isl_14": [
+   "D38.2",
+   "R181.2",
+   "SW5.1"
+  ],
+  "isl_15": [
+   "D39.2",
+   "R182.1",
+   "SW5.2"
+  ],
+  "isl_16": [
+   "J1.1"
+  ],
+  "isl_17": [
+   "J1.2"
+  ],
+  "isl_18": [
+   "J1.3",
+   "R13.1",
+   "R14.1"
+  ],
+  "isl_19": [
+   "J1.4",
+   "R198.2"
+  ],
+  "isl_20": [
+   "J1.5"
+  ],
+  "isl_21": [
+   "J1.6"
+  ],
+  "isl_22": [
+   "J1.7",
+   "S7.6"
+  ],
+  "isl_23": [
+   "J1.8",
+   "RV10.2"
+  ],
+  "isl_24": [
+   "J1.10",
+   "R170.1",
+   "R176.2"
+  ],
+  "isl_25": [
+   "J1.11",
+   "S2.1",
+   "S2.8"
+  ],
+  "isl_26": [
+   "J1.12",
+   "RV11.2"
+  ],
+  "isl_27": [
+   "J2.1",
+   "R179.1",
+   "RV14.3"
+  ],
+  "isl_28": [
+   "J2.2",
+   "RV13.3"
+  ],
+  "isl_29": [
+   "J2.3",
+   "RV12.2"
+  ],
+  "isl_30": [
+   "J4.2",
+   "R185.1"
+  ],
+  "isl_31": [
+   "J4.3",
+   "R184.1"
+  ],
+  "isl_32": [
+   "J4.4",
+   "RV15.2"
+  ],
+  "isl_33": [
+   "J4.5",
+   "RV14.2"
+  ],
+  "isl_34": [
+   "J4.6",
+   "RV13.2"
+  ],
+  "isl_35": [
+   "J4.7",
+   "RV16.2"
+  ],
+  "isl_36": [
+   "J5.1",
+   "R187.2",
+   "RV17.3"
+  ],
+  "isl_37": [
+   "J5.2",
+   "RV18.3"
+  ],
+  "isl_38": [
+   "J5.3",
+   "RV18.2"
+  ],
+  "isl_39": [
+   "J5.5",
+   "R192.1",
+   "U18.7"
+  ],
+  "isl_40": [
+   "J5.6",
+   "RV21.3"
+  ],
+  "isl_41": [
+   "J5.7",
+   "S6.2"
+  ],
+  "isl_42": [
+   "J5.9",
+   "S7.8"
+  ],
+  "isl_43": [
+   "J6.1",
+   "S6.1"
+  ],
+  "isl_44": [
+   "J6.2",
+   "S7.7"
+  ],
+  "isl_45": [
+   "J6.3"
+  ],
+  "isl_46": [
+   "J6.4",
+   "RV22.2",
+   "RV22.3"
+  ],
+  "isl_47": [
+   "J6.5",
+   "RV25.1"
+  ],
+  "isl_48": [
+   "J6.6",
+   "RV23.2",
+   "RV23.3",
+   "RV25.2",
+   "RV25.3"
+  ],
+  "isl_49": [
+   "J6.7",
+   "RV24.1"
+  ],
+  "isl_50": [
+   "J6.8",
+   "RV24.3"
+  ],
+  "isl_51": [
+   "J6.9",
+   "RV24.2"
+  ],
+  "isl_52": [
+   "J6.10",
+   "RV23.1"
+  ],
+  "isl_53": [
+   "J11.1"
+  ],
+  "isl_54": [
+   "J11.2"
+  ],
+  "isl_55": [
+   "J11.3",
+   "S3.4",
+   "S3.5"
+  ],
+  "isl_56": [
+   "J11.4",
+   "S3.7",
+   "S3.9"
+  ],
+  "isl_57": [
+   "J11.5",
+   "S7.3"
+  ],
+  "isl_58": [
+   "J11.7",
+   "R175.1"
+  ],
+  "isl_59": [
+   "Q38.3",
+   "R198.1"
+  ],
+  "isl_60": [
+   "Q39.1",
+   "R14.2"
+  ],
+  "isl_61": [
+   "Q39.3",
+   "R13.2",
+   "R167.1"
+  ],
+  "isl_62": [
+   "Q40.3",
+   "R171.2"
+  ],
+  "isl_63": [
+   "Q41.2",
+   "R183.1",
+   "U17.11"
+  ],
+  "isl_64": [
+   "Q41.3",
+   "R179.2",
+   "R180.2"
+  ],
+  "isl_65": [
+   "Q42.1",
+   "R193.2",
+   "R195.1"
+  ],
+  "isl_66": [
+   "Q42.3",
+   "RV21.2"
+  ],
+  "isl_67": [
+   "R168.1",
+   "RV10.1"
+  ],
+  "isl_68": [
+   "R169.2",
+   "S2.2",
+   "S2.3",
+   "S2.5"
+  ],
+  "isl_69": [
+   "R170.2",
+   "S2.9"
+  ],
+  "isl_70": [
+   "R175.2"
+  ],
+  "isl_71": [
+   "R176.1",
+   "R177.2",
+   "SW4.1"
+  ],
+  "isl_72": [
+   "R177.1",
+   "R178.1"
+  ],
+  "isl_73": [
+   "R178.2",
+   "SW4.2"
+  ],
+  "isl_74": [
+   "R181.1",
+   "U17.3",
+   "U17.13"
+  ],
+  "isl_75": [
+   "R182.2",
+   "U17.1"
+  ],
+  "isl_76": [
+   "R183.2",
+   "U17.14"
+  ],
+  "isl_77": [
+   "R184.2",
+   "R185.2",
+   "R186.1",
+   "R187.1",
+   "R189.1",
+   "R191.1",
+   "R192.2",
+   "R193.1",
+   "U18.6"
+  ],
+  "isl_78": [
+   "R186.2",
+   "RV17.2"
+  ],
+  "isl_79": [
+   "R188.1",
+   "U18.3"
+  ],
+  "isl_80": [
+   "R189.2",
+   "RV19.2"
+  ],
+  "isl_81": [
+   "R190.1",
+   "R196.2",
+   "R197.1",
+   "RV19.3"
+  ],
+  "isl_82": [
+   "R190.2",
+   "SW4.4"
+  ],
+  "isl_83": [
+   "R191.2",
+   "RV20.2"
+  ],
+  "isl_84": [
+   "R197.2",
+   "S6.3"
+  ],
+  "isl_85": [
+   "RV9.MP"
+  ],
+  "isl_86": [
+   "RV9.MP"
+  ],
+  "isl_87": [
+   "RV10.MP"
+  ],
+  "isl_88": [
+   "RV10.MP"
+  ],
+  "isl_89": [
+   "RV10.MP"
+  ],
+  "isl_90": [
+   "RV10.MP"
+  ],
+  "isl_91": [
+   "RV11.3",
+   "RV20.3",
+   "U18.1",
+   "U18.2"
+  ],
+  "isl_92": [
+   "RV11.MP"
+  ],
+  "isl_93": [
+   "RV11.MP"
+  ],
+  "isl_94": [
+   "RV11.MP"
+  ],
+  "isl_95": [
+   "RV11.MP"
+  ],
+  "isl_96": [
+   "RV12.3",
+   "SW4.3"
+  ],
+  "isl_97": [
+   "RV12.MP"
+  ],
+  "isl_98": [
+   "RV12.MP"
+  ],
+  "isl_99": [
+   "RV12.MP"
+  ],
+  "isl_100": [
+   "RV12.MP"
+  ],
+  "isl_101": [
+   "RV13.MP"
+  ],
+  "isl_102": [
+   "RV13.MP"
+  ],
+  "isl_103": [
+   "RV13.MP"
+  ],
+  "isl_104": [
+   "RV13.MP"
+  ],
+  "isl_105": [
+   "RV14.MP"
+  ],
+  "isl_106": [
+   "RV14.MP"
+  ],
+  "isl_107": [
+   "RV14.MP"
+  ],
+  "isl_108": [
+   "RV14.MP"
+  ],
+  "isl_109": [
+   "RV15.3",
+   "SW5.3"
+  ],
+  "isl_110": [
+   "RV15.MP"
+  ],
+  "isl_111": [
+   "RV15.MP"
+  ],
+  "isl_112": [
+   "RV15.MP"
+  ],
+  "isl_113": [
+   "RV15.MP"
+  ],
+  "isl_114": [
+   "RV16.MP"
+  ],
+  "isl_115": [
+   "RV16.MP"
+  ],
+  "isl_116": [
+   "RV16.MP"
+  ],
+  "isl_117": [
+   "RV16.MP"
+  ],
+  "isl_118": [
+   "RV17.MP"
+  ],
+  "isl_119": [
+   "RV17.MP"
+  ],
+  "isl_120": [
+   "RV17.MP"
+  ],
+  "isl_121": [
+   "RV17.MP"
+  ],
+  "isl_122": [
+   "RV18.MP"
+  ],
+  "isl_123": [
+   "RV18.MP"
+  ],
+  "isl_124": [
+   "RV18.MP"
+  ],
+  "isl_125": [
+   "RV18.MP"
+  ],
+  "isl_126": [
+   "RV19.MP"
+  ],
+  "isl_127": [
+   "RV19.MP"
+  ],
+  "isl_128": [
+   "RV19.MP"
+  ],
+  "isl_129": [
+   "RV19.MP"
+  ],
+  "isl_130": [
+   "RV20.MP"
+  ],
+  "isl_131": [
+   "RV20.MP"
+  ],
+  "isl_132": [
+   "RV20.MP"
+  ],
+  "isl_133": [
+   "RV20.MP"
+  ],
+  "isl_134": [
+   "RV21.MP"
+  ],
+  "isl_135": [
+   "RV21.MP"
+  ],
+  "isl_136": [
+   "RV21.MP"
+  ],
+  "isl_137": [
+   "RV21.MP"
+  ],
+  "isl_138": [
+   "RV22.1"
+  ],
+  "isl_139": [
+   "RV22.MP"
+  ],
+  "isl_140": [
+   "RV22.MP"
+  ],
+  "isl_141": [
+   "RV22.MP"
+  ],
+  "isl_142": [
+   "RV23.MP"
+  ],
+  "isl_143": [
+   "RV23.MP"
+  ],
+  "isl_144": [
+   "RV23.MP"
+  ],
+  "isl_145": [
+   "RV24.MP"
+  ],
+  "isl_146": [
+   "RV24.MP"
+  ],
+  "isl_147": [
+   "RV24.MP"
+  ],
+  "isl_148": [
+   "RV24.MP"
+  ],
+  "isl_149": [
+   "RV25.MP"
+  ],
+  "isl_150": [
+   "RV25.MP"
+  ],
+  "isl_151": [
+   "RV25.MP"
+  ],
+  "isl_152": [
+   "S2.4"
+  ],
+  "isl_153": [
+   "S2.7"
+  ],
+  "isl_154": [
+   "S2.10"
+  ],
+  "isl_155": [
+   "S2.MH1"
+  ],
+  "isl_156": [
+   "S2.MH2"
+  ],
+  "isl_157": [
+   "S3.1",
+   "S3.10"
+  ],
+  "isl_158": [
+   "S3.2"
+  ],
+  "isl_159": [
+   "S3.3"
+  ],
+  "isl_160": [
+   "S3.6"
+  ],
+  "isl_161": [
+   "S3.8"
+  ],
+  "isl_162": [
+   "S3.MH1"
+  ],
+  "isl_163": [
+   "S3.MH2"
+  ],
+  "isl_164": [
+   "S7.2"
+  ],
+  "isl_165": [
+   "S7.4"
+  ],
+  "isl_166": [
+   "SW4.MP"
+  ],
+  "isl_167": [
+   "SW4.MP"
+  ],
+  "isl_168": [
+   "SW5.MP"
+  ],
+  "isl_169": [
+   "SW5.MP"
+  ],
+  "isl_170": [
+   "U17.2",
+   "U17.5"
+  ],
+  "isl_171": [
+   "U17.9",
+   "U17.12"
+  ]
+ }
+}

@@ -1,0 +1,4357 @@
+{
+ "board": "/Users/ruslanmigirov/cozycactus/sh-101/mechanical/roland-copper/work/view-12c-2026-11-08/sh101-control/sh-101_control_board.kicad_pcb",
+ "board_sha256": "0ab07385976ae2be347804748f505b8312cf04ccdc837900a1f88188e6547889",
+ "generated": "2026-11-08T01:29:17Z",
+ "method": "pcbnew shapes, SHAPE.Collide on F.Cu/B.Cu; zones filled in memory; via and PTH barrels join layers",
+ "counts": {
+  "copper_items": 10652,
+  "islands_total": 257,
+  "islands_with_pads": 171,
+  "floating_islands_no_pads": 86,
+  "pads": 333,
+  "shorts": 0,
+  "opens": 8
+ },
+ "islands": [
+  {
+   "island": "isl_1",
+   "pads": [
+    "C60.1",
+    "R172.2",
+    "S2.6"
+   ],
+   "kicad_nets": [
+    "Net-(S2-NC_2)"
+   ],
+   "bbox_mm": [
+    119.4059,
+    170.3,
+    139.2651,
+    195.531
+   ],
+   "items": {
+    "pad": 6,
+    "track": 26,
+    "arc": 0,
+    "via": 8,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_2",
+   "pads": [
+    "C60.2",
+    "C63.2",
+    "C64.2",
+    "C162.2",
+    "J4.8",
+    "Q41.1",
+    "Q42.2",
+    "R167.2",
+    "R174.1",
+    "R180.1",
+    "RV9.3",
+    "RV17.1",
+    "RV18.1",
+    "RV21.1",
+    "U17.4",
+    "U17.6",
+    "U17.7",
+    "U17.8",
+    "U17.10",
+    "U18.4"
+   ],
+   "kicad_nets": [
+    "GNDPWR"
+   ],
+   "bbox_mm": [
+    57.115,
+    159.3596,
+    435.6853,
+    216.9727
+   ],
+   "items": {
+    "pad": 40,
+    "track": 471,
+    "arc": 0,
+    "via": 46,
+    "zone": 13
+   }
+  },
+  {
+   "island": "isl_3",
+   "pads": [
+    "C61.1",
+    "R172.1",
+    "R173.2",
+    "R174.2"
+   ],
+   "kicad_nets": [
+    "Net-(C61-Pad1)"
+   ],
+   "bbox_mm": [
+    136.8586,
+    175.0068,
+    146.2,
+    193.9813
+   ],
+   "items": {
+    "pad": 8,
+    "track": 52,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_4",
+   "pads": [
+    "C61.2",
+    "J2.4",
+    "RV16.3"
+   ],
+   "kicad_nets": [
+    "Net-(J2-Pin_4)"
+   ],
+   "bbox_mm": [
+    144.6968,
+    163.952,
+    333.9756,
+    220.1365
+   ],
+   "items": {
+    "pad": 6,
+    "track": 293,
+    "arc": 0,
+    "via": 40,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_5",
+   "pads": [
+    "C63.1",
+    "J2.5",
+    "J5.4",
+    "R168.2",
+    "R169.1",
+    "R173.1",
+    "R188.2",
+    "RV9.1",
+    "RV11.1",
+    "RV12.1",
+    "RV13.1",
+    "RV14.1",
+    "RV15.1",
+    "RV16.1",
+    "RV19.1",
+    "RV20.1",
+    "U18.5"
+   ],
+   "kicad_nets": [
+    "+5V"
+   ],
+   "bbox_mm": [
+    57.115,
+    177.0353,
+    428.2422,
+    215.3898
+   ],
+   "items": {
+    "pad": 34,
+    "track": 536,
+    "arc": 0,
+    "via": 66,
+    "zone": 1
+   }
+  },
+  {
+   "island": "isl_6",
+   "pads": [
+    "C64.1",
+    "J5.8",
+    "R195.2",
+    "R196.1",
+    "U18.8"
+   ],
+   "kicad_nets": [
+    "+14V"
+   ],
+   "bbox_mm": [
+    384.5075,
+    174.7,
+    448.309,
+    215.2998
+   ],
+   "items": {
+    "pad": 10,
+    "track": 117,
+    "arc": 0,
+    "via": 8,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_7",
+   "pads": [
+    "C162.1",
+    "J4.1",
+    "RV9.2"
+   ],
+   "kicad_nets": [
+    "Net-(J4-Pin_1)"
+   ],
+   "bbox_mm": [
+    56.1241,
+    160.6284,
+    324.7472,
+    217.9675
+   ],
+   "items": {
+    "pad": 6,
+    "track": 462,
+    "arc": 0,
+    "via": 22,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_8",
+   "pads": [
+    "D35.1",
+    "R171.1"
+   ],
+   "kicad_nets": [
+    "Net-(D35-K)"
+   ],
+   "bbox_mm": [
+    112.0805,
+    171.28,
+    114.18,
+    176.2511
+   ],
+   "items": {
+    "pad": 4,
+    "track": 6,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_9",
+   "pads": [
+    "D35.2",
+    "J1.9",
+    "RV10.3"
+   ],
+   "kicad_nets": [
+    "Net-(D35-A)"
+   ],
+   "bbox_mm": [
+    93.0913,
+    163.952,
+    111.0892,
+    216.45
+   ],
+   "items": {
+    "pad": 6,
+    "track": 87,
+    "arc": 0,
+    "via": 2,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_10",
+   "pads": [
+    "D36.1",
+    "J11.6",
+    "Q40.1"
+   ],
+   "kicad_nets": [
+    "Net-(D36-K)"
+   ],
+   "bbox_mm": [
+    104.5335,
+    154.1,
+    220.65,
+    219.0465
+   ],
+   "items": {
+    "pad": 6,
+    "track": 195,
+    "arc": 0,
+    "via": 10,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_11",
+   "pads": [
+    "D36.2",
+    "D37.1",
+    "Q38.1",
+    "Q40.2"
+   ],
+   "kicad_nets": [
+    "Net-(D36-A)"
+   ],
+   "bbox_mm": [
+    54.43,
+    154.1,
+    108.605,
+    231.5
+   ],
+   "items": {
+    "pad": 8,
+    "track": 161,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_12",
+   "pads": [
+    "D37.2",
+    "Q38.2",
+    "Q39.2"
+   ],
+   "kicad_nets": [
+    "Net-(D37-A)"
+   ],
+   "bbox_mm": [
+    56.97,
+    201.6267,
+    83.51,
+    231.5
+   ],
+   "items": {
+    "pad": 6,
+    "track": 13,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_13",
+   "pads": [
+    "D38.1",
+    "D39.1",
+    "SW5.4"
+   ],
+   "kicad_nets": [
+    "Net-(D38-K)"
+   ],
+   "bbox_mm": [
+    300.2585,
+    177.634,
+    314.4427,
+    193.3936
+   ],
+   "items": {
+    "pad": 6,
+    "track": 24,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_14",
+   "pads": [
+    "D38.2",
+    "R181.2",
+    "SW5.1"
+   ],
+   "kicad_nets": [
+    "Net-(D38-A)"
+   ],
+   "bbox_mm": [
+    302.7261,
+    171.5795,
+    324.3993,
+    179.9896
+   ],
+   "items": {
+    "pad": 6,
+    "track": 35,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_15",
+   "pads": [
+    "D39.2",
+    "R182.1",
+    "SW5.2"
+   ],
+   "kicad_nets": [
+    "Net-(D39-A)"
+   ],
+   "bbox_mm": [
+    300.2585,
+    175.0,
+    324.4972,
+    188.7962
+   ],
+   "items": {
+    "pad": 8,
+    "track": 38,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_16",
+   "pads": [
+    "J1.1"
+   ],
+   "kicad_nets": [
+    "unconnected-(J1-Pin_1-Pad1)"
+   ],
+   "bbox_mm": [
+    83.75,
+    214.75,
+    85.45,
+    216.45
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_17",
+   "pads": [
+    "J1.2"
+   ],
+   "kicad_nets": [
+    "unconnected-(J1-Pin_2-Pad2)"
+   ],
+   "bbox_mm": [
+    86.29,
+    214.75,
+    87.99,
+    216.45
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_18",
+   "pads": [
+    "J1.3",
+    "R13.1",
+    "R14.1"
+   ],
+   "kicad_nets": [
+    "Net-(J1-Pin_3)"
+   ],
+   "bbox_mm": [
+    84.9616,
+    202.9641,
+    96.0956,
+    216.45
+   ],
+   "items": {
+    "pad": 6,
+    "track": 40,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_19",
+   "pads": [
+    "J1.4",
+    "R198.2"
+   ],
+   "kicad_nets": [
+    "Net-(J1-Pin_4)"
+   ],
+   "bbox_mm": [
+    87.08,
+    206.8991,
+    98.4453,
+    216.45
+   ],
+   "items": {
+    "pad": 4,
+    "track": 20,
+    "arc": 0,
+    "via": 6,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_20",
+   "pads": [
+    "J1.5"
+   ],
+   "kicad_nets": [
+    "unconnected-(J1-Pin_5-Pad5)"
+   ],
+   "bbox_mm": [
+    93.91,
+    214.75,
+    95.61,
+    216.45
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_21",
+   "pads": [
+    "J1.6"
+   ],
+   "kicad_nets": [
+    "unconnected-(J1-Pin_6-Pad6)"
+   ],
+   "bbox_mm": [
+    96.45,
+    214.75,
+    98.15,
+    216.45
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_22",
+   "pads": [
+    "J1.7",
+    "S7.6"
+   ],
+   "kicad_nets": [
+    "Net-(J1-Pin_7)"
+   ],
+   "bbox_mm": [
+    98.99,
+    177.3,
+    483.2705,
+    219.0073
+   ],
+   "items": {
+    "pad": 4,
+    "track": 359,
+    "arc": 0,
+    "via": 10,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_23",
+   "pads": [
+    "J1.8",
+    "RV10.2"
+   ],
+   "kicad_nets": [
+    "Net-(J1-Pin_8)"
+   ],
+   "bbox_mm": [
+    96.5913,
+    207.452,
+    103.23,
+    216.45
+   ],
+   "items": {
+    "pad": 4,
+    "track": 3,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_24",
+   "pads": [
+    "J1.10",
+    "R170.1",
+    "R176.2"
+   ],
+   "kicad_nets": [
+    "Net-(J1-Pin_10)"
+   ],
+   "bbox_mm": [
+    106.61,
+    152.8097,
+    219.3,
+    217.5005
+   ],
+   "items": {
+    "pad": 6,
+    "track": 125,
+    "arc": 0,
+    "via": 12,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_25",
+   "pads": [
+    "J1.11",
+    "S2.1",
+    "S2.8"
+   ],
+   "kicad_nets": [
+    "Net-(J1-Pin_11)"
+   ],
+   "bbox_mm": [
+    109.15,
+    182.011,
+    130.2534,
+    216.45
+   ],
+   "items": {
+    "pad": 6,
+    "track": 74,
+    "arc": 0,
+    "via": 6,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_26",
+   "pads": [
+    "J1.12",
+    "RV11.2"
+   ],
+   "kicad_nets": [
+    "Net-(J1-Pin_12)"
+   ],
+   "bbox_mm": [
+    111.69,
+    204.7258,
+    157.0412,
+    216.45
+   ],
+   "items": {
+    "pad": 4,
+    "track": 56,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_27",
+   "pads": [
+    "J2.1",
+    "R179.1",
+    "RV14.3"
+   ],
+   "kicad_nets": [
+    "Net-(J2-Pin_1)"
+   ],
+   "bbox_mm": [
+    244.9655,
+    163.952,
+    284.4872,
+    215.7958
+   ],
+   "items": {
+    "pad": 6,
+    "track": 99,
+    "arc": 0,
+    "via": 8,
+    "zone": 1
+   }
+  },
+  {
+   "island": "isl_28",
+   "pads": [
+    "J2.2",
+    "RV13.3"
+   ],
+   "kicad_nets": [
+    "Net-(J2-Pin_2)"
+   ],
+   "bbox_mm": [
+    247.0648,
+    162.9079,
+    287.0272,
+    216.3701
+   ],
+   "items": {
+    "pad": 4,
+    "track": 178,
+    "arc": 0,
+    "via": 18,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_29",
+   "pads": [
+    "J2.3",
+    "RV12.2"
+   ],
+   "kicad_nets": [
+    "Net-(J2-Pin_3)"
+   ],
+   "bbox_mm": [
+    209.7457,
+    204.2145,
+    289.5672,
+    216.4865
+   ],
+   "items": {
+    "pad": 4,
+    "track": 109,
+    "arc": 0,
+    "via": 6,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_30",
+   "pads": [
+    "J4.2",
+    "R185.1"
+   ],
+   "kicad_nets": [
+    "Net-(J4-Pin_2)"
+   ],
+   "bbox_mm": [
+    325.5872,
+    211.9474,
+    366.2012,
+    219.2231
+   ],
+   "items": {
+    "pad": 4,
+    "track": 49,
+    "arc": 0,
+    "via": 6,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_31",
+   "pads": [
+    "J4.3",
+    "R184.1"
+   ],
+   "kicad_nets": [
+    "Net-(J4-Pin_3)"
+   ],
+   "bbox_mm": [
+    328.1272,
+    211.58,
+    363.1357,
+    215.9898
+   ],
+   "items": {
+    "pad": 4,
+    "track": 27,
+    "arc": 0,
+    "via": 2,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_32",
+   "pads": [
+    "J4.4",
+    "RV15.2"
+   ],
+   "kicad_nets": [
+    "Net-(J4-Pin_4)"
+   ],
+   "bbox_mm": [
+    286.9941,
+    206.0228,
+    332.3672,
+    220.3085
+   ],
+   "items": {
+    "pad": 4,
+    "track": 55,
+    "arc": 0,
+    "via": 6,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_33",
+   "pads": [
+    "J4.5",
+    "RV14.2"
+   ],
+   "kicad_nets": [
+    "Net-(J4-Pin_5)"
+   ],
+   "bbox_mm": [
+    270.5143,
+    194.1377,
+    334.9072,
+    221.4133
+   ],
+   "items": {
+    "pad": 4,
+    "track": 112,
+    "arc": 0,
+    "via": 10,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_34",
+   "pads": [
+    "J4.6",
+    "RV13.2"
+   ],
+   "kicad_nets": [
+    "Net-(J4-Pin_6)"
+   ],
+   "bbox_mm": [
+    255.0539,
+    192.6241,
+    343.6369,
+    220.3351
+   ],
+   "items": {
+    "pad": 4,
+    "track": 151,
+    "arc": 0,
+    "via": 12,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_35",
+   "pads": [
+    "J4.7",
+    "RV16.2"
+   ],
+   "kicad_nets": [
+    "Net-(J4-Pin_7)"
+   ],
+   "bbox_mm": [
+    331.4236,
+    207.452,
+    339.9872,
+    215.9898
+   ],
+   "items": {
+    "pad": 4,
+    "track": 17,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_36",
+   "pads": [
+    "J5.1",
+    "R187.2",
+    "RV17.3"
+   ],
+   "kicad_nets": [
+    "+15V"
+   ],
+   "bbox_mm": [
+    353.3616,
+    163.952,
+    420.6222,
+    215.2998
+   ],
+   "items": {
+    "pad": 6,
+    "track": 107,
+    "arc": 0,
+    "via": 6,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_37",
+   "pads": [
+    "J5.2",
+    "RV18.3"
+   ],
+   "kicad_nets": [
+    "Net-(J5-Pin_2)"
+   ],
+   "bbox_mm": [
+    368.45,
+    163.952,
+    423.1622,
+    216.3573
+   ],
+   "items": {
+    "pad": 4,
+    "track": 87,
+    "arc": 0,
+    "via": 18,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_38",
+   "pads": [
+    "J5.3",
+    "RV18.2"
+   ],
+   "kicad_nets": [
+    "Net-(J5-Pin_3)"
+   ],
+   "bbox_mm": [
+    371.95,
+    205.2605,
+    425.7022,
+    218.523
+   ],
+   "items": {
+    "pad": 4,
+    "track": 55,
+    "arc": 0,
+    "via": 26,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_39",
+   "pads": [
+    "J5.5",
+    "R192.1",
+    "U18.7"
+   ],
+   "kicad_nets": [
+    "Net-(J5-Pin_5)"
+   ],
+   "bbox_mm": [
+    384.4222,
+    179.8666,
+    430.7822,
+    215.2998
+   ],
+   "items": {
+    "pad": 6,
+    "track": 84,
+    "arc": 0,
+    "via": 6,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_40",
+   "pads": [
+    "J5.6",
+    "RV21.3"
+   ],
+   "kicad_nets": [
+    "Net-(J5-Pin_6)"
+   ],
+   "bbox_mm": [
+    419.9429,
+    163.952,
+    437.2923,
+    215.2998
+   ],
+   "items": {
+    "pad": 4,
+    "track": 75,
+    "arc": 0,
+    "via": 2,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_41",
+   "pads": [
+    "J5.7",
+    "S6.2"
+   ],
+   "kicad_nets": [
+    "Net-(J5-Pin_7)"
+   ],
+   "bbox_mm": [
+    425.4289,
+    184.1453,
+    456.7452,
+    215.2998
+   ],
+   "items": {
+    "pad": 4,
+    "track": 81,
+    "arc": 0,
+    "via": 2,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_42",
+   "pads": [
+    "J5.9",
+    "S7.8"
+   ],
+   "kicad_nets": [
+    "Net-(J5-Pin_9)"
+   ],
+   "bbox_mm": [
+    430.603,
+    191.1208,
+    483.2705,
+    215.2998
+   ],
+   "items": {
+    "pad": 4,
+    "track": 92,
+    "arc": 0,
+    "via": 4,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_43",
+   "pads": [
+    "J6.1",
+    "S6.1"
+   ],
+   "kicad_nets": [
+    "Net-(J6-Pin_1)"
+   ],
+   "bbox_mm": [
+    449.5983,
+    188.3791,
+    506.1822,
+    216.6484
+   ],
+   "items": {
+    "pad": 4,
+    "track": 63,
+    "arc": 0,
+    "via": 2,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_44",
+   "pads": [
+    "J6.2",
+    "S7.7"
+   ],
+   "kicad_nets": [
+    "Net-(J6-Pin_2)"
+   ],
+   "bbox_mm": [
+    480.8705,
+    181.9261,
+    508.7222,
+    216.4928
+   ],
+   "items": {
+    "pad": 6,
+    "track": 53,
+    "arc": 0,
+    "via": 2,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_45",
+   "pads": [
+    "J6.3"
+   ],
+   "kicad_nets": [
+    "Net-(J6-Pin_3)"
+   ],
+   "bbox_mm": [
+    509.5622,
+    213.6998,
+    511.2622,
+    215.3998
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_46",
+   "pads": [
+    "J6.4",
+    "RV22.2",
+    "RV22.3"
+   ],
+   "kicad_nets": [
+    "Net-(J6-Pin_4)"
+   ],
+   "bbox_mm": [
+    492.3725,
+    165.702,
+    513.8022,
+    217.6088
+   ],
+   "items": {
+    "pad": 6,
+    "track": 69,
+    "arc": 0,
+    "via": 2,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_47",
+   "pads": [
+    "J6.5",
+    "RV25.1"
+   ],
+   "kicad_nets": [
+    "Net-(J6-Pin_5)"
+   ],
+   "bbox_mm": [
+    506.6491,
+    205.702,
+    541.9642,
+    217.602
+   ],
+   "items": {
+    "pad": 4,
+    "track": 27,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_48",
+   "pads": [
+    "J6.6",
+    "RV23.2",
+    "RV23.3",
+    "RV25.2",
+    "RV25.3"
+   ],
+   "kicad_nets": [
+    "Net-(J6-Pin_6)"
+   ],
+   "bbox_mm": [
+    497.6651,
+    165.702,
+    546.0801,
+    215.3998
+   ],
+   "items": {
+    "pad": 10,
+    "track": 31,
+    "arc": 0,
+    "via": 2,
+    "zone": 1
+   }
+  },
+  {
+   "island": "isl_49",
+   "pads": [
+    "J6.7",
+    "RV24.1"
+   ],
+   "kicad_nets": [
+    "Net-(J6-Pin_7)"
+   ],
+   "bbox_mm": [
+    507.8281,
+    203.6791,
+    528.9872,
+    215.3998
+   ],
+   "items": {
+    "pad": 4,
+    "track": 27,
+    "arc": 0,
+    "via": 6,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_50",
+   "pads": [
+    "J6.8",
+    "RV24.3"
+   ],
+   "kicad_nets": [
+    "Net-(J6-Pin_8)"
+   ],
+   "bbox_mm": [
+    516.7084,
+    163.952,
+    528.8849,
+    215.3998
+   ],
+   "items": {
+    "pad": 4,
+    "track": 66,
+    "arc": 0,
+    "via": 8,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_51",
+   "pads": [
+    "J6.9",
+    "RV24.2"
+   ],
+   "kicad_nets": [
+    "Net-(J6-Pin_9)"
+   ],
+   "bbox_mm": [
+    524.8022,
+    207.452,
+    530.0486,
+    215.3998
+   ],
+   "items": {
+    "pad": 4,
+    "track": 3,
+    "arc": 0,
+    "via": 2,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_52",
+   "pads": [
+    "J6.10",
+    "RV23.1"
+   ],
+   "kicad_nets": [
+    "Net-(J6-Pin_10)"
+   ],
+   "bbox_mm": [
+    509.9336,
+    193.6575,
+    533.8908,
+    215.3998
+   ],
+   "items": {
+    "pad": 4,
+    "track": 85,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_53",
+   "pads": [
+    "J11.1"
+   ],
+   "kicad_nets": [
+    "Net-(J11-Pin_1)"
+   ],
+   "bbox_mm": [
+    187.2414,
+    199.0339,
+    208.1745,
+    216.15
+   ],
+   "items": {
+    "pad": 2,
+    "track": 50,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_54",
+   "pads": [
+    "J11.2"
+   ],
+   "kicad_nets": [
+    "Net-(J11-Pin_2)"
+   ],
+   "bbox_mm": [
+    187.1257,
+    197.8113,
+    210.6071,
+    216.15
+   ],
+   "items": {
+    "pad": 2,
+    "track": 42,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_55",
+   "pads": [
+    "J11.3",
+    "S3.4",
+    "S3.5"
+   ],
+   "kicad_nets": [
+    "Net-(J11-Pin_3)"
+   ],
+   "bbox_mm": [
+    172.4732,
+    183.2998,
+    213.0564,
+    216.15
+   ],
+   "items": {
+    "pad": 6,
+    "track": 92,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_56",
+   "pads": [
+    "J11.4",
+    "S3.7",
+    "S3.9"
+   ],
+   "kicad_nets": [
+    "Net-(J11-Pin_4)"
+   ],
+   "bbox_mm": [
+    184.7925,
+    183.0647,
+    215.6219,
+    216.15
+   ],
+   "items": {
+    "pad": 6,
+    "track": 64,
+    "arc": 0,
+    "via": 4,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_57",
+   "pads": [
+    "J11.5",
+    "S7.3"
+   ],
+   "kicad_nets": [
+    "Net-(J11-Pin_5)"
+   ],
+   "bbox_mm": [
+    186.7446,
+    151.4004,
+    477.5555,
+    216.15
+   ],
+   "items": {
+    "pad": 6,
+    "track": 473,
+    "arc": 0,
+    "via": 8,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_58",
+   "pads": [
+    "J11.7",
+    "R175.1"
+   ],
+   "kicad_nets": [
+    "Net-(J11-Pin_7)"
+   ],
+   "bbox_mm": [
+    201.2871,
+    198.6546,
+    223.19,
+    216.15
+   ],
+   "items": {
+    "pad": 4,
+    "track": 30,
+    "arc": 0,
+    "via": 6,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_59",
+   "pads": [
+    "Q38.3",
+    "R198.1"
+   ],
+   "kicad_nets": [
+    "Net-(Q38-B)"
+   ],
+   "bbox_mm": [
+    76.7658,
+    204.1805,
+    78.8996,
+    208.5
+   ],
+   "items": {
+    "pad": 4,
+    "track": 6,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_60",
+   "pads": [
+    "Q39.1",
+    "R14.2"
+   ],
+   "kicad_nets": [
+    "Net-(Q39-E)"
+   ],
+   "bbox_mm": [
+    81.8226,
+    193.32,
+    90.382,
+    205.9782
+   ],
+   "items": {
+    "pad": 4,
+    "track": 18,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_61",
+   "pads": [
+    "Q39.3",
+    "R13.2",
+    "R167.1"
+   ],
+   "kicad_nets": [
+    "Net-(Q39-B)"
+   ],
+   "bbox_mm": [
+    81.4014,
+    193.0172,
+    88.2198,
+    200.71
+   ],
+   "items": {
+    "pad": 6,
+    "track": 16,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_62",
+   "pads": [
+    "Q40.3",
+    "R171.2"
+   ],
+   "kicad_nets": [
+    "Net-(Q40-B)"
+   ],
+   "bbox_mm": [
+    109.5485,
+    160.5623,
+    113.8554,
+    163.3001
+   ],
+   "items": {
+    "pad": 4,
+    "track": 9,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_63",
+   "pads": [
+    "Q41.2",
+    "R183.1",
+    "U17.11"
+   ],
+   "kicad_nets": [
+    "Net-(Q41-C)"
+   ],
+   "bbox_mm": [
+    307.5853,
+    193.5699,
+    325.6,
+    205.1107
+   ],
+   "items": {
+    "pad": 6,
+    "track": 28,
+    "arc": 0,
+    "via": 6,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_64",
+   "pads": [
+    "Q41.3",
+    "R179.2",
+    "R180.2"
+   ],
+   "kicad_nets": [
+    "Net-(Q41-B)"
+   ],
+   "bbox_mm": [
+    261.1261,
+    185.3638,
+    309.0853,
+    207.6507
+   ],
+   "items": {
+    "pad": 6,
+    "track": 97,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_65",
+   "pads": [
+    "Q42.1",
+    "R193.2",
+    "R195.1"
+   ],
+   "kicad_nets": [
+    "Net-(Q42-E)"
+   ],
+   "bbox_mm": [
+    414.172,
+    193.1507,
+    434.1628,
+    207.2073
+   ],
+   "items": {
+    "pad": 6,
+    "track": 17,
+    "arc": 0,
+    "via": 6,
+    "zone": 4
+   }
+  },
+  {
+   "island": "isl_66",
+   "pads": [
+    "Q42.3",
+    "RV21.2"
+   ],
+   "kicad_nets": [
+    "Net-(Q42-B)"
+   ],
+   "bbox_mm": [
+    423.4429,
+    203.5774,
+    430.8552,
+    209.452
+   ],
+   "items": {
+    "pad": 4,
+    "track": 6,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_67",
+   "pads": [
+    "R168.1",
+    "RV10.1"
+   ],
+   "kicad_nets": [
+    "Net-(R168-Pad1)"
+   ],
+   "bbox_mm": [
+    93.0913,
+    204.5446,
+    104.1305,
+    209.452
+   ],
+   "items": {
+    "pad": 4,
+    "track": 8,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_68",
+   "pads": [
+    "R169.2",
+    "S2.2",
+    "S2.3",
+    "S2.5"
+   ],
+   "kicad_nets": [
+    "Net-(S2-NC_1)"
+   ],
+   "bbox_mm": [
+    109.9386,
+    176.5557,
+    123.1839,
+    193.841
+   ],
+   "items": {
+    "pad": 8,
+    "track": 59,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_69",
+   "pads": [
+    "R170.2",
+    "S2.9"
+   ],
+   "kicad_nets": [
+    "Net-(S2-NO_6)"
+   ],
+   "bbox_mm": [
+    119.5612,
+    183.0483,
+    134.1456,
+    200.1
+   ],
+   "items": {
+    "pad": 4,
+    "track": 32,
+    "arc": 0,
+    "via": 2,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_70",
+   "pads": [
+    "R175.2"
+   ],
+   "kicad_nets": [
+    "Net-(S2-NO_4)"
+   ],
+   "bbox_mm": [
+    169.2293,
+    203.4682,
+    192.94,
+    206.5
+   ],
+   "items": {
+    "pad": 2,
+    "track": 31,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_71",
+   "pads": [
+    "R176.1",
+    "R177.2",
+    "SW4.1"
+   ],
+   "kicad_nets": [
+    "Net-(R176-Pad1)"
+   ],
+   "bbox_mm": [
+    217.5499,
+    167.0926,
+    238.02,
+    179.5042
+   ],
+   "items": {
+    "pad": 6,
+    "track": 40,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_72",
+   "pads": [
+    "R177.1",
+    "R178.1"
+   ],
+   "kicad_nets": [
+    "+14V"
+   ],
+   "bbox_mm": [
+    246.2128,
+    168.2311,
+    251.2444,
+    182.264
+   ],
+   "items": {
+    "pad": 4,
+    "track": 30,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_73",
+   "pads": [
+    "R178.2",
+    "SW4.2"
+   ],
+   "kicad_nets": [
+    "Net-(R178-Pad2)"
+   ],
+   "bbox_mm": [
+    224.686,
+    180.2,
+    238.12,
+    188.6989
+   ],
+   "items": {
+    "pad": 6,
+    "track": 23,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_74",
+   "pads": [
+    "R181.1",
+    "U17.3",
+    "U17.13"
+   ],
+   "kicad_nets": [
+    "Net-(U17A-C)"
+   ],
+   "bbox_mm": [
+    311.9869,
+    171.8,
+    328.5577,
+    192.7983
+   ],
+   "items": {
+    "pad": 6,
+    "track": 65,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_75",
+   "pads": [
+    "R182.2",
+    "U17.1"
+   ],
+   "kicad_nets": [
+    "Net-(U17A-Q)"
+   ],
+   "bbox_mm": [
+    311.7986,
+    174.8298,
+    325.9244,
+    187.66
+   ],
+   "items": {
+    "pad": 4,
+    "track": 37,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_76",
+   "pads": [
+    "R183.2",
+    "U17.14"
+   ],
+   "kicad_nets": [
+    "+14V"
+   ],
+   "bbox_mm": [
+    319.0378,
+    185.4678,
+    327.3182,
+    187.7083
+   ],
+   "items": {
+    "pad": 4,
+    "track": 11,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_77",
+   "pads": [
+    "R184.2",
+    "R185.2",
+    "R186.1",
+    "R187.1",
+    "R189.1",
+    "R191.1",
+    "R192.2",
+    "R193.1",
+    "U18.6"
+   ],
+   "kicad_nets": [
+    "Net-(U18B--)"
+   ],
+   "bbox_mm": [
+    360.99,
+    183.6593,
+    416.0785,
+    204.4725
+   ],
+   "items": {
+    "pad": 18,
+    "track": 91,
+    "arc": 0,
+    "via": 0,
+    "zone": 2
+   }
+  },
+  {
+   "island": "isl_78",
+   "pads": [
+    "R186.2",
+    "RV17.2"
+   ],
+   "kicad_nets": [
+    "Net-(R186-Pad2)"
+   ],
+   "bbox_mm": [
+    356.8616,
+    189.1,
+    363.19,
+    209.452
+   ],
+   "items": {
+    "pad": 4,
+    "track": 9,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_79",
+   "pads": [
+    "R188.1",
+    "U18.3"
+   ],
+   "kicad_nets": [
+    "Net-(S2-COMMON_2)"
+   ],
+   "bbox_mm": [
+    375.0375,
+    180.542,
+    381.1667,
+    193.7683
+   ],
+   "items": {
+    "pad": 4,
+    "track": 28,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_80",
+   "pads": [
+    "R189.2",
+    "RV19.2"
+   ],
+   "kicad_nets": [
+    "Net-(R189-Pad2)"
+   ],
+   "bbox_mm": [
+    382.6006,
+    201.8411,
+    395.389,
+    209.452
+   ],
+   "items": {
+    "pad": 4,
+    "track": 7,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_81",
+   "pads": [
+    "R190.1",
+    "R196.2",
+    "R197.1",
+    "RV19.3"
+   ],
+   "kicad_nets": [
+    "Net-(J6-Pin_3)"
+   ],
+   "bbox_mm": [
+    385.2083,
+    157.1426,
+    481.02,
+    206.3911
+   ],
+   "items": {
+    "pad": 8,
+    "track": 35,
+    "arc": 0,
+    "via": 14,
+    "zone": 3
+   }
+  },
+  {
+   "island": "isl_82",
+   "pads": [
+    "R190.2",
+    "SW4.4"
+   ],
+   "kicad_nets": [
+    "Net-(R190-Pad2)"
+   ],
+   "bbox_mm": [
+    224.686,
+    157.9904,
+    386.9,
+    194.3343
+   ],
+   "items": {
+    "pad": 4,
+    "track": 258,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_83",
+   "pads": [
+    "R191.2",
+    "RV20.2"
+   ],
+   "kicad_nets": [
+    "Net-(R191-Pad2)"
+   ],
+   "bbox_mm": [
+    399.3,
+    203.4023,
+    410.4405,
+    209.452
+   ],
+   "items": {
+    "pad": 4,
+    "track": 5,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_84",
+   "pads": [
+    "R197.2",
+    "S6.3"
+   ],
+   "kicad_nets": [
+    "Net-(R197-Pad2)"
+   ],
+   "bbox_mm": [
+    449.645,
+    166.1306,
+    492.3824,
+    206.0742
+   ],
+   "items": {
+    "pad": 4,
+    "track": 97,
+    "arc": 0,
+    "via": 2,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_85",
+   "pads": [
+    "RV9.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    63.515,
+    179.759,
+    66.615,
+    182.459
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_86",
+   "pads": [
+    "RV9.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    63.515,
+    188.559,
+    66.615,
+    191.259
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_87",
+   "pads": [
+    "RV10.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    98.9913,
+    203.202,
+    101.1913,
+    205.402
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_88",
+   "pads": [
+    "RV10.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    90.4913,
+    202.002,
+    92.6913,
+    204.202
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_89",
+   "pads": [
+    "RV10.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    90.4913,
+    169.202,
+    92.6913,
+    171.402
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_90",
+   "pads": [
+    "RV10.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    98.9913,
+    168.002,
+    101.1913,
+    170.202
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_91",
+   "pads": [
+    "RV11.3",
+    "RV20.3",
+    "U18.1",
+    "U18.2"
+   ],
+   "kicad_nets": [
+    "Net-(U18A--)"
+   ],
+   "bbox_mm": [
+    151.5412,
+    154.0203,
+    408.7983,
+    182.8563
+   ],
+   "items": {
+    "pad": 8,
+    "track": 354,
+    "arc": 0,
+    "via": 12,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_92",
+   "pads": [
+    "RV11.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    157.2912,
+    203.052,
+    159.7912,
+    205.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_93",
+   "pads": [
+    "RV11.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    148.7912,
+    201.852,
+    151.2912,
+    204.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_94",
+   "pads": [
+    "RV11.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    148.7912,
+    169.052,
+    151.2912,
+    171.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_95",
+   "pads": [
+    "RV11.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    157.2912,
+    167.852,
+    159.7912,
+    170.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_96",
+   "pads": [
+    "RV12.3",
+    "SW4.3"
+   ],
+   "kicad_nets": [
+    "Net-(RV12-Pad3)"
+   ],
+   "bbox_mm": [
+    207.037,
+    163.952,
+    232.801,
+    188.6989
+   ],
+   "items": {
+    "pad": 6,
+    "track": 39,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_97",
+   "pads": [
+    "RV12.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    212.787,
+    203.052,
+    215.287,
+    205.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_98",
+   "pads": [
+    "RV12.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    204.287,
+    201.852,
+    206.787,
+    204.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_99",
+   "pads": [
+    "RV12.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    204.287,
+    169.052,
+    206.787,
+    171.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_100",
+   "pads": [
+    "RV12.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    212.787,
+    167.852,
+    215.287,
+    170.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_101",
+   "pads": [
+    "RV13.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    259.179,
+    203.052,
+    261.679,
+    205.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_102",
+   "pads": [
+    "RV13.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    250.679,
+    201.852,
+    253.179,
+    204.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_103",
+   "pads": [
+    "RV13.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    250.679,
+    169.052,
+    253.179,
+    171.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_104",
+   "pads": [
+    "RV13.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    259.179,
+    167.852,
+    261.679,
+    170.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_105",
+   "pads": [
+    "RV14.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    274.2981,
+    203.052,
+    276.7981,
+    205.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_106",
+   "pads": [
+    "RV14.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    265.7981,
+    201.852,
+    268.2981,
+    204.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_107",
+   "pads": [
+    "RV14.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    265.7981,
+    169.052,
+    268.2981,
+    171.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_108",
+   "pads": [
+    "RV14.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    274.2981,
+    167.852,
+    276.7981,
+    170.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_109",
+   "pads": [
+    "RV15.3",
+    "SW5.3"
+   ],
+   "kicad_nets": [
+    "Net-(RV15-Pad3)"
+   ],
+   "bbox_mm": [
+    283.4941,
+    163.952,
+    308.3735,
+    188.7962
+   ],
+   "items": {
+    "pad": 6,
+    "track": 24,
+    "arc": 0,
+    "via": 2,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_110",
+   "pads": [
+    "RV15.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    289.2441,
+    203.052,
+    291.7441,
+    205.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_111",
+   "pads": [
+    "RV15.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    280.7441,
+    201.852,
+    283.2441,
+    204.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_112",
+   "pads": [
+    "RV15.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    280.7441,
+    169.052,
+    283.2441,
+    171.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_113",
+   "pads": [
+    "RV15.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    289.2441,
+    167.852,
+    291.7441,
+    170.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_114",
+   "pads": [
+    "RV16.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    333.6736,
+    203.052,
+    336.1736,
+    205.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_115",
+   "pads": [
+    "RV16.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    325.1736,
+    201.852,
+    327.6736,
+    204.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_116",
+   "pads": [
+    "RV16.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    325.1736,
+    169.052,
+    327.6736,
+    171.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_117",
+   "pads": [
+    "RV16.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    333.6736,
+    167.852,
+    336.1736,
+    170.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_118",
+   "pads": [
+    "RV17.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    359.1116,
+    203.052,
+    361.6116,
+    205.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_119",
+   "pads": [
+    "RV17.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    350.6116,
+    201.852,
+    353.1116,
+    204.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_120",
+   "pads": [
+    "RV17.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    350.6116,
+    169.052,
+    353.1116,
+    171.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_121",
+   "pads": [
+    "RV17.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    359.1116,
+    167.852,
+    361.6116,
+    170.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_122",
+   "pads": [
+    "RV18.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    374.35,
+    203.202,
+    376.55,
+    205.402
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_123",
+   "pads": [
+    "RV18.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    365.85,
+    202.002,
+    368.05,
+    204.202
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_124",
+   "pads": [
+    "RV18.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    365.85,
+    169.202,
+    368.05,
+    171.402
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_125",
+   "pads": [
+    "RV18.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    374.35,
+    168.002,
+    376.55,
+    170.202
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_126",
+   "pads": [
+    "RV19.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    395.639,
+    203.052,
+    398.139,
+    205.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_127",
+   "pads": [
+    "RV19.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    387.139,
+    201.852,
+    389.639,
+    204.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_128",
+   "pads": [
+    "RV19.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    387.139,
+    169.052,
+    389.639,
+    171.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_129",
+   "pads": [
+    "RV19.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    395.639,
+    167.852,
+    398.139,
+    170.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_130",
+   "pads": [
+    "RV20.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    410.6905,
+    203.052,
+    413.1905,
+    205.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_131",
+   "pads": [
+    "RV20.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    402.1905,
+    201.852,
+    404.6905,
+    204.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_132",
+   "pads": [
+    "RV20.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    402.1905,
+    169.052,
+    404.6905,
+    171.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_133",
+   "pads": [
+    "RV20.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    410.6905,
+    167.852,
+    413.1905,
+    170.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_134",
+   "pads": [
+    "RV21.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    425.6929,
+    203.052,
+    428.1929,
+    205.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_135",
+   "pads": [
+    "RV21.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    417.1929,
+    201.852,
+    419.6929,
+    204.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_136",
+   "pads": [
+    "RV21.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    417.1929,
+    169.052,
+    419.6929,
+    171.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_137",
+   "pads": [
+    "RV21.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    425.6929,
+    167.852,
+    428.1929,
+    170.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_138",
+   "pads": [
+    "RV22.1"
+   ],
+   "kicad_nets": [
+    "Net-(J6-Pin_6)"
+   ],
+   "bbox_mm": [
+    494.8725,
+    203.8459,
+    499.2871,
+    207.702
+   ],
+   "items": {
+    "pad": 2,
+    "track": 2,
+    "arc": 0,
+    "via": 0,
+    "zone": 1
+   }
+  },
+  {
+   "island": "isl_139",
+   "pads": [
+    "RV22.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    497.3725,
+    205.702,
+    499.3725,
+    207.702
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_140",
+   "pads": [
+    "RV22.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    499.8725,
+    205.702,
+    501.8725,
+    207.702
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_141",
+   "pads": [
+    "RV22.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    499.8725,
+    165.702,
+    501.8725,
+    167.702
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_142",
+   "pads": [
+    "RV23.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    512.4336,
+    205.702,
+    514.4336,
+    207.702
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_143",
+   "pads": [
+    "RV23.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    514.9336,
+    205.702,
+    516.9336,
+    207.702
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_144",
+   "pads": [
+    "RV23.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    514.9336,
+    165.702,
+    516.9336,
+    167.702
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_145",
+   "pads": [
+    "RV24.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    530.2986,
+    203.052,
+    532.7986,
+    205.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_146",
+   "pads": [
+    "RV24.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    521.7986,
+    201.852,
+    524.2986,
+    204.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_147",
+   "pads": [
+    "RV24.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    521.7986,
+    169.052,
+    524.2986,
+    171.552
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_148",
+   "pads": [
+    "RV24.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    530.2986,
+    167.852,
+    532.7986,
+    170.352
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_149",
+   "pads": [
+    "RV25.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    542.4642,
+    205.702,
+    544.4642,
+    207.702
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_150",
+   "pads": [
+    "RV25.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    544.9642,
+    205.702,
+    546.9642,
+    207.702
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_151",
+   "pads": [
+    "RV25.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    544.9642,
+    165.702,
+    546.9642,
+    167.702
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_152",
+   "pads": [
+    "S2.4"
+   ],
+   "kicad_nets": [
+    "unconnected-(S2-NO_2-Pad4)"
+   ],
+   "bbox_mm": [
+    118.3843,
+    183.2834,
+    119.9843,
+    184.8834
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_153",
+   "pads": [
+    "S2.7"
+   ],
+   "kicad_nets": [
+    "Net-(S2-NO_4)"
+   ],
+   "bbox_mm": [
+    126.2758,
+    187.5681,
+    127.8757,
+    189.1681
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_154",
+   "pads": [
+    "S2.10"
+   ],
+   "kicad_nets": [
+    "Net-(S2-COMMON_2)"
+   ],
+   "bbox_mm": [
+    124.1649,
+    186.4259,
+    125.7649,
+    188.0259
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_155",
+   "pads": [
+    "S2.MH1"
+   ],
+   "kicad_nets": [
+    "unconnected-(S2-PadMH1)"
+   ],
+   "bbox_mm": [
+    126.1037,
+    180.9969,
+    127.7037,
+    182.5969
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_156",
+   "pads": [
+    "S2.MH2"
+   ],
+   "kicad_nets": [
+    "unconnected-(S2-PadMH2)"
+   ],
+   "bbox_mm": [
+    119.7045,
+    187.7401,
+    121.3045,
+    189.3401
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_157",
+   "pads": [
+    "S3.1",
+    "S3.10"
+   ],
+   "kicad_nets": [
+    "Net-(J11-Pin_5)"
+   ],
+   "bbox_mm": [
+    179.86,
+    182.0274,
+    184.2817,
+    188.0423
+   ],
+   "items": {
+    "pad": 4,
+    "track": 1,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_158",
+   "pads": [
+    "S3.2"
+   ],
+   "kicad_nets": [
+    "unconnected-(S3-NC_1-Pad2)"
+   ],
+   "bbox_mm": [
+    180.1007,
+    179.9282,
+    181.7007,
+    181.5282
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_159",
+   "pads": [
+    "S3.3"
+   ],
+   "kicad_nets": [
+    "unconnected-(S3-NO_1-Pad3)"
+   ],
+   "bbox_mm": [
+    178.0492,
+    181.1853,
+    179.6492,
+    182.7853
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_160",
+   "pads": [
+    "S3.6"
+   ],
+   "kicad_nets": [
+    "unconnected-(S3-NC_2-Pad6)"
+   ],
+   "bbox_mm": [
+    182.7411,
+    188.8417,
+    184.341,
+    190.4417
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_161",
+   "pads": [
+    "S3.8"
+   ],
+   "kicad_nets": [
+    "unconnected-(S3-NO_5-Pad8)"
+   ],
+   "bbox_mm": [
+    185.9407,
+    185.47,
+    187.5407,
+    187.07
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_162",
+   "pads": [
+    "S3.MH1"
+   ],
+   "kicad_nets": [
+    "unconnected-(S3-PadMH1)"
+   ],
+   "bbox_mm": [
+    184.6205,
+    181.0133,
+    186.2205,
+    182.6133
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_163",
+   "pads": [
+    "S3.MH2"
+   ],
+   "kicad_nets": [
+    "unconnected-(S3-PadMH2)"
+   ],
+   "bbox_mm": [
+    178.2212,
+    187.7565,
+    179.8212,
+    189.3565
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_164",
+   "pads": [
+    "S7.2"
+   ],
+   "kicad_nets": [
+    "Net-(J11-Pin_1)"
+   ],
+   "bbox_mm": [
+    441.1501,
+    167.0054,
+    478.2037,
+    179.7286
+   ],
+   "items": {
+    "pad": 2,
+    "track": 58,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_165",
+   "pads": [
+    "S7.4"
+   ],
+   "kicad_nets": [
+    "Net-(J11-Pin_2)"
+   ],
+   "bbox_mm": [
+    472.668,
+    186.4216,
+    478.0263,
+    194.4694
+   ],
+   "items": {
+    "pad": 2,
+    "track": 12,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_166",
+   "pads": [
+    "SW4.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    224.686,
+    177.1042,
+    227.086,
+    179.5042
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_167",
+   "pads": [
+    "SW4.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    230.401,
+    190.8964,
+    232.801,
+    193.2963
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_168",
+   "pads": [
+    "SW5.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    300.2585,
+    177.2014,
+    302.6585,
+    179.6014
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_169",
+   "pads": [
+    "SW5.MP"
+   ],
+   "kicad_nets": [],
+   "bbox_mm": [
+    305.9735,
+    190.9936,
+    308.3735,
+    193.3936
+   ],
+   "items": {
+    "pad": 2,
+    "track": 0,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_170",
+   "pads": [
+    "U17.2",
+    "U17.5"
+   ],
+   "kicad_nets": [
+    "Net-(U17A-D)"
+   ],
+   "bbox_mm": [
+    310.3945,
+    188.6,
+    313.78,
+    197.82
+   ],
+   "items": {
+    "pad": 4,
+    "track": 13,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  },
+  {
+   "island": "isl_171",
+   "pads": [
+    "U17.9",
+    "U17.12"
+   ],
+   "kicad_nets": [
+    "Net-(U17B-D)"
+   ],
+   "bbox_mm": [
+    317.3976,
+    191.0656,
+    321.8251,
+    200.36
+   ],
+   "items": {
+    "pad": 4,
+    "track": 21,
+    "arc": 0,
+    "via": 0,
+    "zone": 0
+   }
+  }
+ ],
+ "shorts": [],
+ "opens": [
+  {
+   "kicad_net": "+14V",
+   "islands": [
+    {
+     "island": "isl_6",
+     "pads": [
+      "C64.1",
+      "J5.8",
+      "R195.2",
+      "R196.1",
+      "U18.8"
+     ],
+     "bbox_mm": [
+      384.5075,
+      174.7,
+      448.309,
+      215.2998
+     ]
+    },
+    {
+     "island": "isl_72",
+     "pads": [
+      "R177.1",
+      "R178.1"
+     ],
+     "bbox_mm": [
+      246.2128,
+      168.2311,
+      251.2444,
+      182.264
+     ]
+    },
+    {
+     "island": "isl_76",
+     "pads": [
+      "R183.2",
+      "U17.14"
+     ],
+     "bbox_mm": [
+      319.0378,
+      185.4678,
+      327.3182,
+      187.7083
+     ]
+    }
+   ]
+  },
+  {
+   "kicad_net": "Net-(J6-Pin_3)",
+   "islands": [
+    {
+     "island": "isl_45",
+     "pads": [
+      "J6.3"
+     ],
+     "bbox_mm": [
+      509.5622,
+      213.6998,
+      511.2622,
+      215.3998
+     ]
+    },
+    {
+     "island": "isl_81",
+     "pads": [
+      "R190.1",
+      "R196.2",
+      "R197.1",
+      "RV19.3"
+     ],
+     "bbox_mm": [
+      385.2083,
+      157.1426,
+      481.02,
+      206.3911
+     ]
+    }
+   ]
+  },
+  {
+   "kicad_net": "Net-(J6-Pin_6)",
+   "islands": [
+    {
+     "island": "isl_48",
+     "pads": [
+      "J6.6",
+      "RV23.2",
+      "RV23.3",
+      "RV25.2",
+      "RV25.3"
+     ],
+     "bbox_mm": [
+      497.6651,
+      165.702,
+      546.0801,
+      215.3998
+     ]
+    },
+    {
+     "island": "isl_138",
+     "pads": [
+      "RV22.1"
+     ],
+     "bbox_mm": [
+      494.8725,
+      203.8459,
+      499.2871,
+      207.702
+     ]
+    }
+   ]
+  },
+  {
+   "kicad_net": "Net-(J11-Pin_1)",
+   "islands": [
+    {
+     "island": "isl_53",
+     "pads": [
+      "J11.1"
+     ],
+     "bbox_mm": [
+      187.2414,
+      199.0339,
+      208.1745,
+      216.15
+     ]
+    },
+    {
+     "island": "isl_164",
+     "pads": [
+      "S7.2"
+     ],
+     "bbox_mm": [
+      441.1501,
+      167.0054,
+      478.2037,
+      179.7286
+     ]
+    }
+   ]
+  },
+  {
+   "kicad_net": "Net-(J11-Pin_2)",
+   "islands": [
+    {
+     "island": "isl_54",
+     "pads": [
+      "J11.2"
+     ],
+     "bbox_mm": [
+      187.1257,
+      197.8113,
+      210.6071,
+      216.15
+     ]
+    },
+    {
+     "island": "isl_165",
+     "pads": [
+      "S7.4"
+     ],
+     "bbox_mm": [
+      472.668,
+      186.4216,
+      478.0263,
+      194.4694
+     ]
+    }
+   ]
+  },
+  {
+   "kicad_net": "Net-(J11-Pin_5)",
+   "islands": [
+    {
+     "island": "isl_57",
+     "pads": [
+      "J11.5",
+      "S7.3"
+     ],
+     "bbox_mm": [
+      186.7446,
+      151.4004,
+      477.5555,
+      216.15
+     ]
+    },
+    {
+     "island": "isl_157",
+     "pads": [
+      "S3.1",
+      "S3.10"
+     ],
+     "bbox_mm": [
+      179.86,
+      182.0274,
+      184.2817,
+      188.0423
+     ]
+    }
+   ]
+  },
+  {
+   "kicad_net": "Net-(S2-COMMON_2)",
+   "islands": [
+    {
+     "island": "isl_79",
+     "pads": [
+      "R188.1",
+      "U18.3"
+     ],
+     "bbox_mm": [
+      375.0375,
+      180.542,
+      381.1667,
+      193.7683
+     ]
+    },
+    {
+     "island": "isl_154",
+     "pads": [
+      "S2.10"
+     ],
+     "bbox_mm": [
+      124.1649,
+      186.4259,
+      125.7649,
+      188.0259
+     ]
+    }
+   ]
+  },
+  {
+   "kicad_net": "Net-(S2-NO_4)",
+   "islands": [
+    {
+     "island": "isl_70",
+     "pads": [
+      "R175.2"
+     ],
+     "bbox_mm": [
+      169.2293,
+      203.4682,
+      192.94,
+      206.5
+     ]
+    },
+    {
+     "island": "isl_153",
+     "pads": [
+      "S2.7"
+     ],
+     "bbox_mm": [
+      126.2758,
+      187.5681,
+      127.8757,
+      189.1681
+     ]
+    }
+   ]
+  }
+ ],
+ "pin_island": {
+  "C60.1": "isl_1",
+  "C60.2": "isl_2",
+  "C61.1": "isl_3",
+  "C61.2": "isl_4",
+  "C63.1": "isl_5",
+  "C63.2": "isl_2",
+  "C64.1": "isl_6",
+  "C64.2": "isl_2",
+  "C162.1": "isl_7",
+  "C162.2": "isl_2",
+  "D35.1": "isl_8",
+  "D35.2": "isl_9",
+  "D36.1": "isl_10",
+  "D36.2": "isl_11",
+  "D37.1": "isl_11",
+  "D37.2": "isl_12",
+  "D38.1": "isl_13",
+  "D38.2": "isl_14",
+  "D39.1": "isl_13",
+  "D39.2": "isl_15",
+  "J1.1": "isl_16",
+  "J1.2": "isl_17",
+  "J1.3": "isl_18",
+  "J1.4": "isl_19",
+  "J1.5": "isl_20",
+  "J1.6": "isl_21",
+  "J1.7": "isl_22",
+  "J1.8": "isl_23",
+  "J1.9": "isl_9",
+  "J1.10": "isl_24",
+  "J1.11": "isl_25",
+  "J1.12": "isl_26",
+  "J2.1": "isl_27",
+  "J2.2": "isl_28",
+  "J2.3": "isl_29",
+  "J2.4": "isl_4",
+  "J2.5": "isl_5",
+  "J4.1": "isl_7",
+  "J4.2": "isl_30",
+  "J4.3": "isl_31",
+  "J4.4": "isl_32",
+  "J4.5": "isl_33",
+  "J4.6": "isl_34",
+  "J4.7": "isl_35",
+  "J4.8": "isl_2",
+  "J5.1": "isl_36",
+  "J5.2": "isl_37",
+  "J5.3": "isl_38",
+  "J5.4": "isl_5",
+  "J5.5": "isl_39",
+  "J5.6": "isl_40",
+  "J5.7": "isl_41",
+  "J5.8": "isl_6",
+  "J5.9": "isl_42",
+  "J6.1": "isl_43",
+  "J6.2": "isl_44",
+  "J6.3": "isl_45",
+  "J6.4": "isl_46",
+  "J6.5": "isl_47",
+  "J6.6": "isl_48",
+  "J6.7": "isl_49",
+  "J6.8": "isl_50",
+  "J6.9": "isl_51",
+  "J6.10": "isl_52",
+  "J11.1": "isl_53",
+  "J11.2": "isl_54",
+  "J11.3": "isl_55",
+  "J11.4": "isl_56",
+  "J11.5": "isl_57",
+  "J11.6": "isl_10",
+  "J11.7": "isl_58",
+  "Q38.1": "isl_11",
+  "Q38.2": "isl_12",
+  "Q38.3": "isl_59",
+  "Q39.1": "isl_60",
+  "Q39.2": "isl_12",
+  "Q39.3": "isl_61",
+  "Q40.1": "isl_10",
+  "Q40.2": "isl_11",
+  "Q40.3": "isl_62",
+  "Q41.1": "isl_2",
+  "Q41.2": "isl_63",
+  "Q41.3": "isl_64",
+  "Q42.1": "isl_65",
+  "Q42.2": "isl_2",
+  "Q42.3": "isl_66",
+  "R13.1": "isl_18",
+  "R13.2": "isl_61",
+  "R14.1": "isl_18",
+  "R14.2": "isl_60",
+  "R167.1": "isl_61",
+  "R167.2": "isl_2",
+  "R168.1": "isl_67",
+  "R168.2": "isl_5",
+  "R169.1": "isl_5",
+  "R169.2": "isl_68",
+  "R170.1": "isl_24",
+  "R170.2": "isl_69",
+  "R171.1": "isl_8",
+  "R171.2": "isl_62",
+  "R172.1": "isl_3",
+  "R172.2": "isl_1",
+  "R173.1": "isl_5",
+  "R173.2": "isl_3",
+  "R174.1": "isl_2",
+  "R174.2": "isl_3",
+  "R175.1": "isl_58",
+  "R175.2": "isl_70",
+  "R176.1": "isl_71",
+  "R176.2": "isl_24",
+  "R177.1": "isl_72",
+  "R177.2": "isl_71",
+  "R178.1": "isl_72",
+  "R178.2": "isl_73",
+  "R179.1": "isl_27",
+  "R179.2": "isl_64",
+  "R180.1": "isl_2",
+  "R180.2": "isl_64",
+  "R181.1": "isl_74",
+  "R181.2": "isl_14",
+  "R182.1": "isl_15",
+  "R182.2": "isl_75",
+  "R183.1": "isl_63",
+  "R183.2": "isl_76",
+  "R184.1": "isl_31",
+  "R184.2": "isl_77",
+  "R185.1": "isl_30",
+  "R185.2": "isl_77",
+  "R186.1": "isl_77",
+  "R186.2": "isl_78",
+  "R187.1": "isl_77",
+  "R187.2": "isl_36",
+  "R188.1": "isl_79",
+  "R188.2": "isl_5",
+  "R189.1": "isl_77",
+  "R189.2": "isl_80",
+  "R190.1": "isl_81",
+  "R190.2": "isl_82",
+  "R191.1": "isl_77",
+  "R191.2": "isl_83",
+  "R192.1": "isl_39",
+  "R192.2": "isl_77",
+  "R193.1": "isl_77",
+  "R193.2": "isl_65",
+  "R195.1": "isl_65",
+  "R195.2": "isl_6",
+  "R196.1": "isl_6",
+  "R196.2": "isl_81",
+  "R197.1": "isl_81",
+  "R197.2": "isl_84",
+  "R198.1": "isl_59",
+  "R198.2": "isl_19",
+  "RV9.1": "isl_5",
+  "RV9.2": "isl_7",
+  "RV9.3": "isl_2",
+  "RV9.MP": "isl_85",
+  "RV10.1": "isl_67",
+  "RV10.2": "isl_23",
+  "RV10.3": "isl_9",
+  "RV10.MP": "isl_87",
+  "RV11.1": "isl_5",
+  "RV11.2": "isl_26",
+  "RV11.3": "isl_91",
+  "RV11.MP": "isl_92",
+  "RV12.1": "isl_5",
+  "RV12.2": "isl_29",
+  "RV12.3": "isl_96",
+  "RV12.MP": "isl_97",
+  "RV13.1": "isl_5",
+  "RV13.2": "isl_34",
+  "RV13.3": "isl_28",
+  "RV13.MP": "isl_101",
+  "RV14.1": "isl_5",
+  "RV14.2": "isl_33",
+  "RV14.3": "isl_27",
+  "RV14.MP": "isl_105",
+  "RV15.1": "isl_5",
+  "RV15.2": "isl_32",
+  "RV15.3": "isl_109",
+  "RV15.MP": "isl_110",
+  "RV16.1": "isl_5",
+  "RV16.2": "isl_35",
+  "RV16.3": "isl_4",
+  "RV16.MP": "isl_114",
+  "RV17.1": "isl_2",
+  "RV17.2": "isl_78",
+  "RV17.3": "isl_36",
+  "RV17.MP": "isl_118",
+  "RV18.1": "isl_2",
+  "RV18.2": "isl_38",
+  "RV18.3": "isl_37",
+  "RV18.MP": "isl_122",
+  "RV19.1": "isl_5",
+  "RV19.2": "isl_80",
+  "RV19.3": "isl_81",
+  "RV19.MP": "isl_126",
+  "RV20.1": "isl_5",
+  "RV20.2": "isl_83",
+  "RV20.3": "isl_91",
+  "RV20.MP": "isl_130",
+  "RV21.1": "isl_2",
+  "RV21.2": "isl_66",
+  "RV21.3": "isl_40",
+  "RV21.MP": "isl_134",
+  "RV22.1": "isl_138",
+  "RV22.2": "isl_46",
+  "RV22.3": "isl_46",
+  "RV22.MP": "isl_139",
+  "RV23.1": "isl_52",
+  "RV23.2": "isl_48",
+  "RV23.3": "isl_48",
+  "RV23.MP": "isl_142",
+  "RV24.1": "isl_49",
+  "RV24.2": "isl_51",
+  "RV24.3": "isl_50",
+  "RV24.MP": "isl_145",
+  "RV25.1": "isl_47",
+  "RV25.2": "isl_48",
+  "RV25.3": "isl_48",
+  "RV25.MP": "isl_149",
+  "S2.1": "isl_25",
+  "S2.2": "isl_68",
+  "S2.3": "isl_68",
+  "S2.4": "isl_152",
+  "S2.5": "isl_68",
+  "S2.6": "isl_1",
+  "S2.7": "isl_153",
+  "S2.8": "isl_25",
+  "S2.9": "isl_69",
+  "S2.10": "isl_154",
+  "S2.MH1": "isl_155",
+  "S2.MH2": "isl_156",
+  "S3.1": "isl_157",
+  "S3.2": "isl_158",
+  "S3.3": "isl_159",
+  "S3.4": "isl_55",
+  "S3.5": "isl_55",
+  "S3.6": "isl_160",
+  "S3.7": "isl_56",
+  "S3.8": "isl_161",
+  "S3.9": "isl_56",
+  "S3.10": "isl_157",
+  "S3.MH1": "isl_162",
+  "S3.MH2": "isl_163",
+  "S6.1": "isl_43",
+  "S6.2": "isl_41",
+  "S6.3": "isl_84",
+  "S7.2": "isl_164",
+  "S7.3": "isl_57",
+  "S7.4": "isl_165",
+  "S7.6": "isl_22",
+  "S7.7": "isl_44",
+  "S7.8": "isl_42",
+  "SW4.1": "isl_71",
+  "SW4.2": "isl_73",
+  "SW4.3": "isl_96",
+  "SW4.4": "isl_82",
+  "SW4.MP": "isl_166",
+  "SW5.1": "isl_14",
+  "SW5.2": "isl_15",
+  "SW5.3": "isl_109",
+  "SW5.4": "isl_13",
+  "SW5.MP": "isl_168",
+  "U17.1": "isl_75",
+  "U17.2": "isl_170",
+  "U17.3": "isl_74",
+  "U17.4": "isl_2",
+  "U17.5": "isl_170",
+  "U17.6": "isl_2",
+  "U17.7": "isl_2",
+  "U17.8": "isl_2",
+  "U17.9": "isl_171",
+  "U17.10": "isl_2",
+  "U17.11": "isl_63",
+  "U17.12": "isl_171",
+  "U17.13": "isl_74",
+  "U17.14": "isl_76",
+  "U18.1": "isl_91",
+  "U18.2": "isl_91",
+  "U18.3": "isl_79",
+  "U18.4": "isl_2",
+  "U18.5": "isl_5",
+  "U18.6": "isl_77",
+  "U18.7": "isl_39",
+  "U18.8": "isl_6"
+ }
+}

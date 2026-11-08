@@ -14,7 +14,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SCAN = HERE.parent / "scan"
-ctl = json.load(open(HERE / "control.json"))
+NETLIST = HERE / "control.json"
+if "--netlist" in sys.argv:          # optional: compare against another netlist
+    i = sys.argv.index("--netlist")
+    if i + 1 >= len(sys.argv):
+        raise SystemExit("--netlist needs a path")
+    NETLIST = Path(sys.argv[i + 1])
+    del sys.argv[i:i + 2]
+ctl = json.load(open(NETLIST))
 K_PARTS, K_NETS = ctl["parts"], ctl["nets"]
 PIN2NET = {p: n for n, ps in K_NETS.items() for p in ps}
 
