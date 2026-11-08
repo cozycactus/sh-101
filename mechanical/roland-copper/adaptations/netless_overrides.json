@@ -45,6 +45,10 @@
   {"union": 35, "net": "Net-(S2-COMMON_2)", "window": "fix",
    "reason": "S2-COMMON_2: the same top-bus line on from union 18 across the 'SUB OSC' legend (4.2 mm, 79 % silk) to 385.6, 162.6 by R190. R68: the service-manual sheet carries S2 common C2 (LFO wave out) on the top bus to IC18.3 / R188. Crops: work/t12c/lanes/s2c2_c2hole.png, s2c2_jumper.png, s2c2_r190.png, s2c2_east.png"},
   {"union": 128, "net": "Net-(S2-COMMON_2)", "window": "fix",
-   "reason": "S2-COMMON_2: from R190's lower end down to 375.4, 178.4, 0.18 mm from S2-COMMON_2's lane at U18.3 / R188.1 (union 226). R68: the service-manual sheet carries S2 common C2 (LFO wave out) on the top bus to IC18.3 / R188. Crops: work/t12c/lanes/s2c2_c2hole.png, s2c2_jumper.png, s2c2_r190.png, s2c2_east.png"}
+   "reason": "S2-COMMON_2: from R190's lower end down to 375.4, 178.4, 0.18 mm from S2-COMMON_2's lane at U18.3 / R188.1 (union 226). R68: the service-manual sheet carries S2 common C2 (LFO wave out) on the top bus to IC18.3 / R188. Crops: work/t12c/lanes/s2c2_c2hole.png, s2c2_jumper.png, s2c2_r190.png, s2c2_east.png"},
+  {"union": 47, "net": "Net-(J4-Pin_1)", "window": "w2",
+   "reason": "J4-Pin_1: union 47 (35.3 mm) from the old TUNE pot's wiper land (77.2, 187.3) up to 96.3, 162.8; the 'LFO/CLK' legend splits it from union 48 (2.18 mm, 55 % silk). Fix round 1 (12c review I1): the sheet's 'VR9 wiper goes right ... up ... then right along the top bus'; RV9 is now a PTV09 about 19 mm from the old TUNE pot, so the chain rule never started here. Crops: work/t12c/lanes/j4p1_before.png, j4p1_after.png"},
+  {"union": 48, "net": "Net-(J4-Pin_1)", "window": "w2",
+   "reason": "J4-Pin_1: union 48 (14.1 mm) from 99.3, 163.2 to 110.9, 168.2; R171's silk splits it from union 41 (1.75 mm, 57 % silk), which carries J4-Pin_1 on to C162.1 / J4.1. Fix round 1 (12c review I1): the sheet's 'VR9 wiper goes right ... up ... then right along the top bus'; RV9 is now a PTV09 about 19 mm from the old TUNE pot, so the chain rule never started here. Crops: work/t12c/lanes/j4p1_before.png, j4p1_after.png"}
  ]
 }

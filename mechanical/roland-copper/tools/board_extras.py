@@ -38,8 +38,11 @@ MOVES = {"R184": ((362.6, 212.38), (-0.51, 0.0)), "R186": ((362.5, 200.06), (-0.
          "R13": ((87.2, 204.28), (-0.23, 0.0))}
 
 # R65 exclusions: (refs, body-to-body clearance mm after the moves, measured on the F.Fab bodies)
+# measured on the final board's F.Fab bodies (fix round 1): rectangles as drawn; the TO-92 bodies as their two F.Fab
+# arcs (2000 points each, through start / mid / end) closed by the flat side; placed by the footprint's (at x y rot),
+# shapely distance.  Q38 / Q39 0.1015 (the reviews read 0.103 and 0.136); RV17 / R184 0.228 (was written 0.24).
 R65_PAIRS = [(("R186", "R187"), 0.11), (("R184", "R185"), 0.11), (("RV16", "R183"), 0.124), (("RV18", "R187"), 0.45),
-             (("RV17", "R184"), 0.24), (("R13", "R14"), 0.112), (("Q38", "Q39"), 0.102)]
+             (("RV17", "R184"), 0.228), (("R13", "R14"), 0.112), (("Q38", "Q39"), 0.102)]
 
 
 def _r65_rule(a, b, clr):
