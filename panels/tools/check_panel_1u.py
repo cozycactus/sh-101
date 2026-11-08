@@ -127,7 +127,7 @@ def _check_openings(pnl, ol, tile_pcb, parts, msgs):
             msgs.append(f"{o.ref}: shares its opening with {owner[i]}")
         owner[i] = o.ref
         used.add(i)
-        d = c.poly.boundary.distance(exp)
+        d = c.poly.boundary.hausdorff_distance(exp.boundary)   # both outlines: overlap alone proves nothing
         if d > POS_TOL:
             msgs.append(f"{o.ref}: opening is {d:.3f} mm off the {o.length:g} x {o.width:g} window at "
                         f"({o.cx:.3f}, {o.cy:.3f}) (centre {c.poly.centroid.x - o.cx:+.3f}, "

@@ -174,6 +174,22 @@ def test_check_flags_shift(tmp_path, opens):
         assert msgs and any(ref in m for m in msgs), (ref, msgs)
 
 
+@pytest.mark.parametrize("ref, change", [
+    ("D46", {"dy": 0.05}),
+    ("SW14", {"dx": 0.09}),
+    ("D46", {"length": 5.5, "width": 2.5}),
+])
+def test_check_flags_small_window_error(tmp_path, opens, ref, change):
+    """A window a little off in place or size still holds its part, and must be reported all the same."""
+    fields = {k: v for k, v in change.items() if k in ("length", "width")}
+    wrong = [replace(o, cx=o.cx + change.get("dx", 0), cy=o.cy + change.get("dy", 0), **fields) if o.ref == ref else o
+             for o in opens.values()]
+    out = tmp_path / "panel-small-error.kicad_pcb"
+    make_panel_1u.write(out, openings=wrong)
+    msgs = check_panel_1u.run(TILE, out, GEOMETRY)
+    assert any(ref in m and "off the" in m for m in msgs), msgs
+
+
 def test_check_flags_lens_corner(tmp_path, opens):
     """A window whose r 0.8 corner arc cuts the sharp lens corner is reported (the old 5.3 x 2.3 window)."""
     o = opens["D46"]
