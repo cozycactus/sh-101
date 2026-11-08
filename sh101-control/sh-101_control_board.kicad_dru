@@ -5,3 +5,45 @@
 (rule "TO92 internal pad spacing Q38 Q40 Q41"
   (condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.memberOfFootprint('Q38') && B.memberOfFootprint('Q38')) || (A.memberOfFootprint('Q40') && B.memberOfFootprint('Q40')) || (A.memberOfFootprint('Q41') && B.memberOfFootprint('Q41')))")
   (constraint clearance (min 0.2mm)))
+
+# R65: Roland pitch, courtyards overlap, bodies (F.Fab) clear by 0.110 mm - excluded, see task-12c
+(rule "R65 courtyard R186 R187"
+  (condition "(A.Reference == 'R186' && B.Reference == 'R187') || (A.Reference == 'R187' && B.Reference == 'R186')")
+  (constraint courtyard_clearance (min 0mm))
+  (severity exclusion))
+
+# R65: Roland pitch, courtyards overlap, bodies (F.Fab) clear by 0.110 mm - excluded, see task-12c
+(rule "R65 courtyard R184 R185"
+  (condition "(A.Reference == 'R184' && B.Reference == 'R185') || (A.Reference == 'R185' && B.Reference == 'R184')")
+  (constraint courtyard_clearance (min 0mm))
+  (severity exclusion))
+
+# R65: Roland pitch, courtyards overlap, bodies (F.Fab) clear by 0.124 mm - excluded, see task-12c
+(rule "R65 courtyard RV16 R183"
+  (condition "(A.Reference == 'RV16' && B.Reference == 'R183') || (A.Reference == 'R183' && B.Reference == 'RV16')")
+  (constraint courtyard_clearance (min 0mm))
+  (severity exclusion))
+
+# R65: Roland pitch, courtyards overlap, bodies (F.Fab) clear by 0.450 mm - excluded, see task-12c
+(rule "R65 courtyard RV18 R187"
+  (condition "(A.Reference == 'RV18' && B.Reference == 'R187') || (A.Reference == 'R187' && B.Reference == 'RV18')")
+  (constraint courtyard_clearance (min 0mm))
+  (severity exclusion))
+
+# R65: Roland pitch, courtyards overlap, bodies (F.Fab) clear by 0.228 mm - excluded, see task-12c
+(rule "R65 courtyard RV17 R184"
+  (condition "(A.Reference == 'RV17' && B.Reference == 'R184') || (A.Reference == 'R184' && B.Reference == 'RV17')")
+  (constraint courtyard_clearance (min 0mm))
+  (severity exclusion))
+
+# R65: Roland pitch, courtyards overlap, bodies (F.Fab) clear by 0.112 mm - excluded, see task-12c
+(rule "R65 courtyard R13 R14"
+  (condition "(A.Reference == 'R13' && B.Reference == 'R14') || (A.Reference == 'R14' && B.Reference == 'R13')")
+  (constraint courtyard_clearance (min 0mm))
+  (severity exclusion))
+
+# R65: Roland pitch, courtyards overlap, bodies (F.Fab) clear by 0.102 mm - excluded, see task-12c
+(rule "R65 courtyard Q38 Q39"
+  (condition "(A.Reference == 'Q38' && B.Reference == 'Q39') || (A.Reference == 'Q39' && B.Reference == 'Q38')")
+  (constraint courtyard_clearance (min 0mm))
+  (severity exclusion))
