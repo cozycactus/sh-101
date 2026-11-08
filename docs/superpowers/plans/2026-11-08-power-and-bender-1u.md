@@ -15,7 +15,7 @@
 - Файлы synth Rev-A и `sh101-control/*` не меняются; `tools/check_fit.py` и `verify.sh sh101-control final` проходят.
 - Файлы сессии case-4u (`mechanical/case/*`, `add_case.py`) меняет только эта сессия, по задаче 9.
 - Детали только Mouser, DigiKey, LCSC, наличие со страницы товара. Шнур 230 В — только по решению пользователя (задача 1).
-- Шины: сырая + 17,5 В (LM317, 240 Ом, 3,01 кОм + подстроечный 200 Ом), сырая − −10 В (TPS7A3001, запасной LM337 −9,5 В при подтверждённом запасе), +9 В (LM317 от сырой +, 240 Ом и 1,5 кОм). TL074 питается +15 В от местного 78L15 и −10 В. Рабочий вход 11,4–12,6 В.
+- Шины: сырая + 17,5 В (LM317, 240 Ом, 3,01 кОм + подстроечный 200 Ом), сырая − −10 В (TPS7A3001, запасной LM337 −9,5 В при подтверждённом запасе), +9 В (LM317 от сырой +, 120 Ом и 750 Ом). TL074 питается +15 В от местного 78L15 и −10 В. Рабочий вход 11,4–12,6 В.
 - Плата питания 120 × 80 мм, отверстия M3 (6; 6), (114; 6), (6; 74), (114; 74) от угла платы (шаг 108 × 68 из `geometry.json`).
 - Панель 279,06 × 39,65 мм, 1,6 мм, отверстия x = 10,06; 139,53; 269,00, y = 3,0 и 36,65, нормы `panels/fab.md`. Ось ряда y = 18,85 от верха панели; окно между шинами y = 7,6…30,05.
 - Значения деталей — единый файл `mechanical/power/values.json`: его читают и `.cir`, и тест схем KiCad.
@@ -70,9 +70,10 @@ def test_no_damage_out_of_range(vin):
     r = sim.run("psu", dict(vin=vin, ip=0, im=0))
     assert 0 < r["vp_max"] < 25.0 and -16.0 < r["vm_min"] < 0
 
+@pytest.mark.parametrize("vin", [12.6, 13.0])
 @pytest.mark.parametrize("short", ["u_pos", "u_neg", "u_9"])
-def test_regulator_short_with_ptc_and_tvs(short):
-    r = sim.run("psu", dict(vin=12.6, short=short, ptc=True, tvs=True))
+def test_regulator_short_with_ptc_and_tvs(short, vin):
+    r = sim.run("psu", dict(vin=vin, short=short, ptc=True, tvs=True))
     assert r["vp_max"] < 25.0 and -16.0 < r["vm_min"]
 
 def test_vco_mod():
@@ -81,8 +82,9 @@ def test_vco_mod():
 
 def test_portamento_modes():
     v = values()                                    # values.json: VR2 and C10
-    assert sim.run("portamento", dict(mode="off"))["tau_ms"] < 5
-    assert sim.run("portamento", dict(mode="on"))["tau_ms"] == approx(v["VR2"] * v["C10"] * 1e3, rel=0.2)
+    for cv in (0.4, 2.5, 7.0):                      # JFET must stop conducting across the CV range
+        assert sim.run("portamento", dict(mode="off", cv=cv))["tau_ms"] < 5
+    assert sim.run("portamento", dict(mode="on", cv=0.4))["tau_ms"] == approx(v["VR2"] * v["C10"] * 1e3, rel=0.2)
     auto = sim.run("portamento", dict(mode="auto", gate=[(0, 0), (1, 5)], porta_off=0))
     assert auto["glide_on_gate_edge"] is True
     assert sim.run("portamento", dict(mode="auto", porta_off=1))["tau_ms"] < 5
@@ -120,6 +122,10 @@ def test_module_stack(power):
 def test_power_switch_breaks_12v(power):
     assert power["J_12V", "1"] != "+12S" and power["J_POWER", "1"] != power["J_POWER", "2"]
 
+def test_schottky_polarity(power):
+    assert power["D_SP", "A"] == "GND" and power["D_SP", "K"] == "RAW+"
+    assert power["D_SM", "K"] == "GND" and power["D_SM", "A"] == "RAW-"
+
 def test_tvs_polarity(power):
     assert power["D_TVSP", "K"] == "RAW+" and power["D_TVSP", "A"] == "GND"
     assert power["D_TVSM", "K"] == "GND" and power["D_TVSM", "A"] == "RAW-"
@@ -128,9 +134,16 @@ def test_oct_links_and_not_ground(io):
     n = io["J_J10", "2"]
     assert n == io["J_J10", "3"] == io["J_J10", "5"] and n.startswith("/") and n != "GND"
 
-def test_cv_in_jack_normal(io):
-    assert io["J_CVIN", "T"] == io["J_J13", "7"] and io["J_CVIN", "TN"] == io["J_J13", "9"]
-    assert io["J_CVIN", "T"] != io["J_CVIN", "TN"]
+@pytest.mark.parametrize("jack,tip,normal", [("J_CVIN", "7", "9"), ("J_GATEIN", "8", "6"), ("J_CLKIN", "4", "5")])
+def test_jack_normals(io, jack, tip, normal):
+    assert io[jack, "T"] == io["J_J13", tip] and io[jack, "TN"] == io["J_J13", normal]
+    assert io[jack, "T"] != io[jack, "TN"]
+
+def test_hold_normal_to_ground(io):
+    assert io["J_HOLD", "T"] == io["J_J13", "3"] and io["J_HOLD", "TN"] == "GND"
+
+def test_spare_opamp_section_at_5v(io):
+    assert io["U1", "12"] == io["J_J14", "4"]         # section 4 input + (TL074 pin 12)
 
 def test_unused_inputs_at_5v(io):
     assert io["J_J4", "1"] == io["J_J4", "2"] == io["J_J14", "4"]
