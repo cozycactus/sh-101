@@ -191,6 +191,7 @@ def fix_pass(cx):
         pilot12b.REUSE_MAX_D = keep
     import time
     print("fix: far pass done", round(time.time() - T0, 1), "s", flush=True)
+    r66_rv22(cx)
     pairs = json.loads(UNCONNECTED.read_text()) if UNCONNECTED.exists() else []
     widths = [0.6, 0.5, 0.4, 0.3]
     for pr in pairs:
@@ -308,3 +309,23 @@ def ripup_pair(cx, net, ia, ib, pa, pb, margin=3.0):
     if not ok:
         return False
     return bool(_ripup_steps(cx, net, ia, ib, pa, pb, victims, vnets))
+
+
+R66_P85_BOX = (497.0, 208.5, 499.6, 214.2)
+
+
+def r66_rv22(cx):
+    """Ruling R66 (J6-Pin_6 at RV22.1): the old P85 contact land of union 82 (net-less since its dead end was taken
+    back; R38 cuts it from R197.2 anyway, and J6 sits 12 mm east of P85) lies under RV22's pin row, where
+    J6-Pin_4 must pass so that RV22.1 can reach its zone.  Its pieces in R66_P85_BOX are removed; the KiCad pair
+    J6-Pin_6 is then joined by the trial rip-up (J6-Pin_4 routed again, now under the pin row)."""
+    from shapely.geometry import box as _box
+    ed = cx.ed
+    bb = _box(*R66_P85_BOX)
+    gone = [u for u, it in ed.items.items() if it.kind == "segment" and not it.net and _union_of(cx, u) == 82
+            and bb.contains(it.shape())]
+    if gone:
+        with ed.op("R66-RV22-P85-land", "pinout", (498.3, 211.0)):
+            for u in sorted(gone):
+                ed.remove(u)
+    cx.log["r66"].append({"p85_land_removed": len(gone)})
