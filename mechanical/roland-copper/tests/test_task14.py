@@ -1,14 +1,17 @@
 """Task 14: the Intellijel 1U tile (sh101-sw-1u) with two 1x8 cables to synth Rev-A J7 / J8."""
 import json
+import math
+import os
 import pathlib
 import subprocess
 import sys
 
 import pytest
+from pytest import approx
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[1]
-TILE = REPO / "sh101-sw-1u"
+TILE = pathlib.Path(os.environ.get("SW1U", REPO / "sh101-sw-1u"))     # SW1U=<dir>: test a candidate copy
 sys.path.insert(0, str(ROOT / "tools"))
 KICAD_CLI = pathlib.Path("/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
 KPY = pathlib.Path("/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3")
@@ -19,11 +22,16 @@ import json, sys, pcbnew
 b = pcbnew.LoadBoard(sys.argv[1])
 out = {}
 for f in b.GetFootprints():
-    out[f.GetReference()] = {"layer": f.GetLayerName(),
+    out[f.GetReference()] = {"layer": f.GetLayerName(), "fp": str(f.GetFPID().GetLibItemName()),
+        "fields": {x.GetName(): x.GetText() for x in f.GetFields()},
         "pads": [[p.GetNumber(), pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y), p.GetNetname()]
                  for p in f.Pads()]}
-e = b.GetBoardEdgesBoundingBox()
-out["_edge"] = [pcbnew.ToMM(e.GetLeft()), pcbnew.ToMM(e.GetTop()), pcbnew.ToMM(e.GetRight()), pcbnew.ToMM(e.GetBottom())]
+pts = [v for d in b.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts for v in (d.GetStart(), d.GetEnd())]
+out["_edge"] = [pcbnew.ToMM(min(v.x for v in pts)), pcbnew.ToMM(min(v.y for v in pts)),
+                pcbnew.ToMM(max(v.x for v in pts)), pcbnew.ToMM(max(v.y for v in pts))]
+out["_tracks"] = [[t.GetClass(), t.GetLayerName(), pcbnew.ToMM(t.GetWidth()),
+                   pcbnew.ToMM(t.GetStart().x), pcbnew.ToMM(t.GetStart().y),
+                   pcbnew.ToMM(t.GetEnd().x), pcbnew.ToMM(t.GetEnd().y)] for t in b.GetTracks()]
 print("JSON" + json.dumps(out))
 """
 
@@ -42,7 +50,43 @@ def nets(tmp_path_factory):
     subprocess.run([str(KICAD_CLI), "sch", "export", "netlist", "--format", "kicadxml", "-o", str(d / "n.xml"),
                     str(TILE / "sh101-sw-1u.kicad_sch")], check=True, capture_output=True)
     netlist(d / "n.xml", d / "n.json")
-    return json.loads((d / "n.json").read_text())
+    data = json.loads((d / "n.json").read_text())
+    for name, pins in data["nets"].items():          # also keyed by (ref, pin)
+        for p in pins:
+            ref, pin = p.split(".", 1)
+            data[ref, pin] = name
+    return data
+
+
+def pads_xy(pcb, ref):
+    return {n: (x, y) for n, x, y, _ in pcb[ref]["pads"]}
+
+
+def layer_of(pcb, ref):
+    return pcb[ref]["layer"]
+
+
+def edges(pcb):
+    return tuple(pcb["_edge"])
+
+
+def hole_centres(pcb):
+    return sorted((p[1], p[2]) for r in ("H1", "H2", "H3", "H4") for p in pcb[r]["pads"])
+
+
+def fp_name(pcb, ref):
+    return pcb[ref]["fp"]
+
+
+def field(pcb, ref, name):
+    return pcb[ref]["fields"][name]
+
+
+def dist_seg(px, py, ax, ay, bx, by):
+    vx, vy = bx - ax, by - ay
+    L2 = vx * vx + vy * vy
+    u = max(0.0, min(1.0, ((px - ax) * vx + (py - ay) * vy) / L2)) if L2 else 0.0
+    return math.hypot(px - (ax + u * vx), py - (ay + u * vy))
 
 
 @needs_kicad
@@ -51,20 +95,22 @@ def test_cable_pins_carry_the_synth_contacts(nets):
     for k in range(1, 9):
         assert pin[f"J1.{k}"] == f"/SWB_J7_{48 + k}"
         assert pin[f"J2.{k}"] == f"/SWB_J8_{k}"
-    assert "J20" not in nets["parts"] and nets["parts"]["J2"]["fp"].endswith("PinHeader_1x08_P2.54mm_Horizontal_Mirror")
+    assert "J20" not in nets["parts"] and nets["parts"]["J2"]["fp"].endswith("PinHeader_1x08_P2.54mm_Vertical")
 
 
 @needs_kicad
-def test_headers_on_the_back_pin1_left_and_parallel_to_synth(pcb):
-    x1 = {}
-    for ref in ("J1", "J2"):
-        f = pcb[ref]
-        assert f["layer"] == "B.Cu"
-        p = {n: (x, y) for n, x, y, _ in f["pads"]}
-        assert all(abs(p[str(k)][1] - p["1"][1]) < 1e-6 for k in range(1, 9))
-        assert all(p[str(k + 1)][0] - p[str(k)][0] == pytest.approx(2.54) for k in range(1, 8))   # pin 1 left
-        x1[ref] = p["1"][0]
-    assert x1["J1"] - x1["J2"] == pytest.approx(61.5)          # synth J7.49 - J8.1 in the front view
+def test_headers_straight_on_back_pin1_left(pcb):
+    for ref, x1, x8 in [("J2", 132.47, 150.25), ("J1", 193.97, 211.75)]:
+        p = pads_xy(pcb, ref)                      # dict: pad -> (x, y)
+        assert layer_of(pcb, ref) == "B.Cu"
+        assert p["1"] == approx((x1, 103.9), abs=0.01)
+        assert p["8"] == approx((x8, 103.9), abs=0.01)
+
+
+@needs_kicad
+def test_j2_goes_to_j8_left_of_j1(nets):
+    assert all(nets["J2", str(k)] == f"/SWB_J8_{k}" for k in range(1, 9))
+    assert all(nets["J1", str(k)] == f"/SWB_J7_{48 + k}" for k in range(1, 9))
 
 
 @needs_kicad
@@ -80,9 +126,48 @@ def test_buttons_in_panel_order_with_their_leds(pcb):
 
 
 @needs_kicad
-def test_board_fits_the_intellijel_1u_rails(pcb):
-    x0, y0, x1, y1 = pcb["_edge"]
-    assert y1 - y0 <= 22.5 and x1 - x0 <= 141.9
+def test_board_between_the_case_bars(pcb):
+    x0, y0, x1, y1 = edges(pcb)
+    assert (x0, y0, x1, y1) == approx((100.0, 100.0, 240.0, 121.6), abs=0.01)
+    assert 134.025 - y1 - 12.0 >= 0.4 and 34.45 - (134.025 - y0) >= 0.4
+
+
+@needs_kicad
+def test_four_standoff_holes(pcb):
+    want = sorted([(104.5, 111), (161.11, 103), (178.89, 103), (235.5, 111)])
+    assert [c for h in hole_centres(pcb) for c in h] == approx([c for h in want for c in h], abs=0.01)
+
+
+@needs_kicad
+def test_buttons_are_black_b3f_4050(pcb):
+    assert all(fp_name(pcb, sw).endswith("black_cap") and field(pcb, sw, "MPN") == "B3F-4050"
+               for sw in ("SW8", "SW9", "SW10", "SW11", "SW12", "SW13", "SW14"))
+
+
+@needs_kicad
+def test_inner_standoffs_clear_of_copper_and_parts(pcb):
+    """H3 / H4: hex standoff 6.35 across corners on the F side, M3 head dia 5.6 on the B side."""
+    keep = {"F.Cu": 6.35 / 2, "B.Cu": 5.6 / 2}
+    for cx, cy in [(161.11, 103.0), (178.89, 103.0)]:
+        for cls, layer, w, ax, ay, bx, by in pcb["_tracks"]:
+            for lay, r in keep.items():
+                if cls == "PCB_VIA" or layer == lay:
+                    assert dist_seg(cx, cy, ax, ay, bx, by) - w / 2 >= r, (cx, cy, layer, ax, ay)
+        # pads: LED (dia 1.8) and header (dia 1.7) copper, on both layers
+        for ref, f in pcb.items():
+            if ref.startswith("_") or ref.startswith("H"):
+                continue
+            for n, x, y, _ in f["pads"]:
+                if n:
+                    assert math.hypot(x - cx, y - cy) - 1.45 >= 6.35 / 2, (ref, n)
+
+
+@needs_kicad
+def test_copper_half_a_mm_from_the_edges(pcb):
+    x0, y0, x1, y1 = edges(pcb)
+    for cls, _, w, ax, ay, bx, by in pcb["_tracks"]:
+        for x, y in ((ax, ay), (bx, by)):
+            assert min(x - x0, x1 - x, y - y0, y1 - y) - w / 2 >= 0.5, (x, y)
 
 
 def test_union_renames_both_cable_ends():

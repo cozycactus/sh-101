@@ -1,28 +1,34 @@
-"""Task 14: build the Intellijel 1U tile PCB (sh101-sw-1u.kicad_pcb) from the tile schematic's netlist.
+"""Task 14 / 1U panel plan Task 2: build the Intellijel 1U tile PCB (sh101-sw-1u.kicad_pcb) from the tile netlist.
 
     <KiCad python> tools/task14_pcb.py <tile_dir> <netlist.xml>
 
-A NEW board (the never-Board.Save() rule is for the control board): placed, pre-routed and maze-routed here, saved
-with pcbnew.  Geometry (KiCad mm, front view = F side = panel side; y down):
+A NEW board (the never-Board.Save() rule is for the control board): placed and routed here (hand-planned lanes, not
+a maze router), saved with pcbnew.  Geometry (KiCad mm, front view = F side = panel side; y down):
   - panel 28HP (Doepfer width table: 141.90 mm) x 39.65 mm (Intellijel 1U), drawn on Dwgs.User with its four
     rail holes (dia 3.2, 7.5 mm from the left edge, 3.0 mm from the top / bottom edge, right column 25 HP further);
-  - PCB 140.0 x 22.0 mm, centred on the panel (Intellijel: 22.5 mm PCB space between the 1U rails);
+  - PCB 140.0 x 21.6 mm between the case bars, its centre 1.0 mm above the panel centre (spec "Положение в корпусе");
   - SW14 ... SW8 left to right (LOAD, PLAY, DOWN, U&D, UP, HOLD, KEY TRANSP., as on the Roland SW board), pitch
     17.78 mm (3.5 HP), LED D(n+32) 8.8 mm above SW n;
-  - J2 (synth J8 cable) and J1 (synth J7 cable): Wurth 61300811021 right-angle 1x8 headers on B.Cu at the top edge,
-    pins pointing up (towards the 3U row), pin 1 on the left seen from the front; J1 pin 1 is 61.5 mm right of
-    J2 pin 1, the same spacing as synth J8.1 -> J7.49, so both cables hang straight and parallel;
-  - two M3 holes (H1, H2, board only) for standoffs to the panel.
-Rules: 2 layers, clearance 0.4 mm, tracks 0.3 mm (bus 0.5 mm), vias 0.6 / 0.3 mm.
+  - J2 (synth J8 cable) and J1 (synth J7 cable): Wurth 61300811121 straight 1x8 headers on B.Cu, pads at x = 132.47
+    ... 150.25 and 193.97 ... 211.75, y = 103.9, pin 1 on the left seen from the front;
+  - four M3 standoff holes (H1..H4, board only).  H3 / H4 at y = 103: hex standoff (6.35 across corners) on the F
+    side, M3 screw head (dia 5.6) on the B side, no copper within 3.5 mm of those two centres.
+
+Routing (2 layers, clearance 0.4, tracks 0.3, bus 0.5, vias 0.6 / 0.3).  The header pins are in full reverse order
+against their LEDs and buttons (pin 1 left, its LED / button on the right), so the lanes are stacked so that no two
+nets cross on a layer:
+  - F.Cu: LED chain links (except the two that pass under H3 / H4), J1.1-J1.3 at the top right, J2.1-J2.3 along the
+    top edge and down the corridor left of H3 into three lanes above the buttons, button pin-1 pad pairs;
+  - B.Cu: J1.4-J1.8 straight down and into five lanes running left, J2.5 / 7 / 8 along the top edge to the left end,
+    J2.6 straight down, button pin-2 bus along y = 117.5, the LED links under H3 / H4 (dipped away from the holes);
+  - two vias only: J2.4 and J2.5 change layer once.
 """
-import heapq
 import math
 import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-import numpy as np
 import pcbnew
 
 HERE = Path(__file__).resolve().parent
@@ -31,21 +37,21 @@ KICAD_FP = Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints
 LIBS = {"sh-101": REPO / "lib" / "footprints" / "sh-101.pretty"}
 
 # ---------------------------------------------------------------- geometry
-X0, Y0, W, H = 100.0, 100.0, 140.0, 22.0                     # PCB
+X0, Y0, W, H = 100.0, 100.0, 140.0, 21.6                     # PCB
 HP = 5.08
 PANEL_HP, PANEL_W, PANEL_H = 28, 141.90, 39.65
-PX0, PY0 = X0 + (W - PANEL_W) / 2, Y0 + (H - PANEL_H) / 2      # panel top-left
+PX0, PY0 = X0 + (W - PANEL_W) / 2, Y0 + (H - PANEL_H) / 2 + 1.0  # panel top-left (PCB centre 1.0 mm above panel centre)
 RAIL_HOLES = [(PX0 + 7.5 + dx, PY0 + dy) for dx in (0.0, (PANEL_HP - 3) * HP) for dy in (3.0, PANEL_H - 3.0)]
 PITCH = 3.5 * HP                                               # 17.78
 ORDER = ["SW14", "SW13", "SW12", "SW11", "SW10", "SW9", "SW8"]  # left to right, front view
 CX = [X0 + W / 2 + (k - 3) * PITCH for k in range(7)]
 CY = Y0 + 15.0                                                 # button body centre
 LED_Y = CY - 8.8                                               # B3F courtyard clear
-J_Y = Y0 + 3.9                                                 # header pad row
-J2_X = X0 + W / 2 - (61.5 + 7 * 2.54) / 2                      # J2 pin 1
-J1_X = J2_X + 61.5                                             # J1 pin 1 (synth J8.1 -> J7.49 spacing)
-HOLES = [(X0 + 4.5, Y0 + H / 2), (X0 + W - 4.5, Y0 + H / 2)]
-TW, BUS_W, VIA_D, VIA_DRILL, CLR = 0.3, 0.5, 0.6, 0.3, 0.4
+J_Y = 103.9                                                    # header pad row
+J2_X, J1_X = 132.47, 193.97                                    # pin 1 (J1 - J2 = 61.5, synth J8.1 -> J7.49)
+HOLES = [(104.5, 111.0), (235.5, 111.0), (161.11, 103.0), (178.89, 103.0)]    # H1, H2 (ends), H3, H4 (inner)
+TW, BUS_W, VIA_D, VIA_DRILL = 0.3, 0.5, 0.6, 0.3
+HEADER_FP = "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
 
 
 def led_of(sw):
@@ -77,17 +83,14 @@ def pads_xy(fp):
 
 
 def place_header(fp, x, y):
-    """B.Cu, pads along +x with pin 1 on the left, body and pins towards -y (up)."""
+    """Straight header on B.Cu, pads along +x with pin 1 on the left seen from the front."""
     fp.SetPosition(vec(0, 0))
     fp.SetOrientationDegrees(0)
     fp.Flip(vec(0, 0), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
     for rot in (0, 90, 180, 270):
         fp.SetOrientationDegrees(rot)
         p = pads_xy(fp)
-        ys = [pcbnew.ToMM(v) for g in fp.GraphicalItems() if g.GetLayer() == pcbnew.B_CrtYd
-              for v in (g.GetBoundingBox().GetTop(), g.GetBoundingBox().GetBottom())]
-        cy = (min(ys) + max(ys)) / 2
-        if abs(p["1"][1] - p["8"][1]) < 1e-6 and p["1"][0] < p["8"][0] and cy < p["1"][1]:
+        if abs(p["1"][1] - p["8"][1]) < 1e-6 and p["1"][0] < p["8"][0]:
             break
     else:
         raise SystemExit("no header orientation found")
@@ -155,159 +158,22 @@ def add_text(board, layer, at, txt, size=1.0, mirror=False, justify_left=False):
     board.Add(t)
 
 
-# ---------------------------------------------------------------- maze router (0.1 mm grid, 2 layers)
-G = 0.1
-NX, NY = int(round(W / G)) + 1, int(round(H / G)) + 1
-FREE, HARD = -1, -2
-INFL = CLR + TW / 2 + 0.05                         # pad / copper edge -> other net's track centreline
-DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
+# ---------------------------------------------------------------- routing
+def chamfered(pts, c=0.5):
+    """Replace every 90-degree corner of a polyline by a 45-degree chamfer of leg c (where both legs are long enough)."""
+    out = [pts[0]]
+    for i in range(1, len(pts) - 1):
+        p0, p1, p2 = pts[i - 1], pts[i], pts[i + 1]
+        ax, ay, bx, by = p0[0] - p1[0], p0[1] - p1[1], p2[0] - p1[0], p2[1] - p1[1]
+        la, lb = math.hypot(ax, ay), math.hypot(bx, by)
+        if abs(ax * bx + ay * by) < 1e-6 and la >= 2 * c and lb >= 2 * c:
+            out += [(p1[0] + ax / la * c, p1[1] + ay / la * c), (p1[0] + bx / lb * c, p1[1] + by / lb * c)]
+        else:
+            out.append(p1)
+    out.append(pts[-1])
+    return out
 
 
-class Grid:
-    def __init__(self):
-        self.own = np.full((2, NX, NY), FREE, dtype=np.int32)
-        xs = X0 + np.arange(NX) * G
-        ys = Y0 + np.arange(NY) * G
-        self.X, self.Y = np.meshgrid(xs, ys, indexing="ij")
-
-    def ij(self, x, y):
-        return int(round((x - X0) / G)), int(round((y - Y0) / G))
-
-    def xy(self, i, j):
-        return round(X0 + i * G, 4), round(Y0 + j * G, 4)
-
-    def _mark(self, layers, mask, net):
-        for l in layers:
-            o = self.own[l]
-            if net == HARD:
-                o[mask] = HARD
-            else:
-                o[mask & (o == FREE)] = net
-                o[mask & (o != net) & (o != FREE)] = HARD
-
-    def dist_rect(self, cx, cy, hw, hh):
-        dx = np.maximum(np.abs(self.X - cx) - hw, 0)
-        dy = np.maximum(np.abs(self.Y - cy) - hh, 0)
-        return np.hypot(dx, dy)
-
-    def dist_seg(self, a, b):
-        ax, ay = a
-        bx, by = b
-        vx, vy = bx - ax, by - ay
-        L2 = vx * vx + vy * vy
-        t = np.clip(((self.X - ax) * vx + (self.Y - ay) * vy) / L2, 0, 1) if L2 > 0 else 0
-        return np.hypot(self.X - (ax + t * vx), self.Y - (ay + t * vy))
-
-    def pad(self, cx, cy, hw, hh, net):
-        self._mark((0, 1), self.dist_rect(cx, cy, hw, hh) <= INFL, net)
-
-    def hole(self, cx, cy, r):
-        self._mark((0, 1), np.hypot(self.X - cx, self.Y - cy) <= r, HARD)
-
-    def seg(self, l, a, b, w, net):
-        self._mark((l,), self.dist_seg(a, b) <= w / 2 + INFL, net)
-
-    def via(self, at, net):
-        self._mark((0, 1), np.hypot(self.X - at[0], self.Y - at[1]) <= VIA_D / 2 + INFL, net)
-
-    def edge(self):
-        m = ((self.X - X0) < 0.5 + TW / 2 + 0.05) | ((X0 + W - self.X) < 0.5 + TW / 2 + 0.05) | \
-            ((self.Y - Y0) < 0.5 + TW / 2 + 0.05) | ((Y0 + H - self.Y) < 0.5 + TW / 2 + 0.05)
-        self._mark((0, 1), m, HARD)
-
-
-def astar(grid, net, sources, targets, pref):
-    """sources / targets: sets of (l, i, j).  pref[l] = 'h' or 'v': the layer's preferred direction."""
-    own = grid.own
-    ok = (own == FREE) | (own == net)
-    vr = int(math.ceil((VIA_D / 2 - TW / 2 + 0.05) / G))
-    tl = np.array(sorted(targets))
-    imin, imax, jmin, jmax = tl[:, 1].min(), tl[:, 1].max(), tl[:, 2].min(), tl[:, 2].max()
-
-    def hfun(i, j):
-        dx = max(0, imin - i, i - imax)
-        dy = max(0, jmin - j, j - jmax)
-        return (max(dx, dy) + (math.sqrt(2) - 1) * min(dx, dy))
-
-    def via_ok(i, j):
-        if i - vr < 0 or j - vr < 0 or i + vr >= NX or j + vr >= NY:
-            return False
-        return bool(ok[:, i - vr:i + vr + 1, j - vr:j + vr + 1].all())
-
-    best = {}
-    heap = []
-    for s in sources:
-        st = (s[0], s[1], s[2], 8)
-        best[st] = 0.0
-        heapq.heappush(heap, (hfun(s[1], s[2]), 0.0, st, None))
-    parent = {}
-    while heap:
-        f, g, st, par = heapq.heappop(heap)
-        if best.get(st, 1e18) < g:
-            continue
-        if st in parent:
-            continue
-        parent[st] = par
-        l, i, j, d = st
-        if (l, i, j) in targets:
-            path = []
-            while st is not None:
-                path.append(st[:3])
-                st = parent[st]
-            return path[::-1]
-        for nd, (di, dj) in enumerate(DIRS):
-            ni, nj = i + di, j + dj
-            if not (0 <= ni < NX and 0 <= nj < NY) or not ok[l, ni, nj]:
-                continue
-            step = math.sqrt(2) if di and dj else 1.0
-            if di and dj:
-                step *= 1.3
-            elif (pref[l] == "h" and dj) or (pref[l] == "v" and di):
-                step *= 1.6
-            turn = 0.0
-            if d != 8 and d != nd:
-                a = min((nd - d) % 8, (d - nd) % 8)
-                turn = {1: 1.0, 2: 6.0}.get(a, 1e6)
-            ng = g + step + turn
-            ns = (l, ni, nj, nd)
-            if ng < best.get(ns, 1e18):
-                best[ns] = ng
-                heapq.heappush(heap, (ng + hfun(ni, nj), ng, ns, st))
-        ol = 1 - l
-        ns = (ol, i, j, 8)
-        if ok[ol, i, j] and via_ok(i, j):
-            ng = g + 25.0
-            if ng < best.get(ns, 1e18):
-                best[ns] = ng
-                heapq.heappush(heap, (ng + hfun(i, j), ng, ns, st))
-    return None
-
-
-def path_to_items(grid, path):
-    """[(l, i, j)] -> segments [(l, a, b)] and vias [xy] (collinear runs merged)."""
-    segs, vias = [], []
-    run = [path[0]]
-    for p in path[1:]:
-        q = run[-1]
-        if p[0] != q[0]:
-            if len(run) > 1:
-                segs.append((q[0], grid.xy(*run[0][1:]), grid.xy(*q[1:])))
-            vias.append(grid.xy(*q[1:]))
-            run = [p]
-            continue
-        if len(run) > 1:
-            d0 = (run[1][1] - run[0][1], run[1][2] - run[0][2])
-            d1 = (p[1] - q[1], p[2] - q[2])
-            if d0 != d1:
-                segs.append((q[0], grid.xy(*run[0][1:]), grid.xy(*q[1:])))
-                run = [q]
-        run.append(p)
-    if len(run) > 1:
-        segs.append((run[0][0], grid.xy(*run[0][1:]), grid.xy(*run[-1][1:])))
-    return segs, vias
-
-
-# ---------------------------------------------------------------- build
 def build(tile_dir, netlist):
     root = ET.parse(netlist).getroot()
     comps = {}
@@ -352,7 +218,7 @@ def build(tile_dir, netlist):
         d = led_of(sw)
         fps[d].SetPosition(vec(CX[k] - 1.27, LED_Y))
     for j in ("J1", "J2"):
-        assert comps[j]["fp"] == "sh-101:PinHeader_1x08_P2.54mm_Horizontal_Mirror", comps[j]["fp"]
+        assert comps[j]["fp"] == HEADER_FP, comps[j]["fp"]
     place_header(fps["J2"], J2_X, J_Y)
     place_header(fps["J1"], J1_X, J_Y)
     for fp in fps.values():
@@ -366,119 +232,179 @@ def build(tile_dir, netlist):
         fp.SetValue("M3 standoff to the 1U panel")
         fp.SetAttributes(pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
         fp.SetPosition(vec(x, y))
+        fp.Reference().SetVisible(False)
         board.Add(fp)
 
-    # outline, panel drawing, notes
+    # silk: reference texts where they touch nothing, pin-1 marks on both sides, labels on the back
+    set_silk(board, fps)
+
+    # outline, panel drawing
     add_rect(board, pcbnew.Edge_Cuts, X0, Y0, X0 + W, Y0 + H)
     add_rect(board, pcbnew.Dwgs_User, PX0, PY0, PX0 + PANEL_W, PY0 + PANEL_H)
     for c in RAIL_HOLES:
         add_circle(board, pcbnew.Dwgs_User, c, 1.6)
     add_text(board, pcbnew.Dwgs_User, (PX0 + 12, PY0 + 1.6), "Intellijel 1U panel 28HP 141.90 x 39.65 mm, rail holes "
              "dia 3.2 (intellijel.com/support/1u-technical-specifications/)", 1.0, justify_left=True)
-    add_text(board, pcbnew.B_SilkS, (J2_X + 8.89, Y0 + 1.6), "J2 > synth J8 (1-8)", 0.9, mirror=True)
-    add_text(board, pcbnew.B_SilkS, (J1_X + 8.89, Y0 + 1.6), "J1 > synth J7 (49-56)", 0.9, mirror=True)
-    add_text(board, pcbnew.B_SilkS, (X0 + W / 2, Y0 + H - 1.0), "SH-101 SW tile, Intellijel 1U 28HP, Rev A", 0.9,
-             mirror=True)
 
-    # ---- pre-routed copper
-    grid = Grid()
-    grid.edge()
-    for x, y in HOLES:
-        grid.hole(x, y, 3.5)
-    copper = {}                                   # net -> set of (l, i, j) on its copper (targets)
+    def net_of(ref, pin):
+        return fps[ref].FindPadByNumber(str(pin)).GetNetname()
 
-    def own_pad_cells(p, net):
-        x, y = pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)
-        sz = p.GetSize(pcbnew.F_Cu) if hasattr(p, "GetSize") else p.GetSize()
-        hw, hh = pcbnew.ToMM(sz.x) / 2, pcbnew.ToMM(sz.y) / 2
-        if p.GetShape(pcbnew.F_Cu) == pcbnew.PAD_SHAPE_CIRCLE:
-            inside = np.hypot(grid.X - x, grid.Y - y) <= hw - 0.15
-        else:
-            inside = grid.dist_rect(x, y, hw - 0.15, hh - 0.15) <= 0
-        cells = {(l, int(i), int(j)) for l in (0, 1) for i, j in zip(*np.nonzero(inside))}
-        copper.setdefault(net, set()).update(cells)
-        return x, y, hw, hh, p.GetShape(pcbnew.F_Cu) == pcbnew.PAD_SHAPE_CIRCLE
-
-    netid = {name: k for k, name in enumerate(sorted(nets))}
-    pad_geo = {}
-    for fp in board.GetFootprints():
-        for p in fp.Pads():
-            if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
-                x, y = pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)
-                grid.hole(x, y, pcbnew.ToMM(p.GetDrillSize().x) / 2 + 0.25 + TW / 2 + 0.05)
-                continue
-            name = p.GetNetname()
-            if not name:
-                continue
-            x, y, hw, hh, circ = own_pad_cells(p, name)
-            pad_geo[(fp.GetReference(), p.GetNumber(), round(x, 3))] = (x, y)
-            if circ:
-                grid._mark((0, 1), np.hypot(grid.X - x, grid.Y - y) <= hw + INFL, netid[name])
-            else:
-                grid.pad(x, y, hw, hh, netid[name])
-
-    def pre(net_name, l, a, b, w=TW):
-        add_track(board, netinfo[net_name], pcbnew.F_Cu if l == 0 else pcbnew.B_Cu, a, b, w)
-        grid.seg(l, a, b, w, netid[net_name])
-        m = grid.dist_seg(a, b) <= 0.05
-        copper[net_name].update((l, int(i), int(j)) for i, j in zip(*np.nonzero(m)))
-
-    def padxy(ref, num):
+    def pad(ref, pin):
+        """Position of the first pad with that number, in mm."""
         return sorted((pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y))
-                      for p in fps[ref].Pads() if p.GetNumber() == num)
+                      for p in fps[ref].Pads() if p.GetNumber() == str(pin))[0]
 
-    # LED chain links (F.Cu, along the LED row): D(n).K -- D(n+1).A
+    def track(ref, pin, layer, pts, w=TW, chamfer=True):
+        p = chamfered(pts) if chamfer else pts
+        for a, b in zip(p, p[1:]):
+            add_track(board, netinfo[net_of(ref, pin)], layer, a, b, w)
+
+    F, B = pcbnew.F_Cu, pcbnew.B_Cu
+    led_k = lambda n: pad(f"D{n}", 1)       # cathode (left pad)
+    led_a = lambda n: pad(f"D{n}", 2)       # anode (right pad)
+    sw_l = lambda sw: (min(x for x, _ in pads_of(fps[sw], "1")), 112.5)
+    sw_r = lambda sw: (max(x for x, _ in pads_of(fps[sw], "1")), 112.5)
+    j1 = lambda k: pad("J1", k)
+    j2 = lambda k: pad("J2", k)
+    # lanes
+    TOP = [100.8, 101.5, 102.2]             # along the top edge, above the header pads
+    Y1 = [107.65, 108.4, 109.15]            # above the buttons (LED pads above, the buttons' NPTH pegs below)
+    Y_T2 = [114.6, 115.5]                   # between the two button pad rows (B.Cu)
+    Y_F2 = 114.75                           # between the two button pad rows (F.Cu, J2.4)
+
+    # ---- LED chain: D(n).K -- D(n+1).A along the LED row; the two links past H3 / H4 run on B.Cu, dipped away
     for n in range(40, 46):
-        a = padxy(f"D{n}", "1")[0]
-        b = padxy(f"D{n + 1}", "2")[0]
-        pre(fps[f"D{n}"].FindPadByNumber("1").GetNetname(), 0, a, b)
-    # switch pin-1 pad pairs (F.Cu), pin-2 pads to the common bus (B.Cu)
-    bus_y = Y0 + 21.0
-    common = fps["SW8"].FindPadByNumber("2").GetNetname()
+        a, b = led_k(n), led_a(n + 1)
+        if n in (42, 43):                   # passes H4 (n = 42) / H3 (n = 43)
+            y = LED_Y + 0.5
+            track(f"D{n}", 1, B, [a, (a[0] - 0.5, y), (b[0] + 0.5, y), b], chamfer=False)
+        else:
+            track(f"D{n}", 1, F, [a, b])
+    # ---- button pin-1 pad pairs (F.Cu), pin-2 bus (B.Cu, straight through all 14 pads)
     for sw in ORDER:
-        p1 = padxy(sw, "1")
-        pre(fps[sw].FindPadByNumber("1").GetNetname(), 0, p1[0], p1[1])
-        for x, y in padxy(sw, "2"):
-            pre(common, 1, (x, y), (x, bus_y), BUS_W)
-    xs = [x for sw in ORDER for x, _ in padxy(sw, "2")]
-    pre(common, 1, (min(xs), bus_y), (max(xs), bus_y), BUS_W)
+        track(sw, 1, F, [sw_l(sw), sw_r(sw)])
+    track(ORDER[0], 2, B, [(sw_l(ORDER[0])[0], 117.5), (sw_r(ORDER[-1])[0], 117.5)], BUS_W)
 
-    # ---- maze-route each header pin to its net
-    pref = {0: "h", 1: "v"}
-    jobs = []
-    for ref in ("J1", "J2"):
-        for k in range(1, 9):
-            p = fps[ref].FindPadByNumber(str(k))
-            jobs.append((p.GetNetname(), p))
-    # longest first
-    def span(job):
-        name, p = job
-        tx = [grid.xy(i, j)[0] for _, i, j in copper[name]]
-        px = pcbnew.ToMM(p.GetPosition().x)
-        return -min(abs(px - t) for t in tx)
-    jobs.sort(key=span)
-    failed = []
-    for name, p in jobs:
-        px, py = pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)
-        pi, pj = grid.ij(px, py)
-        src = {c for c in copper[name] if abs(c[1] - pi) <= 8 and abs(c[2] - pj) <= 8}
-        tgt = copper[name] - src
-        path = astar(grid, netid[name], src, tgt, pref)
-        if path is None:
-            failed.append(name)
-            continue
-        segs, vias = path_to_items(grid, path)
-        first = path[0]
-        start_xy = grid.xy(first[1], first[2])
-        if math.hypot(start_xy[0] - px, start_xy[1] - py) > 1e-6:
-            segs.insert(0, (first[0], (px, py), start_xy))
-        for l, a, b in segs:
-            pre(name, l, a, b)
-        for v in vias:
-            add_via(board, netinfo[name], v)
-            grid.via(v, netid[name])
+    # ---- J1: LED lines
+    # J1.1, J1.2 go up and right along the top edge (F.Cu); J1.3 drops straight onto its chain link
+    track("J1", 1, F, [j1(1), (j1(1)[0], TOP[1]), (led_a(40)[0], TOP[1]), led_a(40)])
+    drop = X0 + W / 2 + 2.5 * PITCH                       # gap column between D40 and D41 (214.45)
+    track("J1", 2, F, [j1(2), (j1(2)[0], TOP[2]), (drop, TOP[2]), (drop, LED_Y)])
+    track("J1", 3, F, [j1(3), (j1(3)[0], LED_Y)], chamfer=False)
+    # J1.4 .. J1.8 go down and left (B.Cu), each lane under the previous one
+    x4 = j1(4)[0]
+    track("J1", 4, B, [j1(4), (x4, Y1[0]), (led_k(42)[0], Y1[0]), led_k(42)])
+    track("J1", 5, B, [j1(5), (203.0, 104.5), (202.6, 105.0), (202.6, Y1[1]), (led_k(43)[0], Y1[1]), led_k(43)])
+    track("J1", 6, B, [j1(6), (208.3, j1(6)[1] + (208.3 - j1(6)[0])), (208.3, Y1[2]), (led_k(44)[0], Y1[2]), led_k(44)])
+    track("J1", 7, B, [j1(7), (209.05, j1(7)[1] + 0.16), (209.05, Y_T2[0]), (133.0, Y_T2[0]), (133.0, led_k(45)[1] + 0.4),
+                       led_k(45)], chamfer=True)
+    x8 = 213.9
+    track("J1", 8, B, [j1(8), (x8, j1(8)[1] + (x8 - j1(8)[0])), (x8, Y_T2[1]), (115.2, Y_T2[1]), (115.2, led_k(46)[1] + 0.4),
+                       led_k(46)], chamfer=True)
+
+    # ---- J2: switch lines
+    # J2.1 .. J2.3 go up, right along the top edge, down the corridor left of H3 and into the lanes above the buttons
+    # (F.Cu; the outer lane on top goes furthest)
+    for k, sw, col in ((1, "SW8", 156.6), (2, "SW9", 155.85), (3, "SW10", 155.1)):
+        top = TOP[k - 1]
+        y1 = Y1[k - 1]
+        x1 = sw_l(sw)[0]
+        track("J2", k, F, [j2(k), (j2(k)[0], top), (col, top), (col, y1), (x1, y1), (x1, 112.5)])
+    # J2.4 -> SW11.1: B.Cu down to the gap column between SW13 and SW12, one via, F.Cu to the left pad of SW11
+    via4 = (X0 + W / 2 - 1.5 * PITCH, 113.45)             # 143.33
+    x4, y4 = j2(4)
+    x = via4[0]
+    track("J2", 4, B, [(x4, y4), (x4, 106.14), (x, 106.14 + (x - x4)), via4], chamfer=False)
+    add_via(board, netinfo[net_of("J2", 4)], via4)
+    track("J2", 4, F, [via4, (x, Y_F2), (sw_l("SW11")[0], Y_F2), (sw_l("SW11")[0], 112.5)])
+    # J2.5 (common): up, left along the top edge (B.Cu), one via, F.Cu to the left pin-2 pad of SW13
+    p5 = j2(5)
+    via5 = (130.3, 114.45)
+    track("J2", 5, B, [p5, (p5[0], TOP[2]), (130.3, TOP[2]), via5])
+    add_via(board, netinfo[net_of("J2", 5)], via5)
+    tgt = (sw_l("SW13")[0], 117.5)
+    track("J2", 5, F, [via5, (tgt[0], via5[1] + (via5[0] - tgt[0])), tgt], chamfer=False)
+    # J2.6: straight down to the left pad of SW12 (B.Cu)
+    s6 = sw_l("SW12")
+    track("J2", 6, B, [j2(6), (j2(6)[0], s6[1] - (s6[0] - j2(6)[0])), s6], chamfer=False)
+    # J2.7, J2.8: up, left along the top edge (B.Cu) to SW13 / SW14 left and right pads
+    s7 = sw_l("SW13")
+    track("J2", 7, B, [j2(7), (j2(7)[0], TOP[1]), (s7[0], TOP[1]), s7])
+    s8 = sw_r("SW14")
+    track("J2", 8, B, [j2(8), (j2(8)[0], TOP[0]), (s8[0], TOP[0]), s8])
     pcbnew.SaveBoard(str(pcb_path), board)
-    return failed
+
+
+def pads_of(fp, num):
+    return [(pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)) for p in fp.Pads() if p.GetNumber() == num]
+
+
+def set_text(fp_text, at, layer=None, size=1.0, mirror=None, visible=True):
+    fp_text.SetPosition(vec(*at))
+    fp_text.SetTextAngleDegrees(0)
+    if layer is not None:
+        fp_text.SetLayer(layer)
+    fp_text.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+    fp_text.SetTextThickness(mm(size * 0.15))
+    if mirror is not None:
+        fp_text.SetMirrored(mirror)
+    fp_text.SetVisible(visible)
+
+
+def clip_silk_to_pads(fp, centres, r):
+    """Cut the footprint's silk segments (world coordinates) where they come closer than r to the given points; a
+    stock outline may run up to another footprint's pad.  Keeps the runs that are at least 0.3 mm long."""
+    for g in list(fp.GraphicalItems()):
+        if g.GetLayer() not in (pcbnew.F_SilkS, pcbnew.B_SilkS) or g.GetShape() != pcbnew.SHAPE_T_SEGMENT:
+            continue
+        a = pcbnew.ToMM(g.GetStart().x), pcbnew.ToMM(g.GetStart().y)
+        b = pcbnew.ToMM(g.GetEnd().x), pcbnew.ToMM(g.GetEnd().y)
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        step = 0.02
+        n = int(L / step) + 1
+        pts = [(a[0] + (b[0] - a[0]) * i / (n - 1), a[1] + (b[1] - a[1]) * i / (n - 1)) for i in range(n)]
+        ok = [all(math.hypot(q[0] - cx, q[1] - cy) >= r for cx, cy in centres) for q in pts]
+        if all(ok):
+            continue
+        runs, start = [], None
+        for i, flag in enumerate(ok + [False]):
+            if flag and start is None:
+                start = i
+            elif not flag and start is not None:
+                runs.append((start, i - 1))
+                start = None
+        for i0, i1 in runs:
+            if (i1 - i0) * step < 0.3:
+                continue
+            h = pcbnew.PCB_SHAPE(fp)
+            h.SetShape(pcbnew.SHAPE_T_SEGMENT)
+            h.SetLayer(g.GetLayer())
+            h.SetWidth(g.GetWidth())
+            h.SetStart(vec(*pts[i0]))
+            h.SetEnd(vec(*pts[i1]))
+            fp.Add(h)
+        fp.Remove(g)
+
+
+def set_silk(board, fps):
+    F, B = pcbnew.F_SilkS, pcbnew.B_SilkS
+    # the stock header outline runs up to the LED pads on the other side of the board: cut it there
+    leds = [(pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y))
+            for d in range(40, 47) for p in fps[f"D{d}"].Pads()]
+    for j in ("J1", "J2"):
+        clip_silk_to_pads(fps[j], leds, 1.45)
+    for k, sw in enumerate(ORDER):
+        set_text(fps[sw].Reference(), (CX[k], CY + 0.6))
+        set_text(fps[led_of(sw)].Reference(), (CX[k], LED_Y + 1.9), size=0.8)
+    for j, x in (("J2", J2_X), ("J1", J1_X)):
+        c = x + 3.5 * 2.54
+        set_text(fps[j].Reference(), (c, J_Y + 2.3), layer=B, mirror=True, visible=False)
+        add_text(board, B, (x - 1.85, J_Y + 0.05), "1", 0.8, mirror=True)
+        add_text(board, F, (x - 2.3, J_Y), "1", 0.8)
+        label = "J1 к synth J7" if j == "J1" else "J2 к synth J8"
+        # J2's label sits below the header: the three top-edge lanes run above it on B.Cu
+        add_text(board, B, (c, 101.45) if j == "J1" else (c, 107.9), label, 0.9, mirror=True)
+    add_text(board, B, (226.0, 103.4), "SH-101 SW tile, 1U 28HP, Rev A", 0.9, mirror=True)
 
 
 def set_rules(tile_dir):
@@ -496,6 +422,5 @@ def set_rules(tile_dir):
 
 if __name__ == "__main__":
     tile, net = sys.argv[1], sys.argv[2]
-    failed = build(tile, net)
+    build(tile, net)
     set_rules(tile)
-    print("routing failed:", failed if failed else "none")

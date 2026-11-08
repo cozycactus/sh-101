@@ -1492,7 +1492,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_black_cap"
 			(at 91.44 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -1515,6 +1515,28 @@
 			)
 		)
 		(property "Description" "Single Pole Single Throw (SPST) switch"
+			(at 91.44 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B3F-4050"
+			(at 91.44 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Cap: Omron B32-1310, black, 12 x 12 mm"
 			(at 91.44 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -1574,7 +1596,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_black_cap"
 			(at 68.58 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -1597,6 +1619,28 @@
 			)
 		)
 		(property "Description" "Single Pole Single Throw (SPST) switch"
+			(at 68.58 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B3F-4050"
+			(at 68.58 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Cap: Omron B32-1310, black, 12 x 12 mm"
 			(at 68.58 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -1656,7 +1700,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_black_cap"
 			(at 81.28 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -1679,6 +1723,28 @@
 			)
 		)
 		(property "Description" "Single Pole Single Throw (SPST) switch"
+			(at 81.28 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B3F-4050"
+			(at 81.28 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Cap: Omron B32-1310, black, 12 x 12 mm"
 			(at 81.28 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -1830,7 +1896,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_black_cap"
 			(at 57.15 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -1853,6 +1919,28 @@
 			)
 		)
 		(property "Description" "Single Pole Single Throw (SPST) switch"
+			(at 57.15 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B3F-4050"
+			(at 57.15 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Cap: Omron B32-1310, black, 12 x 12 mm"
 			(at 57.15 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2280,7 +2368,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_black_cap"
 			(at 73.66 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2303,6 +2391,28 @@
 			)
 		)
 		(property "Description" "Single Pole Single Throw (SPST) switch"
+			(at 73.66 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B3F-4050"
+			(at 73.66 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Cap: Omron B32-1310, black, 12 x 12 mm"
 			(at 73.66 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2454,7 +2564,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_black_cap"
 			(at 86.36 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2477,6 +2587,28 @@
 			)
 		)
 		(property "Description" "Single Pole Single Throw (SPST) switch"
+			(at 86.36 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B3F-4050"
+			(at 86.36 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Cap: Omron B32-1310, black, 12 x 12 mm"
 			(at 86.36 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2628,7 +2760,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_white_cap"
+		(property "Footprint" "sh-101:SW_SPST_Omron_B3F-40xx_black_cap"
 			(at 62.23 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2651,6 +2783,28 @@
 			)
 		)
 		(property "Description" "Single Pole Single Throw (SPST) switch"
+			(at 62.23 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B3F-4050"
+			(at 62.23 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "Cap: Omron B32-1310, black, 12 x 12 mm"
 			(at 62.23 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -2867,7 +3021,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:PinHeader_1x08_P2.54mm_Horizontal_Mirror"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
 			(at 119.38 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -2878,7 +3032,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61300811021.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61300811121.pdf"
 			(at 119.38 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -2889,7 +3043,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x08. Cable to synth Rev-A J7 (contacts 49-56, LED lines): pin k = J7 contact 48+k. Wurth 61300811021, right angle, on B.Cu."
+		(property "Description" "Generic connector, single row, 01x08. Cable to synth Rev-A J7 (contacts 49-56, LED lines): pin k = J7 contact 48+k. Wurth 61300811121, straight, on B.Cu."
 			(at 119.38 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -2900,7 +3054,7 @@
 				)
 			)
 		)
-		(property "MPN" "61300811021"
+		(property "MPN" "61300811121"
 			(at 119.38 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -2975,7 +3129,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sh-101:PinHeader_1x08_P2.54mm_Horizontal_Mirror"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
 			(at 149.86 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -2986,7 +3140,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61300811021.pdf"
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61300811121.pdf"
 			(at 149.86 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -2997,7 +3151,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x08. Cable to synth Rev-A J8 (contacts 1-8, switch lines): pin k = J8 contact k. Wurth 61300811021, right angle, on B.Cu."
+		(property "Description" "Generic connector, single row, 01x08. Cable to synth Rev-A J8 (contacts 1-8, switch lines): pin k = J8 contact k. Wurth 61300811121, straight, on B.Cu."
 			(at 149.86 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -3008,7 +3162,7 @@
 				)
 			)
 		)
-		(property "MPN" "61300811021"
+		(property "MPN" "61300811121"
 			(at 149.86 147.32 0)
 			(hide yes)
 			(show_name no)

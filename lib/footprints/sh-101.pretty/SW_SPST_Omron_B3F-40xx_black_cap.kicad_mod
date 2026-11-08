@@ -56,7 +56,7 @@
 	(attr through_hole)
 	(fp_line
 		(start 0.14 -3.61)
-		(end 0.14 -1.1)
+		(end 0.14 -1.8)
 		(stroke
 			(width 0.12)
 			(type default)
@@ -75,8 +75,8 @@
 		(uuid "ad5c818d-2ee9-4110-9d99-bdbb99ee254b")
 	)
 	(fp_line
-		(start 0.14 1.2)
-		(end 0.14 3.8)
+		(start 0.14 1.8)
+		(end 0.14 3.2)
 		(stroke
 			(width 0.12)
 			(type default)
@@ -85,7 +85,7 @@
 		(uuid "85e8b906-59a4-4a7b-8ad8-56213dc88b92")
 	)
 	(fp_line
-		(start 0.14 6.1)
+		(start 0.14 6.8)
 		(end 0.14 8.61)
 		(stroke
 			(width 0.12)
@@ -96,7 +96,7 @@
 	)
 	(fp_line
 		(start 12.36 -3.61)
-		(end 12.36 -1.1)
+		(end 12.36 -1.8)
 		(stroke
 			(width 0.12)
 			(type default)
@@ -105,8 +105,8 @@
 		(uuid "33092ce8-0224-4973-97ed-7a7774c06c36")
 	)
 	(fp_line
-		(start 12.36 1.2)
-		(end 12.36 3.8)
+		(start 12.36 1.8)
+		(end 12.36 3.2)
 		(stroke
 			(width 0.12)
 			(type default)
@@ -115,7 +115,7 @@
 		(uuid "aa28eea7-93ef-4078-ba30-4c1864887c56")
 	)
 	(fp_line
-		(start 12.36 6.1)
+		(start 12.36 6.8)
 		(end 12.36 8.61)
 		(stroke
 			(width 0.12)
@@ -225,18 +225,7 @@
 		(uuid "15c1c458-9d2c-49b9-abb0-f08ca17bcc30")
 	)
 	(embedded_fonts no)
-	(model "${KICAD9_3DMODEL_DIR}/Button_Switch_THT.3dshapes/SW_SPST_Omron_B3F-40xx.step"
-		(offset
-			(xyz 0 0 0)
-		)
-		(scale
-			(xyz 1 1 1)
-		)
-		(rotate
-			(xyz 0 0 0)
-		)
-	)
-	(model "/Users/cozy/cozycactus/sh-101_control_board/3d/b3f-4050.stp"
+	(model "${KIPRJMOD}/../lib/3dmodels/Button_Switch_THT.3dshapes/b3f-4050.stp"
 		(offset
 			(xyz 6.25 -2.5 0)
 		)
@@ -247,7 +236,7 @@
 			(xyz 90 180 -0)
 		)
 	)
-	(model "${KIPRJMOD}/3d/black_cap_12mm_b32-1310.stp"
+	(model "${KIPRJMOD}/../lib/3dmodels/black_cap_12mm_b32-1310.stp"
 		(offset
 			(xyz 6.2 -2.5 4.5)
 		)

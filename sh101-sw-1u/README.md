@@ -6,8 +6,8 @@ The original part is the SW board, Roland 052H398-3, schematic sheet SW BOARD OP
 
 - **Schematic.** `sh101-sw-1u.kicad_sch` holds SW8–SW14, D40–D46 and the two cable headers J1 and J2.
   - SW8–SW14 and D40–D46 are the same symbol instances that were on `sh101-control`, with the same references, values, footprints and uuids.
-  - J1 and J2 replace the old 2×8 ribbon header J1 (Task 14, `mechanical/roland-copper/tools/task14_sch.py`, a text-level edit).
-- **PCB.** `sh101-sw-1u.kicad_pcb` (Task 14, built by `mechanical/roland-copper/tools/task14_pcb.py`). Top view: `sh101-sw-1u-top.png`.
+  - J1 and J2 replace the old 2×8 ribbon header J1 (`mechanical/roland-copper/tools/task14_sch.py`, a text-level edit). Fields updated 8 November 2026 for the 1U panel: straight headers, B3F-4050 buttons with the B32-1310 cap.
+- **PCB.** `sh101-sw-1u.kicad_pcb` (built by `mechanical/roland-copper/tools/task14_pcb.py`). Top view: `sh101-sw-1u-top.png`.
 
 ## Size: 28HP Intellijel 1U
 
@@ -25,34 +25,37 @@ Source: Intellijel, "1U Technical Specifications", https://intellijel.com/suppor
 The tile uses:
 
 - **Panel (drawn on Dwgs.User):** 141.90 × 39.65 mm. The rail holes sit at 7.5 mm and at 7.5 + 25 × 5.08 = 134.5 mm from the left edge, 3.0 mm from the top and bottom edges.
-- **PCB:** 140.0 × 22.0 mm, centred on the panel. It is 0.95 mm in from the panel's left and right edges and 8.825 mm from its top and bottom edges. It fits the 22.5 mm between the rails.
-- **Mounting:** two M3 holes, H1 and H2, at 4.5 mm from the PCB ends on the centre line. They take standoffs to the panel. They are board-only footprints, not in the schematic. The standoff length depends on the button cap height, which the 1U panel spec will set.
+- **PCB:** 140.0 × 21.6 mm (x 100–240, y 100–121.6 in the KiCad file). It is 0.95 mm in from the panel's left and right edges. Its centre is 1.0 mm above the panel centre, so that it fits between the case bars with 0.425 mm on each side (`docs/superpowers/specs/2026-11-08-panel-1u-and-tile-design.md`, "Положение в корпусе").
+- **Mounting:** four M3 standoff holes (⌀3.2, board-only footprints, not in the schematic): H1 and H2 at (104.5, 111) and (235.5, 111), H3 and H4 at (161.11, 103) and (178.89, 103).
+- **Stack-up:** PCB front at 0, panel back at 7.0 mm on the Würth 970070321 standoffs (M3 F-F, 7 mm), panel face at 8.6 mm, cap top at 10.0 mm (cap protrudes 1.4 mm). On the board side the screws are M3 × 4 pan head, on the panel face black ISO 7380 M3 × 5.
+- **H3 and H4 clearances:** the hex standoff (5.5 mm A/F, 6.35 mm across corners) on the F side and the M3 screw head (⌀5.6) on the B side touch no copper; `tests/test_task14.py` checks it.
 
-The case (`mechanical/case/`) already assumes this panel: `panel_1u` 2.4–42.05 mm inside the 44.45 mm row (39.65 mm), with the rail axes at s = 5.4 and 39.05. Its 1U row depth of 35 mm is still an assumption. It assumes no width or position for the tile in the 104HP row. The jacks share the row.
+The case (`mechanical/case/`) already assumes this panel: `panel_1u` 2.4–42.05 mm inside the 44.45 mm row (39.65 mm), with the rail axes at s = 5.4 and 39.05. Its 1U row depth of 35 mm is still an assumption.
+
+**Position in the 104HP row: 21HP.** The tile panel's left edge is 106.68 mm from the 3U panel's left edge (control-frame x 143.58). J2 pin 1 is 33.42 mm from the tile panel's left edge, directly under synth J8.1 at control-frame x 177.00, so the cable to J8 hangs vertically.
 
 ## Layout
 
 Front view (F side towards the panel), left to right: SW14 LOAD, SW13 PLAY, SW12 DOWN, SW11 U&D, SW10 UP, SW9 HOLD, SW8 KEY TRANSP. This is the order on the Roland SW board copper. Above each button sits its LED, D(n + 32): D46 over SW14 … D40 over SW8.
 
-- Buttons: Omron B3F-40xx with the 12 mm white cap (`sh-101:SW_SPST_Omron_B3F-40xx_white_cap`). They are evenly spaced at 17.78 mm (3.5HP), with body centres 15.0 mm below the PCB top edge.
-- LEDs: Kingbright WP113IDT, 2 × 5 mm (`LED_THT:LED_Rectangular_W5.0mm_H2.0mm`). Each sits 8.8 mm above its button centre, which is the closest the B3F courtyard allows.
+- Buttons: Omron B3F-4050 (1.27 N) with the black 12 × 12 mm B32-1310 cap (`sh-101:SW_SPST_Omron_B3F-40xx_black_cap`). They are evenly spaced at 17.78 mm (3.5HP), with body centres at y = 115.
+- LEDs: Kingbright WP113IDT, 2 × 5 mm (`LED_THT:LED_Rectangular_W5.0mm_H2.0mm`). Each sits 8.8 mm above its button centre, which is the closest the B3F courtyard allows. The lens top is in the panel window; no light pipes.
 - Cable headers J2 (switch lines, to synth J8) and J1 (LED lines, to synth J7):
-  - part: Würth 61300811021, a 1×8 2.54 mm right-angle pin header, on B.Cu at the top edge (pad row 3.9 mm below the edge);
-  - the pins point up, towards the 3U row, and stick 6 mm out past the board edge;
-  - pin 1 is on the left, seen from the front;
-  - the footprint is `sh-101:PinHeader_1x08_P2.54mm_Horizontal_Mirror`. It is KiCad's horizontal header mirrored along the row, with the pad numbers kept. With the stock footprint on B.Cu, pin 1 would land on the right.
-- Copper: 2 layers, clearance 0.4 mm, signal tracks 0.3 mm, the button common bus 0.5 mm on B.Cu, 16 vias of 0.6/0.3 mm. There is no ground or supply on the tile.
+  - part: Würth 61300811121, a straight 1×8 2.54 mm pin header (post 3.0 mm), on B.Cu, pins pointing backward into the case;
+  - pads: J2 x = 132.47…150.25, J1 x = 193.97…211.75, y = 103.9;
+  - pin 1 is on the left, seen from the front. The silk has a "1" beside pin 1 on both sides; the back reads "J2 к synth J8" and "J1 к synth J7".
+  - footprint: `Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical`.
+- Copper: 2 layers, clearance 0.4 mm, signal tracks 0.3 mm, the button common bus 0.5 mm on B.Cu, 2 vias of 0.6/0.3 mm. Copper stays at least 0.5 mm from the board edges. No copper within 3.5 mm of the H3 and H4 centres.
+- Routing is hand-planned: each header pin runs in a lane that does not cross another net on its layer (F.Cu: J1.1–J1.3, J2.1–J2.3; B.Cu: J1.4–J1.8, J2.5, J2.7, J2.8, J2.6). J2.4 and J2.5 change layer once.
 
 ## Cables: tile J1 to synth J7, tile J2 to synth J8
 
-There are two separate cables. Each is a 1×8 female–female jumper with a 2.54 mm pitch, wired straight through: pin k to pin k. Synth Rev-A gets Würth 61300811021 right-angle headers in its existing J7 and J8 holes, on the side facing the control board, pins pointing down towards the 1U row. Rev-A itself is not changed. The cables run sideways in the 12 mm gap between the synth and the control board, past the control board's bottom edge, and down to the tile.
+There are two separate cables, wired straight through: pin k to pin k. Each is 1×8 with a 2.54 mm pitch, crimped by hand: Amphenol Mini-PV housing 65039-029LF and contacts 47217-000LF on 26 AWG wire, about 70 mm of wire (see `panels/parts_1u.json` and the spec). Pin 1 is marked by the wire colour. Synth Rev-A gets Würth 61300811021 right-angle headers in its existing J7 and J8 holes, on the side facing the control board, pins pointing down towards the 1U row. Rev-A itself is not changed.
 
 Both ends have pin 1 on the left in the front view, so the ribbon runs flat with no twist:
 
 - On the synth, J7.49 is at control-frame x 238.52 and J8.1 at x 177.00 (`x_control = x_synth + 28.1`).
-- On the tile, J1 pin 1 sits 61.5 mm right of J2 pin 1, the same spacing as J7.49 to J8.1, so the two cables hang parallel.
-- Seen from the front, J2 pin 1 is 31.31 mm from the tile panel's left edge.
-- The cables are vertical when the tile panel's left edge is at control-frame x 145.69, which is 108.79 mm (21.4HP) from the 3U panel's left edge (x 36.9). On the HP grid, 21HP puts them 2.1 mm off vertical.
+- On the tile, J1 pin 1 sits 61.5 mm right of J2 pin 1, the same spacing as J7.49 to J8.1, so the two cables hang parallel (J1.1 is at control-frame x 238.50, 0.02 mm off J7.49).
 
 Part numbers and stock are in `mechanical/roland-copper/bom.md`, section "Разъёмы плитки 1U и кабели к synth J7, J8".
 
@@ -67,7 +70,7 @@ Synth contact numbers are the pad numbers of the synth Rev-A footprints (`sh-101
 | A | J1.5 | J7.53 | /SWB_J7_53 | D43 cathode, D44 anode | LED line |
 | A | J1.6 | J7.54 | /SWB_J7_54 | D44 cathode, D45 anode | LED line |
 | A | J1.7 | J7.55 | /SWB_J7_55 | D45 cathode, D46 anode | LED line |
-| A | J1.8 | J7.56 | /SWB_J7_56 | D46 cathode | LED line |
+| A | J1.8 | J7.56 | /SWB_J7_56 | D46 cathode | ground (GNDPWR on Rev-A) |
 | B | J2.1 | J8.1 | /SWB_J8_1 | SW8 pin 1 (KEY TRANSP.) | switch line (D19–D25, R64) |
 | B | J2.2 | J8.2 | /SWB_J8_2 | SW9 pin 1 (HOLD) | switch line |
 | B | J2.3 | J8.3 | /SWB_J8_3 | SW10 pin 1 (UP) | switch line |
@@ -79,7 +82,7 @@ Synth contact numbers are the pad numbers of the synth Rev-A footprints (`sh-101
 
 Button names are the panel labels printed on the service-manual SW BOARD sheet. In the service-manual scan the J8 contacts are numbered P26–P33 (J8.k = P(25 + k)), and the J7 contacts P49–P56.
 
-**No supply or ground on the cables.** The moved parts touch only these 16 nets. The LED chain is driven through J7.49–56, and the buttons return through J8.5. This is the same as before the move.
+**Ground on the cable.** The LED chain ends in J7.56, which is GNDPWR on synth Rev-A: J1.8 is the ground of the tile. No supply rail comes through the cables. The moved parts touch only these 16 nets, the same as before the move: the LED chain is driven through J7.49–55, the buttons return through J8.5.
 
 ## Check
 
@@ -88,6 +91,6 @@ Button names are the panel labels printed on the service-manual SW BOARD sheet. 
 - It runs ERC on this tile, which must show 0 errors.
 - It compares the service-manual scan against one netlist made of both projects, side by side. The tile's J1 and J2 are renamed J1_tile and J2_tile (`verify_summary.py union`), and `compare.py` reads the SW-board contacts at the tile end of each cable: P49–P56 at J1_tile.1–8, P26–P33 at J2_tile.1–8. The expected result is `COMPARE split=2 merged=0 missing=['J7', 'J8', 'S1']`.
 
-The tile PCB's own check (Task 14) is `kicad-cli pcb drc --schematic-parity` on `sh101-sw-1u.kicad_pcb`, which must show 0 errors, 0 unconnected items and 0 parity issues; `mechanical/roland-copper/tests/test_task14.py` checks the cable pin map, the header orientation and the button order.
+The tile PCB's own check is `kicad-cli pcb drc --schematic-parity` on `sh101-sw-1u.kicad_pcb`, which must show 0 errors, 0 unconnected items and 0 parity issues; `mechanical/roland-copper/tests/test_task14.py` checks the cable pin map, the header positions and orientation, the outline, the holes, the buttons and the clearances around H3 and H4.
 
 `verify.sh` looks for this folder next to the control project folder. Set `SW1U=<dir>` to point it somewhere else.

@@ -1,15 +1,15 @@
-"""Task 14 (user decisions 2026-11-07): the 1U tile's 2x8 ribbon header J1 becomes two 1x8 right-angle headers.
+"""Task 14 + 1U panel plan Task 2 (user decisions 2026-11-08): the 1U tile's headers and buttons.
 
     python3 tools/task14_sch.py <tile_dir>
 
 Tile J1 pin k = synth Rev-A J7 contact 48+k (LED lines, nets SWB_J7_49..56); tile J2 pin k = synth J8 contact k
-(switch lines, nets SWB_J8_1..8).  Both cables are straight 1x8 2.54 mm female-female jumpers (pin k = pin k).
+(switch lines, nets SWB_J8_1..8).  Both cables are straight 1x8 2.54 mm female-female cables (pin k = pin k).
 
 Text-level edit of <tile_dir>/sh101-sw-1u.kicad_sch; everything else stays byte-identical:
-  - lib symbol Connector_Generic:Conn_02x08_Odd_Even -> Connector_Generic:Conn_01x08 (copied from the control sheet);
-  - the J1 instance -> J1 and J2 (Conn_01x08, Wurth 61300811021 right-angle header);
-  - the 16 connector-side SWB_ labels move onto the new pins (same uuids);
-  - the ribbon note and title-block comment 2 are reworded.
+  - (original Task 14 sheet only) lib symbol Conn_02x08_Odd_Even -> Conn_01x08, the J1 instance -> J1 and J2, the 16
+    connector-side SWB_ labels move onto the new pins, the ribbon note and title comment are reworded;
+  - J1, J2: straight 1x8 header Wurth 61300811121 on B.Cu (Footprint, Datasheet, Description, MPN);
+  - SW8..SW14: footprint with the black cap, MPN B3F-4050, Note with the B32-1310 cap.
 """
 import re
 import sys
@@ -19,31 +19,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 CTL_SCH = REPO / "sh101-control" / "sh-101_control_board.kicad_sch"
-FP = "sh-101:PinHeader_1x08_P2.54mm_Horizontal_Mirror"
-STOCK_FP = Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Connector_PinHeader_2.54mm.pretty/"
-                "PinHeader_1x08_P2.54mm_Horizontal.kicad_mod")
-LIB_FP = REPO / "lib" / "footprints" / "sh-101.pretty" / "PinHeader_1x08_P2.54mm_Horizontal_Mirror.kicad_mod"
-MPN = "61300811021"
-DS = "https://www.we-online.com/components/products/datasheet/61300811021.pdf"
+FP = "Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical"
+MPN = "61300811121"
+DS = "https://www.we-online.com/components/products/datasheet/61300811121.pdf"
+OLD_FP, OLD_MPN = "sh-101:PinHeader_1x08_P2.54mm_Horizontal_Mirror", "61300811021"
+OLD_DS = "https://www.we-online.com/components/products/datasheet/61300811021.pdf"
+SW_FP_OLD, SW_FP = "sh-101:SW_SPST_Omron_B3F-40xx_white_cap", "sh-101:SW_SPST_Omron_B3F-40xx_black_cap"
+SW_MPN, SW_NOTE = "B3F-4050", "Cap: Omron B32-1310, black, 12 x 12 mm"
 J1_AT, J2_AT = (119.38, 147.32), (149.86, 147.32)       # pin k at (x - 5.08, y - 7.62 + 2.54 (k - 1))
 NS = uuid.UUID("6a1f4c2e-3b7d-4f51-9a0c-1d2e3f405162")    # uuid5 namespace: reruns give the same uuids
-
-
-def make_footprint():
-    """KiCad's PinHeader_1x08_P2.54mm_Horizontal mirrored along the pin row (y -> 17.78 - y), pad numbers kept.
-    Placed on B.Cu with the pins pointing up, pin 1 is then on the left seen from the front (F side): the stock
-    footprint would put it on the right, and the straight cable needs it on the left."""
-    t = STOCK_FP.read_text()
-
-    def mir(m):
-        y = 17.78 - float(m.group(3))
-        return f"({m.group(1)} {m.group(2)} {y:.4g}{m.group(4)}"
-    t = re.sub(r"\((at|start|end|mid|center|xy) (-?[0-9.]+) (-?[0-9.]+)([ )])", mir, t)
-    t = t.replace('(footprint "PinHeader_1x08_P2.54mm_Horizontal"', '(footprint "PinHeader_1x08_P2.54mm_Horizontal_Mirror"', 1)
-    t = re.sub(r'\(descr "[^"]*"\)', '(descr "Through hole angled pin header, 1x08, 2.54mm pitch, 6mm pin length, single '
-               'row; KiCad PinHeader_1x08_P2.54mm_Horizontal mirrored along the row (pad numbers kept) so that on B.Cu, '
-               'pins up, pin 1 is on the left seen from the front (SH-101 1U tile, Task 14)")', t, count=1)
-    return t
 
 
 def block(text, start):
@@ -103,9 +87,9 @@ def edit(text, ctl_text):
     j1_pins = [pins[str(k)] for k in range(1, 9)]
     j2_pins = [str(uuid.uuid5(NS, f"J2.{k}")) for k in range(1, 9)]
     new = (instance("J1", J1_AT, j1_uuid, j1_pins, "Cable to synth Rev-A J7 (contacts 49-56, LED lines): "
-                    "pin k = J7 contact 48+k. Wurth 61300811021, right angle, on B.Cu.")
+                    f"pin k = J7 contact 48+k. Wurth {MPN}, straight, on B.Cu.")
            + instance("J2", J2_AT, str(uuid.uuid5(NS, "J2")), j2_pins, "Cable to synth Rev-A J8 (contacts 1-8, "
-                      "switch lines): pin k = J8 contact k. Wurth 61300811021, right angle, on B.Cu."))
+                      f"switch lines): pin k = J8 contact k. Wurth {MPN}, straight, on B.Cu."))
     text = text[:i] + new + text[j + 1:] if text[j] == "\n" else text[:i] + new + text[j:]
     # 3. connector-side labels (those after the J2 instance)
     tail_at = text.index(new) + len(new)
@@ -137,12 +121,40 @@ def edit(text, ctl_text):
     return text
 
 
+def retarget(text):
+    """Headers J1, J2 -> straight (Task 14 sheet to the 2026-11-08 parts); buttons -> B3F-4050 with the B32-1310 cap."""
+    for ref in ("J1", "J2"):
+        i = text.index(f'(property "Reference" "{ref}"')
+        i = text.rindex("\t(symbol\n", 0, i)
+        j = block(text, i + 1)
+        b = (text[i:j].replace(f'"Footprint" "{OLD_FP}"', f'"Footprint" "{FP}"')
+             .replace(f'"Datasheet" "{OLD_DS}"', f'"Datasheet" "{DS}"')
+             .replace(f'"MPN" "{OLD_MPN}"', f'"MPN" "{MPN}"')
+             .replace(f"Wurth {OLD_MPN}, right angle, on B.Cu.", f"Wurth {MPN}, straight, on B.Cu."))
+        assert f'"Footprint" "{FP}"' in b and f'"MPN" "{MPN}"' in b, ref
+        text = text[:i] + b + text[j:]
+    n = 0
+    for k in range(8, 15):
+        i = text.index(f'(property "Reference" "SW{k}"')
+        i = text.rindex("\t(symbol\n", 0, i)
+        j = block(text, i + 1)
+        b = text[i:j].replace(f'"Footprint" "{SW_FP_OLD}"', f'"Footprint" "{SW_FP}"')
+        assert f'"Footprint" "{SW_FP}"' in b, k
+        at = re.search(r'\(at ([0-9.]+) ([0-9.]+) -?[0-9.]+\)\n\t\t\(unit', b)
+        if '"MPN"' not in b:
+            pos = (float(at.group(1)), float(at.group(2)))
+            pin = b.index('\t\t(pin "1"')
+            b = b[:pin] + prop("MPN", SW_MPN, pos) + prop("Note", SW_NOTE, pos) + b[pin:]
+        text = text[:i] + b + text[j:]
+        n += 1
+    assert n == 7
+    return text
+
+
 if __name__ == "__main__":
     sch = Path(sys.argv[1]) / "sh101-sw-1u.kicad_sch"
     t = sch.read_text()
-    if "Conn_02x08_Odd_Even" not in t:
-        raise SystemExit("already edited")
-    sch.write_text(edit(t, CTL_SCH.read_text()))
-    LIB_FP.write_text(make_footprint())
-    print("wrote", LIB_FP)
+    if "Conn_02x08_Odd_Even" in t:
+        t = edit(t, CTL_SCH.read_text())
+    sch.write_text(retarget(t))
     print("edited", sch)
