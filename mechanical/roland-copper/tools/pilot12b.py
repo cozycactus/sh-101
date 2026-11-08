@@ -30,7 +30,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT))
 import fitlib as fl  # noqa: E402
 from shapely.geometry import LineString, Point, Polygon, box  # noqa: E402
+from shapely import affinity  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
+from board_extras import MOVES  # noqa: E402
 
 WORK = ROOT / "work"
 T12 = WORK / "t12"
@@ -107,7 +109,12 @@ def load_pads(geom):
         npth = p["attr"] == 3
         if not shapes and npth:
             shapes = {}
-        pads.append(fl.Pad(uuid=p["uuid"], ref=p["ref"], num=p["num"], net=p["net"], at=tuple(p["at"]),
+        at = tuple(p["at"])
+        if p["ref"] in MOVES:                           # R65: the resistor moves board_extras makes in the text
+            dx, dy = MOVES[p["ref"]][1]
+            at = (at[0] + dx, at[1] + dy)
+            shapes = {ly: affinity.translate(g, dx, dy) for ly, g in shapes.items()}
+        pads.append(fl.Pad(uuid=p["uuid"], ref=p["ref"], num=p["num"], net=p["net"], at=at,
                            shapes=shapes, drill=max(p["drill"]), npth=npth))
     return pads
 
@@ -409,7 +416,8 @@ def _where(ed, uuids):
     return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
 
 
-PTA = [f"RV{i}" for i in list(range(10, 22)) + [24]]
+PTA = [f"RV{i}" for i in list(range(10, 22)) + [24]] + ["RV22", "RV23", "RV25"]   # Task 12c: PTL30 sites too (net-less
+                                                                                # LED pins stand in for the lugs)
 
 
 def pta_geometry(cx, ref):
@@ -860,7 +868,8 @@ def route_pair(cx, net, ga, gb, widths, margin=4.0, oid=None, reason="conflict",
     ua = unary_union([g for _, g in ga])
     ub = unary_union([g for _, g in gb])
     pa, pb = nearest_points(ua, ub)
-    looks = [(False, True, margin), (True, True, margin), (True, True, 2 * margin)] if far else attempts(margin, allow_f)
+    looks = ([(False, True, margin), (True, True, margin), (True, True, 2 * margin), (False, False, 2 * margin),
+              (True, False, 2 * margin)] if far else attempts(margin, allow_f))
     for use_f, zones_hard, m in looks:
         bb = box(min(pa.x, pb.x) - m, min(pa.y, pb.y) - m, max(pa.x, pb.x) + m, max(pa.y, pb.y) + m)
         for w in widths:
@@ -1164,8 +1173,10 @@ def dead_ends(cx, net, info, region, max_d):
         items = sorted(u for u in i["c"] if u in ed.items)
         unions = sorted({_union_of(cx, u) for u in items} - {None})
         # Task 12c: every net this run gave a dead end is one-sided evidence for a piece that carries nothing
-        # (triage list, silk gap, R49 gate): it is taken back; only a drawing override keeps its net
-        weak = bool(unions) and all(why.get(un, "").startswith(WEAK_WHY) for un in unions)
+        # (triage list, silk gap, R49 gate): it is taken back; only a drawing override keeps its net.  A dead
+        # end cut off a union the transfer netted (base net; J5-Pin_6's 3.6 mm leftover of union 109 at 424, 211)
+        # carries nothing either: its net is taken back too
+        weak = bool(unions) and all(un not in why or why[un].startswith(WEAK_WHY) for un in unions)
         rec = {"net": net, "uuids": items, "unions": unions, "length_mm": round(sum(
             math.dist(ed.items[u].a, ed.items[u].b) for u in items if ed.items[u].kind == "segment"), 2),
             "bbox": [round(v, 2) for v in i["g"].bounds], "net_taken_back": weak}
@@ -1618,20 +1629,84 @@ def build(name="pilot", win=PILOT):
     reg = register(name, win)
     if STOP_AT:                                         # a quicker look: the windows up to STOP_AT only
         reg = reg[:[r["name"] for r in reg].index(STOP_AT) + 1]
-    cx = None
-    for r in reg:
+    cx, start = None, 0
+    keys = snapshot_keys(reg)
+    for k in range(len(reg) - 1, -1, -1):              # the last window whose snapshot is still valid
+        if reg[k]["name"] == FIX:
+            continue                                    # its input (KiCad's last DRC) is outside the key
+        got = load_snapshot(reg[k], keys[k])
+        if got is not None:
+            cx, start = got, k + 1
+            print("=== snapshot after", reg[k]["name"], flush=True)
+            break
+    for k in range(start, len(reg)):
+        r = reg[k]
         if cx is None:
             cx = Ctx(r["name"], r["window"])
         else:
             cx.next_window(r["name"], r["window"])
         report_window(cx)
+        if r["name"] != FIX:
+            save_snapshot(cx, r, keys[k])
     write_all(cx, reg)
     return cx
+
+
+SNAP = WORK / "t12b" / "snap"
+
+
+def snapshot_keys(reg):
+    """A key per window: the code, the inputs and the registry up to it.  Any change makes it (and every later
+    window's) stale, so a snapshot only saves re-running windows that would come out the same."""
+    import hashlib as hl
+    h = hl.sha256()
+    for f in (ROOT / "tools" / "pilot12b.py", ROOT / "tools" / "fitlib.py", ROOT / "tools" / "board_extras.py",
+              OVERRIDES_FILE, BASE.with_name(BASE.name + ".sha256")):
+        h.update(f.read_bytes())
+    out = []
+    for r in reg:
+        h.update(json.dumps(r, sort_keys=True).encode())
+        out.append(h.hexdigest())
+    return out
+
+
+def save_snapshot(cx, r, key):
+    import pickle
+    SNAP.mkdir(parents=True, exist_ok=True)
+    cx.ed._tree, pieces, cx.pieces = None, cx.pieces, None
+    try:
+        (SNAP / f"{r['name']}.pkl").write_bytes(pickle.dumps({"key": key, "cx": cx, "win": WIN}, protocol=5))
+    finally:
+        cx.pieces = pieces
+
+
+def load_snapshot(r, key):
+    import pickle
+    f = SNAP / f"{r['name']}.pkl"
+    if not f.exists():
+        return None
+    d = pickle.loads(f.read_bytes())
+    if d["key"] != key:
+        return None
+    set_window(d["win"])
+    return d["cx"]
+
+
+FIX = "fix"                                             # the last, board-wide window (Task 12c)
+UNCONNECTED = WORK / "t12c" / "kicad_unconnected.json"  # KiCad's unconnected pairs of the previous build
 
 
 def report_window(cx):
     name = cx.name
     print("=== window", name, WIN, flush=True)
+    if name == FIX:
+        import fixpass                                  # outside the snapshot key: re-tried without a rebuild
+        fixpass.fix_pass(cx)
+        narrow_pass(cx)
+        print("fix: kicad pairs", cx.log["kicad_pairs"])
+        print("far links", [(x["net"], x["len_mm"], x["vias"]) for x in cx.log["far_links"]])
+        (WORK / "t12b" / f"log_{name}.json").write_text(json.dumps(cx.log, indent=1, default=str))
+        return cx
     run_rules(cx)
     left = conflicts(cx.ed)
     print("links", len(cx.log["links"]), "failed", len(cx.log["link_failed"]), "rip-up", cx.log["ripup"])
@@ -1660,7 +1735,7 @@ def write_all(cx, reg, target=SCRATCH_PCB):
 
 
 def main(argv):
-    if not argv or argv[0] not in ("build", "merge", "install"):
+    if not argv or argv[0] not in ("build", "merge", "install", "pairs"):
         raise SystemExit(__doc__)
     if argv[0] == "build":
         name, win = "pilot", PILOT
@@ -1679,6 +1754,10 @@ def main(argv):
         build(name, win)
     elif argv[0] == "merge":
         merge()
+    elif argv[0] == "pairs":                            # pilot12b.py pairs <drc.json>: KiCad's unconnected list
+        UNCONNECTED.parent.mkdir(parents=True, exist_ok=True)
+        import fixpass
+        UNCONNECTED.write_text(json.dumps(fixpass.kicad_pairs(argv[1]), indent=1) + "\n")
     else:
         apply_to(CAND)
 

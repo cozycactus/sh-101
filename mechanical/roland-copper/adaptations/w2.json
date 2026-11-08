@@ -1,0 +1,1277 @@
+[
+ {
+  "id": "NET-u48",
+  "where": [
+   105.331,
+   166.72
+  ],
+  "reason": "netless_multinet",
+  "remove": [
+   "02a53b7b-3209-4431-8e0f-5227b7e6f41c",
+   "09dde21f-de24-43f6-87b7-96524bbba77e",
+   "289f1f40-820d-4f74-a303-685c007bfc28",
+   "2e5cb3e4-b43c-40cd-aff4-debcbe8d3949",
+   "4bb1f2dd-6722-4c13-a448-5de68618def0",
+   "5816369a-5634-4ae3-9cb3-6e87c8768461",
+   "5e6a9857-c53d-457b-89b8-2135b9dd389c",
+   "6c8e8bcb-8270-4df4-a226-5d83d89d52ec",
+   "6f4f35a4-bb32-4d4c-bd58-59569a6f9f5e",
+   "6ff67f59-c9ba-4eb3-ad74-74e9f9dc3438",
+   "7503da07-7e8b-4a9e-a677-9a0da789aa86",
+   "750c2be3-130d-41c9-95a7-5f90364a476d",
+   "98721b85-f332-4511-9639-df5e52548bc3",
+   "a663eac2-6ac1-4c8c-8708-db5fe1aafe17",
+   "aecdf516-c3e5-4dfb-b628-6690811771af",
+   "bb2d671a-719b-46df-844d-f8f20673cabc",
+   "c7fa7267-a0b4-425d-8571-42b755a8e0b8",
+   "d56f82fe-e1f5-48c9-9ff9-55677e927b74",
+   "dc901a74-6e65-47f5-b56e-a114107ebcb7",
+   "e1f9683e-1383-4eed-9372-ffdd9e44bfd0",
+   "e8d317e5-43aa-489e-8473-b25fe78cdc00",
+   "fc08d829-9640-45c0-b09a-dfc95bbb4ab4",
+   "fd11f298-55c4-4f08-9d60-2fd9db6b5e76"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 106.6869 168.71427)\n\t\t(end 107.32819 168.8889)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"02a53b7b-3209-4431-8e0f-5227b7e6f41c\")\n\t)",
+   "\n\t(segment\n\t\t(start 102.49129 164.69723)\n\t\t(end 103.07408 165.16297)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"09dde21f-de24-43f6-87b7-96524bbba77e\")\n\t)",
+   "\n\t(segment\n\t\t(start 108.8442 168.94703)\n\t\t(end 109.07739 169.00524)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"289f1f40-820d-4f74-a303-685c007bfc28\")\n\t)",
+   "\n\t(segment\n\t\t(start 109.07739 169.00524)\n\t\t(end 109.4856 168.94699)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"2e5cb3e4-b43c-40cd-aff4-debcbe8d3949\")\n\t)",
+   "\n\t(segment\n\t\t(start 109.4856 168.94699)\n\t\t(end 109.89392 168.71408)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"4bb1f2dd-6722-4c13-a448-5de68618def0\")\n\t)",
+   "\n\t(segment\n\t\t(start 99.86822 163.41651)\n\t\t(end 100.50958 163.47469)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"5816369a-5634-4ae3-9cb3-6e87c8768461\")\n\t)",
+   "\n\t(segment\n\t\t(start 109.89392 168.71408)\n\t\t(end 110.06885 168.71407)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"5e6a9857-c53d-457b-89b8-2135b9dd389c\")\n\t)",
+   "\n\t(segment\n\t\t(start 100.97587 163.76577)\n\t\t(end 101.55881 163.99863)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"6c8e8bcb-8270-4df4-a226-5d83d89d52ec\")\n\t)",
+   "\n\t(segment\n\t\t(start 105.87092 168.19033)\n\t\t(end 106.10412 168.24854)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"6f4f35a4-bb32-4d4c-bd58-59569a6f9f5e\")\n\t)",
+   "\n\t(segment\n\t\t(start 101.55881 163.99863)\n\t\t(end 101.9667 164.40615)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"6ff67f59-c9ba-4eb3-ad74-74e9f9dc3438\")\n\t)",
+   "\n\t(segment\n\t\t(start 101.9667 164.40615)\n\t\t(end 102.49129 164.69723)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"7503da07-7e8b-4a9e-a677-9a0da789aa86\")\n\t)",
+   "\n\t(segment\n\t\t(start 108.78585 169.00526)\n\t\t(end 108.8442 168.94703)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"750c2be3-130d-41c9-95a7-5f90364a476d\")\n\t)",
+   "\n\t(segment\n\t\t(start 110.7106 168.19004)\n\t\t(end 110.88552 168.19003)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"98721b85-f332-4511-9639-df5e52548bc3\")\n\t)",
+   "\n\t(segment\n\t\t(start 106.10412 168.24854)\n\t\t(end 106.45374 168.59784)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"a663eac2-6ac1-4c8c-8708-db5fe1aafe17\")\n\t)",
+   "\n\t(segment\n\t\t(start 103.07408 165.16297)\n\t\t(end 105.87092 168.19033)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"aecdf516-c3e5-4dfb-b628-6690811771af\")\n\t)",
+   "\n\t(segment\n\t\t(start 106.45374 168.59784)\n\t\t(end 106.6869 168.71427)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"bb2d671a-719b-46df-844d-f8f20673cabc\")\n\t)",
+   "\n\t(segment\n\t\t(start 100.50958 163.47469)\n\t\t(end 100.68455 163.41646)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"c7fa7267-a0b4-425d-8571-42b755a8e0b8\")\n\t)",
+   "\n\t(segment\n\t\t(start 99.28528 163.18366)\n\t\t(end 99.57671 163.3583)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"d56f82fe-e1f5-48c9-9ff9-55677e927b74\")\n\t)",
+   "\n\t(segment\n\t\t(start 107.50304 169.00533)\n\t\t(end 108.78585 169.00526)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"dc901a74-6e65-47f5-b56e-a114107ebcb7\")\n\t)",
+   "\n\t(segment\n\t\t(start 107.32819 168.8889)\n\t\t(end 107.50304 169.00533)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"e1f9683e-1383-4eed-9372-ffdd9e44bfd0\")\n\t)",
+   "\n\t(segment\n\t\t(start 110.06885 168.71407)\n\t\t(end 110.7106 168.19004)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"e8d317e5-43aa-489e-8473-b25fe78cdc00\")\n\t)",
+   "\n\t(segment\n\t\t(start 100.68455 163.41646)\n\t\t(end 100.97587 163.76577)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"fc08d829-9640-45c0-b09a-dfc95bbb4ab4\")\n\t)",
+   "\n\t(segment\n\t\t(start 99.57671 163.3583)\n\t\t(end 99.86822 163.41651)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"fd11f298-55c4-4f08-9d60-2fd9db6b5e76\")\n\t)"
+  ]
+ },
+ {
+  "id": "NET-u179",
+  "where": [
+   115.628,
+   180.597
+  ],
+  "reason": "netless_multinet",
+  "remove": [
+   "01313a29-3eb1-4490-aa70-f0310855d2b9",
+   "0b925a59-dd45-4b70-a1f2-2058005c82a9",
+   "0f807b09-907f-4a34-a42b-0141037de469",
+   "1d54b50a-7158-42c0-a81c-c1d53ed633fb",
+   "26ece89d-b794-4c8d-a254-9b8b1c7a97af",
+   "5a26090b-f333-41ba-bb31-a109563f48b3",
+   "672b5980-cdf5-4a48-a45f-b1f5ff2c5b8e",
+   "6f8a5300-65fb-4599-a173-525a7af442f4",
+   "7607edd8-7363-451f-824c-d727bc13c61a",
+   "7ac6f6cc-7b0b-4ccb-adcc-e9c6f8598150",
+   "84608d85-32f1-4626-9ab7-11435e159516",
+   "9e32a11b-050b-4e1f-8322-08d45262a1f9",
+   "9f79b1eb-dc5c-46c0-ba22-306535f483d9",
+   "a13b6b42-b975-45d2-83ed-cf6b202c1c1f",
+   "dd7e3c81-233b-41ab-a52a-30655308bd6e",
+   "fbc18325-4c70-4c7a-bb7a-cd830ff85be5",
+   "fc7e5fa6-c8ee-45ac-a9a9-95cfcb57f8a3",
+   "fdd9da3d-3de0-41aa-bbaa-78d1929911ee"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 114.4914 182.22123)\n\t\t(end 114.08312 182.39592)\n\t\t(width 2.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"01313a29-3eb1-4490-aa70-f0310855d2b9\")\n\t)",
+   "\n\t(segment\n\t\t(start 118.40149 177.15572)\n\t\t(end 118.40122 177.56327)\n\t\t(width 1.2)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"0b925a59-dd45-4b70-a1f2-2058005c82a9\")\n\t)",
+   "\n\t(segment\n\t\t(start 118.40122 177.56327)\n\t\t(end 117.64277 178.20375)\n\t\t(width 1.2)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"0f807b09-907f-4a34-a42b-0141037de469\")\n\t)",
+   "\n\t(segment\n\t\t(start 117.64277 178.20375)\n\t\t(end 117.1761 178.49489)\n\t\t(width 2.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"1d54b50a-7158-42c0-a81c-c1d53ed633fb\")\n\t)",
+   "\n\t(segment\n\t\t(start 115.60029 180.7074)\n\t\t(end 115.54182 180.94029)\n\t\t(width 2.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"26ece89d-b794-4c8d-a254-9b8b1c7a97af\")\n\t)",
+   "\n\t(segment\n\t\t(start 116.65074 179.36824)\n\t\t(end 116.24227 179.83404)\n\t\t(width 2.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"5a26090b-f333-41ba-bb31-a109563f48b3\")\n\t)",
+   "\n\t(segment\n\t\t(start 113.38314 182.80351)\n\t\t(end 113.32464 183.09462)\n\t\t(width 0.8)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"672b5980-cdf5-4a48-a45f-b1f5ff2c5b8e\")\n\t)",
+   "\n\t(segment\n\t\t(start 116.8259 179.0189)\n\t\t(end 116.70924 179.07713)\n\t\t(width 2.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"6f8a5300-65fb-4599-a173-525a7af442f4\")\n\t)",
+   "\n\t(segment\n\t\t(start 113.32464 183.09462)\n\t\t(end 113.14956 183.32752)\n\t\t(width 0.8)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"7607edd8-7363-451f-824c-d727bc13c61a\")\n\t)",
+   "\n\t(segment\n\t\t(start 115.54182 180.94029)\n\t\t(end 115.30843 181.17319)\n\t\t(width 2.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"7ac6f6cc-7b0b-4ccb-adcc-e9c6f8598150\")\n\t)",
+   "\n\t(segment\n\t\t(start 113.14956 183.32752)\n\t\t(end 112.97432 183.7933)\n\t\t(width 0.8)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"84608d85-32f1-4626-9ab7-11435e159516\")\n\t)",
+   "\n\t(segment\n\t\t(start 117.1761 178.49489)\n\t\t(end 116.8259 179.0189)\n\t\t(width 2.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"9e32a11b-050b-4e1f-8322-08d45262a1f9\")\n\t)",
+   "\n\t(segment\n\t\t(start 116.24227 179.83404)\n\t\t(end 115.89195 180.53272)\n\t\t(width 2.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"9f79b1eb-dc5c-46c0-ba22-306535f483d9\")\n\t)",
+   "\n\t(segment\n\t\t(start 115.89195 180.53272)\n\t\t(end 115.60029 180.7074)\n\t\t(width 2.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"a13b6b42-b975-45d2-83ed-cf6b202c1c1f\")\n\t)",
+   "\n\t(segment\n\t\t(start 115.19158 181.52253)\n\t\t(end 114.4914 182.22123)\n\t\t(width 2.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"dd7e3c81-233b-41ab-a52a-30655308bd6e\")\n\t)",
+   "\n\t(segment\n\t\t(start 115.30843 181.17319)\n\t\t(end 115.19158 181.52253)\n\t\t(width 2.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"fbc18325-4c70-4c7a-bb7a-cd830ff85be5\")\n\t)",
+   "\n\t(segment\n\t\t(start 114.08312 182.39592)\n\t\t(end 113.38314 182.80351)\n\t\t(width 0.8)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"fc7e5fa6-c8ee-45ac-a9a9-95cfcb57f8a3\")\n\t)",
+   "\n\t(segment\n\t\t(start 116.70924 179.07713)\n\t\t(end 116.65074 179.36824)\n\t\t(width 2.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"fdd9da3d-3de0-41aa-bbaa-78d1929911ee\")\n\t)"
+  ]
+ },
+ {
+  "id": "NET-u237",
+  "where": [
+   65.992,
+   183.498
+  ],
+  "reason": "netless_multinet",
+  "remove": [
+   "96ec40e8-1722-49d1-9133-2b0deb7d3e76",
+   "96ef603a-ebed-4283-8fc3-f91b0e1bd0e7"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 66.96823 183.79602)\n\t\t(end 67.25963 184.02889)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"96ec40e8-1722-49d1-9133-2b0deb7d3e76\")\n\t)",
+   "\n\t(segment\n\t\t(start 66.4436 183.56317)\n\t\t(end 66.96823 183.79602)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"96ef603a-ebed-4283-8fc3-f91b0e1bd0e7\")\n\t)"
+  ]
+ },
+ {
+  "id": "NET-u246",
+  "where": [
+   111.073,
+   185.821
+  ],
+  "reason": "netless_multinet",
+  "remove": [
+   "0ceba125-eadd-48ee-9328-edf77e32d1e1",
+   "1a1e257b-50f8-4538-b760-a35652f88f82",
+   "1b02b9c5-d4df-412a-8cce-a0d683986b64",
+   "3f6f8a47-406c-4f8e-a8e0-5393ba4555fb",
+   "5a3eb2d6-3147-46e3-bb90-d20162dcb807",
+   "d6675b9a-e8ab-4780-afae-da57708e5bf8"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 110.87325 186.70451)\n\t\t(end 110.75652 186.87918)\n\t\t(width 0.8)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"0ceba125-eadd-48ee-9328-edf77e32d1e1\")\n\t)",
+   "\n\t(segment\n\t\t(start 111.63289 184.25916)\n\t\t(end 111.57435 184.60849)\n\t\t(width 0.8)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"1a1e257b-50f8-4538-b760-a35652f88f82\")\n\t)",
+   "\n\t(segment\n\t\t(start 110.75652 186.87918)\n\t\t(end 110.7564 187.05385)\n\t\t(width 0.8)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"1b02b9c5-d4df-412a-8cce-a0d683986b64\")\n\t)",
+   "\n\t(segment\n\t\t(start 110.87379 185.88941)\n\t\t(end 110.87325 186.70451)\n\t\t(width 0.8)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"3f6f8a47-406c-4f8e-a8e0-5393ba4555fb\")\n\t)",
+   "\n\t(segment\n\t\t(start 111.57435 184.60849)\n\t\t(end 111.1658 185.19073)\n\t\t(width 0.8)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"5a3eb2d6-3147-46e3-bb90-d20162dcb807\")\n\t)",
+   "\n\t(segment\n\t\t(start 111.1658 185.19073)\n\t\t(end 110.87379 185.88941)\n\t\t(width 0.8)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"d6675b9a-e8ab-4780-afae-da57708e5bf8\")\n\t)"
+  ]
+ },
+ {
+  "id": "NET-u265",
+  "where": [
+   66.622,
+   186.598
+  ],
+  "reason": "netless_multinet",
+  "remove": [
+   "174356b7-5aab-45b1-983b-603b96e9d661",
+   "1e8c986c-4284-47ae-99f3-f2c6e53d3966",
+   "223fc3e4-dbc3-468b-97ae-b7ba933d5d78",
+   "26f8108f-1704-4023-afdd-679211a6332e",
+   "2c204526-74b2-44e5-8b14-05a109320733",
+   "45098332-b495-4406-ac60-e9a115120490",
+   "46d0ea48-e105-4531-889f-5925b296742f",
+   "484c0cf8-0c0f-44e6-8efa-7650d7cac188",
+   "52fe3308-003b-45c8-b63e-5e6e9eff3188",
+   "6e9b7917-5337-4117-b73e-5fb74515ced6",
+   "7b37bf74-4cb4-4404-87b9-4e9ddf06099d",
+   "7bbe524d-4eb3-4c0f-8ab8-e200770b6cb4",
+   "823847f4-5a14-421e-91ce-fb25bf77347f",
+   "a1b428ae-b2ca-423b-9c2f-e9e85dae1731",
+   "b7a3f56e-1f9c-459f-88cc-98cbe6301273",
+   "c1175629-0782-4085-bd79-acd1d1f4f471",
+   "e2dfe58c-c0a7-46ee-95a4-25d74971d119",
+   "f5607f05-aa35-4f34-a935-fedbc2df498a",
+   "f6858917-6505-44a6-9ec8-711035e2d989",
+   "f8e96152-b331-4398-847c-ac4538dc0c6f",
+   "fd39bd5a-310a-4214-ae85-aa109d99c54c"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 65.39226 186.24142)\n\t\t(end 65.74215 186.18318)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"174356b7-5aab-45b1-983b-603b96e9d661\")\n\t)",
+   "\n\t(segment\n\t\t(start 64.98425 186.00856)\n\t\t(end 65.15906 186.18322)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"1e8c986c-4284-47ae-99f3-f2c6e53d3966\")\n\t)",
+   "\n\t(segment\n\t\t(start 68.42396 186.82346)\n\t\t(end 68.77362 187.11455)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"223fc3e4-dbc3-468b-97ae-b7ba933d5d78\")\n\t)",
+   "\n\t(segment\n\t\t(start 66.67495 186.41601)\n\t\t(end 66.9665 186.416)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"26f8108f-1704-4023-afdd-679211a6332e\")\n\t)",
+   "\n\t(segment\n\t\t(start 62.94373 185.54291)\n\t\t(end 63.23516 185.71756)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"2c204526-74b2-44e5-8b14-05a109320733\")\n\t)",
+   "\n\t(segment\n\t\t(start 69.7645 187.69671)\n\t\t(end 70.69675 188.74464)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"45098332-b495-4406-ac60-e9a115120490\")\n\t)",
+   "\n\t(segment\n\t\t(start 70.69675 188.74464)\n\t\t(end 70.8131 189.15219)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"46d0ea48-e105-4531-889f-5925b296742f\")\n\t)",
+   "\n\t(segment\n\t\t(start 68.24903 186.82347)\n\t\t(end 68.42396 186.82346)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"484c0cf8-0c0f-44e6-8efa-7650d7cac188\")\n\t)",
+   "\n\t(segment\n\t\t(start 62.65218 185.54293)\n\t\t(end 62.94373 185.54291)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"52fe3308-003b-45c8-b63e-5e6e9eff3188\")\n\t)",
+   "\n\t(segment\n\t\t(start 67.72444 186.5324)\n\t\t(end 68.24903 186.82347)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"6e9b7917-5337-4117-b73e-5fb74515ced6\")\n\t)",
+   "\n\t(segment\n\t\t(start 69.00682 187.17276)\n\t\t(end 69.58961 187.6385)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"7b37bf74-4cb4-4404-87b9-4e9ddf06099d\")\n\t)",
+   "\n\t(segment\n\t\t(start 68.77362 187.11455)\n\t\t(end 69.00682 187.17276)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"7bbe524d-4eb3-4c0f-8ab8-e200770b6cb4\")\n\t)",
+   "\n\t(segment\n\t\t(start 63.23516 185.71756)\n\t\t(end 64.51785 185.89215)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"823847f4-5a14-421e-91ce-fb25bf77347f\")\n\t)",
+   "\n\t(segment\n\t\t(start 65.74215 186.18318)\n\t\t(end 66.67495 186.41601)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"a1b428ae-b2ca-423b-9c2f-e9e85dae1731\")\n\t)",
+   "\n\t(segment\n\t\t(start 65.15906 186.18322)\n\t\t(end 65.39226 186.24142)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"b7a3f56e-1f9c-459f-88cc-98cbe6301273\")\n\t)",
+   "\n\t(segment\n\t\t(start 62.53568 185.36827)\n\t\t(end 62.65218 185.54293)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"c1175629-0782-4085-bd79-acd1d1f4f471\")\n\t)",
+   "\n\t(segment\n\t\t(start 66.9665 186.416)\n\t\t(end 67.25793 186.59064)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"e2dfe58c-c0a7-46ee-95a4-25d74971d119\")\n\t)",
+   "\n\t(segment\n\t\t(start 69.58961 187.6385)\n\t\t(end 69.7645 187.69671)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"f5607f05-aa35-4f34-a935-fedbc2df498a\")\n\t)",
+   "\n\t(segment\n\t\t(start 64.51785 185.89215)\n\t\t(end 64.63439 186.00858)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"f6858917-6505-44a6-9ec8-711035e2d989\")\n\t)",
+   "\n\t(segment\n\t\t(start 67.25793 186.59064)\n\t\t(end 67.72444 186.5324)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"f8e96152-b331-4398-847c-ac4538dc0c6f\")\n\t)",
+   "\n\t(segment\n\t\t(start 64.63439 186.00858)\n\t\t(end 64.98425 186.00856)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"fd39bd5a-310a-4214-ae85-aa109d99c54c\")\n\t)"
+  ]
+ },
+ {
+  "id": "PTA-RV10-bottom-lanes",
+  "where": [
+   95.841,
+   205.226
+  ],
+  "reason": "part_pinout",
+  "remove": [
+   "33ca0a57-ecee-49ad-9872-dfead1f9fdd4",
+   "44118e1f-3293-4c8c-95f8-a630629f4123",
+   "dcd762ba-7639-41f3-9b11-28ec1c905374",
+   "3fc80c25-12b7-4db5-b7f3-aeb87966d5b9",
+   "dafc1b42-ccc4-42cb-87d7-75b1154ed5a7",
+   "ebd87980-5e4f-4ab7-9205-6d3bc4611c5a",
+   "3541da05-c1f0-46a8-a8ec-9e67a9812285",
+   "9ab528a7-43a9-4c28-b7f7-44430b5cd4c8",
+   "3cda87d6-5f75-47f2-9a8c-55752a49dca0",
+   "16ef03b0-398f-4e1e-b301-e04fe508d87d",
+   "b6fb71d8-df8d-483f-8125-b5a822e643c1",
+   "f193041a-75c5-44e2-b0a0-46ee470017e9",
+   "2887aba4-3d4f-4ad2-b860-52eff2afda17",
+   "5c7f6df3-52f0-476e-a813-26d1ce820a17",
+   "5749c539-6bde-4993-8e74-dc17b80df9c7"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 90.33446 207.66551)\n\t\t(end 90.39635 207.67403)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"1642d961-8898-53c6-8efb-f212b982774b\")\n\t)",
+   "\n\t(segment\n\t\t(start 90.33338 209.29572)\n\t\t(end 90.39635 209.29347)\n\t\t(width 0.8)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_3)\")\n\t\t(uuid \"76edf2da-1a4c-587a-8a81-b9f5393df590\")\n\t)",
+   "\n\t(segment\n\t\t(start 96.37439 209.44699)\n\t\t(end 96.74707 209.81933)\n\t\t(width 0.318)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"a2d030bc-af56-566e-a749-f706aa2d1cbc\")\n\t)"
+  ],
+  "also": [
+   "CUT-RV10.1@94.1,208.5",
+   "NARROW-RV10.2@97.6,208.5"
+  ]
+ },
+ {
+  "id": "PTA-RV10-old-land-1",
+  "where": [
+   97.676,
+   202.698
+  ],
+  "reason": "part_pinout",
+  "remove": [
+   "f9587523-2ebb-4b1f-9451-6ff091580304",
+   "aa4cdd74-ab47-4a81-8e12-b007a24d75a6",
+   "9fe5a6c7-aefa-4c63-a7d3-7025c675e688"
+  ],
+  "add": [],
+  "also": [
+   "CUT-RV10.x@100.1,204.3"
+  ]
+ },
+ {
+  "id": "PTA-RV10-old-land-2",
+  "where": [
+   94.027,
+   202.697
+  ],
+  "reason": "part_pinout",
+  "remove": [
+   "eaccd031-1838-4c04-9d4a-4d0557b7d76d",
+   "74dd9638-a034-4344-8ab4-f299f0138b01",
+   "ab9fa788-f268-4016-8b81-f64f43a23809"
+  ],
+  "add": []
+ },
+ {
+  "id": "PTA-RV10-old-land-3",
+  "where": [
+   97.832,
+   167.584
+  ],
+  "reason": "part_pinout",
+  "remove": [
+   "f567a8dd-6161-49a0-96c8-c045729a1425",
+   "df8de0f1-af1c-4d5f-8f65-5f060873a69a",
+   "b5a1b92a-61b8-462a-a819-e4c85a54dc81",
+   "8441cb7d-ce0c-452a-ac85-0f1200850f98"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 100.27125 171.15996)\n\t\t(end 100.21072 171.05773)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D35-A)\")\n\t\t(uuid \"25ca188c-47a7-5cba-bd8f-d3708210f179\")\n\t)"
+  ],
+  "also": [
+   "CUT-RV10.x@100.1,169.1"
+  ]
+ },
+ {
+  "id": "PTA-RV10-centre-land",
+  "where": [
+   95.94,
+   197.247
+  ],
+  "reason": "netless_multinet",
+  "remove": [
+   "c0646527-6441-4b43-9c25-a327ef8228ea"
+  ],
+  "add": []
+ },
+ {
+  "id": "CUT-J1.1@84.6,215.6",
+  "where": [
+   84.6,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "011c1e33-88f3-4259-8e35-1c2f5fd35ffa"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 82.89 215.48057)\n\t\t(end 81.69951 215.46772)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"78a1e954-1a95-56e0-ad79-ea73ab62c7bd\")\n\t)"
+  ],
+  "also": [
+   "CUT-J1.2@87.1,215.6"
+  ]
+ },
+ {
+  "id": "NARROW-J1.1@84.6,215.6",
+  "where": [
+   84.6,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "cccd0a9c-d512-4ae9-85a8-b53997a8b1f1",
+   "6ed99418-8104-4f97-bda7-258ea69e0815",
+   "e821a51a-3d61-4d0d-b8f9-b462798225db"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 86.12396 217.09766)\n\t\t(end 83.85587 217.0978)\n\t\t(width 0.475)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"5576d222-0cc2-5730-965a-0334b39e381e\")\n\t)",
+   "\n\t(segment\n\t\t(start 83.85587 217.0978)\n\t\t(end 83.79753 217.15602)\n\t\t(width 0.476)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"200a7ed6-23a8-58e5-9389-0e64bbb1f49d\")\n\t)",
+   "\n\t(segment\n\t\t(start 83.79753 217.15602)\n\t\t(end 83.19795 217.2004)\n\t\t(width 0.592)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"849b4b8d-9299-581f-a2d7-dbf6a4fb570f\")\n\t)",
+   "\n\t(segment\n\t\t(start 83.19795 217.2004)\n\t\t(end 82.2231 217.27256)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"292ee35a-6cc9-5db8-99e4-1155cbef3a0e\")\n\t)",
+   "\n\t(segment\n\t\t(start 88.09131 217.09754)\n\t\t(end 86.18885 217.09766)\n\t\t(width 0.483)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"336615f2-3cb0-5457-95b0-88a152f26308\")\n\t)",
+   "\n\t(segment\n\t\t(start 86.18885 217.09766)\n\t\t(end 86.12396 217.09766)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"2dc86f66-8ad4-589f-bf92-4afe167227a4\")\n\t)",
+   "\n\t(segment\n\t\t(start 90.73638 217.09739)\n\t\t(end 90.63153 217.0974)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"f2860dfc-46bd-55eb-b9ca-09036610c04f\")\n\t)",
+   "\n\t(segment\n\t\t(start 90.63153 217.0974)\n\t\t(end 88.72862 217.0975)\n\t\t(width 0.483)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"b37cd70a-1897-5e19-85b2-58424fef9232\")\n\t)",
+   "\n\t(segment\n\t\t(start 88.72862 217.0975)\n\t\t(end 88.09131 217.09754)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"d29c1d7a-5095-5361-935c-fbea975ede91\")\n\t)"
+  ],
+  "also": [
+   "NARROW-J1.2@87.1,215.6",
+   "NARROW-J1.3@89.7,215.6"
+  ]
+ },
+ {
+  "id": "NARROW-J1.10@107.5,215.6",
+  "where": [
+   107.46,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "3f73e127-e750-4221-b456-536a5958c680",
+   "031d6ad5-36c4-4626-9908-3352aff4a643"
+  ],
+  "add": [],
+  "also": [
+   "CUT-J1.9@104.9,215.6",
+   "PRUNE-Net-(J1-Pin_7)-106.06,214.69"
+  ]
+ },
+ {
+  "id": "CUT-J1.10@107.5,215.6",
+  "where": [
+   107.46,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "d17bb743-3462-4777-ae66-dd4f8eaa13a1",
+   "1e620a62-05f6-4f35-b58b-eb0f64b893b1",
+   "f73f3237-1415-4859-9491-e413abc9d028",
+   "eeea4167-c11e-4922-b13a-e8b74b8b0b9d",
+   "5a24d9e8-7e8d-4989-8bf9-3055927ae821",
+   "b59a23b8-3b4e-41a9-adab-208fc19c7e34",
+   "b5aa0fbd-6960-4eba-a0c8-531266db2118"
+  ],
+  "add": [],
+  "also": [
+   "CUT-J1.11@110.0,215.6"
+  ]
+ },
+ {
+  "id": "CUT-J1.11@110.0,215.6",
+  "where": [
+   110.0,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "ac9464ec-5b56-4f52-b091-4b5ce10f1f9e",
+   "42ce08ab-bee3-471c-9def-0dd689b0b9c9"
+  ],
+  "add": [],
+  "also": [
+   "CUT-J1.12@112.5,215.6"
+  ]
+ },
+ {
+  "id": "CUT-J1.12@112.5,215.6",
+  "where": [
+   112.54,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "33cce71f-a8a5-44a0-a16c-041094d1759c",
+   "3bd85b14-e85d-40ce-b279-085154cdf94a"
+  ],
+  "add": [],
+  "also": [
+   "PRUNE-Net-(J1-Pin_7)-114.00,216.28"
+  ]
+ },
+ {
+  "id": "NARROW-J1.2@87.1,215.6",
+  "where": [
+   87.14,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "22a3f8a7-df51-4cb9-822e-ca60364b3aba"
+  ],
+  "add": [],
+  "also": [
+   "CUT-J1.3@89.7,215.6"
+  ]
+ },
+ {
+  "id": "CUT-J1.2@87.1,215.6",
+  "where": [
+   87.14,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "ed53fd78-91bd-4113-b7cd-a0debc706661",
+   "b84fad6d-b808-46e7-9e5f-3528a54f1639"
+  ],
+  "add": []
+ },
+ {
+  "id": "NARROW-J1.3@89.7,215.6",
+  "where": [
+   89.68,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "478fb585-1af2-4b3f-93cb-ae2f4d2f3832"
+  ],
+  "add": [],
+  "also": [
+   "CUT-J1.4@92.2,215.6",
+   "CUT-J1.5@94.8,215.6",
+   "CUT-J1.6@97.3,215.6"
+  ]
+ },
+ {
+  "id": "CUT-J1.3@89.7,215.6",
+  "where": [
+   89.68,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "7c516be1-b4bc-48db-a58e-55231470d29e",
+   "add5a287-0c6c-404d-a370-b59bac40de38",
+   "dcb1a56f-1dfb-4217-a2a6-14e506c8b3a7",
+   "84e760d8-025f-49e5-b089-27ee31bab076",
+   "363314d2-f40c-497d-8691-6518ce8e2741"
+  ],
+  "add": []
+ },
+ {
+  "id": "NARROW-J1.4@92.2,215.6",
+  "where": [
+   92.22,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "4e9e356f-376a-41a5-afec-579b274dc382"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 93.3603 217.09723)\n\t\t(end 93.16123 217.10234)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"0937b859-0c1d-5742-bb9b-656c9ecc1976\")\n\t)",
+   "\n\t(segment\n\t\t(start 93.16123 217.10234)\n\t\t(end 91.3537 217.14873)\n\t\t(width 0.536)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"ce7fe103-b5cd-5626-b4b0-3d6426b0b765\")\n\t)",
+   "\n\t(segment\n\t\t(start 91.3537 217.14873)\n\t\t(end 91.0862 217.15559)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"35e243d8-a099-580a-a12e-d110a29c341e\")\n\t)"
+  ]
+ },
+ {
+  "id": "NARROW-J1.5@94.8,215.6",
+  "where": [
+   94.76,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "511fe033-76bf-429b-9247-cd1d392856ce",
+   "6b16ce29-77dc-4aec-88b4-fcfc22f857a5",
+   "6b2250be-14c8-4c51-a87e-581d0210a28f",
+   "f426cea4-a21e-47e5-a464-e01f4161db64",
+   "d54e9b68-addc-425a-ade6-1cbd4375e290"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 95.05123 217.15536)\n\t\t(end 94.40983 217.15539)\n\t\t(width 0.599)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"f984398a-fdc2-5082-a437-b0c5cb84a087\")\n\t)",
+   "\n\t(segment\n\t\t(start 94.29321 217.1554)\n\t\t(end 93.91055 217.15542)\n\t\t(width 0.728)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"7a184777-bec0-5978-b303-0ddd8ee643af\")\n\t)",
+   "\n\t(segment\n\t\t(start 93.91055 217.15542)\n\t\t(end 93.41857 217.15545)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"db2e03d4-8e20-5d27-b1f1-11c1c4768981\")\n\t)",
+   "\n\t(segment\n\t\t(start 95.34274 217.21356)\n\t\t(end 95.05123 217.15536)\n\t\t(width 0.653)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"30e9ef88-e113-5ff7-875f-dcab1342bd29\")\n\t)",
+   "\n\t(segment\n\t\t(start 94.40983 217.15539)\n\t\t(end 94.35148 217.21362)\n\t\t(width 0.676)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"c97ac198-b23c-53dd-8c8c-9ae6de840984\")\n\t)",
+   "\n\t(segment\n\t\t(start 94.35148 217.21362)\n\t\t(end 94.29321 217.1554)\n\t\t(width 0.728)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"9b7d07d6-47f5-54d8-b710-d9feaeebe259\")\n\t)"
+  ]
+ },
+ {
+  "id": "NARROW-J1.6@97.3,215.6",
+  "where": [
+   97.3,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "6afbcb20-2283-48b3-bd24-ac417e8c9a70",
+   "067f24d6-d442-41ef-a32c-fb44422db7d7"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 98.01717 217.2134)\n\t\t(end 96.58302 217.21349)\n\t\t(width 0.715)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"375452a6-664b-5281-af9d-b86cb8f68a32\")\n\t)",
+   "\n\t(segment\n\t\t(start 96.58302 217.21349)\n\t\t(end 95.34274 217.21356)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"970055a0-1929-57ff-99da-554d30ec0246\")\n\t)",
+   "\n\t(segment\n\t\t(start 99.71594 217.2133)\n\t\t(end 99.12265 217.21333)\n\t\t(width 0.718)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"fb4edfdd-12e9-55ae-a2aa-c76b5cf02e53\")\n\t)",
+   "\n\t(segment\n\t\t(start 99.12265 217.21333)\n\t\t(end 98.01717 217.2134)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"d6a4978b-b120-588a-a9d1-f0c9b405d68b\")\n\t)"
+  ],
+  "also": [
+   "CUT-J1.7@99.8,215.6",
+   "NARROW-J1.7@99.8,215.6"
+  ]
+ },
+ {
+  "id": "NARROW-J1.7@99.8,215.6",
+  "where": [
+   99.84,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "9908b4a6-7d7b-48f3-9deb-887c8fa13061",
+   "d8b77e93-5758-478b-bca0-24ef499b45d7",
+   "bc8d4a67-33eb-4e8b-8fdd-752d68cfb282"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 99.89326 213.60355)\n\t\t(end 99.86792 213.75478)\n\t\t(width 1)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"b95b665d-ff20-5baf-b74a-01cec51718ec\")\n\t)",
+   "\n\t(segment\n\t\t(start 99.86792 213.75478)\n\t\t(end 99.83472 213.95288)\n\t\t(width 0.783)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"8e803b44-38a0-5712-bdd2-2efc3d6aed0b\")\n\t)",
+   "\n\t(segment\n\t\t(start 101.05713 217.09678)\n\t\t(end 100.76681 217.10997)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"d27d9b4e-b7c5-5eff-8e81-1ee4920988f6\")\n\t)",
+   "\n\t(segment\n\t\t(start 100.76681 217.10997)\n\t\t(end 99.77429 217.15508)\n\t\t(width 0.583)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"cbcec2eb-896f-5e28-be87-4586a120f38a\")\n\t)",
+   "\n\t(segment\n\t\t(start 99.77429 217.15508)\n\t\t(end 99.71594 217.2133)\n\t\t(width 0.598)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"34dfb706-4bea-598e-9697-556997adda62\")\n\t)"
+  ]
+ },
+ {
+  "id": "NARROW-J1.8@102.4,215.6",
+  "where": [
+   102.38,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "5f4d48a5-058f-406b-b0b8-24af13f29dbb"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 102.45888 213.6034)\n\t\t(end 102.42518 213.9044)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"0d94063b-7992-50de-9712-2931e0e2bfc9\")\n\t)",
+   "\n\t(segment\n\t\t(start 102.42518 213.9044)\n\t\t(end 102.40022 214.1274)\n\t\t(width 0.433)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"95804d8e-152b-5ea8-a7bd-0d538d609180\")\n\t)"
+  ]
+ },
+ {
+  "id": "CUT-J1.8@102.4,215.6",
+  "where": [
+   102.38,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "ccdb1b62-e6ab-4776-a785-25c683bf94f7",
+   "2fadda91-d871-4026-aa40-79a79e6e9d8c",
+   "de284682-47a0-4fb6-9633-254eb85f0f54",
+   "df1cbe62-6bba-49d8-8eac-cdded823e98a",
+   "ddc4a254-669d-4aab-8e74-32dc569fd253"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 101.35077 216.96353)\n\t\t(end 101.05713 217.09678)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"3c2db71f-2d39-5d46-9ed5-aebf53c7bcf6\")\n\t)"
+  ]
+ },
+ {
+  "id": "NARROW-J1.9@104.9,215.6",
+  "where": [
+   104.92,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "90fd0295-9436-48cd-ad3d-9c7b02eb7d8e"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 104.90779 213.7197)\n\t\t(end 104.9077 213.85409)\n\t\t(width 0.8)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_7)\")\n\t\t(uuid \"0380dcf4-d793-5f9d-b6b0-85401ea2693d\")\n\t)",
+   "\n\t(segment\n\t\t(start 104.9077 213.85409)\n\t\t(end 104.9076 214.01081)\n\t\t(width 0.667)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_7)\")\n\t\t(uuid \"e16bdaa1-9fc0-5878-8f44-1fe54326572c\")\n\t)"
+  ]
+ },
+ {
+  "id": "CUT-J1.9@104.9,215.6",
+  "where": [
+   104.92,
+   215.6
+  ],
+  "reason": "connector_shift",
+  "remove": [
+   "ce4d00e0-9af4-4c15-bebf-ca75ca443eba"
+  ],
+  "add": []
+ },
+ {
+  "id": "CUT-RV10.x@100.1,204.3",
+  "where": [
+   100.091,
+   204.302
+  ],
+  "reason": "part_pinout",
+  "remove": [
+   "c389b5a6-35c3-40c2-a312-3f33ce660a73",
+   "d4a61bbc-294f-4d42-bb14-5a0ece2e7b4b",
+   "bf64834a-b86c-446e-9bed-2b104a06024a",
+   "09725c1e-a8b0-489b-8579-74bdd63f4267",
+   "640d4fd7-e270-4b09-844c-fc7f7ad3ba0a",
+   "f022e719-94d2-4fec-8872-5f077de03b29"
+  ],
+  "add": []
+ },
+ {
+  "id": "NARROW-RV10.x@100.1,204.3",
+  "where": [
+   100.091,
+   204.302
+  ],
+  "reason": "part_pinout",
+  "remove": [
+   "1f35002c-ec31-4ec8-967a-7726c896b74c"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 101.99803 205.10307)\n\t\t(end 102.23104 205.45238)\n\t\t(width 1.117)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(R168-Pad1)\")\n\t\t(uuid \"7d16338f-f1ca-5f58-b407-04ea03eb69a6\")\n\t)"
+  ]
+ },
+ {
+  "id": "CUT-RV10.1@94.1,208.5",
+  "where": [
+   94.091,
+   208.452
+  ],
+  "reason": "part_pinout",
+  "remove": [
+   "26d05a85-0479-4ad4-90b8-af8a1eae969d",
+   "fbe50cb2-81cb-447b-a601-04f34fd8bddb",
+   "3a532b00-046a-4136-b54f-660bbb0fbcea"
+  ],
+  "add": []
+ },
+ {
+  "id": "NARROW-RV10.1@94.1,208.5",
+  "where": [
+   94.091,
+   208.452
+  ],
+  "reason": "part_pinout",
+  "remove": [
+   "5dca6c31-91fb-4927-9435-5f45b1dd490c"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 94.35623 210.05236)\n\t\t(end 94.58123 210.34145)\n\t\t(width 0.381)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_3)\")\n\t\t(uuid \"708b4dfd-74da-561f-869e-8d773e1e3bb2\")\n\t)",
+   "\n\t(segment\n\t\t(start 94.58123 210.34145)\n\t\t(end 94.76405 210.57633)\n\t\t(width 0.8)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_3)\")\n\t\t(uuid \"8981b3dc-5031-5337-ab5d-ab7dd02413d5\")\n\t)"
+  ]
+ },
+ {
+  "id": "NARROW-RV10.2@97.6,208.5",
+  "where": [
+   97.591,
+   208.452
+  ],
+  "reason": "part_pinout",
+  "remove": [
+   "0e6446a5-9b7b-4864-b757-015f295a45d5"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 96.74707 209.81933)\n\t\t(end 96.88454 210.14011)\n\t\t(width 0.402)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"6a72cb44-9c76-56d3-b10d-916385dc545c\")\n\t)",
+   "\n\t(segment\n\t\t(start 96.88454 210.14011)\n\t\t(end 96.92172 210.22687)\n\t\t(width 0.7)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"bf09b4c1-ea0a-545e-8a77-50f3d4577ff9\")\n\t)"
+  ]
+ },
+ {
+  "id": "NARROW-RV9.x@65.1,181.1",
+  "where": [
+   65.065,
+   181.109
+  ],
+  "reason": "part_pinout",
+  "remove": [
+   "7d38bf0f-2ae3-4ce4-97dd-6639fd3eabfe",
+   "d4df3bb1-574a-49fc-93ea-faf6b339df79"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 64.11158 183.03931)\n\t\t(end 64.86956 183.09749)\n\t\t(width 0.445)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"a04132ab-4628-50b7-8699-bdde44115903\")\n\t)",
+   "\n\t(segment\n\t\t(start 64.86956 183.09749)\n\t\t(end 65.29442 183.22318)\n\t\t(width 0.457)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"bb3dc0f7-871f-5bd5-8439-2e2064b1d130\")\n\t)",
+   "\n\t(segment\n\t\t(start 65.29442 183.22318)\n\t\t(end 66.4436 183.56317)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"d60c3895-97c9-51c8-acf4-0b0867e92980\")\n\t)"
+  ]
+ },
+ {
+  "id": "NARROW-0-40703dca",
+  "where": [
+   116.659,
+   166.909
+  ],
+  "reason": "original_geometry",
+  "remove": [
+   "40703dca-874d-46b3-b35f-b60117a77e99"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 116.89231 166.79236)\n\t\t(end 116.69879 166.88896)\n\t\t(width 0.969)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"a629f17f-250d-52d1-a194-16bc2b4a6ec4\")\n\t)",
+   "\n\t(segment\n\t\t(start 116.69879 166.88896)\n\t\t(end 116.42569 167.02527)\n\t\t(width 1)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"1d04d602-72b5-55e0-84ea-2b9b6c989a80\")\n\t)"
+  ]
+ },
+ {
+  "id": "NARROW-0-c4dbe678",
+  "where": [
+   117.155,
+   166.763
+  ],
+  "reason": "original_geometry",
+  "remove": [
+   "c4dbe678-95bb-44e0-bcd3-3d68151d8e5d"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 117.41714 166.7341)\n\t\t(end 117.23049 166.75482)\n\t\t(width 1)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"625e2f5d-2b81-5d95-992c-9956e7d648fc\")\n\t)",
+   "\n\t(segment\n\t\t(start 117.23049 166.75482)\n\t\t(end 116.89231 166.79236)\n\t\t(width 0.969)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"cf1c29f8-eafd-5805-a60a-7fe0adb7e89a\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(D35-A)-109.8,213.5",
+  "where": [
+   107.71,
+   214.34
+  ],
+  "reason": "connector_shift",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 109.76963 213.58085)\n\t\t(end 108.31963 214.18085)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D35-A)\")\n\t\t(uuid \"ec395d56-ea64-52b8-85f3-aad2734fecf3\")\n\t)",
+   "\n\t(segment\n\t\t(start 108.31963 214.18085)\n\t\t(end 107.31963 213.98085)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(D35-A)\")\n\t\t(uuid \"2851b73f-db97-5be3-a9cf-f4bd31d03792\")\n\t)",
+   "\n\t(segment\n\t\t(start 107.31963 213.98085)\n\t\t(end 106.41963 214.33085)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(D35-A)\")\n\t\t(uuid \"4aa6dafe-8001-5655-8c9b-f998da6f1bfc\")\n\t)",
+   "\n\t(segment\n\t\t(start 106.41963 214.33085)\n\t\t(end 105.61963 215.13085)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(D35-A)\")\n\t\t(uuid \"32e87e7f-4e84-51cf-aaa8-8e7be8fefaf4\")\n\t)",
+   "\n\t(via\n\t\t(at 108.31963 214.18085)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"Net-(D35-A)\")\n\t\t(uuid \"dab8e607-c1e9-5d15-b527-3e3938b2cb42\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(D35-A)-99.9,170.8",
+  "where": [
+   97.333,
+   168.208
+  ],
+  "reason": "part_pinout",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 99.73796 171.01278)\n\t\t(end 98.68796 170.36278)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D35-A)\")\n\t\t(uuid \"998f0a35-c130-5f70-a422-14ef2a3a10cf\")\n\t)",
+   "\n\t(segment\n\t\t(start 98.68796 170.36278)\n\t\t(end 94.88796 165.61278)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D35-A)\")\n\t\t(uuid \"2726faf8-2a4d-53e2-bc84-7b28937c6fb5\")\n\t)"
+  ]
+ },
+ {
+  "id": "DEADEND-Net-(J1-Pin_8)-107.3,211.3",
+  "where": [
+   107.281,
+   211.274
+  ],
+  "reason": "netless_multinet",
+  "remove": [
+   "022e5ec8-92e5-4e42-a1c3-428ff52e9b99",
+   "345d031a-61b0-4be7-9f59-3c2c5f860e58",
+   "780133ba-9165-45cd-bbbb-7eb942ea864b",
+   "86e62b91-ebfd-4f2b-877a-8ad1ba71c151",
+   "8aea3896-b0e1-45f8-8608-950e586e55fe",
+   "8c23e0db-f779-4dad-aff9-8347b5a0b767",
+   "9ef70811-416d-4fc3-b9e1-b101bc32544d",
+   "d222ad9a-d036-40b0-8a47-4b9055a02114",
+   "f1a51120-b459-4104-9b01-bce9fe3299f8"
+  ],
+  "add": [
+   "\n\t(segment\n\t\t(start 107.53329 211.33246)\n\t\t(end 107.76603 212.08932)\n\t\t(width 1.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"022e5ec8-92e5-4e42-a1c3-428ff52e9b99\")\n\t)",
+   "\n\t(segment\n\t\t(start 105.96022 209.41123)\n\t\t(end 106.30996 209.58588)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"345d031a-61b0-4be7-9f59-3c2c5f860e58\")\n\t)",
+   "\n\t(segment\n\t\t(start 107.53349 211.04135)\n\t\t(end 107.53329 211.33246)\n\t\t(width 1.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"780133ba-9165-45cd-bbbb-7eb942ea864b\")\n\t)",
+   "\n\t(segment\n\t\t(start 106.89262 210.22628)\n\t\t(end 107.30052 210.63381)\n\t\t(width 1.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"86e62b91-ebfd-4f2b-877a-8ad1ba71c151\")\n\t)",
+   "\n\t(segment\n\t\t(start 107.64899 212.72977)\n\t\t(end 107.59056 212.90444)\n\t\t(width 1.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"8aea3896-b0e1-45f8-8608-950e586e55fe\")\n\t)",
+   "\n\t(segment\n\t\t(start 107.76603 212.08932)\n\t\t(end 107.76564 212.67154)\n\t\t(width 1.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"8c23e0db-f779-4dad-aff9-8347b5a0b767\")\n\t)",
+   "\n\t(segment\n\t\t(start 107.76564 212.67154)\n\t\t(end 107.64899 212.72977)\n\t\t(width 1.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"9ef70811-416d-4fc3-b9e1-b101bc32544d\")\n\t)",
+   "\n\t(segment\n\t\t(start 107.30052 210.63381)\n\t\t(end 107.53349 211.04135)\n\t\t(width 1.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"d222ad9a-d036-40b0-8a47-4b9055a02114\")\n\t)",
+   "\n\t(segment\n\t\t(start 106.30996 209.58588)\n\t\t(end 106.89262 210.22628)\n\t\t(width 0.9)\n\t\t(layer \"B.Cu\")\n\t\t(net \"\")\n\t\t(uuid \"f1a51120-b459-4104-9b01-bce9fe3299f8\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(J1-Pin_8)-98.1,209.3",
+  "where": [
+   99.962,
+   212.131
+  ],
+  "reason": "part_pinout",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 98.4836 208.91998)\n\t\t(end 101.4836 211.61998)\n\t\t(width 0.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_8)\")\n\t\t(uuid \"3bc4aaa3-0fa4-55bb-b2d9-81d9a8ee1cb4\")\n\t)",
+   "\n\t(segment\n\t\t(start 101.4836 211.61998)\n\t\t(end 101.4836 214.41998)\n\t\t(width 0.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_8)\")\n\t\t(uuid \"8a018435-6f52-55d0-9d9f-6ecf9a6a7567\")\n\t)",
+   "\n\t(segment\n\t\t(start 101.4836 214.41998)\n\t\t(end 101.9336 214.86998)\n\t\t(width 0.3)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_8)\")\n\t\t(uuid \"9655e736-5906-561e-8dc1-eb39c816db0a\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(R168-Pad1)-101.4,205.7",
+  "where": [
+   98.254,
+   206.576
+  ],
+  "reason": "part_pinout",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 101.44135 205.79912)\n\t\t(end 99.19135 206.44912)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(R168-Pad1)\")\n\t\t(uuid \"058d4744-c603-5661-8482-f020297db654\")\n\t)",
+   "\n\t(segment\n\t\t(start 99.19135 206.44912)\n\t\t(end 95.49135 207.04912)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(R168-Pad1)\")\n\t\t(uuid \"bf40be2f-425c-547c-b4e1-e30adaa8a23c\")\n\t)",
+   "\n\t(segment\n\t\t(start 95.49135 207.04912)\n\t\t(end 95.09135 207.44912)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(R168-Pad1)\")\n\t\t(uuid \"51bcebe9-bb8e-578c-8131-0b582766619f\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(D36-A)-61.8,184.8",
+  "where": [
+   62.055,
+   185.012
+  ],
+  "reason": "conflict",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 61.86547 184.78349)\n\t\t(end 62.26547 185.18349)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"15f6ed37-d66d-5ac9-9e34-7200050f91c1\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(D36-A)-71.1,191.5",
+  "where": [
+   70.984,
+   190.466
+  ],
+  "reason": "conflict",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 70.99987 191.49957)\n\t\t(end 70.94987 189.44957)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"888d7c0c-4d29-5835-b81c-f4e9a5e3ce3d\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(D36-A)-64.6,221.8",
+  "where": [
+   60.4,
+   225.745
+  ],
+  "reason": "part_pinout",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 64.48 221.69051)\n\t\t(end 59.48 224.34051)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"d9201294-160a-57df-a63f-0cd57033b727\")\n\t)",
+   "\n\t(segment\n\t\t(start 59.48 224.34051)\n\t\t(end 58.78 225.44051)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"f1c3ffbf-ec27-57d1-ae33-d1a3577990bd\")\n\t)",
+   "\n\t(segment\n\t\t(start 58.78 225.44051)\n\t\t(end 56.23 229.69051)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-A)\")\n\t\t(uuid \"f36ab765-b478-5d55-93a0-20d7ed08d9c4\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(D36-K)-108.8,155.3",
+  "where": [
+   108.538,
+   155.265
+  ],
+  "reason": "connector_shift",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 108.84 155.06519)\n\t\t(end 108.24 155.06519)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D36-K)\")\n\t\t(uuid \"df271799-1ec9-5e73-811e-11ff27013b3e\")\n\t)"
+  ]
+ },
+ {
+  "id": "DEL-stub-Net-(J1-Pin_10)-108.7,191.9",
+  "where": [
+   108.669,
+   191.93
+  ],
+  "reason": "netless_multinet",
+  "remove": [
+   "89e4ced4-6841-4e54-bba4-64dfbc53e6eb",
+   "a59257e9-df61-4a67-8289-ab35052416f3"
+  ],
+  "add": []
+ },
+ {
+  "id": "LINK-Net-(J1-Pin_10)-112.3,213.3",
+  "where": [
+   110.276,
+   214.225
+  ],
+  "reason": "connector_shift",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 113.15963 212.95047)\n\t\t(end 114.00963 213.15047)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_10)\")\n\t\t(uuid \"b665b548-b8ec-5c0a-9a99-7606e29b15b2\")\n\t)",
+   "\n\t(segment\n\t\t(start 114.00963 213.15047)\n\t\t(end 114.65963 214.00047)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_10)\")\n\t\t(uuid \"d77e9294-f862-5064-be79-c46f909aa574\")\n\t)",
+   "\n\t(segment\n\t\t(start 114.65963 214.00047)\n\t\t(end 114.35963 216.20047)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_10)\")\n\t\t(uuid \"f27f584f-76e8-52d2-b398-060610f492d8\")\n\t)",
+   "\n\t(segment\n\t\t(start 114.35963 216.20047)\n\t\t(end 113.35963 217.20047)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_10)\")\n\t\t(uuid \"2df1da7b-0fe9-59c6-91d2-fd68c1628d89\")\n\t)",
+   "\n\t(segment\n\t\t(start 113.35963 217.20047)\n\t\t(end 109.20963 217.15047)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_10)\")\n\t\t(uuid \"3f49a20d-1dd7-569e-bdbd-07af5413d29d\")\n\t)",
+   "\n\t(segment\n\t\t(start 109.20963 217.15047)\n\t\t(end 108.15963 216.10047)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_10)\")\n\t\t(uuid \"40303135-ad1b-5387-ac88-e7041c84f230\")\n\t)",
+   "\n\t(via\n\t\t(at 113.15963 212.95047)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_10)\")\n\t\t(uuid \"1fbf8519-2051-5e7f-9eac-7a72742837b0\")\n\t)",
+   "\n\t(via\n\t\t(at 113.35963 217.20047)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_10)\")\n\t\t(uuid \"184a94a4-885d-5042-950e-ac346c856c6a\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(J1-Pin_12)-117.2,213.4",
+  "where": [
+   115.254,
+   214.283
+  ],
+  "reason": "part_pinout",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 117.23963 213.4658)\n\t\t(end 113.73963 215.2658)\n\t\t(width 0.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_12)\")\n\t\t(uuid \"38c3d1e5-3266-5b11-96fb-b89b44ad91b0\")\n\t)",
+   "\n\t(segment\n\t\t(start 113.73963 215.2658)\n\t\t(end 113.33963 215.3158)\n\t\t(width 0.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_12)\")\n\t\t(uuid \"da78f656-5fe2-53b6-9889-1d81044321a9\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(J1-Pin_3)-85.4,207.8",
+  "where": [
+   85.426,
+   208.024
+  ],
+  "reason": "conflict",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 85.40841 207.83298)\n\t\t(end 85.40841 208.23298)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_3)\")\n\t\t(uuid \"c44e2a27-b72d-5ae3-80ed-d6decee05424\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(J1-Pin_3)-90.8,209.4",
+  "where": [
+   92.481,
+   209.684
+  ],
+  "reason": "conflict",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 90.7412 209.50745)\n\t\t(end 91.2912 209.75745)\n\t\t(width 0.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_3)\")\n\t\t(uuid \"b30ff01e-c468-5aff-8ef4-61bf057e23b4\")\n\t)",
+   "\n\t(segment\n\t\t(start 91.2912 209.75745)\n\t\t(end 93.5412 210.15745)\n\t\t(width 0.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_3)\")\n\t\t(uuid \"c6b7879b-9b78-58f5-865b-8c8ad2350059\")\n\t)",
+   "\n\t(segment\n\t\t(start 93.5412 210.15745)\n\t\t(end 94.1912 210.15745)\n\t\t(width 0.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_3)\")\n\t\t(uuid \"8e1bb3d8-eb4d-55be-b23f-c49ed680c643\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(J1-Pin_3)-94.5,213.4",
+  "where": [
+   92.453,
+   214.283
+  ],
+  "reason": "connector_shift",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 94.42963 213.31609)\n\t\t(end 92.92963 214.06609)\n\t\t(width 0.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_3)\")\n\t\t(uuid \"faae9840-aae4-5535-8ed8-2b5c2c561141\")\n\t)",
+   "\n\t(segment\n\t\t(start 92.92963 214.06609)\n\t\t(end 91.47963 214.16609)\n\t\t(width 0.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_3)\")\n\t\t(uuid \"3b181a80-caa4-56dc-901f-3b88c70d66a2\")\n\t)",
+   "\n\t(segment\n\t\t(start 91.47963 214.16609)\n\t\t(end 90.42963 215.21609)\n\t\t(width 0.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_3)\")\n\t\t(uuid \"b6c0d0a2-5619-5637-9112-8a896a8d2824\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(J1-Pin_4)-97.2,213.1",
+  "where": [
+   95.095,
+   214.147
+  ],
+  "reason": "connector_shift",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 97.26963 213.1946)\n\t\t(end 95.91963 214.4446)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"320c1766-e9ea-5ede-a47b-b01e9b5eefa9\")\n\t)",
+   "\n\t(segment\n\t\t(start 95.91963 214.4446)\n\t\t(end 95.06963 213.9946)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"78bb91c1-42db-585e-b9ce-516e9673e2d8\")\n\t)",
+   "\n\t(segment\n\t\t(start 95.06963 213.9946)\n\t\t(end 93.91963 214.0946)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"7b4dacee-50ab-55e2-9f84-189bcfad7199\")\n\t)",
+   "\n\t(segment\n\t\t(start 93.91963 214.0946)\n\t\t(end 92.91963 215.0946)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"4f623c9e-058f-5432-b9a2-3ed37adb6416\")\n\t)",
+   "\n\t(via\n\t\t(at 95.91963 214.4446)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"9e44fb9d-76d4-5456-a982-31aa0b47eddc\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(J1-Pin_4)-91.0,207.9",
+  "where": [
+   93.589,
+   208.627
+  ],
+  "reason": "conflict",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 90.70662 208.1537)\n\t\t(end 90.80662 209.7037)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"b84504bd-2e5f-59ef-9682-ddaa6aae1b6c\")\n\t)",
+   "\n\t(segment\n\t\t(start 90.80662 209.7037)\n\t\t(end 93.45662 210.2537)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"8f1d2ecc-3025-5454-88e9-5d3bbdfeeda2\")\n\t)",
+   "\n\t(segment\n\t\t(start 93.45662 210.2537)\n\t\t(end 96.05662 210.2037)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"d04eeebd-cdfd-585a-af6b-4901ec906a0a\")\n\t)",
+   "\n\t(segment\n\t\t(start 96.05662 210.2037)\n\t\t(end 96.55662 210.2037)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"1f54f0c0-11f6-5d7c-9a3e-4c24c202934f\")\n\t)",
+   "\n\t(via\n\t\t(at 90.70662 208.1537)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"e523b4fd-3135-5418-a249-1f88349712ab\")\n\t)",
+   "\n\t(via\n\t\t(at 96.05662 210.2037)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_4)\")\n\t\t(uuid \"50889c9e-6aac-5772-b6cd-17ee542ec9b5\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(J1-Pin_7)-104.5,214.0",
+  "where": [
+   102.589,
+   214.662
+  ],
+  "reason": "connector_shift",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 104.5034 213.97084)\n\t\t(end 103.5534 214.07084)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_7)\")\n\t\t(uuid \"fa021e40-78ab-56ea-9227-206437b92336\")\n\t)",
+   "\n\t(segment\n\t\t(start 103.5534 214.07084)\n\t\t(end 101.6534 214.02084)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_7)\")\n\t\t(uuid \"adc19440-035b-530b-9ced-ae5d48e86054\")\n\t)",
+   "\n\t(segment\n\t\t(start 101.6534 214.02084)\n\t\t(end 100.5534 215.12084)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_7)\")\n\t\t(uuid \"c1affb98-5120-5ecc-9518-143e3c311cfd\")\n\t)",
+   "\n\t(via\n\t\t(at 103.5534 214.07084)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_7)\")\n\t\t(uuid \"0ab83ab5-2a57-5273-9d69-169dc5f4c243\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(J1-Pin_7)-113.7,216.2",
+  "where": [
+   109.956,
+   215.475
+  ],
+  "reason": "conflict",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 115.75978 215.9866)\n\t\t(end 115.75978 215.2866)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_7)\")\n\t\t(uuid \"c6bf9843-1ebe-589f-98ba-2ecb6b24a9a1\")\n\t)",
+   "\n\t(segment\n\t\t(start 115.75978 215.2866)\n\t\t(end 115.65978 213.2366)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_7)\")\n\t\t(uuid \"40e33361-bb7a-5593-9d94-a9235fbb05e6\")\n\t)",
+   "\n\t(segment\n\t\t(start 115.65978 213.2366)\n\t\t(end 114.40978 212.1366)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_7)\")\n\t\t(uuid \"f430adb3-2300-5218-bdac-15afa8428eb9\")\n\t)",
+   "\n\t(segment\n\t\t(start 114.40978 212.1366)\n\t\t(end 112.65978 211.8366)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_7)\")\n\t\t(uuid \"1187b145-65cf-5800-bfbf-0e8e90f48972\")\n\t)",
+   "\n\t(segment\n\t\t(start 112.65978 211.8366)\n\t\t(end 106.15978 211.9366)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J1-Pin_7)\")\n\t\t(uuid \"07940772-01e2-56c4-a7dd-098ce538d943\")\n\t)",
+   "\n\t(via\n\t\t(at 115.75978 215.2866)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_7)\")\n\t\t(uuid \"ed72387f-9392-5d10-a2de-88ca9c06b568\")\n\t)",
+   "\n\t(via\n\t\t(at 106.15978 211.9366)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"Net-(J1-Pin_7)\")\n\t\t(uuid \"ed2c8431-d89d-5221-9c4e-f5aae9e97a9b\")\n\t)"
+  ]
+ },
+ {
+  "id": "DEL-stub-Net-(J4-Pin_1)-112.4,167.4",
+  "where": [
+   112.402,
+   167.375
+  ],
+  "reason": "netless_multinet",
+  "remove": [
+   "0aee8e8c-2460-4cce-b328-b20ff586b0d6",
+   "14c03ca3-1871-45b6-a6f7-510e35ff963b",
+   "e4cd731f-a5ac-424c-ad6b-d594895018b3"
+  ],
+  "add": []
+ },
+ {
+  "id": "LINK-Net-(Q39-E)-88.2,198.3",
+  "where": [
+   85.836,
+   201.271
+  ],
+  "reason": "conflict",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 88.06 198.15154)\n\t\t(end 85.81 200.10154)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(Q39-E)\")\n\t\t(uuid \"4ed51024-e1d6-508d-98d6-4e016cadd356\")\n\t)",
+   "\n\t(segment\n\t\t(start 85.81 200.10154)\n\t\t(end 83.51 204.30154)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(Q39-E)\")\n\t\t(uuid \"31806a71-7c21-5505-8720-f26bba35fa2e\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(S2-NC_1)-112.6,183.9",
+  "where": [
+   112.304,
+   184.027
+  ],
+  "reason": "conflict",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 112.56197 183.87192)\n\t\t(end 112.01197 184.07192)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"089f0f56-6257-5ad5-85fd-4e3a78c88b38\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(S2-NC_1)-110.4,188.8",
+  "where": [
+   110.523,
+   188.098
+  ],
+  "reason": "part_pinout",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 110.41768 188.74611)\n\t\t(end 110.61768 187.44611)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(S2-NC_1)\")\n\t\t(uuid \"e43f5202-ce3b-5221-b5cc-83d957fe926a\")\n\t)"
+  ]
+ },
+ {
+  "id": "DEL-stub-+5V-75.7,191.8",
+  "where": [
+   75.724,
+   191.772
+  ],
+  "reason": "netless_multinet",
+  "remove": [
+   "16782f16-9cac-4483-b819-c380d46ca083",
+   "58439e67-031b-4a6c-adfa-dd503788a46f"
+  ],
+  "add": []
+ },
+ {
+  "id": "LINK-+5V-75.4,193.1",
+  "where": [
+   67.205,
+   188.514
+  ],
+  "reason": "part_pinout",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 75.615 192.909)\n\t\t(end 72.015 189.159)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"+5V\")\n\t\t(uuid \"6813b5f0-5d6f-5f6b-95a8-4fcd1968ce41\")\n\t)",
+   "\n\t(segment\n\t\t(start 72.015 189.159)\n\t\t(end 71.815 188.759)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"+5V\")\n\t\t(uuid \"26054c1c-225e-54a8-af77-f7af40b92834\")\n\t)",
+   "\n\t(segment\n\t\t(start 71.815 188.759)\n\t\t(end 70.215 186.709)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"+5V\")\n\t\t(uuid \"933210af-bc69-501c-a0f0-72124df93424\")\n\t)",
+   "\n\t(segment\n\t\t(start 70.215 186.709)\n\t\t(end 68.615 185.759)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"+5V\")\n\t\t(uuid \"54cab5d3-f12f-5f4f-b507-0a5214aa1ae1\")\n\t)",
+   "\n\t(segment\n\t\t(start 68.615 185.759)\n\t\t(end 62.815 183.559)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"+5V\")\n\t\t(uuid \"a0d82295-3d2c-5e62-bc03-9dac7965e571\")\n\t)",
+   "\n\t(segment\n\t\t(start 62.815 183.559)\n\t\t(end 61.365 182.159)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"+5V\")\n\t\t(uuid \"b088f57d-75d3-5b35-afce-8e6abbf90aef\")\n\t)",
+   "\n\t(segment\n\t\t(start 61.365 182.159)\n\t\t(end 59.015 182.159)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"+5V\")\n\t\t(uuid \"851146ca-8788-55eb-aad0-5c5e74fd0651\")\n\t)",
+   "\n\t(via\n\t\t(at 71.815 188.759)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"+5V\")\n\t\t(uuid \"9708dc5c-4723-5748-a682-3bd2bda5c406\")\n\t)",
+   "\n\t(via\n\t\t(at 70.215 186.709)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"+5V\")\n\t\t(uuid \"edf8ddf4-fa89-5086-931d-947971e1be02\")\n\t)",
+   "\n\t(via\n\t\t(at 61.365 182.159)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"+5V\")\n\t\t(uuid \"e3e6981f-a872-5895-83ac-d81df3c21256\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-GNDPWR-99.3,163.9",
+  "where": [
+   99.376,
+   163.774
+  ],
+  "reason": "part_pinout",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 101.82489 165.17471)\n\t\t(end 102.02489 164.87471)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"4640deaf-204b-500e-bda1-40067900a133\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-GNDPWR-67.9,183.5",
+  "where": [
+   67.721,
+   183.636
+  ],
+  "reason": "conflict",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 67.87727 183.41885)\n\t\t(end 67.52727 183.76885)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"77241611-b13a-5652-9cd3-ac8ca09ee66e\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-GNDPWR-95.9,165.5",
+  "where": [
+   95.222,
+   165.906
+  ],
+  "reason": "part_pinout",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 96.9269 163.65688)\n\t\t(end 97.3269 162.80688)\n\t\t(width 0.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"7b896321-38b0-5d0a-8b6d-61033c66b1a2\")\n\t)",
+   "\n\t(segment\n\t\t(start 97.3269 162.80688)\n\t\t(end 96.9269 162.05688)\n\t\t(width 0.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"db1981ec-7d25-5395-873c-47a62c7430a6\")\n\t)",
+   "\n\t(segment\n\t\t(start 96.9269 162.05688)\n\t\t(end 96.2769 161.80688)\n\t\t(width 0.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"cd348901-dd02-5dfb-9c2d-1f7657219be2\")\n\t)",
+   "\n\t(segment\n\t\t(start 96.2769 161.80688)\n\t\t(end 90.7769 161.95688)\n\t\t(width 0.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"60f1a2f9-2222-5841-8e26-c9b4f7ae18dd\")\n\t)",
+   "\n\t(segment\n\t\t(start 90.7769 161.95688)\n\t\t(end 90.7269 162.00688)\n\t\t(width 0.4)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"ba5135e3-a129-559a-aa3a-8aa157602ba1\")\n\t)",
+   "\n\t(segment\n\t\t(start 90.7269 162.00688)\n\t\t(end 90.7269 164.50688)\n\t\t(width 0.4)\n\t\t(layer \"F.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"46adf806-8822-55fb-b65e-b7b8cd8d5658\")\n\t)",
+   "\n\t(via\n\t\t(at 90.7269 162.00688)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"c664dbd7-6450-5cc6-af22-309773a01062\")\n\t)",
+   "\n\t(via\n\t\t(at 90.7269 164.50688)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"2c3fe568-8eab-5ffb-9707-75dae374c257\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-GNDPWR-62.8,182.4",
+  "where": [
+   60.714,
+   184.851
+  ],
+  "reason": "part_pinout",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 63.11767 182.32667)\n\t\t(end 60.36767 185.12667)\n\t\t(width 0.6)\n\t\t(layer \"F.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"30f7cc41-bf67-566b-8bea-fb6d26cba5d5\")\n\t)",
+   "\n\t(segment\n\t\t(start 60.36767 185.12667)\n\t\t(end 59.06767 186.97667)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"1d5d1178-d37b-5f24-b6b7-be85ce58b5ae\")\n\t)",
+   "\n\t(segment\n\t\t(start 59.06767 186.97667)\n\t\t(end 58.71767 187.32667)\n\t\t(width 0.6)\n\t\t(layer \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"495194d9-0f1e-50b7-b45c-1eaaae178644\")\n\t)",
+   "\n\t(via\n\t\t(at 63.11767 182.32667)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"d7733c7c-5eb3-57a5-86a9-ff0f736de44b\")\n\t)",
+   "\n\t(via\n\t\t(at 60.36767 185.12667)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"GNDPWR\")\n\t\t(uuid \"5d710701-3aa8-5d3d-81cb-83b92e2f5fa0\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(D37-A)-58.4,229.9",
+  "where": [
+   67.832,
+   216.538
+  ],
+  "reason": "conflict",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 58.74095 230.32076)\n\t\t(end 65.69095 225.82076)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D37-A)\")\n\t\t(uuid \"2de9aed0-8421-5019-8108-6c16a67aeedc\")\n\t)",
+   "\n\t(segment\n\t\t(start 65.69095 225.82076)\n\t\t(end 69.44095 221.97076)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D37-A)\")\n\t\t(uuid \"bf3acbe3-e540-5ce7-8fb1-054d8f63ca45\")\n\t)",
+   "\n\t(segment\n\t\t(start 69.44095 221.97076)\n\t\t(end 72.54095 210.42076)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D37-A)\")\n\t\t(uuid \"cfb1ff3c-695b-5221-a461-10a30b87c231\")\n\t)",
+   "\n\t(segment\n\t\t(start 72.54095 210.42076)\n\t\t(end 76.74095 203.57076)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D37-A)\")\n\t\t(uuid \"88b6ddc5-8e21-59fe-81d3-89737dfec43f\")\n\t)",
+   "\n\t(segment\n\t\t(start 76.74095 203.57076)\n\t\t(end 77.19095 203.12076)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(D37-A)\")\n\t\t(uuid \"7f495c09-70f9-56c3-90c0-a9eb4e469495\")\n\t)"
+  ]
+ },
+ {
+  "id": "LINK-Net-(J4-Pin_1)-113.4,166.7",
+  "where": [
+   86.193,
+   175.981
+  ],
+  "reason": "conflict",
+  "remove": [],
+  "add": [
+   "\n\t(segment\n\t\t(start 113.37409 166.67841)\n\t\t(end 107.67409 167.47841)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"5bfb24bb-8d14-5827-99d8-94af8bbd8f09\")\n\t)",
+   "\n\t(segment\n\t\t(start 107.67409 167.47841)\n\t\t(end 106.22409 166.87841)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"9f56e5ab-c231-5954-a644-1af99a3ebabc\")\n\t)",
+   "\n\t(segment\n\t\t(start 106.22409 166.87841)\n\t\t(end 105.12409 165.72841)\n\t\t(width 0.5)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"0b211a53-8290-5f36-add9-6a68f5648c55\")\n\t)",
+   "\n\t(segment\n\t\t(start 105.12409 165.72841)\n\t\t(end 103.22409 163.87841)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"36868ae7-1da1-534f-bb8a-7458909cff2f\")\n\t)",
+   "\n\t(segment\n\t\t(start 103.22409 163.87841)\n\t\t(end 100.87409 162.32841)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"8f7dda2a-0577-5bc9-b303-a96220d4e4d7\")\n\t)",
+   "\n\t(segment\n\t\t(start 100.87409 162.32841)\n\t\t(end 96.22409 160.87841)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"1f7eee1a-997f-5de3-8cd1-f45373e56e4f\")\n\t)",
+   "\n\t(segment\n\t\t(start 96.22409 160.87841)\n\t\t(end 71.82409 161.57841)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"09cc7e3f-d59c-5242-8c2a-21983ad8b0e3\")\n\t)",
+   "\n\t(segment\n\t\t(start 71.82409 161.57841)\n\t\t(end 67.02409 166.02841)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"e2c367b0-646b-5994-a7a2-92937f582217\")\n\t)",
+   "\n\t(segment\n\t\t(start 67.02409 166.02841)\n\t\t(end 65.42409 164.47841)\n\t\t(width 0.5)\n\t\t(layer \"F.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"b24bc1e2-e0d2-52a0-9208-578a00bbea15\")\n\t)",
+   "\n\t(segment\n\t\t(start 65.42409 164.47841)\n\t\t(end 61.47409 168.32841)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"1145f584-e62c-59e7-96a1-62bfe649bce3\")\n\t)",
+   "\n\t(segment\n\t\t(start 61.47409 168.32841)\n\t\t(end 59.62409 170.67841)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"0d47eb34-f4a4-565d-917c-344bad0018a4\")\n\t)",
+   "\n\t(segment\n\t\t(start 59.62409 170.67841)\n\t\t(end 59.17409 171.87841)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"975ed145-706f-5e65-9886-168f2430a720\")\n\t)",
+   "\n\t(segment\n\t\t(start 59.17409 171.87841)\n\t\t(end 56.37409 182.22841)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"5fa2e121-6cd8-506b-8a87-4314a0ef88c6\")\n\t)",
+   "\n\t(segment\n\t\t(start 56.37409 182.22841)\n\t\t(end 56.47409 184.37841)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"1c005310-3194-5a57-88aa-f1efebc4187d\")\n\t)",
+   "\n\t(segment\n\t\t(start 56.47409 184.37841)\n\t\t(end 57.22409 185.07841)\n\t\t(width 0.5)\n\t\t(layer \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"87ecf8f3-b538-5acc-9b24-4e3ea199086e\")\n\t)",
+   "\n\t(via\n\t\t(at 106.22409 166.87841)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"a2698af3-ea6f-5b2c-8fc3-067b1a7c86c8\")\n\t)",
+   "\n\t(via\n\t\t(at 105.12409 165.72841)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"db8e8105-3fae-5624-acb2-cb0c5b3c5177\")\n\t)",
+   "\n\t(via\n\t\t(at 67.02409 166.02841)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"f0e7a178-7312-53f7-8a75-d62d4666c982\")\n\t)",
+   "\n\t(via\n\t\t(at 65.42409 164.47841)\n\t\t(size 0.6)\n\t\t(drill 0.3)\n\t\t(layers \"F.Cu\" \"B.Cu\")\n\t\t(net \"Net-(J4-Pin_1)\")\n\t\t(uuid \"139103de-fddb-59ed-ab1d-109e288206f9\")\n\t)"
+  ]
+ },
+ {
+  "id": "PRUNE-netless-73.48,212.03",
+  "where": [
+   73.48,
+   212.033
+  ],
+  "reason": "netless_multinet",
+  "remove": [
+   "5feac0fd-343b-4ca5-bd22-fd1453c74e5d"
+  ],
+  "add": []
+ },
+ {
+  "id": "PRUNE-Net-(D36-A)-78.85,199.98",
+  "where": [
+   78.853,
+   199.981
+  ],
+  "reason": "conflict",
+  "remove": [
+   "704d9dba-e6e0-4bb3-a67c-30659212a7db"
+  ],
+  "add": []
+ },
+ {
+  "id": "PRUNE-netless-86.55,201.49",
+  "where": [
+   86.548,
+   201.494
+  ],
+  "reason": "netless_multinet",
+  "remove": [
+   "5985b7cb-4491-4821-b983-90f1f80095a6",
+   "950138dd-1dff-4658-842f-2a369d40cd6e"
+  ],
+  "add": []
+ },
+ {
+  "id": "PRUNE-Net-(Q39-E)-81.71,204.58",
+  "where": [
+   81.707,
+   204.58
+  ],
+  "reason": "conflict",
+  "remove": [
+   "c43aba09-9e1a-46e3-aa40-f7e8bcc11026"
+  ],
+  "add": []
+ },
+ {
+  "id": "PRUNE-Net-(Q40-B)-111.12,163.07",
+  "where": [
+   111.122,
+   163.067
+  ],
+  "reason": "conflict",
+  "remove": [
+   "d13ff72e-61bb-4ad6-bb53-50d6fc3d7928"
+  ],
+  "add": []
+ }
+]

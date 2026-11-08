@@ -119,12 +119,15 @@ def erc(path, dump=None):
 
 def drc(path):
     d = json.load(open(path))
-    v = d.get("violations", [])
+    # --severity-all also lists the violations the project excludes (a .kicad_dru rule with (severity exclusion),
+    # Task 12c ruling R65): they carry "excluded": true and are counted apart, not as errors
+    v = [x for x in d.get("violations", []) if not x.get("excluded")]
+    ex = sum(1 for x in d.get("violations", []) if x.get("excluded"))
     e = sum(1 for x in v if x.get("severity") == "error")
     sh = sum(1 for x in v if x.get("type") == "shorting_items")
     un = len(d.get("unconnected_items", []))
     pa = len(d.get("schematic_parity", []))
-    print(f"DRC errors={e} shorts={sh} unconnected={un} parity={pa}")
+    print(f"DRC errors={e} shorts={sh} unconnected={un} parity={pa}" + (f" excluded={ex}" if ex else ""))
 
 
 if __name__ == "__main__":

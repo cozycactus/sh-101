@@ -606,3 +606,21 @@ def test_r38_neck_cut_and_both_sides_netted():
     assert a and b and len(a) + len(b) == len(mine)
     assert unary_union([i.shape() for i in a]).distance(unary_union([i.shape() for i in b])) >= fl.CLEAR
     assert cx.log["r38"][0]["neck"] == ["fc9178b3"]
+
+
+def test_chain_of_netless_pieces_split_by_silk_is_reused():
+    """Fix window: a lane split into two net-less unions by a legend (2.5 mm gap) joins two pads 60 mm apart only as
+    a chain; both pieces take the net and the gaps between them and the pads are linked."""
+    from shapely.ops import unary_union
+    p1, p2 = pad("R1", "1", "A", 210, 190), pad("R2", "1", "A", 272, 190)
+    cx = cx_for(board(seg("c1", 211.6, 190, 240, 190, ""), seg("c2", 242.5, 190, 270.4, 190, "")), [p1, p2])
+    cx.union = {"c1": 1, "c2": 2}
+    cx.pieces = P.PieceIndex(cx.ed, box(200, 150, 300, 222).buffer(3.0), lambda u: cx.union.get(u))
+    infos = [{"c": c, "gs": P.comp_geom(cx.ed, c)} for c in fl.components(cx.ed, "A")]
+    for i in infos:
+        i["g"] = unary_union([g for _, g in i["gs"]])
+    assert P.try_reuse(cx, "A", infos[0], infos[1]) is False             # no single piece continues both
+    import fixpass
+    assert fixpass.try_reuse_chain(cx, "A", infos[0], infos[1])
+    assert cx.ed.items["c1"].net == "A" and cx.ed.items["c2"].net == "A" and _ncomp(cx, "A") == 1
+    assert cx.log["reuse"][-1]["parts"] == 2
