@@ -38,7 +38,7 @@ GROUP_REFS = {
     "TILE": ([f"SW{i}" for i in range(8, 15)] + [f"CAP-SW{i}" for i in range(8, 15)]
              + [f"H{i}" for i in range(1, 5)] + ["J1", "J2", "J7", "J8"]
              + [f"HOUSING-J{i}" for i in (1, 2, 7, 8)] + ["CABLE-A", "CABLE-B"]
-             + [f"SCREW-H{i}" for i in range(1, 5)] + [f"SCREW-BARS-{i}" for i in range(1, 5)]),
+             + [f"SCREW-H{i}" for i in range(1, 5)]),
 }                               # Task 7: 1U tile parts and its two cables
 GROUPS = list(GROUP_REFS)
 BUYABLE = {"Mouser", "DigiKey", "LCSC"}

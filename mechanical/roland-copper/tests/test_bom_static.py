@@ -26,7 +26,8 @@ TILE_MARKERS = [
     "3801/08",             # 3M 26 AWG 8-way ribbon, 1.2 m needed
     "3049 VI005",          # Alpha Wire alternate
     "RM3X4MM 2701",        # board-side screws M3 x 4, 4
-    "RM3X6MM 2701",        # panel-to-bars screws M3 x 6, 4
+    "RM3X6MM 2701",        # H/SO board-side screws
+    "ISO 7380 M3 × 6",     # black panel-to-bars screws, 4 (1U), hand row
     "ISO 7380 M3 × 5",     # black panel-face screws, 4 (not the 3U M3 x 6)
 ]
 HAND_MARKERS = [
@@ -96,7 +97,7 @@ def test_tile_quantities_in_candidates():
     assert by_mpn[("47457-000LF", "main")]["qty"] >= 32
     assert ("47217-000LF", "alt") in by_mpn
     assert by_mpn[("RM3X4MM-2701", "main")]["qty"] == 4
-    assert by_mpn[("RM3X6MM 2701", "main")]["qty"] == 4
+    assert ("RM3X6MM 2701", "main") not in by_mpn      # 1U panel-to-bars screws are black ISO 7380 now (bom_static)
     wire = by_mpn[("3801/08", "main")]
     assert "1.2 m" in wire["value"]
     # the synth headers stay, but on J7/J8 only

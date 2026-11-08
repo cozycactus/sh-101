@@ -469,12 +469,12 @@ def hardware(tile_col, hw_col):
     # panel-to-rail screws: heads only - the 1U bar axes are not machined in the case files yet (case geometry.json)
     for h in PANEL1["rail_holes"]:
         x, y = tile_xy(h["x"], h["y"])
-        head_obj(f"07 | 1U M3 pan head {h['ref']}", pan, hw_col, (x, y, FACE_Z * MM))
+        head_obj(f"07 | 1U M3 x 6 button head {h['ref']}", button, hw_col, (x, y, FACE_Z * MM))
 
-    # the 3U rail screws are the same stainless APM part (BOM); in this file only, give them the real head too
+    # the 3U rail screws are black ISO 7380 M3 x 6 too (user decision 2026-11-08); changed in this file only
     for o in bpy.data.objects:
         if o.type == "MESH" and o.name.startswith("07 | M3 pan head RAIL"):
-            o.data = pan
+            o.data = button
 
     # the tile GLB's LED model is 15 mm tall (long-lead generic model); replace it with the 5 x 2 x 7 lens of the spec
     red = material("1U | LED lens (illustrative)", (0.55, 0.015, 0.008), rough=0.18)
