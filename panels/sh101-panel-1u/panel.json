@@ -1,0 +1,260 @@
+{
+ "generated_by": "panels/tools/make_panel_1u.py",
+ "tile": "sh101-sw-1u/sh101-sw-1u.kicad_pcb",
+ "outline": [
+  99.05,
+  91.975,
+  240.95,
+  131.625
+ ],
+ "rail_holes": [
+  {
+   "ref": "RAIL1",
+   "x": 106.55,
+   "y": 94.975,
+   "d": 3.2
+  },
+  {
+   "ref": "RAIL2",
+   "x": 233.55,
+   "y": 94.975,
+   "d": 3.2
+  },
+  {
+   "ref": "RAIL3",
+   "x": 106.55,
+   "y": 128.625,
+   "d": 3.2
+  },
+  {
+   "ref": "RAIL4",
+   "x": 233.55,
+   "y": 128.625,
+   "d": 3.2
+  }
+ ],
+ "standoff_holes": [
+  {
+   "ref": "H1",
+   "x": 104.5,
+   "y": 111.0,
+   "d": 3.2
+  },
+  {
+   "ref": "H2",
+   "x": 235.5,
+   "y": 111.0,
+   "d": 3.2
+  },
+  {
+   "ref": "H3",
+   "x": 161.11,
+   "y": 103.0,
+   "d": 3.2
+  },
+  {
+   "ref": "H4",
+   "x": 178.89,
+   "y": 103.0,
+   "d": 3.2
+  }
+ ],
+ "openings": [
+  {
+   "ref": "D46",
+   "shape": "slot",
+   "cx": 116.66,
+   "cy": 106.2,
+   "length": 5.3,
+   "width": 2.3,
+   "d": 0.0,
+   "angle": 0.0,
+   "r": 0.8,
+   "kind": "led",
+   "note": "WP113IDT lens 5.0 x 2.0 + 0.3",
+   "cut": "edge"
+  },
+  {
+   "ref": "SW14",
+   "shape": "slot",
+   "cx": 116.66,
+   "cy": 115.0,
+   "length": 12.6,
+   "width": 12.6,
+   "d": 0.0,
+   "angle": 0.0,
+   "r": 0.8,
+   "kind": "button",
+   "note": "B3F-4050 + B32-1310 cap 12.0 + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "D45",
+   "shape": "slot",
+   "cx": 134.439999,
+   "cy": 106.2,
+   "length": 5.3,
+   "width": 2.3,
+   "d": 0.0,
+   "angle": 0.0,
+   "r": 0.8,
+   "kind": "led",
+   "note": "WP113IDT lens 5.0 x 2.0 + 0.3",
+   "cut": "edge"
+  },
+  {
+   "ref": "SW13",
+   "shape": "slot",
+   "cx": 134.44,
+   "cy": 115.0,
+   "length": 12.6,
+   "width": 12.6,
+   "d": 0.0,
+   "angle": 0.0,
+   "r": 0.8,
+   "kind": "button",
+   "note": "B3F-4050 + B32-1310 cap 12.0 + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "D44",
+   "shape": "slot",
+   "cx": 152.22,
+   "cy": 106.2,
+   "length": 5.3,
+   "width": 2.3,
+   "d": 0.0,
+   "angle": 0.0,
+   "r": 0.8,
+   "kind": "led",
+   "note": "WP113IDT lens 5.0 x 2.0 + 0.3",
+   "cut": "edge"
+  },
+  {
+   "ref": "SW12",
+   "shape": "slot",
+   "cx": 152.22,
+   "cy": 115.0,
+   "length": 12.6,
+   "width": 12.6,
+   "d": 0.0,
+   "angle": 0.0,
+   "r": 0.8,
+   "kind": "button",
+   "note": "B3F-4050 + B32-1310 cap 12.0 + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "D43",
+   "shape": "slot",
+   "cx": 170.0,
+   "cy": 106.2,
+   "length": 5.3,
+   "width": 2.3,
+   "d": 0.0,
+   "angle": 0.0,
+   "r": 0.8,
+   "kind": "led",
+   "note": "WP113IDT lens 5.0 x 2.0 + 0.3",
+   "cut": "edge"
+  },
+  {
+   "ref": "SW11",
+   "shape": "slot",
+   "cx": 170.0,
+   "cy": 115.0,
+   "length": 12.6,
+   "width": 12.6,
+   "d": 0.0,
+   "angle": 0.0,
+   "r": 0.8,
+   "kind": "button",
+   "note": "B3F-4050 + B32-1310 cap 12.0 + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "D42",
+   "shape": "slot",
+   "cx": 187.78,
+   "cy": 106.2,
+   "length": 5.3,
+   "width": 2.3,
+   "d": 0.0,
+   "angle": 0.0,
+   "r": 0.8,
+   "kind": "led",
+   "note": "WP113IDT lens 5.0 x 2.0 + 0.3",
+   "cut": "edge"
+  },
+  {
+   "ref": "SW10",
+   "shape": "slot",
+   "cx": 187.78,
+   "cy": 115.0,
+   "length": 12.6,
+   "width": 12.6,
+   "d": 0.0,
+   "angle": 0.0,
+   "r": 0.8,
+   "kind": "button",
+   "note": "B3F-4050 + B32-1310 cap 12.0 + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "D41",
+   "shape": "slot",
+   "cx": 205.56,
+   "cy": 106.2,
+   "length": 5.3,
+   "width": 2.3,
+   "d": 0.0,
+   "angle": 0.0,
+   "r": 0.8,
+   "kind": "led",
+   "note": "WP113IDT lens 5.0 x 2.0 + 0.3",
+   "cut": "edge"
+  },
+  {
+   "ref": "SW9",
+   "shape": "slot",
+   "cx": 205.56,
+   "cy": 115.0,
+   "length": 12.6,
+   "width": 12.6,
+   "d": 0.0,
+   "angle": 0.0,
+   "r": 0.8,
+   "kind": "button",
+   "note": "B3F-4050 + B32-1310 cap 12.0 + 0.6",
+   "cut": "edge"
+  },
+  {
+   "ref": "D40",
+   "shape": "slot",
+   "cx": 223.34,
+   "cy": 106.2,
+   "length": 5.3,
+   "width": 2.3,
+   "d": 0.0,
+   "angle": 0.0,
+   "r": 0.8,
+   "kind": "led",
+   "note": "WP113IDT lens 5.0 x 2.0 + 0.3",
+   "cut": "edge"
+  },
+  {
+   "ref": "SW8",
+   "shape": "slot",
+   "cx": 223.34,
+   "cy": 115.0,
+   "length": 12.6,
+   "width": 12.6,
+   "d": 0.0,
+   "angle": 0.0,
+   "r": 0.8,
+   "kind": "button",
+   "note": "B3F-4050 + B32-1310 cap 12.0 + 0.6",
+   "cut": "edge"
+  }
+ ]
+}
