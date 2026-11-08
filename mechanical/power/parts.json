@@ -168,7 +168,8 @@
    "tip": 3
   },
   "pcb_pins": "5 holes: 1,2 dia 1.4; 3,4,5 dia 2.0; see drawing PCB LAYOUT",
-  "notes": "CONCERN: the mounting face sits 24.0 above the PCB, so a panel on this jack has its rear plane 24 mm from the board (not 11 mm), and potentiometer shafts would need to be about 24 + 1.6 + knob length. With a 1.6 mm panel the 4.0 mm thread leaves 2.4 mm = washer 0.4 + nut 2.0, nut flush with the thread end (drawing limit is 1.15 mm panel with washer and nut; without washer 0.4 mm spare). No shorter switched 3.5 mm vertical TS jack was found at DigiKey/Mouser/LCSC in this pass (Thonkiconn is not sold by them). Needs a controller decision."
+  "notes": "REJECTED (fix round 1). CONCERN: the mounting face sits 24.0 above the PCB, so a panel on this jack has its rear plane 24 mm from the board (not 11 mm), and potentiometer shafts would need to be about 24 + 1.6 + knob length. With a 1.6 mm panel the 4.0 mm thread leaves 2.4 mm = washer 0.4 + nut 2.0, nut flush with the thread end (drawing limit is 1.15 mm panel with washer and nut; without washer 0.4 mm spare). No shorter switched 3.5 mm vertical TS jack was found at DigiKey/Mouser/LCSC in this pass (Thonkiconn is not sold by them). Needs a controller decision.",
+  "rejected": "Not used: mounting face 24.0 above the PCB (breaks the 11-13 mm board depth). Kept only as the record of the tall alternative."
  },
  "PTV09A-4030F-A104": {
   "kind": "pot",
@@ -187,7 +188,7 @@
   "shaft_top": 30.0,
   "bushing_top": 30.0,
   "bushing": "none (bushingless); bushing_top is the shaft tip above the PCB seat",
-  "notes": "100k A with flat shaft F exists only in 30 mm length (4020F-A104 and 4025F-A104 are not listed; 4020S-A104 knurled 342 in stock, 4025U-A104 knurled 644). The 3U panel knobs use flat shafts. Row 'body_top 8.0' is the 4020F value from panels/parts.json (same housing). Shaft 30 vs panel rear plane: see the jack concern."
+  "notes": "100k A with flat shaft F exists only in 30 mm length (4020F-A104 and 4025F-A104 are not listed; 4020S-A104 knurled 342 in stock, 4025U-A104 knurled 644). The 3U panel knobs use flat shafts. Row 'body_top 8.0' is the 4020F value from panels/parts.json (same housing). Shaft 30 vs panel rear plane: see the jack concern. Fix round 1: 4025F-A104 and 4020F-A104 are not stocked (DigiKey keyword search returns none; Mouser keyword search for PTV09A-4025F-A104 shows no such part). Stocked 100k A lengths: 30 mm F (DigiKey 176), 25 mm U knurled (DigiKey 644), 20 mm S/U knurled, 15 mm U. With the panel face 14.6 above the PCB (CLIFF jack) a 25 mm shaft sticks out 10.4 mm, 30 mm gives 15.4 mm."
  },
  "PTV09A-4025F-A105": {
   "kind": "pot",
@@ -206,7 +207,7 @@
   "shaft_top": 25.0,
   "bushing_top": 25.0,
   "bushing": "none (bushingless); bushing_top is the shaft tip above the PCB seat",
-  "notes": "STEP 3 FALLBACK APPLIED: no 2 Mohm A potentiometer exists (PTV09 datasheet table tops out at 1 Mohm; DigiKey search 'PTV09A 2M' returned nothing). Use 1 Mohm A with C10 = 0.68 uF (the 0.33 uF value was for 2 Mohm; same time constant)."
+  "notes": "STEP 3 FALLBACK APPLIED: no 2 Mohm A potentiometer exists (PTV09 datasheet table tops out at 1 Mohm; DigiKey search 'PTV09A 2M' returned nothing). Use 1 Mohm A with C10 = 0.68 uF (the 0.33 uF value was for 2 Mohm; same time constant). Mouser also stocks PTV09A-4025F-A105 (712, $1.17). 25 mm shaft sticks out 10.4 mm beyond a panel face at 14.6 mm."
  },
  "L101011MS02Q": {
   "kind": "switch",
@@ -500,5 +501,73 @@
   "price": 0.74,
   "price_qty": 1,
   "date": "2026-11-08"
+ },
+ "FC681375V": {
+  "kind": "jack",
+  "maker": "CLIFF",
+  "source": "CLIFF drawing '3.5mm VERTICAL JACK SOCKET' FC681375V / FC681375VH (CLIFF 09/2022 ISS.5; DigiKey copy mm.digikey.com/.../5561/Vert 3,5mm Jack FC681375V-VH.pdf, 1 p., read 2026-11-09): body 13.0 from the PCB seat to the mounting face, M8x0.75 thread 4.5 beyond it (the drawing shows 13.5 body+pin side, pins 3.5 long, 4.0 nut-side dimension), body 9.0 x 10.5 (5.0+5.5 about the axis), panel hole dia 3.60 socket, ring nut 2.0 thick dia 10.0 (hex nut 10.0 A/F, 2.0); stereo switched, schematic: pin 1 sleeve, pin 2 ring, pin 3 tip, pin 4 tip switch (closed to tip with no plug); PCB layout (bottom view): pins 3.5/3.7/4.40/3.80/4.30/9.30 grid, 2.5 x 1.0 slots. DigiKey page 4654-FC681375V-ND read in browser 2026-11-09: In-Stock 122, $2.21 bag",
+  "distributor": "DigiKey",
+  "distributor_pn": "4654-FC681375V-ND",
+  "stock": 122,
+  "price": 2.21,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/cliff-electronic-components-ltd/FC681375V/21264760",
+  "bushing_d": 8.0,
+  "thread": "M8x0.75",
+  "body": "13.0 deep above the PCB, 9.0 x 10.5 footprint",
+  "height_from_pcb": 13.0,
+  "bushing_top": 17.5,
+  "thread_len": 4.5,
+  "panel_hole_d": 8.2,
+  "pins": {
+   "sleeve": 1,
+   "ring": 2,
+   "tip": 3,
+   "tip_switch": 4
+  },
+  "nut": "ring nut 2.0 thick (FC681375V) or hex nut 2.0 thick, 10.0 A/F (FC681375VH)",
+  "notes": "Stereo TRS switched jack used as mono TS: a mono plug shorts ring to sleeve, the tip switch (pin 4) is normalled to tip (pin 3), which gives the required normalling. With a 1.6 mm panel and the 2.0 mm nut the thread end sticks out 0.9 mm beyond the nut (4.5 - 1.6 - 2.0), and the panel rear plane is 13.0 above the PCB, so board depth behind the panel is 13.0, not 11 (spec used 11; it said 'not less than 11', so 13.0 fits but the spec dimension changes). Thread is M8 (panel hole about 8.2), not M6. Stock is low (122; hex-nut version FC681375VH has 98 at $3.75) - check quantity needed (4 inputs + 2 outputs + OUT = 7 jacks). Same Sky SJ3-3505x, Kobiconn 161-36500-EX, Switchcraft 35RAPC2AV/2BV4 and Kycon STX-3120 were checked and are right-angle jacks (axis parallel to the PCB), not usable. Amphenol ACJM-MV35-2S is vertical but 24.0 tall (rejected)."
+ },
+ "FC681375VH": {
+  "kind": "jack",
+  "maker": "CLIFF",
+  "source": "same CLIFF drawing as FC681375V (hex nut version); DigiKey listing row read in browser 2026-11-09: In Stock 98, $3.75",
+  "distributor": "DigiKey",
+  "distributor_pn": "not read",
+  "stock": 98,
+  "price": 3.75,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "bushing_d": 8.0,
+  "thread": "M8x0.75",
+  "height_from_pcb": 13.0,
+  "bushing_top": 17.5,
+  "thread_len": 4.5,
+  "pins": {
+   "sleeve": 1,
+   "ring": 2,
+   "tip": 3,
+   "tip_switch": 4
+  },
+  "notes": "Alternate with hex nut; DKPN guessed from the pattern 4654-<MPN>, not read."
+ },
+ "PTV09A-4025U-A104": {
+  "kind": "pot",
+  "maker": "Bourns",
+  "source": "Bourns PTV09 datasheet (shaft U = insulated knurled 40 teeth, lengths 15/20/25/30); DigiKey listing read in browser 2026-11-09: PTV09A-4025U-A104 100k carbon log, 644 in stock, $1.31; Mouser search listing: 33 in stock, 1,000 expected 11/23/2026",
+  "distributor": "DigiKey",
+  "stock": 644,
+  "price": 1.31,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/result?keywords=PTV09A%20100K%20OHM%20LOG",
+  "r": 100000,
+  "taper": "A (log)",
+  "height": 8.0,
+  "body_top": 8.0,
+  "shaft_top": 25.0,
+  "bushing_top": 25.0,
+  "notes": "Knurled shaft (40 teeth), not the flat shaft of the 3U knobs. Alternative to the flat 4030F-A104."
  }
 }
