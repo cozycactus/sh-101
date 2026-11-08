@@ -51,6 +51,8 @@ import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
+import standoffs
+
 PANEL3 = json.loads((ROOT / "panels" / "sh101-panel-3u" / "panel.json").read_text())
 PANEL1 = json.loads((ROOT / "panels" / "sh101-panel-1u" / "panel.json").read_text())
 PARTS1 = json.loads((ROOT / "panels" / "parts_1u.json").read_text())
@@ -219,22 +221,15 @@ def prism(r, h, segs):
     return bm
 
 
-def pan_head():
-    """ISO 7045 M3 pan head: dk 5.6, k 2.4, base at z = 0, top at z = +2.4 (mm -> metres)."""
-    bm = bmesh.new()
-    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=32, radius1=2.8 * MM, radius2=2.5 * MM,
-                          depth=2.4 * MM)
-    bmesh.ops.translate(bm, vec=(0, 0, 1.2 * MM), verts=bm.verts)
-    return bm
-
-
-def button_head():
-    """ISO 7380 M3 button head: dk 5.7, k 1.65, base at z = 0."""
-    bm = bmesh.new()
-    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=32, radius1=2.85 * MM, radius2=2.55 * MM,
-                          depth=1.65 * MM)
-    bmesh.ops.translate(bm, vec=(0, 0, 0.825 * MM), verts=bm.verts)
-    return bm
+def head_obj(name, me, collection, location, rot_x=0.0):
+    """Screw head from a shared mesh of standoffs.py (real ISO 7380 / APM pan-head shapes)."""
+    o = bpy.data.objects.new(name, me)
+    o.location = location
+    o.rotation_euler[0] = rot_x
+    collection.objects.link(o)
+    o["sh101_1u"] = True
+    o["illustrative"] = True
+    return o
 
 
 def tune_panel_materials(objs):
@@ -449,7 +444,11 @@ def min_to_bvh(pts, bvh):
 
 def hardware(tile_col, hw_col):
     steel = material("1U | steel (illustrative)", (0.62, 0.63, 0.65), metallic=1.0, rough=0.28)
-    black = material("1U | black oxide screw (illustrative)", (0.045, 0.045, 0.05), metallic=0.8, rough=0.35)
+    black = material("1U | black oxide screw (illustrative)", (0.02, 0.02, 0.022), metallic=0.55, rough=0.48)
+    button = standoffs.build_button_head_mesh()         # ISO 7380: dome and 2.0 AF hex socket
+    button.materials.append(black)
+    pan = standoffs.build_pan_head_mesh()               # APM RM3X*MM 2701: stainless pan head, Phillips recess
+    pan.materials.append(steel)
     plastic = material("1U | black plastic (illustrative)", (0.012, 0.012, 0.014), rough=0.55)
     plastic.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.25
     gold = material("1U | gold pin (illustrative)", (0.85, 0.66, 0.30), metallic=1.0, rough=0.22)
@@ -460,21 +459,22 @@ def hardware(tile_col, hw_col):
         zc = (PANEL_Z + PCB_FRONT) / 2
         mesh_obj(f"07 | 1U standoff {h['ref']} - Wurth 970070321 7 mm", prism(5.5 / math.sqrt(3) * MM, 7.0 * MM, 6),
                  steel, hw_col, (x, y, zc * MM), smooth=False)
-        o = mesh_obj(f"07 | 1U M3 x 5 button head {h['ref']}", button_head(), black, hw_col,
-                     (x, y, FACE_Z * MM), smooth=True)
+        head_obj(f"07 | 1U M3 x 5 button head {h['ref']}", button, hw_col, (x, y, FACE_Z * MM))
         mesh_obj(f"07 | 1U M3 x 5 shaft {h['ref']}", prism(1.5 * MM, 5.0 * MM, 24), black, hw_col,
                  (x, y, (FACE_Z - 2.5) * MM))
-        o = mesh_obj(f"07 | 1U M3 x 4 pan head {h['ref']}", pan_head(), steel, hw_col,
-                     (x, y, PCB_BACK * MM), smooth=True)
-        o.rotation_euler[0] = math.pi
+        head_obj(f"07 | 1U M3 x 4 pan head {h['ref']}", pan, hw_col, (x, y, PCB_BACK * MM), rot_x=math.pi)
         mesh_obj(f"07 | 1U M3 x 4 shaft {h['ref']}", prism(1.5 * MM, 4.0 * MM, 24), steel, hw_col,
                  (x, y, (PCB_BACK + 2.0) * MM))
 
     # panel-to-rail screws: heads only - the 1U bar axes are not machined in the case files yet (case geometry.json)
     for h in PANEL1["rail_holes"]:
         x, y = tile_xy(h["x"], h["y"])
-        mesh_obj(f"07 | 1U M3 pan head {h['ref']}", pan_head(), black, hw_col,
-                 (x, y, FACE_Z * MM), smooth=True)
+        head_obj(f"07 | 1U M3 pan head {h['ref']}", pan, hw_col, (x, y, FACE_Z * MM))
+
+    # the 3U rail screws are the same stainless APM part (BOM); in this file only, give them the real head too
+    for o in bpy.data.objects:
+        if o.type == "MESH" and o.name.startswith("07 | M3 pan head RAIL"):
+            o.data = pan
 
     # the tile GLB's LED model is 15 mm tall (long-lead generic model); replace it with the 5 x 2 x 7 lens of the spec
     red = material("1U | LED lens (illustrative)", (0.55, 0.015, 0.008), rough=0.18)
