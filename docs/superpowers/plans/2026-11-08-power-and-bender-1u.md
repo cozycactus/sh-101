@@ -97,7 +97,7 @@ def test_audio():
 ```
 
 - [ ] **Шаг 2.** Запустить: FAIL.
-- [ ] **Шаг 3.** Написать схемы и `sim.run`. Схема портаменто — по листу и таблице спецификации, с JFET из задачи 1. Модули DC-DC — нерегулируемый источник: выход = вход × коэффициент минус падение по току, из даташита. PTC — модель с порогом. Номиналы — из `values.json`; при замене 1 МОм/0,68 мкФ `values.json` меняется, тест читает R и C оттуда.
+- [ ] **Шаг 3.** Написать схемы и `sim.run`. Схема портаменто — по листу и таблице спецификации, с JFET 2SK208-GR (`models/2sk208.lib`), затвор по узлу TR4/TR5/D1 из спецификации. Модули DC-DC — нерегулируемый источник: выход = вход × коэффициент минус падение по току, из даташита. PTC — модель с порогом. Номиналы — из `values.json`; при замене 1 МОм/0,68 мкФ `values.json` меняется, тест читает R и C оттуда.
 - [ ] **Шаг 4.** Запустить: PASS. Если JFET не даёт режимов, остановиться и выбрать другой с пользователем.
 - [ ] **Шаг 5.** Коммит.
 
@@ -152,6 +152,17 @@ def test_unused_inputs_at_5v(io):
 def test_single_ground(io):
     assert io["J_J13", "10"] == "GND"
     assert ("J_J14", "5") not in io and ("J_J6", "110") not in io
+
+def test_s3_pole_is_tr5_base(io):
+    base = io["Q_TR5", "B"]                          # S3 common pole
+    assert io["S_PORT", "COM"] == base
+    assert io["Q_TR5", "C"] != base and io["R19", "2"] == io["Q_TR5", "C"]
+    assert {io["S_PORT", "OFF"], io["S_PORT", "ON"], io["S_PORT", "AUTO"]} >= {"GND"}
+    assert io["S_PORT", "OFF"] == io["R24", "1"] and io["S_PORT", "AUTO"] == io["R16", "1"]
+
+def test_jfet_gate_network(io):
+    assert io["D1", "A"] == io["Q_TR1", "G"] and io["D1", "K"] == io["Q_TR4", "C"]
+    assert io["R14", "1"] == io["Q_TR4", "C"] and io["R14", "2"] == io["J_J13", "12"]
 
 def test_values_match_kicad(io_comps):
     v = values()

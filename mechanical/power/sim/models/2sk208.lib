@@ -1,0 +1,10 @@
+* Toshiba 2SK208 and 2SK30A N-channel JFET, level-1 models.
+* Fitted by hand from the digitised saturation curves (VDS = 10 V) in the
+* 2SK208 datasheet (2014-03-01); 2SK30ATM curves (1997-04-10) agree.
+* Fits transfer curve and |Yfs| within about 5-10 %. Triode region is NOT exact:
+* the datasheet shows about 217 ohm at VGS=0, these models give 1/(2*BETA*|VTO|).
+* CGS, CGD from Ciss 8.2 pF, Crss 2.6 pF at VGD=-10 V (datasheet, typ).
+* VGS(OFF) in datasheets is at ID=0.1 uA, so it is lower than VTO. Unit spread is large.
+.model 2SK208_GR_MIN NJF(VTO=-1.970 BETA=0.65m LAMBDA=0.003 IS=1e-14 CGS=5.6p CGD=9.7p PB=1 M=0.5 FC=0.5)
+.model 2SK208_GR_TYP NJF(VTO=-2.592 BETA=0.65m LAMBDA=0.003 IS=1e-14 CGS=5.6p CGD=9.7p PB=1 M=0.5 FC=0.5)
+.model 2SK208_GR_MAX NJF(VTO=-3.115 BETA=0.65m LAMBDA=0.003 IS=1e-14 CGS=5.6p CGD=9.7p PB=1 M=0.5 FC=0.5)
