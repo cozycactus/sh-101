@@ -1,0 +1,144 @@
+{
+  "B3F-4050": {
+    "kind": "button",
+    "top": 7.3,
+    "body": 3.5,
+    "plunger": 7.3,
+    "w": 12.0,
+    "force_N": 1.27,
+    "source": "Omron B3F datasheet (en-b3f.pdf) p.2: plunger height 7.3 mm, 1.27 N; body 3.5 mm from distributor product page (Mouser 'Height'), not re-read on the drawing",
+    "stock": {
+      "mouser": 19485,
+      "digikey": 19604
+    },
+    "date": "2026-11-08",
+    "url": "https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/B3F-4050/95200"
+  },
+  "B32-1310": {
+    "kind": "cap",
+    "w": 12.0,
+    "h": 5.5,
+    "corner_r": 0.5,
+    "assembled_top": 10.0,
+    "assembled_tol": 0.4,
+    "panel_cutout": 12.2,
+    "panel_face_below_top": [
+      1.0,
+      2.0
+    ],
+    "source": "Omron B32 datasheet (en-b32.pdf) p.3: outer 12 +-0.15, corner R0.5, height 5.5, assembled top 10.0 +-0.4 above PCB, panel cutout 12.2, panel face 1.0 to 2.0 below top",
+    "stock": {
+      "mouser": 2852,
+      "digikey": 11874
+    },
+    "date": "2026-11-08",
+    "url": "https://www.mouser.com/en/ProductDetail/Aratas/B32-1310"
+  },
+  "WP113IDT": {
+    "kind": "led",
+    "d": 5.0,
+    "w": 2.0,
+    "top": 7.0,
+    "top_max": 8.0,
+    "source": "panels/parts.json (copied, Task 1): Kingbright WP113IDT datasheet ds/wp113.pdf p.1; BOM D40-D46 in use. Stock/price not read in Task 1",
+    "stock": "NOT VERIFIED",
+    "date": "2026-11-08",
+    "url": null
+  },
+  "970070321": {
+    "kind": "standoff",
+    "length": 7.0,
+    "thread": "M3",
+    "type": "female/female",
+    "series": "WA-SSTII",
+    "source": "Wurth lookup, Mouser product page read 2026-11-08 (see .superpowers/sdd/2026-11-08-panel-1u/lookup-cables-standoffs.md)",
+    "stock": {
+      "mouser": 12922
+    },
+    "date": "2026-11-08",
+    "url": "https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/970070321"
+  },
+  "RM3X4MM-2701": {
+    "kind": "screw",
+    "thread": "M3",
+    "length_below_head": 4.0,
+    "head": "pan",
+    "drive": "Phillips",
+    "material": "stainless steel",
+    "series": "APM HEXSEAL RM3",
+    "source": "DigiKey product page 335-1150-ND read 2026-11-08 (Length below head 4.00 mm, pan head, same RM3 series as RM3X6MM2701)",
+    "stock": {
+      "digikey": 34868
+    },
+    "date": "2026-11-08",
+    "url": "https://www.digikey.com/en/products/detail/apm-hexseal/RM3X4MM-2701/3712298"
+  },
+  "61300811121": {
+    "kind": "header",
+    "pins": 8,
+    "pitch": 2.54,
+    "straight": true,
+    "pin_sq": 0.64,
+    "pin_mating_len": 6.0,
+    "pin_post_len": 3.0,
+    "body_h": 2.54,
+    "pin_to_pin": 17.78,
+    "body_len": 20.32,
+    "source": "Wurth WR-PHD datasheet 61300811121.pdf (we-online.com), drawing read: square pin 0.64 +-0.10, pitch 2.54, pin-to-pin 17.78, length 20.32; DigiKey product page (WR-PHD, vertical) for stock and price",
+    "stock": {
+      "digikey": 37141
+    },
+    "price_1": 0.38,
+    "date": "2026-11-08",
+    "url": "https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300811121/4846839"
+  },
+  "65039-029LF": {
+    "kind": "housing",
+    "positions": 8,
+    "pitch": 2.54,
+    "length": 20.17,
+    "length_tol": 0.2,
+    "pin_1_dim_j": 17.78,
+    "thickness": 2.55,
+    "thickness_note": "end-view width across the row, centreline-to-centreline 109 px at 400 dpi scale from the drawing height 13.85 +-0.13 (= 591 px); outer edge about 2.60, no tolerance on the drawing. Limit 2.6 is passed only by a hair; re-check on a sample",
+    "height": 13.85,
+    "height_tol": 0.13,
+    "latch": "yes, retention latch (drawing), 18 N min pull-out",
+    "polarised": "keyed latch housing (Mini-PV)",
+    "source": "Amphenol/FCI drawing 65039 series SR (Farnell cad/1844755.pdf, linked from Newark 65039-034LF page) read at 400 dpi: table pin style 29 (1x08) DIM J 17.78, DIM K 20.17 +-0.20; end view width ~2.55; PV datasheet bwb_pv_wtb.pdf p.3 says 65039 is for 0.025 in square or round pins. The -029LF page is not in the drawing itself, only the family drawing",
+    "stock": {
+      "digikey": 13505
+    },
+    "price_1": 0.5,
+    "date": "2026-11-08",
+    "url": "https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-029LF/1002650"
+  },
+  "47217-000LF": {
+    "kind": "contact",
+    "pin_or_socket": "socket",
+    "wire_awg": "22-26",
+    "finish": "tin",
+    "termination": "crimp",
+    "fits_pin_sq": 0.64,
+    "fits_note": "PV contact spec BUS-12-067 scope: for 0.025 inch round or square pins",
+    "series": "Mini-PV Basics+",
+    "source": "DigiKey product page 47217-000LF read 2026-11-08, Mini-PV family; compatible per BUS-12-067 scope",
+    "stock": {
+      "digikey": 52345
+    },
+    "price_1": 0.17,
+    "date": "2026-11-08",
+    "url": "https://www.digikey.com/en/products/detail/amphenol-cs-fci/47217-000LF/1486911"
+  },
+  "WIRE-26AWG-8C": {
+    "kind": "wire",
+    "awg": 26,
+    "conductors": 8,
+    "length_mm": 70,
+    "length_note": "spec estimate 70 mm (2026-11-08 spec). Brief formula (tile housing edge to synth housing edge + 20 mm bend) cannot be closed: tile-to-synth gap not in spec. NOT VERIFIED",
+    "source": "docs/superpowers/specs/2026-11-08-panel-1u-and-tile-design.md line 142 (length around 70 mm); MPN not found on DigiKey (search for 26 AWG 8-conductor ribbon: no results)",
+    "stock": "NOT VERIFIED",
+    "date": "2026-11-08",
+    "url": null
+  }
+}
