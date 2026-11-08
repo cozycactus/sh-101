@@ -193,6 +193,7 @@ def fix_pass(cx):
     print("fix: far pass done", round(time.time() - T0, 1), "s", flush=True)
     r66_rv22(cx)
     r67_plus14v(cx)
+    r66_grayhill(cx)
     pairs = json.loads(UNCONNECTED.read_text()) if UNCONNECTED.exists() else []
     widths = [0.6, 0.5, 0.4, 0.3]
     for pr in pairs:
@@ -258,21 +259,21 @@ def fix_pass(cx):
     return cx
 
 
-def _ripup_steps(cx, net, ia, ib, pa, pb, victims, vnets):
+def _ripup_steps(cx, net, ia, ib, pa, pb, victims, vnets, widths=(0.6, 0.5, 0.4, 0.3, 0.25)):
     ed = cx.ed
     with ed.op(f"RIPUP-FIX-{net}-{pa.x:.1f},{pa.y:.1f}", "conflict", (pa.x, pa.y)):
         for op in victims:
             for u in list(ed.ops[op]["add"]):
                 if u in ed.items:
                     ed.remove(u)
-    got = route_pair(cx, net, ia["gs"], ib["gs"], [0.6, 0.5, 0.4, 0.3, 0.25], far=True,
+    got = route_pair(cx, net, ia["gs"], ib["gs"], list(widths), far=True,
                      oid=f"UNC-{net}-{pa.x:.1f},{pa.y:.1f}", reason="conflict")
     for v in vnets:
         connect_net(cx, v, region=BOARD_POLY, far=True)
     return got
 
 
-def ripup_pair(cx, net, ia, ib, pa, pb, margin=3.0):
+def ripup_pair(cx, net, ia, ib, pa, pb, margin=3.0, widths=(0.6, 0.5, 0.4, 0.3, 0.25)):
     """A KiCad pair the router cannot join because links of other nets laid by the windows block it (RV22.1 is
     ringed by J6-Pin_4's link): those links (LINK / UNC entries only - never original copper) in the gap's box
     are taken out, the pair is routed first, then the victims' nets are linked again.  Tried on a copy first;
@@ -300,7 +301,7 @@ def ripup_pair(cx, net, ia, ib, pa, pb, margin=3.0):
     trial = copy.deepcopy(cx)
     cx.pieces = pieces
     trial.pieces = PieceIndex(trial.ed, BOARD_POLY.buffer(3.0), lambda u: _union_of(trial, u))
-    ok = _ripup_steps(trial, net, ia, ib, pa, pb, victims, vnets)
+    ok = _ripup_steps(trial, net, ia, ib, pa, pb, victims, vnets, widths)
     if ok:
         comps = fl.components(trial.ed, net)
         ka = [k for k, c in enumerate(comps) if any(u in c for u in ia["c"])]
@@ -309,7 +310,7 @@ def ripup_pair(cx, net, ia, ib, pa, pb, margin=3.0):
     cx.log["ripup_fix"].append({"net": net, "victims": victims, "kept": bool(ok)})
     if not ok:
         return False
-    return bool(_ripup_steps(cx, net, ia, ib, pa, pb, victims, vnets))
+    return bool(_ripup_steps(cx, net, ia, ib, pa, pb, victims, vnets, widths))
 
 
 R66_P85_BOX = (497.0, 208.5, 499.6, 214.2)
@@ -366,3 +367,72 @@ def r67_plus14v(cx, width=0.6, via_cost=25.0, margin=16.0, max_len=90.0):
     commit_route(cx, "+14V", res, "R67-+14V-U17-U18", "conflict")
     cx.log["r67"].append({"laid": True, "len_mm": round(res["len_mm"], 1), "vias": len(res["vias"]),
                           "f_segments": sum(1 for x in res["segs"] if x[3] == "F.Cu"), "w": width})
+
+
+import contextlib
+
+
+@contextlib.contextmanager
+def npth_hole_clearance(cx, refs=("S2", "S3")):
+    """KiCad keeps copper HOLE_CLEAR (0.25 mm, min_hole_clearance) from a non-plated hole, not CLEAR: the router
+    blocked the Grayhill lug holes (NPTH 1.0 mm, no copper) with 0.4 mm, closing the only exits from the inner
+    pins.  Inside this context the lug holes of the given parts are blocked with HOLE_CLEAR + SAFE."""
+    lugs = [p for p in cx.pads if p.ref in refs and p.npth]
+    orig = pilot12b.make_router
+
+    def mr(*k, **kw):
+        r = orig(*k, **kw)
+        for ly, blocks in r.blocks.items():
+            for n, (g, c) in enumerate(blocks):
+                for p in lugs:
+                    sh = p.shapes.get(ly)
+                    if sh is not None and abs(g.area - sh.area) < 1e-6 and g.distance(sh) < 1e-9 \
+                            and abs(g.centroid.x - sh.centroid.x) < 1e-6 and abs(g.centroid.y - sh.centroid.y) < 1e-6:
+                        blocks[n] = (g, fl.HOLE_CLEAR + fl.SAFE)
+        return r
+    pilot12b.make_router = mr
+    try:
+        yield
+    finally:
+        pilot12b.make_router = orig
+
+
+def r66_grayhill(cx):
+    """Ruling R66 (the Grayhill S2 / S3 inner pins, pin map confirmed by the datasheet audit): a pin of the inner
+    pair (1, 10) whose component is not joined to the rest of its net gets new local copper out through a lug gap
+    (0.3 / 0.25 mm, lug holes at the hole clearance), shortest first; if links of other nets close the gap (J11-Pin_4
+    inside S3's ring) they are ripped up on a trial copy and laid again (kept only if nothing gets worse)."""
+    ed = cx.ed
+    for ref in ("S3", "S2"):
+        for pin in ("10", "1"):
+            p = next((q for q in cx.pads if q.ref == ref and q.num == pin), None)
+            if p is None or not p.net:
+                continue
+            comps = fl.components(ed, p.net)
+            own = next((c for c in comps if p.uuid in c), None)
+            others = [c for c in comps if c is not own]
+            if own is None or not others:
+                continue
+            ia = {"c": own, "gs": comp_geom(ed, own)}
+            ia["g"] = unary_union([g for _, g in ia["gs"]])
+            infos = []
+            for c in others:
+                i = {"c": c, "gs": comp_geom(ed, c)}
+                i["g"] = unary_union([g for _, g in i["gs"]])
+                infos.append(i)
+            ib = min(infos, key=lambda i: i["g"].distance(ia["g"]))
+            from shapely.ops import nearest_points
+            pa, pb = nearest_points(ia["g"], ib["g"])
+            if pa.distance(pb) > pilot12b.FAR_MAX_D:
+                cx.log["r66_grayhill"].append({"pin": f"{ref}.{pin}", "net": p.net, "how": "too far",
+                                               "gap_mm": round(pa.distance(pb), 1)})
+                continue
+            with npth_hole_clearance(cx):
+                got = route_pair(cx, p.net, ia["gs"], ib["gs"], [0.3, 0.25], far=True,
+                                 oid=f"R66-{ref}.{pin}", reason="part_pinout")
+                how = "link"
+                if not got:
+                    got = ripup_pair(cx, p.net, ia, ib, pa, pb, margin=5.0, widths=[0.3, 0.25])
+                    how = "rip-up"
+            cx.log["r66_grayhill"].append({"pin": f"{ref}.{pin}", "net": p.net, "how": how if got else "failed",
+                                           "gap_mm": round(pa.distance(pb), 2)})
