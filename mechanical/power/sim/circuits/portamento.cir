@@ -1,0 +1,31 @@
+* SH-101 portamento - task 2 ngspice model
+* J14.6 -> R17/VR2 -> C10 -> follower -> J4 pad 73.  TR1 (MMBFJ202) is
+* across VR2; R17 connects its gate to the left end of VR2.  The S3 /
+* TR4 / TR5 gate drive is represented by a behavioural gate source:
+* OFF holds the gate at +14 V, ON and AUTO drive it below pinch-off.
+* The sheet's ON contact is 0 V; the consequence at the MMBFJ202
+* Vp = -0.8 V limit is documented in the task-2 report.
+.options method=gear reltol=0.003 abstol=1e-9 vntol=1e-6 itl1=500 itl4=100
+.param vp={{VP}}
+
+* CV step at the gate edge
+Vin cv 0 {{CV_PWL}}
+
+* Gate branch: J14.8 -> R15 -> C11 -> R16 / J10.4 PORTA OFF
+Vgsig gsig 0 {{GATE_PWL}}
+Vpo po 0 {{PORTA_OFF_V}}
+R17 cv gate {{R17}}
+R24 gate gdrive {{R24}}
+{{GATE_DRIVE}}
+
+* Portamento resistance and capacitor
+Rvr cv op_plus {{VR2}}
+C10 op_plus 0 {{C10}}
+J1 cv gate op_plus JMOD
+.model JMOD NJF(VTO={{VP}} BETA={{BETA}} LAMBDA=0 RD=0 RS=0)
+
+* M5218 follower
+Bout out 0 V=V(op_plus)
+
+{{CONTROL}}
+.end

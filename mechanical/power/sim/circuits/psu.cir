@@ -1,0 +1,93 @@
+* SH-101 power board - task 2 ngspice model
+* Topology: adapter -> input PTC -> reverse diode -> +12S switch -> two
+* MEE1S1212SC modules (M1 stacked on +12S, M2 inverted), then LM317 +17.5 V,
+* TPS7A3001 -10 V, LM317 +9 V and 78L15 +15 V.  PTCs and TVS diodes sit on
+* the three protected outputs.  Values come from ../values.json.
+.options method=gear reltol=0.003 abstol=1e-9 vntol=1e-6 itl1=500 itl4=100
+.param vin={{VIN}}
+
+V1 vin 0 {vin}
+Rin vin vinf {{PTC_IN_R}}
+Drev vinf p12 DSCH
+C12 p12 0 {{C_IN}}
+Rsw p12 p12s 0.05
+R12load p12s 0 {{R_12S_LOAD}}
+
+* M1: -Vo tied to +12S, +Vo = +24
+Xdcdc1 v24 p12s p12s dcdc params: vnom={{MODULE_V_NOM}} vlight={{MODULE_V_LIGHT}} ilight={{MODULE_ILIGHT}} rout={{MODULE_ROUT}} ilim={{MODULE_ILIM}}
+Rpre1 v24 p12s {{R_PRELOAD}}
+* M2: +Vo tied to GND, -Vo = -12RAW
+Xdcdc2 0 vmraw p12s dcdc params: vnom={{MODULE_V_NOM}} vlight={{MODULE_V_LIGHT}} ilight={{MODULE_ILIGHT}} rout={{MODULE_ROUT}} ilim={{MODULE_ILIM}}
+Rpre2 0 vmraw {{R_PRELOAD}}
+
+* Raw + regulator (LM317, 240/3.12k -> 17.5 V)
+Vsenp rawp_i rawp 0
+Bregp rawp_i 0 V = { min({{V_RAW_P}}, V(v24)-{{DROPOUT_LM317}}) - max(i(Vsenp)-{{ILIM_LM317}},0)*1000 - i(Vsenp)*0.01 }
+Rdivp rawp 0 {{R_RAW_DIV}}
+Xptcp rawp rawp_p ptc params: rmin={{PTC_RAW_P_RMIN}} rhot={{PTC_RAW_P_RHOT}} ihold={{PTC_RAW_P_IHOLD}} itrip={{PTC_RAW_P_ITRIP}} tau={{PTC_TAU}}
+C1 rawp_p 0 {{C_RAW_P}}
+Dtvsp 0 rawp_p DTVSP
+Dsp 0 rawp_p DSCH
+
+* +9 regulator (LM317, 120/750 -> 9.0625 V) fed after the raw+ PTC
+Xptc9 rawp_p v9in ptc params: rmin={{PTC_9_RMIN}} rhot={{PTC_9_RHOT}} ihold={{PTC_9_IHOLD}} itrip={{PTC_9_ITRIP}} tau={{PTC_TAU}}
+Vsen9 v9_i v9 0
+Breg9 v9_i 0 V = { min({{V_9}}, V(v9in)-{{DROPOUT_LM317}}) - max(i(Vsen9)-{{ILIM_LM317}},0)*1000 - i(Vsen9)*0.01 }
+Rdiv9 v9 0 {{R_9_DIV}}
+Rload9 v9 0 {{R_9_LOAD}}
+C9 v9 0 {{C_9}}
+
+* 78L15 for the TL074 positive rail, also from the protected raw+ node
+Vsen15 v15_i v15 0
+Breg15 v15_i 0 V = { min({{V_15}}, V(rawp_p)-{{DROPOUT_78L15}}) - max(i(Vsen15)-{{ILIM_78L15}},0)*1000 - i(Vsen15)*0.01 }
+Rload15 v15 0 {{R_15_LOAD}}
+C15 v15 0 {{C_15}}
+
+* Raw - regulator (TPS7A3001, -10 V)
+Vsenm rawm_i rawm 0
+Bregm rawm_i 0 V = { max({{V_RAW_M}}, V(vmraw)+{{DROPOUT_TPS}}) + max(-i(Vsenm)-{{ILIM_TPS}},0)*1000 - i(Vsenm)*0.01 }
+Xptcm rawm rawm_m ptc params: rmin={{PTC_RAW_M_RMIN}} rhot={{PTC_RAW_M_RHOT}} ihold={{PTC_RAW_M_IHOLD}} itrip={{PTC_RAW_M_ITRIP}} tau={{PTC_TAU}}
+C8 rawm_m 0 {{C_RAW_M}}
+Dtvsm rawm_m 0 DTVSM
+Dsm rawm_m 0 DSCH
+Riqm rawm 0 180k
+
+* Test loads (values.json / sim.py convert mA into resistors at the target rails)
+Rlp rawp_p 0 {{RLP}}
+Rlm rawm_m 0 {{RLM}}
+
+* Regulator output shorts, closed at 10 ms (0 = no short)
+Vcp ctrlp 0 PWL(0 0 9.9m 0 10m {{SHORT_P}})
+Vcm ctrlm 0 PWL(0 0 9.9m 0 10m {{SHORT_M}})
+Vc9 ctrl9 0 PWL(0 0 9.9m 0 10m {{SHORT_9}})
+Sp rawp_p 0 ctrlp 0 SWP
+Sm rawm_m 0 ctrlm 0 SWM
+S9 v9 0 ctrl9 0 SW9
+
+* PTC: self-heating threshold model.  Below Ihold the thermal node stays at 0;
+* above Itrip it heats up and R moves from Rmin towards Rhot.  The long tau
+* makes the trip effectively latching for the duration of these runs.
+.subckt ptc a b params: rmin=1 rhot=1000 ihold=0.1 itrip=0.2 tau=100
+Vsen a c 0
+Bp c b I = { V(c,b)/(rmin + (rhot-rmin)*min(max(V(th),0),1)) }
+Bth 0 th I = { (max(abs(i(Vsen))-ihold,0)/itrip)^2 * 1e-3 - V(th)/tau }
+Cth th 0 1u
+.ends
+
+* MEE1S1212SC unregulated module.  Output = input * 1.0 at rated load,
+* rising to 1.25x open circuit (datasheet: below 5 % load, up to 1.25x;
+* minimum load 8.3 mA = 10 %).  Rout joins the 10 % and 100 % points.
+.subckt dcdc outp ref inpwr params: vnom=12 vlight=15 ilight=4.15m rout=4.07 ilim=0.12
+Vsense ref_i ref 0
+Bout outp ref_i V = { max(0, vlight*V(inpwr)/vnom - (vlight-vnom)*V(inpwr)/vnom*min(max(abs(i(Vsense))/ilight,0),1) - max(abs(i(Vsense))-ilight,0)*rout - max(abs(i(Vsense))-ilim,0)*1000) }
+.ends
+
+.model DSCH D(IS=1e-6 N=1.05 RS=0.05 CJO=20p BV=40)
+.model DTVSP D(IS=1e-12 N=1.0 RS={{TVS_P_RS}} BV={{TVS_P_VBR}} IBV=1m CJO=100p)
+.model DTVSM D(IS=1e-12 N=1.0 RS={{TVS_M_RS}} BV={{TVS_M_VBR}} IBV=1m CJO=100p)
+.model SWP SW(Ron=0.01 Roff=1e12 Vt=0.5)
+.model SWM SW(Ron=0.01 Roff=1e12 Vt=0.5)
+.model SW9 SW(Ron=0.01 Roff=1e12 Vt=0.5)
+
+{{CONTROL}}
+.end

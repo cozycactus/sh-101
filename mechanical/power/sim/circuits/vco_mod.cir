@@ -1,0 +1,13 @@
+* SH-101 VCO MOD input - task 2 ngspice model
+* J14.1 -> 150k -> (-) of the TL074 section; feedback 100k; (+) at +5 V
+* through 100k; output -> J4 pad 72.  Gain -100/150 = -2/3 around +5 V.
+.options method=gear reltol=0.003 abstol=1e-9 vntol=1e-6 itl1=500 itl4=100
+V13 v13 0 {{V13}}
+V5 v5 0 5
+R1 v13 nsum {{R_VCO_MODIN}}
+R2 v72 nsum {{R_VCO_MODFB}}
+R3 v5 nplus {{R_VCO_MODP}}
+E1 v72 0 nplus nsum 1e6
+
+{{CONTROL}}
+.end

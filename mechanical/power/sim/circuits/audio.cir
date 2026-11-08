@@ -1,0 +1,23 @@
+* SH-101 1U audio output - task 2 ngspice model
+* J6 pad 111 (VCA out, about +5 V DC) -> VOLUME 100k A, bottom at +5 V ->
+* follower -> 2.2 uF -> 2.2k -> 1 nF + 100k to ground -> 1k -> OUT.
+* The power-on mute is TR7/TR8 with R35-R37, D3-D5, C13/C14 as on JACK
+* BOARD A; it is represented here by a shunt switch with the same power-on
+* timing (C13 10 uF * R36 220k = 2.2 s).
+.options method=gear reltol=0.003 abstol=1e-9 vntol=1e-6 itl1=500 itl4=100
+{{AUDIO_SOURCE}}
+Vbot bot 0 5
+Rtop vca wiper {{RTOP}}
+Rbot wiper bot {{RBOT}}
+Ebuf buf 0 wiper buf 1e6
+Rbuf buf n1 1
+Ccouple n1 n2 {{C_AUD_COUPLE}}
+Rlp n2 n3 {{R_AUD_SERIES}}
+Clp n3 0 {{C_AUD_LP}}
+Rbleed n3 0 {{R_AUD_BLEED}}
+Rout n3 out {{R_AUD_OUT}}
+{{AUDIO_MUTE}}
+.model SWM SW(Ron=0.1 Roff=1e9 Vt=2.5)
+
+{{CONTROL}}
+.end
