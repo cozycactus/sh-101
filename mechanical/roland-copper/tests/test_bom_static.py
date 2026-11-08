@@ -21,7 +21,8 @@ TILE_MARKERS = [
     "61300811121",         # straight 1x8 header on the tile, 2
     "61300811021",         # right-angle 1x8 header on synth J7/J8, 2
     "65039-029LF",         # Mini-PV housings, 4
-    "47217-000LF",         # Mini-PV contacts, 32 + 4 spare
+    "47457-000LF",         # Mini-PV gold contacts, 32 + 4 spare (Ruling S9)
+    "47217-000LF",         # tin alternate, fallback only
     "3801/08",             # 3M 26 AWG 8-way ribbon, 1.2 m needed
     "3049 VI005",          # Alpha Wire alternate
     "RM3X4MM 2701",        # board-side screws M3 x 4, 4
@@ -92,7 +93,8 @@ def test_tile_quantities_in_candidates():
     assert by_mpn[("61300811121", "main")]["qty"] == 2
     assert by_mpn[("61300811021", "main")]["qty"] == 2
     assert by_mpn[("65039-029LF", "main")]["qty"] == 4
-    assert by_mpn[("47217-000LF", "main")]["qty"] >= 32
+    assert by_mpn[("47457-000LF", "main")]["qty"] >= 32
+    assert ("47217-000LF", "alt") in by_mpn
     assert by_mpn[("RM3X4MM-2701", "main")]["qty"] == 4
     assert by_mpn[("RM3X6MM 2701", "main")]["qty"] == 4
     wire = by_mpn[("3801/08", "main")]

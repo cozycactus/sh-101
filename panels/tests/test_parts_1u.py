@@ -21,6 +21,8 @@ def test_every_part_has_source():
 def test_housing_fits_under_synth_clearance():
     housing = PARTS["65039-029LF"]
     assert housing["kind"] == "housing"
+    # Ruling S10: the housing rests on the mask (pin axis 1.27, half-thickness 1.275-1.30); 2.6 keeps the interference
+    # at 0.03 mm or less, which the mask and the header tolerance absorb.
     assert housing["thickness"] <= 2.6, housing["thickness"]
 
 

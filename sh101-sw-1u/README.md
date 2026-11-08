@@ -48,21 +48,46 @@ Front view (F side towards the panel), left to right: SW14 LOAD, SW13 PLAY, SW12
 - Copper: 2 layers, clearance 0.4 mm, signal tracks 0.3 mm, the button common bus 0.5 mm on B.Cu, 2 vias of 0.6/0.3 mm. Copper stays at least 0.5 mm from the board edges. No copper within 3.5 mm of the H3 and H4 centres.
 - Routing is hand-planned: each header pin runs in a lane that does not cross another net on its layer (F.Cu: J1.1–J1.3, J2.1–J2.3; B.Cu: J1.4–J1.8, J2.5, J2.7, J2.8, J2.6). J2.4 and J2.5 change layer once.
 
+## Assembly order
+
+1. Solder J1 and J2 first, inserted from the B side, joints on the F side. Then the LEDs, then the buttons. The LED bodies sit only 0.45 mm from the F-side header joints, so the joints have to be done and inspected while there is still room for the iron.
+2. Standoffs H3 and H4: turn the hex so that a **flat faces the top edge of the board**. That leaves 0.675 mm to the middle bar. With a corner towards the top edge it is 0.25 mm, about 0.15 mm with the play in the hole.
+
 ## Cables: tile J1 to synth J7, tile J2 to synth J8
 
-There are two separate cables, wired straight through: pin k to pin k. Each is 1×8 with a 2.54 mm pitch, crimped by hand: Amphenol Mini-PV housing 65039-029LF and contacts 47217-000LF on 26 AWG wire (see `panels/parts_1u.json` and the spec). Wire length is about 70 mm per conductor, 1.2 m in total for both cables with cutting allowance: cut 16 pieces of 70 mm, not one 16-way ribbon. Synth Rev-A gets Würth 61300811021 right-angle headers in its existing J7 and J8 holes, on the side facing the control board, pins pointing down towards the 1U row. Rev-A itself is not changed.
+There are two separate cables, wired straight through: pin k to pin k. Each is 1×8 with a 2.54 mm pitch, crimped by hand: Amphenol Mini-PV housing 65039-029LF and gold-plated contacts 47457-000LF on 26 AWG wire (see `panels/parts_1u.json` and the spec). Wire length is about 70 mm per conductor, 1.2 m in total for both cables with cutting allowance: cut 16 pieces of 70 mm, not one 16-way ribbon. Synth Rev-A gets Würth 61300811021 right-angle headers in its existing J7 and J8 holes, inserted from the B side (the side facing the control board, joints on F), pins pointing down towards the 1U row. Rev-A itself is not changed.
 
 Crimping (the tool is not in the BOM):
 
 1. Cut 16 pieces of 26 AWG wire, about 70 mm each (1.2 m total). With the main 3M 3801/08 ribbon the pitch is 1.27 mm: split the 8 conductors and re-space them to 2.54 mm before crimping. The Alpha Wire 3049 VI005 alternate is single wire, so no splitting is needed.
-2. Strip 1.5–2 mm at each end. Crimp a Mini-PV contact 47217-000LF with a Mini-PV hand tool (Amphenol/FCI "Basics handtool PV"; any 26–22 AWG Mini-PV / 2.54 mm crimper with the correct nest will do). Check the crimp by pulling gently on the wire.
-3. Insert each contact into the housing 65039-029LF until the latch clicks; the housing is keyed. Pull-test every wire.
-4. Mark pin 1 at both ends in a different wire colour before the contacts go in. Pin 1 is on the left in the front view at both ends, so the ribbon runs flat with no twist. The order is straight through, J1.k = J7.(48 + k) and J2.k = J8.k; the full order is in the table below.
+2. Strip 1.5–2 mm at each end. Crimp a Mini-PV contact 47457-000LF (gold, 40 µin; the Würth headers are gold too, and J8 carries low-level switch lines, so tin 47217-000LF is only a fallback) with a Mini-PV hand tool (Amphenol/FCI "Basics handtool PV"; any 26–22 AWG Mini-PV / 2.54 mm crimper with the correct nest will do). Check the crimp by pulling gently on the wire.
+3. Insert each contact into the housing 65039-029LF until the latch clicks. Pull-test every wire. Fit one housing on a loose 61300811021 against a flat board before crimping the batch (see the spec, "Риски").
+4. Mark wire 1 at both ends with tape or a marker before the contacts go in, and see "Plugging in" below. Pin 1 is on the left in the front view at both ends, so the ribbon runs flat with no twist. The order is straight through, J1.k = J7.(48 + k) and J2.k = J8.k; the full order is in the table below.
 
 Both ends have pin 1 on the left in the front view:
 
 - On the synth, J7.49 is at control-frame x 238.52 and J8.1 at x 177.00 (`x_control = x_synth + 28.1`).
 - On the tile, J1 pin 1 sits 61.5 mm right of J2 pin 1, the same spacing as J7.49 to J8.1, so the two cables hang parallel (J1.1 is at control-frame x 238.50, 0.02 mm off J7.49).
+
+## Plugging in: the housing is not keyed to these headers
+
+Both ends are bare, unshrouded pin rows, so the Mini-PV housing has nothing to key against and fits either way round. Its latch only holds the contact in the housing. A housing turned 180 degrees reverses the row: J7.56 (GNDPWR) lands on J1.1 and J8.5 (switch return) on J2.4. Nothing in the hardware prevents this, so pin 1 is marked by hand at both ends and then checked with a meter.
+
+**Pin-1 convention.** Every pin 1 gets a visible mark, and the marked wire goes to the marked pin at both ends.
+
+- **Cable.** Mark wire 1 with tape or a marker at both ends, and put a paint dot on the housing at the contact-1 end.
+- **Tile.** The silk "1" beside J1.1 and J2.1 (both sides of the board) and the square pad. J1.1 and J2.1 are the left ends seen from the front.
+- **Synth Rev-A.** There is no pin-1 mark on the B side, where the header goes, and J7 has no square pad at all. Use the F side and J11, then transfer the mark:
+  - The F silk has "49" and "56" at the two ends of the J7 hole row, and "26" and "33" at the two ends of the J8 row (P26 = J8.1). J8.1 is also the only square pad of J8.
+  - J11 sits between J8 and J7. **J7.49 is the end of J7 nearest J11** (16.2 mm from J11.7; J7.56 is 34.0 mm away). **J8.1 is the end of J8 farthest from J11** (30.1 mm from J11.1; J8.8 is 12.3 mm away).
+  - **Before fitting the headers, mark pin 1 on the synth with a paint dot:** on the B side, on the bare mask 2.54 mm past the pin-1 hole along the row, at about (207.9, 178.7) for J7 and (146.4, 182.3) for J8 in the synth PCB file. No other pad or via lies within 4 mm of either point, and the dot stays visible because the header body ends 1.27 mm past pin 1.
+  - With the B side facing you and the J7/J8 board edge at the bottom, the order from left to right is J8.1 … J8.8, J11, J7.49 … J7.56, so the dots are at the left end of each header.
+
+**Check before power-up** (multimeter, continuity, synth unpowered):
+
+1. Tile alone: J2.5 to the switch common (pin 2 of any button, for example SW8), and J1.1 to the D40 anode (the round pad of D40, the right-hand LED seen from the front). Both must beep. This proves that you are counting from the right pin on the tile.
+2. Synth alone, after soldering the headers: the J7.49 joint to J11 pin 6 (the same net on Rev-A) must beep, and the J8.1 joint to the D19 cathode (the striped end). This proves the dots.
+3. Cables plugged in at both ends: the J8.5 joint on the synth to the switch common on the tile, and the J7.49 joint to the D40 anode. Both must beep. J8.4 to the switch common must not. If one housing is reversed, J8.5 reads on SW11 pin 1 and J7.49 on the D46 cathode instead: turn that housing round and repeat.
 
 Part numbers and stock are in `mechanical/roland-copper/bom.md`, section "Плитка 1U и кабели к synth J7, J8 (задача 7)".
 

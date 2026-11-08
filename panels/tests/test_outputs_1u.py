@@ -190,6 +190,20 @@ def test_step_and_renders():
         assert p.stat().st_size < MAX_COMMIT, p
 
 
+def test_front_render_shows_the_whole_panel():
+    """The panel is clear of the image edge on all sides and keeps its 141.9 x 39.65 proportions (final review)."""
+    import numpy as np
+    from PIL import Image
+    g = np.asarray(Image.open(PANEL_DIR / "render_front.png").convert("L"))
+    dark = g < 70
+    xs = np.nonzero(dark.mean(axis=0) > 0.5)[0]
+    ys = np.nonzero(dark.mean(axis=1) > 0.5)[0]
+    assert xs.min() > 20 and xs.max() < g.shape[1] - 21, (xs.min(), xs.max(), g.shape)
+    assert ys.min() > 20 and ys.max() < g.shape[0] - 21, (ys.min(), ys.max(), g.shape)
+    ratio = (xs.max() - xs.min() + 1) / (ys.max() - ys.min() + 1)
+    assert ratio == pytest.approx(141.9 / 39.65, rel=0.02), ratio
+
+
 def test_outputs_under_5_mb():
     for p in [STEP, *sorted(FAB.iterdir()), *sorted(PANEL_DIR.glob("render_*.png"))]:
         assert p.stat().st_size < MAX_COMMIT, p

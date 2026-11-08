@@ -100,11 +100,11 @@
     "length_tol": 0.2,
     "pin_1_dim_j": 17.78,
     "thickness": 2.55,
-    "thickness_note": "end-view width across the row, centreline-to-centreline 109 px at 400 dpi scale from the drawing height 13.85 +-0.13 (= 591 px); outer edge about 2.60, no tolerance on the drawing. Limit 2.6 is passed only by a hair; re-check on a sample",
+    "thickness_note": "end-view width across the row, centreline-to-centreline 109 px at 400 dpi scale from the drawing height 13.85 +-0.13 (= 591 px); outer edge about 2.60, no tolerance on the drawing. Ruling S10: pin axis 1.27 above the board, half-thickness 1.275-1.30, so the housing rests on the mask with 0.005-0.03 mm interference, absorbed by the mask and the header tolerance. Fit one on a sample before crimping the batch; plan B TE 102241-6",
     "height": 13.85,
     "height_tol": 0.13,
     "latch": "yes, retention latch (drawing), 18 N min pull-out",
-    "polarised": "keyed latch housing (Mini-PV)",
+    "polarised": "not polarised on a bare header: the latch only retains the contact; both mating headers are unshrouded, so a housing turned 180 degrees fits and reverses the row. Pin-1 marks and the continuity check are in sh101-sw-1u/README.md, Plugging in",
     "source": "Amphenol/FCI drawing 65039 series SR (Farnell cad/1844755.pdf, linked from Newark 65039-034LF page) read at 400 dpi: table pin style 29 (1x08) DIM J 17.78, DIM K 20.17 +-0.20; end view width ~2.55; PV datasheet bwb_pv_wtb.pdf p.3 says 65039 is for 0.025 in square or round pins. The -029LF page is not in the drawing itself, only the family drawing",
     "stock": {
       "digikey": 13505
@@ -113,8 +113,28 @@
     "date": "2026-11-08",
     "url": "https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-029LF/1002650"
   },
+  "47457-000LF": {
+    "kind": "contact",
+    "rank": "main",
+    "pin_or_socket": "socket",
+    "wire_awg": "22-26",
+    "finish": "gold, 40 uin (1.02 um)",
+    "termination": "crimp",
+    "fits_note": "DigiKey lists 65039-029LF as 'For Use With' on this contact (distributor data, read 2026-11-08). Manufacturer contact drawing not read, 0.64 mm pin entry not confirmed on it",
+    "series": "Mini-PV, Basics+",
+    "source": "Ruling S9. Mouser product page and .superpowers/sdd/2026-11-08-panel-1u/lookup-contact-gold.md (stock); DigiKey product page 47457-000LF read 2026-11-08 (finish, wire range, Active, stock)",
+    "stock": {
+      "mouser": 9636,
+      "digikey": 16073
+    },
+    "price_1": 0.74,
+    "date": "2026-11-08",
+    "url": "https://www.mouser.com/en/ProductDetail/Amphenol-FCI/47457-000LF"
+  },
   "47217-000LF": {
     "kind": "contact",
+    "rank": "alt",
+    "rank_note": "tin contact on gold-plated Wurth headers invites fretting corrosion; J8 carries low-level switch lines. Fallback only, if 47457-000LF cannot be bought",
     "pin_or_socket": "socket",
     "wire_awg": "22-26",
     "finish": "tin",

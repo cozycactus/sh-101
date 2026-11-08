@@ -290,12 +290,12 @@ def _panel_frame(P):
 # the section ~90 % of the width).
 RENDER = {
     "sh101-panel-3u": {
-        "front_h": 0.26, "closeup_px": PX_PER_MM_ZOOM_H, "closeup_fill": 1.0,
+        "front_h": 0.26, "front_zoom": 3.6, "closeup_px": PX_PER_MM_ZOOM_H, "closeup_fill": 1.0,
         "closeups": {"vco_mixer": (("VCO", "SOURCE MIXER"), 6.0), "vcf": (("VCF",), 8.0),
                      "env": (("VCA", "ENV"), 6.0)},
     },
     "sh101-panel-1u": {
-        "front_h": 0.30, "closeup_px": 0.0068, "closeup_fill": 0.9,
+        "front_h": 0.30, "front_zoom": 3.1, "closeup_px": 0.0068, "closeup_fill": 0.9,
         "closeups": {"buttons": (("SW13", "SW12", "SW11"), 6.0)},
     },
 }
@@ -320,7 +320,7 @@ def renders(parts=("front", "iso", "closeups"), width=8000, project=None):
         # front: orthographic top view, the panel ~90 % of the width
         h = int(width * cfg["front_h"])
         if "front" in parts:
-            _render(tmp / "front.png", width, h, P.pcb, "--side", "top", "--zoom", "3.6", *LIGHT_FRONT)
+            _render(tmp / "front.png", width, h, P.pcb, "--side", "top", "--zoom", str(cfg["front_zoom"]), *LIGHT_FRONT)
             print("render_front.png", _studio(tmp / "front.png", P.dir / "render_front.png", margin=0.02))
         # angled: perspective 3/4 view from the front, slightly from the right
         if "iso" in parts:
