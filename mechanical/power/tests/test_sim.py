@@ -59,7 +59,10 @@ def test_regulator_load_reaches_modules_and_ptcs():
     high = sim.run("psu", dict(ip=60, im=15))
     assert high["m1_output_a"] - low["m1_output_a"] > .045
     assert abs(high["m2_output_a"]) - abs(low["m2_output_a"]) > .009
-    assert high["u_9_input_a"] > .019  # divider + 900R output load
+    components = values()
+    v9 = 1.25 * (1 + components["R_9_BOT"] / components["R_9_TOP"])
+    expected_input_a = v9 / components["R_9_LOAD"] + 1.25 / components["R_9_TOP"]
+    assert high["u_9_input_a"] > .9 * expected_input_a
     assert high["u15_input_a"] > high["v15"] / values()["R_15_LOAD"]
     assert abs(high["adapter_a"]) > abs(low["adapter_a"]) + .08
 
@@ -104,7 +107,6 @@ EDGE = [(0, 0), (1, 0), (1.001, 5)]
 
 @pytest.mark.parametrize("model,cv", [
     (model, cv) for cv in (.4, 2.5, 7) for model in sim.JFET_MODELS
-    if (model, cv) != ("2SK208_GR_MIN", 7)
 ])
 def test_auto_no_glide_on_gate_edge(model, cv):
     r = sim.run("portamento", dict(mode="auto", model=model, cv=cv,
@@ -112,8 +114,13 @@ def test_auto_no_glide_on_gate_edge(model, cv):
     assert r["vout_end"] == pytest.approx(cv, abs=.01)
     assert r["gate_edge_response"] is True, r
     # The GATE pulse opens the JFET to bypass VR2 for a new note.
-    # MIN/7V is a known finite-pulse limit, measured in the report only.
-    assert r["tau_ms"] < 5, r
+    # MIN/7V has a finite-pulse limit but must still respond faster than legato.
+    if (model, cv) == ("2SK208_GR_MIN", 7):
+        legato = sim.run("portamento", dict(mode="auto", model=model, cv=cv,
+                                           gate=EDGE, cv_step_ms=20, porta_off=0))
+        assert r["tau_ms"] < legato["tau_ms"], (r, legato)
+    else:
+        assert r["tau_ms"] < 5, r
 
 
 @pytest.mark.parametrize("model", sim.JFET_MODELS)
