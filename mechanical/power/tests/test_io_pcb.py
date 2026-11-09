@@ -29,9 +29,9 @@ PANEL_W, PANEL_H = 279.06, 39.65
 ROW_Y = 18.85
 WINDOW = (7.6, 30.05)  # panel y, between the case bars
 M3 = [(x, y) for x in (10.06, 139.53, 269.00) for y in (3.0, 36.65)]
-BOARD_DEPTH = 13.0  # panel rear plane to board F side
+BOARD_DEPTH = 13.5  # panel rear plane to board F side (jack seat: 13.0 body + 0.5 shoulder under the pins)
 BOARD_T = 1.6
-DEPTH_LIMIT = 30.0
+DEPTH_LIMIT = 35.0  # panel rear plane to the end of the wire exit (case depth_1u, controller ruling Task 5 fix 1)
 BAR_DEPTH = 8.0
 GAP_UNDER_BAR = BOARD_DEPTH - BAR_DEPTH
 GUARD_NET = "CV_FOLLOW"
@@ -337,12 +337,32 @@ def test_connectors_on_the_back(board, ref):
     assert board.footprints[ref]["layer"] == "B.Cu", ref
 
 
-def test_depth_with_connectors(board):
-    header_with_housing = 15.0
+def assembly_depth(pcb_thickness, rear_to_f, header_body, housing, wire_exit):
+    return rear_to_f + pcb_thickness + header_body + housing + wire_exit
+
+
+def depth_artifacts(board, panel_map):
+    parts_1u = json.loads((ROOT / "panels/parts_1u.json").read_text())
+    header = parts_1u["61300811121"]["body_h"]
+    housing = parts_1u["65039-029LF"]["height"]
+    wire = PARTS["MINI_PV_WIRE_EXIT"]["wire_exit_mm"]
+    thickness = float(find(find(board.root, "general"), "thickness")[1])
+    return thickness, panel_map["panel_rear_to_board_f"], header, housing, wire
+
+
+def test_depth_with_connectors(board, panel_map):
     for ref, fp in board.footprints.items():
         if fp["layer"] == "B.Cu":
-            assert ref.startswith("J_"), f"{ref}: only connectors on the back"
-    assert BOARD_DEPTH + BOARD_T + header_with_housing <= DEPTH_LIMIT
+            assert ref.startswith("J_") or ref in ("C_U1P1", "C_U1M1"), f"{ref}: only connectors and the decoupling chips on the back"
+    assert assembly_depth(*depth_artifacts(board, panel_map)) <= DEPTH_LIMIT + 1e-6
+
+
+def test_depth_uses_the_real_stack(board, panel_map):
+    thickness, rear, header, housing, wire = depth_artifacts(board, panel_map)
+    assert thickness == approx(BOARD_T), "PCB thickness changed: depth budget and stack must be redone"
+    assert rear == approx(BOARD_DEPTH)
+    # negative case: a thicker board would break the budget
+    assert assembly_depth(thickness + 2.0, rear, header, housing, wire) > DEPTH_LIMIT
 
 
 def part_height(lib, mpn, ref):
@@ -521,13 +541,145 @@ def test_node_tracks_stay_on_top_inside_the_ring(board):
     assert not [v for v in board.vias if v["net"] == NODE]
 
 
-def test_ground_pour_kept_out_of_the_ring(board):
-    loop = closed_loop(board, GUARD_NET)
+def filled_gnd_polygons(board, layer=None):
+    polys = []
     for zone in board.zones:
         if find(zone, "net") and find(zone, "net")[-1].lstrip("/") == "GND":
             for fill in find_all(zone, "filled_polygon"):
-                for pt in find_all(find(fill, "pts"), "xy"):
-                    assert not inside((float(pt[1]), float(pt[2])), loop), (pt[1], pt[2])
+                if layer is not None and find(fill, "layer")[1] != layer:
+                    continue
+                polys.append([(float(p[1]), float(p[2])) for p in find_all(find(fill, "pts"), "xy")])
+    return polys
+
+
+def sample_polygon(polygon, step=0.3):
+    xs = [p[0] for p in polygon]
+    ys = [p[1] for p in polygon]
+    points = []
+    y = min(ys) + step / 2
+    while y < max(ys):
+        x = min(xs) + step / 2
+        while x < max(xs):
+            if inside((x, y), polygon):
+                points.append((x, y))
+            x += step
+        y += step
+    return points
+
+
+def copper_area_inside(polygons, region):
+    """Area (mm2) of the region covered by the polygons, sampled on a grid, keyhole outlines handled by point-in-polygon."""
+    points = sample_polygon(region)
+    hits = sum(1 for p in points if any(inside(p, poly) for poly in polygons))
+    return hits * 0.3 * 0.3
+
+
+@pytest.mark.parametrize("layer", ["F.Cu", "B.Cu"])
+def test_ground_pour_kept_out_of_the_ring(board, layer):
+    loop = closed_loop(board, GUARD_NET)
+    assert copper_area_inside(filled_gnd_polygons(board, layer), loop) == 0.0
+
+
+def test_ground_pour_check_sees_copper_over_the_ring(board):
+    # Negative case: one solid polygon over the node must be caught, vertices inside the region or not.
+    loop = closed_loop(board, GUARD_NET)
+    xs = [p[0] for p in loop]
+    ys = [p[1] for p in loop]
+    pad = [(min(xs) - 20, min(ys) - 20), (max(xs) + 20, min(ys) - 20), (max(xs) + 20, max(ys) + 20), (min(xs) - 20, max(ys) + 20)]
+    assert copper_area_inside([pad], loop) > 50.0
+
+
+def _dist_seg(p, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    length2 = dx * dx + dy * dy or 1.0
+    t0 = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / length2))
+    return math.hypot(a[0] + t0 * dx - p[0], a[1] + t0 * dy - p[1])
+
+
+def guard_coverage(board, ref, number, layer, segments=None):
+    """Fraction of rays from the pad that meet the guard before any other copper (real copper on that layer)."""
+    pad = board.pad(ref, number)
+    origin = pad["at"]
+    half = max(pad["size"]) / 2
+    segs = [s for s in (segments if segments is not None else board.segments) if s["layer"] == layer]
+    near = [s for s in segs if min(_dist_seg(origin, s["a"], s["b"]), 99) <= 7.0]
+    pads = []
+    for other_ref, fp in board.footprints.items():
+        for pads_ in fp["pads"].values():
+            for p in pads_:
+                if p["kind"] == "smd" and fp["layer"] != layer:
+                    continue
+                if math.hypot(p["at"][0] - origin[0], p["at"][1] - origin[1]) < 7.0:
+                    pads.append(p)
+    fills = filled_gnd_polygons(board, layer)
+    guard = 0
+    other = 0
+    for k in range(36):
+        angle = math.radians(k * 10.0)
+        hit = None
+        t0 = half + 0.1
+        while t0 < 6.0 and hit is None:
+            point = (origin[0] + t0 * math.cos(angle), origin[1] + t0 * math.sin(angle))
+            for s in near:
+                if _dist_seg(point, s["a"], s["b"]) <= s["width"] / 2 and s["net"] != NODE:
+                    hit = s["net"]
+                    break
+            if hit is None:
+                for p in pads:
+                    if p is pad:
+                        continue
+                    if math.hypot(point[0] - p["at"][0], point[1] - p["at"][1]) <= max(p["size"]) / 2 and p["net"] and p["net"] != NODE:
+                        hit = p["net"]
+                        break
+            if hit is None and any(inside(point, poly) for poly in fills):
+                hit = "GND"
+            t0 += 0.2
+        if hit is None or hit in ("CV_PORT", "PORT_GATE"):
+            continue
+        if hit == GUARD_NET:
+            guard += 1
+        else:
+            other += 1
+    return guard, other
+
+
+@pytest.mark.parametrize("ref,number", [("U1", "3"), ("C10", "1"), ("RV_PORT1", "1")])
+@pytest.mark.parametrize("layer", ["F.Cu", "B.Cu"])
+def test_guard_copper_shields_node_pads_on_both_layers(board, ref, number, layer):
+    guard, other = guard_coverage(board, ref, number, layer)
+    assert guard > 0 and guard >= 3 * other, (ref, number, layer, guard, other)
+
+
+def test_b_guard_negative_case(board):
+    """With the B.Cu guard removed from a copy of the copper the coverage check fails: fewer guard hits, and none at C10.1."""
+    kept = [s for s in board.segments if not (s["layer"] == "B.Cu" and s["net"] == GUARD_NET)]
+    for ref, number in (("U1", "3"), ("C10", "1")):
+        present_guard, _ = guard_coverage(board, ref, number, "B.Cu")
+        removed_guard, _ = guard_coverage(board, ref, number, "B.Cu", segments=kept)
+        assert removed_guard < present_guard, (ref, number)
+    assert guard_coverage(board, "C10", "1", "B.Cu", segments=kept)[0] == 0
+
+
+def test_b_guard_passes_between_u1_3_and_u1_4(board):
+    a = board.pad("U1", "3")["at"]
+    b = board.pad("U1", "4")["at"]
+    mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    segs = [s for s in board.segments if s["net"] == GUARD_NET and s["layer"] == "B.Cu" and s["width"] >= 0.5 - 1e-6]
+    assert min(_dist_seg(mid, s["a"], s["b"]) for s in segs) < 0.3
+
+
+def test_jfet_gate_keeps_clear_of_the_node_pads(board):
+    for ref, number in (("C10", "1"), ("RV_PORT1", "1")):
+        pad = board.pad(ref, number)
+        half = max(pad["size"]) / 2
+        for seg in board.segments:
+            if seg["net"] == "PORT_GATE":
+                dist = _dist_seg(pad["at"], seg["a"], seg["b"]) - half - seg["width"] / 2
+                assert dist >= 1.5 - 1e-3, (ref, number, dist)
+        for via in board.vias:
+            if via["net"] == "PORT_GATE":
+                dist = math.hypot(pad["at"][0] - via["at"][0], pad["at"][1] - via["at"][1]) - half - 0.3
+                assert dist >= 1.5 - 1e-3, (ref, number, dist)
 
 
 def test_no_silk_within_1mm_of_node_pads(board):
@@ -565,6 +717,77 @@ def test_opamp_and_node_far_from_the_bus_connectors(board):
                     assert math.hypot(pad["at"][0] - px, pad["at"][1] - py) >= 15.0, (ref, number, bus)
 
 
+# ---- left-end standoff
+
+
+def test_standoff_hole(board, offset, panel_map):
+    fp = board.footprints["H1"]
+    px, py = to_panel(board, fp["at"], offset)
+    assert px == approx(35.0, abs=0.01) and py == approx(ROW_Y, abs=0.01)
+    assert panel_map["standoff"]["x"] == approx(35.0)
+    pad = next(iter(fp["pads"].values()))[0]
+    assert pad["net"] == ""
+
+
+def test_standoff_is_a_real_part():
+    part = PARTS["970130321"]
+    assert part["length"] == approx(13.0)
+    assert "stock to be read in the BOM task" in part["source"]
+
+
+def test_no_copper_round_the_standoff_screw(board, offset):
+    fp = board.footprints["H1"]
+    hx, hy = fp["at"]
+    limit = 3.6
+    for seg in board.segments:
+        assert _dist_seg((hx, hy), seg["a"], seg["b"]) - seg["width"] / 2 >= limit - 1e-3, seg
+    for via in board.vias:
+        assert math.hypot(hx - via["at"][0], hy - via["at"][1]) - 0.3 >= limit - 1e-3, via
+    for other_ref, other in board.footprints.items():
+        if other_ref == "H1":
+            continue
+        for pads in other["pads"].values():
+            for pad in pads:
+                assert math.hypot(hx - pad["at"][0], hy - pad["at"][1]) - max(pad["size"]) / 2 >= limit - 1e-3, other_ref
+    for poly in filled_gnd_polygons(board):
+        for point in poly:
+            assert math.hypot(point[0] - hx, point[1] - hy) >= limit - 0.05 - 1e-3
+
+
+# ---- decoupling at the op-amp pins
+
+
+@pytest.mark.parametrize("cap,pin", [("C_U1P1", "4"), ("C_U1M1", "11")])
+def test_decoupling_at_the_supply_pins(board, comps, cap, pin):
+    fp = board.footprints[cap]
+    assert fp["layer"] == "B.Cu"
+    assert comps[cap]["MPN"] in PARTS and PARTS[comps[cap]["MPN"]]["capacitance_f"] == approx(100e-9, rel=0.01)
+    u_pin = board.pad("U1", pin)
+    supply = next(p[0] for p in fp["pads"].values() if p[0]["net"] == u_pin["net"])
+    gap = math.hypot(supply["at"][0] - u_pin["at"][0], supply["at"][1] - u_pin["at"][1])
+    assert gap <= 3.0, (cap, gap)
+    ground = next(p[0] for p in fp["pads"].values() if p[0]["net"] == "GND")
+    assert math.hypot(ground["at"][0] - u_pin["at"][0], ground["at"][1] - u_pin["at"][1]) <= 6.0, cap
+
+
+# ---- jack seat, pot shafts
+
+
+def test_jack_seat_and_panel_stack(panel_map):
+    assert PARTS["FC681375V"]["height_from_pcb"] == approx(13.5)
+    assert panel_map["panel_rear_to_board_f"] == approx(13.5)
+    assert panel_map["panel_face_from_board_f"] == approx(15.1)
+
+
+@pytest.mark.parametrize("ref", ["RV_VOL1", "RV_PORT1"])
+def test_pot_shafts_are_30mm_flat(ref):
+    mpn = netlist.components(SCH)[ref]["MPN"]
+    assert "-4030F-" in mpn, mpn
+    assert mpn in PARTS, mpn
+    assert PARTS[mpn]["shaft_top"] == approx(30.0)
+    assert PARTS[mpn]["shaft_top"] - 15.1 > 10.0
+
+
 # ---- ground
 
 
@@ -583,8 +806,7 @@ def test_ground_spine_is_wide(board):
     assert wide, "no wide ground track"
     j = board.pad("J_J13", "10")["at"]
     assert any(math.hypot(s["a"][0] - j[0], s["a"][1] - j[1]) < 2.0 or math.hypot(s["b"][0] - j[0], s["b"][1] - j[1]) < 2.0 for s in wide)
-    # C_U1P1 is reached by the spine; C_U1M1 joins the spine through the pour.
-    for cap in ("C_U1P1",):
+    for cap in ("C_U1M1", "C_U1P1"):
         fp = board.footprints[cap]
         gnd = next(p[0] for p in fp["pads"].values() if p[0]["net"] == "GND")
         distance = min(_point_seg(gnd["at"], s["a"], s["b"]) for s in wide)
@@ -616,6 +838,37 @@ def test_pin_labels_on_the_back_silk(board):
     text = " ".join(t["text"] for t in board.texts if t["layer"] == "B.SilkS")
     for label in ("GND", "RAW+", "RAW-", "CV", "9V"):
         assert label in text, label
+
+
+def _walk(node):
+    if isinstance(node, list):
+        yield node
+        for child in node:
+            yield from _walk(child)
+
+
+SILK_STROKE_ITEMS = {"fp_line", "fp_rect", "fp_arc", "fp_circle", "fp_poly", "gr_line", "gr_rect", "gr_arc", "gr_circle", "gr_poly"}
+
+
+def test_every_silk_stroke_on_the_board_is_at_least_015(board):
+    thin = []
+    for node in _walk(board.root):
+        if node and isinstance(node[0], str) and node[0] in SILK_STROKE_ITEMS:
+            layer = find(node, "layer")
+            if layer is None or not layer[1].endswith("SilkS"):
+                continue
+            stroke = find(node, "stroke")
+            width = float(find(stroke, "width")[1]) if stroke else float(find(node, "width")[1])
+            if width < 0.15 - 1e-6:
+                thin.append((node[0], width))
+        if node and node[0] in ("fp_text", "gr_text", "property") and find(node, "layer") and find(node, "layer")[1].endswith("SilkS"):
+            effects = find(node, "effects")
+            font = find(effects, "font") if effects else None
+            thickness = find(font, "thickness") if font else None
+            hidden = find(node, "hide") or find(effects, "hide") if effects else None
+            if thickness and not (hidden and hidden[1] == "yes") and float(thickness[1]) < 0.15 - 1e-6:
+                thin.append((node[0], float(thickness[1])))
+    assert not thin, thin[:10]
 
 
 def test_silk_meets_the_jlc_minimum():

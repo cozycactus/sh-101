@@ -16,10 +16,29 @@
   7.6,
   30.05
  ],
- "panel_rear_to_board_f": 13.0,
+ "panel_rear_to_board_f": 13.5,
+ "panel_face_from_board_f": 15.1,
+ "standoff": {
+  "x": 35.0,
+  "y": 18.85,
+  "drill_board": 3.2,
+  "note": "Left-end M3 standoff; Task 6 adds a 3.2 mm panel hole here, black ISO 7380 M3x6 on the panel face. Standoff 970130321 (13.0 mm) plus 0.5 mm M3 flat washer on the board side, 13.5 mm in all."
+ },
  "controls": {
   "J_CVOUT1": {
    "x": 240.0,
+   "y": 18.85,
+   "rotation": 0.0,
+   "kind": "jack"
+  },
+  "RV_PORT1": {
+   "x": 98.0,
+   "y": 18.85,
+   "rotation": -90.0,
+   "kind": "pot"
+  },
+  "J_GATEOUT1": {
+   "x": 262.0,
    "y": 18.85,
    "rotation": 0.0,
    "kind": "jack"
@@ -30,44 +49,8 @@
    "rotation": 180.0,
    "kind": "switch"
   },
-  "J_GATEIN1": {
-   "x": 174.0,
-   "y": 18.85,
-   "rotation": 0.0,
-   "kind": "jack"
-  },
-  "J_HOLD1": {
-   "x": 218.0,
-   "y": 18.85,
-   "rotation": 0.0,
-   "kind": "jack"
-  },
-  "S_PORT1": {
-   "x": 122.0,
-   "y": 18.85,
-   "rotation": 90.0,
-   "kind": "switch"
-  },
-  "RV_VOL1": {
-   "x": 46.0,
-   "y": 18.85,
-   "rotation": 90.0,
-   "kind": "pot"
-  },
-  "RV_PORT1": {
-   "x": 98.0,
-   "y": 18.85,
-   "rotation": -90.0,
-   "kind": "pot"
-  },
   "J_OUT1": {
    "x": 68.0,
-   "y": 18.85,
-   "rotation": 0.0,
-   "kind": "jack"
-  },
-  "J_CVIN1": {
-   "x": 152.0,
    "y": 18.85,
    "rotation": 0.0,
    "kind": "jack"
@@ -78,8 +61,32 @@
    "rotation": 0.0,
    "kind": "jack"
   },
-  "J_GATEOUT1": {
-   "x": 262.0,
+  "RV_VOL1": {
+   "x": 46.0,
+   "y": 18.85,
+   "rotation": 90.0,
+   "kind": "pot"
+  },
+  "J_GATEIN1": {
+   "x": 174.0,
+   "y": 18.85,
+   "rotation": 0.0,
+   "kind": "jack"
+  },
+  "S_PORT1": {
+   "x": 122.0,
+   "y": 18.85,
+   "rotation": 90.0,
+   "kind": "switch"
+  },
+  "J_CVIN1": {
+   "x": 152.0,
+   "y": 18.85,
+   "rotation": 0.0,
+   "kind": "jack"
+  },
+  "J_HOLD1": {
+   "x": 218.0,
    "y": 18.85,
    "rotation": 0.0,
    "kind": "jack"

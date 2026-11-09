@@ -513,6 +513,9 @@ FP_J6 = "sh-101:PinHeader_1x02_P2.54mm_Vertical_J6_P110-111"
 FP_J13 = "sh-101:PinHeader_1x10_P2.54mm_Vertical_J13_P3-12"
 # The panel is 14.6 mm above the board: actuator 02/03 reach through it, as on the 3U panel (panels/parts.json).
 MPN_S_POWER = "L102021MS02Q"
+# 100 nF decoupling of the TL074 on the back side, between the DIP columns, at pins 4 and 11.
+FP_C_0805 = "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+MPN_C_DEC = "C0805C104K5RACTU"
 MPN_S_PORT = "L203031MS02Q"
 FP_HDR = "Connector_PinHeader_2.54mm:PinHeader_1x{:02d}_P2.54mm_Vertical"
 FP_PTC = "sh-101:Fuse_Bourns_MF-R_P5.10mm"
@@ -738,7 +741,7 @@ def build_io():
     s.net(tr5, 3, "TR5_B")
     s.net(tr5, 2, "TR5_C")
     s.net(tr5, 1, "GND")
-    pot = s.place(L_POT, "RV_PORT1", R("VR2"), 318, 60, mpn="PTV09A-4025F-A105", fp=FP_POT_GUARD, style="pot")
+    pot = s.place(L_POT, "RV_PORT1", R("VR2"), 318, 60, mpn="PTV09A-4030F-A105", fp=FP_POT_GUARD, style="pot")
     s.net(pot, 1, "PORT_C")
     s.net(pot, 2, "CV_PORT")
     s.net(pot, 3, "CV_PORT")
@@ -824,8 +827,8 @@ def build_io():
     s.net(u, 11, "RAW-")
     two(s, L_C, "C_15IN1", "330n", 262, 200, "RAW+", "GND", fp=FP_C)
     two(s, L_CP, "C_15", C("C_15"), 262, 208, "P15V", "GND", fp=FP_CE)
-    two(s, L_C, "C_U1P1", "100n", 262, 216, "P15V", "GND", fp=FP_C)
-    two(s, L_C, "C_U1M1", "100n", 262, 224, "GND", "RAW-", fp=FP_C)
+    two(s, L_C, "C_U1P1", "100n", 262, 216, "P15V", "GND", fp=FP_C_0805, mpn=MPN_C_DEC)
+    two(s, L_C, "C_U1M1", "100n", 262, 224, "GND", "RAW-", fp=FP_C_0805, mpn=MPN_C_DEC)
 
     # POWER switch ------------------------------------------------------------
     sw = s.place("Switch:SW_SPDT", "S_POWER1", MPN_S_POWER, 372, 160, mpn=MPN_S_POWER,

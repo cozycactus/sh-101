@@ -20,8 +20,8 @@ WORK = ROOT / "mechanical/power/work"
 OFFSET = (6.0, 7.6)  # panel = board + offset
 
 GUARD_NET = "CV_FOLLOW"
-GUARD_ALLOWED = {"PORT_C", GUARD_NET, "CV_PORT", "PORT_GATE"}
-# Panel coordinates of the F.Cu guard ring (0.6 mm wide), closed polygon, and its ties to the op-amp pins.
+GUARD_ALLOWED = {"PORT_C", GUARD_NET, "CV_PORT"}
+# Panel coordinates of the F.Cu guard ring (0.5 mm wide), closed polygon, and its ties to the op-amp pins.
 RING_WIDTH = 0.5
 RING = [(82.5, 18.65), (85.2, 18.65), (85.2, 14.6), (92.7, 14.6), (92.7, 26.4), (82.5, 26.4)]
 RING_TIES = [("U1", "2", (82.5, 22.46)), ("U1", "1", (82.5, 25.0))]
@@ -43,7 +43,15 @@ class Grid(rp.Grid):
     spine_only_b = False
 
     def blocked(self, net, width, via=False):
+        half = rp.VIA_R if via else width / 2
+        everything = self.pads
+        self.pads = [p for p in everything if not p.get("b_smd")]
         masks = super().blocked(net, width, via=via)
+        self.pads = everything
+        for pad in everything:
+            if pad.get("b_smd") and pad["net"] != net:
+                i0, j0, sub = self._pad_mask(pad, rp.CLEAR + half + rp.MARGIN)
+                masks[1][i0 : i0 + sub.shape[0], j0 : j0 + sub.shape[1]] |= sub
         if self.spine_only_b and net.lstrip("/") == "GND":
             masks[0][:] = True  # the spine stays on B.Cu, in the pour
         return masks
@@ -59,7 +67,7 @@ def setup_rp():
     rp.TURN_COST = 0.8
     rp.TPS_REF = "U1"  # DIP pads 1.6 on 2.54 pitch: a 0.4 mm track passes between them at 0.2 clearance (project rule, sh101-io-1u.kicad_dru)
     rp.TPS_CLEAR = 0.15
-    rp.CHOKE_KEEPOUT = []
+    rp.CHOKE_KEEPOUT = []  # filled in main() from the standoff position
     # Guard area (panel x 85..95, y 13.3..28.6, right of the U1 pins): only the guarded nets.
     x0, y0 = p2b((85.0, 13.3))
     x1, y1 = p2b((95.0, 27.2))
@@ -139,6 +147,8 @@ def add_seg(segments, grid, net, layer, width, a, b):
 def main():
     setup_rp()
     data = json.loads((WORK / "io-pads.json").read_text())
+    so = data["standoff"]
+    rp.CHOKE_KEEPOUT = [(so[0], so[1], so[2], set())]  # no copper of any net round the standoff screw
     grid = Grid(data)
     grid.neck_cells = np.zeros((grid.nx, grid.ny), bool)
     # Long runs stay off the rows of connector pads, so each pin keeps an escape: extra cost within 2.2 mm of them.
@@ -194,18 +204,30 @@ def main():
     chain("CV_PORT", "F", 0.4, [pin3, pin2])
     chain("CV_PORT", "B", 0.4, [pin3, p2b((92.2, 22.6)), p2b((92.2, 26.6)), p2b((93.6, 27.1)), r17_1])
 
-    # ---- JFET gate: F.Cu to a via, out under the ring on B.Cu to D1
+    # ---- JFET gate: F.Cu to a via, out on B.Cu south past the ring to R17.2, at least 1.5 mm from C10.1 and RV_PORT1.1
     q3 = pad_xy("Q_TR1", "3")
-    d1_2 = pad_xy("D1", "2")
-    v = (q3[0], q3[1] - 1.27)
+    r17_2 = pad_xy("R17", "2")
+    v = (q3[0], q3[1] - 1.0)
     chain("PORT_GATE", "F", 0.4, [q3, v])
     via("PORT_GATE", v)
-    chain("PORT_GATE", "B", 0.4, [v, p2b((89.3, 18.6)), p2b((89.3, 12.2)), p2b((90.1, 11.4)), d1_2])
+    chain("PORT_GATE", "B", 0.4, [v, p2b((88.44, 24.0)), p2b((90.8, 27.0)), p2b((90.8, 28.75)), p2b((103.4, 28.75)), r17_2])
 
-    # ---- op-amp +15 V: pin 4 to its decoupling capacitor by hand, under the DIP body and out between pins 5 and 6
-    u4 = pad_xy("U1", "4")
-    cp1 = pad_xy("C_U1P1", "1")
-    chain("P15V", "F", 0.4, [u4, p2b((82.5, 17.38)), p2b((82.5, 13.57)), p2b((84.8, 13.57)), p2b((85.6, 12.8)), p2b((85.6, 10.4)), cp1])
+    # ---- B.Cu guard, CV_FOLLOW, 0.5 mm, round the same area as the F.Cu ring; open at the south where CV_PORT and
+    # PORT_GATE cross. U1.3 and the pads of the node see only the guard on the solder side.
+    g_mid = p2b((82.5, 22.46))
+    chain(GUARD_NET, "B", 0.5, [pad_xy("U1", "2"), g_mid, p2b((82.5, 18.65)), p2b((85.2, 18.65)), p2b((85.2, 14.6)), p2b((92.7, 14.6)), p2b((92.7, 21.0))])
+    chain(GUARD_NET, "B", 0.5, [g_mid, p2b((82.5, 26.4)), p2b((87.2, 26.4))])
+    # The open ends of the B.Cu guard are tied to the F.Cu ring, so no end is dangling and both layers carry the same potential.
+    via(GUARD_NET, p2b((92.7, 21.0)))
+    via(GUARD_NET, p2b((87.2, 26.4)))
+
+    # ---- Decoupling, B.Cu 0805 between the DIP columns, at pins 4 and 11; the ground pads are joined and go to the spine.
+    u4, u11 = pad_xy("U1", "4"), pad_xy("U1", "11")
+    cp1, cm2 = pad_xy("C_U1P1", "1"), pad_xy("C_U1M1", "2")
+    cp2, cm1 = pad_xy("C_U1P1", "2"), pad_xy("C_U1M1", "1")
+    chain("P15V", "B", 0.5, [u4, cp1])
+    chain("RAW-", "B", 0.5, [u11, cm2])
+    chain("GND", "B", 0.6, [cp2, cm1])
 
     # ---- J_J10: OCT_COM pins 2, 3 and 5 joined by hand, on B.Cu round pin 4 (PORTA_OFF keeps its way out on F.Cu)
     oct2, oct3, oct5 = pad_xy("J_J10", "2"), pad_xy("J_J10", "3"), pad_xy("J_J10", "5")
@@ -215,10 +237,11 @@ def main():
     pre_connected = {
         real["OCT_COM"]: None,
         real["P15V"]: {("U1", "4"), ("C_U1P1", "1")},
+        real["RAW-"]: {("U1", "11"), ("C_U1M1", "2")},
         real["PORT_C"]: None,  # None = finished by hand
         real[GUARD_NET]: {("U1", "1"), ("U1", "2")},
         real["CV_PORT"]: {("Q_TR1", "2"), ("RV_PORT1", "2"), ("RV_PORT1", "3"), ("R17", "1")},
-        real["PORT_GATE"]: {("Q_TR1", "3"), ("D1", "2")},
+        real["PORT_GATE"]: {("Q_TR1", "3"), ("R17", "2")},
     }
 
     nets = {}
@@ -316,6 +339,9 @@ def route_net(grid, net, nets, pre_connected, segments, vias, failed):
 
 def add_pad_cells(grid, pad, out):
     for i, j in rp.pad_cells(grid, pad):
+        if pad.get("b_smd"):
+            out.append((i, j, 1))
+            continue
         out.append((i, j, 0))
         if not pad["smd"]:
             out.append((i, j, 1))
@@ -327,7 +353,7 @@ def route_spine(grid, data, real, segments, vias, index):
     start = index[("J_J13", "10")][0]
     add_pad_cells(grid, start, tree)
     tree = [c for c in tree if c[2] == 1]
-    for ref, number in (("C_U1M1", "1"), ("C_U1P1", "2")):
+    for ref, number in (("C_U1M1", "1"),):
         target_pad = index[(ref, number)][0]
         targets = []
         add_pad_cells(grid, target_pad, targets)

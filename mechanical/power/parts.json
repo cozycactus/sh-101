@@ -632,9 +632,9 @@
   "url": "https://www.digikey.com/en/products/detail/cliff-electronic-components-ltd/FC681375V/21264760",
   "bushing_d": 8.0,
   "thread": "M8x0.75",
-  "body": "13.0 deep above the PCB, 9.0 x 10.5 footprint",
-  "height_from_pcb": 13.0,
-  "bushing_top": 17.5,
+  "body": "13.5 from the PCB seat on the 0.5 mm pin shoulders to the mounting face (drawing 13.0 body + 0.5 shoulder), 9.0 x 10.5 footprint",
+  "height_from_pcb": 13.5,
+  "bushing_top": 18.0,
   "thread_len": 4.5,
   "panel_hole_d": 8.2,
   "pins": {
@@ -645,7 +645,8 @@
   },
   "nut": "ring nut 2.0 thick (FC681375V) or hex nut 2.0 thick, 10.0 A/F (FC681375VH)",
   "notes": "Stereo TRS switched jack used as mono TS: a mono plug shorts ring to sleeve, the tip switch (pin 4) is normalled to tip (pin 3), which gives the required normalling. With a 1.6 mm panel and the 2.0 mm nut the thread end sticks out 0.9 mm beyond the nut (4.5 - 1.6 - 2.0), and the panel rear plane is 13.0 above the PCB, so board depth behind the panel is 13.0, not 11 (spec used 11; it said 'not less than 11', so 13.0 fits but the spec dimension changes). Thread is M8 (panel hole about 8.2), not M6. Stock is low (122; hex-nut version FC681375VH has 98 at $3.75) - check quantity needed (4 inputs + 2 outputs + OUT = 7 jacks). Same Sky SJ3-3505x, Kobiconn 161-36500-EX, Switchcraft 35RAPC2AV/2BV4 and Kycon STX-3120 were checked and are right-angle jacks (axis parallel to the PCB), not usable. Amphenol ACJM-MV35-2S is vertical but 24.0 tall (rejected).",
-  "drawing": "mechanical/datasheets/cliff-fc681375v/FC681375V-VH.pdf (CLIFF ISS.5 09/2022)"
+  "drawing": "mechanical/datasheets/cliff-fc681375v/FC681375V-VH.pdf (CLIFF ISS.5 09/2022)",
+  "seat_note": "Review I1: the 0.5 mm shoulders under the terminals do not enter the 2.5 x 1.0 slots, so the seat is 13.5, not 13.0."
  },
  "FC681375VH": {
   "kind": "jack",
@@ -916,5 +917,51 @@
   "height_mm": 9.5,
   "source": "DigiKey product page (digikey.at/en/products/detail/wima/MKS2C036801E00JSSD/19251600) read 9 Nov 2026 for the part number and 0.68 uF +-5 %, 63 V DC, 5.00 mm spacing, 7.2 x 4.5 x 9.5 mm; stock to be read in the BOM task",
   "url": "https://www.digikey.com/en/products/result?keywords=MKS2C036801E00JSSD"
+ },
+ "PTV09A-4030F-A105": {
+  "kind": "pot",
+  "maker": "Bourns",
+  "source": "Bourns PTV09 datasheet part-number code (lengths 15/20/25/30 F flat, 1 Mohm A); stock to be read in the BOM task",
+  "distributor": null,
+  "stock": null,
+  "price": null,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/result?keywords=PTV09A-4030F-A105",
+  "r": 1000000,
+  "taper": "A (log)",
+  "height": 8.0,
+  "body_top": 8.0,
+  "shaft_top": 30.0,
+  "bushing_top": 30.0,
+  "bushing": "none (bushingless); bushing_top is the shaft tip above the PCB seat",
+  "notes": "Controller ruling, Task 5 fix round 1: both pots 30 mm flat, no cutting, so the 3U knob set screw lands on the flat. 1 Mohm A taper per the 4025F-A105 entry.",
+  "availability_note": "NOT FOUND at DigiKey by exact keyword search on 9 Nov 2026 (no results); Mouser page timed out. Confirm or replace in the BOM task; same footprint as PTV09A-4025F-A105."
+ },
+ "C0805C104K5RACTU": {
+  "kind": "capacitor",
+  "maker": "KEMET",
+  "description": "0.1 uF 10 % 50 V X7R 0805",
+  "capacitance_f": 1e-07,
+  "tolerance": 0.1,
+  "voltage_v": 50,
+  "height_mm": 1.0,
+  "source": "DigiKey keyword page read 9 Nov 2026: 0.1 uF, 10 %, 50 V, X7R, 0805; stock to be read in the BOM task",
+  "url": "https://www.digikey.com/en/products/result?keywords=C0805C104K5RACTU"
+ },
+ "970130321": {
+  "kind": "standoff",
+  "maker": "Wurth",
+  "length": 13.0,
+  "thread": "M3x0.5 female-female",
+  "af": 5.5,
+  "source": "Wurth WA-SSTII series, DigiKey 732-10559-ND listing read 9 Nov 2026: hex standoff M3x0.5, 13.00 mm, female/female, steel; stock to be read in the BOM task",
+  "url": "https://www.digikey.com/en/products/result?keywords=970130321",
+  "notes": "Left-end standoff of the 1U board at panel (35.0, 18.85). Panel rear to board F side is 13.5 mm: a 0.5 mm M3 flat washer (DIN 125) on the board side makes up the height. Black ISO 7380 M3x6 on the panel face. The board-side screw is a separate M3x6."
+ },
+ "MINI_PV_WIRE_EXIT": {
+  "kind": "dimension",
+  "wire_exit_mm": 3.5,
+  "source": "Assumption, not a drawing: 26 AWG lead OD about 1.3 mm (UL1007), bent at the housing back with radius 2 x OD, plus half the OD. Depth budget from panel rear to the wire is 35 mm (controller ruling, Task 5 fix round 1)."
  }
 }

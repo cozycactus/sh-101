@@ -9,8 +9,8 @@ Runs under KiCad's Python (pcbnew), two stages with the router between them:
     $KIPY mechanical/power/tools/build_io_pcb.py finish     # adds tracks, pour, silk, saves
 
 Coordinates in PLACEMENT are panel mm: x from the panel's left edge, y from its top edge, seen from the front.
-The board's F side faces the panel. Board frame = panel - panel_offset; the board lies inside the window between
-the case bars (panel y 7.6 to 30.05), so nothing stands under a bar.
+The board's F side faces the panel. Board frame = panel - panel_offset. Controls and jacks stand inside the window
+between the case bars (panel y 7.6 to 30.05); below that the board carries tracks and low parts only.
 """
 import json
 import pathlib
@@ -37,7 +37,11 @@ PANEL_OFFSET = (6.0, 7.6)  # panel = board + offset
 W = 268.0
 H = 25.45  # 7.6..33.05 on the panel: 3 mm below the window keep long tracks clear of the bars' parts; only tracks, no parts, past 30.05
 ROW_Y = 18.85
-GUARD_KEEPOUT = (79.5, 13.3, 95.0, 28.6)  # panel coords: rectangle kept clear of the B.Cu pour, around the ring
+PANEL_REAR_TO_F = 13.5  # panel rear plane to board F side: the jack seats on its 0.5 mm pin shoulders (CLIFF drawing, 13.5)
+PANEL_FACE_FROM_F = PANEL_REAR_TO_F + 1.6
+STANDOFF = (35.0, 18.85)  # panel: M3 hole for the left-end standoff, Task 6 adds the panel hole
+STANDOFF_KEEPOUT = 3.6  # mm around the hole: no copper (screw head, hex corners)
+GUARD_KEEPOUT = (81.7, 13.3, 95.0, 28.6)  # panel coords: rectangle kept clear of the B.Cu pour, around the ring
 SIDE = {}  # ref -> "B" for parts on the back; filled below
 
 # ref: (panel x, panel y, rotation); for two-lead parts the coordinate is pad 1
@@ -58,8 +62,8 @@ PLACEMENT = {
     "U1": (83.82, 25.0, 180),
     "Q_TR1": (87.5, 20.87, 0),
     "C10": (87.7, 17.1, 90),
-    "C_U1P1": (86.1, 9.15, 0),
-    "C_U1M1": (73.9, 12.2, 180),
+    "C_U1P1": (81.7, 17.38, 180),
+    "C_U1M1": (79.04, 15.3, 180),
     # Portamento driver
     "D1": (103.56, 11.0, 180),
     "R17": (94.6, 27.1, 0),
@@ -108,7 +112,7 @@ PLACEMENT = {
     "J_J4": (172.0, 9.6, 90),
     "J_OP1": (30.0, 28.2, 90),
 }
-SIDE.update({r: "B" for r in ("J_POWER1", "J_J6", "J_J13", "J_J14", "J_J10", "J_J4", "J_OP1")})
+SIDE.update({r: "B" for r in ("J_POWER1", "J_J6", "J_J13", "J_J14", "J_J10", "J_J4", "J_OP1", "C_U1P1", "C_U1M1")})
 
 VIA_DIA, VIA_DRILL = 0.6, 0.3
 
@@ -180,6 +184,17 @@ def add_outline(board):
     board.Add(rect)
 
 
+def add_standoff_hole(board):
+    fp = load_footprint("MountingHole:MountingHole_3.2mm_M3")
+    fp.SetReference("H1")
+    fp.SetValue("MountingHole_M3")
+    fp.SetPosition(vec(*board_xy(*STANDOFF)))
+    fp.SetBoardOnly(True)
+    fp.SetExcludedFromBOM(True)
+    fp.SetExcludedFromPosFiles(True)
+    board.Add(fp)
+
+
 def place_parts(board, comps):
     nets = {}
 
@@ -249,6 +264,7 @@ def dump_pads(board):
                 "oval": bool(shape == pcbnew.PAD_SHAPE_OVAL),
                 "drill": round(max(ddx, ddy), 4),
                 "smd": bool(pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD),
+                "b_smd": bool(pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD and side == "B"),
                 "net": pad.GetNetname(),
                 "npth": bool(pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH),
             })
@@ -261,7 +277,9 @@ def stage_place():
     board = new_board()
     add_outline(board)
     place_parts(board, comps)
+    add_standoff_hole(board)
     data = dump_pads(board)
+    data["standoff"] = list(board_xy(*STANDOFF)) + [STANDOFF_KEEPOUT]
     PADS_JSON.write_text(json.dumps(data, indent=1))
     pcbnew.SaveBoard(str(PCB), board)
     print("placed", len(comps), "parts")
@@ -317,6 +335,12 @@ def add_via(board, net, x, y, dia=VIA_DIA, drill=VIA_DRILL):
     board.Add(via)
 
 
+def standoff_cut():
+    """Square cut of the pour around the standoff screw: the screw must not ground the board to the panel."""
+    x, y = board_xy(*STANDOFF)
+    return x - STANDOFF_KEEPOUT, y - STANDOFF_KEEPOUT, x + STANDOFF_KEEPOUT, y + STANDOFF_KEEPOUT
+
+
 def add_gnd_pour(board, net):
     x0, y0, x1, y1 = GUARD_KEEPOUT
     bx0, by0 = board_xy(x0, y0)
@@ -335,9 +359,10 @@ def add_gnd_pour(board, net):
     poly.NewOutline()
     for x, y in [(e, e), (W - e, e), (W - e, H - e), (e, H - e)]:
         poly.Append(mm(ORIGIN[0] + x), mm(ORIGIN[1] + y))
-    hole = poly.NewHole(0)
-    for x, y in [(bx0, by0), (bx1, by0), (bx1, by1), (bx0, by1)]:
-        poly.Append(mm(ORIGIN[0] + x), mm(ORIGIN[1] + y), 0, hole)
+    for rect in ((bx0, by0, bx1, by1), standoff_cut()):
+        hole = poly.NewHole(0)
+        for x, y in [(rect[0], rect[1]), (rect[2], rect[1]), (rect[2], rect[3]), (rect[0], rect[3])]:
+            poly.Append(mm(ORIGIN[0] + x), mm(ORIGIN[1] + y), 0, hole)
     zone.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     board.Add(zone)
     return zone
@@ -477,6 +502,7 @@ def stage_finish():
 
     place_title(board, data, taken)
     hide_cathode_marks(board)
+    widen_silk(board)
 
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
@@ -537,6 +563,32 @@ def place_refs(board, data, taken):
         fp.Value().SetVisible(False)
 
 
+SILK_LAYERS = {pcbnew.F_SilkS, pcbnew.B_SilkS}
+
+
+def widen_silk(board):
+    """Every silk stroke on the finished board at least 0.15 mm (JLCPCB), library footprints included."""
+    minimum = mm(0.15)
+    for fp in board.Footprints():
+        for field in (fp.Reference(), fp.Value()):
+            if field.GetTextThickness() < minimum:
+                field.SetTextThickness(minimum)
+        for item in fp.GraphicalItems():
+            cast = item.Cast()
+            if cast.GetLayer() not in SILK_LAYERS:
+                continue
+            if isinstance(cast, pcbnew.PCB_SHAPE):
+                if cast.GetWidth() < minimum:
+                    cast.SetWidth(minimum)
+            elif isinstance(cast, pcbnew.PCB_TEXT):
+                if cast.GetTextThickness() < minimum:
+                    cast.SetTextThickness(minimum)
+    for item in board.GetDrawings():
+        cast = item.Cast()
+        if cast.GetLayer() in SILK_LAYERS and isinstance(cast, pcbnew.PCB_SHAPE) and cast.GetWidth() < minimum:
+            cast.SetWidth(minimum)
+
+
 def hide_cathode_marks(board):
     """The DO-35 footprints carry a silk 'K' that collides with the next row of parts: the pad shape marks the cathode."""
     for fp in board.Footprints():
@@ -565,7 +617,11 @@ def write_panel_map(board):
         "panel_offset": list(PANEL_OFFSET),
         "board_size": [W, H],
         "window_y": [7.6, 30.05],
-        "panel_rear_to_board_f": 13.0,
+        "panel_rear_to_board_f": PANEL_REAR_TO_F,
+        "panel_face_from_board_f": PANEL_FACE_FROM_F,
+        "standoff": {
+            "x": STANDOFF[0], "y": STANDOFF[1], "drill_board": 3.2, "note": "Left-end M3 standoff; Task 6 adds a 3.2 mm panel hole here, black ISO 7380 M3x6 on the panel face. Standoff 970130321 (13.0 mm) plus 0.5 mm M3 flat washer on the board side, 13.5 mm in all.",
+        },
         "controls": controls,
     }, indent=1) + "\n")
 
