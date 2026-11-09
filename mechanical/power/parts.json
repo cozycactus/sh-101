@@ -195,7 +195,13 @@
    "subckt": null,
    "note": "Existing hand fit from Toshiba curves. MIN/TYP/MAX are IDSS curve fits, NOT the full independent VGS(off) tolerance corners.",
    "sha256": "55054f193782869fae188674ba95d3e861820ed6ff5e025fb04c3ee6cc699aec"
-  }
+  },
+  "pins": {
+   "S": 1,
+   "D": 2,
+   "G": 3
+  },
+  "pins_note": "Toshiba 2SK208 datasheet (2014-03-01) p.1 S-Mini drawing: 1 SOURCE, 2 DRAIN, 3 GATE; pads as SOT-23"
  },
  "ACJM-MV35-2S": {
   "kind": "jack",
@@ -293,7 +299,13 @@
   "positions": 2,
   "poles": 1,
   "act_top": 14.17,
-  "notes": "Use as ON-OFF by leaving one throw open; same 2-position housing as L101011MS02Q."
+  "notes": "Use as ON-OFF by leaving one throw open; same 2-position housing as L101011MS02Q.",
+  "pins": {
+   "ON": 1,
+   "COM": 2,
+   "OFF": 3
+  },
+  "pins_note": "footprint sh-101:SW_Slide_CK_L102011MS02Q_SPDT pads = C&K numbers 1,2,3; bridging 1-2/2-3, common 2 (C&K L-series catalogue p.I-19); used as ON-OFF with throw 3 unconnected. Which actuator end makes 1-2 is set by the board orientation"
  },
  "L203011MS02Q": {
   "kind": "switch",
@@ -309,7 +321,14 @@
   "positions": 3,
   "poles": 2,
   "act_top": 14.17,
-  "notes": "OFF/ON/AUTO switch; DigiKey title says 'Marketplace' but In-Stock 3,948 is shown."
+  "notes": "OFF/ON/AUTO switch; DigiKey title says 'Marketplace' but In-Stock 3,948 is shown.",
+  "pins": {
+   "OFF": 1,
+   "ON": 2,
+   "COM": 3,
+   "AUTO": 4
+  },
+  "pins_note": "footprint sh-101:SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T: both bridging poles wired as one SP3T, symbol Switch:SW_SP3T pins: common 3, position throws 1 (top), 2 (middle), 4 (bottom); C&K 4->1, 3->3, 2->2, 7->2, 6->3, 5->4, terminals 1 and 8 unused; duplicate pads 2 and 3 are joined by copper on the board"
  },
  "SMAJ18A": {
   "kind": "tvs",
@@ -327,7 +346,12 @@
   "vbr_min_v": null,
   "vc_v": 29.2,
   "ipp_a": 13.7,
-  "notes": "VBR minimum and the test current (low-current breakdown) are not read: the Littelfuse datasheet could not be opened. 'not read' for the min value. DigiKey listing earlier: $0.48."
+  "notes": "VBR minimum and the test current (low-current breakdown) are not read: the Littelfuse datasheet could not be opened. 'not read' for the min value. DigiKey listing earlier: $0.48.",
+  "pins": {
+   "K": 1,
+   "A": 2
+  },
+  "pins_note": "Device:D_Zener / Diode_SMD:D_SMA: pad 1 cathode (band), pad 2 anode"
  },
  "SMAJ13A": {
   "kind": "tvs",
@@ -345,7 +369,12 @@
   "vbr_min_v": null,
   "vc_v": 21.5,
   "ipp_a": 18.6,
-  "notes": "VBR minimum not read (datasheet not opened). Cathode to GND for the negative-rail use."
+  "notes": "VBR minimum not read (datasheet not opened). Cathode to GND for the negative-rail use.",
+  "pins": {
+   "K": 1,
+   "A": 2
+  },
+  "pins_note": "Device:D_Zener / Diode_SMD:D_SMA: pad 1 cathode (band), pad 2 anode"
  },
  "MF-R050": {
   "kind": "ptc",
@@ -412,7 +441,12 @@
   "url": "https://www.digikey.com/en/products/detail/mcc-micro-commercial-components/1N5819-TP/950396",
   "vr_v": 40,
   "if_a": 1,
-  "notes": "Forward voltage at low current not read (datasheet not opened)."
+  "notes": "Forward voltage at low current not read (datasheet not opened).",
+  "pins": {
+   "K": 1,
+   "A": 2
+  },
+  "pins_note": "Device:D_Schottky / DO-41 footprint: pad 1 cathode, pad 2 anode"
  },
  "2SC1815": {
   "kind": "transistor",
@@ -420,7 +454,13 @@
   "source": "Roland SH-101 service manual p.5 parts list (TR3, TR5-7: 2SC1815; TR4, TR8: 2SA1015; all diodes 1S2473); modern equivalent already in the project BOM: panels/parts.json '2SC1815(RANGE:200-400)' (JSCJ, LCSC C23895)",
   "date": "2026-11-09",
   "stock": "see panels/parts.json / bom.md",
-  "notes": "TR7 mute transistor, NPN."
+  "notes": "TR7 mute transistor, NPN.",
+  "pins": {
+   "E": 1,
+   "C": 2,
+   "B": 3
+  },
+  "pins_note": "lib symbol sh-101:2SC1815 + sh-101:TO-92_Inline_Wide; same order as the Rev-A/control use (E C B, flat side facing)"
  },
  "2SA1015": {
   "kind": "transistor",
@@ -428,7 +468,13 @@
   "source": "Roland SH-101 service manual p.5 parts list: TR4, TR8 2SA1015; modern equivalent already in the project BOM: panels/parts.json '2SA1015(RANGE:200-400)' (JSCJ, LCSC C168617)",
   "date": "2026-11-09",
   "stock": "see panels/parts.json / bom.md",
-  "notes": "TR8 mute transistor, PNP."
+  "notes": "TR8 mute transistor, PNP.",
+  "pins": {
+   "E": 1,
+   "C": 2,
+   "B": 3
+  },
+  "pins_note": "lib symbol sh-101:2SA1015 + sh-101:TO-92_Inline_Wide; same order as the Rev-A/control use (E C B, flat side facing)"
  },
  "1N4148TR": {
   "kind": "diode",
@@ -436,7 +482,12 @@
   "source": "Roland SH-101 service manual p.5 parts list: 'ALL DIODES 1S2473' (obsolete); 1N4148TR is already in the project BOM (panels/parts.json 1N4148TR, DO-35)",
   "date": "2026-11-09",
   "stock": "see panels/parts.json / bom.md",
-  "notes": "Replacement for 1S2473 on the mute circuit."
+  "notes": "Replacement for 1S2473 on the mute circuit.",
+  "pins": {
+   "K": 1,
+   "A": 2
+  },
+  "pins_note": "Device:D / DO-35 footprint: pad 1 cathode, pad 2 anode"
  },
  "65039-035LF": {
   "kind": "housing",
@@ -634,5 +685,20 @@
    "note": "TI LM317 transient model as distributed in the KiCad demo. VREF=1.25; input current transferred by LM317_TRANS_F1. Generic helper names prefixed to avoid TPS collisions; .ENDS name corrected. No device parameters changed. TI SLVMC40 ZIP was not downloadable for byte comparison. Nominal macro uses DROP=.5 and ILIM=2.2, not worst-case datasheet headroom/current.",
    "sha256": "93727f779ddb3dbd5720106e49bf18830e92e50291c7adcff23e1a817caa2d27"
   }
+ },
+ "SMAJ11A": {
+  "kind": "tvs",
+  "maker": "Littelfuse",
+  "source": "Not price-checked yet: to be price-checked in the BOM task (task 7); unidirectional, Vrwm 11 V per the spec (+9 V clamp after its PTC, ruling in Task 2).",
+  "stock": null,
+  "price": null,
+  "date": "2026-11-09",
+  "vrwm_v": 11,
+  "pins": {
+   "K": 1,
+   "A": 2
+  },
+  "pins_note": "Device:D_Zener / Diode_SMD:D_SMA: pad 1 cathode (band), pad 2 anode",
+  "notes": "Package DO-214AC (SMA) assumed from the SMAJ series; parameters not read yet."
  }
 }
