@@ -161,7 +161,7 @@
 
 ## Детали
 
-Только Mouser, DigiKey или LCSC; наличие со страницы товара (`mechanical/power/sim/psu-candidates.md`).
+Только Mouser, DigiKey или LCSC; наличие со страницы товара (`mechanical/power/sim/psu-candidates.md`). Исключение по решению пользователя (9 ноября): провод 26 AWG Remington 26UL1007STRBLA через DigiKey Marketplace, сторонний продавец.
 
 | Что | Деталь | Статус |
 |---|---|---|

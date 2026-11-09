@@ -100,9 +100,10 @@ def markdown(data):
             '1,5k и 47k: LCSC, минимум заказа 50 шт., корпус 6,5 мм в footprint 6,3 мм. '
             '10u 50YXM10MEFR5X11 и 2,2u EEU-FC1H2R2: выводы 2,0 мм на площадках 2,5 мм, развести вручную.','']
     alt=json.loads((PROJECT/'mechanical/power/parts.json').read_text())['26AWG_WIRE']['alt']
-    lines += [f"Альтернатива проводу: {alt['maker']} {alt['mpn']}, DigiKey Marketplace — сторонний продавец, "
-              f"не склад DigiKey; катушка 100 ft, остаток {alt['stock']}, ${alt['price']} / {alt['price_qty']}, "
-              f"сохранённое чтение {alt['date']}. Это альтернатива, повторно не заказывать.", '']
+    lines += ["Провод основной: DigiKey Marketplace, сторонний продавец, не склад DigiKey (решение пользователя 9 ноября 2026).",
+              f"Альтернатива со склада DigiKey: {alt['maker']} {alt['mpn']}, {alt['distributor_pn']}; катушка 100 ft, "
+              f"остаток {alt['stock']}, ${alt['price']} / {alt['price_qty']}, чтение {alt['date']}. "
+              "Это альтернатива, повторно не заказывать.", '']
     return '\n'.join(lines)
 
 

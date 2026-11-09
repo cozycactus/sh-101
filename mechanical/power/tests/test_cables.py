@@ -249,12 +249,12 @@ def test_bom_cable_counts_and_required_mechanics():
     totals=Counter()
     for r in rows:
         if r['board']=='Кабели': totals[r['mpn']]+=r['qty']
-    assert {k:v for k,v in totals.items() if k!='3049 BK005'} == {
+    assert {k:v for k,v in totals.items() if k!='26UL1007STRBLA'} == {
         '65039-029LF':2,'65039-032LF':2,'65039-033LF':2,
         '65039-035LF':9,'65039-027LF':2,'65039-034LF':1,'47457-000LF':63}
-    assert totals['3049 BK005']==1
-    wire=next(r for r in rows if r['mpn']=='3049 BK005')
-    assert wire['maker']=='Alpha Wire' and wire['distributor_pn']=='A3049B-100-ND'
+    assert totals['26UL1007STRBLA']==1
+    wire=next(r for r in rows if r['mpn']=='26UL1007STRBLA')
+    assert wire['maker']=='Remington Industries' and wire['distributor']=='DigiKey Marketplace'
     assert sum(len(c['pairs'])*c['length_mm']/1000 for c in json.loads((ROOT/'mechanical/power/cables.json').read_text()))==pytest.approx(10.375)
     mechanics={r['mpn']:r for r in rows if r['board']=='Механика 1U'}
     assert mechanics['OEJL-50-4-7']['qty']==2

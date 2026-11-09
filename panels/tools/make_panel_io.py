@@ -15,7 +15,8 @@ BOARD = ROOT / 'sh101-io-1u/sh101-io-1u.kicad_pcb'
 FRAME_TOP = 6.3
 MAP = BOARD.with_name('panel_map.json')
 OUT = ROOT / 'panels/sh101-panel-io/sh101-panel-io.kicad_pcb'
-LABELS = dict(zip(geom.REFS, ('POWER', 'VOLUME', 'OUT', 'PORTAMENTO', '', 'VCF IN', 'CV IN',
+# POWER and PORTAMENTO have no control label: their group titles already say it (user, 9 Nov 2026).
+LABELS = dict(zip(geom.REFS, ('', 'VOLUME', 'OUT', '', '', 'VCF IN', 'CV IN',
                             'GATE IN', 'EXT CLK IN', 'HOLD', 'CV OUT', 'GATE OUT')))
 
 

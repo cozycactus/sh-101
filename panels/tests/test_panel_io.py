@@ -77,6 +77,7 @@ def test_graphics_and_legends(built):
     labels = {it.value for it in lay.items}
     assert {'POWER', 'VOLUME', 'OUT', 'PORTAMENTO', 'VCF IN', 'CV IN', 'GATE IN',
             'EXT CLK IN', 'HOLD', 'CV OUT', 'GATE OUT', 'OFF', 'ON', 'AUTO'} <= labels
+    assert not {'POWER', 'PORTAMENTO'} & {it.value for it in lay.items if it.kind == 'label'}, 'group title only'
     assert not any('ROLAND' in s.upper() or 'BENDER' in s.upper() for s in labels)
     assert check.check_legend_nets(make.BOARD, built[1], make.MAP) == []
     assert len(lay.frames) == 5
