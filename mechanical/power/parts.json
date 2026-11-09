@@ -470,43 +470,63 @@
  "2SC1815": {
   "kind": "transistor",
   "role": "TR7",
-  "source": "Roland SH-101 service manual p.5 parts list (TR3, TR5-7: 2SC1815; TR4, TR8: 2SA1015; all diodes 1S2473); modern equivalent already in the project BOM: panels/parts.json '2SC1815(RANGE:200-400)' (JSCJ, LCSC C23895)",
+  "source": "Roland SH-101 service manual p.5 parts list (TR3, TR5-7: 2SC1815; TR4, TR8: 2SA1015; all diodes 1S2473); modern equivalent already in the project BOM: panels/parts.json '2SC1815(RANGE:200-400)' (JSCJ, LCSC C23895); LCSC page C23895 read in browser 2026-11-09 (TO-92, NPN 50 V 150 mA)",
   "date": "2026-11-09",
-  "stock": "see panels/parts.json / bom.md",
-  "notes": "TR7 mute transistor, NPN.",
+  "stock": 4840,
+  "notes": "TR7 mute transistor, NPN. LCSC minimum order and multiple: 20 pcs.",
   "pins": {
    "E": 1,
    "C": 2,
    "B": 3
   },
-  "pins_note": "lib symbol sh-101:2SC1815 + sh-101:TO-92_Inline_Wide; same order as the Rev-A/control use (E C B, flat side facing)"
+  "pins_note": "lib symbol sh-101:2SC1815 + sh-101:TO-92_Inline_Wide; same order as the Rev-A/control use (E C B, flat side facing)",
+  "maker": "JSCJ",
+  "mpn": "2SC1815(RANGE:200-400)",
+  "distributor": "LCSC",
+  "distributor_pn": "C23895",
+  "price": 0.0356,
+  "price_qty": 20,
+  "url": "https://www.lcsc.com/product-detail/C23895.html"
  },
  "2SA1015": {
   "kind": "transistor",
   "role": "TR8",
-  "source": "Roland SH-101 service manual p.5 parts list: TR4, TR8 2SA1015; modern equivalent already in the project BOM: panels/parts.json '2SA1015(RANGE:200-400)' (JSCJ, LCSC C168617)",
+  "source": "Roland SH-101 service manual p.5 parts list: TR4, TR8 2SA1015; modern equivalent already in the project BOM: panels/parts.json '2SA1015(RANGE:200-400)' (JSCJ, LCSC C168617); LCSC page C168617 read in browser 2026-11-09 (TO-92, PNP 50 V 150 mA)",
   "date": "2026-11-09",
-  "stock": "see panels/parts.json / bom.md",
-  "notes": "TR8 mute transistor, PNP.",
+  "stock": 7960,
+  "notes": "TR8 mute transistor, PNP. LCSC minimum order and multiple: 20 pcs.",
   "pins": {
    "E": 1,
    "C": 2,
    "B": 3
   },
-  "pins_note": "lib symbol sh-101:2SA1015 + sh-101:TO-92_Inline_Wide; same order as the Rev-A/control use (E C B, flat side facing)"
+  "pins_note": "lib symbol sh-101:2SA1015 + sh-101:TO-92_Inline_Wide; same order as the Rev-A/control use (E C B, flat side facing)",
+  "maker": "JSCJ",
+  "mpn": "2SA1015(RANGE:200-400)",
+  "distributor": "LCSC",
+  "distributor_pn": "C168617",
+  "price": 0.0358,
+  "price_qty": 20,
+  "url": "https://www.lcsc.com/product-detail/C168617.html"
  },
  "1N4148TR": {
   "kind": "diode",
   "role": "D3,D4,D5 (original 1S2473)",
-  "source": "Roland SH-101 service manual p.5 parts list: 'ALL DIODES 1S2473' (obsolete); 1N4148TR is already in the project BOM (panels/parts.json 1N4148TR, DO-35)",
+  "source": "Roland SH-101 service manual p.5 parts list: 'ALL DIODES 1S2473' (obsolete); 1N4148TR is already in the project BOM (panels/parts.json 1N4148TR, DO-35); DigiKey page read in browser 2026-11-09 (Active, 100 V; price is the cut-tape row)",
   "date": "2026-11-09",
-  "stock": "see panels/parts.json / bom.md",
-  "notes": "Replacement for 1S2473 on the mute circuit.",
+  "stock": 817319,
+  "notes": "Replacement for 1S2473 on the mute circuit. DigiKey part numbers on the page: 1N4148FSCT-ND (cut tape), 1N4148FSTR-ND (tape and reel).",
   "pins": {
    "K": 1,
    "A": 2
   },
-  "pins_note": "Device:D / DO-35 footprint: pad 1 cathode, pad 2 anode"
+  "pins_note": "Device:D / DO-35 footprint: pad 1 cathode, pad 2 anode",
+  "maker": "onsemi",
+  "distributor": "DigiKey",
+  "distributor_pn": "1N4148FSCT-ND",
+  "price": 0.1,
+  "price_qty": 1,
+  "url": "https://www.digikey.com/en/products/detail/onsemi/1N4148TR/458811"
  },
  "65039-035LF": {
   "kind": "housing",
@@ -591,9 +611,9 @@
   "positions": 8,
   "pitch": 2.54,
   "length": 20.17,
-  "source": "panels/parts_1u.json (read 2026-11-08, DigiKey 13,505); drawing table sheet 2: 8 positions, DIM K 20.17",
+  "source": "panels/parts_1u.json (read 2026-11-08, DigiKey 13,505); drawing table sheet 2: 8 positions, DIM K 20.17; DigiKey page 609-2335-ND read in browser 2026-11-09",
   "distributor": "DigiKey",
-  "distributor_pn": "not read",
+  "distributor_pn": "609-2335-ND",
   "stock": 13505,
   "price": 0.5,
   "price_qty": 1,
@@ -606,9 +626,9 @@
   "positions": 10,
   "pitch": 2.54,
   "length": 25.25,
-  "source": "Amphenol/FCI drawing 65039 (farnell.com/cad/1844755.pdf) sheet 2 pin-style table: 10 positions, DIM K 25.25; DigiKey page not read read in browser 2026-11-09",
+  "source": "Amphenol/FCI drawing 65039 (farnell.com/cad/1844755.pdf) sheet 2 pin-style table: 10 positions, DIM K 25.25; DigiKey page 609-2333-ND read in browser 2026-11-09",
   "distributor": "DigiKey",
-  "distributor_pn": "not read",
+  "distributor_pn": "609-2333-ND",
   "stock": 1228,
   "price": 1.5,
   "price_qty": 1,
@@ -1056,5 +1076,462 @@
   "id_mm": 3.2,
   "od_mm": 7.01,
   "notes": "Washer on the board side of the left-end standoff of the 1U board (970130321 entry). Task 7: thickness and URL reconciled with the recorded Essentra MFW030A source and existing bom.md; rejected BFirst dimensions are not used."
+ },
+ "MFR-25FBF52-240R": {
+  "kind": "resistor",
+  "maker": "Yageo",
+  "mpn": "MFR-25FBF52-240R",
+  "source": "DigiKey page read in browser 2026-11-09: metal film 1/4 W 1 % axial 2.4 x 6.3 mm, Yageo MFR family (as on the control board) (stock 336 only)",
+  "distributor": "DigiKey",
+  "distributor_pn": "13-MFR-25FBF52-240R-ND",
+  "stock": 336,
+  "price": 0.11,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-240R/9138101",
+  "fits": [
+   {
+    "value": "240",
+    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+   }
+  ]
+ },
+ "MFR-25FBF52-1K4": {
+  "kind": "resistor",
+  "maker": "Yageo",
+  "mpn": "MFR-25FBF52-1K4",
+  "source": "DigiKey page read in browser 2026-11-09: metal film 1/4 W 1 % axial 2.4 x 6.3 mm, Yageo MFR family (as on the control board)",
+  "distributor": "DigiKey",
+  "distributor_pn": "1.40KXBK-ND",
+  "stock": 1345,
+  "price": 0.11,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-1K4/13040",
+  "fits": [
+   {
+    "value": "1.4k",
+    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+   }
+  ]
+ },
+ "MFR-25FBF52-3K01": {
+  "kind": "resistor",
+  "maker": "Yageo",
+  "mpn": "MFR-25FBF52-3K01",
+  "source": "DigiKey page read in browser 2026-11-09: metal film 1/4 W 1 % axial 2.4 x 6.3 mm, Yageo MFR family (as on the control board)",
+  "distributor": "DigiKey",
+  "distributor_pn": "3.01KXBK-ND",
+  "stock": 4281,
+  "price": 0.1,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-3K01/13120",
+  "fits": [
+   {
+    "value": "3.01k",
+    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+   }
+  ]
+ },
+ "MFR-25FBF52-1K": {
+  "kind": "resistor",
+  "maker": "Yageo",
+  "mpn": "MFR-25FBF52-1K",
+  "source": "DigiKey page read in browser 2026-11-09: metal film 1/4 W 1 % axial 2.4 x 6.3 mm, Yageo MFR family (as on the control board)",
+  "distributor": "DigiKey",
+  "distributor_pn": "1.00KXBK-ND",
+  "stock": 38820,
+  "price": 0.1,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-1K/13011",
+  "fits": [
+   {
+    "value": "1k",
+    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+   }
+  ]
+ },
+ "MFR-25FBF52-2K2": {
+  "kind": "resistor",
+  "maker": "Yageo",
+  "mpn": "MFR-25FBF52-2K2",
+  "source": "DigiKey page read in browser 2026-11-09: metal film 1/4 W 1 % axial 2.4 x 6.3 mm, Yageo MFR family (as on the control board)",
+  "distributor": "DigiKey",
+  "distributor_pn": "MFR-25FBF52-2K2-ND",
+  "stock": 11500,
+  "price": 0.1,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-2K2/9138108",
+  "fits": [
+   {
+    "value": "2.2k",
+    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+   }
+  ]
+ },
+ "MFR-25FBF52-10K": {
+  "kind": "resistor",
+  "maker": "Yageo",
+  "mpn": "MFR-25FBF52-10K",
+  "source": "DigiKey page read in browser 2026-11-09: metal film 1/4 W 1 % axial 2.4 x 6.3 mm, Yageo MFR family (as on the control board)",
+  "distributor": "DigiKey",
+  "distributor_pn": "10.0KXBK-ND",
+  "stock": 30149,
+  "price": 0.1,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-10K/13219",
+  "fits": [
+   {
+    "value": "10k",
+    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+   }
+  ]
+ },
+ "MFR-25FBF52-22K": {
+  "kind": "resistor",
+  "maker": "Yageo",
+  "mpn": "MFR-25FBF52-22K",
+  "source": "DigiKey page read in browser 2026-11-09: metal film 1/4 W 1 % axial 2.4 x 6.3 mm, Yageo MFR family (as on the control board)",
+  "distributor": "DigiKey",
+  "distributor_pn": "MFR-25FBF52-22K-ND",
+  "stock": 16468,
+  "price": 0.1,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-22K/9138098",
+  "fits": [
+   {
+    "value": "22k",
+    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+   }
+  ]
+ },
+ "MFR-25FBF52-75K": {
+  "kind": "resistor",
+  "maker": "Yageo",
+  "mpn": "MFR-25FBF52-75K",
+  "source": "DigiKey page read in browser 2026-11-09: metal film 1/4 W 1 % axial 2.4 x 6.3 mm, Yageo MFR family (as on the control board)",
+  "distributor": "DigiKey",
+  "distributor_pn": "75.0KXBK-ND",
+  "stock": 10590,
+  "price": 0.1,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-75K/13449",
+  "fits": [
+   {
+    "value": "75k",
+    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+   }
+  ]
+ },
+ "MFR-25FBF52-100K": {
+  "kind": "resistor",
+  "maker": "Yageo",
+  "mpn": "MFR-25FBF52-100K",
+  "source": "DigiKey page read in browser 2026-11-09: metal film 1/4 W 1 % axial 2.4 x 6.3 mm, Yageo MFR family (as on the control board)",
+  "distributor": "DigiKey",
+  "distributor_pn": "100KXBK-ND",
+  "stock": 2231,
+  "price": 0.1,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-100K/13473",
+  "fits": [
+   {
+    "value": "100k",
+    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+   }
+  ]
+ },
+ "MFR-25FBF52-150K": {
+  "kind": "resistor",
+  "maker": "Yageo",
+  "mpn": "MFR-25FBF52-150K",
+  "source": "DigiKey page read in browser 2026-11-09: metal film 1/4 W 1 % axial 2.4 x 6.3 mm, Yageo MFR family (as on the control board) (page title read as \"DigiKey Marketplace\" in the browser tab)",
+  "distributor": "DigiKey",
+  "distributor_pn": "150KXBK-ND",
+  "stock": 7050,
+  "price": 0.1,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-150K/13508",
+  "fits": [
+   {
+    "value": "150k",
+    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+   }
+  ]
+ },
+ "MFR-25FBF52-220K": {
+  "kind": "resistor",
+  "maker": "Yageo",
+  "mpn": "MFR-25FBF52-220K",
+  "source": "DigiKey page read in browser 2026-11-09: metal film 1/4 W 1 % axial 2.4 x 6.3 mm, Yageo MFR family (as on the control board)",
+  "distributor": "DigiKey",
+  "distributor_pn": "MFR-25FBF52-220K-ND",
+  "stock": 6831,
+  "price": 0.1,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-220K/9138096",
+  "fits": [
+   {
+    "value": "220k",
+    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+   }
+  ]
+ },
+ "MFR-25FBF52-1M": {
+  "kind": "resistor",
+  "maker": "Yageo",
+  "mpn": "MFR-25FBF52-1M",
+  "source": "DigiKey page read in browser 2026-11-09: metal film 1/4 W 1 % axial 2.4 x 6.3 mm, Yageo MFR family (as on the control board)",
+  "distributor": "DigiKey",
+  "distributor_pn": "1.00MXBK-ND",
+  "stock": 24266,
+  "price": 0.1,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-1M/13714",
+  "fits": [
+   {
+    "value": "1M",
+    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+   }
+  ]
+ },
+ "MFR0W4F1501A50": {
+  "kind": "resistor",
+  "maker": "UNI-ROYAL",
+  "mpn": "MFR0W4F1501A50",
+  "source": "LCSC listing read in browser 2026-11-09: metal film 250 mW 1 % 250 V, TH D2.2 x L6.5 mm, tape and reel; used because Yageo MFR-25FBF52-1K5 showed out of stock at DigiKey (0, backorder)",
+  "distributor": "LCSC",
+  "distributor_pn": "C58620",
+  "stock": 5450,
+  "price": 0.0125,
+  "price_qty": 50,
+  "date": "2026-11-09",
+  "url": "https://www.lcsc.com/product-detail/C58620.html",
+  "fits": [
+   {
+    "value": "1.5k",
+    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+   }
+  ],
+  "notes": "Body 6.5 mm long vs 6.3 mm in the footprint name; leads on 10.16 mm pitch as for the other resistors. Minimum order 50 pcs on the listing."
+ },
+ "MFR0W4F4702A50": {
+  "kind": "resistor",
+  "maker": "UNI-ROYAL",
+  "mpn": "MFR0W4F4702A50",
+  "source": "LCSC listing read in browser 2026-11-09: metal film 250 mW 1 % 250 V, TH D2.2 x L6.5 mm, tape and reel; used because Yageo MFR-25FBF52-47K showed 0 in stock at DigiKey (10,000 expected 15-Mar-2027)",
+  "distributor": "LCSC",
+  "distributor_pn": "C58605",
+  "stock": 1000,
+  "price": 0.0119,
+  "price_qty": 50,
+  "date": "2026-11-09",
+  "url": "https://www.lcsc.com/product-detail/C58605.html",
+  "fits": [
+   {
+    "value": "47k",
+    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+   }
+  ],
+  "notes": "Body 6.5 mm long vs 6.3 mm in the footprint name; leads on 10.16 mm pitch as for the other resistors. Minimum order 50 pcs on the listing."
+ },
+ "EEU-FC1V101": {
+  "kind": "electrolytic",
+  "maker": "Panasonic",
+  "mpn": "EEU-FC1V101",
+  "source": "DigiKey page P10294-ND read in browser 2026-11-09: 100 uF 20 % 35 V, FC series, 2000 h at 105 C, D 8.0, lead spacing 3.50, seated height max 11.50 mm, Active",
+  "distributor": "DigiKey",
+  "distributor_pn": "P10294-ND",
+  "stock": 29643,
+  "price": 0.6,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/panasonic-industry/EEU-FC1V101/266303",
+  "fits": [
+   {
+    "value": "100u",
+    "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+   }
+  ]
+ },
+ "EEU-FC1V470": {
+  "kind": "electrolytic",
+  "maker": "Panasonic",
+  "mpn": "EEU-FC1V470",
+  "source": "DigiKey page P11232-ND read in browser 2026-11-09: 47 uF 20 % 35 V, FC series, 1000 h at 105 C, D 6.3, lead spacing 2.50, seated height max 11.20 mm, Active",
+  "distributor": "DigiKey",
+  "distributor_pn": "P11232-ND",
+  "stock": 5361,
+  "price": 0.49,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/panasonic-industry/EEU-FC1V470/356135",
+  "fits": [
+   {
+    "value": "47u",
+    "footprint": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+   }
+  ]
+ },
+ "50YXM10MEFR5X11": {
+  "kind": "electrolytic",
+  "maker": "Rubycon",
+  "mpn": "50YXM10MEFR5X11",
+  "source": "DigiKey page 1189-50YXM10MEFR5X11-ND read in browser 2026-11-09: 10 uF 20 % 50 V, YXM series, 10000 h at 105 C, D 5.0, lead spacing 2.00 mm, seated height max 12.50 mm, Active",
+  "distributor": "DigiKey",
+  "distributor_pn": "1189-50YXM10MEFR5X11-ND",
+  "stock": 23052,
+  "price": 0.39,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/rubycon/50YXM10MEFR5X11/11312740",
+  "fits": [
+   {
+    "value": "10u",
+    "footprint": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+   }
+  ],
+  "notes": "EXCEPTION: lead spacing 2.0 mm, not 2.5 mm, and DigiKey lists seated height max 12.5 mm (limit asked: 11). 10 uF at 35 V or more with 2.5 mm spacing and in stock, 105 C, was not found: Nichicon UPW/UHE 2.5 mm versions are taped-form only and listed Obsolete, Panasonic EEU-FR1H100 showed 0 in stock."
+ },
+ "EEU-FC1H2R2": {
+  "kind": "electrolytic",
+  "maker": "Panasonic",
+  "mpn": "EEU-FC1H2R2",
+  "source": "DigiKey page P10313-ND read in browser 2026-11-09: 2.2 uF 20 % 50 V, FC series, 1000 h at 105 C, D 5.0, lead spacing 2.00 mm, seated height max 12.00 mm, Active",
+  "distributor": "DigiKey",
+  "distributor_pn": "P10313-ND",
+  "stock": 4608,
+  "price": 0.39,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/panasonic-industry/EEU-FC1H2R2/266322",
+  "fits": [
+   {
+    "value": "2.2u",
+    "footprint": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+   }
+  ],
+  "notes": "EXCEPTION: lead spacing 2.0 mm, not 2.5 mm, and DigiKey lists seated height max 12.0 mm (limit asked: 11). No 2.2 uF 105 C part with 2.5 mm spacing found in stock; Rubycon 50YXM2.2 not found at DigiKey."
+ },
+ "K102J15C0GF53H5": {
+  "kind": "ceramic",
+  "maker": "Vishay",
+  "mpn": "K102J15C0GF53H5",
+  "source": "DigiKey page K102J15C0GF53H5-ND read in browser 2026-11-09: Mono-Kap K, 1000 pF 5 % 50 V C0G/NP0, body 4.00 x 2.60 mm, lead spacing 5.00 mm (formed leads), seated height max 6.60 mm, Active",
+  "distributor": "DigiKey",
+  "distributor_pn": "K102J15C0GF53H5-ND",
+  "stock": 17241,
+  "price": 0.54,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/K102J15C0GF53H5/2820307",
+  "fits": [
+   {
+    "value": "1n",
+    "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+   }
+  ],
+  "notes": "Price 0.54 read on the DigiKey listing row (bulk, qty 1); the detail page text read in the browser did not include the price table."
+ },
+ "RCE5C1H472J1M1H03A": {
+  "kind": "ceramic",
+  "maker": "Murata",
+  "mpn": "RCE5C1H472J1M1H03A",
+  "source": "DigiKey page 490-7387-1-ND read in browser 2026-11-09: RCE series, 4700 pF 5 % 50 V C0G/NP0, body 4.00 x 2.50 mm, lead spacing 5.00 mm (formed leads), seated height max 3.50 mm, AEC-Q200, Active",
+  "distributor": "DigiKey",
+  "distributor_pn": "490-7387-1-ND",
+  "stock": 2026,
+  "price": 0.81,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/murata-electronics/RCE5C1H472J1M1H03A/4277011",
+  "fits": [
+   {
+    "value": "4.7n",
+    "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+   }
+  ],
+  "notes": "Price 0.81 (cut tape, qty 1) read on the DigiKey listing row; maximum purchase limit shown on the page."
+ },
+ "RDER71H334K1M1H03A": {
+  "kind": "ceramic",
+  "maker": "Murata",
+  "mpn": "RDER71H334K1M1H03A",
+  "source": "DigiKey page 490-9172-1-ND read in browser 2026-11-09: RDE series, 0.33 uF 10 % 50 V X7R, body 4.50 x 3.15 mm, lead spacing 5.00 mm (formed leads, kinked), seated height max 5.00 mm, Active",
+  "distributor": "DigiKey",
+  "distributor_pn": "490-9172-1-ND",
+  "stock": 3673,
+  "price": 0.66,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/murata-electronics/RDER71H334K1M1H03A/4771327",
+  "fits": [
+   {
+    "value": "330n",
+    "footprint": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+   }
+  ],
+  "notes": "EXCEPTION: body depth 3.15 mm (limit asked: 3). Price 0.66 (cut tape, qty 1) read on the DigiKey listing row; maximum purchase limit shown on the page."
+ },
+ "OEJL-50-4-7": {
+  "kind": "knob",
+  "maker": "Kilo International",
+  "mpn": "OEJL-50-4-7",
+  "source": "DigiKey page 226-4092-ND read in browser 2026-11-09: knurled diamond aluminium knob, black matte, 6.00 mm shaft, dia 12.70 mm, height 15.88 mm, line indicator, 6-32 set screw, Active",
+  "distributor": "DigiKey",
+  "distributor_pn": "226-4092-ND",
+  "stock": 1266,
+  "price": 11.26,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/kilo-international/OEJL-50-4-7/710650"
+ },
+ "26AWG_WIRE": {
+  "kind": "wire",
+  "maker": "Alpha Wire",
+  "mpn": "3049 BK005",
+  "source": "DigiKey page A3049B-100-ND read in browser 2026-11-09: hook-up wire 26 AWG stranded 7/34 tinned copper, PVC, UL Style 1007/1569, 300 V, 105 C, black, 100 ft (30.5 m) spool, Active. Smallest spool in the Alpha 3049 range (others 1000 ft); 100 ft covers the 15 m needed",
+  "distributor": "DigiKey",
+  "distributor_pn": "A3049B-100-ND",
+  "stock": 284,
+  "price": 73.19,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/alpha-wire/3049-BK005/266581",
+  "notes": "Expensive: 73.19 USD per 100 ft spool. A cheaper UL1007/UL1061 26 AWG spool was not found at DigiKey or LCSC (LCSC search returned only pre-made cable assemblies); Mouser not searched.",
+  "alt": {
+   "maker": "Remington Industries",
+   "mpn": "26UL1007STRBLA",
+   "distributor": "DigiKey Marketplace",
+   "stock": 103,
+   "price": 20.36,
+   "price_qty": 1,
+   "date": "2026-11-09",
+   "source": "DigiKey listing read in browser 2026-11-09: 26 AWG 7/34 tinned, UL1007, 100 ft (30.5 m), black, 103 available, $20.36. Marketplace seller, not DigiKey stock, so listed as alternative only."
+  }
+ },
+ "CABLE_TIE": {
+  "kind": "tie",
+  "maker": "Advanced Cable Ties",
+  "mpn": "AL-04-18-9-C",
+  "source": "DigiKey page 2162-AL-04-18-9-C-ND read in browser 2026-11-09: nylon 6/6 locking cable tie, natural, 4.13 in (105 mm) long, 2.41 mm wide, 18 lb, bundle dia 22.35 mm, Active",
+  "distributor": "DigiKey",
+  "distributor_pn": "2162-AL-04-18-9-C-ND",
+  "stock": 61900,
+  "price": 0.0214,
+  "price_qty": 100,
+  "date": "2026-11-09",
+  "url": "https://www.digikey.com/en/products/detail/advanced-cable-ties-inc/AL-04-18-9-C/10380608",
+  "notes": "Minimum order 100 pcs (2.14 USD)."
  }
 }
