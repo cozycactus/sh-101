@@ -700,5 +700,71 @@
   },
   "pins_note": "Device:D_Zener / Diode_SMD:D_SMA: pad 1 cathode (band), pad 2 anode",
   "notes": "Package DO-214AC (SMA) assumed from the SMAJ series; parameters not read yet."
+ },
+ "61300211121": {
+  "kind": "header",
+  "maker": "Würth Elektronik",
+  "positions": 2,
+  "pitch": 2.54,
+  "source": "stock to be read in the BOM task",
+  "stock": null,
+  "price": null,
+  "date": "2026-11-09",
+  "notes": "WR-PHD straight single-row pin header on the board, mates with the Mini-PV cable housing."
+ },
+ "61300311121": {
+  "kind": "header",
+  "maker": "Würth Elektronik",
+  "positions": 3,
+  "pitch": 2.54,
+  "source": "stock to be read in the BOM task",
+  "stock": null,
+  "price": null,
+  "date": "2026-11-09",
+  "notes": "WR-PHD straight single-row pin header on the board, mates with the Mini-PV cable housing."
+ },
+ "61300411121": {
+  "kind": "header",
+  "maker": "Würth Elektronik",
+  "positions": 4,
+  "pitch": 2.54,
+  "source": "stock to be read in the BOM task",
+  "stock": null,
+  "price": null,
+  "date": "2026-11-09",
+  "notes": "WR-PHD straight single-row pin header on the board, mates with the Mini-PV cable housing."
+ },
+ "61300511121": {
+  "kind": "header",
+  "maker": "Würth Elektronik",
+  "positions": 5,
+  "pitch": 2.54,
+  "source": "stock to be read in the BOM task",
+  "stock": null,
+  "price": null,
+  "date": "2026-11-09",
+  "notes": "WR-PHD straight single-row pin header on the board, mates with the Mini-PV cable housing."
+ },
+ "61300811121": {
+  "kind": "header",
+  "maker": "Würth Elektronik",
+  "positions": 8,
+  "pitch": 2.54,
+  "source": "stock to be read in the BOM task",
+  "stock": null,
+  "price": null,
+  "date": "2026-11-09",
+  "notes": "WR-PHD straight single-row pin header on the board, mates with the Mini-PV cable housing."
+ },
+ "61301011121": {
+  "kind": "header",
+  "maker": "Würth Elektronik",
+  "positions": 10,
+  "pitch": 2.54,
+  "source": "stock to be read in the BOM task",
+  "stock": null,
+  "price": null,
+  "date": "2026-11-09",
+  "notes": "WR-PHD straight single-row pin header on the board, mates with the Mini-PV cable housing."
  }
 }

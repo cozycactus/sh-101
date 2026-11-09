@@ -4557,7 +4557,7 @@
 			(effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "" (at 49.53 41.91 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "65039-029LF" (at 49.53 41.91 0)
+		(property "MPN" "61300811121" (at 49.53 41.91 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "a891458c-b4f7-509c-91a4-9c9ff79ed1a5"))
 		(pin "2" (uuid "00093ee7-0135-5cac-9a09-b8a22694c888"))
@@ -4596,7 +4596,7 @@
 			(effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "" (at 49.53 73.66 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "65039-032LF" (at 49.53 73.66 0)
+		(property "MPN" "61300511121" (at 49.53 73.66 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "7b03ef81-cb82-503d-bf69-0536c6b8ea4d"))
 		(pin "2" (uuid "907d2859-56fb-5ee0-935a-4864cbe2115a"))
@@ -4632,7 +4632,7 @@
 			(effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "" (at 49.53 97.79 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "65039-033LF" (at 49.53 97.79 0)
+		(property "MPN" "61300411121" (at 49.53 97.79 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "7bdf3ba0-ce51-5017-a3a4-ab9c42fc30ae"))
 		(pin "2" (uuid "8fb62329-e5e0-5b60-b6d1-9295a426003c"))
@@ -4667,7 +4667,7 @@
 			(effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "" (at 49.53 115.57 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "65039-035LF" (at 49.53 115.57 0)
+		(property "MPN" "61300211121" (at 49.53 115.57 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "110" (uuid "ff0611a4-656e-51b8-8d2b-99fb135d5f56"))
 		(pin "111" (uuid "ca0e376f-8e06-54b7-9f4e-6c97b34e3931"))
@@ -4700,7 +4700,7 @@
 			(effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "" (at 49.53 142.24 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "65039-027LF" (at 49.53 142.24 0)
+		(property "MPN" "61301011121" (at 49.53 142.24 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "3" (uuid "b2faffb2-2d38-59af-9723-a335d1bef285"))
 		(pin "4" (uuid "c95852c3-b176-57d6-8061-8bcbe63d6ebc"))
@@ -4761,7 +4761,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "d512e669-064b-5472-a002-c99c2cdfeb5d")
-		(property "Reference" "J_OP" (at 53.34 175.26 0)
+		(property "Reference" "J_OP1" (at 53.34 175.26 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "Conn_1x2" (at 53.34 177.8 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
@@ -4771,14 +4771,14 @@
 			(effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "" (at 49.53 180.34 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "65039-035LF" (at 49.53 180.34 0)
+		(property "MPN" "61300211121" (at 49.53 180.34 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "018e031b-84c3-52dd-93b3-be77ff1abadb"))
 		(pin "2" (uuid "72e88df6-35e4-556e-b8fe-7cfc320ed6a1"))
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "J_OP")
+					(reference "J_OP1")
 					(unit 1)
 				)
 			)
@@ -4794,7 +4794,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "9448fa3e-328f-5668-ae84-deb442fcfee2")
-		(property "Reference" "J_POWER" (at 53.34 190.5 0)
+		(property "Reference" "J_POWER1" (at 53.34 190.5 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "Conn_1x2" (at 53.34 193.04000000000002 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
@@ -4804,14 +4804,14 @@
 			(effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "" (at 49.53 195.58 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
-		(property "MPN" "65039-035LF" (at 49.53 195.58 0)
+		(property "MPN" "61300211121" (at 49.53 195.58 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "12f61041-efbf-5809-8fa9-231c0222225d"))
 		(pin "2" (uuid "2a284cb1-345b-54b6-a4c7-4ecd41b6cd51"))
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "J_POWER")
+					(reference "J_POWER1")
 					(unit 1)
 				)
 			)
@@ -5425,7 +5425,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c7f93504-9eab-5d73-a7b3-3b9169d29abe")
-		(property "Reference" "RV_PORT" (at 314.96 58.419999999999995 0)
+		(property "Reference" "RV_PORT1" (at 314.96 58.419999999999995 0)
 			(effects (font (size 1.27 1.27)) (justify right)))
 		(property "Value" "1M" (at 314.96 60.96 0)
 			(effects (font (size 1.27 1.27)) (justify right)))
@@ -5443,7 +5443,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "RV_PORT")
+					(reference "RV_PORT1")
 					(unit 1)
 				)
 			)
@@ -5459,7 +5459,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b4f937e3-9ffd-59d5-ae09-680549cdfd13")
-		(property "Reference" "S_PORT" (at 364.49 51.19 0)
+		(property "Reference" "S_PORT1" (at 364.49 51.19 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "L203011MS02Q" (at 374.65000000000003 68.19 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
@@ -5478,7 +5478,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "S_PORT")
+					(reference "S_PORT1")
 					(unit 1)
 				)
 			)
@@ -5558,7 +5558,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "730d10ca-b0e1-5ba3-a2aa-bdbc9eb2ffe2")
-		(property "Reference" "R_MODIN" (at 261.62 95.76 90)
+		(property "Reference" "R_MODIN1" (at 261.62 95.76 90)
 			(effects (font (size 1.27 1.27))))
 		(property "Value" "150k" (at 261.62 99.82000000000001 90)
 			(effects (font (size 1.27 1.27))))
@@ -5573,7 +5573,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "R_MODIN")
+					(reference "R_MODIN1")
 					(unit 1)
 				)
 			)
@@ -5589,7 +5589,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8a126448-bd46-5f00-93f4-1aec59e15f95")
-		(property "Reference" "R_MODFB" (at 261.62 103.38 90)
+		(property "Reference" "R_MODFB1" (at 261.62 103.38 90)
 			(effects (font (size 1.27 1.27))))
 		(property "Value" "100k" (at 261.62 107.44 90)
 			(effects (font (size 1.27 1.27))))
@@ -5604,7 +5604,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "R_MODFB")
+					(reference "R_MODFB1")
 					(unit 1)
 				)
 			)
@@ -5620,7 +5620,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "c736c622-068c-5168-91aa-cb8aacbf76a7")
-		(property "Reference" "R_MODP" (at 261.62 112.27 90)
+		(property "Reference" "R_MODP1" (at 261.62 112.27 90)
 			(effects (font (size 1.27 1.27))))
 		(property "Value" "100k" (at 261.62 116.33 90)
 			(effects (font (size 1.27 1.27))))
@@ -5635,7 +5635,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "R_MODP")
+					(reference "R_MODP1")
 					(unit 1)
 				)
 			)
@@ -5685,7 +5685,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "a1e4517e-87f6-5e46-83ec-f51f2736edc9")
-		(property "Reference" "C_AUD" (at 110.49 151.64 90)
+		(property "Reference" "C_AUD1" (at 110.49 151.64 90)
 			(effects (font (size 1.27 1.27))))
 		(property "Value" "2.2u" (at 110.49 155.7 90)
 			(effects (font (size 1.27 1.27))))
@@ -5700,7 +5700,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "C_AUD")
+					(reference "C_AUD1")
 					(unit 1)
 				)
 			)
@@ -6282,7 +6282,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "84581324-d49a-5376-9bf6-b286161e7c5a")
-		(property "Reference" "RV_VOL" (at 267.96999999999997 158.75 0)
+		(property "Reference" "RV_VOL1" (at 267.96999999999997 158.75 0)
 			(effects (font (size 1.27 1.27)) (justify right)))
 		(property "Value" "100k" (at 267.96999999999997 161.29000000000002 0)
 			(effects (font (size 1.27 1.27)) (justify right)))
@@ -6300,7 +6300,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "RV_VOL")
+					(reference "RV_VOL1")
 					(unit 1)
 				)
 			)
@@ -6481,9 +6481,9 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "ef765c9a-fadd-5ac8-b381-d9b22630667a")
-		(property "Reference" "C_15IN" (at 261.62 197.35999999999999 90)
+		(property "Reference" "C_15IN1" (at 261.62 197.35999999999999 90)
 			(effects (font (size 1.27 1.27))))
-		(property "Value" "100n" (at 261.62 201.42 90)
+		(property "Value" "330n" (at 261.62 201.42 90)
 			(effects (font (size 1.27 1.27))))
 		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm" (at 261.62 199.39 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))
@@ -6496,7 +6496,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "C_15IN")
+					(reference "C_15IN1")
 					(unit 1)
 				)
 			)
@@ -6533,7 +6533,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
+		(lib_id "Device:C_Polarized")
 		(at 261.62 208.28 90)
 		(unit 1)
 		(body_style 1)
@@ -6603,7 +6603,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "89cfb885-e064-5b11-84ac-fa9766480cbe")
-		(property "Reference" "C_U1P" (at 261.62 213.87 90)
+		(property "Reference" "C_U1P1" (at 261.62 213.87 90)
 			(effects (font (size 1.27 1.27))))
 		(property "Value" "100n" (at 261.62 217.93 90)
 			(effects (font (size 1.27 1.27))))
@@ -6618,7 +6618,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "C_U1P")
+					(reference "C_U1P1")
 					(unit 1)
 				)
 			)
@@ -6664,7 +6664,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "22d05605-a0f5-56d3-9b73-13778695f71c")
-		(property "Reference" "C_U1M" (at 261.62 221.49 90)
+		(property "Reference" "C_U1M1" (at 261.62 221.49 90)
 			(effects (font (size 1.27 1.27))))
 		(property "Value" "100n" (at 261.62 225.55 90)
 			(effects (font (size 1.27 1.27))))
@@ -6679,7 +6679,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "C_U1M")
+					(reference "C_U1M1")
 					(unit 1)
 				)
 			)
@@ -6725,7 +6725,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "a3a258e4-dee7-57e8-9cee-e9c1d70c5e8a")
-		(property "Reference" "S_POWER" (at 364.49 151.52 0)
+		(property "Reference" "S_POWER1" (at 364.49 151.52 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "L102011MS02Q" (at 374.65000000000003 168.52 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
@@ -6743,7 +6743,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "S_POWER")
+					(reference "S_POWER1")
 					(unit 1)
 				)
 			)
@@ -6759,7 +6759,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "1941235c-dea3-541b-b7fe-b1a69738a633")
-		(property "Reference" "J_CVIN" (at 170.18 243.84 0)
+		(property "Reference" "J_CVIN1" (at 170.18 243.84 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "FC681375V" (at 170.18 246.38000000000002 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
@@ -6778,7 +6778,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "J_CVIN")
+					(reference "J_CVIN1")
 					(unit 1)
 				)
 			)
@@ -6824,7 +6824,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f804c151-24f3-5195-b7d9-44b36aa9b706")
-		(property "Reference" "J_GATEIN" (at 204.47 243.84 0)
+		(property "Reference" "J_GATEIN1" (at 204.47 243.84 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "FC681375V" (at 204.47 246.38000000000002 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
@@ -6843,7 +6843,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "J_GATEIN")
+					(reference "J_GATEIN1")
 					(unit 1)
 				)
 			)
@@ -6889,7 +6889,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "00b04bb8-3be6-5243-adca-a1baeee64c11")
-		(property "Reference" "J_CLKIN" (at 240.03 243.84 0)
+		(property "Reference" "J_CLKIN1" (at 240.03 243.84 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "FC681375V" (at 240.03 246.38000000000002 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
@@ -6908,7 +6908,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "J_CLKIN")
+					(reference "J_CLKIN1")
 					(unit 1)
 				)
 			)
@@ -6954,7 +6954,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "0b199982-377d-5667-98ed-7e9989984cab")
-		(property "Reference" "J_HOLD" (at 275.59 243.84 0)
+		(property "Reference" "J_HOLD1" (at 275.59 243.84 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "FC681375V" (at 275.59 246.38000000000002 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
@@ -6973,7 +6973,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "J_HOLD")
+					(reference "J_HOLD1")
 					(unit 1)
 				)
 			)
@@ -7049,7 +7049,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "b21a3e9c-ba70-5c00-92e4-320ff6a5161a")
-		(property "Reference" "J_CVOUT" (at 309.88 243.84 0)
+		(property "Reference" "J_CVOUT1" (at 309.88 243.84 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "FC681375V" (at 309.88 246.38000000000002 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
@@ -7068,7 +7068,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "J_CVOUT")
+					(reference "J_CVOUT1")
 					(unit 1)
 				)
 			)
@@ -7114,7 +7114,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "a18fa014-42fb-52eb-881a-3cce3a486709")
-		(property "Reference" "J_GATEOUT" (at 345.44 243.84 0)
+		(property "Reference" "J_GATEOUT1" (at 345.44 243.84 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "FC681375V" (at 345.44 246.38000000000002 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
@@ -7133,7 +7133,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "J_GATEOUT")
+					(reference "J_GATEOUT1")
 					(unit 1)
 				)
 			)
@@ -7179,7 +7179,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "a8e9bd9f-6e9f-50c5-8346-9c4a06244efa")
-		(property "Reference" "J_OUT" (at 379.72999999999996 243.84 0)
+		(property "Reference" "J_OUT1" (at 379.72999999999996 243.84 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "FC681375V" (at 379.72999999999996 246.38000000000002 0)
 			(effects (font (size 1.27 1.27)) (justify left)))
@@ -7198,7 +7198,7 @@
 		(instances
 			(project "sh101-io-1u"
 				(path "/a6e45af7-826f-55aa-817a-724d1679c6cd"
-					(reference "J_OUT")
+					(reference "J_OUT1")
 					(unit 1)
 				)
 			)

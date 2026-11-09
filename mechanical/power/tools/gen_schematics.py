@@ -498,7 +498,8 @@ FP_TO92 = "sh-101:TO-92_Inline_Wide"
 FP_TO220 = "Package_TO_SOT_THT:TO-220-3_Vertical"
 FP_POT = "sh-101:Potentiometer_Bourns_PTV09A-4_Single_RearMount"
 FP_HDR = "Connector_PinHeader_2.54mm:PinHeader_1x{:02d}_P2.54mm_Vertical"
-HOUSING = {2: "65039-035LF", 3: "65039-034LF", 4: "65039-033LF", 5: "65039-032LF", 8: "65039-029LF", 10: "65039-027LF"}
+# Würth WR-PHD straight headers on the boards; the cable housings stay in parts.json for the cable BOM.
+HEADER = {n: f"613{n:03d}11121" for n in (2, 3, 4, 5, 8, 10)}
 
 L_R = "Device:R"
 L_C = "Device:C"
@@ -530,7 +531,7 @@ def conn(sheet, ref, x, y, numbers, nets, fp=True):
     else:
         lib = f"{CUSTOM_LIB}:Conn_J6_P110-111"
     footprint = FP_HDR.format(n) if fp else ""
-    part = sheet.place(lib, ref, f"Conn_1x{n}", x, y, mpn=HOUSING[n], fp=footprint, style="conn")
+    part = sheet.place(lib, ref, f"Conn_1x{n}", x, y, mpn=HEADER[n], fp=footprint, style="conn")
     for num, name in zip(numbers, nets):
         if name is None:
             sheet.nc(part, num)
@@ -552,37 +553,38 @@ def build_power():
         ["+12S", "+24", "-12RAW", "RAW+", "RAW-", "+9V"],
     )
     s.text(30, 25, "Connectors (J_12V adapter, J_POWER to the panel switch, J_RAW to Rev-A C1/C8, J_9V to Rev-A J13.2, J_OP to the 1U board)")
-    conn(s, "J_12V", 50, 42, ["1", "2"], ["VIN", "GND"])
-    conn(s, "J_POWER", 50, 58, ["1", "2"], ["P12", "+12S"])
-    conn(s, "J_RAW", 50, 76, ["1", "2", "3"], ["RAW+", "RAW-", "GND"])
-    conn(s, "J_OP", 50, 96, ["1", "2"], ["RAW+", "RAW-"])
-    conn(s, "J_9V", 50, 112, ["1", "2"], ["+9V", None])
+    conn(s, "J_12V1", 50, 42, ["1", "2"], ["VIN", "GND"])
+    conn(s, "J_POWER1", 50, 58, ["1", "2"], ["P12", "+12S"])
+    conn(s, "J_RAW1", 50, 76, ["1", "2", "3"], ["RAW+", "RAW-", "GND"])
+    conn(s, "J_OP1", 50, 96, ["1", "2"], ["RAW+", "RAW-"])
+    conn(s, "J_9V1", 50, 112, ["1", "2"], ["+9V", None])
 
     s.text(88, 32, "Input")
-    two(s, L_PTC, "F_IN", "MF-R050", 110, 40, "VIN", "VINF", mpn="MF-R050")
-    d = s.place(L_DS, "D_REV", "1N5819", 110, 48, mpn="1N5819-TP", fp=FP_DO41, style="h2")
+    two(s, L_PTC, "F_IN1", "MF-R050", 110, 40, "VIN", "VINF", mpn="MF-R050")
+    d = s.place(L_DS, "D_REV1", "1N5819", 110, 48, mpn="1N5819-TP", fp=FP_DO41, style="h2")
     s.net(d, 2, "VINF")
     s.net(d, 1, "P12")
-    two(s, L_CP, "C_IN", C("C_IN"), 110, 56, "P12", "GND", fp=FP_CE_BIG)
-    two(s, L_R, "R_PRE", R("R_PRELOAD"), 110, 64, "GND", "-12RAW", fp=FP_R)
+    two(s, L_CP, "C_IN1", C("C_IN"), 110, 56, "P12", "GND", fp=FP_CE_BIG)
+    two(s, L_R, "R_PRE1", R("R_PRELOAD"), 110, 64, "GND", "-12RAW", fp=FP_R)
+    two(s, L_C, "C_12S1", C("C_12S"), 110, 72, "+12S", "GND", fp=FP_C)
 
     s.text(148, 32, "Raw + (+17.5 V)")
-    two(s, L_L, "L_P", cap(VALUES["L_RAW_P"]), 170, 40, "+24", "LC_P")
-    two(s, L_C, "C_LCP", C("C_LC_P"), 170, 48, "LC_P", "GND", fp=FP_C)
-    two(s, L_R, "R_RAWTOP", R("R_RAW_TOP"), 170, 56, "REG_P", "ADJ_P", fp=FP_R)
-    two(s, L_R, "R_RAWFIX", R("R_RAW_FIXED"), 170, 64, "ADJ_P", "TRIM_P", fp=FP_R)
-    two(s, L_PTC, "F_RAWP", "MF-R010", 170, 72, "REG_P", "RAW+", mpn="MF-R010")
-    d = s.place(L_DZ, "D_TVSP", "SMAJ18A", 170, 80, mpn="SMAJ18A", fp=FP_SMA, style="h2")
+    two(s, L_L, "L_P1", cap(VALUES["L_RAW_P"]), 170, 40, "+24", "LC_P")
+    two(s, L_C, "C_LCP1", C("C_LC_P"), 170, 48, "LC_P", "GND", fp=FP_C)
+    two(s, L_R, "R_RAWTOP1", R("R_RAW_TOP"), 170, 56, "REG_P", "ADJ_P", fp=FP_R)
+    two(s, L_R, "R_RAWFIX1", R("R_RAW_FIXED"), 170, 64, "ADJ_P", "TRIM_P", fp=FP_R)
+    two(s, L_PTC, "F_RAWP1", "MF-R010", 170, 72, "REG_P", "RAW+", mpn="MF-R010")
+    d = s.place(L_DZ, "D_TVSP1", "SMAJ18A", 170, 80, mpn="SMAJ18A", fp=FP_SMA, style="h2")
     s.net(d, 1, "RAW+")
     s.net(d, 2, "GND")
-    d = s.place(L_DS, "D_SP", "1N5819", 170, 88, mpn="1N5819-TP", fp=FP_DO41, style="h2")
+    d = s.place(L_DS, "D_SP1", "1N5819", 170, 88, mpn="1N5819-TP", fp=FP_DO41, style="h2")
     s.net(d, 1, "RAW+")
     s.net(d, 2, "GND")
 
     s.text(208, 32, "+9 V")
     two(s, L_PTC, "F_9", "MF-R005", 230, 40, "RAW+", "V9IN", mpn="MF-R005-2")
-    two(s, L_R, "R_9TOP", R("R_9_TOP"), 230, 48, "+9V", "ADJ_9", fp=FP_R)
-    two(s, L_R, "R_9BOT", R("R_9_BOT"), 230, 56, "ADJ_9", "GND", fp=FP_R)
+    two(s, L_R, "R_9TOP1", R("R_9_TOP"), 230, 48, "+9V", "ADJ_9", fp=FP_R)
+    two(s, L_R, "R_9BOT1", R("R_9_BOT"), 230, 56, "ADJ_9", "GND", fp=FP_R)
     two(s, L_C, "C_9", C("C_9"), 230, 64, "+9V", "GND", fp=FP_C)
     d = s.place(L_DZ, "D_TVS9", "SMAJ11A", 230, 72, mpn="SMAJ11A", fp=FP_SMA, style="h2")
     s.net(d, 1, "+9V")
@@ -592,21 +594,21 @@ def build_power():
     s.net(d, 2, "GND")
 
     s.text(268, 32, "Raw - (-10 V)")
-    two(s, L_L, "L_M", cap(VALUES["L_RAW_M"]), 290, 40, "-12RAW", "LC_M")
-    two(s, L_C, "C_LCM", C("C_LC_M"), 290, 48, "GND", "LC_M", fp=FP_C)
-    two(s, L_R, "R_TPSTOP", R("R_TPS_TOP"), 290, 56, "REG_M", "FB_M", fp=FP_R)
-    two(s, L_R, "R_TPSBOT", R("R_TPS_BOT"), 290, 64, "FB_M", "GND", fp=FP_R)
-    two(s, L_C, "C_NR", C("C_TPS_NR"), 290, 72, "NR_M", "GND", fp=FP_C)
-    two(s, L_C, "C_TPSO", "10u", 290, 80, "GND", "REG_M", fp=FP_C)
-    two(s, L_PTC, "F_RAWM", "MF-R005", 290, 88, "REG_M", "RAW-", mpn="MF-R005-2")
-    d = s.place(L_DZ, "D_TVSM", "SMAJ13A", 290, 96, mpn="SMAJ13A", fp=FP_SMA, style="h2")
+    two(s, L_L, "L_M1", cap(VALUES["L_RAW_M"]), 290, 40, "-12RAW", "LC_M")
+    two(s, L_C, "C_LCM1", C("C_LC_M"), 290, 48, "GND", "LC_M", fp=FP_C)
+    two(s, L_R, "R_TPSTOP1", R("R_TPS_TOP"), 290, 56, "REG_M", "FB_M", fp=FP_R)
+    two(s, L_R, "R_TPSBOT1", R("R_TPS_BOT"), 290, 64, "FB_M", "GND", fp=FP_R)
+    two(s, L_C, "C_NR1", C("C_TPS_NR"), 290, 72, "NR_M", "GND", fp=FP_C)
+    two(s, L_C, "C_TPSO1", C("C_TPSO"), 290, 80, "GND", "REG_M", fp=FP_C)
+    two(s, L_PTC, "F_RAWM1", "MF-R005", 290, 88, "REG_M", "RAW-", mpn="MF-R005-2")
+    d = s.place(L_DZ, "D_TVSM1", "SMAJ13A", 290, 96, mpn="SMAJ13A", fp=FP_SMA, style="h2")
     s.net(d, 2, "RAW-")
     s.net(d, 1, "GND")
-    d = s.place(L_DS, "D_SM", "1N5819", 290, 104, mpn="1N5819-TP", fp=FP_DO41, style="h2")
+    d = s.place(L_DS, "D_SM1", "1N5819", 290, 104, mpn="1N5819-TP", fp=FP_DO41, style="h2")
     s.net(d, 2, "RAW-")
     s.net(d, 1, "GND")
 
-    trim = s.place(L_TRIM, "RV_RAW", R("R_RAW_TRIM"), 370, 50, fp="sh-101:TRIM_3362P-1-102", style="pot")
+    trim = s.place(L_TRIM, "RV_RAW1", R("R_RAW_TRIM"), 370, 50, fp="sh-101:TRIM_3362P-1-102", style="pot")
     s.text(350, 32, "Raw + trim")
     s.net(trim, 1, "TRIM_P")
     s.net(trim, 2, "GND")
@@ -627,7 +629,7 @@ def build_power():
     s.net(m2, 3, "-12RAW")
 
     s.text(225, 138, "Regulators")
-    reg = s.place("Regulator_Linear:LM317_TO-220", "U_RAWP", "LM317", 250, 165, mpn="LM317", fp=FP_TO220, style="top")
+    reg = s.place("Regulator_Linear:LM317_TO-220", "U_RAWP1", "LM317", 250, 165, mpn="LM317", fp=FP_TO220, style="top")
     s.net(reg, 3, "LC_P")
     s.net(reg, 2, "REG_P")
     s.net(reg, 1, "ADJ_P")
@@ -635,7 +637,7 @@ def build_power():
     s.net(reg, 3, "V9IN")
     s.net(reg, 2, "+9V")
     s.net(reg, 1, "ADJ_9")
-    tps = s.place(f"{CUSTOM_LIB}:TPS7A3001", "U_RAWM", "TPS7A3001", 365, 165, mpn="TPS7A3001DGNR",
+    tps = s.place(f"{CUSTOM_LIB}:TPS7A3001", "U_RAWM1", "TPS7A3001", 365, 165, mpn="TPS7A3001DGNR",
                   fp="Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm", style="top")
     s.net(tps, 8, "LC_M")
     s.net(tps, 5, "LC_M")
@@ -675,8 +677,8 @@ def build_io():
     conn(s, "J_J6", 50, 116, ["110", "111"], [None, "VCA_OUT"], fp=False)
     conn(s, "J_J13", 50, 142, [str(i) for i in range(3, 13)],
          ["HOLD", "CLK_IN", "CLK", "GATE_OUT", "CV_IN", "GATE_IN", "CV_OUT", "GND", "9V", "M5V"], fp=False)
-    conn(s, "J_OP", 50, 180, ["1", "2"], ["RAW+", "RAW-"])
-    conn(s, "J_POWER", 50, 196, ["1", "2"], ["POWER_A", "POWER_B"])
+    conn(s, "J_OP1", 50, 180, ["1", "2"], ["RAW+", "RAW-"])
+    conn(s, "J_POWER1", 50, 196, ["1", "2"], ["POWER_A", "POWER_B"])
 
     # Portamento -----------------------------------------------------------
     s.text(88, 32, "Portamento (TR1 across VR2, TR4/TR5 drive, S3 OFF/ON/AUTO), service manual p.7")
@@ -710,11 +712,11 @@ def build_io():
     s.net(tr5, 3, "TR5_B")
     s.net(tr5, 2, "TR5_C")
     s.net(tr5, 1, "GND")
-    pot = s.place(L_POT, "RV_PORT", R("VR2"), 318, 60, mpn="PTV09A-4025F-A105", fp=FP_POT, style="pot")
+    pot = s.place(L_POT, "RV_PORT1", R("VR2"), 318, 60, mpn="PTV09A-4025F-A105", fp=FP_POT, style="pot")
     s.net(pot, 1, "PORT_C")
     s.net(pot, 2, "CV_PORT")
     s.net(pot, 3, "CV_PORT")
-    sw = s.place("Switch:SW_SP3T", "S_PORT", "L203011MS02Q", 372, 60, mpn="L203011MS02Q",
+    sw = s.place("Switch:SW_SP3T", "S_PORT1", "L203011MS02Q", 372, 60, mpn="L203011MS02Q",
                  fp="sh-101:SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T", style="top")
     s.net(sw, 3, "TR5_B")
     s.net(sw, 1, "S3_OFF")
@@ -728,9 +730,9 @@ def build_io():
 
     # VCO MOD --------------------------------------------------------------
     s.text(240, 90, "VCO MOD inverter, gain -2/3 about +5 V")
-    two(s, L_R, "R_MODIN", R("R_VCO_MODIN"), 262, 98, "VCO_MOD_IN", "MOD_SUM", fp=FP_R)
-    two(s, L_R, "R_MODFB", R("R_VCO_MODFB"), 262, 106, "MOD_SUM", "VCO_MOD", fp=FP_R)
-    two(s, L_R, "R_MODP", R("R_VCO_MODP"), 262, 114, "5V", "MOD_REF", fp=FP_R)
+    two(s, L_R, "R_MODIN1", R("R_VCO_MODIN"), 262, 98, "VCO_MOD_IN", "MOD_SUM", fp=FP_R)
+    two(s, L_R, "R_MODFB1", R("R_VCO_MODFB"), 262, 106, "MOD_SUM", "VCO_MOD", fp=FP_R)
+    two(s, L_R, "R_MODP1", R("R_VCO_MODP"), 262, 114, "5V", "MOD_REF", fp=FP_R)
     u = s.place(f"{CUSTOM_LIB}:TL074", "U1", "TL074CN", 340, 106, unit=2, mpn="TL074CN",
                 fp="Package_DIP:DIP-14_W7.62mm", style="op")
     s.net(u, 5, "MOD_REF")
@@ -739,7 +741,7 @@ def build_io():
 
     # Audio and mute ---------------------------------------------------------
     s.text(88, 146, "Audio output and power-on mute (JACK BOARD A, service manual p.7)")
-    two(s, L_CP, "C_AUD", C("C_AUD_COUPLE"), 110, 154, "AUD_BUF", "AUD_N2", fp=FP_CE)
+    two(s, L_CP, "C_AUD1", C("C_AUD_COUPLE"), 110, 154, "AUD_BUF", "AUD_N2", fp=FP_CE)
     two(s, L_R, "R29", R("R_AUD_SERIES"), 110, 162, "AUD_N2", "AUD_N3", fp=FP_R)
     two(s, L_C, "C12", C("C_AUD_LP"), 110, 170, "AUD_N3", "GND", fp=FP_C)
     two(s, L_R, "R30", R("R_AUD_BLEED"), 110, 178, "AUD_N3", "GND", fp=FP_R)
@@ -767,7 +769,7 @@ def build_io():
     s.net(tr8, 3, "TR8_B")
     s.net(tr8, 2, "MUTE_D")
     s.net(tr8, 1, "MUTE_H")
-    pot = s.place(L_POT, "RV_VOL", R("R_VOLUME"), 270, 160, mpn="PTV09A-4030F-A104", fp=FP_POT, style="pot")
+    pot = s.place(L_POT, "RV_VOL1", R("R_VOLUME"), 270, 160, mpn="PTV09A-4030F-A104", fp=FP_POT, style="pot")
     s.net(pot, 3, "VCA_OUT")
     s.net(pot, 1, "5V")
     s.net(pot, 2, "VOL_W")
@@ -794,13 +796,13 @@ def build_io():
                 fp="Package_DIP:DIP-14_W7.62mm", style="op")
     s.net(u, 4, "P15V")
     s.net(u, 11, "RAW-")
-    two(s, L_C, "C_15IN", "100n", 262, 200, "RAW+", "GND", fp=FP_C)
-    two(s, L_C, "C_15", C("C_15"), 262, 208, "P15V", "GND", fp=FP_CE)
-    two(s, L_C, "C_U1P", "100n", 262, 216, "P15V", "GND", fp=FP_C)
-    two(s, L_C, "C_U1M", "100n", 262, 224, "GND", "RAW-", fp=FP_C)
+    two(s, L_C, "C_15IN1", "330n", 262, 200, "RAW+", "GND", fp=FP_C)
+    two(s, L_CP, "C_15", C("C_15"), 262, 208, "P15V", "GND", fp=FP_CE)
+    two(s, L_C, "C_U1P1", "100n", 262, 216, "P15V", "GND", fp=FP_C)
+    two(s, L_C, "C_U1M1", "100n", 262, 224, "GND", "RAW-", fp=FP_C)
 
     # POWER switch ------------------------------------------------------------
-    sw = s.place("Switch:SW_SPDT", "S_POWER", "L102011MS02Q", 372, 160, mpn="L102011MS02Q",
+    sw = s.place("Switch:SW_SPDT", "S_POWER1", "L102011MS02Q", 372, 160, mpn="L102011MS02Q",
                  fp="sh-101:SW_Slide_CK_L102011MS02Q_SPDT", style="top")
     s.text(350, 146, "POWER (+12 V break, cable to the power board)", size=1.27)
     s.net(sw, 2, "POWER_A")
@@ -810,8 +812,8 @@ def build_io():
     # Jacks ------------------------------------------------------------------
     s.text(150, 234, "Panel jacks FC681375V, used as TS: ring not connected, tip switch closed with no plug")
     jacks = [
-        ("J_CVIN", "CV_IN", "CV_OUT"), ("J_GATEIN", "GATE_IN", "GATE_OUT"), ("J_CLKIN", "CLK_IN", "CLK"),
-        ("J_HOLD", "HOLD", "GND"), ("J_CVOUT", "CV_OUT", None), ("J_GATEOUT", "GATE_OUT", None), ("J_OUT", "OUT", None),
+        ("J_CVIN1", "CV_IN", "CV_OUT"), ("J_GATEIN1", "GATE_IN", "GATE_OUT"), ("J_CLKIN1", "CLK_IN", "CLK"),
+        ("J_HOLD1", "HOLD", "GND"), ("J_CVOUT1", "CV_OUT", None), ("J_GATEOUT1", "GATE_OUT", None), ("J_OUT1", "OUT", None),
     ]
     for i, (ref, tip, normal) in enumerate(jacks):
         x = 165 + i * 35

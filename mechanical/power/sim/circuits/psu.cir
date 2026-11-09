@@ -10,6 +10,8 @@ Xptcin vin vinf ptc params: rmin={{PTC_IN_RMIN}} rhot={{PTC_IN_RHOT}} ihold={{PT
 Drev vinf p12 DSCH
 C12 p12 0 {{C_IN}}
 Rsw p12 p12s 0.05
+* Local capacitor at the modules, after the panel POWER loop.
+C12s p12s 0 {{C_12S}}
 Vmi1 p12s mi1 0
 Vmi2 p12s mi2 0
 * M1 floating output stacked on +12S; M2 floating output inverted.
@@ -78,6 +80,8 @@ Rum_fb_bleed um_fb 0 1g
 Rum_bleed um_supply 0 1meg
 Rtps_top rawm fbm {{R_TPS_TOP}}
 Rtps_bot fbm 0 {{R_TPS_BOT}}
+* Local output capacitor at the regulator, before the PTC (TPS7A3001 stability).
+Ctpso rawm 0 {{C_TPSO}}
 Cnr nr 0 {{C_TPS_NR}}
 Srm_out um_out rawm 0 ctrlm RUN
 Xptcm rawm rawm_m ptc params: rmin={{PTC_RAW_M_RMIN}} rhot={{PTC_RAW_M_RHOT}} ihold={{PTC_RAW_M_IHOLD}} itrip={{PTC_RAW_M_ITRIP}}
