@@ -1,23 +1,30 @@
-* SH-101 1U audio output - task 2 ngspice model
-* J6 pad 111 (VCA out, about +5 V DC) -> VOLUME 100k A, bottom at +5 V ->
-* follower -> 2.2 uF -> 2.2k -> 1 nF + 100k to ground -> 1k -> OUT.
-* The power-on mute is TR7/TR8 with R35-R37, D3-D5, C13/C14 as on JACK
-* BOARD A; it is represented here by a shunt switch with the same power-on
-* timing (C13 10 uF * R36 220k = 2.2 s).
-.options method=gear reltol=0.003 abstol=1e-9 vntol=1e-6 itl1=500 itl4=100
-{{AUDIO_SOURCE}}
-Vbot bot 0 5
+* SH-101 1U audio, JACK BOARD A TR7/TR8 mute from manual page 7.
+.options method=gear reltol=0.001 abstol=1e-10 vntol=1e-6 itl1=500 itl4=100
+.include TL074.lib
+.include roland.lib
+{{AUDIO_SOURCES}}
 Rtop vca wiper {{RTOP}}
 Rbot wiper bot {{RBOT}}
-Ebuf buf 0 wiper buf 1e6
-Rbuf buf n1 1
-Ccouple n1 n2 {{C_AUD_COUPLE}}
+Xbuf wiper buf p15 m10 buf TL074
+Ccouple buf n2 {{C_AUD_COUPLE}}
 Rlp n2 n3 {{R_AUD_SERIES}}
 Clp n3 0 {{C_AUD_LP}}
 Rbleed n3 0 {{R_AUD_BLEED}}
 Rout n3 out {{R_AUD_OUT}}
-{{AUDIO_MUTE}}
-.model SWM SW(Ron=0.1 Roff=1e9 Vt=2.5)
+Rload out 0 {{R_AUDIO_LOAD}}
 
+* Filled arrow = +9V; open triangle = -5V on the full sheet.
+* C13 positive to +9V; R36 and D3 anode to -5V.
+C13 p9 timing {{C13}}
+R36 timing m5 {{R36}}
+D3 m5 timing D1N4148
+D4 timing drive D1N4148
+R35 drive b7 {{R35}}
+{{AUDIO_TR7}}
+* TR8 collector = drive, base via R37 to +9V, emitter = C14+.
+Q8 drive b8 hold Q2SA1015
+R37 b8 p9 {{R37}}
+D5 p9 hold D1N4148
+C14 hold 0 {{C14}}
 {{CONTROL}}
 .end

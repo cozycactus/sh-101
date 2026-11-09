@@ -1,96 +1,129 @@
-* SH-101 power board - task 2 ngspice model
-* Topology: adapter -> input PTC -> reverse diode -> +12S switch -> two
-* MEE1S1212SC modules (M1 stacked on +12S, M2 inverted), then LM317 +17.5 V,
-* TPS7A3001 -10 V, LM317 +9 V and 78L15 +15 V.  PTCs and TVS diodes sit on
-* the three protected outputs.  Values come from ../values.json.
-.options method=gear reltol=0.003 abstol=1e-9 vntol=1e-6 itl1=500 itl4=100
-.param vin={{VIN}}
-
-V1 vin 0 {vin}
-Rin vin vinf {{PTC_IN_R}}
+* SH-101 task 2. Real three-terminal regulator circuits and device models.
+* Regulator device macromodels retain their published internal parameters.
+* MEE1 conversion and PTC heating are explicit analytical approximations.
+.options method=gear reltol=0.001 abstol=1e-10 vntol=1e-6 itl1=500 itl4=100
+.include LM317.lib
+.include 78L15.lib
+.include TPS7A3001_TRANS.lib
+Vadapter vin 0 {{VIN}}
+Xptcin vin vinf ptc params: rmin={{PTC_IN_RMIN}} rhot={{PTC_IN_RHOT}} ihold={{PTC_IN_IHOLD}} itrip={{PTC_IN_ITRIP}}
 Drev vinf p12 DSCH
 C12 p12 0 {{C_IN}}
 Rsw p12 p12s 0.05
-R12load p12s 0 {{R_12S_LOAD}}
-
-* M1: -Vo tied to +12S, +Vo = +24
-Xdcdc1 v24 p12s p12s dcdc params: vnom={{MODULE_V_NOM}} vlight={{MODULE_V_LIGHT}} ilight={{MODULE_ILIGHT}} rout={{MODULE_ROUT}} ilim={{MODULE_ILIM}}
-Rpre1 v24 p12s {{R_PRELOAD}}
-* M2: +Vo tied to GND, -Vo = -12RAW
-Xdcdc2 0 vmraw p12s dcdc params: vnom={{MODULE_V_NOM}} vlight={{MODULE_V_LIGHT}} ilight={{MODULE_ILIGHT}} rout={{MODULE_ROUT}} ilim={{MODULE_ILIM}}
+Vmi1 p12s mi1 0
+Vmi2 p12s mi2 0
+* M1 floating output stacked on +12S; M2 floating output inverted.
+Xm1 m1o p12s mi1 0 dcdc
+Vmo1 m1o v24 0
+* M1 is already loaded by the regulators; only M2 needs a preload.
+Xm2 m2o vmraw mi2 0 dcdc
+Vmo2 m2o 0 0
 Rpre2 0 vmraw {{R_PRELOAD}}
 
-* Raw + regulator (LM317, 240/3.12k -> 17.5 V).  A failure short
-* (ctrlp high) connects the input v24 to the output rawp.
-Vsenp rawp_i rawp 0
-Bregp rawp_i 0 V = { (V(ctrlp) > 0.5) ? V(v24) : (min({{V_RAW_P}}, V(v24)-{{DROPOUT_LM317}}) - max(i(Vsenp)-{{ILIM_LM317}},0)*1000 - i(Vsenp)*0.01) }
-Rdivp rawp 0 {{R_RAW_DIV}}
-Xptcp rawp rawp_p ptc params: rmin={{PTC_RAW_P_RMIN}} rhot={{PTC_RAW_P_RHOT}} ihold={{PTC_RAW_P_IHOLD}} itrip={{PTC_RAW_P_ITRIP}} tau={{PTC_TAU}}
+* Both required LC filters. Inductor DCR is explicit, not lossless.
+Lp v24 lp {{L_RAW_P}}
+Rlp_dcr lp p_lc {{R_LC_P}}
+Clcp p_lc 0 {{C_LC_P}}
+Lm vmraw lm {{L_RAW_M}}
+Rlm_dcr lm m_lc {{R_LC_M}}
+Clcm 0 m_lc {{C_LC_M}}
+
+* LM317 raw+: divider feedback includes the fixed 3.01k and real 200R trim.
+* Fault instrumentation disconnects BOTH regulator power terminals, then
+* closes a separate measured input-output wire. No regulator source follows Vin.
+* External feedback dividers remain connected to the failed output rail.
+Srp_in p_lc up_in 0 ctrlp RUN
+Vup_in up_in up_supply 0
+Xup up_supply up_adj up_out LM317
+Srp_adj adjp up_adj 0 ctrlp RUN
+Rup_adj_bleed up_adj 0 1g
+Rup_bleed up_supply 0 1meg
+Rtop rawp adjp {{R_RAW_TOP}}
+Rfixed adjp trim {{R_RAW_FIXED}}
+Rtrim trim 0 {{R_RAW_TRIM_EFFECTIVE}}
+Srp_out up_out rawp 0 ctrlp RUN
+Xptcp rawp rawp_p ptc params: rmin={{PTC_RAW_P_RMIN}} rhot={{PTC_RAW_P_RHOT}} ihold={{PTC_RAW_P_IHOLD}} itrip={{PTC_RAW_P_ITRIP}}
 C1 rawp_p 0 {{C_RAW_P}}
 Dtvsp 0 rawp_p DTVSP
 Dsp 0 rawp_p DSCH
 
-* +9 regulator (LM317, 120/750 -> 9.0625 V) fed after the raw+ PTC
-Xptc9 rawp_p v9in ptc params: rmin={{PTC_9_RMIN}} rhot={{PTC_9_RHOT}} ihold={{PTC_9_IHOLD}} itrip={{PTC_9_ITRIP}} tau={{PTC_TAU}}
-Vsen9 v9_i v9 0
-Breg9 v9_i 0 V = { (V(ctrl9) > 0.5) ? V(v9in) : (min({{V_9}}, V(v9in)-{{DROPOUT_LM317}}) - max(i(Vsen9)-{{ILIM_LM317}},0)*1000 - i(Vsen9)*0.01) }
-Rdiv9 v9 0 {{R_9_DIV}}
+* +9V branch PTC sits before its regulator, as in the specification.
+Xptc9 rawp_p v9in ptc params: rmin={{PTC_9_RMIN}} rhot={{PTC_9_RHOT}} ihold={{PTC_9_IHOLD}} itrip={{PTC_9_ITRIP}}
+Sr9_in v9in u9_in 0 ctrl9 RUN
+Vu9_in u9_in u9_supply 0
+Xu9 u9_supply u9_adj u9_out LM317
+Sr9_adj adj9 u9_adj 0 ctrl9 RUN
+Ru9_adj_bleed u9_adj 0 1g
+Ru9_bleed u9_supply 0 1meg
+R9top v9 adj9 {{R_9_TOP}}
+R9bot adj9 0 {{R_9_BOT}}
+Sr9_out u9_out v9 0 ctrl9 RUN
 Rload9 v9 0 {{R_9_LOAD}}
 C9 v9 0 {{C_9}}
+DtvS9 0 v9 DTVS9
+Ds9 0 v9 DSCH
 
-* 78L15 for the TL074 positive rail, also from the protected raw+ node
-Vsen15 v15_i v15 0
-Breg15 v15_i 0 V = { min({{V_15}}, V(rawp_p)-{{DROPOUT_78L15}}) - max(i(Vsen15)-{{ILIM_78L15}},0)*1000 - i(Vsen15)*0.01 }
+* Local 78L15: all load current comes from the protected raw+ rail.
+Vu15_in rawp_p u15_supply 0
+Xu15 u15_supply 0 v15 78L15
 Rload15 v15 0 {{R_15_LOAD}}
 C15 v15 0 {{C_15}}
 
-* Raw - regulator (TPS7A3001, -10 V).  A failure short (ctrlm high)
-* connects the input vmraw to the output rawm.
-Vsenm rawm_i rawm 0
-Bregm rawm_i 0 V = { (V(ctrlm) > 0.5) ? V(vmraw) : (max({{V_RAW_M}}, V(vmraw)+{{DROPOUT_TPS}}) + max(-i(Vsenm)-{{ILIM_TPS}},0)*1000 - i(Vsenm)*0.01) }
-Xptcm rawm rawm_m ptc params: rmin={{PTC_RAW_M_RMIN}} rhot={{PTC_RAW_M_RHOT}} ihold={{PTC_RAW_M_IHOLD}} itrip={{PTC_RAW_M_ITRIP}} tau={{PTC_TAU}}
-C8 rawm_m 0 {{C_RAW_M}}
+* TPS7A3001: native TI 9-pin model, with external feedback and EN=IN.
+Srm_in m_lc um_in 0 ctrlm RUN
+Vum_in um_in um_supply 0
+Xum 0 um_supply um_fb um_supply nc nr dnc um_out 0 TPS7A3001_TRANS
+Srm_fb fbm um_fb 0 ctrlm RUN
+Rum_fb_bleed um_fb 0 1g
+Rum_bleed um_supply 0 1meg
+Rtps_top rawm fbm {{R_TPS_TOP}}
+Rtps_bot fbm 0 {{R_TPS_BOT}}
+Cnr nr 0 {{C_TPS_NR}}
+Srm_out um_out rawm 0 ctrlm RUN
+Xptcm rawm rawm_m ptc params: rmin={{PTC_RAW_M_RMIN}} rhot={{PTC_RAW_M_RHOT}} ihold={{PTC_RAW_M_IHOLD}} itrip={{PTC_RAW_M_ITRIP}}
+C8 0 rawm_m {{C_RAW_M}}
 Dtvsm rawm_m 0 DTVSM
 Dsm rawm_m 0 DSCH
-Riqm rawm 0 180k
 
-* Test loads (values.json / sim.py convert mA into resistors at the target rails)
+* External synth loads, specified in mA at nominal rail voltage.
 Rlp rawp_p 0 {{RLP}}
 Rlm rawm_m 0 {{RLM}}
 
-* Regulator input-to-output failure shorts, closed at 10 ms (0 = no short):
-* the raw rail then sees the module voltage and the PTC/TVS must act.
-Vcp ctrlp 0 PWL(0 0 9.9m 0 10m {{SHORT_P}})
-Vcm ctrlm 0 PWL(0 0 9.9m 0 10m {{SHORT_M}})
-Vc9 ctrl9 0 PWL(0 0 9.9m 0 10m {{SHORT_9}})
-Sp v24 rawp ctrlp 0 SWP
-Sm vmraw rawm ctrlm 0 SWM
-S9 v9in v9 ctrl9 0 SW9
+Vcp ctrlp 0 PWL(0 0 100m 0 100.001m {{SHORT_P}})
+Vcm ctrlm 0 PWL(0 0 100m 0 100.001m {{SHORT_M}})
+Vc9 ctrl9 0 PWL(0 0 100m 0 100.001m {{SHORT_9}})
+Sp p_lc faultp ctrlp 0 FAULT
+Vfaultp faultp rawp 0
+Sm m_lc faultm ctrlm 0 FAULT
+Vfaultm faultm rawm 0
+S9 v9in fault9 ctrl9 0 FAULT
+Vfault9 fault9 v9 0
 
-* PTC: self-heating threshold model.  Below Ihold the thermal node stays at 0;
-* above Itrip it heats up and R moves from Rmin towards Rhot.  The long tau
-* makes the trip effectively latching for the duration of these runs.
-.subckt ptc a b params: rmin=1 rhot=1000 ihold=0.1 itrip=0.2 tau=100
+* Threshold PTC approximation: 1 thermal unit at Itrip after TRIP_TIME;
+* cooling time RESET_TIME. These times are assumptions, not Bourns trip curves.
+.subckt ptc a b params: rmin=1 rhot=1000 ihold=0.1 itrip=0.2
 Vsen a c 0
-Bp c b I = { V(c,b)/(rmin + (rhot-rmin)*min(max(V(th),0),1)) }
-Bth 0 th I = { (max(abs(i(Vsen))-ihold,0)/itrip)^2 * 1e-3 - V(th)/tau }
-Cth th 0 1u
+Bp c b I={V(c,b)/(rmin+(rhot-rmin)*min(max(V(th),0),1))}
+Bth 0 th I={(max((abs(i(Vsen))-ihold)/(itrip-ihold),0))^2/{{PTC_TRIP_TIME}}-V(th)/{{PTC_RESET_TIME}}}
+Cth th 0 1 IC=0
 .ends
 
-* MEE1S1212SC unregulated module.  Output = input * 1.0 at rated load,
-* rising to 1.25x open circuit (datasheet: below 5 % load, up to 1.25x;
-* minimum load 8.3 mA = 10 %).  Rout joins the 10 % and 100 % points.
-.subckt dcdc outp ref inpwr params: vnom=12 vlight=15 ilight=4.15m rout=4.07 ilim=0.12
-Vsense ref_i ref 0
-Bout outp ref_i V = { max(0, vlight*V(inpwr)/vnom - (vlight-vnom)*V(inpwr)/vnom*min(max(abs(i(Vsense))/ilight,0),1) - max(abs(i(Vsense))-ilight,0)*rout - max(abs(i(Vsense))-ilim,0)*1000) }
+* MEE1S1212SC typical DC envelope, NOT a switching or overload device model.
+* 12V at 83mA; +4.8% at 10% load; 1.25x below 5% is a typical rise only.
+* Extrapolation beyond the rated current is reported by sim.py, not hidden
+* behind an invented module current limit. Input consumes output power/eta.
+.subckt dcdc op om ip im
+Vso oi om 0
+Bout op oi V={max(0, V(ip,im)/{{MODULE_V_NOM}} * ({{MODULE_V_LIGHT}}-({{MODULE_V_LIGHT}}-{{MODULE_V_NOM}}*(1+{{MODULE_LOAD_REG}}))*min(max(abs(i(Vso))/{{MODULE_MIN_LOAD}},0),1))-max(abs(i(Vso))-{{MODULE_MIN_LOAD}},0)*({{MODULE_V_NOM}}*{{MODULE_LOAD_REG}}/({{MODULE_RATED}}-{{MODULE_MIN_LOAD}})))}
+Bpower ip im I={max(-V(op,om)*i(Vso),0)/(max(V(ip,im),0.1)*{{MODULE_EFFICIENCY}})}
 .ends
 
+.model RUN SW(Ron=0.001 Roff=1e12 Vt=-0.5)
+.model FAULT SW(Ron=0.01 Roff=1e12 Vt=0.5)
 .model DSCH D(IS=1e-6 N=1.05 RS=0.05 CJO=20p BV=40)
 .model DTVSP D(IS=1e-12 N=1.0 RS={{TVS_P_RS}} BV={{TVS_P_VBR}} IBV=1m CJO=100p)
 .model DTVSM D(IS=1e-12 N=1.0 RS={{TVS_M_RS}} BV={{TVS_M_VBR}} IBV=1m CJO=100p)
-.model SWP SW(Ron=0.01 Roff=1e12 Vt=0.5)
-.model SWM SW(Ron=0.01 Roff=1e12 Vt=0.5)
-.model SW9 SW(Ron=0.01 Roff=1e12 Vt=0.5)
-
+* SMAJ11A on protected +9V, downstream of its PTC and regulator.
+.model DTVS9 D(IS=1e-12 N=1.0 RS={{TVS_9_RS}} BV={{TVS_9_VBR}} IBV=1m CJO=100p)
 {{CONTROL}}
 .end

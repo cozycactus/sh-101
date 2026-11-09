@@ -76,7 +76,14 @@
   "vdo_mv_200ma_max": 600,
   "vdo_mv_15ma": null,
   "package": "8-HVSSOP (MSOP-8) PowerPAD, SMD",
-  "notes": "Dropout at 15 mA is not given as a number in the datasheet (only the Figure 9 curve); it is at most the 216 mV typ value at 100 mA. Sim should use a conservative 0.6 V (200 mA max). DigiKey out of stock (backorder, restock late 2026/early 2027); LCSC is the source. So the LM337 fallback is NOT needed (step 3)."
+  "notes": "Dropout at 15 mA is not given as a number in the datasheet (only the Figure 9 curve); it is at most the 216 mV typ value at 100 mA. Sim should use a conservative 0.6 V (200 mA max). DigiKey out of stock (backorder, restock late 2026/early 2027); LCSC is the source. So the LM337 fallback is NOT needed (step 3).",
+  "simulation_model": {
+   "file": "TPS7A3001_TRANS.lib",
+   "subckt": "TPS7A3001_TRANS",
+   "source_url": "https://github.com/conatsera/spice_sims/blob/014bfd3cebce01fdcd2a318133cdc90161a87b15/lib/sub/TPS7A3001_TRANS.LIB",
+   "note": "TI WEBENCH Final 1.10, 03MAR2017. Mirror of manufacturer model; not byte-compared to TI SBVM664 ZIP. Load-current transfer is inside TPS7A3001_F1. IQ and temperature not modeled by TI.",
+   "sha256": "d598634362bfe485ebf10330168b951536e73e04112f0066f39d5b56ae2a18c3"
+  }
  },
  "LM337": {
   "kind": "reg",
@@ -105,7 +112,14 @@
   "iout_max_ma": 100,
   "vdo_v": 1.7,
   "package": "TO-92 (through hole)",
-  "notes": "78L15 for the local +15 V of the TL074. LCSC C354525 shows stock 0 on the search listing. Needs raw + of at least 16.7 V at 100 mA, lower at 8 mA."
+  "notes": "78L15 for the local +15 V of the TL074. LCSC C354525 shows stock 0 on the search listing. Needs raw + of at least 16.7 V at 100 mA, lower at 8 mA.",
+  "simulation_model": {
+   "file": "78L15.lib",
+   "subckt": "78L15",
+   "source_url": "https://github.com/bert/gnucap-models/blob/74c6a2bf21b40b3f27ed7d68cdb794a3e018bd73/78L15.subckt",
+   "note": "MCE 1995 transistor model from Signetics 1977 Analog Data Book p160. This is a real 78L15 circuit, but NOT verified as TI UA78L15 silicon. Pin order IN GND OUT.",
+   "sha256": "8228165f36bcc8aff3d2f2b9f83f2c9b11ac8349c690b6d8bf0456c6f8bc1158"
+  }
  },
  "TL074CN": {
   "kind": "opamp",
@@ -120,7 +134,14 @@
   "url": "https://www.lcsc.com/product-detail/C133542.html",
   "package": "PDIP-14 (through hole)",
   "supply_max_v": 40,
-  "notes": "The current TI datasheet allows 40 V total (+-20 V), so +15/-10 V (25 V total) is well inside; the spec's '+-18 V' limit comes from older datasheets. DigiKey TL074CN $0.84 was read earlier (not re-opened)."
+  "notes": "The current TI datasheet allows 40 V total (+-20 V), so +15/-10 V (25 V total) is well inside; the spec's '+-18 V' limit comes from older datasheets. DigiKey TL074CN $0.84 was read earlier (not re-opened).",
+  "simulation_model": {
+   "file": "TL074.lib",
+   "subckt": "TL074",
+   "source_url": "https://github.com/mort13/clandestine_circuitry/blob/2c14b6f1b5c9ff194ebc1cb35552155284b538f8/spice_models/TL074.301",
+   "note": "TI legacy model SLOJ068, PARTS 4.01 16JUN1989. CRLF and DOS EOF normalized only. Supply-dependent macromodel; zero-supply startup is outside characterized +/-15V operation.",
+   "sha256": "65218eb52b4c7d2e5e05dfb31a486549a67af8e1911e02e9162b4d95f8d60151"
+  }
  },
  "2SK208-GR": {
   "kind": "jfet",
@@ -168,7 +189,13 @@
    6.5
   ],
   "package": "SOT-346 (S-Mini) / SC-59 (SMD)",
-  "notes": "Replacement for 2SK30A-GR (discontinued), SMD version of the same part family per the spec. Rank GR: IDSS 2.6-6.5 mA, VGS(off) -0.4..-5.0 V. Simulation models 2SK208_GR_MIN/TYP/MAX are in mechanical/power/sim/models/2sk208.lib (fitted from the datasheet curves)."
+  "notes": "Replacement for 2SK30A-GR (discontinued), SMD version of the same part family per the spec. Rank GR: IDSS 2.6-6.5 mA, VGS(off) -0.4..-5.0 V. Simulation models 2SK208_GR_MIN/TYP/MAX are in mechanical/power/sim/models/2sk208.lib (fitted from the datasheet curves).",
+  "simulation_model": {
+   "file": "2sk208.lib",
+   "subckt": null,
+   "note": "Existing hand fit from Toshiba curves. MIN/TYP/MAX are IDSS curve fits, NOT the full independent VGS(off) tolerance corners.",
+   "sha256": "55054f193782869fae188674ba95d3e861820ed6ff5e025fb04c3ee6cc699aec"
+  }
  },
  "ACJM-MV35-2S": {
   "kind": "jack",
@@ -595,5 +622,17 @@
   "shaft_top": 25.0,
   "bushing_top": 25.0,
   "notes": "Knurled shaft (40 teeth), not the flat shaft of the 3U knobs. Alternative to the flat 4030F-A104."
+ },
+ "LM317": {
+  "kind": "reg",
+  "maker": "Texas Instruments",
+  "source": "https://www.ti.com/product/LM317",
+  "simulation_model": {
+   "file": "LM317.lib",
+   "subckt": "LM317",
+   "source_url": "https://github.com/KiCad/kicad-source-mirror/blob/0ef63a79e8b610a8a98c8ec8fbfc0e92b86a974d/demos/simulation/power_supplies/LM317_power_supply/LM317.lib",
+   "note": "TI LM317 transient model as distributed in the KiCad demo. VREF=1.25; input current transferred by LM317_TRANS_F1. Generic helper names prefixed to avoid TPS collisions; .ENDS name corrected. No device parameters changed. TI SLVMC40 ZIP was not downloadable for byte comparison. Nominal macro uses DROP=.5 and ILIM=2.2, not worst-case datasheet headroom/current.",
+   "sha256": "93727f779ddb3dbd5720106e49bf18830e92e50291c7adcff23e1a817caa2d27"
+  }
  }
 }

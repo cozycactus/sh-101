@@ -14,12 +14,14 @@
 * The JFET models come from models/2sk208.lib (Toshiba 2SK208, rank GR).
 .options method=gear reltol=0.003 abstol=1e-9 vntol=1e-6 itl1=500 itl4=100
 .include 2sk208.lib
+.include TL074.lib
+.include roland.lib
 
 * Rails from Rev-A: J10.1 +14 V, J13.12 -5 V.
 V14 p14 0 {{V14}}
 Vm5 m5 0 {{V_M5}}
 
-* CV step (AUTO: delayed until the gate differentiator has settled)
+* CV time is explicit, independent of the GATE waveform.
 Vin cv 0 {{CV_PWL}}
 
 * J14.8 GATE IN and J10.4 PORTA OFF
@@ -34,7 +36,7 @@ R24 noff p14 {{R24}}
 Soff b5 noff coff 0 SW
 Son b5 0 con 0 SW
 R15 gsig n1 {{R15}}
-C11 n1 nauto {{C11}}
+{{AUTO_C11}}
 R16 nauto po {{R16}}
 Sauto b5 nauto cauto 0 SW
 
@@ -54,18 +56,11 @@ J1 cv gate op_plus {{JFET_MODEL}}
 Rvr cv op_plus {{VR2}}
 C10 op_plus 0 {{C10}}
 
-* M5218 follower
-Bout out 0 V=V(op_plus)
-
-* S3 behavioural switches
+* Spec replacement: one TL074 section at +15/-10V, not an ideal follower.
+Vp p15 0 15
+Vm m10 0 -10
+Xbuf op_plus out p15 m10 out TL074
 .model SW SW(Ron=0.01 Roff=1e12 Vt=0.5)
-* 1S2473 replacement (project BOM: 1N4148)
-.model D1N4148 D(IS=2.682n N=1.836 RS=0.5666 CJO=4p M=0.3333 VJ=0.5 TT=20n BV=100 IBV=1u)
-* Toshiba 2SC1815 / 2SA1015, LTwiki/KiCad-Spice-Library models
-* (Models/Transistor/BJT/BJT.lib, "MFG=Toshiba").  MJC of the PNP is
-* limited to 0.999, the physical maximum accepted by ngspice.
-.model Q2SC1815 NPN(Is=2.04f Xti=3 Eg=1.11 Vaf=6 Bf=400 Ikf=20m Xtb=1.5 Br=3.377 Rc=1 Cjc=1p Mjc=.3333 Vjc=.75 Fc=.5 Cje=25p Mje=.3333 Vje=.75 Tr=450n Tf=20n)
-.model Q2SA1015 PNP(Is=295.1E-18 Xti=3 Eg=1.11 Vaf=100 Bf=110 Xtb=1.5 Br=10.45 Rc=15 Cjc=66.2p Mjc=.999 Vjc=.75 Fc=.5 Cje=5p Mje=.3333 Vje=.75 Tr=10n Tf=1.661n)
 
 {{CONTROL}}
 .end

@@ -1,0 +1,7 @@
+* Toshiba discrete models already used in task 2 round 1; unchanged.
+* Mirror provenance: LTwiki/KiCad-Spice-Library BJT.lib, MFG=Toshiba.
+* Q2SA1015 MJC=.999 is the existing ngspice-compatible value (not a fit here).
+.model Q2SC1815 NPN(Is=2.04f Xti=3 Eg=1.11 Vaf=6 Bf=400 Ikf=20m Xtb=1.5 Br=3.377 Rc=1 Cjc=1p Mjc=.3333 Vjc=.75 Fc=.5 Cje=25p Mje=.3333 Vje=.75 Tr=450n Tf=20n)
+.model Q2SA1015 PNP(Is=295.1E-18 Xti=3 Eg=1.11 Vaf=100 Bf=110 Xtb=1.5 Br=10.45 Rc=15 Cjc=66.2p Mjc=.999 Vjc=.75 Fc=.5 Cje=5p Mje=.3333 Vje=.75 Tr=10n Tf=1.661n)
+* 1S2473 replacement in project: 1N4148, existing task 2 diode model.
+.model D1N4148 D(IS=2.682n N=1.836 RS=0.5666 CJO=4p M=0.3333 VJ=0.5 TT=20n BV=100 IBV=1u)
