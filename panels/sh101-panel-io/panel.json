@@ -1,0 +1,493 @@
+{
+  "generated_by": "panels/tools/make_panel_io.py",
+  "board": "sh101-io-1u/sh101-io-1u.kicad_pcb",
+  "panel_map": {
+    "note": "panel = board + panel_offset; board (0,0) is the outline's top-left corner, panel (0,0) the panel's top-left, seen from the front. F side of the board faces the panel; the panel rear plane is 13.0 mm in front of the F side.",
+    "panel_size": [
+      279.06,
+      39.65
+    ],
+    "panel_offset": [
+      6.0,
+      7.6
+    ],
+    "board_size": [
+      268.0,
+      25.45
+    ],
+    "window_y": [
+      7.6,
+      30.05
+    ],
+    "panel_rear_to_board_f": 13.5,
+    "panel_face_from_board_f": 15.1,
+    "standoff": {
+      "x": 35.0,
+      "y": 18.85,
+      "drill_board": 3.2,
+      "note": "Left-end M3 standoff; Task 6 adds a 3.2 mm panel hole here, black ISO 7380 M3x6 on the panel face. Standoff 970130321 (13.0 mm) plus 0.5 mm M3 flat washer on the board side, 13.5 mm in all."
+    },
+    "controls": {
+      "J_CVOUT1": {
+        "x": 240.0,
+        "y": 18.85,
+        "rotation": 0.0,
+        "kind": "jack"
+      },
+      "RV_PORT1": {
+        "x": 98.0,
+        "y": 18.85,
+        "rotation": -90.0,
+        "kind": "pot"
+      },
+      "J_GATEOUT1": {
+        "x": 262.0,
+        "y": 18.85,
+        "rotation": 0.0,
+        "kind": "jack"
+      },
+      "S_POWER1": {
+        "x": 20.0,
+        "y": 18.85,
+        "rotation": 180.0,
+        "kind": "switch"
+      },
+      "J_OUT1": {
+        "x": 68.0,
+        "y": 18.85,
+        "rotation": 0.0,
+        "kind": "jack"
+      },
+      "J_CLKIN1": {
+        "x": 196.0,
+        "y": 18.85,
+        "rotation": 0.0,
+        "kind": "jack"
+      },
+      "RV_VOL1": {
+        "x": 46.0,
+        "y": 18.85,
+        "rotation": 90.0,
+        "kind": "pot"
+      },
+      "J_GATEIN1": {
+        "x": 174.0,
+        "y": 18.85,
+        "rotation": 0.0,
+        "kind": "jack"
+      },
+      "S_PORT1": {
+        "x": 122.0,
+        "y": 18.85,
+        "rotation": 90.0,
+        "kind": "switch"
+      },
+      "J_CVIN1": {
+        "x": 152.0,
+        "y": 18.85,
+        "rotation": 0.0,
+        "kind": "jack"
+      },
+      "J_HOLD1": {
+        "x": 218.0,
+        "y": 18.85,
+        "rotation": 0.0,
+        "kind": "jack"
+      }
+    }
+  },
+  "outline": [
+    0.0,
+    0.0,
+    279.06,
+    39.65
+  ],
+  "holes": [
+    [
+      10.06,
+      3.0,
+      3.2,
+      "RAIL1"
+    ],
+    [
+      139.53,
+      3.0,
+      3.2,
+      "RAIL2"
+    ],
+    [
+      269.0,
+      3.0,
+      3.2,
+      "RAIL3"
+    ],
+    [
+      10.06,
+      36.65,
+      3.2,
+      "RAIL4"
+    ],
+    [
+      139.53,
+      36.65,
+      3.2,
+      "RAIL5"
+    ],
+    [
+      269.0,
+      36.65,
+      3.2,
+      "RAIL6"
+    ],
+    [
+      35.0,
+      18.85,
+      3.2,
+      "H1"
+    ]
+  ],
+  "openings": [
+    {
+      "ref": "S_POWER1",
+      "shape": "slot",
+      "cx": 20.0,
+      "cy": 18.85,
+      "length": 10.49,
+      "width": 3.78,
+      "d": 0.0,
+      "angle": 90.0,
+      "r": 0.8,
+      "kind": "slide_switch",
+      "note": "travel + act_w + 1.0, act_t + 0.6; lengthened to 10.49 for 0.3 clearance at the r 0.8 corners",
+      "cut": "edge"
+    },
+    {
+      "ref": "RV_VOL1",
+      "shape": "circle",
+      "cx": 46.0,
+      "cy": 18.85,
+      "length": 0.0,
+      "width": 0.0,
+      "d": 6.4,
+      "angle": 0.0,
+      "r": 0.0,
+      "kind": "pot_rotary",
+      "note": "shaft 6.0 + 0.4 (bushingless)",
+      "cut": "edge"
+    },
+    {
+      "ref": "J_OUT1",
+      "shape": "circle",
+      "cx": 68.0,
+      "cy": 18.85,
+      "length": 0.0,
+      "width": 0.0,
+      "d": 8.2,
+      "angle": 0.0,
+      "r": 0.0,
+      "kind": "jack",
+      "note": "CLIFF FC681375V drawing: M8 x 0.75, panel clearance 8.2 mm",
+      "cut": "edge"
+    },
+    {
+      "ref": "RV_PORT1",
+      "shape": "circle",
+      "cx": 98.0,
+      "cy": 18.85,
+      "length": 0.0,
+      "width": 0.0,
+      "d": 6.4,
+      "angle": 0.0,
+      "r": 0.0,
+      "kind": "pot_rotary",
+      "note": "shaft 6.0 + 0.4 (bushingless)",
+      "cut": "edge"
+    },
+    {
+      "ref": "S_PORT1",
+      "shape": "slot",
+      "cx": 122.0,
+      "cy": 18.85,
+      "length": 14.81,
+      "width": 3.78,
+      "d": 0.0,
+      "angle": 0.0,
+      "r": 0.8,
+      "kind": "slide_switch",
+      "note": "travel + act_w + 1.0, act_t + 0.6; lengthened to 14.81 for 0.3 clearance at the r 0.8 corners",
+      "cut": "edge"
+    },
+    {
+      "ref": "J_CVIN1",
+      "shape": "circle",
+      "cx": 152.0,
+      "cy": 18.85,
+      "length": 0.0,
+      "width": 0.0,
+      "d": 8.2,
+      "angle": 0.0,
+      "r": 0.0,
+      "kind": "jack",
+      "note": "CLIFF FC681375V drawing: M8 x 0.75, panel clearance 8.2 mm",
+      "cut": "edge"
+    },
+    {
+      "ref": "J_GATEIN1",
+      "shape": "circle",
+      "cx": 174.0,
+      "cy": 18.85,
+      "length": 0.0,
+      "width": 0.0,
+      "d": 8.2,
+      "angle": 0.0,
+      "r": 0.0,
+      "kind": "jack",
+      "note": "CLIFF FC681375V drawing: M8 x 0.75, panel clearance 8.2 mm",
+      "cut": "edge"
+    },
+    {
+      "ref": "J_CLKIN1",
+      "shape": "circle",
+      "cx": 196.0,
+      "cy": 18.85,
+      "length": 0.0,
+      "width": 0.0,
+      "d": 8.2,
+      "angle": 0.0,
+      "r": 0.0,
+      "kind": "jack",
+      "note": "CLIFF FC681375V drawing: M8 x 0.75, panel clearance 8.2 mm",
+      "cut": "edge"
+    },
+    {
+      "ref": "J_HOLD1",
+      "shape": "circle",
+      "cx": 218.0,
+      "cy": 18.85,
+      "length": 0.0,
+      "width": 0.0,
+      "d": 8.2,
+      "angle": 0.0,
+      "r": 0.0,
+      "kind": "jack",
+      "note": "CLIFF FC681375V drawing: M8 x 0.75, panel clearance 8.2 mm",
+      "cut": "edge"
+    },
+    {
+      "ref": "J_CVOUT1",
+      "shape": "circle",
+      "cx": 240.0,
+      "cy": 18.85,
+      "length": 0.0,
+      "width": 0.0,
+      "d": 8.2,
+      "angle": 0.0,
+      "r": 0.0,
+      "kind": "jack",
+      "note": "CLIFF FC681375V drawing: M8 x 0.75, panel clearance 8.2 mm",
+      "cut": "edge"
+    },
+    {
+      "ref": "J_GATEOUT1",
+      "shape": "circle",
+      "cx": 262.0,
+      "cy": 18.85,
+      "length": 0.0,
+      "width": 0.0,
+      "d": 8.2,
+      "angle": 0.0,
+      "r": 0.0,
+      "kind": "jack",
+      "note": "CLIFF FC681375V drawing: M8 x 0.75, panel clearance 8.2 mm",
+      "cut": "edge"
+    }
+  ],
+  "graphics": {
+    "font": "Helvetica Bold",
+    "font_sha256": "658718d77497145281cb0ec45ff2fe7c6e18062b2a38f837d0d792d9be3a9ba3",
+    "frames": {
+      "POWER": [
+        12,
+        5.8,
+        28,
+        32.4
+      ],
+      "OUTPUT": [
+        39,
+        5.8,
+        80,
+        32.4
+      ],
+      "PORTAMENTO": [
+        84,
+        5.8,
+        135,
+        32.4
+      ],
+      "INPUT": [
+        143,
+        5.8,
+        228,
+        32.4
+      ],
+      "CV / GATE OUT": [
+        231,
+        5.8,
+        274,
+        32.4
+      ]
+    },
+    "items": [
+      {
+        "kind": "label",
+        "ref": "S_POWER1",
+        "value": "POWER",
+        "cap": 1.8
+      },
+      {
+        "kind": "label",
+        "ref": "RV_VOL1",
+        "value": "VOLUME",
+        "cap": 1.8
+      },
+      {
+        "kind": "label",
+        "ref": "J_OUT1",
+        "value": "OUT",
+        "cap": 1.8
+      },
+      {
+        "kind": "label",
+        "ref": "RV_PORT1",
+        "value": "PORTAMENTO",
+        "cap": 1.8
+      },
+      {
+        "kind": "label",
+        "ref": "J_CVIN1",
+        "value": "CV IN",
+        "cap": 1.8
+      },
+      {
+        "kind": "label",
+        "ref": "J_GATEIN1",
+        "value": "GATE IN",
+        "cap": 1.8
+      },
+      {
+        "kind": "label",
+        "ref": "J_CLKIN1",
+        "value": "EXT CLK IN",
+        "cap": 1.8
+      },
+      {
+        "kind": "label",
+        "ref": "J_HOLD1",
+        "value": "HOLD",
+        "cap": 1.8
+      },
+      {
+        "kind": "label",
+        "ref": "J_CVOUT1",
+        "value": "CV OUT",
+        "cap": 1.8
+      },
+      {
+        "kind": "label",
+        "ref": "J_GATEOUT1",
+        "value": "GATE OUT",
+        "cap": 1.8
+      },
+      {
+        "kind": "legend",
+        "ref": "S_PORT1",
+        "value": "OFF",
+        "cap": 1.4
+      },
+      {
+        "kind": "legend",
+        "ref": "S_PORT1",
+        "value": "ON",
+        "cap": 1.4
+      },
+      {
+        "kind": "legend",
+        "ref": "S_PORT1",
+        "value": "AUTO",
+        "cap": 1.4
+      },
+      {
+        "kind": "legend",
+        "ref": "S_POWER1",
+        "value": "ON",
+        "cap": 1.4
+      },
+      {
+        "kind": "legend",
+        "ref": "S_POWER1",
+        "value": "OFF",
+        "cap": 1.4
+      },
+      {
+        "kind": "section",
+        "ref": "POWER",
+        "value": "POWER",
+        "cap": 2.4
+      },
+      {
+        "kind": "frame",
+        "ref": "POWER",
+        "value": "POWER",
+        "cap": 0.0
+      },
+      {
+        "kind": "section",
+        "ref": "OUTPUT",
+        "value": "OUTPUT",
+        "cap": 2.4
+      },
+      {
+        "kind": "frame",
+        "ref": "OUTPUT",
+        "value": "OUTPUT",
+        "cap": 0.0
+      },
+      {
+        "kind": "section",
+        "ref": "PORTAMENTO",
+        "value": "PORTAMENTO",
+        "cap": 2.4
+      },
+      {
+        "kind": "frame",
+        "ref": "PORTAMENTO",
+        "value": "PORTAMENTO",
+        "cap": 0.0
+      },
+      {
+        "kind": "section",
+        "ref": "INPUT",
+        "value": "INPUT",
+        "cap": 2.4
+      },
+      {
+        "kind": "frame",
+        "ref": "INPUT",
+        "value": "INPUT",
+        "cap": 0.0
+      },
+      {
+        "kind": "section",
+        "ref": "CV / GATE OUT",
+        "value": "CV / GATE OUT",
+        "cap": 2.4
+      },
+      {
+        "kind": "frame",
+        "ref": "CV / GATE OUT",
+        "value": "CV / GATE OUT",
+        "cap": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {
+        "board_outline_line_width": 0.05,
+        "silk_line_width": 0.2,
+        "silk_text_size_h": 1.5,
+        "silk_text_size_v": 1.5,
+        "silk_text_thickness": 0.2
+      },
+      "rules": {
+        "min_clearance": 0.127,
+        "min_track_width": 0.127,
+        "min_copper_edge_clearance": 0.4,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.45,
+        "min_through_hole_diameter": 1.0,
+        "min_text_height": 1.0,
+        "min_text_thickness": 0.15,
+        "min_silk_clearance": 0.0
+      },
+      "rule_severities": {
+        "lib_footprint_issues": "ignore",
+        "lib_footprint_mismatch": "ignore",
+        "missing_courtyard": "ignore",
+        "npth_inside_courtyard": "ignore",
+        "footprint_symbol_mismatch": "ignore",
+        "text_height": "error",
+        "text_thickness": "error",
+        "drill_out_of_range": "error",
+        "hole_to_hole": "error",
+        "invalid_outline": "error"
+      }
+    }
+  },
+  "meta": {
+    "filename": "sh101-panel-io.kicad_pro",
+    "version": 3
+  },
+  "text_variables": {}
+}
