@@ -506,6 +506,9 @@ MPN_L_RAW = "RLB0914-101KL"
 # 10 uF ceramic: TDK C3225X7R1H106K250AC, 50 V X7R 1210 (the +24 V rail sets the rating; same part on the other rails).
 FP_C_10U = "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder"
 MPN_C_10U = "C3225X7R1H106K250AC"
+# C_NR1 sits right at the NR pin of the TPS7A3001, so it is SMD: TDK C1608X7R1H103K080AA, 10 nF 50 V X7R 0603.
+FP_C_NR = "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+MPN_C_NR = "C1608X7R1H103K080AA"
 # Würth WR-PHD straight headers on the boards; the cable housings stay in parts.json for the cable BOM.
 HEADER = {n: f"613{n:03d}11121" for n in (2, 3, 4, 5, 8, 10)}
 
@@ -606,7 +609,7 @@ def build_power():
     two(s, L_C, "C_LCM1", C("C_LC_M"), 290, 48, "GND", "LC_M", fp=FP_C_10U, mpn=MPN_C_10U)
     two(s, L_R, "R_TPSTOP1", R("R_TPS_TOP"), 290, 56, "REG_M", "FB_M", fp=FP_R)
     two(s, L_R, "R_TPSBOT1", R("R_TPS_BOT"), 290, 64, "FB_M", "GND", fp=FP_R)
-    two(s, L_C, "C_NR1", C("C_TPS_NR"), 290, 72, "NR_M", "GND", fp=FP_C)
+    two(s, L_C, "C_NR1", C("C_TPS_NR"), 290, 72, "NR_M", "GND", fp=FP_C_NR, mpn=MPN_C_NR)
     two(s, L_C, "C_TPSO1", C("C_TPSO"), 290, 80, "GND", "REG_M", fp=FP_C_10U, mpn=MPN_C_10U)
     two(s, L_PTC, "F_RAWM1", "MF-R005", 290, 88, "REG_M", "RAW-", mpn="MF-R005-2", fp=FP_PTC)
     d = s.place(L_DZ, "D_TVSM1", "SMAJ13A", 290, 96, mpn="SMAJ13A", fp=FP_SMA, style="h2")

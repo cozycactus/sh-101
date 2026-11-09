@@ -837,5 +837,23 @@
   "dc_bias_source": "TDK Product Center 'DC Bias Characteristic' graph of this MPN, read off the screen by eye 2026-11-09 (+-0.3 uF); TDK notes the graph is for reference only and not guaranteed. Typical values, 25 C.",
   "used_for": "C_12S1, C_LCP1, C_LCM1, C_TPSO1, C_9",
   "notes": "Effective capacitance with tolerance and temperature = typical at the rail voltage x 0.90 x 0.85 (values.json C_*_EFF_MIN). TI SBVS125D section 9.1.2.1 needs at least 2.2 uF at IN and OUT, recommends 10 uF. KiCad's land (gap 1.8 mm) is slightly narrower than TDK's recommended 2.0-2.4 mm; hand-soldered."
+ },
+ "C1608X7R1H103K080AA": {
+  "kind": "capacitor",
+  "maker": "TDK",
+  "source": "stock to be read in the BOM task",
+  "datasheet": "TDK Product Center page C1608X7R1H103K080AA read in the browser 2026-11-09: 10 nF +-10 %, 50 VDC, X7R, L 1.60 +-0.10, W 0.80 +-0.10, T 0.80 +-0.10 mm, DF 3 % max, production status Production.",
+  "stock": null,
+  "price": null,
+  "date": "2026-11-09",
+  "c_nf": 10.0,
+  "tolerance_pct": 10,
+  "v_rated": 50,
+  "dielectric": "X7R",
+  "case": "0603 (1608 metric)",
+  "height_mm": 0.9,
+  "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+  "used_for": "C_NR1",
+  "notes": "Noise-reduction capacitor of the TPS7A3001 (C_TPS_NR 10 nF), next to pin NR. About 1.2 V across it, so DC bias does not matter."
  }
 }

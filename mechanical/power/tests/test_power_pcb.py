@@ -40,6 +40,7 @@ HEIGHTS = {
     "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm": 12.5,
     "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm": 9.0,
     "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder": 2.8,
+    "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder": 0.9,
     "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal": 3.0,
     "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal": 3.5,
     "Diode_SMD:D_SMA": 2.7,
@@ -396,6 +397,27 @@ def _point_segment_distance(p, a, b):
     length2 = dx * dx + dy * dy or 1e-12
     t = max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - ay) * dy) / length2))
     return _distance(p, (ax + t * dx, ay + t * dy))
+
+
+def test_nr_node_is_short_on_top_copper_without_vias(board):
+    nr = [s for s in board.segments if str(s["net"]).lstrip("/") == "NR_M"]
+    assert nr, "no NR_M track"
+    assert all(s["layer"] == "F.Cu" for s in nr), [s["layer"] for s in nr]
+    length = sum(_distance(s["a"], s["b"]) for s in nr)
+    assert length <= 3.0, length
+    assert not [v for v in board.vias if str(v["net"]).lstrip("/") == "NR_M"], "via on NR_M"
+    assert board.pad("U_RAWM1", "6")["net"] == "NR_M" and board.pad("C_NR1", "1")["net"] == "NR_M"
+    assert _distance(board.pad("C_NR1", "1")["at"], board.pad("U_RAWM1", "6")["at"]) <= 3.0
+
+
+def test_nr_capacitor_ground_is_local_to_the_regulator_half(board):
+    assert board.pad("C_NR1", "2")["net"] == "GND"
+    x, y = board.rel(board.pad("C_NR1", "2")["at"])
+    assert x > SLOT[1]
+    near = [v for v in board.vias if str(v["net"]) == "GND" and _distance(v["at"], board.pad("C_NR1", "2")["at"]) <= 2.0]
+    assert near, "no ground via next to C_NR1"
+    assert all(board.rel(v["at"])[0] > SLOT[1] for v in near)
+    assert _distance(board.pad("C_NR1", "2")["at"], board.pad("U_RAWM1", "9")["at"]) <= 6.0
 
 
 def test_lc_p_keeps_clear_of_the_nr_node(board):
