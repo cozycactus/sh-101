@@ -965,7 +965,7 @@ def build_io():
     s.part(L_R, "R17", R("R17"), 48, 93, rot=180, fp=FP_R, rt=(44.5, 92), vt=(44.5, 94.2))
     s.wire((48, 96), (48, Y_F))
     # VR2 with its wiper tied to the CV end
-    s.part(L_POT, "RV_PORT1", R("VR2"), 60, Y_F, rot=270, mpn="PTV09A-4030F-A105", fp=FP_POT_GUARD,
+    s.part(L_POT, "RV_PORT1", R("VR2"), 60, Y_F, rot=270, mpn="PTV09A-4025F-A105", fp=FP_POT_GUARD,
            rt=(56, 109), vt=(65, 109))
     s.text(35, 110, "VR2 PORTAMENTO")
     s.wire((60, 103), (60, 105), (52, 105), (52, Y_F))

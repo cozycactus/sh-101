@@ -365,7 +365,21 @@ def write_md(cands, evals, path):
         static = static_path.read_text()
         if static:
             text += "\n" + static
+    preserved = ROOT / "bom_preserved.md"
+    if preserved.exists():
+        # Frozen pre-Task-7 document includes sections no longer produced above.
+        # Keep every original line, including repetitions and handwritten additions.
+        text = preserved.read_text()
+    if (ROOT.parent / "power/cables.json").exists():
+        from power_bom import markdown
+        text += "\n" + markdown(power_rows())
     path.write_text(text)
+
+
+def power_rows():
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from power_bom import rows
+    return rows()
 
 
 def main():
@@ -374,6 +388,9 @@ def main():
     evals = [evaluate(c, curated, tg) for c in cands]
     write_csv(cands, evals, ROOT / "bom.csv")
     write_md(cands, evals, ROOT / "bom.md")
+    if (ROOT.parent / "power/cables.json").exists():
+        from power_bom import write_csv as write_power_csv
+        write_power_csv(power_rows(), ROOT / "power-bom.csv")
     for c, e in zip(cands, evals):
         print(f"{c['group']:10} {c['rank']:4} {c['mpn']:26} dev={fmt_dev(e):>5} rot={fmt_rot(e):7} "
               f"pins={fmt_pins(c, e):10} lugs={fmt_lug(c, e)}")

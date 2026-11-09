@@ -62,12 +62,12 @@ def openings(pcb, parts, panel_map):
             o = pg.Opening(ref, 'circle', x, y, d=8.4, kind='jack',
                            note='M8 x 0.75 thread; ISO 273 close clearance 8.4 mm (not a CLIFF drawing dimension)')
         else:
-            # The 30 mm PTV09A variants share the 3U shaft diameter; shaft length
+            # The 25/30 mm PTV09A variants share the 3U shaft diameter; shaft length
             # affects assembly depth, never the hole diameter. Keep parts.json intact.
             mpn = fp.props['MPN']
             source = dict(parts)
-            if mpn.startswith('PTV09A-4030F-'):
-                source[mpn] = dict(parts['PTV09A-4020F-B104'], shaft_top=30.0)
+            if mpn.startswith(('PTV09A-4030F-', 'PTV09A-4025F-')):
+                source[mpn] = dict(parts['PTV09A-4020F-B104'], shaft_top=25.0 if '-4025F-' in mpn else 30.0)
             c = controls.make_control(fp, source)
             o = replace(pg.opening(c, source), cx=x, cy=y)
         out.append(o)

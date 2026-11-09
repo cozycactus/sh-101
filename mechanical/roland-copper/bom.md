@@ -352,3 +352,169 @@ C60 — 10 нФ с шагом 5 мм, C162 — 10 нФ с шагом 2,5 мм (�
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | main | H1, H2, H3, H4 (лицевая сторона плитки) | M3 × 5 button head hex socket (ISO 7380), чёрная сталь | — | — | любой магазин крепежа | не проверено | исключение из правила, решение пользователя 8 ноября 2026 | — | — | механика, 4 шт., не на плате | — |
 | main | панель 1U, 4 отверстия на шины | M3 × 6 button head hex socket (ISO 7380), чёрная сталь | — | — | любой магазин крепежа | не проверено | исключение из правила, решение пользователя 8 ноября 2026 (рельсовые винты чёрные) | — | — | механика, 4 шт., не на плате | — |
+
+## Питание и плата 1U — дополнение 9 ноября 2026
+
+Сформировано `tools/make_bom.py` по `netlist.components` обеих схем и `mechanical/power/cables.json`. Дополнительная таблица заказа: `power-bom.csv` (количество, MPN, изготовитель, поставщик/PN, склад, цена, ссылка). Старая таблица `bom.csv` относится к прежним разделам. Снимки наличия сохранены из исходных файлов; нового чтения страниц не было. Цены в USD за указанное количество, не сумма строки. «Не проверено» и «не прочитана» означают открытый подбор, а не нулевой остаток.
+
+Гнездо адаптера FC681473 уже учтено в `mechanical/case/bom.md`; здесь повторно не заказывать. LM337 остаётся запасным вариантом и в закупку не входит.
+
+| Узел | Позиции | Номинал / описание | Кол-во | MPN | Производитель | Дистрибьютор | PN дистрибьютора | Склад | Цена USD / кол-во | Источник |
+|---|---|---|---:|---|---|---|---|---|---|---|
+| sh101-power | C_9 | 10u | 1 | [C3225X7R1H106K250AC](https://www.mouser.com/en/ProductDetail/TDK/C3225X7R1H106K250AC?qs=P1JMDcb91o63VE%252BNwtSqAw%3D%3D) | TDK | Mouser | 810-C3225X7R1H106250 | 118325 | 1.02 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | C_12S1 | 10u | 1 | [C3225X7R1H106K250AC](https://www.mouser.com/en/ProductDetail/TDK/C3225X7R1H106K250AC?qs=P1JMDcb91o63VE%252BNwtSqAw%3D%3D) | TDK | Mouser | 810-C3225X7R1H106250 | 118325 | 1.02 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | C_IN1 | 100u | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-power | C_LCM1 | 10u | 1 | [C3225X7R1H106K250AC](https://www.mouser.com/en/ProductDetail/TDK/C3225X7R1H106K250AC?qs=P1JMDcb91o63VE%252BNwtSqAw%3D%3D) | TDK | Mouser | 810-C3225X7R1H106250 | 118325 | 1.02 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | C_LCP1 | 10u | 1 | [C3225X7R1H106K250AC](https://www.mouser.com/en/ProductDetail/TDK/C3225X7R1H106K250AC?qs=P1JMDcb91o63VE%252BNwtSqAw%3D%3D) | TDK | Mouser | 810-C3225X7R1H106250 | 118325 | 1.02 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | C_NR1 | 10n | 1 | [C1608X7R1H103K080AA](https://www.digikey.com/en/products/detail/tdk/C1608X7R1H103K080AA/513809) | TDK | DigiKey | 445-1311-1-ND | 520492 | 0.1 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | C_TPSO1 | 10u | 1 | [C3225X7R1H106K250AC](https://www.mouser.com/en/ProductDetail/TDK/C3225X7R1H106K250AC?qs=P1JMDcb91o63VE%252BNwtSqAw%3D%3D) | TDK | Mouser | 810-C3225X7R1H106250 | 118325 | 1.02 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | D_REV1 | 1N5819 | 1 | [1N5819-TP](https://www.digikey.com/en/products/detail/mcc-micro-commercial-components/1N5819-TP/950396) | MCC | DigiKey | 1N5819-TPCT-ND | 9378 | 0.31 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | D_S9 | 1N5819 | 1 | [1N5819-TP](https://www.digikey.com/en/products/detail/mcc-micro-commercial-components/1N5819-TP/950396) | MCC | DigiKey | 1N5819-TPCT-ND | 9378 | 0.31 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | D_SM1 | 1N5819 | 1 | [1N5819-TP](https://www.digikey.com/en/products/detail/mcc-micro-commercial-components/1N5819-TP/950396) | MCC | DigiKey | 1N5819-TPCT-ND | 9378 | 0.31 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | D_SP1 | 1N5819 | 1 | [1N5819-TP](https://www.digikey.com/en/products/detail/mcc-micro-commercial-components/1N5819-TP/950396) | MCC | DigiKey | 1N5819-TPCT-ND | 9378 | 0.31 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | D_TVS9 | SMAJ11A | 1 | [SMAJ11A](https://www.digikey.com/en/products/detail/littelfuse-inc/SMAJ11A/762268) | Littelfuse | DigiKey | SMAJ11ALFCT-ND | 33228 | 0.48 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | D_TVSM1 | SMAJ13A | 1 | [SMAJ13A](https://www.lcsc.com/search?q=SMAJ13A) | Littelfuse | LCSC | C148214 | 9115 | 0.1352 / 5 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | D_TVSP1 | SMAJ18A | 1 | [SMAJ18A](https://www.lcsc.com/search?q=SMAJ18A) | Littelfuse | LCSC | C148219 | 9385 | 0.1146 / 5 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | F_9 | MF-R005 | 1 | [MF-R005-2](https://www.lcsc.com/search?q=MF-R005) | Bourns | LCSC | C913267 | 51 | 1.0235 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | F_IN1 | MF-R050 | 1 | [MF-R050](https://www.lcsc.com/product-detail/C208476.html) | Bourns | LCSC | C208476 | 4335 | 0.1325 / 5 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | F_RAWM1 | MF-R005 | 1 | [MF-R005-2](https://www.lcsc.com/search?q=MF-R005) | Bourns | LCSC | C913267 | 51 | 1.0235 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | F_RAWP1 | MF-R010 | 1 | [MF-R010](https://www.lcsc.com/product-detail/C89660.html) | Bourns | LCSC | C89660 | 2345 | 0.1317 / 5 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | J_9V1 | Conn_1x2 | 1 | [61300211121](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300211121/4846823) | Würth Elektronik | DigiKey | 732-5315-ND | 393331 | 0.13 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | J_12V1 | Conn_1x2 | 1 | [61300211121](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300211121/4846823) | Würth Elektronik | DigiKey | 732-5315-ND | 393331 | 0.13 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | J_OP1 | Conn_1x2 | 1 | [61300211121](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300211121/4846823) | Würth Elektronik | DigiKey | 732-5315-ND | 393331 | 0.13 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | J_POWER1 | Conn_1x2 | 1 | [61300211121](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300211121/4846823) | Würth Elektronik | DigiKey | 732-5315-ND | 393331 | 0.13 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | J_RAW1 | Conn_1x3 | 1 | [61300311121](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300311121/4846825) | Würth Elektronik | DigiKey | 732-5316-ND | 206361 | 0.13 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | L_M1 | 100u | 1 | [RLB0914-101KL](https://www.digikey.com/en/products/detail/bourns-inc/RLB0914-101KL/2352772) | Bourns | DigiKey | RLB0914-101KL-ND | 6680 | 0.38 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | L_P1 | 100u | 1 | [RLB0914-101KL](https://www.digikey.com/en/products/detail/bourns-inc/RLB0914-101KL/2352772) | Bourns | DigiKey | RLB0914-101KL-ND | 6680 | 0.38 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | M1 | MEE1S1212SC | 1 | [MEE1S1212SC](https://www.digikey.com/en/products/detail/murata-power-solutions-inc/MEE1S1212SC/3511375) | Murata | DigiKey | 811-2761-ND | 568 | 5.63 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | M2 | MEE1S1212SC | 1 | [MEE1S1212SC](https://www.digikey.com/en/products/detail/murata-power-solutions-inc/MEE1S1212SC/3511375) | Murata | DigiKey | 811-2761-ND | 568 | 5.63 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | RV_RAW1 | 200 | 1 | [3362P-1-201LF](https://www.digikey.com/en/products/detail/bourns-inc/3362P-1-201LF/1088415) | Bourns | DigiKey | 3362P-201LF-ND | 1177 | 1.37 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | R_9BOT1 | 1.5k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-power | R_9TOP1 | 240 | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-power | R_PRE1 | 1.4k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-power | R_RAWFIX1 | 3.01k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-power | R_RAWTOP1 | 240 | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-power | R_TPSBOT1 | 10k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-power | R_TPSTOP1 | 75k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-power | U_9 | LM317 | 1 | [LM317T](https://www.digikey.com/en/products/detail/stmicroelectronics/LM317T/591677) | STMicroelectronics | DigiKey | 497-1575-5-ND | 103657 | 1.07 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | U_RAWM1 | TPS7A3001 | 1 | [TPS7A3001DGNR](https://www.lcsc.com/product-detail/C33835.html) | Texas Instruments | LCSC | C33835 | 5691 | 2.0292 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-power | U_RAWP1 | LM317 | 1 | [LM317T](https://www.digikey.com/en/products/detail/stmicroelectronics/LM317T/591677) | STMicroelectronics | DigiKey | 497-1575-5-ND | 103657 | 1.07 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | C10 | 680n | 1 | [MKS2C036801E00JSSD](https://www.mouser.com/en/ProductDetail/WIMA/MKS2C036801E00JSSD?qs=ISKKXg98%252B1ltx3FXNsH09A%3D%3D) | WIMA | Mouser | 505-MKS20.68/63/5 | 15191 | 0.87 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | C11 | 4.7n | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | C12 | 1n | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | C13 | 10u | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | C14 | 47u | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | C_15 | 10u | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | C_15IN1 | 330n | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | C_AUD1 | 2.2u | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | C_U1M1 | 100n | 1 | [C0805C104K5RACTU](https://www.digikey.com/en/products/detail/kemet/C0805C104K5RACTU/411169) | KEMET | DigiKey | 399-C0805C104K5RACTUCT-ND | 7076881 | 0.18 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | C_U1P1 | 100n | 1 | [C0805C104K5RACTU](https://www.digikey.com/en/products/detail/kemet/C0805C104K5RACTU/411169) | KEMET | DigiKey | 399-C0805C104K5RACTUCT-ND | 7076881 | 0.18 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | D1 | 1N4148 | 1 | [1N4148TR](https://www.digikey.com/en/products/detail/onsemi/1N4148TR/458811) | onsemi | DigiKey | не прочитан | 817540 | не прочитана / 1 | mechanical/roland-copper/candidates.json и bom.md; 2026-11-06 |
+| sh101-io-1u | D2 | 1N4148 | 1 | [1N4148TR](https://www.digikey.com/en/products/detail/onsemi/1N4148TR/458811) | onsemi | DigiKey | не прочитан | 817540 | не прочитана / 1 | mechanical/roland-copper/candidates.json и bom.md; 2026-11-06 |
+| sh101-io-1u | D3 | 1N4148 | 1 | [1N4148TR](https://www.digikey.com/en/products/detail/onsemi/1N4148TR/458811) | onsemi | DigiKey | не прочитан | 817540 | не прочитана / 1 | mechanical/roland-copper/candidates.json и bom.md; 2026-11-06 |
+| sh101-io-1u | D4 | 1N4148 | 1 | [1N4148TR](https://www.digikey.com/en/products/detail/onsemi/1N4148TR/458811) | onsemi | DigiKey | не прочитан | 817540 | не прочитана / 1 | mechanical/roland-copper/candidates.json и bom.md; 2026-11-06 |
+| sh101-io-1u | D5 | 1N4148 | 1 | [1N4148TR](https://www.digikey.com/en/products/detail/onsemi/1N4148TR/458811) | onsemi | DigiKey | не прочитан | 817540 | не прочитана / 1 | mechanical/roland-copper/candidates.json и bom.md; 2026-11-06 |
+| sh101-io-1u | J_CLKIN1 | FC681375V | 1 | [FC681375V](https://www.digikey.com/en/products/detail/cliff-electronic-components-ltd/FC681375V/21264760) | CLIFF | DigiKey | 4654-FC681375V-ND | 122 | 2.21 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | J_CVIN1 | FC681375V | 1 | [FC681375V](https://www.digikey.com/en/products/detail/cliff-electronic-components-ltd/FC681375V/21264760) | CLIFF | DigiKey | 4654-FC681375V-ND | 122 | 2.21 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | J_CVOUT1 | FC681375V | 1 | [FC681375V](https://www.digikey.com/en/products/detail/cliff-electronic-components-ltd/FC681375V/21264760) | CLIFF | DigiKey | 4654-FC681375V-ND | 122 | 2.21 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | J_GATEIN1 | FC681375V | 1 | [FC681375V](https://www.digikey.com/en/products/detail/cliff-electronic-components-ltd/FC681375V/21264760) | CLIFF | DigiKey | 4654-FC681375V-ND | 122 | 2.21 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | J_GATEOUT1 | FC681375V | 1 | [FC681375V](https://www.digikey.com/en/products/detail/cliff-electronic-components-ltd/FC681375V/21264760) | CLIFF | DigiKey | 4654-FC681375V-ND | 122 | 2.21 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | J_HOLD1 | FC681375V | 1 | [FC681375V](https://www.digikey.com/en/products/detail/cliff-electronic-components-ltd/FC681375V/21264760) | CLIFF | DigiKey | 4654-FC681375V-ND | 122 | 2.21 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | J_J4 | Conn_1x4 | 1 | [61300411121](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300411121/4846827) | Würth Elektronik | DigiKey | 732-5317-ND | 121776 | 0.18 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | J_J6 | Conn_1x2 | 1 | [61300211121](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300211121/4846823) | Würth Elektronik | DigiKey | 732-5315-ND | 393331 | 0.13 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | J_J10 | Conn_1x5 | 1 | [61300511121](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300511121/4846831) | Würth Elektronik | DigiKey | 732-5318-ND | 43741 | 0.25 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | J_J13 | Conn_1x10 | 1 | [61301011121](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61301011121/2508439) | Würth Elektronik | DigiKey | 732-2670-ND | 4940 | 0.9 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | J_J14 | Conn_1x8 | 1 | [61300811121](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300811121/4846839) | Würth Elektronik | DigiKey | 732-5321-ND | 37141 | 0.38 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | J_OP1 | Conn_1x2 | 1 | [61300211121](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300211121/4846823) | Würth Elektronik | DigiKey | 732-5315-ND | 393331 | 0.13 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | J_OUT1 | FC681375V | 1 | [FC681375V](https://www.digikey.com/en/products/detail/cliff-electronic-components-ltd/FC681375V/21264760) | CLIFF | DigiKey | 4654-FC681375V-ND | 122 | 2.21 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | J_POWER1 | Conn_1x2 | 1 | [61300211121](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/61300211121/4846823) | Würth Elektronik | DigiKey | 732-5315-ND | 393331 | 0.13 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | Q_TR1 | 2SK208-GR | 1 | [2SK208-GR](https://www.mouser.com/ProductDetail/Toshiba/2SK208-GRTE85LF) | Toshiba | Mouser | 2SK208-GR(TE85L,F) | 11340 | 0.66 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | Q_TR4 | 2SA1015 | 1 | [2SA1015(RANGE:200-400)](https://www.lcsc.com/product-detail/C168617.html) | JSCJ | LCSC | не прочитан | 7960 | не прочитана / 1 | mechanical/roland-copper/candidates.json и bom.md; 2026-11-06 |
+| sh101-io-1u | Q_TR5 | 2SC1815 | 1 | [2SC1815(RANGE:200-400)](https://www.lcsc.com/product-detail/C23895.html) | JSCJ | LCSC | не прочитан | 4860 | не прочитана / 1 | mechanical/roland-copper/candidates.json и bom.md; 2026-11-06 |
+| sh101-io-1u | Q_TR7 | 2SC1815 | 1 | [2SC1815(RANGE:200-400)](https://www.lcsc.com/product-detail/C23895.html) | JSCJ | LCSC | не прочитан | 4860 | не прочитана / 1 | mechanical/roland-copper/candidates.json и bom.md; 2026-11-06 |
+| sh101-io-1u | Q_TR8 | 2SA1015 | 1 | [2SA1015(RANGE:200-400)](https://www.lcsc.com/product-detail/C168617.html) | JSCJ | LCSC | не прочитан | 7960 | не прочитана / 1 | mechanical/roland-copper/candidates.json и bom.md; 2026-11-06 |
+| sh101-io-1u | R14 | 100k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R15 | 47k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R16 | 220k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R17 | 1M | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R18 | 22k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R19 | 100k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R23 | 100k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R24 | 220k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R28 | 1k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R29 | 2.2k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R30 | 100k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R35 | 47k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R36 | 220k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R37 | 10k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | RV_PORT1 | 1M | 1 | [PTV09A-4025F-A105](https://www.digikey.com/en/products/detail/bourns-inc/PTV09A-4025F-A105/3820576) | Bourns | DigiKey | 118-PTV09A-4025F-A105-ND | 1091 | 1.2 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | RV_VOL1 | 100k | 1 | [PTV09A-4030F-A104](https://www.digikey.com/en/products/result?keywords=PTV09A-4030F-A104) | Bourns | DigiKey | не прочитан | 176 | 1.17 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | R_MODFB1 | 100k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R_MODIN1 | 150k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | R_MODP1 | 100k | 1 | не выбран | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Схема: MPN отсутствует; подбор и наличие не проверены |
+| sh101-io-1u | S_PORT1 | L203031MS02Q | 1 | [L203031MS02Q](https://www.mouser.com/en/ProductDetail/611-L203031MS02Q) | C&K | Mouser | 611-L203031MS02Q | 699 | 5.6 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | S_POWER1 | L102021MS02Q | 1 | [L102021MS02Q](https://www.digikey.com/en/products/detail/c-k/L102021MS02Q/3753567) | C&K | DigiKey | CKN11171-ND | 1157 | 4.16 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | U1 | TL074CN | 1 | [TL074CN](https://www.lcsc.com/product-detail/C133542.html) | Texas Instruments | LCSC | C133542 | 1855 | 0.6475 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| sh101-io-1u | U_P15 | 78L15 | 1 | [UA78L15ACLP](https://www.digikey.com/en/products/detail/texas-instruments/UA78L15ACLP/382185) | Texas Instruments | DigiKey | 296-11133-ND | 1731 | 1.92 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 1 / from | Корпус Mini-PV | 1 | [65039-029LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-029LF/1002650) | Amphenol FCI | DigiKey | not read | 13505 | 0.5 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 1 / to | Корпус Mini-PV | 1 | [65039-029LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-029LF/1002650) | Amphenol FCI | DigiKey | not read | 13505 | 0.5 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 1 | Обжимной контакт Mini-PV | 8 | 47457-000LF | Amphenol FCI | DigiKey | не прочитан | 16073 | 0.74 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 1 | Провод 26 AWG: 4 × 375 мм | 1.5 | 26 AWG | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | cables.json; количество в метрах жилы, без закупочного запаса; наличие не проверено |
+| Кабели | Сигнал 2 / from | Корпус Mini-PV | 1 | [65039-032LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-032LF/1002653) | Amphenol FCI | DigiKey | 609-2338-ND | 11442 | 1.11 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 2 / to | Корпус Mini-PV | 1 | [65039-032LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-032LF/1002653) | Amphenol FCI | DigiKey | 609-2338-ND | 11442 | 1.11 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 2 | Обжимной контакт Mini-PV | 10 | 47457-000LF | Amphenol FCI | DigiKey | не прочитан | 16073 | 0.74 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 2 | Провод 26 AWG: 5 × 325 мм | 1.625 | 26 AWG | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | cables.json; количество в метрах жилы, без закупочного запаса; наличие не проверено |
+| Кабели | Сигнал 3 / from | Корпус Mini-PV | 1 | [65039-033LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-033LF/1002654) | Amphenol FCI | DigiKey | 609-2339-ND | 14172 | 0.89 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 3 / to | Корпус Mini-PV | 1 | [65039-033LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-033LF/1002654) | Amphenol FCI | DigiKey | 609-2339-ND | 14172 | 0.89 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 3 | Обжимной контакт Mini-PV | 8 | 47457-000LF | Amphenol FCI | DigiKey | не прочитан | 16073 | 0.74 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 3 | Провод 26 AWG: 4 × 175 мм | 0.7 | 26 AWG | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | cables.json; количество в метрах жилы, без закупочного запаса; наличие не проверено |
+| Кабели | Сигнал 4 / from | Корпус Mini-PV | 1 | [65039-035LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-035LF/1002656) | Amphenol FCI | DigiKey | 609-2341-ND | 13398 | 0.8 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 4 / to | Корпус Mini-PV | 1 | [65039-035LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-035LF/1002656) | Amphenol FCI | DigiKey | 609-2341-ND | 13398 | 0.8 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 4 | Обжимной контакт Mini-PV | 2 | 47457-000LF | Amphenol FCI | DigiKey | не прочитан | 16073 | 0.74 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 4 | Провод 26 AWG: 1 × 175 мм | 0.175 | 26 AWG | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | cables.json; количество в метрах жилы, без закупочного запаса; наличие не проверено |
+| Кабели | Сигнал 5 / from | Корпус Mini-PV | 1 | [65039-027LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-027LF/1002648) | Amphenol FCI | DigiKey | not read | 1228 | 1.5 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 5 / to | Корпус Mini-PV | 1 | [65039-027LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-027LF/1002648) | Amphenol FCI | DigiKey | not read | 1228 | 1.5 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 5 | Обжимной контакт Mini-PV | 20 | 47457-000LF | Amphenol FCI | DigiKey | не прочитан | 16073 | 0.74 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сигнал 5 | Провод 26 AWG: 10 × 400 мм | 4.0 | 26 AWG | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | cables.json; количество в метрах жилы, без закупочного запаса; наличие не проверено |
+| Кабели | +9 В / from | Корпус Mini-PV | 1 | [65039-035LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-035LF/1002656) | Amphenol FCI | DigiKey | 609-2341-ND | 13398 | 0.8 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | +9 В / to | Корпус Mini-PV | 1 | [65039-035LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-035LF/1002656) | Amphenol FCI | DigiKey | 609-2341-ND | 13398 | 0.8 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | +9 В | Обжимной контакт Mini-PV | 2 | 47457-000LF | Amphenol FCI | DigiKey | не прочитан | 16073 | 0.74 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | +9 В | Провод 26 AWG: 1 × 250 мм | 0.25 | 26 AWG | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | cables.json; количество в метрах жилы, без закупочного запаса; наличие не проверено |
+| Кабели | Сырые шины / from | Корпус Mini-PV | 1 | [65039-034LF](https://www.lcsc.com/product-detail/C168664.html) | Amphenol FCI | LCSC | C168664 | 129 | 1.1381 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сырые шины | Обжимной контакт Mini-PV | 3 | 47457-000LF | Amphenol FCI | DigiKey | не прочитан | 16073 | 0.74 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Сырые шины | Провод 26 AWG: 3 × 325 мм | 0.975 | 26 AWG | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | cables.json; количество в метрах жилы, без закупочного запаса; наличие не проверено |
+| Кабели | Питание ОУ / from | Корпус Mini-PV | 1 | [65039-035LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-035LF/1002656) | Amphenol FCI | DigiKey | 609-2341-ND | 13398 | 0.8 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Питание ОУ / to | Корпус Mini-PV | 1 | [65039-035LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-035LF/1002656) | Amphenol FCI | DigiKey | 609-2341-ND | 13398 | 0.8 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Питание ОУ | Обжимной контакт Mini-PV | 4 | 47457-000LF | Amphenol FCI | DigiKey | не прочитан | 16073 | 0.74 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Питание ОУ | Провод 26 AWG: 2 × 200 мм | 0.4 | 26 AWG | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | cables.json; количество в метрах жилы, без закупочного запаса; наличие не проверено |
+| Кабели | POWER / from | Корпус Mini-PV | 1 | [65039-035LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-035LF/1002656) | Amphenol FCI | DigiKey | 609-2341-ND | 13398 | 0.8 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | POWER / to | Корпус Mini-PV | 1 | [65039-035LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-035LF/1002656) | Amphenol FCI | DigiKey | 609-2341-ND | 13398 | 0.8 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | POWER | Обжимной контакт Mini-PV | 4 | 47457-000LF | Amphenol FCI | DigiKey | не прочитан | 16073 | 0.74 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | POWER | Провод 26 AWG: 2 × 200 мм | 0.4 | 26 AWG | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | cables.json; количество в метрах жилы, без закупочного запаса; наличие не проверено |
+| Кабели | Адаптер / to | Корпус Mini-PV | 1 | [65039-035LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-035LF/1002656) | Amphenol FCI | DigiKey | 609-2341-ND | 13398 | 0.8 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Адаптер | Обжимной контакт Mini-PV | 2 | 47457-000LF | Amphenol FCI | DigiKey | не прочитан | 16073 | 0.74 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Кабели | Адаптер | Провод 26 AWG: 2 × 175 мм | 0.35 | 26 AWG | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | cables.json; количество в метрах жилы, без закупочного запаса; наличие не проверено |
+| Внешнее питание | Адаптер | 12 В, 1,5 А, плюс в центре | 1 | [GST18A12-P1J](https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST18A12-P1J/7703607) | Mean Well | DigiKey | 1866-2052-ND | 3857 | 14.1 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Внешнее питание | Сетевой шнур | SI-32 → C13 | 1 | 398001-01 | Qualtek | DigiKey | Q421-ND | 596 | 11.77 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Механика 1U | RV_VOL1, RV_PORT1 | Ручки; зазор 0,7 мм | 2 | [OEJL-50-4-7](https://www.digikey.com/en/products/detail/kilo-international/OEJL-50-4-7/710650) | Kilo International | DigiKey | 226-4092-ND | 1266 | не прочитана / 1 | panels/knobs.md; страница товара прочитана 7 ноября 2026 |
+| Механика 1U | H1 | Стойка M3, 13,0 мм | 1 | [970130321](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970130321/6174779) | Wurth | DigiKey | 732-10559-ND | 9621 | 0.45 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Механика 1U | H1, сторона платы | Нейлоновая шайба M3, 0,51 мм | 1 | [MFW030A](https://www.digikey.com/en/products/detail/essentra-components/MFW030A/4105389) | Essentra | DigiKey | MFW030A | 133507 | 0.1 / 1 | mechanical/power/parts.json; снимок 8–9 ноября 2026 |
+| Механика 1U | H1, лицевая сторона и 6 отверстий к шинам | Чёрный винт ISO 7380 M3×6 | 7 | ISO 7380 M3×6 | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Решение пользователя: любой магазин крепежа; MPN и наличие не проверены |
+| Механика 1U | H1, сторона платы | Винт M3×6 | 1 | M3×6 | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Отдельный винт с обратной стороны стойки; наличие не проверено |
+| Монтаж | C1/C8 | Стяжка разгрузки проводов | 1 | стяжка | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Спецификация, ручной монтаж; размер по месту; наличие не проверено |
+| Монтаж | J15.1–2, J15.5–6 | Две паяные перемычки | 2 | перемычка | не выбран | не выбран | не прочитан | не проверено | не прочитана / 1 | Спецификация; отрезки монтажного провода по месту, наличие не проверено |
+
+### Сводка кабельных материалов
+
+| Материал | Всего без запаса |
+|---|---:|
+| 26 AWG | 10.375 м жилы |
+| 47457-000LF | 63 шт. |
+| 65039-027LF | 2 шт. |
+| 65039-029LF | 2 шт. |
+| 65039-032LF | 2 шт. |
+| 65039-033LF | 2 шт. |
+| 65039-034LF | 1 шт. |
+| 65039-035LF | 9 шт. |
+
+Провод 26 AWG — отдельные жилы; сырые шины свить тройкой, питание ОУ парой. Для J15 нужны ещё два коротких отрезка по месту. Сумма длин — минимальная заготовка; запас на пробные обжимы и ошибки закупается отдельно.

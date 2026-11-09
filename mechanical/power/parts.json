@@ -1051,10 +1051,10 @@
   "price": 0.1,
   "price_qty": 1,
   "date": "2026-11-09",
-  "url": "https://www.digikey.com/en/products/detail/bfirst-industrial/MFWZ-003/274978",
-  "thickness_mm": 0.53,
+  "url": "https://www.digikey.com/en/products/detail/essentra-components/MFW030A/4105389",
+  "thickness_mm": 0.51,
   "id_mm": 3.2,
   "od_mm": 7.01,
-  "notes": "Washer on the board side of the left-end standoff of the 1U board (970130321 entry)."
+  "notes": "Washer on the board side of the left-end standoff of the 1U board (970130321 entry). Task 7: thickness and URL reconciled with the recorded Essentra MFW030A source and existing bom.md; rejected BFirst dimensions are not used."
  }
 }

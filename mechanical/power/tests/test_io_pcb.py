@@ -779,13 +779,26 @@ def test_jack_seat_and_panel_stack(panel_map):
     assert panel_map["panel_face_from_board_f"] == approx(15.1)
 
 
-@pytest.mark.parametrize("ref", ["RV_VOL1", "RV_PORT1"])
-def test_pot_shafts_are_30mm_flat(ref):
-    mpn = netlist.components(SCH)[ref]["MPN"]
-    assert "-4030F-" in mpn, mpn
-    assert mpn in PARTS, mpn
-    assert PARTS[mpn]["shaft_top"] == approx(30.0)
-    assert PARTS[mpn]["shaft_top"] - 15.1 > 10.0
+@pytest.mark.parametrize("ref,mpn,height", [
+    ("RV_VOL1", "PTV09A-4030F-A104", 30.0),
+    ("RV_PORT1", "PTV09A-4025F-A105", 25.0),
+])
+def test_pot_shaft_heights(ref, mpn, height):
+    assert netlist.components(SCH)[ref]["MPN"] == mpn
+    assert PARTS[mpn]["shaft_top"] == approx(height)
+    if ref == "RV_PORT1":
+        assert height - 15.1 == approx(9.9)
+
+
+def test_knob_height_window():
+    # panels/knobs.md: +13.4 shaft -> allowed 0.5..4.4; upper = shaft - 9.0.
+    comps = netlist.components(SCH)
+    for ref in ("RV_VOL1", "RV_PORT1"):
+        upper = PARTS[comps[ref]["MPN"]]["shaft_top"] - 15.1 - 9.0
+        assert 0.5 <= 0.7 <= upper
+        if ref == "RV_PORT1":
+            assert upper == approx(0.9)
+    assert "0,7 мм" in (ROOT / "mechanical/power/README.md").read_text()
 
 
 # ---- ground

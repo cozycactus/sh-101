@@ -40,3 +40,6 @@ mechanical/roland-copper/before/
 mechanical/service-manual-check/before/
 __pycache__/
 .pytest_cache/
+
+# Purchase table for power and I/O boards (Task 7)
+!mechanical/roland-copper/power-bom.csv
