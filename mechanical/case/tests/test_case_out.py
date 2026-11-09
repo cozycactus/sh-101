@@ -213,11 +213,11 @@ def test_bars_drawing(mode, tmp_path):
     texts = [e["text"] for e in ents if e["type"] == "TEXT"]
     # NOT MACHINED labelled construction lines for the two 1U axes, with the planned home columns
     assert sum(t.startswith("NOT MACHINED: tap at home after the 1U panel spec") for t in texts) == 2
-    assert sum("planned x = 114.30, 241.30" in t for t in texts) == 2
+    assert sum("planned x = 114.30, 241.30, 259.10, 388.57, 518.04" in t for t in texts) == 2
     # the planned home-tapped holes are crosses on a _HOME layer (no circles: nothing to drill)
     for name in ("BAR_1U_BOTTOM", "BAR_MID"):
         home = [e for e in ents if e["type"] == "LINE" and e["layer"] == name + "_HOME"]
-        assert len(home) == 4                         # 2 crosses x 2 lines
+        assert len(home) == 10                        # 5 crosses x 2 lines
         assert not [e for e in circles if e["layer"] == name + "_HOME"]
     assert not [e for e in ents if e["layer"] == "BAR_3U_TOP_HOME"]
     assert any("thread >= 5 mm full from the TOP face, drill 8 mm deep" in t for t in texts)
@@ -292,8 +292,8 @@ def test_geometry_json_is_current():
     doc = json.loads((HERE.parent / "out" / "geometry.json").read_text())
     prm = dict(doc["params"])
     prm.pop("jack")
-    for k in ("power_zone", "m3_axes", "m3_tap", "panel_1u", "panel_3u"):
-        prm[k] = tuple(tuple(v) if isinstance(v, list) else v for v in prm[k]) if k in ("m3_axes", "m3_tap") else tuple(prm[k])
+    for k in ("power_zone", "m3_axes", "m3_tap", "panels_1u", "panel_1u", "panel_3u"):
+        prm[k] = tuple(tuple(v) if isinstance(v, list) else v for v in prm[k]) if k in ("m3_axes", "m3_tap", "panels_1u") else tuple(prm[k])
     c = cg.build(cg.Params(**prm))
     for a, b in zip(doc["cheek"], c.cheek):
         assert a == pytest.approx(list(b), abs=1e-6)

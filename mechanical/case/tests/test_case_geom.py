@@ -332,9 +332,16 @@ def test_m3_m4_wall_errors():
     # a long M4 drill (12) reaching the first column also fails with the end columns tapped
     with pytest.raises(cg.CaseError, match="M4 bore"):
         cg.build(P(m4_drill_len=12.0, m3_end_untapped=0))
-    # mid bar (20x8): 5.4 mm between axes, passes even with a 12 mm drill
-    c = cg.build(P(m4_drill_len=12.0))
+    # mid bar (20x8): 5.4 mm between axes, passes even with a 12 mm drill (tile panel only: its columns
+    # are far from the ends)
+    c = cg.build(P(m4_drill_len=12.0, panels_1u=((106.68, 7.5, 134.5),)))
     assert cg.check(c) == []
+    # with the I/O panel the home-tapped column 518.04 on the 1U-bottom bar (10.26 mm from the end, 0.6 mm
+    # off the M4 axis) is the only casualty of a 12 mm drill; the mid bar is still fine
+    with pytest.raises(cg.CaseError) as e:
+        cg.build(P(m4_drill_len=12.0))
+    assert "bar 1U-bottom" in str(e.value) and "x=518.04" in str(e.value)
+    assert "bar mid" not in str(e.value) and "bar 3U-top" not in str(e.value)
     # the check() path sees it too
     c = cg.build(P())
     c.bars[2]["m3_tap_cols_x"] = c.bars[2]["m3_cols_x"]
@@ -342,14 +349,22 @@ def test_m3_m4_wall_errors():
 
 
 def test_1u_columns():
-    """1U tile panel holes (spec 2026-11-08): 114.30 and 241.30 from the bar's left end, derived
-    independently from panel.json (outline left edge, first rail hole) and the 21HP offset."""
-    d = json.loads((HERE.parents[2] / "panels/sh101-panel-3u/panel.json").read_text())
+    """1U-row panel holes, derived independently: the SW tile (spec 2026-11-08-panel-1u-and-tile) at 21HP
+    with holes 7.5 / 134.5 -> 114.30, 241.30; the I/O 55HP panel (panels/sh101-panel-io/panel.json
+    RAIL holes) after the 28HP tile slot -> 259.10, 388.57, 518.04. Bar x = hole position relative to the
+    bar's left end (3U first hole - 7.62)."""
+    root = HERE.parents[2]
+    d = json.loads((root / "panels/sh101-panel-3u/panel.json").read_text())
     first = min(h["x"] for h in d["rail_holes"])
     edge = d["outline"][0]
     bar_left = first - 7.62                               # bar's left end in KiCad x
-    want = [edge + 106.68 + 7.5 - bar_left, edge + 106.68 + 134.5 - bar_left]
-    assert want == pytest.approx([114.30, 241.30], abs=0.005)
+    io = json.loads((root / "panels/sh101-panel-io/panel.json").read_text())
+    io_x = sorted({h[0] for h in io["holes"] if h[3].startswith("RAIL")})
+    io_edge = 21 * 5.08 + 28 * 5.08                       # tile at 21HP, then its 28HP slot
+    want = sorted([edge + 106.68 + h - bar_left for h in (7.5, 134.5)] +
+                  [edge + io_edge + h - bar_left for h in io_x])
+    assert want == pytest.approx([114.30, 241.30, 259.10, 388.57, 518.04], abs=0.005)
+    assert io["outline"][2] == pytest.approx(279.06)      # the I/O panel's own width
     c = cg.build(P())
     grid = bar(c, "mid")["m3_cols_x"]
     for b in c.bars:
@@ -363,12 +378,17 @@ def test_1u_columns():
     assert all(b["m3_cols_x"] == grid for b in c.bars)
     # the 1U holes stay home-tapped (M17): not in the tapped columns, axes not tapped
     assert bar(c, "1U-bottom")["m3_tap_axes"] == [] and bar(c, "mid")["m3_untapped_axes"] == [39.05]
+    # worst wall to the M4 end bore of the new right column (518.04, 10.26 mm from the end) is 1.40 mm
+    import math
+    b1 = bar(c, "1U-bottom")
+    wall = math.hypot(b1["len"] - 518.04 - 6.0, 5.4 - b1["m4_s"]) - 1.25 - 1.65
+    assert wall == pytest.approx(1.40, abs=0.01) and wall >= 1.0
 
 
 def test_1u_columns_checked():
     # a 1U hole 4 mm from the bar end is inside the M4 bore of the 1U-bottom bar even though it is home-tapped
     with pytest.raises(cg.CaseError, match="M4 bore"):
-        cg.build(P(tile_1u_x=-3.62))
+        cg.build(P(panels_1u=((-3.62, 7.5, 134.5),)))
     # a 1U axis too close to the bar edge: s=3.0 on the 12 mm bar leaves 3.0 - 1.25 = 1.75 mm
     with pytest.raises(cg.CaseError, match="bar edge"):
         cg.build(P(m3_axes=((3.0,), (39.05, 49.875), (172.375,))))

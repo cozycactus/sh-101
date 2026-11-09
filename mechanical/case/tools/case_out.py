@@ -787,12 +787,13 @@ def _bars_drawing(c, pdf: bool):
         cols = b["m3_axis_cols_x"][ax_i]
         home = b["m3_axes"][ax_i] not in b["m3_tap_axes"]
         d.dim_h(ox, ox + cols[0], yb + w + 4, "%.2f" % cols[0], lay, 6)
-        pitch = cols[1] - cols[0]
-        d.dim_h(ox + cols[0], ox + cols[1], yb + w + 4, "%.2f" % pitch, lay, 6)
+        # the 3U grid has one pitch; the home-tapped 1U columns (two panels) get every gap dimensioned
+        for i in (range(len(cols) - 1) if home else range(1)):
+            d.dim_h(ox + cols[i], ox + cols[i + 1], yb + w + 4, "%.2f" % (cols[i + 1] - cols[i]), lay, 6)
         d.dim_h(ox + cols[-1], ox + L, yb + w + 4, "%.2f" % (L - cols[-1]), lay, 6)
         d.dim_h(ox, ox + L, yb + w + 11, "%.1f" % L, lay, 7)
-        xm = cols[1] + (cols[2] - cols[1]) / 2 if len(cols) > 2 else cols_mid(b, cols)
-        d.text(ox + xm, yb + w + (4.2 if len(cols) > 2 else 8.3), ("HOME-TAPPED columns (not machined) at x = " if home
+        xm = cols_mid(b, cols) if home else cols[1] + (cols[2] - cols[1]) / 2
+        d.text(ox + xm, yb + w + (8.3 if home else 4.2), ("HOME-TAPPED columns (not machined) at x = " if home
                                        else "columns at x = ") + ", ".join("%.2f" % v for v in cols),
                6, "c", lay)
         # hidden M4 holes in the top view (from both ends)

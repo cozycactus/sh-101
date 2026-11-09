@@ -81,7 +81,7 @@ Lowest assembly point y_c = 52.45 mm above the underside of the floor (floor top
 | front plank | 1U envelope | Case / 1U envelope 35 mm (illustrative) | 7.32 | 5 | OK |  |
 | power zone | control board | - | > 30 | 4.9 | OK |  |
 | power zone | synth board | C_Radial_D10.0mm_H16.0mm_P5.00mm001 | 11.29 | 4.9 | OK |  |
-| power zone | spacers | H3 - M3 spacer (illustrative) | 25.96 | 4.9 | OK |  |
+| power zone | spacers | H3 - M3 spacer (illustrative) | 26.02 | 4.9 | OK |  |
 | power zone | standoffs | - | > 30 | 4.9 | OK |  |
 | power zone | bars | - | > 30 | 4.9 | OK |  |
 | power zone | panel | - | > 30 | 0 | OK | not intersecting (> 0) |

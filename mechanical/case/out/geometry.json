@@ -86,9 +86,19 @@
     "m4_edge_min": 5.0,
     "m3_first_hole": 7.62,
     "m3_end_min": 2.5,
-    "tile_1u_x": 106.68,
-    "tile_1u_hole_a": 7.5,
-    "tile_1u_hole_b": 134.5,
+    "panels_1u": [
+      [
+        106.68,
+        7.5,
+        134.5
+      ],
+      [
+        248.92,
+        10.06,
+        139.53,
+        269.0
+      ]
+    ],
     "m3_hole_wall_min": 2.0,
     "m3_axes": [
       [
@@ -151,7 +161,10 @@
       "m3_axis_cols_x": [
         [
           114.3,
-          241.3
+          241.3,
+          259.1,
+          388.57,
+          518.04
         ]
       ],
       "m3_tap_axes": [],
@@ -209,7 +222,10 @@
       "m3_axis_cols_x": [
         [
           114.3,
-          241.3
+          241.3,
+          259.1,
+          388.57,
+          518.04
         ],
         [
           7.62,
@@ -561,7 +577,7 @@
     "max_y0_extra": "40 mm: ASSUMPTION, cap on extra height the zone may cost",
     "standoff_d": "2.5 mm M3 pilot in wood: assumption",
     "m3_cols_x": "the 3U panel columns, from panels/sh101-panel-3u/panel.json rail_holes (unique x, sorted); bar left end = first_hole_x - 7.62. Kept on every bar as the 3U grid (Blender tap_lookup indexes the panel columns by it); it is NOT the column list of the 1U axes, use m3_axis_cols_x for that",
-    "m3_axis_cols_x": "per bar, parallel to m3_axes: the M3 columns (x from the bar's left end) of each axis. 3U axes = the 3U grid; 1U axes (s < row_1u) = the two holes of the 1U tile panel (spec 2026-11-08-panel-1u-and-tile-design.md): tile panel left edge tile_1u_x=106.68 from the 3U panel edge, holes at 7.5 and 134.5 from its edge -> 114.30 and 241.30; tapped at home",
+    "m3_axis_cols_x": "per bar, parallel to m3_axes: the M3 columns (x from the bar's left end) of each axis. 3U axes = the 3U grid; 1U axes (s < row_1u) = the M3 holes of the 1U-row panels (params panels_1u: left edge from the 3U panel edge + hole offsets; bar x = 0.12 + edge + offset). SW tile 28HP (spec 2026-11-08-panel-1u-and-tile-design.md): edge 106.68, holes 7.5, 134.5 -> 114.30, 241.30. I/O 55HP (spec 2026-11-08-power-and-bender-1u-design.md, panels/sh101-panel-io/panel.json): edge 248.92, holes 10.06, 139.53, 269.00 -> 259.10, 388.57, 518.04. All tapped at home",
     "rail_axis_offset": "not used: Amendment 2, all rails are aluminium bars",
     "bars": "plan Global Constraints table; M4 on the bar section centre line",
     "m4_end_thread": "ruling M16: M4 tapped 4 mm full (m4_thread_len), tap drill 5 mm deep (m4_drill_len) + 1 mm cone, axis 4 mm below the top face; screws M4 x 16 (12 mm ply + 4 mm thread) for ALL bars",
