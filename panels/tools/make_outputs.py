@@ -97,13 +97,17 @@ def _panel_facts(P=Paths(PROJECT, STEM)):
     pj = json.loads((P.dir / "panel.json").read_text())
     x0, y0, x1, y1 = pj["outline"]
     ops = pj["openings"]
+    if P.stem == "sh101-panel-io":
+        # This panel records NPTH mounting holes in one tagged table.
+        pj["rail_holes"] = [dict(cx=x, cy=y, d=d) for x, y, d, ref in pj["holes"] if ref.startswith("RAIL")]
+        pj["standoff_holes"] = [dict(cx=x, cy=y, d=d) for x, y, d, ref in pj["holes"] if not ref.startswith("RAIL")]
     milled = [o for o in ops if o["cut"] == "edge"]
     drilled = [h for h in pj["rail_holes"] + pj["standoff_holes"]] + [o for o in ops if o["cut"] == "npth"]
     return {"w": round(x1 - x0, 3), "h": round(y1 - y0, 3), "slots": [o for o in milled if o["shape"] == "slot"],
             "milled_round": [o for o in milled if o["shape"] == "circle"], "drilled": drilled,
             "rail": len(pj["rail_holes"]), "standoff": len(pj["standoff_holes"]),
             "pipe": [o for o in ops if o["kind"] == "led" and o["cut"] == "npth"],
-            "label": "1U 28HP" if P.stem.endswith("-1u") else "3U 104HP"}
+            "label": "1U 55HP" if P.stem == "sh101-panel-io" else ("1U 28HP" if P.stem.endswith("-1u") else "3U 104HP")}
 
 
 def _readme(files, facts, P=Paths(PROJECT, STEM)):
@@ -130,7 +134,8 @@ def _readme(files, facts, P=Paths(PROJECT, STEM)):
     final_check = (f"the outline is {facts['w']:g} × {facts['h']:g}, all {len(slots)} slots and "
                    f"{len(facts['milled_round'])} large\nround holes are cut" if facts["milled_round"] else
                    f"the outline is {facts['w']:g} × {facts['h']:g}, all {len(slots)} slots are cut")
-    maker = ("make_panel.py" if P.stem.endswith("-3u") else "make_panel_1u.py")
+    maker = ("make_panel_io.py" if P.stem == "sh101-panel-io" else
+             ("make_panel.py" if P.stem.endswith("-3u") else "make_panel_1u.py"))
     flist = "\n".join(f"| `{f.name}` | {_what(f.name)} |" for f in files)
     return f"""# SH-101 front panel {facts['label']} — files for JLCPCB
 
@@ -289,6 +294,9 @@ def _panel_frame(P):
 # approved renders; the 1U zoom is measured on its 6000 x 3200 tilted view (0.0068 panel px per mm per zoom x height,
 # the section ~90 % of the width).
 RENDER = {
+    "sh101-panel-io": {
+        "front_h": 0.30, "front_zoom": 3.1, "closeups": {},
+    },
     "sh101-panel-3u": {
         "front_h": 0.26, "front_zoom": 3.6, "closeup_px": PX_PER_MM_ZOOM_H, "closeup_fill": 1.0,
         "closeups": {"vco_mixer": (("VCO", "SOURCE MIXER"), 6.0), "vcf": (("VCF",), 8.0),

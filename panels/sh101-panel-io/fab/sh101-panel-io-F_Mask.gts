@@ -1,0 +1,38 @@
+%TF.GenerationSoftware,KiCad,Pcbnew,10.0.7*%
+%TF.CreationDate,2026-11-09T07:10:16+02:00*%
+%TF.ProjectId,sh101-panel-io,73683130-312d-4706-916e-656c2d696f2e,A*%
+%TF.SameCoordinates,Original*%
+%TF.FileFunction,Soldermask,Top*%
+%TF.FilePolarity,Negative*%
+%FSLAX46Y46*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by KiCad (PCBNEW 10.0.7) date 2026-11-09 07:10:16*
+%MOMM*%
+%LPD*%
+G01*
+G04 APERTURE LIST*
+%ADD10C,3.200000*%
+G04 APERTURE END LIST*
+D10*
+%TO.C,RAIL1*%
+X10060000Y-3000000D03*
+%TD*%
+%TO.C,RAIL2*%
+X139530000Y-3000000D03*
+%TD*%
+%TO.C,RAIL3*%
+X269000000Y-3000000D03*
+%TD*%
+%TO.C,RAIL4*%
+X10060000Y-36650000D03*
+%TD*%
+%TO.C,RAIL5*%
+X139530000Y-36650000D03*
+%TD*%
+%TO.C,RAIL6*%
+X269000000Y-36650000D03*
+%TD*%
+%TO.C,H1*%
+X35000000Y-18850000D03*
+%TD*%
+M02*
