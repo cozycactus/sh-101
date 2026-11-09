@@ -565,6 +565,9 @@ MPN_C_10U = "C3225X7R1H106K250AC"
 # C_NR1 sits right at the NR pin of the TPS7A3001, so it is SMD: TDK C1608X7R1H103K080AA, 10 nF 50 V X7R 0603.
 FP_C_NR = "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
 MPN_C_NR = "C1608X7R1H103K080AA"
+# MEE1S12xxxC is not internally fused; Murata page 7: 0.2 A anti-surge input fuse.
+FP_FUSE_M = "Fuse:Fuse_Littelfuse_372_D8.50mm"
+MPN_FUSE_M = "37202000411"
 # Würth WR-PHD straight headers on the boards; the cable housings stay in parts.json for the cable BOM.
 HEADER = {n: f"613{n:03d}11121" for n in (2, 3, 4, 5, 8, 10)}
 
@@ -576,6 +579,7 @@ L_D = "Device:D"
 L_DS = "Device:D_Schottky"
 L_DZ = "Device:D_Zener"
 L_PTC = "Device:Polyfuse"
+L_FUSE = "Device:Fuse"
 L_POT = "Device:R_Potentiometer"
 L_TRIM = "Device:R_Potentiometer_Trim"
 
@@ -659,9 +663,9 @@ def build_power():
     s.text(72, 40, "to J_POWER1.1 (POWER switch)")
     s.glabel("+12S", 60, 62, 180)
     s.text(62, 60, "+12S from J_POWER1.2 (switched 12 V)")
-    s.wire((60, 62), (117, 62))
+    s.wire((60, 62), (105, 62))
     s.dot(100, 62)
-    s.dot(112, 62)
+    s.dot(104, 62)
     s.vpart(L_C, "C_12S1", C("C_12S"), 100, 68, fp=FP_C_10U, mpn=MPN_C_10U)
     s.wire((100, 62), (100, 65))
     s.wire((100, 71), (100, 73))
@@ -671,12 +675,18 @@ def build_power():
     s.head(106, 22, "DC-DC MODULES", "M1 stacks on +12S for +24 V, M2 inverts for -12 V")
     fp_mod = "Converter_DCDC:Converter_DCDC_Murata_MEE1SxxxxSC_THT"
     s.part(f"{CUSTOM_LIB}:MEE1S1212SC", "M1", "MEE1S1212SC", 125, 38, mpn="MEE1S1212SC", fp=fp_mod, rt=(125, 30), vt=(125, 32))
-    s.wire((112, 62), (112, 36), (117, 36))
-    s.dot(112, 52)
+    s.wire((104, 62), (104, 36), (105, 36))
+    s.dot(104, 52)
+    s.hpart(L_FUSE, "F_M1", "T200mA", 108, 36, mpn=MPN_FUSE_M, fp=FP_FUSE_M)
+    s.wire((111, 36), (117, 36))
+    s.label("M1_VIN", 111, 36)
     s.wire((117, 40), (115, 40), (115, 43))
     s.gnd(115, 43)
-    s.wire((133, 40), (139, 40), (139, 52), (112, 52))
+    s.wire((133, 40), (139, 40), (139, 52), (104, 52))
     s.part(f"{CUSTOM_LIB}:MEE1S1212SC", "M2", "MEE1S1212SC", 125, 64, mpn="MEE1S1212SC", fp=fp_mod, rt=(125, 56), vt=(125, 58))
+    s.hpart(L_FUSE, "F_M2", "T200mA", 108, 62, mpn=MPN_FUSE_M, fp=FP_FUSE_M)
+    s.wire((111, 62), (117, 62))
+    s.label("M2_VIN", 111, 62)
     s.wire((117, 66), (115, 66), (115, 69))
     s.gnd(115, 69)
     s.wire((133, 62), (138, 62))
@@ -752,6 +762,10 @@ def build_power():
     s.dot(43, 108)
     s.wire((43, 108), (43, 105))
     s.flag(43, 105)
+    s.dot(40, 108)
+    s.vpart(L_C, "C_9IN1", C("C_9IN"), 40, 114, fp=FP_C_0805, mpn=MPN_C_DEC, side="left")
+    s.wire((40, 108), (40, 111))
+    s.wire((40, 117), (40, 119))
     s.part("Regulator_Linear:LM317_TO-220", "U_9", "LM317", 52, 108, mpn="LM317", fp=FP_TO220, rt=(52, 102.5), vt=(52, 104.5))
     s.wire((58, 108), (112, 108))
     s.glabel("+9V", 112, 108)
@@ -854,6 +868,7 @@ def build_power():
     s.flag(298, 158)
     s.wire((298, 158), (298, 160))
     s.gnd(298, 160)
+    s.gnd(40, 119)  # C_9IN1, drawn last so the existing #PWR numbers stay
     return s
 
 

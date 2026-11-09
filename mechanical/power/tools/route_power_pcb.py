@@ -40,13 +40,13 @@ PART_KEEPOUTS = [
 WIDTHS = {
     "VIN": 0.8, "VINF": 0.8, "P12": 0.8, "+12S": 0.8, "+24": 0.8, "-12RAW": 0.8,
     "LC_P": 0.6, "LC_M": 0.5, "REG_P": 0.6, "REG_M": 0.5, "RAW+": 0.6, "RAW-": 0.6,
-    "+9V": 0.6, "V9IN": 0.6,
+    "+9V": 0.6, "V9IN": 0.6, "M1_VIN": 0.8, "M2_VIN": 0.8,
 }
 DEFAULT_WIDTH = 0.4
 # Order: the sensitive short nets first, the long power nets last.
 ORDER = [
     "ADJ_P", "ADJ_9", "FB_M", "TRIM_P", "REG_P", "V9IN", "+9V", "REG_M",
-    "VIN", "VINF", "P12", "+24", "+12S", "-12RAW", "LC_P", "LC_M", "RAW+", "RAW-",
+    "VIN", "VINF", "P12", "M1_VIN", "M2_VIN", "+24", "+12S", "-12RAW", "LC_P", "LC_M", "RAW+", "RAW-",
 ]
 
 
@@ -345,6 +345,7 @@ def gnd_stubs(pad_at):
     segs.append(("GND", "F", 0.6, 111.2, 18.0, *_xy(pad_at("C_9", "2"))))
     segs.append(("GND", "F", 0.6, 25.2, 34.0, *_xy(pad_at("C_12S1", "2"))))
     segs.append(("GND", "F", 0.6, 51.2, 38.0, *_xy(pad_at("C_LCP1", "2"))))
+    segs.append(("GND", "F", 0.6, 95.9, 22.0, *_xy(pad_at("C_9IN1", "2"))))
     return segs
 
 

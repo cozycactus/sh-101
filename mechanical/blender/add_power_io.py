@@ -13,8 +13,7 @@ Equivalently scene.y=s-89.740, scene.z=23.650-d. Geometry is kept in
 this existing scene frame; in the physical world the panels/boards tilt 20 deg.
 KiCad GLB x=x_pcb, y=-y_pcb, z=core height (metres). Board F plane is
 z=1.6 mm. The power-board F plane is placed per cable_geometry.world at
-ply_t+6 mm: the 6 mm height locates the F plane (core underside at 4.4 mm above floor);
-this is an ASSUMPTION, not measured fit.
+ply_t+7.6 mm: a 6 mm spacer (Bivar 905-6MM) under the 1.6 mm board.
 I/O panel placement and standoff use panel_map, including its authoritative
 13.5 mm rear-to-F distance (the map prose still says 13.0).
 
@@ -90,7 +89,7 @@ def board_matrix(board):
     # Horizontal power board, core F plane at the assumed 18 mm height.
     return W @ Matrix(((1,0,0,(G['power_zone']['v0']-60)*MM),
                        (0,1,0,(G['power_zone']['x1']+60)*MM),
-                       (0,0,1,(G['params']['ply_t']+6-1.6)*MM),(0,0,0,1)))
+                       (0,0,1,(G['params']['ply_t']+6)*MM),(0,0,0,1)))
 
 
 def export_import(pcb,out,col,transform):
@@ -223,7 +222,7 @@ def main():
     print(f'LARGEST CABLE-END GAP: {largest:.6f} mm; wire gap {max(gaps):.6f}; pad registration {max(alignment):.6f}',flush=True)
     if largest>.05:raise RuntimeError('Cable attachment/frame check > 0.05 mm')
     (work/'verification.json').write_text(json.dumps({'largest_gap_mm':largest,'wire_gap_mm':max(gaps),
-        'pad_registration_gap_mm':max(alignment),'cables':counts,'power_mount_height_assumption_mm':6},indent=2))
+        'pad_registration_gap_mm':max(alignment),'cables':counts,'power_spacer_mm':6},indent=2))
     scene['description']=__doc__;scene['largest_cable_end_gap_mm']=largest
     scene.render.engine='CYCLES';scene.cycles.device='CPU';scene.cycles.samples=opt.samples;scene.cycles.use_denoising=True
     scene.render.resolution_x=2400;scene.render.resolution_y=1500;scene.render.resolution_percentage=opt.percent

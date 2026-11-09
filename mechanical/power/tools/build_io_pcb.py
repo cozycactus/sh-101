@@ -612,7 +612,7 @@ def write_panel_map(board):
                 "kind": kinds.get(ref, "jack"),
             }
     PANEL_MAP.write_text(json.dumps({
-        "note": "panel = board + panel_offset; board (0,0) is the outline's top-left corner, panel (0,0) the panel's top-left, seen from the front. F side of the board faces the panel; the panel rear plane is 13.0 mm in front of the F side.",
+        "note": "panel = board + panel_offset; board (0,0) is the outline's top-left corner, panel (0,0) the panel's top-left, seen from the front. F side of the board faces the panel; the panel rear plane is 13.5 mm in front of the F side.",
         "panel_size": [279.06, 39.65],
         "panel_offset": list(PANEL_OFFSET),
         "board_size": [W, H],
@@ -620,7 +620,7 @@ def write_panel_map(board):
         "panel_rear_to_board_f": PANEL_REAR_TO_F,
         "panel_face_from_board_f": PANEL_FACE_FROM_F,
         "standoff": {
-            "x": STANDOFF[0], "y": STANDOFF[1], "drill_board": 3.2, "note": "Left-end M3 standoff; Task 6 adds a 3.2 mm panel hole here, black ISO 7380 M3x6 on the panel face. Standoff 970130321 (13.0 mm) plus 0.5 mm M3 flat washer on the board side, 13.5 mm in all.",
+            "x": STANDOFF[0], "y": STANDOFF[1], "drill_board": 3.2, "note": "Left-end M3 standoff; Task 6 adds a 3.2 mm panel hole here, black ISO 7380 M3x6 on the panel face. Standoff 970130321 (13.0 mm) plus nylon MFW030A 0.51 mm M3 washer on the board side, 13.51 mm in all.",
         },
         "controls": controls,
     }, indent=1) + "\n")

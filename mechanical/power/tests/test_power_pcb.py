@@ -41,6 +41,8 @@ HEIGHTS = {
     "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm": 9.0,
     "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder": 2.8,
     "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder": 0.9,
+    "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder": 1.4,
+    "Fuse:Fuse_Littelfuse_372_D8.50mm": 8.0,
     "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal": 3.0,
     "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal": 3.5,
     "Diode_SMD:D_SMA": 2.7,
@@ -243,7 +245,7 @@ def test_track_widths(board):
     assert board.segments, "no tracks"
     for seg in board.segments:
         assert seg["width"] >= 0.3 - 1e-6
-    wide = {"VIN", "VINF", "P12", "+12S", "+24", "-12RAW"}
+    wide = {"VIN", "VINF", "P12", "+12S", "+24", "-12RAW", "M1_VIN", "M2_VIN"}
     power = wide | {"LC_P", "LC_M", "REG_P", "REG_M", "RAW+", "RAW-", "+9V", "V9IN"}
     names = {}
     for seg in board.segments:
@@ -472,6 +474,34 @@ def test_module_input_loops_are_local(board):
         for number in ("1", "2"):
             x, y = board.rel(board.pad(ref, number)["at"])
             assert ((x - cap_x) ** 2 + (y - cap_y) ** 2) ** 0.5 < 16.0, f"{ref}.{number}"
+
+
+@pytest.mark.parametrize("module,fuse", [("M1", "F_M1"), ("M2", "F_M2")])
+def test_module_input_fuse_nets(board, module, fuse):
+    fp = board.footprints[fuse]
+    assert fp["lib"] == "Fuse:Fuse_Littelfuse_372_D8.50mm"
+    assert board.pad(fuse, "1")["net"] == "+12S"
+    named = f"{module}_VIN"
+    assert board.pad(fuse, "2")["net"] == named
+    assert board.pad(module, "2")["net"] == named
+    # the net is the fuse and the module pin alone; the module half keeps it clear of the regulators
+    assert {(r, n) for r, f in board.footprints.items() for n, pads in f["pads"].items() if pads[0]["net"] == named} == {(fuse, "2"), (module, "2")}
+    assert board.rel(fp["pads"]["1"][0]["at"])[0] < SLOT_X
+
+
+def test_m1_negative_output_stays_ahead_of_the_fuse(board):
+    assert board.pad("M1", "3")["net"] == "+12S"
+    assert board.pad("M2", "3")["net"] == "-12RAW"
+
+
+def test_c_9in_at_u9_pin3(board):
+    assert board.footprints["C_9IN1"]["lib"] == "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+    assert board.pad("C_9IN1", "1")["net"] == "V9IN" and board.pad("U_9", "3")["net"] == "V9IN"
+    assert board.pad("C_9IN1", "2")["net"] == "GND"
+    assert _distance(board.pad("C_9IN1", "1")["at"], board.pad("U_9", "3")["at"]) <= 5.0
+    assert board.rel(board.pad("C_9IN1", "2")["at"])[0] > SLOT[1], "ground on the regulator half"
+    near = [v for v in board.vias if str(v["net"]) == "GND" and _distance(v["at"], board.pad("C_9IN1", "2")["at"]) <= 2.0]
+    assert near, "no ground via next to C_9IN1"
 
 
 def _drc():

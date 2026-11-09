@@ -86,11 +86,29 @@ def io_comps(io_board):
 # ---- brief assertions ----
 
 def test_module_stack(power):
-    assert power["M1", MODULE_PINS["+Vin"]] == power["M1", MODULE_PINS["-Vo"]] == "+12S"
+    # -Vo of M1 stays directly on +12S, ahead of the input fuse; +Vin of each module goes through its fuse.
+    assert power["M1", MODULE_PINS["-Vo"]] == "+12S"
     assert power["M1", MODULE_PINS["-Vin"]] == power["M2", MODULE_PINS["-Vin"]] == "GND"
     assert power["M1", MODULE_PINS["+Vo"]] == "+24"
-    assert power["M2", MODULE_PINS["+Vin"]] == "+12S" and power["M2", MODULE_PINS["+Vo"]] == "GND"
+    assert power["M2", MODULE_PINS["+Vo"]] == "GND"
     assert power["M2", MODULE_PINS["-Vo"]] == "-12RAW"
+
+
+@pytest.mark.parametrize("module,fuse", [("M1", "F_M1"), ("M2", "F_M2")])
+def test_module_input_fuse_in_series(power, module, fuse):
+    assert power[fuse, "1"] == "+12S"
+    named = f"/{module}_VIN"
+    assert power[fuse, "2"] == power[module, MODULE_PINS["+Vin"]] == named
+    assert power.pins_on(named) == {(fuse, "2"), (module, MODULE_PINS["+Vin"])}
+    assert power.comps[fuse]["MPN"] == "37202000411"
+    assert power.comps[fuse]["footprint"] == "Fuse:Fuse_Littelfuse_372_D8.50mm"
+
+
+def test_nine_volt_input_capacitor(power):
+    assert power["C_9IN1", "1"] == power["U_9", "3"] == power["F_9", "2"] == "/V9IN"
+    assert power["C_9IN1", "2"] == "GND"
+    assert power.comps["C_9IN1"]["MPN"] == "C0805C104K5RACTU"
+    assert power.comps["C_9IN1"]["footprint"] == "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 
 
 def test_power_switch_breaks_12v(power):
@@ -185,7 +203,7 @@ def test_io_values(io_comps, ref, key):
     ("R_RAWTOP1", "R_RAW_TOP"), ("R_RAWFIX1", "R_RAW_FIXED"), ("RV_RAW1", "R_RAW_TRIM"), ("R_9TOP1", "R_9_TOP"),
     ("R_9BOT1", "R_9_BOT"), ("R_TPSTOP1", "R_TPS_TOP"), ("R_TPSBOT1", "R_TPS_BOT"), ("C_NR1", "C_TPS_NR"),
     ("R_PRE1", "R_PRELOAD"), ("C_IN1", "C_IN"), ("L_P1", "L_RAW_P"), ("L_M1", "L_RAW_M"),
-    ("C_LCP1", "C_LC_P"), ("C_LCM1", "C_LC_M"), ("C_9", "C_9"), ("C_TPSO1", "C_TPSO"), ("C_12S1", "C_12S"),
+    ("C_LCP1", "C_LC_P"), ("C_LCM1", "C_LC_M"), ("C_9", "C_9"), ("C_9IN1", "C_9IN"), ("C_TPSO1", "C_TPSO"), ("C_12S1", "C_12S"),
 ])
 def test_power_values(power_board, ref, key):
     assert parse_value(power_board.comps[ref]["value"]) == approx(values()[key], rel=0.01)
@@ -255,6 +273,7 @@ def test_local_capacitor_on_switched_12v(power):
     ("D_TVSP1", "SMAJ18A"), ("D_TVSM1", "SMAJ13A"), ("D_TVS9", "SMAJ11A"),
     ("D_SP1", "1N5819-TP"), ("D_SM1", "1N5819-TP"), ("D_S9", "1N5819-TP"), ("D_REV1", "1N5819-TP"),
     ("F_IN1", "MF-R050"), ("F_RAWP1", "MF-R010"), ("F_RAWM1", "MF-R005-2"), ("F_9", "MF-R005-2"),
+    ("F_M1", "37202000411"), ("F_M2", "37202000411"),
 ])
 def test_protection_mpns(power_board, ref, mpn):
     assert power_board.comps[ref]["MPN"] == mpn

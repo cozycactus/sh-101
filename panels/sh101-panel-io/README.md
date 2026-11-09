@@ -20,7 +20,7 @@ PCB, project, rules and `panel.json` are generated; `preview.png` shows actual
 KiCad layers. Preview generation does not produce assembly or physical-fit evidence.
 
 The seven CLIFF FC681375V jack holes are routed circles, ⌀8.4 mm for M8×0.75 (ISO 273 close clearance; not a CLIFF drawing dimension).
-The two bushingless PTV09A shafts use routed ⌀6.4 mm holes; both shafts stay 30 mm.
+The two bushingless PTV09A shafts use routed ⌀6.4 mm holes: VOLUME 30 mm shaft, PORTAMENTO 25 mm shaft. Final knob seats (VOLUME about 2.0 mm, PORTAMENTO 0.7 mm above the panel face) are in `mechanical/power/README.md`.
 The L102 / L203 windows are 10.49 / 14.81 × 3.78 mm, radius 0.8 mm, oriented
 vertically / horizontally from the board footprints. Six rail holes and one
 standoff hole are drilled NPTH ⌀3.2 mm. The standoff at (35, 18.85) takes a black

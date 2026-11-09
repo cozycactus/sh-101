@@ -71,6 +71,7 @@ def _render(name: str, params: dict):
     env.update(params.get("components", {}))
     if name == "psu":
         env["VIN"] = float(params.get("vin", 12.0))
+        env["R_FUSE_M"] = json.loads((ROOT / "parts.json").read_text())["37202000411"]["cold_r_ohm"]
         ip, im = float(params.get("ip", 0)), float(params.get("im", 0))
         env["RLP"] = 17.5 / (ip / 1000) if ip > 0 else 1e12
         env["RLM"] = 10.0 / (im / 1000) if im > 0 else 1e12
@@ -92,7 +93,8 @@ def _render(name: str, params: dict):
             "i(Vfaultp) i(Vfaultm) i(Vfault9) "
             "i(Vmi1) i(Vmi2) i(Vmo1) i(Vmo2) i(Vadapter) "
             "i(Vup_in) i(Vum_in) i(Vu9_in) i(Vu15_in) "
-            "v(p_lc) v(m_lc) v(p12s) v(up_out,adjp) v(u9_out,adj9)"
+            "v(p_lc) v(m_lc) v(p12s) v(up_out,adjp) v(u9_out,adj9) "
+            "v(m1_f,mi1) v(m2_f,mi2) v(v9in)"
         )
     elif name == "portamento":
         mode = params.get("mode", "on")
@@ -189,6 +191,17 @@ def _metrics(name, params, time, vectors):
             result[key + "_a"] = float(np.mean(vectors[i][steady]))
             result[key + "_peak_a"] = float(max(abs(vectors[i])))
             result[key + "_fault_a"] = float(np.mean(vectors[i][fault]))
+        result["p_lc"], result["m_lc"], result["p12s"] = (float(np.mean(vectors[i][steady])) for i in (18, 19, 20))
+        result["v9in"] = float(np.mean(vectors[25][steady]))
+        # Fuse F_M1 and F_M2 current is the module input current; drop measured across each fuse.
+        result["fuse_m1_a"] = abs(result["m1_input_a"])
+        result["fuse_m2_a"] = abs(result["m2_input_a"])
+        result["fuse_m1_drop_v"] = float(np.mean(vectors[23][steady]))
+        result["fuse_m2_drop_v"] = float(np.mean(vectors[24][steady]))
+        # Regulator headroom (input minus output, in the direction of the rail).
+        result["headroom_p_v"] = result["p_lc"] - float(np.mean(vectors[0][steady]))
+        result["headroom_m_v"] = float(np.mean(vectors[1][steady])) - result["m_lc"]
+        result["headroom_9_v"] = result["v9in"] - float(np.mean(vectors[2][steady]))
         result["lm317_raw_vref"] = float(np.mean(vectors[21][steady]))
         result["lm317_9_vref"] = float(np.mean(vectors[22][steady]))
         result["m1_overrated"] = result["m1_output_peak_a"] > values()["MODULE_RATED"]

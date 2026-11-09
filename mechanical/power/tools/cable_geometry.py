@@ -48,8 +48,8 @@ def world(board,xy):
     x,y=xy
     if board=='case':return [x,g['dimensions_mm']['back_inner_x'],y]
     if board=='power':
-        # Board rear-left maps to zone rear-left. 6 mm board-seat height is an assembly assumption.
-        return [g['power_zone']['v0']+x-60,g['power_zone']['x1']-(y-60),g['params']['ply_t']+6.0]
+        # Board rear-left maps to zone rear-left. Bivar 905-6MM spacer: board underside 6 mm above the floor, F plane 6 + 1.6.
+        return [g['power_zone']['v0']+x-60,g['power_zone']['x1']-(y-60),g['params']['ply_t']+7.6]
     if board=='rev-a':
         # Registration checked against H1-H7: control=(synth.x+28.1,393.6-synth.y).
         # 3U outline lower edge control.y=247.74 -> s=46.875. Synth F plane d=23.7.

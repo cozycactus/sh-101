@@ -12,9 +12,12 @@ C12 p12 0 {{C_IN}}
 Rsw p12 p12s 0.05
 * Local capacitor at the modules, after the panel POWER loop.
 C12s p12s 0 {{C_12S}}
-Vmi1 p12s mi1 0
-Vmi2 p12s mi2 0
-* M1 floating output stacked on +12S; M2 floating output inverted.
+* Module input fuses F_M1, F_M2 in series with +Vin: Littelfuse 372, cold resistance.
+Vmi1 p12s m1_f 0
+Rfuse1 m1_f mi1 {{R_FUSE_M}}
+Vmi2 p12s m2_f 0
+Rfuse2 m2_f mi2 {{R_FUSE_M}}
+* M1 floating output stacked on +12S; its -Vo stays ahead of the fuse. M2 floating output inverted.
 Xm1 m1o p12s mi1 0 dcdc
 Vmo1 m1o v24 0
 * M1 is already loaded by the regulators; only M2 needs a preload.
@@ -51,6 +54,7 @@ Dsp 0 rawp_p DSCH
 
 * +9V branch PTC sits before its regulator, as in the specification.
 Xptc9 rawp_p v9in ptc params: rmin={{PTC_9_RMIN}} rhot={{PTC_9_RHOT}} ihold={{PTC_9_IHOLD}} itrip={{PTC_9_ITRIP}}
+C9in v9in 0 {{C_9IN}}
 Sr9_in v9in u9_in 0 ctrl9 RUN
 Vu9_in u9_in u9_supply 0
 Xu9 u9_supply u9_adj u9_out LM317

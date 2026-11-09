@@ -156,7 +156,7 @@ def independent_world(board,xy):
     g=json.loads((ROOT/'mechanical/case/out/geometry.json').read_text())
     x,y=xy
     if board=='case': return (x,g['dimensions_mm']['back_inner_x'],y)
-    if board=='power': return (g['power_zone']['v0']+x-60,g['power_zone']['x1']-y+60,g['params']['ply_t']+6)
+    if board=='power': return (g['power_zone']['v0']+x-60,g['power_zone']['x1']-y+60,g['params']['ply_t']+7.6)
     if board=='rev-a':
         across=x-8.8; along=g['params']['panel_3u'][0]+y-145.86; depth=23.7
     else:

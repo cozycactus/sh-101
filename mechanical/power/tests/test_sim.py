@@ -83,6 +83,34 @@ def test_module_rated_current(i_ma):
     assert abs(r["m2_output_a"]) <= values()["MODULE_RATED"], r
 
 
+@pytest.mark.parametrize("vin", [11.0, 12.0, 12.6])
+@pytest.mark.parametrize("ip,module_output", [(45, "m1_output_a"), (5, "m1_output_a")])
+def test_module_fuses_carry_only_the_module_input_current(vin, ip, module_output):
+    r = sim.run("psu", dict(vin=vin, ip=ip, im=15))
+    cold = json.loads((HERE / "parts.json").read_text())["37202000411"]["cold_r_ohm"]
+    assert r["fuse_m1_drop_v"] == pytest.approx(r["fuse_m1_a"] * cold, rel=.02)
+    assert r["fuse_m2_drop_v"] == pytest.approx(r["fuse_m2_a"] * cold, rel=.02)
+    # M1's -Vo is ahead of the fuse: only the module input current passes through it, not the stacked load current.
+    input_power = abs(r[module_output]) * (r["v24"] - r["p12s"]) / values()["MODULE_EFFICIENCY"]
+    assert r["fuse_m1_a"] == pytest.approx(input_power / r["p12s"], rel=.05)
+    assert max(r["fuse_m1_a"], r["fuse_m2_a"]) < 0.6 * 0.2
+
+
+@pytest.mark.parametrize("vin,headroom_m", [(12.0, 1.5), (11.0, .8)])
+def test_regulators_keep_headroom_with_fuses(vin, headroom_m):
+    r = sim.run("psu", dict(vin=vin, ip=45, im=15))
+    assert r["headroom_p_v"] > 2.0
+    assert r["headroom_9_v"] > 2.0
+    assert r["headroom_m_v"] > headroom_m
+
+
+def test_module_fuses_are_in_the_simulated_circuit():
+    cir = (HERE / "sim/circuits/psu.cir").read_text()
+    assert "Rfuse1 m1_f mi1" in cir and "Rfuse2 m2_f mi2" in cir
+    assert "Xm1 m1o p12s mi1 0 dcdc" in cir, "M1 -Vo must stay ahead of the fuse"
+    assert "C9in v9in 0" in cir
+
+
 def test_vco_mod():
     assert sim.run("vco_mod", dict(v13=5.0))["v72"] == pytest.approx(5.0, abs=.01)
     assert (sim.run("vco_mod", dict(v13=6.5))["v72"] - 5.0) / 1.5 == pytest.approx(-.667, rel=.02)

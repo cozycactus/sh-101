@@ -239,7 +239,7 @@
  "PTV09A-4030F-A104": {
   "kind": "pot",
   "maker": "Bourns",
-  "source": "Bourns PTV09 datasheet (bourns.com ds PTV09.pdf, 5 pp.): standard resistance table 1k..1M, tapers A (log) B (linear) C (reverse log), shaft F flat insulated 6.0 dia, lengths 15/20/25/30 mm, rear-mount bushingless version 4; DigiKey search listing row read in browser 2026-11-09 (stock 176, $1.17, 100k carbon log)",
+  "source": "Bourns PTV09 datasheet (bourns.com ds PTV09.pdf, 5 pp.): standard resistance table 1k..1M, tapers A (log) B (linear) C (reverse log), shaft F flat insulated 6.0 dia, lengths 15/20/25/30 mm, rear-mount bushingless version 4; DigiKey search listing row read in browser 2026-11-09 (stock 176, $1.17, 100k carbon log); DigiKey product page PTV09A-4030F-A104-ND read in browser 2026-11-09: 176 in stock, $1.17 at qty 1",
   "distributor": "DigiKey",
   "stock": 176,
   "price": 1.17,
@@ -253,7 +253,8 @@
   "shaft_top": 30.0,
   "bushing_top": 30.0,
   "bushing": "none (bushingless); bushing_top is the shaft tip above the PCB seat",
-  "notes": "100k A with flat shaft F exists only in 30 mm length (4020F-A104 and 4025F-A104 are not listed; 4020S-A104 knurled 342 in stock, 4025U-A104 knurled 644). The 3U panel knobs use flat shafts. Row 'body_top 8.0' is the 4020F value from panels/parts.json (same housing). Shaft 30 vs panel rear plane: see the jack concern. Fix round 1: 4025F-A104 and 4020F-A104 are not stocked (DigiKey keyword search returns none; Mouser keyword search for PTV09A-4025F-A104 shows no such part). Stocked 100k A lengths: 30 mm F (DigiKey 176), 25 mm U knurled (DigiKey 644), 20 mm S/U knurled, 15 mm U. With the panel face 14.6 above the PCB (CLIFF jack) a 25 mm shaft sticks out 10.4 mm, 30 mm gives 15.4 mm."
+  "notes": "100k A with flat shaft F exists only in 30 mm length (4020F-A104 and 4025F-A104 are not listed; 4020S-A104 knurled 342 in stock, 4025U-A104 knurled 644). The 3U panel knobs use flat shafts. Row 'body_top 8.0' is the 4020F value from panels/parts.json (same housing). Shaft 30 vs panel rear plane: see the jack concern. Fix round 1: 4025F-A104 and 4020F-A104 are not stocked (DigiKey keyword search returns none; Mouser keyword search for PTV09A-4025F-A104 shows no such part). Stocked 100k A lengths: 30 mm F (DigiKey 176), 25 mm U knurled (DigiKey 644), 20 mm S/U knurled, 15 mm U. With the panel face 14.6 above the PCB (CLIFF jack) a 25 mm shaft sticks out 10.4 mm, 30 mm gives 15.4 mm.",
+  "distributor_pn": "PTV09A-4030F-A104-ND"
  },
  "PTV09A-4025F-A105": {
   "kind": "pot",
@@ -638,12 +639,14 @@
  "47457-000LF": {
   "kind": "contact",
   "maker": "Amphenol FCI",
-  "source": "panels/parts_1u.json (Mouser 9,636, DigiKey 16,073, read 2026-11-08), gold socket crimp contact, 22-26 AWG, for the Mini-PV housings",
+  "source": "panels/parts_1u.json (Mouser 9,636, DigiKey 16,073, read 2026-11-08), gold socket crimp contact, 22-26 AWG, for the Mini-PV housings; DigiKey product page read in browser 2026-11-09: 16,073 in stock, $0.74 at qty 1 (cut tape 609-47457-000LFCT-ND; tape and reel 609-47457-000LFTR-ND)",
   "distributor": "DigiKey",
   "stock": 16073,
   "price": 0.74,
   "price_qty": 1,
-  "date": "2026-11-08"
+  "date": "2026-11-08",
+  "distributor_pn": "609-47457-000LFCT-ND",
+  "url": "https://www.digikey.com/en/products/detail/amphenol-cs-fci/47457-000LF/1756062"
  },
  "FC681375V": {
   "kind": "jack",
@@ -662,7 +665,7 @@
   "height_from_pcb": 13.5,
   "bushing_top": 18.0,
   "thread_len": 4.5,
-  "panel_hole_d": 8.2,
+  "panel_hole_d": 8.4,
   "pins": {
    "sleeve": 1,
    "ring": 2,
@@ -1048,7 +1051,7 @@
   "af": 5.5,
   "source": "Wurth WA-SSTII series, DigiKey 732-10559-ND listing read 9 Nov 2026: hex standoff M3x0.5, 13.00 mm, female/female, steel; stock to be read in the BOM task; DigiKey page 732-10559-ND read in browser 2026-11-09 (stock, price at qty 1)",
   "url": "https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970130321/6174779",
-  "notes": "Left-end standoff of the 1U board at panel (35.0, 18.85). Panel rear to board F side is 13.5 mm: a 0.5 mm M3 flat washer (DIN 125) on the board side makes up the height. Black ISO 7380 M3x6 on the panel face. The board-side screw is a separate M3x6.",
+  "notes": "Left-end standoff of the 1U board at panel (35.0, 18.85). Panel rear to board F side is 13.5 mm: a nylon Essentra MFW030A M3 washer, 0.51 mm thick, on the board side makes up the height (13.51 mm). Black ISO 7380 M3x6 on the panel face. The board-side screw is a separate M3x6.",
   "stock": 9621,
   "price": 0.45,
   "price_qty": 1,
@@ -1535,5 +1538,41 @@
   "date": "2026-11-09",
   "url": "https://www.digikey.com/en/products/detail/advanced-cable-ties-inc/AL-04-18-9-C/10380608",
   "notes": "Minimum order 100 pcs (2.14 USD)."
+ },
+ "37202000411": {
+  "kind": "fuse",
+  "maker": "Littelfuse",
+  "mpn": "37202000411",
+  "source": "Mouser page 576-37202000411 read in browser 2026-11-09: series 372 (TR5), 200 mA, time delay, 250 VAC, radial, bulk with short leads (packaging code 0411), diameter 8.5 mm, length 8 mm, resistance 575 mOhm, 4,685 in stock plus 4,000 expected 11/17/2026, $1.28 at qty 1. Littelfuse 372 datasheet (littelfuse.com assetdocs fuse-372-datasheet, rev 07/11/25, 3 pp.) read in browser 2026-11-09: amp code 0200 = 200 mA, 250 V rating, breaking capacity 50 A @ 125 VDC / 35 A @ 250 VAC (so DC use to 125 VDC is allowed), nominal cold resistance 0.5750 ohm, voltage drop 170 mV max, melting integral 0.3120 A2s; recognised UL/CSA (UL file E67006 in the approvals table); dimensions drawing: dia 8.5 max, lead spacing 5.08 (read from the small print of the drawing, short leads 4.3 mm, long leads 19.8 mm).",
+  "distributor": "Mouser",
+  "distributor_pn": "576-37202000411",
+  "stock": 4685,
+  "price": 1.28,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.mouser.com/en/ProductDetail/Littelfuse/37202000411?qs=MS1VvQIQhGez3rvThE9PYw%3D%3D",
+  "cold_r_ohm": 0.575,
+  "body_mm": "dia 8.5 max x 8 long (Mouser: Diameter 8.5 mm, Length 8 mm; datasheet drawing dia 8.5 max)",
+  "lead_spacing_mm": 5.08,
+  "rating": "200 mA time-lag, 250 VAC, 50 A @ 125 VDC",
+  "notes": "Bel RST 200 (Mouser 530-RST200, 6,614 in stock, $0.62) rejected: Bel marks it End of Life (last buy 2024-08-31) and its datasheet gives 250 VAC only, no DC rating read; body 8.35 x 4 x 7.7 mm. Alternative packaging 37202000431 (200 pcs bulk, $1.61, 177 in stock) not used."
+ },
+ "905-6MM": {
+  "kind": "spacer",
+  "maker": "Bivar",
+  "mpn": "905-6MM",
+  "source": "Mouser page 749-905-6MM read in browser 2026-11-09: round spacer, nylon, white, length 6 mm, outside diameter 0.25 in (6.35 mm), inside diameter 0.147 in (3.73 mm), 1,440 in stock plus 10,000 expected 11/16/2026, $0.10 at qty 1 ($0.063 at 10, $0.054 at 100). Bivar 908-6MM (ID 0.125 in = 3.175 mm) rejected: ID under 3.2 mm.",
+  "distributor": "Mouser",
+  "distributor_pn": "749-905-6MM",
+  "stock": 1440,
+  "price": 0.1,
+  "price_qty": 1,
+  "date": "2026-11-09",
+  "url": "https://www.mouser.com/en/ProductDetail/Bivar/905-6MM?qs=GLEjZbDuyKOTRnTFuLL2aQ%3D%3D",
+  "length_mm": 6.0,
+  "od_mm": 6.35,
+  "id_mm": 3.73,
+  "material": "nylon",
+  "notes": "Need 4. Minimum order 1, multiple 1."
  }
 }
