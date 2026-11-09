@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -9,12 +10,47 @@ from shapely.geometry import Point, box
 from shapely.ops import unary_union
 
 import check_panel as cp
+import controls
 import graphics as gfx
 import make_panel_io as make
 import panel_geom as pg
 import panel_io_geom as geom
 
 TOL = 0.01
+
+
+def check_legend_nets(board, pnl, panel_map=make.MAP):
+    """Check saved white polygons against switch contacts, without build_graphics."""
+    fps = {f.ref: f for f in controls.footprints(Path(board).read_text())}
+    bx, by, _, _ = pg.board_bbox(Path(board).read_text())
+    dx, dy = geom.load_map(panel_map)['panel_offset']
+    silk = unary_union([s.geom for s in pnl.silk])
+    msgs = []
+    for ref, contacts in (
+        ('S_PORT1', (('1', '/S3_OFF', 'OFF', 0, -6),
+                     ('4', '/AUTO_NODE', 'AUTO', 0, 6))),
+        ('S_POWER1', (('1', '/POWER_B', 'ON', 1, -6.85),)),
+    ):
+        fp = fps[ref]
+        cx, cy = fp.x-bx+dx, fp.y-by+dy
+        for number, net, label, axis, offset in contacts:
+            blocks = re.findall(r'\n\t\t\(pad "' + number + r'" .*?\n\t\t\)', fp.block, re.S)
+            if len(blocks) != 1 or not re.search(r'\(net (?:\d+ )?"' + re.escape(net) + r'"\)', blocks[0]):
+                msgs.append(f'{ref}: legend {label} requires pad {number} net {net}')
+                continue
+            pad = next(p for p in fp.pads() if p[0] == number)
+            pos = fp.to_board(pad[1:])
+            centre = (fp.x, fp.y)[axis]
+            if (pos[axis]-centre)*offset <= 0:
+                msgs.append(f'{ref}: legend {label} is on the wrong side of pad {number} {net}')
+        # Independent glyph templates at the contact-verified face-view positions.
+        labels = [('OFF', cx-6, 24), ('ON', cx, 24), ('AUTO', cx+6, 24)] if ref == 'S_PORT1' else [('ON', cx, 12), ('OFF', cx, 26)]
+        for label, x, y in labels:
+            expected = gfx.text_item('legend', ref, label, 1.4, x, y).geom
+            actual = silk.intersection(box(*expected.bounds).buffer(0.05))
+            if actual.is_empty or expected.hausdorff_distance(actual) > TOL:
+                msgs.append(f'{ref}: silk legend {label} disagrees with board contact orientation')
+    return msgs
 
 
 def run(board=make.BOARD, panel=make.OUT, panel_map=make.MAP):
@@ -87,6 +123,7 @@ def run(board=make.BOARD, panel=make.OUT, panel_map=make.MAP):
     if not pnl.silk:
         msgs.append('silk missing')
     else:
+        msgs.extend(check_legend_nets(board, pnl, panel_map))
         # Compare actual white polygons/lines, so missing or mirrored legends cannot pass.
         lay = make.build_graphics(ol,holes,ops)
         exp_silk = unary_union([it.geom for it in lay.items])

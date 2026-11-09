@@ -59,8 +59,8 @@ def openings(pcb, parts, panel_map):
         if ref.startswith('J_'):
             if fp.props.get('MPN') != 'FC681375V':
                 raise ValueError(f'{ref}: expected CLIFF FC681375V')
-            o = pg.Opening(ref, 'circle', x, y, d=8.2, kind='jack',
-                           note='CLIFF FC681375V drawing: M8 x 0.75, panel clearance 8.2 mm')
+            o = pg.Opening(ref, 'circle', x, y, d=8.4, kind='jack',
+                           note='M8 x 0.75 thread; ISO 273 close clearance 8.4 mm (not a CLIFF drawing dimension)')
         else:
             # The 30 mm PTV09A variants share the 3U shaft diameter; shaft length
             # affects assembly depth, never the hole diameter. Keep parts.json intact.

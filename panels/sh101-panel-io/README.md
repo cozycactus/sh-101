@@ -19,7 +19,7 @@ Bold polygon outlines and fabrication rules as the existing panels. The native
 PCB, project, rules and `panel.json` are generated; `preview.png` shows actual
 KiCad layers. Preview generation does not produce assembly or physical-fit evidence.
 
-The seven CLIFF FC681375V jack holes are routed circles, ⌀8.2 mm for M8×0.75.
+The seven CLIFF FC681375V jack holes are routed circles, ⌀8.4 mm for M8×0.75 (ISO 273 close clearance; not a CLIFF drawing dimension).
 The two bushingless PTV09A shafts use routed ⌀6.4 mm holes; both shafts stay 30 mm.
 The L102 / L203 windows are 10.49 / 14.81 × 3.78 mm, radius 0.8 mm, oriented
 vertically / horizontally from the board footprints. Six rail holes and one
@@ -32,3 +32,7 @@ normalised by the board Edge.Cuts bounding box, then translated by (+6, +7.6).
 See `panels/fab.md` for fabrication minimums and the assumed router radius, which
 still requires confirmation with the manufacturer. No Gerber order or physical
 assembly validation is implied by the clean DRC.
+
+| JLCPCB order option | Setting |
+|---|---|
+| Remove Order Number | **Yes — remove it.** A 1-layer aluminium board has silkscreen on the front only, so a printed order number would land on the panel face. Do not use "Specify a location" (it needs a JLCJLCJLCJLC text on the face). If the option is not offered for aluminium, ask JLC support before paying. |

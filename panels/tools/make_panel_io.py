@@ -40,7 +40,7 @@ def build_graphics(outline, holes, openings):
         if label:
             o = ops[ref]
             items.append(gfx.text_item('label',ref,label,gfx.LABEL_CAP,o.cx,9.2))
-    # Horizontal legend: explicit face-view order, independent of PCB pin numbering.
+    # Horizontal legend: face-view order verified against board pad nets by check_panel_io.
     o = ops['S_PORT1']
     for label, offset in zip(('OFF','ON','AUTO'),(-6,0,6)):
         items.append(gfx.text_item('legend',o.ref,label,1.4,o.cx+offset,24.0))
@@ -68,7 +68,7 @@ def write(pcb_out=OUT, openings=None, graphics=None, board=BOARD, panel_map=MAP)
     lay = build_graphics(ol,holes,ops) if graphics is None else None
     silk = gfx.render(lay,out.stem) if lay else graphics
     items = [mp.gr_rect(out.stem,'outline',*ol)]
-    items += [mp.npth(out.stem,ref,x,y,d,f'panel M3 {ref}, black ISO 7380 M3x6 at H1')
+    items += [mp.npth(out.stem,ref,x,y,d,f'panel M3 {ref}' + (', black ISO 7380 M3x6 at H1' if ref == 'H1' else ''))
               for x,y,d,ref in holes]
     for o in ops:
         if o.shape == 'slot':

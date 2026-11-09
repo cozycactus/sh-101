@@ -5,7 +5,6 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
-from shapely.geometry import Point
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import check_panel
@@ -19,9 +18,8 @@ REFS = ['S_POWER1', 'RV_VOL1', 'J_OUT1', 'RV_PORT1', 'S_PORT1', 'J_CVIN1',
 XS = [20, 46, 68, 98, 122, 152, 174, 196, 218, 240, 262]
 
 @pytest.fixture(scope='module')
-def built(tmp_path_factory):
-    out = tmp_path_factory.mktemp('panel-io') / 'panel.kicad_pcb'
-    make.write(out)
+def built():
+    out = make.OUT
     return out, check_panel.read_panel(out)
 
 
@@ -43,14 +41,13 @@ def test_axes_and_sizes_from_board():
     for o, x in zip(ops, XS):
         assert (o.cx, o.cy) == pytest.approx((x, 18.85))
         if o.ref.startswith('J_'):
-            assert o.d == 8.2 and o.cut == 'edge'
+            assert o.d == 8.4 and o.cut == 'edge'
         elif o.ref.startswith('RV_'):
             assert o.d == 6.4 and o.cut == 'edge'
         else:
             assert (o.length, o.width, o.r) == pytest.approx(
                 (10.49 if o.ref == 'S_POWER1' else 14.81, 3.78, 0.8))
             assert o.angle == (90 if o.ref == 'S_POWER1' else 0)
-    assert ops[0].cx < ops[-1].cx  # POWER left, GATE OUT right
 
 
 def test_footprint_changes_drive_openings(tmp_path):
@@ -66,8 +63,8 @@ def test_openings_clear_edge_and_holes(built):
     pnl = built[1]
     assert len(pnl.cutouts) == 2 and len(pnl.holes) == 16
     holes = [h.geom for h in pnl.holes if h.ref.startswith(('RAIL', 'H'))]
-    for o in gio.openings(make.BOARD, make.load_parts(), make.load_map()):
-        g = pg.opening_geometry(o)
+    cuts = [c.poly for c in pnl.cutouts] + [h.geom for h in pnl.holes if h.src == 'edge']
+    for g in cuts:
         assert pnl.outline.exterior.distance(g) >= 1.5
         assert all(g.distance(h) >= 1.5 for h in holes)
         assert 7.6 <= g.bounds[1] < g.bounds[3] <= 30.05
@@ -80,11 +77,10 @@ def test_graphics_and_legends(built):
     assert {'POWER', 'VOLUME', 'OUT', 'PORTAMENTO', 'CV IN', 'GATE IN',
             'EXT CLK IN', 'HOLD', 'CV OUT', 'GATE OUT', 'OFF', 'ON', 'AUTO'} <= labels
     assert not any('ROLAND' in s.upper() or 'BENDER' in s.upper() for s in labels)
-    legends = [it for it in lay.items if it.ref == 'S_PORT1' and it.kind == 'legend']
-    assert [it.value for it in sorted(legends, key=lambda it: it.geom.centroid.x)] == ['OFF', 'ON', 'AUTO']
+    assert check.check_legend_nets(make.BOARD, built[1], make.MAP) == []
     assert len(lay.frames) == 5
     assert built[1].silk
-    cuts = [pg.opening_geometry(o) for o in ops] + [Point(x,y).buffer(d/2) for x,y,d,_ in holes]
+    cuts = [c.poly for c in built[1].cutouts] + [h.geom for h in built[1].holes]
     for s in built[1].silk:
         assert all(s.geom.distance(g) >= 0.3 - 1e-3 for g in cuts)
         assert pnl_contains(built[1], s.geom)
@@ -96,6 +92,24 @@ def pnl_contains(pnl, g):
 
 def test_checker_clean(built):
     assert check.run(make.BOARD, built[0], make.MAP) == []
+
+
+@pytest.mark.parametrize('ref,net', [('S_PORT1', '/S3_OFF'),
+                                   ('S_PORT1', '/AUTO_NODE'),
+                                   ('S_POWER1', '/POWER_B')])
+def test_legends_require_board_nets(built, tmp_path, ref, net):
+    import controls
+    text = make.BOARD.read_text()
+    fp = next(f for f in controls.footprints(text) if f.ref == ref)
+    changed = tmp_path / 'wrong-net.kicad_pcb'
+    changed.write_text(text.replace(fp.block, fp.block.replace(f'(net "{net}")', '(net "GND")')))
+    assert any(net in m for m in check.check_legend_nets(changed, built[1], make.MAP))
+
+
+def test_iso_note_only_at_h1(built):
+    import controls
+    fps = controls.footprints(built[0].read_text())
+    assert [f.ref for f in fps if 'ISO 7380' in f.block] == ['H1']
 
 @pytest.mark.parametrize('ref', ['S_PORT1', 'J_OUT1', 'RV_VOL1'])
 def test_checker_detects_shift(tmp_path, ref):
@@ -120,7 +134,7 @@ def test_drc(built, tmp_path):
 
 @pytest.mark.parametrize('change, expected', [
     ('rail', 'RAIL1'), ('jack_diameter', 'J_OUT1'), ('outline', 'outline'),
-    ('silk_in_hole', 'silk'), ('legend', 'silk'),
+    ('silk_in_hole', 'silk'), ('legend', 'silk'), ('power_legend', 'silk'),
 ])
 def test_checker_rejects_corrupted_output(built, tmp_path, change, expected):
     import graphics as gfx
@@ -143,10 +157,15 @@ def test_checker_rejects_corrupted_output(built, tmp_path, change, expected):
         lay = make.build_graphics(ol,holes,ops)
         from shapely import affinity
         for it in lay.items:
-            if it.ref=='S_PORT1' and it.kind=='legend' and it.value in ('OFF','AUTO'):
+            if change == 'legend' and it.ref=='S_PORT1' and it.kind=='legend' and it.value in ('OFF','AUTO'):
                 shift = 12 if it.value=='OFF' else -12
                 it.polys = [affinity.translate(p,shift,0) for p in it.polys]
+            if change == 'power_legend' and it.ref=='S_POWER1' and it.kind=='legend':
+                shift = 14 if it.value=='ON' else -14
+                it.polys = [affinity.translate(p,0,shift) for p in it.polys]
         make.write(out,graphics=gfx.render(lay,'wrong'))
         text=out.read_text()
     out.write_text(text)
+    if change in ('legend', 'power_legend'):
+        assert check.check_legend_nets(make.BOARD, check_panel.read_panel(out), make.MAP)
     assert any(expected in m for m in check.run(make.BOARD,out,make.MAP))

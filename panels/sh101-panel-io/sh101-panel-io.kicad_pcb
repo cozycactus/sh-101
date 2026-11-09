@@ -149,7 +149,7 @@
 		(layer "F.Cu")
 		(uuid "d15c2608-e8a8-56e7-8ab6-d4ca0645aff4")
 		(at 10.06 3)
-		(descr "panel M3 RAIL1, black ISO 7380 M3x6 at H1")
+		(descr "panel M3 RAIL1")
 		(property "Reference" "RAIL1"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -186,7 +186,7 @@
 				)
 			)
 		)
-		(property "Description" "panel M3 RAIL1, black ISO 7380 M3x6 at H1"
+		(property "Description" "panel M3 RAIL1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -213,7 +213,7 @@
 		(layer "F.Cu")
 		(uuid "805af890-fdc9-5bda-84e1-2097392008a3")
 		(at 139.53 3)
-		(descr "panel M3 RAIL2, black ISO 7380 M3x6 at H1")
+		(descr "panel M3 RAIL2")
 		(property "Reference" "RAIL2"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -250,7 +250,7 @@
 				)
 			)
 		)
-		(property "Description" "panel M3 RAIL2, black ISO 7380 M3x6 at H1"
+		(property "Description" "panel M3 RAIL2"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -277,7 +277,7 @@
 		(layer "F.Cu")
 		(uuid "ce8092b7-ae76-519a-8b70-6e0e386fa05f")
 		(at 269 3)
-		(descr "panel M3 RAIL3, black ISO 7380 M3x6 at H1")
+		(descr "panel M3 RAIL3")
 		(property "Reference" "RAIL3"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -314,7 +314,7 @@
 				)
 			)
 		)
-		(property "Description" "panel M3 RAIL3, black ISO 7380 M3x6 at H1"
+		(property "Description" "panel M3 RAIL3"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -341,7 +341,7 @@
 		(layer "F.Cu")
 		(uuid "1f35ad06-e222-5513-8e8b-d813b7830829")
 		(at 10.06 36.65)
-		(descr "panel M3 RAIL4, black ISO 7380 M3x6 at H1")
+		(descr "panel M3 RAIL4")
 		(property "Reference" "RAIL4"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -378,7 +378,7 @@
 				)
 			)
 		)
-		(property "Description" "panel M3 RAIL4, black ISO 7380 M3x6 at H1"
+		(property "Description" "panel M3 RAIL4"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -405,7 +405,7 @@
 		(layer "F.Cu")
 		(uuid "9412a1b7-d8cc-53d7-9904-0410d2e8292f")
 		(at 139.53 36.65)
-		(descr "panel M3 RAIL5, black ISO 7380 M3x6 at H1")
+		(descr "panel M3 RAIL5")
 		(property "Reference" "RAIL5"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -442,7 +442,7 @@
 				)
 			)
 		)
-		(property "Description" "panel M3 RAIL5, black ISO 7380 M3x6 at H1"
+		(property "Description" "panel M3 RAIL5"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -469,7 +469,7 @@
 		(layer "F.Cu")
 		(uuid "6b2af869-4d98-504e-83da-d75a47d4bd61")
 		(at 269 36.65)
-		(descr "panel M3 RAIL6, black ISO 7380 M3x6 at H1")
+		(descr "panel M3 RAIL6")
 		(property "Reference" "RAIL6"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -506,7 +506,7 @@
 				)
 			)
 		)
-		(property "Description" "panel M3 RAIL6, black ISO 7380 M3x6 at H1"
+		(property "Description" "panel M3 RAIL6"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -690,7 +690,7 @@
 	)
 	(gr_circle
 		(center 68 18.85)
-		(end 72.1 18.85)
+		(end 72.2 18.85)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -796,7 +796,7 @@
 	)
 	(gr_circle
 		(center 152 18.85)
-		(end 156.1 18.85)
+		(end 156.2 18.85)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -807,7 +807,7 @@
 	)
 	(gr_circle
 		(center 174 18.85)
-		(end 178.1 18.85)
+		(end 178.2 18.85)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -818,7 +818,7 @@
 	)
 	(gr_circle
 		(center 196 18.85)
-		(end 200.1 18.85)
+		(end 200.2 18.85)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -829,7 +829,7 @@
 	)
 	(gr_circle
 		(center 218 18.85)
-		(end 222.1 18.85)
+		(end 222.2 18.85)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -840,7 +840,7 @@
 	)
 	(gr_circle
 		(center 240 18.85)
-		(end 244.1 18.85)
+		(end 244.2 18.85)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -851,7 +851,7 @@
 	)
 	(gr_circle
 		(center 262 18.85)
-		(end 266.1 18.85)
+		(end 266.2 18.85)
 		(stroke
 			(width 0.05)
 			(type default)
