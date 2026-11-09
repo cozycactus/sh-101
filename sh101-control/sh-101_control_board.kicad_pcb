@@ -82,6 +82,7 @@
 		)
 	)
 	(footprint "LED_THT:LED_Rectangular_W5.0mm_H2.0mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "02b89946-53a6-483e-bcc3-7bc8f8ef7770")
 		(at 55.33 230.6)
@@ -317,6 +318,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "07dc56a2-6081-4516-9255-315bcf508847")
 		(at 145.4 165.92 -90)
@@ -605,6 +607,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "Diode_THT:D_DO-35_SOD27_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "10267196-ee72-4f67-b24e-3bedfebdb7bd")
 		(at 113.38 175.1 180)
@@ -897,6 +900,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "1569d395-1560-464a-b84a-948ac58d3cb5")
 		(at 247.38 177.3 180)
@@ -1078,6 +1082,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "1cc5f929-2e17-4061-a10e-35c87daa6fe1")
 		(at 280 179 -90)
@@ -1259,6 +1264,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "1e4b70ec-150c-4071-a1ec-e3c2f455d233")
 		(at 431.14 196.7)
@@ -1440,6 +1446,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "29ef745f-3dd1-4ccd-b1b7-fecc260bcfdd")
 		(at 102.62 192.6)
@@ -1621,6 +1628,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "2ca9b75a-0d19-435f-9bff-85a30930fbdf")
 		(at 218.5 168.18 90)
@@ -2016,6 +2024,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "3b32369b-d370-47b5-9950-be287c802983")
 		(at 323.38 172.6 180)
@@ -2198,6 +2207,7 @@
 		)
 	)
 	(footprint "sh-101:C_Radial_D6.3mm_L11.2mm_P2.50mm_Lying"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "3dc5284d-eb01-4b30-9cdf-97633b865dbe")
 		(at 143.3 192.7)
@@ -2400,6 +2410,7 @@
 		)
 	)
 	(footprint "LED_THT:LED_Rectangular_W5.0mm_H2.0mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "4b0cbfcd-e3d5-4f7b-9d3c-e7cfaeabba65")
 		(at 107.34 155 180)
@@ -2635,6 +2646,7 @@
 		)
 	)
 	(footprint "Diode_THT:D_DO-35_SOD27_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "4f611a21-9c8f-4634-95a7-c629d58579bd")
 		(at 313.22 178.8)
@@ -2927,6 +2939,7 @@
 		)
 	)
 	(footprint "Package_DIP:DIP-14_W7.62mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "5106d772-dd98-47d7-8576-186e9e797cd3")
 		(at 312.98 186.86)
@@ -3300,6 +3313,7 @@
 		)
 	)
 	(footprint "Package_DIP:DIP-8_W7.62mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "5377c130-7cfb-4c46-8c20-9d32a58739a1")
 		(at 377.895 179.39)
@@ -3601,6 +3615,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "5441350c-1c3b-4b1f-a17b-b52e4109eaf3")
 		(at 86.97 204.28 90)
@@ -3783,6 +3798,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "60c79ef6-69e8-440f-9e6d-792b6ab44876")
 		(at 82.9 197.58 90)
@@ -3965,6 +3981,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "682c15ba-85f9-4b70-b864-e1bcb84e0557")
 		(at 102.9 205.58 90)
@@ -4146,6 +4163,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "694b3402-75ec-4dcd-91ec-707ee0992868")
 		(at 113 172.08 90)
@@ -4328,6 +4346,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "7120f7d6-51be-475e-8b62-4f1f822b75fa")
 		(at 480.22 203.7)
@@ -4509,6 +4528,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "72d5d973-e1fe-4a0f-b9c5-24d1ac0a5050")
 		(at 89.582 204.28 90)
@@ -4691,6 +4711,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "75f7c9f7-9be5-46d2-b310-bda51bea270c")
 		(at 400.1 180.84 -90)
@@ -4872,6 +4893,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "76d57124-6241-4849-a172-938e9bc109c5")
 		(at 365 199.98 90)
@@ -5053,6 +5075,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "77581f78-20a7-4b91-b61f-847d36125221")
 		(at 262.7 179.22 -90)
@@ -5234,6 +5257,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "778dd73b-d510-4f84-a369-a66667c72ef7")
 		(at 110.32 199.3)
@@ -5415,6 +5439,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "7aded467-e280-45c8-981f-33992eadafc6")
 		(at 447.22 200.6)
@@ -5596,6 +5621,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "7cb27ef9-4ada-42fb-ba4b-5916f827e7b8")
 		(at 400.1 194.34 -90)
@@ -5777,6 +5803,7 @@
 		)
 	)
 	(footprint "sh-101:TO-92_Inline_Wide"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "80fa551d-f3d9-4bc6-a867-faf6cda51cf8")
 		(at 429.84 199.26 -90)
@@ -6133,6 +6160,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "861fcb01-06d8-48b3-aaee-5696f120e4be")
 		(at 380 192.82 -90)
@@ -6314,6 +6342,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "8bbedf11-2726-4e1d-acb5-f109e5475962")
 		(at 364.7 213.74 90)
@@ -6496,6 +6525,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "984fce94-128e-46cd-a216-b6d3f8930e89")
 		(at 202.3 205.7 180)
@@ -6677,6 +6707,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "98dc2e7f-697a-4fd2-a594-5e10f8661468")
 		(at 138.4651 189.38 90)
@@ -6858,6 +6889,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "9d030a54-2eeb-4d17-b726-23bd336631fd")
 		(at 247.48 181 180)
@@ -7039,6 +7071,7 @@
 		)
 	)
 	(footprint "sh-101:TO-92_Inline_Wide"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "a25eba5d-56a4-46d8-a7e4-256447ea8679")
 		(at 82.76 205.04 90)
@@ -7289,6 +7322,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "a5400247-8a49-4055-8590-a1f441ef670c")
 		(at 137.9 202.78 90)
@@ -7577,6 +7611,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "Diode_THT:D_DO-35_SOD27_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "c041532e-5e11-4ea8-bf36-37fc638799aa")
 		(at 313.02 181.6)
@@ -7869,6 +7904,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "c4b2b0f2-3ae4-426d-acd5-9b484a67cc62")
 		(at 362.09 212.38 90)
@@ -8158,6 +8194,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "d2d187fe-6851-4a8a-8462-cd32b1f73b75")
 		(at 383.6 192.74 -90)
@@ -8446,6 +8483,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "d7a567c6-b5b5-4958-8bd8-39bb3b7499f9")
 		(at 415.2 190.94 -90)
@@ -8627,6 +8665,7 @@
 		)
 	)
 	(footprint "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "d92de5b6-1746-4f08-9836-730cd12afe42")
 		(at 135.4 171.1 90)
@@ -8797,6 +8836,7 @@
 		)
 	)
 	(footprint "Capacitor_THT:C_Disc_D3.8mm_W2.6mm_P2.50mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "decb7ccc-8694-4b2b-9802-cf64a181e9bf")
 		(at 202.4 174.85 90)
@@ -8987,6 +9027,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "e4ee1cc8-7574-420f-b9d6-5c6b76581d12")
 		(at 324.8 196.98 90)
@@ -9168,6 +9209,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "e88e4b66-a22b-4b99-8866-33b370728a17")
 		(at 77.72 207.7)
@@ -9350,6 +9392,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "ea8fee0c-4188-4d9d-bac8-10acaeca990b")
 		(at 386.1 158.02 -90)
@@ -9531,6 +9574,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "ec57bb25-8a18-4482-8350-59fcf7c2f90b")
 		(at 362.39 200.06 90)
@@ -9712,6 +9756,7 @@
 		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "f96e8f25-7312-4129-b35f-af60d4ed4159")
 		(at 313.12 175.8)
@@ -11277,6 +11322,7 @@
 		)
 	)
 	(footprint "Connector_PinSocket_2.54mm:PinSocket_1x05_P2.54mm_Vertical"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "62e5bef9-6fad-40a0-96f8-d7d92e950e78")
 		(at 283.6372 214.5398 -90)
@@ -11918,6 +11964,7 @@
 		)
 	)
 	(footprint "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "3ef2a348-00b9-44ce-8797-23dcf3f85cc7")
 		(at 218.6 196.9 90)
@@ -13282,6 +13329,7 @@
 		)
 	)
 	(footprint "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "c1af66e2-c836-4542-8f5b-da76b09ebc22")
 		(at 430.5 175.5 -90)
@@ -14646,6 +14694,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5_Lug2.2"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "b5a812af-0911-4d13-adc3-667a073f37cb")
 		(at 94.091348 208.45199 90)
@@ -14998,6 +15047,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "062952ef-de37-4be9-8051-e6cd6893829a")
 		(at 152.541173 208.45199 90)
@@ -15350,6 +15400,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "921fe630-70a7-432d-ab0b-e7ef44e84904")
 		(at 208.037039 208.45199 90)
@@ -15702,6 +15753,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "43a73e11-e528-4d68-9e79-87d3c25937d5")
 		(at 254.428966 208.45199 90)
@@ -16054,6 +16106,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "f65fd1ae-d6db-47ac-80bd-a3915a72819b")
 		(at 269.548067 208.45199 90)
@@ -16406,6 +16459,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "afe33975-e0fc-437c-be5b-cc9656f843c0")
 		(at 284.494119 208.45199 90)
@@ -16758,6 +16812,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "cd43ef6a-7264-42f6-bbb6-6775d4e1ae46")
 		(at 328.923617 208.45199 90)
@@ -17110,6 +17165,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "194f3c62-6e04-4215-b85b-f78bed5e4445")
 		(at 354.361557 208.45199 90)
@@ -17462,6 +17518,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5_Lug2.2"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "76faca38-71e4-49e8-ad4b-6eaf665cd592")
 		(at 369.449969 208.45199 90)
@@ -17814,6 +17871,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "0ee6d082-59c2-4c5f-95b7-42290592c544")
 		(at 390.888992 208.45199 90)
@@ -18166,6 +18224,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "000f9c18-5bc8-471c-8a42-1b18eb90b394")
 		(at 405.940538 208.45199 90)
@@ -18518,6 +18577,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "6cd29649-0165-47d9-8399-be32465fa4a3")
 		(at 420.942919 208.45199 90)
@@ -18870,6 +18930,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTL30_Single_Slide_LED"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "8b3bacc1-eaee-4151-b4d6-482be317be95")
 		(at 495.872507 206.70199 90)
@@ -19160,6 +19221,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTL30_Single_Slide_LED"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "a742dfb8-4900-49e4-95ff-b342ae777381")
 		(at 510.933626 206.70199 90)
@@ -19450,6 +19512,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTA3043_Single_Slide_Rows8.5"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "c1d45b4d-b4f6-4435-bc4a-69217328ef8c")
 		(at 525.548616 208.45199 90)
@@ -19802,6 +19865,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTL30_Single_Slide_LED"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "cb90cd4b-8c09-4524-bbe6-93b5a87cb997")
 		(at 540.964202 206.70199 90)
@@ -20092,6 +20156,7 @@
 		)
 	)
 	(footprint "sh-101:Potentiometer_Bourns_PTV09A-4_Single_RearMount"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "a8629d19-b830-464c-bc66-b6bbde39658e")
 		(at 65.065 185.509 -90)
@@ -20475,6 +20540,7 @@
 		)
 	)
 	(footprint "sh-101:SW_Rotary_Grayhill_56DP30_DP6T_SR1712F-pinmap"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "e72630cc-90da-4978-8bf3-3add5d5221ab")
 		(at 123.70411 185.168497 -148.5)
@@ -20794,6 +20860,7 @@
 		)
 	)
 	(footprint "sh-101:SW_Rotary_Grayhill_56DP30_DP6T_SR1712F-pinmap"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "b2e7ddad-c942-4180-8e99-9505ee3c2132")
 		(at 182.220862 185.184907 -148.5)
@@ -21113,6 +21180,7 @@
 		)
 	)
 	(footprint "sh-101:SW_Slide_CK_L102011MS02Q_SPDT"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "5c3674ff-5693-41cc-ac8a-5f0dab9695c8")
 		(at 452.68775 185.450249)
@@ -21318,6 +21386,7 @@
 		)
 	)
 	(footprint "sh-101:SW_Slide_CK_L203011MS02Q_DP3T_EG2301B-pinmap"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "eb94e35c-6c21-4ae8-87e0-872cd17b1e47")
 		(at 479.213 185.42475)
@@ -21570,6 +21639,7 @@
 		)
 	)
 	(footprint "sh-101:SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "294cd0c5-b4d3-4b5e-bc71-ebcefceabd62")
 		(at 228.743499 185.20025)
@@ -21828,6 +21898,7 @@
 		)
 	)
 	(footprint "sh-101:SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "fd6e0641-6928-46f4-b516-808e786e6dd8")
 		(at 304.316 185.2975)
@@ -22086,6 +22157,7 @@
 		)
 	)
 	(footprint "sh-101:TO-92_Inline_Wide"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "abba6718-973a-47f1-8ab0-fd486c8e16eb")
 		(at 77.699333 200.051 -90)
@@ -22361,6 +22433,7 @@
 		)
 	)
 	(footprint "sh-101:TO-92_Inline_Wide"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "2782b961-eece-4430-a584-ff07abfe7f89")
 		(at 105.315 161.922666)
@@ -22636,6 +22709,7 @@
 		)
 	)
 	(footprint "sh-101:TO-92_Inline_Wide"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "960e190f-1b34-403b-ab93-60ed3458fdcf")
 		(at 308.335333 201.820666 -90)
@@ -22911,6 +22985,7 @@
 		)
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "517060df-2518-53ff-ae04-54f09ba026c1")
 		(at 60.1 140.6)
@@ -22987,6 +23062,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "26da795d-3201-5f8b-a796-be00b3410f47")
 		(at 61.1 226.1)
@@ -23063,6 +23139,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "fcdd91ed-90e0-5355-afa8-48e70b31d7d1")
 		(at 222.6 140.6)
@@ -23139,6 +23216,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "191eb8e8-cacc-5790-98b5-e00d751c22a8")
 		(at 237.1 226.6)
@@ -23215,6 +23293,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "4c1574c1-2753-5780-8227-5bf25a3388ab")
 		(at 379.1 140.6)
@@ -23291,6 +23370,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "9ec6951c-2369-5675-81d9-29db4d51a52b")
 		(at 379.1 226.6)
@@ -23367,6 +23447,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "e60028ff-74bb-5294-9650-2440d48f8cf8")
 		(at 541.6 140.6)
@@ -23443,6 +23524,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "2bda2084-8dc3-55b6-92be-39736586f324")
 		(at 541.6 226.6)
