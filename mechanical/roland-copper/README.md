@@ -2,9 +2,11 @@
 
 Итоговый отчёт Task 13, 8 ноября 2026. Плата: `work/t12c/vp/sh101-control/sh-101_control_board.kicad_pcb`
 (Task 12c, коммит `f6c026e`), SHA256 `0e30ce907381c078ccdbf09996b35b480d2accdf71471461b60e7b39cd075ab8`.
-Рисунок-источник: `mechanical/routing/kicad_pcb-reference-1.png` (052H398-1). Рабочие файлы
-`sh101-control/` и `sh101-sw-1u/` этим отчётом **не заменялись**; замена — отдельный шаг после
-«да» пользователя (раздел 7).
+Рисунок-источник: `mechanical/routing/kicad_pcb-reference-1.png` (052H398-1). На момент написания
+отчёта рабочие файлы не заменялись. **Обновлено 9 ноября 2026:** после «да» пользователя замена
+выполнена (Task 13, шаг 5, коммит `4d41dc5`, раздел 7), а 9 ноября на все детали платы поставлена
+блокировка `(locked yes)` (`tools/lock_footprints.py`, коммит `4466c2c`). `sh101-sw-1u/` этим
+отчётом не менялась.
 
 Ссылки: [BOM](bom.md) · [полный список правок по номерам](report/adaptations.md) ·
 [уменьшенный overlay-diff](report/overlay-diff-small.png) ·
@@ -235,7 +237,8 @@ mechanical/roland-copper/tools/export_fab.sh sh101-control sh-101_control_board 
 
 ## 7. Замена рабочих файлов (шаг 5, R70)
 
-Порядок (не копировать `candidate/` — он устарел, это установка пилота 5h):
+Порядок воспроизведения (выполнен 8 ноября; `candidate/` после шага 5 обновлён и совпадает с рабочей
+платой, но плату собирают этим путём, а не копированием `candidate/`):
 
 ```bash
 cd mechanical/roland-copper
@@ -249,6 +252,9 @@ cp /tmp/sh-101_control_board.kicad_pcb sh101-control/sh-101_control_board.kicad_
 python3 tools/board_extras.py sh101-control/sh-101_control_board.kicad_pcb \
     sh101-control/sh-101_control_board.kicad_pcb
 python3 tools/board_extras.py --dru sh101-control
+# блокировка деталей (9 ноября): без этого шага пересобранная плата остаётся разблокированной
+python3 tools/lock_footprints.py sh101-control/sh-101_control_board.kicad_pcb \
+    sh101-control/sh-101_control_board.kicad_pcb
 tools/verify.sh sh101-control final       # ожидается PASS, те же числа, что в разделе 1
 ```
 
@@ -269,8 +275,9 @@ tools/verify.sh sh101-control final       # ожидается PASS, те же �
 - У правил fix-окна нет юнит-тестов: `fixpass.ripup_pair`, возврат острова, лимит 5 мм для
   KiCad-item, отбрасывание сливеров < 0,5 мм², `npth_hole_clearance`, шаги `r66_rv22`,
   `r67_plus14v`, `r66_grayhill`. Они проверены только полным verify.
-- `verify_summary.drc` считает исключённым любое нарушение, не только courtyard. Сейчас все 7 —
-  `courtyards_overlap`, но в будущем это может скрыть другой тип.
+- ~~`verify_summary.drc` считает исключённым любое нарушение~~ — закрыто (M1, коммит `03027b5`):
+  исключённое нарушение другого типа, не `courtyards_overlap`, считается ошибкой
+  (`tools/verify_summary.py`, строки 128–130).
 - `netless_overrides.json` имеет поле `window`, которое `load_overrides` игнорирует: записи
   «fix» применяются в более ранних окнах. На результат не влияет, но лог вводит в заблуждение.
 - R38 (R197↔P85) как правило мёртв: e2 переназначил union 82 раньше, чем e3 вызвал `r38_neck`;
