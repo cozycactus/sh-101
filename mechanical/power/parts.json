@@ -391,7 +391,10 @@
   "itrip_ma": 1000,
   "r_min_ohm": 0.41,
   "r1_max_ohm": 1.17,
-  "vmax": 60
+  "vmax": 60,
+  "footprint": "sh-101:Fuse_Bourns_MF-R_P5.10mm",
+  "body": "A 7.9 max, B 13.7 max, E 3.1 max, lead spacing 5.1 +-0.7, lead dia 0.51",
+  "body_source": "Bourns MF-R datasheet (bourns.com/docs/Product-Datasheets/mfr.pdf, read 2026-11-09)"
  },
  "MF-R010": {
   "kind": "ptc",
@@ -408,7 +411,10 @@
   "itrip_ma": 200,
   "r_min_ohm": 2.5,
   "r1_max_ohm": 7.5,
-  "vmax": 60
+  "vmax": 60,
+  "footprint": "sh-101:Fuse_Bourns_MF-R_P5.10mm",
+  "body": "A 7.4 max, B 12.7 max, E 3.1 max, lead spacing 5.1 +-0.7, lead dia 0.51",
+  "body_source": "Bourns MF-R datasheet (bourns.com/docs/Product-Datasheets/mfr.pdf, read 2026-11-09)"
  },
  "MF-R005-2": {
   "kind": "ptc",
@@ -426,7 +432,10 @@
   "r_min_ohm": 7.3,
   "r1_max_ohm": 22,
   "vmax": 60,
-  "notes": "Low stock (51); the loose version MF-R005-AP shows 0 stock. Buy the tape version; resistance 7.3 ohm min drops 0.11 V at 15 mA."
+  "notes": "Low stock (51); the loose version MF-R005-AP shows 0 stock. Buy the tape version; resistance 7.3 ohm min drops 0.11 V at 15 mA.",
+  "footprint": "sh-101:Fuse_Bourns_MF-R_P5.10mm",
+  "body": "A 8.0 max, B 8.3 max, E 3.1 max, lead spacing 5.1 +-0.7, lead dia 0.405",
+  "body_source": "Bourns MF-R datasheet (bourns.com/docs/Product-Datasheets/mfr.pdf, read 2026-11-09)"
  },
  "1N5819-TP": {
   "kind": "schottky",
@@ -766,5 +775,34 @@
   "price": null,
   "date": "2026-11-09",
   "notes": "WR-PHD straight single-row pin header on the board, mates with the Mini-PV cable housing."
+ },
+ "RLB0914-101KL": {
+  "kind": "inductor",
+  "maker": "Bourns",
+  "source": "stock to be read in the BOM task",
+  "datasheet": "Bourns RLB series datasheet REV. 02/26 (bourns.com/docs/Product-Datasheets/RLB.pdf, read 2026-11-09)",
+  "stock": null,
+  "price": null,
+  "date": "2026-11-09",
+  "l_uh": 100.0,
+  "tolerance_pct": 10,
+  "dcr_ohm_max": 0.28,
+  "irms_a_typ": 1.1,
+  "isat_a_typ": 2.1,
+  "srf_mhz_min": 3.5,
+  "body": "A 8.7 +-0.5, B 12.0 +-1.0, F 5.0 +-0.8, lead dia 0.65",
+  "footprint": "Inductor_THT:L_Radial_D9.5mm_P5.00mm_Fastron_07HVP",
+  "notes": "L_P1 and L_M1 (L_RAW_P, L_RAW_M 100 uH). DCR 0.28 ohm max is below the 0.5 ohm the simulation assumes (R_LC_P, R_LC_M), so the sim is the pessimistic side for DC drop. Current 1.1 A against 83 mA maximum in M1."
+ },
+ "3362P-1-201LF": {
+  "kind": "trimmer",
+  "maker": "Bourns",
+  "source": "stock to be read in the BOM task",
+  "stock": null,
+  "price": null,
+  "date": "2026-11-09",
+  "r": 200,
+  "footprint": "sh-101:TRIM_3362P-1-102",
+  "notes": "RV_RAW1 (R_RAW_TRIM 200 ohm), same 3362P package as the 1 k trim of Rev-A RV1 (footprint named after that part, pads 1, 2, 3 as on the 3362P-1-102). Datasheet not read: the MPN is the 3362P -1- 201 (200 ohm) LF code."
  }
 }

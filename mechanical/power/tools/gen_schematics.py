@@ -498,6 +498,9 @@ FP_TO92 = "sh-101:TO-92_Inline_Wide"
 FP_TO220 = "Package_TO_SOT_THT:TO-220-3_Vertical"
 FP_POT = "sh-101:Potentiometer_Bourns_PTV09A-4_Single_RearMount"
 FP_HDR = "Connector_PinHeader_2.54mm:PinHeader_1x{:02d}_P2.54mm_Vertical"
+FP_PTC = "sh-101:Fuse_Bourns_MF-R_P5.10mm"
+FP_L_RAW = "Inductor_THT:L_Radial_D9.5mm_P5.00mm_Fastron_07HVP"
+MPN_L_RAW = "RLB0914-101KL"
 # Würth WR-PHD straight headers on the boards; the cable housings stay in parts.json for the cable BOM.
 HEADER = {n: f"613{n:03d}11121" for n in (2, 3, 4, 5, 8, 10)}
 
@@ -560,7 +563,7 @@ def build_power():
     conn(s, "J_9V1", 50, 112, ["1", "2"], ["+9V", None])
 
     s.text(88, 32, "Input")
-    two(s, L_PTC, "F_IN1", "MF-R050", 110, 40, "VIN", "VINF", mpn="MF-R050")
+    two(s, L_PTC, "F_IN1", "MF-R050", 110, 40, "VIN", "VINF", mpn="MF-R050", fp=FP_PTC)
     d = s.place(L_DS, "D_REV1", "1N5819", 110, 48, mpn="1N5819-TP", fp=FP_DO41, style="h2")
     s.net(d, 2, "VINF")
     s.net(d, 1, "P12")
@@ -569,11 +572,11 @@ def build_power():
     two(s, L_C, "C_12S1", C("C_12S"), 110, 72, "+12S", "GND", fp=FP_C)
 
     s.text(148, 32, "Raw + (+17.5 V)")
-    two(s, L_L, "L_P1", cap(VALUES["L_RAW_P"]), 170, 40, "+24", "LC_P")
+    two(s, L_L, "L_P1", cap(VALUES["L_RAW_P"]), 170, 40, "+24", "LC_P", fp=FP_L_RAW, mpn=MPN_L_RAW)
     two(s, L_C, "C_LCP1", C("C_LC_P"), 170, 48, "LC_P", "GND", fp=FP_C)
     two(s, L_R, "R_RAWTOP1", R("R_RAW_TOP"), 170, 56, "REG_P", "ADJ_P", fp=FP_R)
     two(s, L_R, "R_RAWFIX1", R("R_RAW_FIXED"), 170, 64, "ADJ_P", "TRIM_P", fp=FP_R)
-    two(s, L_PTC, "F_RAWP1", "MF-R010", 170, 72, "REG_P", "RAW+", mpn="MF-R010")
+    two(s, L_PTC, "F_RAWP1", "MF-R010", 170, 72, "REG_P", "RAW+", mpn="MF-R010", fp=FP_PTC)
     d = s.place(L_DZ, "D_TVSP1", "SMAJ18A", 170, 80, mpn="SMAJ18A", fp=FP_SMA, style="h2")
     s.net(d, 1, "RAW+")
     s.net(d, 2, "GND")
@@ -582,7 +585,7 @@ def build_power():
     s.net(d, 2, "GND")
 
     s.text(208, 32, "+9 V")
-    two(s, L_PTC, "F_9", "MF-R005", 230, 40, "RAW+", "V9IN", mpn="MF-R005-2")
+    two(s, L_PTC, "F_9", "MF-R005", 230, 40, "RAW+", "V9IN", mpn="MF-R005-2", fp=FP_PTC)
     two(s, L_R, "R_9TOP1", R("R_9_TOP"), 230, 48, "+9V", "ADJ_9", fp=FP_R)
     two(s, L_R, "R_9BOT1", R("R_9_BOT"), 230, 56, "ADJ_9", "GND", fp=FP_R)
     two(s, L_C, "C_9", C("C_9"), 230, 64, "+9V", "GND", fp=FP_C)
@@ -594,13 +597,13 @@ def build_power():
     s.net(d, 2, "GND")
 
     s.text(268, 32, "Raw - (-10 V)")
-    two(s, L_L, "L_M1", cap(VALUES["L_RAW_M"]), 290, 40, "-12RAW", "LC_M")
+    two(s, L_L, "L_M1", cap(VALUES["L_RAW_M"]), 290, 40, "-12RAW", "LC_M", fp=FP_L_RAW, mpn=MPN_L_RAW)
     two(s, L_C, "C_LCM1", C("C_LC_M"), 290, 48, "GND", "LC_M", fp=FP_C)
     two(s, L_R, "R_TPSTOP1", R("R_TPS_TOP"), 290, 56, "REG_M", "FB_M", fp=FP_R)
     two(s, L_R, "R_TPSBOT1", R("R_TPS_BOT"), 290, 64, "FB_M", "GND", fp=FP_R)
     two(s, L_C, "C_NR1", C("C_TPS_NR"), 290, 72, "NR_M", "GND", fp=FP_C)
     two(s, L_C, "C_TPSO1", C("C_TPSO"), 290, 80, "GND", "REG_M", fp=FP_C)
-    two(s, L_PTC, "F_RAWM1", "MF-R005", 290, 88, "REG_M", "RAW-", mpn="MF-R005-2")
+    two(s, L_PTC, "F_RAWM1", "MF-R005", 290, 88, "REG_M", "RAW-", mpn="MF-R005-2", fp=FP_PTC)
     d = s.place(L_DZ, "D_TVSM1", "SMAJ13A", 290, 96, mpn="SMAJ13A", fp=FP_SMA, style="h2")
     s.net(d, 2, "RAW-")
     s.net(d, 1, "GND")
@@ -608,7 +611,7 @@ def build_power():
     s.net(d, 2, "RAW-")
     s.net(d, 1, "GND")
 
-    trim = s.place(L_TRIM, "RV_RAW1", R("R_RAW_TRIM"), 370, 50, fp="sh-101:TRIM_3362P-1-102", style="pot")
+    trim = s.place(L_TRIM, "RV_RAW1", R("R_RAW_TRIM"), 370, 50, fp="sh-101:TRIM_3362P-1-102", mpn="3362P-1-201LF", style="pot")
     s.text(350, 32, "Raw + trim")
     s.net(trim, 1, "TRIM_P")
     s.net(trim, 2, "GND")

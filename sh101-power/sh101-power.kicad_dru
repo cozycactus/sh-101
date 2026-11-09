@@ -1,0 +1,6 @@
+(version 1)
+
+# TPS7A3001 DGN package: 0.65 mm pitch pads leave 0.15 mm between pads, below the board's 0.4 mm default.
+(rule "tps7a3001_fine_pitch"
+	(condition "A.intersectsCourtyard('U_RAWM1') || B.intersectsCourtyard('U_RAWM1')")
+	(constraint clearance (min 0.14mm)))
