@@ -465,10 +465,12 @@ class Sheet:
         tail = '\t(sheet_instances\n\t\t(path "/" (page "1"))\n\t)\n\t(embedded_fonts no)\n)\n'
         return head + libs + body + tail
 
-    def write(self, directory):
+    def write(self, directory, board_rules=None):
         directory.mkdir(parents=True, exist_ok=True)
         (directory / f"{self.project}.kicad_sch").write_text(self.render())
         pro = json.loads((ROOT / "sh101-sw-1u/sh101-sw-1u.kicad_pro").read_text())
+        if board_rules:
+            pro["board"]["design_settings"]["rules"].update(board_rules)
         pro["meta"]["filename"] = f"{self.project}.kicad_pro"
         pro["sheets"] = [[self.root_uuid, self.project]]
         (directory / f"{self.project}.kicad_pro").write_text(json.dumps(pro, indent=2) + "\n")
@@ -501,6 +503,9 @@ FP_HDR = "Connector_PinHeader_2.54mm:PinHeader_1x{:02d}_P2.54mm_Vertical"
 FP_PTC = "sh-101:Fuse_Bourns_MF-R_P5.10mm"
 FP_L_RAW = "Inductor_THT:L_Radial_D9.5mm_P5.00mm_Fastron_07HVP"
 MPN_L_RAW = "RLB0914-101KL"
+# 10 uF ceramic: TDK C3225X7R1H106K250AC, 50 V X7R 1210 (the +24 V rail sets the rating; same part on the other rails).
+FP_C_10U = "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder"
+MPN_C_10U = "C3225X7R1H106K250AC"
 # Würth WR-PHD straight headers on the boards; the cable housings stay in parts.json for the cable BOM.
 HEADER = {n: f"613{n:03d}11121" for n in (2, 3, 4, 5, 8, 10)}
 
@@ -569,11 +574,11 @@ def build_power():
     s.net(d, 1, "P12")
     two(s, L_CP, "C_IN1", C("C_IN"), 110, 56, "P12", "GND", fp=FP_CE_BIG)
     two(s, L_R, "R_PRE1", R("R_PRELOAD"), 110, 64, "GND", "-12RAW", fp=FP_R)
-    two(s, L_C, "C_12S1", C("C_12S"), 110, 72, "+12S", "GND", fp=FP_C)
+    two(s, L_C, "C_12S1", C("C_12S"), 110, 72, "+12S", "GND", fp=FP_C_10U, mpn=MPN_C_10U)
 
     s.text(148, 32, "Raw + (+17.5 V)")
     two(s, L_L, "L_P1", cap(VALUES["L_RAW_P"]), 170, 40, "+24", "LC_P", fp=FP_L_RAW, mpn=MPN_L_RAW)
-    two(s, L_C, "C_LCP1", C("C_LC_P"), 170, 48, "LC_P", "GND", fp=FP_C)
+    two(s, L_C, "C_LCP1", C("C_LC_P"), 170, 48, "LC_P", "GND", fp=FP_C_10U, mpn=MPN_C_10U)
     two(s, L_R, "R_RAWTOP1", R("R_RAW_TOP"), 170, 56, "REG_P", "ADJ_P", fp=FP_R)
     two(s, L_R, "R_RAWFIX1", R("R_RAW_FIXED"), 170, 64, "ADJ_P", "TRIM_P", fp=FP_R)
     two(s, L_PTC, "F_RAWP1", "MF-R010", 170, 72, "REG_P", "RAW+", mpn="MF-R010", fp=FP_PTC)
@@ -588,7 +593,7 @@ def build_power():
     two(s, L_PTC, "F_9", "MF-R005", 230, 40, "RAW+", "V9IN", mpn="MF-R005-2", fp=FP_PTC)
     two(s, L_R, "R_9TOP1", R("R_9_TOP"), 230, 48, "+9V", "ADJ_9", fp=FP_R)
     two(s, L_R, "R_9BOT1", R("R_9_BOT"), 230, 56, "ADJ_9", "GND", fp=FP_R)
-    two(s, L_C, "C_9", C("C_9"), 230, 64, "+9V", "GND", fp=FP_C)
+    two(s, L_C, "C_9", C("C_9"), 230, 64, "+9V", "GND", fp=FP_C_10U, mpn=MPN_C_10U)
     d = s.place(L_DZ, "D_TVS9", "SMAJ11A", 230, 72, mpn="SMAJ11A", fp=FP_SMA, style="h2")
     s.net(d, 1, "+9V")
     s.net(d, 2, "GND")
@@ -598,11 +603,11 @@ def build_power():
 
     s.text(268, 32, "Raw - (-10 V)")
     two(s, L_L, "L_M1", cap(VALUES["L_RAW_M"]), 290, 40, "-12RAW", "LC_M", fp=FP_L_RAW, mpn=MPN_L_RAW)
-    two(s, L_C, "C_LCM1", C("C_LC_M"), 290, 48, "GND", "LC_M", fp=FP_C)
+    two(s, L_C, "C_LCM1", C("C_LC_M"), 290, 48, "GND", "LC_M", fp=FP_C_10U, mpn=MPN_C_10U)
     two(s, L_R, "R_TPSTOP1", R("R_TPS_TOP"), 290, 56, "REG_M", "FB_M", fp=FP_R)
     two(s, L_R, "R_TPSBOT1", R("R_TPS_BOT"), 290, 64, "FB_M", "GND", fp=FP_R)
     two(s, L_C, "C_NR1", C("C_TPS_NR"), 290, 72, "NR_M", "GND", fp=FP_C)
-    two(s, L_C, "C_TPSO1", C("C_TPSO"), 290, 80, "GND", "REG_M", fp=FP_C)
+    two(s, L_C, "C_TPSO1", C("C_TPSO"), 290, 80, "GND", "REG_M", fp=FP_C_10U, mpn=MPN_C_10U)
     two(s, L_PTC, "F_RAWM1", "MF-R005", 290, 88, "REG_M", "RAW-", mpn="MF-R005-2", fp=FP_PTC)
     d = s.place(L_DZ, "D_TVSM1", "SMAJ13A", 290, 96, mpn="SMAJ13A", fp=FP_SMA, style="h2")
     s.net(d, 2, "RAW-")
@@ -838,7 +843,8 @@ def build_io():
 
 def main():
     write_custom_lib()
-    build_power().write(ROOT / "sh101-power")
+    # JLCPCB silkscreen minimum, panels/fab.md: 1.0 mm text, 0.15 mm stroke
+    build_power().write(ROOT / "sh101-power", board_rules={"min_text_height": 1.0, "min_text_thickness": 0.15})
     build_io().write(ROOT / "sh101-io-1u")
 
 

@@ -81,5 +81,10 @@
   "C14": 4.7e-05,
   "R_AUDIO_LOAD": 100000.0,
   "C_TPSO": 1e-05,
-  "C_12S": 1e-05
+  "C_12S": 1e-05,
+  "C_TPSO_EFF_MIN": 6.35e-06,
+  "C_LC_M_EFF_MIN": 5.355e-06,
+  "C_9_EFF_MIN": 6.472e-06,
+  "C_12S_EFF_MIN": 5.832e-06,
+  "C_LC_P_EFF_MIN": 3.088e-06
 }

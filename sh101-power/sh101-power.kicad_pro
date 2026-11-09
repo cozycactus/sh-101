@@ -156,8 +156,8 @@
         "min_microvia_drill": 0.1,
         "min_resolved_spokes": 2,
         "min_silk_clearance": 0.0,
-        "min_text_height": 0.8,
-        "min_text_thickness": 0.08,
+        "min_text_height": 1.0,
+        "min_text_thickness": 0.15,
         "min_through_hole_diameter": 0.3,
         "min_track_width": 0.0,
         "min_via_annular_width": 0.1,
@@ -683,8 +683,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "sh101-sw-1u.kicad_sch",
-        "name": "sh101-sw-1u",
+        "filename": "sh101-power.kicad_sch",
+        "name": "sh101-power",
         "uuid": "f1b6185a-aff9-5f42-ba65-bb11a2a3c80d"
       }
     ],

@@ -27,7 +27,8 @@
    "+Vo": 4
   },
   "pins_note": "4-pin SIP, datasheet 'PIN CONNECTIONS - 4 PIN SIP': 1 -VIN, 2 +VIN, 3 -VOUT, 4 +VOUT; 2.54 mm pitch",
-  "notes": "min_load_ma = 10 % of the 83 mA rating (datasheet: 'minimum load to meet specification is 10% of full rated load'; below 10 % the output rises, typically to 1.25x the nominal if the load is under 5 % -> up to about 15 V from the 12 V module). Max recommended output capacitance 10 uF. Isolation is functional only (UL functional insulation, 1 kVDC flash test, both sides within SELV < 60 VDC); datasheet says the part works with several hundred volts offset across the barrier, so tying -Vo (or +Vo) to the input side or stacking outputs is not prohibited; the +24 V stack keeps every barrier voltage under 60 V. Lead time 19 weeks (DigiKey). Active status. LCSC C5382257 'MEE1S1212SC' is a different maker (YLPTEC, 0 stock) - not this part."
+  "notes": "min_load_ma = 10 % of the 83 mA rating (datasheet: 'minimum load to meet specification is 10% of full rated load'; below 10 % the output rises, typically to 1.25x the nominal if the load is under 5 % -> up to about 15 V from the 12 V module). Max recommended output capacitance 10 uF. Isolation is functional only (UL functional insulation, 1 kVDC flash test, both sides within SELV < 60 VDC); datasheet says the part works with several hundred volts offset across the barrier, so tying -Vo (or +Vo) to the input side or stacking outputs is not prohibited; the +24 V stack keeps every barrier voltage under 60 V. Lead time 19 weeks (DigiKey). Active status. LCSC C5382257 'MEE1S1212SC' is a different maker (YLPTEC, 0 stock) - not this part.",
+  "height_mm": 10.0
  },
  "GST18A12-P1J": {
   "kind": "adapter",
@@ -394,7 +395,8 @@
   "vmax": 60,
   "footprint": "sh-101:Fuse_Bourns_MF-R_P5.10mm",
   "body": "A 7.9 max, B 13.7 max, E 3.1 max, lead spacing 5.1 +-0.7, lead dia 0.51",
-  "body_source": "Bourns MF-R datasheet (bourns.com/docs/Product-Datasheets/mfr.pdf, read 2026-11-09)"
+  "body_source": "Bourns MF-R datasheet (bourns.com/docs/Product-Datasheets/mfr.pdf, read 2026-11-09)",
+  "height_mm": 13.7
  },
  "MF-R010": {
   "kind": "ptc",
@@ -414,7 +416,8 @@
   "vmax": 60,
   "footprint": "sh-101:Fuse_Bourns_MF-R_P5.10mm",
   "body": "A 7.4 max, B 12.7 max, E 3.1 max, lead spacing 5.1 +-0.7, lead dia 0.51",
-  "body_source": "Bourns MF-R datasheet (bourns.com/docs/Product-Datasheets/mfr.pdf, read 2026-11-09)"
+  "body_source": "Bourns MF-R datasheet (bourns.com/docs/Product-Datasheets/mfr.pdf, read 2026-11-09)",
+  "height_mm": 12.7
  },
  "MF-R005-2": {
   "kind": "ptc",
@@ -435,7 +438,8 @@
   "notes": "Low stock (51); the loose version MF-R005-AP shows 0 stock. Buy the tape version; resistance 7.3 ohm min drops 0.11 V at 15 mA.",
   "footprint": "sh-101:Fuse_Bourns_MF-R_P5.10mm",
   "body": "A 8.0 max, B 8.3 max, E 3.1 max, lead spacing 5.1 +-0.7, lead dia 0.405",
-  "body_source": "Bourns MF-R datasheet (bourns.com/docs/Product-Datasheets/mfr.pdf, read 2026-11-09)"
+  "body_source": "Bourns MF-R datasheet (bourns.com/docs/Product-Datasheets/mfr.pdf, read 2026-11-09)",
+  "height_mm": 8.3
  },
  "1N5819-TP": {
   "kind": "schottky",
@@ -792,7 +796,8 @@
   "srf_mhz_min": 3.5,
   "body": "A 8.7 +-0.5, B 12.0 +-1.0, F 5.0 +-0.8, lead dia 0.65",
   "footprint": "Inductor_THT:L_Radial_D9.5mm_P5.00mm_Fastron_07HVP",
-  "notes": "L_P1 and L_M1 (L_RAW_P, L_RAW_M 100 uH). DCR 0.28 ohm max is below the 0.5 ohm the simulation assumes (R_LC_P, R_LC_M), so the sim is the pessimistic side for DC drop. Current 1.1 A against 83 mA maximum in M1."
+  "notes": "L_P1 and L_M1 (L_RAW_P, L_RAW_M 100 uH). DCR 0.28 ohm max is below the 0.5 ohm the simulation assumes (R_LC_P, R_LC_M), so the sim is the pessimistic side for DC drop. Current 1.1 A against 83 mA maximum in M1.",
+  "height_mm": 13.0
  },
  "3362P-1-201LF": {
   "kind": "trimmer",
@@ -804,5 +809,33 @@
   "r": 200,
   "footprint": "sh-101:TRIM_3362P-1-102",
   "notes": "RV_RAW1 (R_RAW_TRIM 200 ohm), same 3362P package as the 1 k trim of Rev-A RV1 (footprint named after that part, pads 1, 2, 3 as on the 3362P-1-102). Datasheet not read: the MPN is the 3362P -1- 201 (200 ohm) LF code."
+ },
+ "C3225X7R1H106K250AC": {
+  "kind": "capacitor",
+  "maker": "TDK",
+  "source": "stock to be read in the BOM task",
+  "datasheet": "TDK Product Center page C3225X7R1H106K250AC read in the browser 2026-11-09: 10 uF +-10 %, 50 VDC, X7R, L 3.20 +-0.40, W 2.50 +-0.30, T 2.50 +-0.30 mm, DF 5 % max, production status Production. The M tolerance C3225X7R1H106M250AC is NRND, TDK recommends this K part.",
+  "stock": null,
+  "price": null,
+  "date": "2026-11-09",
+  "c_uf": 10.0,
+  "tolerance_pct": 10,
+  "tempco_pct": 15,
+  "v_rated": 50,
+  "dielectric": "X7R",
+  "case": "1210 (3225 metric)",
+  "height_mm": 2.8,
+  "footprint": "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder",
+  "dc_bias_uf_typ": {
+   "0": 10.0,
+   "10": 8.3,
+   "15": 7.0,
+   "25": 4.4,
+   "35": 3.0,
+   "50": 2.0
+  },
+  "dc_bias_source": "TDK Product Center 'DC Bias Characteristic' graph of this MPN, read off the screen by eye 2026-11-09 (+-0.3 uF); TDK notes the graph is for reference only and not guaranteed. Typical values, 25 C.",
+  "used_for": "C_12S1, C_LCP1, C_LCM1, C_TPSO1, C_9",
+  "notes": "Effective capacitance with tolerance and temperature = typical at the rail voltage x 0.90 x 0.85 (values.json C_*_EFF_MIN). TI SBVS125D section 9.1.2.1 needs at least 2.2 uF at IN and OUT, recommends 10 uF. KiCad's land (gap 1.8 mm) is slightly narrower than TDK's recommended 2.0-2.4 mm; hand-soldered."
  }
 }

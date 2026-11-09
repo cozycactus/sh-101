@@ -43,30 +43,30 @@ PLACEMENT = {
     # Connectors on the rear edge, under the cable pass
     "J_12V1": (13.0, 3.5, 90),
     "J_POWER1": (23.0, 3.5, 90),
-    "J_RAW1": (67.0, 3.5, 270),
-    "J_OP1": (78.0, 3.5, 270),
-    "J_9V1": (103.0, 3.5, 270),
+    "J_RAW1": (70.0, 3.5, 270),
+    "J_OP1": (76.5, 3.5, 270),
+    "J_9V1": (101.5, 3.5, 270),
     # Input
-    "F_IN1": (13.0, 9.0, 0),
-    "D_REV1": (30.0, 14.0, 180),
+    "F_IN1": (13.0, 11.0, 0),
+    "D_REV1": (30.0, 14.5, 180),
     "C_IN1": (36.0, 11.0, 0),
     # Modules
     "M2": (12.0, 30.0, 90),
     "M1": (26.0, 30.0, 90),
-    "C_12S1": (19.5, 35.0, 0),
+    "C_12S1": (21.5, 34.0, 0),
     "R_PRE1": (6.5, 38.5, 0),
     # LC
     "L_M1": (14.0, 46.0, 0),
     "L_P1": (40.0, 30.0, 0),
-    "C_LCP1": (45.0, 38.0, 0),
-    "C_LCM1": (47.0, 22.0, 0),
-    # Raw - strip
+    "C_LCP1": (47.5, 38.0, 0),
+    # Raw - strip (C_LCM1 is the TPS7A3001 input capacitor: on the regulator half, next to IN, EN and GND)
+    "C_LCM1": (57.6, 19.9, 270),
     "U_RAWM1": (60.0, 24.5, 180),
     "D_TVSM1": (59.5, 9.5, 0),
     "D_SM1": (58.5, 14.0, 0),
-    "R_TPSBOT1": (63.5, 17.5, 0),
-    "R_TPSTOP1": (73.66, 21.0, 180),
-    "C_TPSO1": (71.0, 27.0, 180),
+    "R_TPSBOT1": (64.34, 19.5, 0),
+    "R_TPSTOP1": (74.5, 24.5, 180),
+    "C_TPSO1": (65.6, 28.8, 90),
     "F_RAWM1": (77.5, 22.0, 90),
     "C_NR1": (58.5, 29.0, 270),
     # Raw + strip
@@ -80,7 +80,7 @@ PLACEMENT = {
     # +9 V strip
     "U_9": (108.0, 22.0, 180),
     "F_9": (102.92, 13.0, 270),
-    "C_9": (106.0, 18.0, 0),
+    "C_9": (107.5, 18.0, 0),
     "D_TVS9": (106.5, 9.5, 0),
     "D_S9": (106.5, 14.0, 0),
     "R_9TOP1": (100.0, 28.0, 0),
@@ -88,7 +88,10 @@ PLACEMENT = {
 }
 
 # Vias joining SMD ground pads to the B.Cu pour: board x, y
-GND_VIAS = [(57.5, 11.3), (85.0, 9.5), (108.5, 11.3), (60.0, 24.0), (60.0, 25.0)]
+GND_VIAS = [
+    (57.5, 11.3), (85.0, 9.5), (108.5, 11.3), (60.0, 24.0), (60.0, 25.0),
+    (59.5, 18.34), (63.7, 30.36), (111.2, 18.0), (25.2, 34.0), (51.2, 38.0),
+]
 VIA_DIA, VIA_DRILL = 0.6, 0.3
 
 
@@ -292,12 +295,23 @@ def add_gnd_pour(board, net):
     return zone
 
 
-TEXT_H = 0.8
-TEXT_T = 0.12
+TEXT_H = 1.0  # JLCPCB minimum, panels/fab.md
+TEXT_T = 0.15
+CHAR_W = 0.98  # stroke font advance per character at TEXT_H, measured on the 0.8 mm first pass x 1.25
+
+# Silkscreen signal names by connector pin, read at the header side facing the cable
+PIN_LABELS = {
+    "J_12V1": {"1": "VIN", "2": "GND"},
+    "J_POWER1": {"1": "P12", "2": "12S"},
+    "J_RAW1": {"1": "RAW+", "2": "RAW-", "3": "GND"},
+    "J_OP1": {"1": "RAW+", "2": "RAW-"},
+    "J_9V1": {"1": "+9V", "2": "NC"},
+}
+LABEL_START_Y = 5.7  # first text row below the header courtyard, rotated text runs +y
 
 
 def text_box(x, y, text):
-    w = max(1, len(text)) * 0.78
+    w = max(1, len(text)) * CHAR_W
     h = TEXT_H * 1.7
     return x - w / 2, y - h / 2, x + w / 2, y + h / 2
 
@@ -306,11 +320,32 @@ def boxes_overlap(a, b, margin=0.0):
     return not (a[2] + margin <= b[0] or b[2] + margin <= a[0] or a[3] + margin <= b[1] or b[3] + margin <= a[1])
 
 
-def place_refs(board, data):
+def add_pin_labels(board, data):
+    """Vertical signal names under each connector pin; returns their boxes so references avoid them."""
+    boxes = []
+    pads = {(p["ref"], p["number"]): p for p in data["pads"]}
+    for ref, labels in PIN_LABELS.items():
+        for number, name in labels.items():
+            pad = pads[(ref, number)]
+            length = len(name) * CHAR_W
+            cy = LABEL_START_Y + length / 2
+            text = pcbnew.PCB_TEXT(board)
+            text.SetText(name)
+            text.SetLayer(pcbnew.F_SilkS)
+            text.SetPosition(vec(pad["x"], cy))
+            text.SetTextSize(pcbnew.VECTOR2I(mm(TEXT_H), mm(TEXT_H)))
+            text.SetTextThickness(mm(TEXT_T))
+            text.SetTextAngleDegrees(90)
+            board.Add(text)
+            half = TEXT_H * 1.7 / 2
+            boxes.append((pad["x"] - half, cy - length / 2, pad["x"] + half, cy + length / 2))
+    return boxes
+
+
+def place_refs(board, data, taken):
     """Each reference outside the parts' pads, other parts' bodies and other references."""
     pads = data["pads"]
     courts = data["courtyards"]
-    taken = []
     order = sorted(board.Footprints(), key=lambda f: f.GetReference())
     for fp in order:
         ref = fp.GetReference()
@@ -321,10 +356,10 @@ def place_refs(board, data):
         cx0, cy0, cx1, cy1 = courts[ref]
         mx, my = (cx0 + cx1) / 2, (cy0 + cy1) / 2
         best = None
-        bw = len(ref) * 0.78 / 2 + 0.25
+        bw = len(ref) * CHAR_W / 2 + 0.25
         bh = TEXT_H * 1.7 / 2 + 0.25
         candidates = []
-        for off in (0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 7.0):
+        for off in [k * 0.25 for k in range(0, 33)]:
             for dx in (-off, off, 0):
                 candidates.extend([(mx + dx, cy0 - bh - 0.05), (mx + dx, cy1 + bh + 0.05)])
             for dy in (-off, off, 0):
@@ -375,7 +410,7 @@ def stage_finish():
 
     gnd = net_item("GND")
     zone = add_gnd_pour(board, gnd)
-    place_refs(board, data)
+    place_refs(board, data, add_pin_labels(board, data))
 
     title = pcbnew.PCB_TEXT(board)
     title.SetText("SH-101 POWER REV A")

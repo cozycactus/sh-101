@@ -31,6 +31,9 @@ CHOKE_KEEPOUT = [
     (42.5, 30.0, 5.5, {"+24", "LC_P"}),
     (16.5, 46.0, 5.5, {"-12RAW", "LC_M"}),
 ]
+# C_NR1, the noise-reduction node of the TPS7A3001: other nets keep out of it, rectangle x0, y0, x1, y1
+NR_KEEPOUT = (56.0, 27.0, 61.0, 36.5)
+NR_OWN = {"NR_M", "GND"}
 
 WIDTHS = {
     "VIN": 0.8, "VINF": 0.8, "P12": 0.8, "+12S": 0.8, "+24": 0.8, "-12RAW": 0.8,
@@ -117,6 +120,11 @@ class Grid:
                 inside = np.hypot(xx - cx, yy - cy) <= radius + half
                 masks[0] |= inside
                 masks[1] |= inside
+        if net.lstrip("/") not in NR_OWN:
+            i0, j0 = self.cell(NR_KEEPOUT[0] - half, NR_KEEPOUT[1] - half)
+            i1, j1 = self.cell(NR_KEEPOUT[2] + half, NR_KEEPOUT[3] + half)
+            masks[0][i0 : i1 + 1, j0 : j1 + 1] = True
+            masks[1][i0 : i1 + 1, j0 : j1 + 1] = True
         for pad in self.pads:
             if pad["npth"]:
                 inflate = 1.0 + half
@@ -306,6 +314,9 @@ def tps_preroutes(pad_at):
     y_j = 24.4  # on the routing grid: the router starts from this column point
     segs.append(("LC_M", "F", 0.5, x_j, pin["5"]["y"], x_j, y_j))
     segs.append(("LC_M", "F", 0.5, x_j, y_j, x_j, pin["8"]["y"]))
+    # Input capacitor: EN pin straight to C_LCM1 (regulator half, short return to the PowerPAD)
+    cap = pad_at("C_LCM1", "2")
+    segs.append(("LC_M", "F", 0.5, pin["5"]["x"], pin["5"]["y"], cap["x"], cap["y"]))
     # NR drops through a via and leaves under the IN/EN loop on B.Cu
     x_v, y_v = 56.72, 24.3
     segs.append(("NR_M", "F", 0.3, pin["6"]["x"], pin["6"]["y"], x_v, y_v))
@@ -327,6 +338,12 @@ def gnd_stubs(pad_at):
     segs.append(("GND", "F", 0.6, 57.5, 11.3, *_xy(pad_at("D_TVSM1", "1"))))
     segs.append(("GND", "F", 0.6, 85.0, 9.5, *_xy(pad_at("D_TVSP1", "2"))))
     segs.append(("GND", "F", 0.6, 108.5, 11.3, *_xy(pad_at("D_TVS9", "2"))))
+    # 1210 ceramics: short stub to the via next to the ground pad
+    segs.append(("GND", "F", 0.6, 59.5, 18.34, *_xy(pad_at("C_LCM1", "1"))))
+    segs.append(("GND", "F", 0.6, 63.7, 30.36, *_xy(pad_at("C_TPSO1", "1"))))
+    segs.append(("GND", "F", 0.6, 111.2, 18.0, *_xy(pad_at("C_9", "2"))))
+    segs.append(("GND", "F", 0.6, 25.2, 34.0, *_xy(pad_at("C_12S1", "2"))))
+    segs.append(("GND", "F", 0.6, 51.2, 38.0, *_xy(pad_at("C_LCP1", "2"))))
     return segs
 
 
@@ -371,7 +388,7 @@ def main():
         vias.append({"net": "GND", "x": x, "y": y})
         grid.vias.append(("GND", x, y, VIA_R))
 
-    pre_connected = {real["LC_M"]: {("U_RAWM1", "5"), ("U_RAWM1", "8")}, real["NR_M"]: {("U_RAWM1", "6"), ("C_NR1", "1")}}
+    pre_connected = {real["LC_M"]: {("U_RAWM1", "5"), ("U_RAWM1", "8"), ("C_LCM1", "2")}, real["NR_M"]: {("U_RAWM1", "6"), ("C_NR1", "1")}}
 
     nets = {}
     for pad in data["pads"]:
