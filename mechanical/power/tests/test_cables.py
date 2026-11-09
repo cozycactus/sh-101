@@ -18,7 +18,7 @@ import netlist
 SIGNALS = {
     'Сигнал 1': ('J14', 'J_J14', [('1','1','Net-(J14-Pin_1)','VCO_MOD_IN'), ('4','4','+5V','5V'), ('6','6','Net-(J14-Pin_6)','CV_PORT'), ('8','8','/GATE_IN','GATE_TAP')]),
     'Сигнал 2': ('J10', 'J_J10', [('1','1','+14V','14V'), ('2','2','Net-(D17-K)','OCT_COM'), ('3','3','Net-(D18-K)','OCT_COM'), ('4','4','Net-(J10-Pin_4)','PORTA_OFF'), ('5','5','Net-(J10-Pin_5)','OCT_COM')]),
-    'Сигнал 3': ('J4', 'J_J4', [('70','1','Net-(J3-Pin_2)','5V'), ('71','2','Net-(J3-Pin_3)','5V'), ('72','3','Net-(J4-Pin_3)','VCO_MOD'), ('73','4','Net-(J4-Pin_4)','CV_FOLLOW')]),
+    'Сигнал 3': ('J4', 'J_J4', [('70','1','Net-(J3-Pin_2)','VCF_BEND'), ('71','2','Net-(J3-Pin_3)','5V'), ('72','3','Net-(J4-Pin_3)','VCO_MOD'), ('73','4','Net-(J4-Pin_4)','CV_FOLLOW')]),
     'Сигнал 4': ('J6', 'J_J6', [('111','111','/VCA_OUT','VCA_OUT')]),
     'Сигнал 5': ('J13', 'J_J13', list(zip(map(str,range(3,13)), map(str,range(3,13)), ['Net-(J13-Pin_3)','/CLK_IN','/CLK','/GATE_OUT','/CV_IN','/GATE_IN','/CV_OUT','GNDPWR','+9V','-5V'], ['HOLD','CLK_IN','CLK','GATE_OUT','CV_IN','GATE_IN','CV_OUT','GND','9V','M5V'])))
 }

@@ -47,6 +47,7 @@ CONTROLS = {
     "J_OUT1": 68.0,
     "RV_PORT1": 98.0,
     "S_PORT1": 122.0,
+    "J_VCFIN1": 140.0,
     "J_CVIN1": 152.0,
     "J_GATEIN1": 174.0,
     "J_CLKIN1": 196.0,

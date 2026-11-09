@@ -27,11 +27,13 @@ RING = [(82.5, 18.65), (85.2, 18.65), (85.2, 14.6), (92.7, 14.6), (92.7, 26.4), 
 RING_TIES = [("U1", "2", (82.5, 22.46)), ("U1", "1", (82.5, 25.0))]
 NODE_WIDTH = 0.4
 
-WIDTHS = {"POWER_A": 0.8, "POWER_B": 0.8, "RAW+": 0.6, "RAW-": 0.6, "P15V": 0.5, "9V": 0.5, "14V": 0.5, "5V": 0.5}
-DEFAULT_WIDTH = 0.4
+# Signals 0.3 mm (a 22 mm strip, 12 panel parts in a row: long runs share the lanes above and below the jack row).
+WIDTHS = {"POWER_A": 0.8, "POWER_B": 0.8, "RAW+": 0.6, "RAW-": 0.6, "P15V": 0.5, "9V": 0.5, "14V": 0.4, "5V": 0.4}
+DEFAULT_WIDTH = 0.3
 ORDER = ["POWER_A", "POWER_B", "RAW+", "RAW-", "P15V", "14V", "5V", "9V", "M5V", "CV_PORT", "PORT_GATE", GUARD_NET,
          "VOL_W", "VCA_OUT", "AUD_BUF", "MOD_SUM", "MOD_REF", "VCO_MOD", "VCO_MOD_IN", "TR5_B", "TR4_B", "TR5_C", "TR4_C"]
 SPINE_WIDTH = 1.0
+B_COST = float(os.environ.get("IO_BCOST", "2.0"))  # B.Cu carries the pour, but long runs need both layers
 FIRST = ["RAW-", "P15V", "MOD_REF", "MOD_SUM", "VCO_MOD", "PORTA_OFF", "M5V", "5V", "CV_PORT", "PORT_GATE", GUARD_NET, "VCO_MOD_IN", "14V", "GATE_TAP", "HOLD", "CLK_IN", "CLK", "GATE_OUT", "CV_IN", "GATE_IN", "CV_OUT", "9V", "MUTE_D"]
 
 
@@ -63,7 +65,7 @@ def setup_rp():
     rp.MARGIN = 0.05
     rp.EDGE_CLEAR = 0.5
     rp.VIA_COST = 9.0
-    rp.B_COST = 2.0
+    rp.B_COST = B_COST
     rp.TURN_COST = 0.8
     rp.TPS_REF = "U1"  # DIP pads 1.6 on 2.54 pitch: a 0.4 mm track passes between them at 0.2 clearance (project rule, sh101-io-1u.kicad_dru)
     rp.TPS_CLEAR = 0.15
@@ -269,13 +271,16 @@ def main():
     rp.B_COST = 1.0
     route_spine(grid, data, real, segments, vias, index)
     grid.spine_only_b = False
-    rp.B_COST = 2.0
+    rp.B_COST = B_COST
+    protected = (len(segments), len(vias), len(grid.tracks), len(grid.vias))  # hand-drawn copper and the spine stay
 
     for net in first:
         route_net(grid, net, nets, pre_connected, segments, vias, failed)
 
     for net in rest:
         route_net(grid, net, nets, pre_connected, segments, vias, failed)
+
+    rip_up_and_retry(grid, nets, pre_connected, segments, vias, failed, protected, random.Random(int(seed or 0)))
 
     suffix = f"-{seed}" if seed else ""
     (WORK / f"io-routes{suffix}.json").write_text(json.dumps({"segments": segments, "vias": vias}, indent=0))
@@ -287,6 +292,91 @@ def main():
         names = [f[0] for f in failed]
         (WORK / "io-priority.json").write_text(json.dumps(list(dict.fromkeys(names + prio))))
         raise SystemExit(1)
+
+
+RIP_ATTEMPTS = 40
+
+
+def _sample(a, b, step=0.1):
+    n = max(1, int(math.dist(a, b) / step))
+    return [(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n) for k in range(n + 1)]
+
+
+def _dist_point_seg(p, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    length2 = dx * dx + dy * dy or 1.0
+    t = max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / length2))
+    return math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1])
+
+
+def _rip(grid, net, segments, vias, protected, failed):
+    """Remove every routed (not hand-drawn) piece of a net."""
+    seg_n, via_n, track_n, gvia_n = protected
+    segments[seg_n:] = [s for s in segments[seg_n:] if s["net"] != net]
+    vias[via_n:] = [v for v in vias[via_n:] if v["net"] != net]
+    grid.tracks[track_n:] = [t for t in grid.tracks[track_n:] if t[0] != net]
+    grid.vias[gvia_n:] = [v for v in grid.vias[gvia_n:] if v[0] != net]
+    failed[:] = [f for f in failed if f[0] != net]
+
+
+def _blockers(grid, net, nets, pre_connected, segments, vias, protected):
+    """Nets whose routed copper lies on the path this net would take if only hand-drawn copper were in the way."""
+    seg_n, via_n, track_n, gvia_n = protected
+    saved_tracks, saved_vias = list(grid.tracks[track_n:]), list(grid.vias[gvia_n:])
+    saved_segments, saved_seg_vias = list(segments[seg_n:]), list(vias[via_n:])
+    grid.tracks[track_n:] = []
+    grid.vias[gvia_n:] = []
+    segments[seg_n:] = []
+    vias[via_n:] = []
+    trial = []
+    route_net(grid, net, nets, pre_connected, segments, vias, trial)
+    new_tracks, new_vias = list(grid.tracks[track_n:]), list(grid.vias[gvia_n:])
+    grid.tracks[track_n:] = saved_tracks
+    grid.vias[gvia_n:] = saved_vias
+    segments[seg_n:] = saved_segments
+    vias[via_n:] = saved_seg_vias
+    if trial:
+        return None
+    hit = set()
+    for _n, layer, x0, y0, x1, y1, width in new_tracks:
+        for point in _sample((x0, y0), (x1, y1)):
+            for other in saved_tracks:
+                if other[1] == layer and _dist_point_seg(point, other[2:4], other[4:6]) < (width + other[6]) / 2 + rp.CLEAR:
+                    hit.add(other[0])
+            for other in saved_vias:
+                if math.hypot(point[0] - other[1], point[1] - other[2]) < width / 2 + other[3] + rp.CLEAR:
+                    hit.add(other[0])
+    for _n, x, y, radius in new_vias:
+        for other in saved_tracks:
+            if _dist_point_seg((x, y), other[2:4], other[4:6]) < radius + other[6] / 2 + rp.CLEAR:
+                hit.add(other[0])
+        for other in saved_vias:
+            if math.hypot(x - other[1], y - other[2]) < radius + other[3] + rp.CLEAR:
+                hit.add(other[0])
+    hit.discard(net)
+    return hit
+
+
+def rip_up_and_retry(grid, nets, pre_connected, segments, vias, failed, protected, rnd):
+    """For a net that found no way: take up the nets on its unobstructed path, route it first, then route them again."""
+    for attempt in range(RIP_ATTEMPTS):
+        if not failed:
+            break
+        net = rnd.choice(sorted({f[0] for f in failed}))
+        _rip(grid, net, segments, vias, protected, failed)
+        blockers = _blockers(grid, net, nets, pre_connected, segments, vias, protected)
+        if blockers is None:
+            print(f"rip-up {attempt}: {net} has no path even alone")
+            route_net(grid, net, nets, pre_connected, segments, vias, failed)
+            continue
+        for victim in blockers:
+            _rip(grid, victim, segments, vias, protected, failed)
+        route_net(grid, net, nets, pre_connected, segments, vias, failed)
+        victims = sorted(blockers)
+        rnd.shuffle(victims)
+        for victim in victims:
+            route_net(grid, victim, nets, pre_connected, segments, vias, failed)
+        print(f"rip-up {attempt}: {net}, took up {len(blockers)} nets, {len(failed)} connections still open", flush=True)
 
 
 def route_net(grid, net, nets, pre_connected, segments, vias, failed):

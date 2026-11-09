@@ -116,6 +116,28 @@ def test_vco_mod():
     assert (sim.run("vco_mod", dict(v13=6.5))["v72"] - 5.0) / 1.5 == pytest.approx(-.667, rel=.02)
 
 
+@pytest.mark.parametrize("vcv", [0, 1, -1, 5, -5, 10, -10])
+def test_vcf_in_output(vcv):
+    r = sim.run("vcf_in", dict(vcv=vcv))
+    print(f"VCF IN {vcv:+} V: pad 70 = {r['v70']:.4f} V")
+    assert r["v70"] == pytest.approx(5.0 + 0.47 * vcv, abs=.02), r
+
+
+def test_vcf_in_open_jack_is_five_volts():
+    v = sim.run("vcf_in", {})["v70"]
+    print(f"VCF IN open jack: pad 70 = {v:.4f} V")
+    assert v == pytest.approx(5.0, abs=.05)
+
+
+def test_vcf_in_clipping_limits():
+    # Output limits with +15 / -10 V rails: reported, and outside the usual +/-10 V CV.
+    hi = sim.run("vcf_in", dict(vcv=40))["v70"]
+    lo = sim.run("vcf_in", dict(vcv=-40))["v70"]
+    print(f"VCF IN clip: high {hi:.3f} V (CV {(hi - 5) / 0.47:+.1f} V), low {lo:.3f} V (CV {(lo - 5) / 0.47:+.1f} V)")
+    assert 10 < hi < 15
+    assert -10 < lo < 0
+
+
 @pytest.mark.parametrize("model", sim.JFET_MODELS)
 def test_portamento_modes(model):
     ideal = values()["VR2"] * values()["C10"] * 1e3

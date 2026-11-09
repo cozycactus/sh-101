@@ -52,6 +52,7 @@ PLACEMENT = {
     "J_OUT1": (68.0, ROW_Y, 0),
     "RV_PORT1": (98.0, ROW_Y, 270),
     "S_PORT1": (122.0, ROW_Y, 90),
+    "J_VCFIN1": (140.0, ROW_Y, 0),
     "J_CVIN1": (152.0, ROW_Y, 0),
     "J_GATEIN1": (174.0, ROW_Y, 0),
     "J_CLKIN1": (196.0, ROW_Y, 0),
@@ -75,9 +76,14 @@ PLACEMENT = {
     "R16": (123.25, 27.3, 0),
     "R14": (135.65, 9.15, 0),
     "R18": (135.65, 12.25, 0),
-    "R15": (135.4, 15.4, 0),
-    "C11": (135.4, 18.5, 0),
-    "D2": (135.4, 21.6, 0),
+    "R15": (153.16, 25.6, 180),
+    "C11": (140.7, 25.6, 180),
+    "D2": (99.16, 30.4, 180),
+    # VCF IN (U1D): low bottom row, below the window
+    "R_VCFFB1": (74.8, 31.5, 0),
+    "R_VCFG1": (60.1, 31.5, 180),
+    "R_VCFREF1": (101.5, 30.4, 0),
+    "R_VCFIN1": (124.06, 30.4, 180),
     # VCO MOD
     "R_MODFB1": (63.85, 9.05, 0),
     "R_MODIN1": (62.4, 28.6, 0),
@@ -115,6 +121,7 @@ PLACEMENT = {
 SIDE.update({r: "B" for r in ("J_POWER1", "J_J6", "J_J13", "J_J14", "J_J10", "J_J4", "J_OP1", "C_U1P1", "C_U1M1")})
 
 VIA_DIA, VIA_DRILL = 0.6, 0.3
+SOLID_GND_PADS = {("J_VCFIN1", "4"), ("C10", "2")}
 
 
 def mm(value):
@@ -375,7 +382,7 @@ CHAR_W = 0.98
 PIN_LABELS = {
     "J_J14": {"1": "MOD", "4": "5V", "6": "CV", "8": "GATE"},
     "J_J10": {"1": "14V", "2": "OCT", "4": "POFF"},
-    "J_J4": {"1": "5V", "3": "MOD", "4": "CV"},
+    "J_J4": {"1": "BEND", "2": "5V", "3": "MOD", "4": "CV"},
     "J_J6": {"111": "VCA"},
     "J_J13": {"3": "HOLD", "4": "CLKI", "5": "CLK", "6": "GATO", "7": "CVIN", "8": "GATI", "9": "CVO", "10": "GND", "11": "9V", "12": "-5V"},
     "J_OP1": {"1": "RAW+", "2": "RAW-"},
@@ -496,6 +503,11 @@ def stage_finish():
     for via in routes["vias"]:
         add_via(board, net_item(via["net"]), via["x"], via["y"], via.get("dia", VIA_DIA), via.get("drill", VIA_DRILL))
 
+    # Tracks leave these two ground pads a single thermal spoke: connected solid to the pour.
+    for fp in board.Footprints():
+        for pad in fp.Pads():
+            if (fp.GetReference(), pad.GetNumber()) in SOLID_GND_PADS:
+                pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     zone = add_gnd_pour(board, net_item("GND"))
     taken = add_pin_labels(board, data)
     place_refs(board, data, taken)
@@ -603,7 +615,7 @@ def write_panel_map(board):
     kinds = {"S_POWER1": "switch", "S_PORT1": "switch", "RV_VOL1": "pot", "RV_PORT1": "pot"}
     for fp in board.Footprints():
         ref = fp.GetReference()
-        if ref in ("S_POWER1", "RV_VOL1", "J_OUT1", "RV_PORT1", "S_PORT1", "J_CVIN1", "J_GATEIN1", "J_CLKIN1", "J_HOLD1", "J_CVOUT1", "J_GATEOUT1"):
+        if ref in ("S_POWER1", "RV_VOL1", "J_OUT1", "RV_PORT1", "S_PORT1", "J_VCFIN1", "J_CVIN1", "J_GATEIN1", "J_CLKIN1", "J_HOLD1", "J_CVOUT1", "J_GATEOUT1"):
             bx, by = to_board(fp.GetPosition())
             controls[ref] = {
                 "x": round(bx + PANEL_OFFSET[0], 3),

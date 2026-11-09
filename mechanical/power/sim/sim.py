@@ -57,6 +57,7 @@ def _model_files(name):
         "psu": ("LM317", "UA78L15ACLP", "TPS7A3001DGNR"),
         "portamento": ("2SK208-GR", "TL074CN"),
         "vco_mod": ("TL074CN",),
+        "vcf_in": ("TL074CN",),
         "audio": ("TL074CN",),
     }[name]
     files = [parts[part]["simulation_model"]["file"] for part in devices]
@@ -116,6 +117,13 @@ def _render(name: str, params: dict):
     elif name == "vco_mod":
         env["V13"] = float(params.get("v13", 5))
         control = "tran 10u 2m\nwrdata {DAT} v(v72)"
+    elif name == "vcf_in":
+        # No plug: the jack's switch ties the tip to GND. With a plug: a low-impedance CV source.
+        if params.get("vcv") is None:
+            env["VCF_JACK"] = "Rswitch tip 0 0.05"
+        else:
+            env["VCF_JACK"] = f"Vcv tip 0 {_fmt(params['vcv'])}"
+        control = "tran 10u 2m\nwrdata {DAT} v(v70) v(plus) v(minus)"
     elif name == "audio":
         vca, amp = float(params.get("vca", 5)), float(params.get("ac", 0))
         vol = float(params.get("volume", 1))
@@ -245,6 +253,8 @@ def _metrics(name, params, time, vectors):
                     glide_on_gate_edge=bool(pulse and abs(time[edge[0]] - tcv) < .002 and tau_ms > 5))
     if name == "vco_mod":
         return {"v72": float(vectors[0][-1])}
+    if name == "vcf_in":
+        return {"v70": float(vectors[0][-1]), "v_plus": float(vectors[1][-1]), "v_minus": float(vectors[2][-1])}
     out = vectors[0]
     if params.get("power_step"):
         # Include the entire startup and release, not a permanently active mute.

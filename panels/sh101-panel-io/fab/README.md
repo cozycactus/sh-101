@@ -41,7 +41,7 @@ Upload: `sh101-panel-io-jlcpcb.zip` (all Gerbers and both drill files, plain Eng
 
 - **NPTH milled slots/holes on Edge.Cuts** (`*-Edge_Cuts.gm1`): the 279.06 × 39.65 outline plus 2 slots
   (slots 3.78 mm wide; JLC aluminium minimum slot width 1.6 mm) and the milled round
-  holes RV_VOL1 ⌀6.4, J_OUT1 ⌀8.4, RV_PORT1 ⌀6.4, J_CVIN1 ⌀8.4, J_GATEIN1 ⌀8.4, J_CLKIN1 ⌀8.4, J_HOLD1 ⌀8.4, J_CVOUT1 ⌀8.4, J_GATEOUT1 ⌀8.4 (JLC drills only up to 6.3 mm). Corners of the slots are rounded with r 0.8 mm
+  holes RV_VOL1 ⌀6.4, J_OUT1 ⌀8.4, RV_PORT1 ⌀6.4, J_VCFIN1 ⌀8.4, J_CVIN1 ⌀8.4, J_GATEIN1 ⌀8.4, J_CLKIN1 ⌀8.4, J_HOLD1 ⌀8.4, J_CVOUT1 ⌀8.4, J_GATEOUT1 ⌀8.4 (JLC drills only up to 6.3 mm). Corners of the slots are rounded with r 0.8 mm
   (JLC does not publish the aluminium router radius; a 1.6 mm cutter is assumed from the 1.6 mm minimum slot —
   confirm at the engineering review).
 - **Drilled, non-plated** (`*-NPTH.drl`): 7 × ⌀3.2 — Eurorack rail holes (6), panel standoff holes (1). Do not plate. `*-PTH.drl` is empty
@@ -53,5 +53,5 @@ Upload: `sh101-panel-io-jlcpcb.zip` (all Gerbers and both drill files, plain Eng
 - Gerber X2 with netlist attributes, Protel extensions, 4.6 mm; Excellon mm, decimal, absolute origin. No Gerber job
   file: KiCad's would declare 2 copper layers (KiCad always has two), which contradicts the 1-layer order.
 
-Before paying, open the zip in JLC's Gerber viewer and check: the outline is 279.06 × 39.65, all 2 slots and 9 large
+Before paying, open the zip in JLC's Gerber viewer and check: the outline is 279.06 × 39.65, all 2 slots and 10 large
 round holes are cut, the silkscreen is complete and no order number is placed on the face.

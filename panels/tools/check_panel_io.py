@@ -68,7 +68,7 @@ def run(board=make.BOARD, panel=make.OUT, panel_map=make.MAP):
     if tuple(m['panel_size']) != (279.06,39.65):
         msgs.append('panel_map: unexpected panel_size')
     # Independent coordinates are contractual; do not silently accept a moved source.
-    for o,x in zip(ops,(20,46,68,98,122,152,174,196,218,240,262)):
+    for o,x in zip(ops,(20,46,68,98,122,140,152,174,196,218,240,262)):
         if math.dist((o.cx,o.cy),(x,18.85))>TOL:
             msgs.append(f'{o.ref}: source axis no longer matches specified ({x},18.85)')
         entry = m['controls'][o.ref]

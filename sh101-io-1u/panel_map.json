@@ -25,50 +25,14 @@
   "note": "Left-end M3 standoff; Task 6 adds a 3.2 mm panel hole here, black ISO 7380 M3x6 on the panel face. Standoff 970130321 (13.0 mm) plus nylon MFW030A 0.51 mm M3 washer on the board side, 13.51 mm in all."
  },
  "controls": {
-  "J_CVOUT1": {
-   "x": 240.0,
+  "J_CVIN1": {
+   "x": 152.0,
    "y": 18.85,
    "rotation": 0.0,
    "kind": "jack"
   },
-  "RV_PORT1": {
-   "x": 98.0,
-   "y": 18.85,
-   "rotation": -90.0,
-   "kind": "pot"
-  },
-  "J_GATEOUT1": {
-   "x": 262.0,
-   "y": 18.85,
-   "rotation": 0.0,
-   "kind": "jack"
-  },
-  "S_POWER1": {
-   "x": 20.0,
-   "y": 18.85,
-   "rotation": 180.0,
-   "kind": "switch"
-  },
-  "J_OUT1": {
-   "x": 68.0,
-   "y": 18.85,
-   "rotation": 0.0,
-   "kind": "jack"
-  },
-  "J_CLKIN1": {
-   "x": 196.0,
-   "y": 18.85,
-   "rotation": 0.0,
-   "kind": "jack"
-  },
-  "RV_VOL1": {
-   "x": 46.0,
-   "y": 18.85,
-   "rotation": 90.0,
-   "kind": "pot"
-  },
-  "J_GATEIN1": {
-   "x": 174.0,
+  "J_VCFIN1": {
+   "x": 140.0,
    "y": 18.85,
    "rotation": 0.0,
    "kind": "jack"
@@ -79,17 +43,59 @@
    "rotation": 90.0,
    "kind": "switch"
   },
-  "J_CVIN1": {
-   "x": 152.0,
+  "J_CLKIN1": {
+   "x": 196.0,
    "y": 18.85,
    "rotation": 0.0,
    "kind": "jack"
+  },
+  "J_OUT1": {
+   "x": 68.0,
+   "y": 18.85,
+   "rotation": 0.0,
+   "kind": "jack"
+  },
+  "J_GATEIN1": {
+   "x": 174.0,
+   "y": 18.85,
+   "rotation": 0.0,
+   "kind": "jack"
+  },
+  "J_CVOUT1": {
+   "x": 240.0,
+   "y": 18.85,
+   "rotation": 0.0,
+   "kind": "jack"
+  },
+  "J_GATEOUT1": {
+   "x": 262.0,
+   "y": 18.85,
+   "rotation": 0.0,
+   "kind": "jack"
+  },
+  "RV_VOL1": {
+   "x": 46.0,
+   "y": 18.85,
+   "rotation": 90.0,
+   "kind": "pot"
+  },
+  "RV_PORT1": {
+   "x": 98.0,
+   "y": 18.85,
+   "rotation": -90.0,
+   "kind": "pot"
   },
   "J_HOLD1": {
    "x": 218.0,
    "y": 18.85,
    "rotation": 0.0,
    "kind": "jack"
+  },
+  "S_POWER1": {
+   "x": 20.0,
+   "y": 18.85,
+   "rotation": 180.0,
+   "kind": "switch"
   }
  }
 }

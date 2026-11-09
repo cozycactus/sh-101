@@ -2,7 +2,7 @@
   "generated_by": "panels/tools/make_panel_io.py",
   "board": "sh101-io-1u/sh101-io-1u.kicad_pcb",
   "panel_map": {
-    "note": "panel = board + panel_offset; board (0,0) is the outline's top-left corner, panel (0,0) the panel's top-left, seen from the front. F side of the board faces the panel; the panel rear plane is 13.0 mm in front of the F side.",
+    "note": "panel = board + panel_offset; board (0,0) is the outline's top-left corner, panel (0,0) the panel's top-left, seen from the front. F side of the board faces the panel; the panel rear plane is 13.5 mm in front of the F side.",
     "panel_size": [
       279.06,
       39.65
@@ -25,53 +25,17 @@
       "x": 35.0,
       "y": 18.85,
       "drill_board": 3.2,
-      "note": "Left-end M3 standoff; Task 6 adds a 3.2 mm panel hole here, black ISO 7380 M3x6 on the panel face. Standoff 970130321 (13.0 mm) plus 0.5 mm M3 flat washer on the board side, 13.5 mm in all."
+      "note": "Left-end M3 standoff; Task 6 adds a 3.2 mm panel hole here, black ISO 7380 M3x6 on the panel face. Standoff 970130321 (13.0 mm) plus nylon MFW030A 0.51 mm M3 washer on the board side, 13.51 mm in all."
     },
     "controls": {
-      "J_CVOUT1": {
-        "x": 240.0,
+      "J_CVIN1": {
+        "x": 152.0,
         "y": 18.85,
         "rotation": 0.0,
         "kind": "jack"
       },
-      "RV_PORT1": {
-        "x": 98.0,
-        "y": 18.85,
-        "rotation": -90.0,
-        "kind": "pot"
-      },
-      "J_GATEOUT1": {
-        "x": 262.0,
-        "y": 18.85,
-        "rotation": 0.0,
-        "kind": "jack"
-      },
-      "S_POWER1": {
-        "x": 20.0,
-        "y": 18.85,
-        "rotation": 180.0,
-        "kind": "switch"
-      },
-      "J_OUT1": {
-        "x": 68.0,
-        "y": 18.85,
-        "rotation": 0.0,
-        "kind": "jack"
-      },
-      "J_CLKIN1": {
-        "x": 196.0,
-        "y": 18.85,
-        "rotation": 0.0,
-        "kind": "jack"
-      },
-      "RV_VOL1": {
-        "x": 46.0,
-        "y": 18.85,
-        "rotation": 90.0,
-        "kind": "pot"
-      },
-      "J_GATEIN1": {
-        "x": 174.0,
+      "J_VCFIN1": {
+        "x": 140.0,
         "y": 18.85,
         "rotation": 0.0,
         "kind": "jack"
@@ -82,17 +46,59 @@
         "rotation": 90.0,
         "kind": "switch"
       },
-      "J_CVIN1": {
-        "x": 152.0,
+      "J_CLKIN1": {
+        "x": 196.0,
         "y": 18.85,
         "rotation": 0.0,
         "kind": "jack"
+      },
+      "J_OUT1": {
+        "x": 68.0,
+        "y": 18.85,
+        "rotation": 0.0,
+        "kind": "jack"
+      },
+      "J_GATEIN1": {
+        "x": 174.0,
+        "y": 18.85,
+        "rotation": 0.0,
+        "kind": "jack"
+      },
+      "J_CVOUT1": {
+        "x": 240.0,
+        "y": 18.85,
+        "rotation": 0.0,
+        "kind": "jack"
+      },
+      "J_GATEOUT1": {
+        "x": 262.0,
+        "y": 18.85,
+        "rotation": 0.0,
+        "kind": "jack"
+      },
+      "RV_VOL1": {
+        "x": 46.0,
+        "y": 18.85,
+        "rotation": 90.0,
+        "kind": "pot"
+      },
+      "RV_PORT1": {
+        "x": 98.0,
+        "y": 18.85,
+        "rotation": -90.0,
+        "kind": "pot"
       },
       "J_HOLD1": {
         "x": 218.0,
         "y": 18.85,
         "rotation": 0.0,
         "kind": "jack"
+      },
+      "S_POWER1": {
+        "x": 20.0,
+        "y": 18.85,
+        "rotation": 180.0,
+        "kind": "switch"
       }
     }
   },
@@ -218,6 +224,20 @@
       "cut": "edge"
     },
     {
+      "ref": "J_VCFIN1",
+      "shape": "circle",
+      "cx": 140.0,
+      "cy": 18.85,
+      "length": 0.0,
+      "width": 0.0,
+      "d": 8.4,
+      "angle": 0.0,
+      "r": 0.0,
+      "kind": "jack",
+      "note": "M8 x 0.75 thread; ISO 273 close clearance 8.4 mm (not a CLIFF drawing dimension)",
+      "cut": "edge"
+    },
+    {
       "ref": "J_CVIN1",
       "shape": "circle",
       "cx": 152.0,
@@ -308,31 +328,31 @@
     "frames": {
       "POWER": [
         12,
-        5.8,
+        6.3,
         28,
         32.4
       ],
       "OUTPUT": [
         39,
-        5.8,
+        6.3,
         80,
         32.4
       ],
       "PORTAMENTO": [
         84,
-        5.8,
-        135,
+        6.3,
+        132,
         32.4
       ],
       "INPUT": [
-        143,
-        5.8,
+        133.5,
+        6.3,
         228,
         32.4
       ],
       "CV / GATE OUT": [
         231,
-        5.8,
+        6.3,
         274,
         32.4
       ]
@@ -360,6 +380,12 @@
         "kind": "label",
         "ref": "RV_PORT1",
         "value": "PORTAMENTO",
+        "cap": 1.8
+      },
+      {
+        "kind": "label",
+        "ref": "J_VCFIN1",
+        "value": "VCF IN",
         "cap": 1.8
       },
       {

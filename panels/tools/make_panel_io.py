@@ -12,9 +12,10 @@ import panel_io_geom as geom
 
 ROOT = Path(__file__).resolve().parents[2]
 BOARD = ROOT / 'sh101-io-1u/sh101-io-1u.kicad_pcb'
+FRAME_TOP = 6.3
 MAP = BOARD.with_name('panel_map.json')
 OUT = ROOT / 'panels/sh101-panel-io/sh101-panel-io.kicad_pcb'
-LABELS = dict(zip(geom.REFS, ('POWER', 'VOLUME', 'OUT', 'PORTAMENTO', '', 'CV IN',
+LABELS = dict(zip(geom.REFS, ('POWER', 'VOLUME', 'OUT', 'PORTAMENTO', '', 'VCF IN', 'CV IN',
                             'GATE IN', 'EXT CLK IN', 'HOLD', 'CV OUT', 'GATE OUT')))
 
 
@@ -48,10 +49,11 @@ def build_graphics(outline, holes, openings):
     for label, y in (('ON',12.0),('OFF',26.0)):
         items.append(gfx.text_item('legend',o.ref,label,1.4,o.cx,y))
     # Same Helvetica, line weight and broken-title frames as the existing 1U panel.
-    frames = {name:(left,5.8,right,32.4) for name,left,right in (
-        ('POWER',12,28), ('OUTPUT',39,80), ('PORTAMENTO',84,135),
-        ('INPUT',143,228), ('CV / GATE OUT',231,274))}
-    items += tile._section_items(frames,5.8,32.4)
+    # FRAME_TOP clears the rail screw head at x 139.53 (y 3 + 2.85), which the INPUT frame now passes under.
+    frames = {name:(left,FRAME_TOP,right,32.4) for name,left,right in (
+        ('POWER',12,28), ('OUTPUT',39,80), ('PORTAMENTO',84,132),
+        ('INPUT',133.5,228), ('CV / GATE OUT',231,274))}
+    items += tile._section_items(frames,FRAME_TOP,32.4)
     lay = gfx.Layout(items=items,ticks={},detents={},frames=frames,
                      font=gfx.FONT_NAME,font_sha256=gfx.font().sha256)
     problems = tile.validate(lay,outline,holes,openings,gfx.load_fab())

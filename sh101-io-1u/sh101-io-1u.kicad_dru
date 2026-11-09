@@ -3,5 +3,5 @@
 # TL074 DIP pads 1.6 mm on a 2.54 mm pitch leave 0.94 mm between pads: a 0.4 mm track needs 0.2 clearance there, and the
 # driven guard ring passes between pins 3 and 4 at 0.2. Board default clearance is 0.25 mm (project setting).
 (rule "u1_dip_clearance"
-	(condition "A.intersectsCourtyard('U1') || B.intersectsCourtyard('U1')")
+	(condition "A.Type != 'Zone' && B.Type != 'Zone' && (A.intersectsCourtyard('U1') || B.intersectsCourtyard('U1'))")
 	(constraint clearance (min 0.19mm)))

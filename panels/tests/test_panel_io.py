@@ -5,6 +5,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from shapely.geometry import Point
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import check_panel
@@ -13,9 +14,9 @@ import panel_io_geom as gio
 import make_panel_io as make
 import check_panel_io as check
 
-REFS = ['S_POWER1', 'RV_VOL1', 'J_OUT1', 'RV_PORT1', 'S_PORT1', 'J_CVIN1',
+REFS = ['S_POWER1', 'RV_VOL1', 'J_OUT1', 'RV_PORT1', 'S_PORT1', 'J_VCFIN1', 'J_CVIN1',
         'J_GATEIN1', 'J_CLKIN1', 'J_HOLD1', 'J_CVOUT1', 'J_GATEOUT1']
-XS = [20, 46, 68, 98, 122, 152, 174, 196, 218, 240, 262]
+XS = [20, 46, 68, 98, 122, 140, 152, 174, 196, 218, 240, 262]
 
 @pytest.fixture(scope='module')
 def built():
@@ -61,7 +62,7 @@ def test_footprint_changes_drive_openings(tmp_path):
 
 def test_openings_clear_edge_and_holes(built):
     pnl = built[1]
-    assert len(pnl.cutouts) == 2 and len(pnl.holes) == 16
+    assert len(pnl.cutouts) == 2 and len(pnl.holes) == 17
     holes = [h.geom for h in pnl.holes if h.ref.startswith(('RAIL', 'H'))]
     cuts = [c.poly for c in pnl.cutouts] + [h.geom for h in pnl.holes if h.src == 'edge']
     for g in cuts:
@@ -74,11 +75,15 @@ def test_graphics_and_legends(built):
     ol, holes, ops = make.build()
     lay = make.build_graphics(ol, holes, ops)
     labels = {it.value for it in lay.items}
-    assert {'POWER', 'VOLUME', 'OUT', 'PORTAMENTO', 'CV IN', 'GATE IN',
+    assert {'POWER', 'VOLUME', 'OUT', 'PORTAMENTO', 'VCF IN', 'CV IN', 'GATE IN',
             'EXT CLK IN', 'HOLD', 'CV OUT', 'GATE OUT', 'OFF', 'ON', 'AUTO'} <= labels
     assert not any('ROLAND' in s.upper() or 'BENDER' in s.upper() for s in labels)
     assert check.check_legend_nets(make.BOARD, built[1], make.MAP) == []
     assert len(lay.frames) == 5
+    assert lay.frames['PORTAMENTO'][2] < lay.frames['INPUT'][0], 'frames must not touch'
+    head = Point(139.53, 3).buffer(2.85)
+    frame = next(it for it in lay.items if it.kind == 'frame' and it.ref == 'INPUT')
+    assert frame.geom.distance(head) >= 0.3
     assert built[1].silk
     cuts = [c.poly for c in built[1].cutouts] + [h.geom for h in built[1].holes]
     for s in built[1].silk:

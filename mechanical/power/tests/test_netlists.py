@@ -140,13 +140,15 @@ def test_hold_normal_to_ground(io):
     assert io["J_HOLD1", "T"] == io["J_J13", "3"] and io["J_HOLD1", "TN"] == "GND"
 
 
-def test_spare_opamp_section_at_5v(io):
-    assert io["U1", "12"] == io["J_J14", "4"]         # section 4 input + (TL074 pin 12)
+def test_vcf_in_jack_normal_to_ground(io):
+    assert io["J_VCFIN1", "TN"] == "GND"
+    assert io["J_VCFIN1", "T"] == io["R_VCFIN1", "1"]
 
 
-def test_unused_inputs_at_5v(io):
-    assert io["J_J4", "1"] == io["J_J4", "2"] == io["J_J14", "4"]
-    assert io["J_J4", "3"] != io["J_J14", "4"] and io["J_J4", "4"] != io["J_J14", "4"]
+def test_unused_input_at_5v(io):
+    assert io["J_J4", "2"] == io["J_J14", "4"]
+    for pin in ("1", "3", "4"):
+        assert io["J_J4", pin] != io["J_J14", "4"], pin
 
 
 def test_single_ground(io):
@@ -361,11 +363,29 @@ def test_mute_network(io):
     assert io["Q_TR8", "E"] == io["C14", "1"] == io["D5", "K"] and io["D5", "A"] == p9 and io["C14", "2"] == "GND"
 
 
-def test_spare_section_follower(io):
-    assert io["U1", "13"] == io["U1", "14"]
+def test_vcf_in_summer(io):
+    """U1D (TL074 pins 12 +, 13 -, 14 out): jack and +5 V into +, feedback and ground leg on -, output to pad 70."""
+    plus, minus, out = io["U1", "12"], io["U1", "13"], io["U1", "14"]
+    assert len({plus, minus, out}) == 3
+    assert io["R_VCFIN1", "2"] == io["R_VCFREF1", "2"] == plus
+    assert io["R_VCFREF1", "1"] == io["J_J14", "4"]
+    assert io["R_VCFFB1", "1"] == io["R_VCFG1", "1"] == minus
+    assert io["R_VCFFB1", "2"] == out == io["J_J4", "1"] == "/VCF_BEND"
+    assert io["R_VCFG1", "2"] == "GND"
 
 
-@pytest.mark.parametrize("jack", ["J_CVIN1", "J_GATEIN1", "J_CLKIN1", "J_HOLD1", "J_CVOUT1", "J_GATEOUT1", "J_OUT1"])
+@pytest.mark.parametrize("ref,ohms", [("R_VCFIN1", 100e3), ("R_VCFREF1", 47e3), ("R_VCFFB1", 47e3), ("R_VCFG1", 100e3)])
+def test_vcf_in_resistors(io_comps, ref, ohms):
+    assert parse_value(io_comps[ref]["value"]) == approx(ohms)
+    assert io_comps[ref]["footprint"] == "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+
+
+@pytest.mark.parametrize("ref,key", [("R_VCFIN1", "R_VCFIN"), ("R_VCFREF1", "R_VCFREF"), ("R_VCFFB1", "R_VCFFB"), ("R_VCFG1", "R_VCFG")])
+def test_vcf_in_values_match_simulation(io_comps, ref, key):
+    assert parse_value(io_comps[ref]["value"]) == approx(values()[key])
+
+
+@pytest.mark.parametrize("jack", ["J_VCFIN1", "J_CVIN1", "J_GATEIN1", "J_CLKIN1", "J_HOLD1", "J_CVOUT1", "J_GATEOUT1", "J_OUT1"])
 def test_jack_sleeve_and_ring(io, jack):
     assert io[jack, "S"] == "GND" and (jack, "R") not in io
 
@@ -393,7 +413,7 @@ def test_single_ground_connector_pin(io_board):
 
 
 def test_board_connectors_are_headers(io_board, power_board):
-    jacks = {"J_CVIN1", "J_GATEIN1", "J_CLKIN1", "J_HOLD1", "J_CVOUT1", "J_GATEOUT1", "J_OUT1"}
+    jacks = {"J_VCFIN1", "J_CVIN1", "J_GATEIN1", "J_CLKIN1", "J_HOLD1", "J_CVOUT1", "J_GATEOUT1", "J_OUT1"}
     for board in (io_board, power_board):
         for ref, comp in board.comps.items():
             if ref.startswith("J_") and ref not in jacks:

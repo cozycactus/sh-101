@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MAP = ROOT / 'sh101-io-1u/panel_map.json'
 PANEL_W, PANEL_H = 279.06, 39.65
 RAIL_D = 3.2
-REFS = ('S_POWER1', 'RV_VOL1', 'J_OUT1', 'RV_PORT1', 'S_PORT1', 'J_CVIN1',
+REFS = ('S_POWER1', 'RV_VOL1', 'J_OUT1', 'RV_PORT1', 'S_PORT1', 'J_VCFIN1', 'J_CVIN1',
         'J_GATEIN1', 'J_CLKIN1', 'J_HOLD1', 'J_CVOUT1', 'J_GATEOUT1')
 
 

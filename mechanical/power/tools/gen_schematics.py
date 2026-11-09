@@ -1172,13 +1172,6 @@ def build_io():
     s.wire((250, 128), (250, 132))
     s.gnd(250, 132)
     s.text(238, 125, "Ground flag")
-    # Spare section U1D: follower at +5 V
-    s.text(170, 158, "Spare section U1D: follower at +5 V, output free")
-    s.label("5V", 180, 166, left=True)
-    s.wire((180, 166), (184, 166))
-    s.part(f"{CUSTOM_LIB}:TL074", "U1", "TL074CN", 190, 168, unit=4, mpn="TL074CN", fp=FP_DIP14_GUARD, rt=(200, 164), vt=(200, 166))
-    s.wire((196, 168), (200, 168), (200, 174), (182, 174), (182, 170), (184, 170))
-    s.label("SPARE", 186, 174)
 
     # ---- Jacks and normalling ------------------------------------------------------------
     s.head(14, 184, "JACKS AND NORMALLING", "FC681375V panel jacks used as TS: ring not connected. Tip switch drawn closed (no plug), so with no plug an input reads the normalled net")
@@ -1230,13 +1223,54 @@ def build_io():
     conn(s, "J_J10", 302, 54, list("12345"),
          ["14V", "OCT_COM", "OCT_COM", "PORTA_OFF", "OCT_COM"], note="J_J10: to Rev-A J10", tie=[("2", "3")], skip=("3",))
     conn(s, "J_J4", 302, 68, list("1234"),
-         ["5V", "5V", "VCO_MOD", "CV_FOLLOW"], note="J_J4: to Rev-A J4", tie=[("1", "2")], skip=("2",))
+         ["VCF_BEND", "5V", "VCO_MOD", "CV_FOLLOW"], note="J_J4: to Rev-A J4")
     conn(s, "J_J6", 302, 80, ["110", "111"], [None, "VCA_OUT"], fp=FP_J6, note="J_J6: to Rev-A J6 pad 111")
     conn(s, "J_J13", 302, 100, [str(i) for i in range(3, 13)],
          ["HOLD", "CLK_IN", "CLK", "GATE_OUT", "CV_IN", "GATE_IN", "CV_OUT", "GND", "9V", "M5V"], fp=FP_J13,
          note="J_J13: to Rev-A J13 (pins 3-12)", stubs={"10": 4})
     conn(s, "J_OP1", 302, 118, ["1", "2"], ["RAW+", "RAW-"], note="J_OP1: power board J_OP1")
     conn(s, "J_POWER1", 302, 128, ["1", "2"], ["POWER_A", "POWER_B"], note="J_POWER1: power board J_POWER1")
+
+    # ---- VCF IN (drawn last so the existing #PWR numbers stay) -----------------------------
+    s.head(164, 156, "VCF IN", "U1D non-inverting summer: pad 70 = +5 V + 0.47 x CV, positive opens the filter")
+    s.label("5V", 172, 162, left=True)
+    s.wire((172, 162), (175, 162))
+    s.part(L_R, "R_VCFREF1", R("R_VCFREF"), 178, 162, rot=90, fp=FP_R, rt=(174, 165), vt=(183, 165))
+    s.wire((181, 162), (190, 162), (190, 168))
+    s.dot(190, 168)
+    s.label("VCF_IN", 172, 168, left=True)
+    s.text(164, 174, "from J_VCFIN1 tip")
+    s.wire((172, 168), (175, 168))
+    s.part(L_R, "R_VCFIN1", R("R_VCFIN"), 178, 168, rot=90, fp=FP_R, rt=(174, 171), vt=(183, 171))
+    s.wire((181, 168), (195, 168))
+    s.label("VCF_PLUS", 182, 168)
+    s.part(f"{CUSTOM_LIB}:TL074", "U1", "TL074CN", 201, 170, unit=4, mpn="TL074CN", fp=FP_DIP14_GUARD, rt=(211, 166), vt=(211, 168))
+    s.wire((195, 172), (188, 172), (188, 173))
+    s.dot(192, 172)
+    g_rt, g_vt = s.beside(188, 176, "R_VCFG1", R("R_VCFG"), "left")
+    s.part(L_R, "R_VCFG1", R("R_VCFG"), 188, 176, fp=FP_R, rt=g_rt, vt=g_vt)
+    s.wire((188, 179), (188, 181))
+    s.gnd(188, 181)
+    s.wire((192, 172), (192, 178), (200, 178))
+    s.label("VCF_SUM", 193, 178)
+    s.hpart(L_R, "R_VCFFB1", R("R_VCFFB"), 203, 178, fp=FP_R)
+    s.wire((206, 178), (212, 178), (212, 170))
+    s.wire((207, 170), (216, 170))
+    s.dot(212, 170)
+    s.label("VCF_BEND", 216, 170)
+    s.text(216, 173, "to J_J4.1 (pad 70)")
+
+    # The eighth jack, beside the other seven: with no plug the tip switch holds the input at 0 V.
+    x = 224
+    s.part(f"{CUSTOM_LIB}:FC681375V", "J_VCFIN1", "FC681375V", x, jy, mpn="FC681375V", fp=FP_JACK,
+           rt=(x + 1, jy - 8), vt=(x + 1, jy - 6))
+    s.nc(x - 4, ring)
+    s.wire((x - 4, slv), (x - 4, slv + 3))
+    s.gnd(x - 4, slv + 3)
+    s.wire((x - 4, tip), (x - 8, tip))
+    s.label("VCF_IN", x - 8, tip, left=True)
+    s.wire((x - 4, sw), (x - 7, sw))
+    s.gnd(x - 7, sw)
     return s
 
 

@@ -1,0 +1,15 @@
+* SH-101 VCF IN: U1D non-inverting summer, output to J4 pad 70, loaded by control R185 100k into the U18B summing node (+5 V).
+.options reltol=0.001 abstol=1e-10
+.include TL074.lib
+{{VCF_JACK}}
+V5 v5 0 5
+Vp p15 0 15
+Vm m10 0 -10
+R1 tip plus {{R_VCFIN}}
+R2 v5 plus {{R_VCFREF}}
+R3 v70 minus {{R_VCFFB}}
+R4 minus 0 {{R_VCFG}}
+Rload v70 v5 100k
+X1 plus minus p15 m10 v70 TL074
+{{CONTROL}}
+.end
