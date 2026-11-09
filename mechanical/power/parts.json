@@ -644,7 +644,8 @@
    "tip_switch": 4
   },
   "nut": "ring nut 2.0 thick (FC681375V) or hex nut 2.0 thick, 10.0 A/F (FC681375VH)",
-  "notes": "Stereo TRS switched jack used as mono TS: a mono plug shorts ring to sleeve, the tip switch (pin 4) is normalled to tip (pin 3), which gives the required normalling. With a 1.6 mm panel and the 2.0 mm nut the thread end sticks out 0.9 mm beyond the nut (4.5 - 1.6 - 2.0), and the panel rear plane is 13.0 above the PCB, so board depth behind the panel is 13.0, not 11 (spec used 11; it said 'not less than 11', so 13.0 fits but the spec dimension changes). Thread is M8 (panel hole about 8.2), not M6. Stock is low (122; hex-nut version FC681375VH has 98 at $3.75) - check quantity needed (4 inputs + 2 outputs + OUT = 7 jacks). Same Sky SJ3-3505x, Kobiconn 161-36500-EX, Switchcraft 35RAPC2AV/2BV4 and Kycon STX-3120 were checked and are right-angle jacks (axis parallel to the PCB), not usable. Amphenol ACJM-MV35-2S is vertical but 24.0 tall (rejected)."
+  "notes": "Stereo TRS switched jack used as mono TS: a mono plug shorts ring to sleeve, the tip switch (pin 4) is normalled to tip (pin 3), which gives the required normalling. With a 1.6 mm panel and the 2.0 mm nut the thread end sticks out 0.9 mm beyond the nut (4.5 - 1.6 - 2.0), and the panel rear plane is 13.0 above the PCB, so board depth behind the panel is 13.0, not 11 (spec used 11; it said 'not less than 11', so 13.0 fits but the spec dimension changes). Thread is M8 (panel hole about 8.2), not M6. Stock is low (122; hex-nut version FC681375VH has 98 at $3.75) - check quantity needed (4 inputs + 2 outputs + OUT = 7 jacks). Same Sky SJ3-3505x, Kobiconn 161-36500-EX, Switchcraft 35RAPC2AV/2BV4 and Kycon STX-3120 were checked and are right-angle jacks (axis parallel to the PCB), not usable. Amphenol ACJM-MV35-2S is vertical but 24.0 tall (rejected).",
+  "drawing": "mechanical/datasheets/cliff-fc681375v/FC681375V-VH.pdf (CLIFF ISS.5 09/2022)"
  },
  "FC681375VH": {
   "kind": "jack",
@@ -855,5 +856,65 @@
   "footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
   "used_for": "C_NR1",
   "notes": "Noise-reduction capacitor of the TPS7A3001 (C_TPS_NR 10 nF), next to pin NR. About 1.2 V across it, so DC bias does not matter."
+ },
+ "L102021MS02Q": {
+  "kind": "switch",
+  "maker": "C&K",
+  "source": "panels/parts.json (3U panel, approved BOM change Ruling P5): same L-series MS housing and footprint as the 01 actuator part, taller actuator so the 14.6 mm panel face is cleared; stock figures copied from panels/parts.json, to be re-read in the BOM task",
+  "distributor": "DigiKey",
+  "distributor_pn": "CKN11171-ND",
+  "stock": 1157,
+  "date": "2026-11-07",
+  "url": null,
+  "positions": 2,
+  "poles": 1,
+  "act_top": 17.6,
+  "notes": "Use as ON-OFF by leaving one throw open; same 2-position housing as L101011MS02Q.",
+  "pins": {
+   "ON": 1,
+   "COM": 2,
+   "OFF": 3
+  },
+  "pins_note": "footprint sh-101:SW_Slide_CK_L102011MS02Q_SPDT pads = C&K numbers 1,2,3; bridging 1-2/2-3, common 2 (C&K L-series catalogue p.I-19); used as ON-OFF with throw 3 unconnected. Which actuator end makes 1-2 is set by the board orientation",
+  "act_h": 8.51
+ },
+ "L203031MS02Q": {
+  "kind": "switch",
+  "maker": "C&K",
+  "source": "panels/parts.json (3U panel, approved BOM change Ruling P5): same L-series MS housing and footprint as the 01 actuator part, taller actuator so the 14.6 mm panel face is cleared; stock figures copied from panels/parts.json, to be re-read in the BOM task",
+  "distributor": "Mouser",
+  "distributor_pn": "611-L203031MS02Q",
+  "stock": 699,
+  "date": "2026-11-07",
+  "url": null,
+  "positions": 3,
+  "poles": 2,
+  "act_top": 18.62,
+  "notes": "OFF/ON/AUTO switch; DigiKey title says 'Marketplace' but In-Stock 3,948 is shown.",
+  "pins": {
+   "OFF": 1,
+   "ON": 2,
+   "COM": 3,
+   "AUTO": 4
+  },
+  "pins_note": "footprint sh-101:SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T: both bridging poles wired as one SP3T, symbol Switch:SW_SP3T pins: common 3, position throws 1 (top), 2 (middle), 4 (bottom); C&K 4->1, 3->3, 2->2, 7->2, 6->3, 5->4, terminals 1 and 8 unused; duplicate pads 2 and 3 are joined by copper on the board",
+  "act_h": 9.53
+ },
+ "MKS2C036801E00JSSD": {
+  "kind": "film capacitor",
+  "maker": "WIMA",
+  "description": "MKS2 metallized polyester (PET) 0.68 uF +-5 % 63 V DC, 5 mm lead spacing",
+  "capacitance_f": 6.8e-07,
+  "tolerance": 0.05,
+  "voltage_v": 63,
+  "pitch_mm": 5.0,
+  "body_mm": [
+   7.2,
+   4.5,
+   9.5
+  ],
+  "height_mm": 9.5,
+  "source": "DigiKey product page (digikey.at/en/products/detail/wima/MKS2C036801E00JSSD/19251600) read 9 Nov 2026 for the part number and 0.68 uF +-5 %, 63 V DC, 5.00 mm spacing, 7.2 x 4.5 x 9.5 mm; stock to be read in the BOM task",
+  "url": "https://www.digikey.com/en/products/result?keywords=MKS2C036801E00JSSD"
  }
 }

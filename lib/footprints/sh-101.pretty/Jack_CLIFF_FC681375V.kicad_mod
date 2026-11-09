@@ -1,0 +1,202 @@
+(footprint "Jack_CLIFF_FC681375V"
+	(version 20260206)
+	(generator "make_io_footprints")
+	(layer "F.Cu")
+	(descr "CLIFF FC681375V 3.5 mm vertical switched stereo jack, M8x0.75 panel thread, CLIFF drawing '3.5mm VERTICAL JACK SOCKET' ISS.5 09/2022, mechanical/datasheets/cliff-fc681375v/FC681375V-VH.pdf: PCB layout (bottom view) re-read as a top view, origin on the socket axis, with the chamfered 5.0 mm body side on the left; pins 1 sleeve, 2 ring, 3 tip, 4 tip switch. Bottom-view drawing: pin 4 up 3.50, pin 1 down 3.70, 2 at -3.80, 3 at +4.30, slots 2.5 x 1.0 (4x), 1 and 4 on 0.60 left of the axis. In the top view the rows swap (the side view shows the 3.70 row uppermost): 1 up, 4 down, 2 left, 3 right. Slots drilled 1.0 x 2.5, annular 0.4.")
+	(tags "CLIFF FC681375V jack 3.5mm vertical")
+	(property "Reference" "REF**"
+		(at 0 -6.2 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Jack_CLIFF_FC681375V"
+		(at 0 6.2 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -5.0 -3.3)
+		(end -3.8 -4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3.8 -4.5)
+		(end 5.5 -4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 5.5 -4.5)
+		(end 5.5 4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 5.5 4.5)
+		(end -3.8 4.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3.8 4.5)
+		(end -5.0 3.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -5.0 3.3)
+		(end -5.0 -3.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -5.0 -3.6499999999999995)
+		(end -3.8 -4.85)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -3.8 -4.85)
+		(end 5.5 -4.85)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 5.5 -4.85)
+		(end 5.5 4.85)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 5.5 4.85)
+		(end -3.8 4.85)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -3.8 4.85)
+		(end -5.0 3.6499999999999995)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -5.0 3.6499999999999995)
+		(end -5.0 -3.6499999999999995)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -5.25 -5.0)
+		(end 5.75 -5.0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 5.75 -5.0)
+		(end 5.75 5.0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 5.75 5.0)
+		(end -5.25 5.0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -5.25 5.0)
+		(end -5.25 -5.0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(pad "1" thru_hole oval
+		(at -0.6 -3.7)
+		(size 3.3 1.8)
+		(drill oval 2.5 1.0)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "2" thru_hole oval
+		(at -3.8 0.0)
+		(size 1.8 3.3)
+		(drill oval 1.0 2.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "3" thru_hole oval
+		(at 4.3 0.0)
+		(size 1.8 3.3)
+		(drill oval 1.0 2.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "4" thru_hole oval
+		(at -0.6 3.5)
+		(size 3.3 1.8)
+		(drill oval 2.5 1.0)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(embedded_fonts no)
+)

@@ -465,14 +465,17 @@ class Sheet:
         tail = '\t(sheet_instances\n\t\t(path "/" (page "1"))\n\t)\n\t(embedded_fonts no)\n)\n'
         return head + libs + body + tail
 
-    def write(self, directory, board_rules=None):
+    def write(self, directory, board_rules=None, net_clearance=None):
         directory.mkdir(parents=True, exist_ok=True)
         (directory / f"{self.project}.kicad_sch").write_text(self.render())
         pro = json.loads((ROOT / "sh101-sw-1u/sh101-sw-1u.kicad_pro").read_text())
         if board_rules:
             pro["board"]["design_settings"]["rules"].update(board_rules)
+        if net_clearance is not None:
+            pro["net_settings"]["classes"][0]["clearance"] = net_clearance
         pro["meta"]["filename"] = f"{self.project}.kicad_pro"
         pro["sheets"] = [[self.root_uuid, self.project]]
+        pro["schematic"]["top_level_sheets"][0].update(filename=f"{self.project}.kicad_sch", name=self.project)
         (directory / f"{self.project}.kicad_pro").write_text(json.dumps(pro, indent=2) + "\n")
         (directory / "sym-lib-table").write_text(
             "(sym_lib_table\n  (version 7)\n"
@@ -499,6 +502,18 @@ FP_DO35 = "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
 FP_TO92 = "sh-101:TO-92_Inline_Wide"
 FP_TO220 = "Package_TO_SOT_THT:TO-220-3_Vertical"
 FP_POT = "sh-101:Potentiometer_Bourns_PTV09A-4_Single_RearMount"
+# Parts on the portamento node (Task 5): silk removed near the node; see tools/make_io_footprints.py.
+FP_POT_GUARD = "sh-101:Potentiometer_Bourns_PTV09A-4_Single_RearMount_Guard"
+FP_DIP14_GUARD = "sh-101:DIP-14_W7.62mm_Guard"
+FP_SOT23_GUARD = "sh-101:SOT-23_Guard"
+FP_FILM_C10 = "sh-101:C_Rect_L7.2mm_W4.5mm_P5.00mm_Guard"
+MPN_C10 = "MKS2C036801E00JSSD"
+FP_JACK = "sh-101:Jack_CLIFF_FC681375V"
+FP_J6 = "sh-101:PinHeader_1x02_P2.54mm_Vertical_J6_P110-111"
+FP_J13 = "sh-101:PinHeader_1x10_P2.54mm_Vertical_J13_P3-12"
+# The panel is 14.6 mm above the board: actuator 02/03 reach through it, as on the 3U panel (panels/parts.json).
+MPN_S_POWER = "L102021MS02Q"
+MPN_S_PORT = "L203031MS02Q"
 FP_HDR = "Connector_PinHeader_2.54mm:PinHeader_1x{:02d}_P2.54mm_Vertical"
 FP_PTC = "sh-101:Fuse_Bourns_MF-R_P5.10mm"
 FP_L_RAW = "Inductor_THT:L_Radial_D9.5mm_P5.00mm_Fastron_07HVP"
@@ -532,7 +547,7 @@ def two(sheet, lib, ref, value, x, y, n1, n2, fp=None, mpn=None, rot=90):
     return part
 
 
-def conn(sheet, ref, x, y, numbers, nets, fp=True):
+def conn(sheet, ref, x, y, numbers, nets, fp=None):
     n = len(numbers)
     default = [str(i + 1) for i in range(n)]
     if numbers == default:
@@ -541,7 +556,7 @@ def conn(sheet, ref, x, y, numbers, nets, fp=True):
         lib = f"{CUSTOM_LIB}:Conn_J13_P3-12"
     else:
         lib = f"{CUSTOM_LIB}:Conn_J6_P110-111"
-    footprint = FP_HDR.format(n) if fp else ""
+    footprint = fp or FP_HDR.format(n)
     part = sheet.place(lib, ref, f"Conn_1x{n}", x, y, mpn=HEADER[n], fp=footprint, style="conn")
     for num, name in zip(numbers, nets):
         if name is None:
@@ -685,9 +700,9 @@ def build_io():
          ["14V", "OCT_COM", "OCT_COM", "PORTA_OFF", "OCT_COM"])
     conn(s, "J_J4", 50, 98, list("1234"),
          ["5V", "5V", "VCO_MOD", "CV_FOLLOW"])
-    conn(s, "J_J6", 50, 116, ["110", "111"], [None, "VCA_OUT"], fp=False)
+    conn(s, "J_J6", 50, 116, ["110", "111"], [None, "VCA_OUT"], fp=FP_J6)
     conn(s, "J_J13", 50, 142, [str(i) for i in range(3, 13)],
-         ["HOLD", "CLK_IN", "CLK", "GATE_OUT", "CV_IN", "GATE_IN", "CV_OUT", "GND", "9V", "M5V"], fp=False)
+         ["HOLD", "CLK_IN", "CLK", "GATE_OUT", "CV_IN", "GATE_IN", "CV_OUT", "GND", "9V", "M5V"], fp=FP_J13)
     conn(s, "J_OP1", 50, 180, ["1", "2"], ["RAW+", "RAW-"])
     conn(s, "J_POWER1", 50, 196, ["1", "2"], ["POWER_A", "POWER_B"])
 
@@ -702,7 +717,7 @@ def build_io():
     two(s, L_R, "R15", R("R15"), 110, 88, "GATE_TAP", "AUTO_RC", fp=FP_R)
     two(s, L_C, "C11", C("C11"), 110, 96, "AUTO_RC", "AUTO_NODE", fp=FP_C)
     two(s, L_R, "R16", R("R16"), 110, 104, "AUTO_NODE", "PORTA_OFF", fp=FP_R)
-    two(s, L_C, "C10", C("C10"), 110, 112, "PORT_C", "GND")
+    two(s, L_C, "C10", C("C10"), 110, 112, "PORT_C", "GND", fp=FP_FILM_C10, mpn=MPN_C10)
     d = s.place(L_D, "D1", "1N4148", 110, 120, mpn="1N4148TR", fp=FP_DO35, style="h2")
     s.net(d, 2, "PORT_GATE")
     s.net(d, 1, "TR4_C")
@@ -711,7 +726,7 @@ def build_io():
     s.net(d, 2, "GND")
 
     jfet = s.place("Transistor_FET:BF545A", "Q_TR1", "2SK208-GR", 175, 60, mpn="2SK208-GR",
-                   fp="Package_TO_SOT_SMD:SOT-23")
+                   fp=FP_SOT23_GUARD)
     s.net(jfet, 3, "PORT_GATE")
     s.net(jfet, 2, "CV_PORT")
     s.net(jfet, 1, "PORT_C")
@@ -723,18 +738,18 @@ def build_io():
     s.net(tr5, 3, "TR5_B")
     s.net(tr5, 2, "TR5_C")
     s.net(tr5, 1, "GND")
-    pot = s.place(L_POT, "RV_PORT1", R("VR2"), 318, 60, mpn="PTV09A-4025F-A105", fp=FP_POT, style="pot")
+    pot = s.place(L_POT, "RV_PORT1", R("VR2"), 318, 60, mpn="PTV09A-4025F-A105", fp=FP_POT_GUARD, style="pot")
     s.net(pot, 1, "PORT_C")
     s.net(pot, 2, "CV_PORT")
     s.net(pot, 3, "CV_PORT")
-    sw = s.place("Switch:SW_SP3T", "S_PORT1", "L203011MS02Q", 372, 60, mpn="L203011MS02Q",
+    sw = s.place("Switch:SW_SP3T", "S_PORT1", MPN_S_PORT, 372, 60, mpn=MPN_S_PORT,
                  fp="sh-101:SW_Slide_CK_L203011MS02Q_DP3T_as-SP3T", style="top")
     s.net(sw, 3, "TR5_B")
     s.net(sw, 1, "S3_OFF")
     s.net(sw, 2, "GND")
     s.net(sw, 4, "AUTO_NODE")
     u = s.place(f"{CUSTOM_LIB}:TL074", "U1", "TL074CN", 180, 108, unit=1, mpn="TL074CN",
-                fp="Package_DIP:DIP-14_W7.62mm", style="op")
+                fp=FP_DIP14_GUARD, style="op")
     s.net(u, 3, "PORT_C")
     s.net(u, 2, "CV_FOLLOW")
     s.net(u, 1, "CV_FOLLOW")
@@ -745,7 +760,7 @@ def build_io():
     two(s, L_R, "R_MODFB1", R("R_VCO_MODFB"), 262, 106, "MOD_SUM", "VCO_MOD", fp=FP_R)
     two(s, L_R, "R_MODP1", R("R_VCO_MODP"), 262, 114, "5V", "MOD_REF", fp=FP_R)
     u = s.place(f"{CUSTOM_LIB}:TL074", "U1", "TL074CN", 340, 106, unit=2, mpn="TL074CN",
-                fp="Package_DIP:DIP-14_W7.62mm", style="op")
+                fp=FP_DIP14_GUARD, style="op")
     s.net(u, 5, "MOD_REF")
     s.net(u, 6, "MOD_SUM")
     s.net(u, 7, "VCO_MOD")
@@ -785,12 +800,12 @@ def build_io():
     s.net(pot, 1, "5V")
     s.net(pot, 2, "VOL_W")
     u = s.place(f"{CUSTOM_LIB}:TL074", "U1", "TL074CN", 330, 160, unit=3, mpn="TL074CN",
-                fp="Package_DIP:DIP-14_W7.62mm", style="op")
+                fp=FP_DIP14_GUARD, style="op")
     s.net(u, 10, "VOL_W")
     s.net(u, 9, "AUD_BUF")
     s.net(u, 8, "AUD_BUF")
     u = s.place(f"{CUSTOM_LIB}:TL074", "U1", "TL074CN", 330, 200, unit=4, mpn="TL074CN",
-                fp="Package_DIP:DIP-14_W7.62mm", style="op")
+                fp=FP_DIP14_GUARD, style="op")
     s.net(u, 12, "5V")
     s.net(u, 13, "SPARE")
     s.net(u, 14, "SPARE")
@@ -799,12 +814,12 @@ def build_io():
     # Op-amp power ---------------------------------------------------------
     s.text(150, 192, "Op-amp power: local 78L15 from raw +, -10 V from raw -")
     reg = s.place("Regulator_Linear:L78L15_TO92", "U_P15", "78L15", 170, 212, mpn="UA78L15ACLP",
-                  fp="Package_TO_SOT_THT:TO-92_Inline", style="top")
+                  fp=FP_TO92, style="top")
     s.net(reg, 3, "RAW+")
     s.net(reg, 1, "P15V")
     s.net(reg, 2, "GND")
     u = s.place(f"{CUSTOM_LIB}:TL074", "U1", "TL074CN", 215, 212, unit=5, mpn="TL074CN",
-                fp="Package_DIP:DIP-14_W7.62mm", style="op")
+                fp=FP_DIP14_GUARD, style="op")
     s.net(u, 4, "P15V")
     s.net(u, 11, "RAW-")
     two(s, L_C, "C_15IN1", "330n", 262, 200, "RAW+", "GND", fp=FP_C)
@@ -813,7 +828,7 @@ def build_io():
     two(s, L_C, "C_U1M1", "100n", 262, 224, "GND", "RAW-", fp=FP_C)
 
     # POWER switch ------------------------------------------------------------
-    sw = s.place("Switch:SW_SPDT", "S_POWER1", "L102011MS02Q", 372, 160, mpn="L102011MS02Q",
+    sw = s.place("Switch:SW_SPDT", "S_POWER1", MPN_S_POWER, 372, 160, mpn=MPN_S_POWER,
                  fp="sh-101:SW_Slide_CK_L102011MS02Q_SPDT", style="top")
     s.text(350, 146, "POWER (+12 V break, cable to the power board)", size=1.27)
     s.net(sw, 2, "POWER_A")
@@ -828,7 +843,7 @@ def build_io():
     ]
     for i, (ref, tip, normal) in enumerate(jacks):
         x = 165 + i * 35
-        j = s.place(f"{CUSTOM_LIB}:FC681375V", ref, "FC681375V", x, 245, mpn="FC681375V", style="side")
+        j = s.place(f"{CUSTOM_LIB}:FC681375V", ref, "FC681375V", x, 245, mpn="FC681375V", fp=FP_JACK, style="side")
         s.net(j, 3, tip)
         if normal is None:
             s.nc(j, 4)
@@ -848,7 +863,11 @@ def main():
     write_custom_lib()
     # JLCPCB silkscreen minimum, panels/fab.md: 1.0 mm text, 0.15 mm stroke
     build_power().write(ROOT / "sh101-power", board_rules={"min_text_height": 1.0, "min_text_thickness": 0.15})
-    build_io().write(ROOT / "sh101-io-1u")
+    build_io().write(
+        ROOT / "sh101-io-1u",
+        board_rules={"min_text_height": 1.0, "min_text_thickness": 0.15, "min_clearance": 0.25},
+        net_clearance=0.25,  # 22 mm strip with long signal runs; JLCPCB 2-layer capability is 0.127 mm
+    )
 
 
 if __name__ == "__main__":

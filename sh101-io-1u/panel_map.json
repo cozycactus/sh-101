@@ -1,0 +1,88 @@
+{
+ "note": "panel = board + panel_offset; board (0,0) is the outline's top-left corner, panel (0,0) the panel's top-left, seen from the front. F side of the board faces the panel; the panel rear plane is 13.0 mm in front of the F side.",
+ "panel_size": [
+  279.06,
+  39.65
+ ],
+ "panel_offset": [
+  6.0,
+  7.6
+ ],
+ "board_size": [
+  268.0,
+  25.45
+ ],
+ "window_y": [
+  7.6,
+  30.05
+ ],
+ "panel_rear_to_board_f": 13.0,
+ "controls": {
+  "J_CVOUT1": {
+   "x": 240.0,
+   "y": 18.85,
+   "rotation": 0.0,
+   "kind": "jack"
+  },
+  "S_POWER1": {
+   "x": 20.0,
+   "y": 18.85,
+   "rotation": 180.0,
+   "kind": "switch"
+  },
+  "J_GATEIN1": {
+   "x": 174.0,
+   "y": 18.85,
+   "rotation": 0.0,
+   "kind": "jack"
+  },
+  "J_HOLD1": {
+   "x": 218.0,
+   "y": 18.85,
+   "rotation": 0.0,
+   "kind": "jack"
+  },
+  "S_PORT1": {
+   "x": 122.0,
+   "y": 18.85,
+   "rotation": 90.0,
+   "kind": "switch"
+  },
+  "RV_VOL1": {
+   "x": 46.0,
+   "y": 18.85,
+   "rotation": 90.0,
+   "kind": "pot"
+  },
+  "RV_PORT1": {
+   "x": 98.0,
+   "y": 18.85,
+   "rotation": -90.0,
+   "kind": "pot"
+  },
+  "J_OUT1": {
+   "x": 68.0,
+   "y": 18.85,
+   "rotation": 0.0,
+   "kind": "jack"
+  },
+  "J_CVIN1": {
+   "x": 152.0,
+   "y": 18.85,
+   "rotation": 0.0,
+   "kind": "jack"
+  },
+  "J_CLKIN1": {
+   "x": 196.0,
+   "y": 18.85,
+   "rotation": 0.0,
+   "kind": "jack"
+  },
+  "J_GATEOUT1": {
+   "x": 262.0,
+   "y": 18.85,
+   "rotation": 0.0,
+   "kind": "jack"
+  }
+ }
+}
