@@ -18,7 +18,8 @@ def rows():
     result=[]
     def add(board,refs,value,key,qty=1,override=None):
         p=dict(parts.get(key,{}))
-        source='mechanical/power/parts.json; снимок 8–9 ноября 2026'
+        source='mechanical/power/parts.json; ' + p.get('source', 'сохранённый снимок')
+        if p.get('notes'): source += '; ' + p['notes']
         if isinstance(p.get('stock'),str) and 'see panels/' in p['stock']:
             match=next(c for c in candidates if c['rank']=='main' and (c['mpn']==key or c['mpn'].startswith(key+'(')))
             p=dict(match);source='mechanical/roland-copper/candidates.json и bom.md; '+match['checked']
@@ -33,7 +34,14 @@ def rows():
         result.append(row)
     for board in ('sh101-power','sh101-io-1u'):
         for ref,c in netlist.components(PROJECT/board/(board+'.kicad_sch')).items():
-            add(board,ref,c['value'],c['MPN'])
+            key=c['MPN']
+            if not key and ref.startswith(('R','C')):
+                matches=[k for k,p in parts.items() if
+                         {'value':c['value'],'footprint':c['footprint']} in p.get('fits',[])]
+                if len(matches)!=1:
+                    raise ValueError(f'{board} {ref}: expected one exact value/footprint match: {matches}')
+                key=matches[0]
+            add(board,ref,c['value'],key)
     cables=json.loads((PROJECT/'mechanical/power/cables.json').read_text())
     for c in cables:
         for side in ('from','to'):
@@ -41,24 +49,20 @@ def rows():
                 add('Кабели',c['name']+' / '+side,'Корпус Mini-PV',c[side+'_housing'])
         contacts=len(c['pairs'])*sum(bool(c[s+'_housing']) for s in ('from','to'))
         add('Кабели',c['name'],'Обжимной контакт Mini-PV','47457-000LF',contacts)
-        add('Кабели',c['name'],f"Провод 26 AWG: {len(c['pairs'])} × {c['length_mm']} мм",'',
-            len(c['pairs'])*c['length_mm']/1000,dict(mpn='26 AWG',source='cables.json; количество в метрах жилы, без закупочного запаса; наличие не проверено'))
+    add('Кабели','Все жгуты и перемычки J15','Провод 26 AWG, катушка 100 ft (30,5 м)','26AWG_WIRE')
     add('Внешнее питание','Адаптер','12 В, 1,5 А, плюс в центре','GST18A12-P1J')
     add('Внешнее питание','Сетевой шнур','SI-32 → C13','cord')
-    add('Механика 1U','RV_VOL1, RV_PORT1','Ручки; зазор 0,7 мм','OEJL-50-4-7',2,
-        dict(maker='Kilo International',distributor='DigiKey',distributor_pn='226-4092-ND',stock=1266,
-             url='https://www.digikey.com/en/products/detail/kilo-international/OEJL-50-4-7/710650',
-             source='panels/knobs.md; страница товара прочитана 7 ноября 2026'))
+    add('Механика 1U','RV_VOL1, RV_PORT1','Ручки; зазор 2,0 / 0,7 мм','OEJL-50-4-7',2)
     add('Механика 1U','H1','Стойка M3, 13,0 мм','970130321')
     add('Механика 1U','H1, сторона платы','Нейлоновая шайба M3, 0,51 мм','M3 washer')
     add('Механика 1U','H1, лицевая сторона и 6 отверстий к шинам','Чёрный винт ISO 7380 M3×6','ISO 7380 M3×6',7,
         dict(source='Решение пользователя: любой магазин крепежа; MPN и наличие не проверены'))
-    add('Механика 1U','H1, сторона платы','Винт M3×6','',1,
-        dict(mpn='M3×6',source='Отдельный винт с обратной стороны стойки; наличие не проверено'))
-    add('Монтаж','C1/C8','Стяжка разгрузки проводов','',1,
-        dict(mpn='стяжка',source='Спецификация, ручной монтаж; размер по месту; наличие не проверено'))
-    add('Монтаж','J15.1–2, J15.5–6','Две паяные перемычки','',2,
-        dict(mpn='перемычка',source='Спецификация; отрезки монтажного провода по месту, наличие не проверено'))
+    add('Механика 1U','H1, сторона платы','Винт M3×6','RM3X6MM 2701',1,
+        dict(mpn='RM3X6MM 2701',maker='APM Hexseal',distributor='Mouser',
+             distributor_pn='608-RM3X6MM2701',stock=19951,price=0.404,price_qty=25,
+             url='https://www.mouser.com/ProductDetail/APM-HEXSEAL/RM3X6MM-2701',
+             source='bom.md: Винты M3 × 6 мм платы и стоек; снимок 7 ноября 2026; цена @25'))
+    add('Монтаж','C1/C8','Стяжка разгрузки проводов','CABLE_TIE',1)
     return result
 
 
@@ -83,9 +87,19 @@ def markdown(data):
     for r in data:
         if r['board']=='Кабели': counts[r['mpn']]+=r['qty']
     for mpn,qty in sorted(counts.items()):lines.append(f'| {mpn} | {qty:g}'+(' м жилы' if mpn=='26 AWG' else ' шт.')+' |')
-    lines+=['','Провод 26 AWG — отдельные жилы; сырые шины свить тройкой, питание ОУ парой. '
-            'Для J15 нужны ещё два коротких отрезка по месту. Сумма длин — минимальная заготовка; '
-            'запас на пробные обжимы и ошибки закупается отдельно.','']
+    cables=json.loads((PROJECT/'mechanical/power/cables.json').read_text())
+    lines+=['','### Расход провода (информация, не отдельные покупки)','',
+            '| Кабель | Жилы × длина | Метры |','|---|---|---:|']
+    for c in cables:
+        lines.append(f"| {c['name']} | {len(c['pairs'])} × {c['length_mm']} мм | {len(c['pairs'])*c['length_mm']/1000:g} |")
+    lines+=['','Всего 10,375 м без запаса; две короткие паяные перемычки J15 — из той же катушки, по месту. '
+            'Сырые шины свить тройкой, питание ОУ парой. Катушка 30,5 м покрывает расход и запас.','',
+            '1,5k и 47k: LCSC, минимум заказа 50 шт., корпус 6,5 мм в footprint 6,3 мм. '
+            '10u 50YXM10MEFR5X11 и 2,2u EEU-FC1H2R2: выводы 2,0 мм на площадках 2,5 мм, развести вручную.','']
+    alt=json.loads((PROJECT/'mechanical/power/parts.json').read_text())['26AWG_WIRE']['alt']
+    lines += [f"Альтернатива проводу: {alt['maker']} {alt['mpn']}, DigiKey Marketplace — сторонний продавец, "
+              f"не склад DigiKey; катушка 100 ft, остаток {alt['stock']}, ${alt['price']} / {alt['price_qty']}, "
+              f"сохранённое чтение {alt['date']}. Это альтернатива, повторно не заказывать.", '']
     return '\n'.join(lines)
 
 

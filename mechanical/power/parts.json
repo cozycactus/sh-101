@@ -1401,7 +1401,8 @@
     "footprint": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
    }
   ],
-  "notes": "EXCEPTION: lead spacing 2.0 mm, not 2.5 mm, and DigiKey lists seated height max 12.5 mm (limit asked: 11). 10 uF at 35 V or more with 2.5 mm spacing and in stock, 105 C, was not found: Nichicon UPW/UHE 2.5 mm versions are taped-form only and listed Obsolete, Panasonic EEU-FR1H100 showed 0 in stock."
+  "notes": "EXCEPTION: lead spacing 2.0 mm, not 2.5 mm, and DigiKey lists seated height max 12.5 mm (limit asked: 11). 10 uF at 35 V or more with 2.5 mm spacing and in stock, 105 C, was not found: Nichicon UPW/UHE 2.5 mm versions are taped-form only and listed Obsolete, Panasonic EEU-FR1H100 showed 0 in stock.",
+  "height_mm": 12.5
  },
  "EEU-FC1H2R2": {
   "kind": "electrolytic",
@@ -1421,7 +1422,8 @@
     "footprint": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
    }
   ],
-  "notes": "EXCEPTION: lead spacing 2.0 mm, not 2.5 mm, and DigiKey lists seated height max 12.0 mm (limit asked: 11). No 2.2 uF 105 C part with 2.5 mm spacing found in stock; Rubycon 50YXM2.2 not found at DigiKey."
+  "notes": "EXCEPTION: lead spacing 2.0 mm, not 2.5 mm, and DigiKey lists seated height max 12.0 mm (limit asked: 11). No 2.2 uF 105 C part with 2.5 mm spacing found in stock; Rubycon 50YXM2.2 not found at DigiKey.",
+  "height_mm": 12.0
  },
  "K102J15C0GF53H5": {
   "kind": "ceramic",

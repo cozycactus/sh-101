@@ -44,7 +44,7 @@ HAND_MARKERS = [
 
 def _copy_repo(tmp_path):
     """The files make_bom.py reads, plus bom_static.md, in a throw-away tree."""
-    for name in ("candidates.json", "holes-curated.json", "bom_static.md"):
+    for name in ("candidates.json", "holes-curated.json", "bom_static.md", "bom_extra.md"):
         shutil.copy2(ROOT / name, tmp_path / name)
     shutil.copytree(ROOT / "rc", tmp_path / "rc")
     (tmp_path / "work").mkdir()
@@ -102,3 +102,12 @@ def test_tile_quantities_in_candidates():
     assert "1.2 m" in wire["value"]
     # the synth headers stay, but on J7/J8 only
     assert by_mpn[("61300811021", "main")]["refs"] == ["J7", "J8"]
+
+
+def test_extra_sections_replace_and_retain_position():
+    import importlib.util
+    spec=importlib.util.spec_from_file_location('bom_merge',ROOT/'tools/make_bom.py')
+    m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+    live='preamble\n## A\nlive A\n## C\nlive C\n'
+    extra='<!-- after: ## A -->\n## B\nverbatim B\n<!-- after: ## B -->\n## C\nverbatim C\n'
+    assert m.merge_extra(live,extra)=='preamble\n## A\nlive A\n## B\nverbatim B\n## C\nverbatim C\n'

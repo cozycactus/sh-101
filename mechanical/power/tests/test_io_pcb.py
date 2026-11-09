@@ -791,14 +791,22 @@ def test_pot_shaft_heights(ref, mpn, height):
 
 
 def test_knob_height_window():
-    # panels/knobs.md: +13.4 shaft -> allowed 0.5..4.4; upper = shaft - 9.0.
     comps = netlist.components(SCH)
-    for ref in ("RV_VOL1", "RV_PORT1"):
-        upper = PARTS[comps[ref]["MPN"]]["shaft_top"] - 15.1 - 9.0
-        assert 0.5 <= 0.7 <= upper
-        if ref == "RV_PORT1":
-            assert upper == approx(0.9)
-    assert "0,7 мм" in (ROOT / "mechanical/power/README.md").read_text()
+    knobs=json.loads((ROOT/'panels/knobs.json').read_text())
+    bore=knobs['knob_tune']['bore_depth']
+    for ref,expected,seat in [('RV_VOL1',(1.95,5.9),2.0),('RV_PORT1',(0.5,0.9),0.7)]:
+        top=PARTS[comps[ref]['MPN']]['shaft_top']-15.1
+        lower=max(0.5,top-bore); upper=top-9.0
+        assert (lower,upper)==approx(expected)
+        assert lower <= seat <= upper
+        if ref=='RV_VOL1':
+            assert top-0.7 > bore  # 0.7 mm seat bottoms out before reaching the target.
+
+
+def test_selected_electrolytic_heights():
+    for mpn,height in [('50YXM10MEFR5X11',12.5),('EEU-FC1H2R2',12.0)]:
+        assert PARTS[mpn]['height_mm']==approx(height)
+        assert PARTS[mpn]['height_mm'] <= 13.0  # board F-side housing limit
 
 
 # ---- ground

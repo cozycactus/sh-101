@@ -7,6 +7,7 @@ Lugs: candidate lugs_mm moved by the same rotation/shift as the pins, compared w
 import csv
 import json
 import math
+import re
 import pathlib
 import sys
 
@@ -252,7 +253,7 @@ def fmt_lug(c, e):
     return f"{e['lug']:.2f}"
 
 
-def write_md(cands, evals, path):
+def write_md(cands, evals, path, *, include_extra=True, include_power=True):
     by_group = {g: [(c, e) for c, e in zip(cands, evals) if c["group"] == g] for g in GROUP_ORDER}
     L = ["# BOM платы управления SH-101 (медь Roland 052H398-1)", "",
          "Дата проверки наличия: 2026-11-06; движки RV10–RV25 — 2026-11-07 (Дополнение 2); RV9, SW4, SW5, S6, S7, "
@@ -365,15 +366,37 @@ def write_md(cands, evals, path):
         static = static_path.read_text()
         if static:
             text += "\n" + static
-    preserved = ROOT / "bom_preserved.md"
-    if preserved.exists():
-        # Frozen pre-Task-7 document includes sections no longer produced above.
-        # Keep every original line, including repetitions and handwritten additions.
-        text = preserved.read_text()
-    if (ROOT.parent / "power/cables.json").exists():
+    if include_extra and (ROOT / "bom_extra.md").exists():
+        text = merge_extra(text, (ROOT / "bom_extra.md").read_text())
+    # Replace any stale power section, including one supplied as an extra.
+    text = "".join(section for heading, section in sections(text)
+                   if not heading.startswith("## Питание и плата 1U"))
+    if include_power and (ROOT.parent / "power/cables.json").exists():
         from power_bom import markdown
         text += "\n" + markdown(power_rows())
     path.write_text(text)
+
+
+def sections(text):
+    """Split losslessly at level-two headings; retain the preamble."""
+    chunks = re.split(r"(?m)(?=^## )", text)
+    return [(chunk.splitlines()[0] if chunk.startswith("## ") else "", chunk)
+            for chunk in chunks if chunk]
+
+
+def merge_extra(text, extra):
+    live = sections(text)
+    # Each small verbatim override records its preceding historical heading.
+    for block in extra.split("<!-- after: ")[1:]:
+        anchor, content = block.split(" -->\n", 1)
+        heading = content.splitlines()[0]
+        existing = next((i for i, (h, _) in enumerate(live) if h == heading), None)
+        if existing is not None:
+            live[existing] = (heading, content)
+        else:
+            at = next(i for i, (h, _) in enumerate(live) if h == anchor)
+            live.insert(at + 1, (heading, content))
+    return "".join(content for _, content in live)
 
 
 def power_rows():
