@@ -1,0 +1,347 @@
+{
+ "frame": "scan_px",
+ "scan": "mechanical/routing/sm-p8-052H398-300dpi-gray.jpg",
+ "scan_sha256": "1b0a19bc07ea8687264349fd71674237669bc08e8c597a45b7aa4bceb7050b69",
+ "note": "Hand decisions on the control board copper mask (Task 7c; lower direct copy of 052H398-1 on page 8, region data/control/outline.json). Same format as data/curation.json (Task 7): bridge_accept / bridge_reject / cuts change the mask; reviewed = places looked at on a zoom (300 dpi x8 with the mask contour + 400 ppi registered locally) and left as the rules made them. check_windows = windows of the +-10 grey-level connectivity check (sc.mask_region).",
+ "bridge_accept": [
+  {
+   "id": "acc-01",
+   "at": [
+    1683.5,
+    1963.5
+   ],
+   "why": "a slider outline line crosses one wide track (same width both sides, straight); the rules judged it 'sideways' at 214 and 'track' at 224 (stability check, region s2 +10); the grey and 400 ppi show one continuous track",
+   "checked": "300 dpi crop x4 at 214 / 224 + 400 ppi crop work/control/review/acc-01.png"
+  }
+ ],
+ "bridge_reject": [],
+ "cuts": [
+  {
+   "id": "cut-A1",
+   "a": [
+    2352,
+    2104.5
+   ],
+   "b": [
+    2360,
+    2105.5
+   ],
+   "w_px": 2,
+   "why": "bare board between the middle and the bottom faint tracks along the bottom edge (ribbons 57-61 to 62): 400 ppi shows three separate dotted tracks; at 300 dpi the 2-3 px gap is grey 200-224 and the mask (115/214, also the dropout rule) merges the two tracks at x 2352-2428 (flip-A)",
+   "checked": "column profiles of the median grey every 5 px (gap centre = local maximum between the tracks) + 400 ppi crop work/control/review/flip-A.png"
+  },
+  {
+   "id": "cut-A2",
+   "a": [
+    2360,
+    2105.5
+   ],
+   "b": [
+    2375,
+    2106
+   ],
+   "w_px": 2,
+   "why": "bare board between the middle and the bottom faint tracks along the bottom edge (ribbons 57-61 to 62): 400 ppi shows three separate dotted tracks; at 300 dpi the 2-3 px gap is grey 200-224 and the mask (115/214, also the dropout rule) merges the two tracks at x 2352-2428 (flip-A)",
+   "checked": "column profiles of the median grey every 5 px (gap centre = local maximum between the tracks) + 400 ppi crop work/control/review/flip-A.png"
+  },
+  {
+   "id": "cut-A3",
+   "a": [
+    2375,
+    2106
+   ],
+   "b": [
+    2385,
+    2106.5
+   ],
+   "w_px": 2,
+   "why": "bare board between the middle and the bottom faint tracks along the bottom edge (ribbons 57-61 to 62): 400 ppi shows three separate dotted tracks; at 300 dpi the 2-3 px gap is grey 200-224 and the mask (115/214, also the dropout rule) merges the two tracks at x 2352-2428 (flip-A)",
+   "checked": "column profiles of the median grey every 5 px (gap centre = local maximum between the tracks) + 400 ppi crop work/control/review/flip-A.png"
+  },
+  {
+   "id": "cut-A4",
+   "a": [
+    2385,
+    2106.5
+   ],
+   "b": [
+    2390,
+    2107.5
+   ],
+   "w_px": 2,
+   "why": "bare board between the middle and the bottom faint tracks along the bottom edge (ribbons 57-61 to 62): 400 ppi shows three separate dotted tracks; at 300 dpi the 2-3 px gap is grey 200-224 and the mask (115/214, also the dropout rule) merges the two tracks at x 2352-2428 (flip-A)",
+   "checked": "column profiles of the median grey every 5 px (gap centre = local maximum between the tracks) + 400 ppi crop work/control/review/flip-A.png"
+  },
+  {
+   "id": "cut-A5",
+   "a": [
+    2390,
+    2107.5
+   ],
+   "b": [
+    2400,
+    2108.5
+   ],
+   "w_px": 2,
+   "why": "bare board between the middle and the bottom faint tracks along the bottom edge (ribbons 57-61 to 62): 400 ppi shows three separate dotted tracks; at 300 dpi the 2-3 px gap is grey 200-224 and the mask (115/214, also the dropout rule) merges the two tracks at x 2352-2428 (flip-A)",
+   "checked": "column profiles of the median grey every 5 px (gap centre = local maximum between the tracks) + 400 ppi crop work/control/review/flip-A.png"
+  },
+  {
+   "id": "cut-A6",
+   "a": [
+    2400,
+    2108.5
+   ],
+   "b": [
+    2405,
+    2109.5
+   ],
+   "w_px": 2,
+   "why": "bare board between the middle and the bottom faint tracks along the bottom edge (ribbons 57-61 to 62): 400 ppi shows three separate dotted tracks; at 300 dpi the 2-3 px gap is grey 200-224 and the mask (115/214, also the dropout rule) merges the two tracks at x 2352-2428 (flip-A)",
+   "checked": "column profiles of the median grey every 5 px (gap centre = local maximum between the tracks) + 400 ppi crop work/control/review/flip-A.png"
+  },
+  {
+   "id": "cut-A7",
+   "a": [
+    2405,
+    2109.5
+   ],
+   "b": [
+    2428,
+    2109.5
+   ],
+   "w_px": 2,
+   "why": "bare board between the middle and the bottom faint tracks along the bottom edge (ribbons 57-61 to 62): 400 ppi shows three separate dotted tracks; at 300 dpi the 2-3 px gap is grey 200-224 and the mask (115/214, also the dropout rule) merges the two tracks at x 2352-2428 (flip-A)",
+   "checked": "column profiles of the median grey every 5 px (gap centre = local maximum between the tracks) + 400 ppi crop work/control/review/flip-A.png"
+  }
+ ],
+ "check_windows": [
+  {
+   "name": "dense",
+   "box": [
+    2275,
+    1677,
+    2769,
+    2171
+   ],
+   "why": "densest 60 mm window of class-hole candidates (55): VR15, VR16 sliders, IC17, D38/D39, ribbons 57-61 and 62-69 with the faint tracks along the bottom edge"
+  },
+  {
+   "name": "sliders",
+   "box": [
+    2880,
+    1640,
+    3374,
+    2134
+   ],
+   "why": "dense sliders VR17-VR20 (FREQ, RES, ENV, MOD) with IC18 and the pours between them"
+  },
+  {
+   "name": "ribbon",
+   "box": [
+    640,
+    1700,
+    1134,
+    2194
+   ],
+   "why": "ribbon group 1-12 and the fan of parallel tracks to it, the S1/D37 tongue edge"
+  }
+ ],
+ "reviewed": [
+  {
+   "id": "gap-01",
+   "at": [
+    4019,
+    1620
+   ],
+   "what": "narrowest paper gap rank 1 (work/control/gaps.json, 0.1502 mm, splits 115/214)",
+   "why": "inside the Roland logo printed over the pour (logo strokes, not a clearance); 400 ppi: logo outline black, halftone copper around",
+   "decision": "task8",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered by sc.mask_region.Zoom400, NCC 0.867); work/control/review/gap-01.png"
+  },
+  {
+   "id": "gap-02",
+   "at": [
+    778,
+    1795
+   ],
+   "what": "narrowest paper gap rank 2 (work/control/gaps.json, 0.1502 mm, splits 115/214)",
+   "why": "faint grey glyphs on bare board (print-through of the reverse page / faded text) taken as copper islands; 400 ppi: scattered dots only, no copper halftone",
+   "decision": "faint",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered by sc.mask_region.Zoom400, NCC 0.927); work/control/review/gap-02.png"
+  },
+  {
+   "id": "gap-03",
+   "at": [
+    960,
+    1827
+   ],
+   "what": "narrowest paper gap rank 3 (work/control/gaps.json, 0.1502 mm, splits 115/214)",
+   "why": "faint grey glyphs on bare board taken as copper islands (as gap-02); 400 ppi: scattered dots only",
+   "decision": "faint",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered by sc.mask_region.Zoom400, NCC 0.918); work/control/review/gap-03.png"
+  },
+  {
+   "id": "gap-04",
+   "at": [
+    1700,
+    1845
+   ],
+   "what": "narrowest paper gap rank 4 (work/control/gaps.json, 0.1502 mm, splits 115/214)",
+   "why": "inside the slider label '100KB' (VR12) printed over the pour: the counter of a letter; 400 ppi: letters, halftone copper around",
+   "decision": "task8",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered by sc.mask_region.Zoom400, NCC 0.789); work/control/review/gap-04.png"
+  },
+  {
+   "id": "gap-05",
+   "at": [
+    1748,
+    1855
+   ],
+   "what": "narrowest paper gap rank 5 (work/control/gaps.json, 0.1502 mm, splits 115/214)",
+   "why": "inside the label letters over the VR12 pour (as gap-04); 400 ppi: letter strokes and halftone, no bare board",
+   "decision": "task8",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered by sc.mask_region.Zoom400, NCC 0.789); work/control/review/gap-05.png"
+  },
+  {
+   "id": "gap-06",
+   "at": [
+    1238,
+    1887
+   ],
+   "what": "narrowest paper gap rank 6 (work/control/gaps.json, 0.1502 mm, splits 115/214)",
+   "why": "faint grey glyphs on bare board taken as copper islands (as gap-02); 400 ppi: scattered dots only",
+   "decision": "faint",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered by sc.mask_region.Zoom400, NCC 0.901); work/control/review/gap-06.png"
+  },
+  {
+   "id": "gap-07",
+   "at": [
+    2283,
+    2097
+   ],
+   "what": "narrowest paper gap rank 7 (work/control/gaps.json, 0.1502 mm, splits 115/214)",
+   "why": "next to the label '57' and the ribbon line over a track; 400 ppi: the '7' touches the track halftone, no white band",
+   "decision": "task8",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered by sc.mask_region.Zoom400, NCC 0.931); work/control/review/gap-07.png"
+  },
+  {
+   "id": "gap-08",
+   "at": [
+    2395,
+    1621
+   ],
+   "what": "narrowest paper gap rank 8 (work/control/gaps.json, 0.2222 mm, splits 115/214)",
+   "why": "the counter of the 'S' of 'SUB OSC' printed over a track; 400 ppi: letters over halftone",
+   "decision": "task8",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered by sc.mask_region.Zoom400, NCC 0.902); work/control/review/gap-08.png"
+  },
+  {
+   "id": "gap-09",
+   "at": [
+    2371,
+    1900
+   ],
+   "what": "narrowest paper gap rank 9 (work/control/gaps.json, 0.2222 mm, splits 115/214)",
+   "why": "real: bare board between two parallel diagonal tracks; 400 ppi: white band between the dotted tracks",
+   "decision": "keep",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered by sc.mask_region.Zoom400, NCC 0.87); work/control/review/gap-09.png"
+  },
+  {
+   "id": "gap-10",
+   "at": [
+    2389,
+    1917
+   ],
+   "what": "narrowest paper gap rank 10 (work/control/gaps.json, 0.2222 mm, splits 115/214)",
+   "why": "real: bare board between two parallel diagonal tracks (as gap-09); 400 ppi: white band",
+   "decision": "keep",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered by sc.mask_region.Zoom400, NCC 0.799); work/control/review/gap-10.png"
+  },
+  {
+   "id": "flip-A",
+   "at": [
+    2412,
+    2110
+   ],
+   "box": [
+    2395,
+    2055,
+    2615,
+    2120
+   ],
+   "what": "pad connectivity flips at s1 +10, s2 -5 / -10 (window 'dense' and region)",
+   "why": "faint tracks along the bottom edge between ribbons 57-61 and 62 (grey 120-180, gaps 200-224 only 2-3 px wide): at 115/214 the middle and the bottom track merge at x 2352-2428 (k2407_2110 / k2412_2110 are paper dots in that gap, not pads); 400 ppi shows three separate tracks, so the merge is false and is cut (cuts cut-A1..cut-A7); s1 +10 and s2 -5 / -10 separate them by the rules alone",
+   "decision": "unstable",
+   "checked": "+-5 / +-10 grey levels (work/control/mask-levels.json 'stability'), 300 dpi crops x4 at each split; 400 ppi crop (sc.mask_region.Zoom400) work/control/review/flip-A.png"
+  },
+  {
+   "id": "flip-B",
+   "at": [
+    1120,
+    1692
+   ],
+   "box": [
+    1085,
+    1640,
+    1190,
+    1735
+   ],
+   "what": "pad connectivity flips at s1 -5 / -10 / +10 (region)",
+   "why": "capacitor symbol stroke drawn along a track next to J dashes: the restored stem (base) splits at lower s1, other strokes at +10",
+   "decision": "unstable",
+   "checked": "+-5 / +-10 grey levels (work/control/mask-levels.json 'stability'), 300 dpi crops x4 at each split; 400 ppi crop (sc.mask_region.Zoom400) work/control/review/flip-B.png"
+  },
+  {
+   "id": "flip-C",
+   "at": [
+    1913,
+    1805
+   ],
+   "box": [
+    1835,
+    1785,
+    1960,
+    1825
+   ],
+   "what": "pad connectivity flips at s2 +5 / +10 (region)",
+   "why": "an outline line through the R178 lead crosses a track: restored at 214, judged 'sideways' at 219+ (the side widths grow)",
+   "decision": "unstable",
+   "checked": "+-5 / +-10 grey levels (work/control/mask-levels.json 'stability'), 300 dpi crops x4 at each split; 400 ppi crop (sc.mask_region.Zoom400) work/control/review/flip-C.png"
+  },
+  {
+   "id": "flip-D",
+   "at": [
+    3933,
+    1960
+   ],
+   "box": [
+    3900,
+    1935,
+    3960,
+    1985
+   ],
+   "what": "pad connectivity flips at s2 +5 / +10 (region)",
+   "why": "a horizontal outline line crosses a diagonal track near the label '67': restored at 214, 'sideways' at 219+",
+   "decision": "unstable",
+   "checked": "+-5 / +-10 grey levels (work/control/mask-levels.json 'stability'), 300 dpi crops x4 at each split; 400 ppi crop (sc.mask_region.Zoom400) work/control/review/flip-D.png"
+  },
+  {
+   "id": "flip-E",
+   "at": [
+    3368,
+    1884
+   ],
+   "box": [
+    3340,
+    1860,
+    3400,
+    1910
+   ],
+   "what": "pad connectivity flips at s2 +10 (region)",
+   "why": "a slider outline line crosses a wide track: restored at 214, 'sideways' at 224",
+   "decision": "unstable",
+   "checked": "+-5 / +-10 grey levels (work/control/mask-levels.json 'stability'), 300 dpi crops x4 at each split; 400 ppi crop (sc.mask_region.Zoom400) work/control/review/flip-E.png"
+  }
+ ]
+}

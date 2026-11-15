@@ -228,6 +228,90 @@
    "value": "47p",
    "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
   },
+  "C201": {
+   "value": "47u",
+   "fp": "Capacitor_SMD:CP_Elec_6.3x7.7"
+  },
+  "C202": {
+   "value": "10u",
+   "fp": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  "C203": {
+   "value": "0.33u",
+   "fp": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C204": {
+   "value": "0.33u",
+   "fp": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C205": {
+   "value": "10u",
+   "fp": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  "C206": {
+   "value": "10p",
+   "fp": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C207": {
+   "value": "0.1u",
+   "fp": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C208": {
+   "value": "1u",
+   "fp": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  "C209": {
+   "value": "10u",
+   "fp": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  "C210": {
+   "value": "47p",
+   "fp": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C211": {
+   "value": "10u",
+   "fp": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  "C212": {
+   "value": "10n",
+   "fp": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C213": {
+   "value": "10u",
+   "fp": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  "C214": {
+   "value": "10n",
+   "fp": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C215": {
+   "value": "10u",
+   "fp": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  "C216": {
+   "value": "10n",
+   "fp": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C217": {
+   "value": "10u",
+   "fp": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  "C218": {
+   "value": "10n",
+   "fp": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C219": {
+   "value": "22n",
+   "fp": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C220": {
+   "value": "0.1u",
+   "fp": "Capacitor_SMD:C_0805_2012Metric"
+  },
+  "C221": {
+   "value": "0.1u",
+   "fp": "Capacitor_SMD:C_0805_2012Metric"
+  },
   "C1919": {
    "value": "C",
    "fp": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
@@ -352,9 +436,49 @@
    "value": "1N4148",
    "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
   },
+  "D202": {
+   "value": "SS14",
+   "fp": "Diode_SMD:D_SMA"
+  },
+  "D203": {
+   "value": "SS14",
+   "fp": "Diode_SMD:D_SMA"
+  },
+  "D204": {
+   "value": "SS14",
+   "fp": "Diode_SMD:D_SMA"
+  },
+  "D205": {
+   "value": "SS14",
+   "fp": "Diode_SMD:D_SMA"
+  },
+  "D206": {
+   "value": "SMAJ24CA",
+   "fp": "Diode_SMD:D_SMA"
+  },
+  "F201": {
+   "value": "PTC 0.75A",
+   "fp": "Fuse:Fuse_1812_4532Metric"
+  },
   "JP1": {
    "value": "SolderJumper_2_Open",
    "fp": "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+  },
+  "L201": {
+   "value": "10u",
+   "fp": "Inductor_SMD:L_Bourns-SRN4018"
+  },
+  "L202": {
+   "value": "10u",
+   "fp": "Inductor_SMD:L_Bourns-SRN4018"
+  },
+  "L203": {
+   "value": "10u",
+   "fp": "Inductor_SMD:L_Bourns-SRN4018"
+  },
+  "L204": {
+   "value": "10u",
+   "fp": "Inductor_SMD:L_Bourns-SRN4018"
   },
   "MH1": {
    "value": "MountingHole",
@@ -1616,6 +1740,74 @@
    "value": "10k",
    "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
   },
+  "R201": {
+   "value": "4k7",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R202": {
+   "value": "4k7",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R203": {
+   "value": "287k",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R204": {
+   "value": "15k",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R205": {
+   "value": "180k",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R206": {
+   "value": "15k",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R207": {
+   "value": "820",
+   "fp": "Resistor_SMD:R_2010_5025Metric"
+  },
+  "R208": {
+   "value": "4R7",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R209": {
+   "value": "4R7",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R210": {
+   "value": "150k",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R211": {
+   "value": "10k9",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R212": {
+   "value": "75k",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R213": {
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R214": {
+   "value": "182k",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R215": {
+   "value": "37k4",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R216": {
+   "value": "20k",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
+  "R217": {
+   "value": "12k",
+   "fp": "Resistor_SMD:R_0805_2012Metric"
+  },
   "RV1": {
    "value": "2k  RVS0707V101-3-104 thermet(blue) 100ppm",
    "fp": "sh-101:Potentiometer_Bourns_Universal"
@@ -1716,6 +1908,22 @@
    "value": "TL022",
    "fp": "Package_DIP:DIP-8_W7.62mm"
   },
+  "U201": {
+   "value": "LT3471",
+   "fp": "Package_DFN_QFN:DFN-10-1EP_3x3mm_P0.5mm_EP1.65x2.38mm"
+  },
+  "U202": {
+   "value": "TPS7A4901",
+   "fp": "Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm"
+  },
+  "U203": {
+   "value": "TPS7A3001",
+   "fp": "Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm"
+  },
+  "U204": {
+   "value": "TPS26600",
+   "fp": "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.66x2.46mm_ThermalVias"
+  },
   "Y1": {
    "value": "Crystal",
    "fp": "Crystal:Crystal_HC49-U_Vertical"
@@ -1773,6 +1981,7 @@
    "C49.1",
    "D14.1",
    "D8.1",
+   "F201.1",
    "P15.1",
    "P6.1",
    "P94.1",
@@ -1856,12 +2065,22 @@
   ],
   "/+18V MAXIMUM": [
    "C1.1",
+   "C213.1",
+   "C214.1",
+   "D204.1",
    "Q3.2",
-   "U1.8"
+   "R210.1",
+   "U1.8",
+   "U202.1"
   ],
   "/-18V MAXIMUM": [
+   "C217.1",
+   "C218.1",
    "C8.2",
-   "U2.4"
+   "D205.2",
+   "R212.1",
+   "U2.4",
+   "U203.1"
   ],
   "/CLK": [
    "C15.1",
@@ -1900,6 +2119,66 @@
    "P96.1",
    "R73.1",
    "U9.6"
+  ],
+  "/DC_BST": [
+   "C205.1",
+   "C206.1",
+   "D202.1",
+   "R203.1",
+   "R208.1"
+  ],
+  "/DC_FB1": [
+   "C206.2",
+   "R203.2",
+   "R204.1",
+   "U201.1"
+  ],
+  "/DC_FB2": [
+   "C210.2",
+   "R205.2",
+   "R206.1",
+   "U201.4"
+  ],
+  "/DC_NEG": [
+   "C209.1",
+   "C210.1",
+   "L203.2",
+   "R205.1",
+   "R207.1",
+   "R209.1"
+  ],
+  "/DC_RTN": [
+   "C219.2",
+   "R216.2",
+   "R217.2",
+   "U204.17",
+   "U204.8"
+  ],
+  "/DC_SW1": [
+   "D202.2",
+   "L201.2",
+   "U201.10"
+  ],
+  "/DC_SW2": [
+   "C208.1",
+   "L202.2",
+   "U201.6"
+  ],
+  "/DC_VIN": [
+   "C201.1",
+   "C202.1",
+   "L201.1",
+   "L202.1",
+   "L204.2",
+   "R201.1",
+   "R202.1",
+   "U201.8"
+  ],
+  "/DC_VREF": [
+   "C207.1",
+   "R206.2",
+   "U201.2",
+   "U201.3"
   ],
   "/ENV_A_WIPER": [
    "P86.1",
@@ -1959,7 +2238,22 @@
    "C1919.2",
    "C2.1",
    "C20.2",
+   "C201.2",
+   "C202.2",
+   "C203.2",
+   "C204.2",
+   "C205.2",
+   "C207.2",
+   "C209.2",
+   "C211.2",
+   "C212.2",
+   "C213.2",
+   "C215.2",
+   "C216.2",
+   "C217.2",
    "C22.2",
+   "C220.2",
+   "C221.2",
    "C23.2",
    "C24.1",
    "C25.2",
@@ -1989,6 +2283,10 @@
    "C7.2",
    "C8.1",
    "D13.2",
+   "D203.1",
+   "D204.2",
+   "D205.1",
+   "D206.1",
    "D4.2",
    "D8.2",
    "P110.1",
@@ -2021,7 +2319,11 @@
    "R150.1",
    "R166.2",
    "R199.2",
+   "R204.2",
+   "R207.2",
    "R21.1",
+   "R211.2",
+   "R213.2",
    "R22.1",
    "R25.1",
    "R34.2",
@@ -2054,6 +2356,13 @@
    "U15.5",
    "U16.4",
    "U2.5",
+   "U201.11",
+   "U201.5",
+   "U202.4",
+   "U202.9",
+   "U203.4",
+   "U203.9",
+   "U204.9",
    "U6.20",
    "U6.7",
    "U7.8",
@@ -2101,6 +2410,12 @@
    "R71.2",
    "R72.2",
    "U9.1"
+  ],
+  "Net-(C221-Pad1)": [
+   "C221.1",
+   "L204.1",
+   "U204.15",
+   "U204.16"
   ],
   "Net-(D4-K)": [
    "C2.2",
@@ -2306,6 +2621,19 @@
    "D34.2",
    "R160.1",
    "R161.2"
+  ],
+  "Net-(D203-A)": [
+   "C208.2",
+   "D203.2",
+   "L203.1"
+  ],
+  "Net-(D206-A2)": [
+   "C220.1",
+   "D206.2",
+   "F201.2",
+   "R214.1",
+   "U204.1",
+   "U204.2"
   ],
   "Net-(J1-Pin_1)": [
    "C57.2",
@@ -3161,6 +3489,66 @@
    "R138.2",
    "U15.2"
   ],
+  "Net-(U201-~{SHDN}/SS1)": [
+   "C203.1",
+   "R201.2",
+   "U201.9"
+  ],
+  "Net-(U201-~{SHDN}/SS2)": [
+   "C204.1",
+   "R202.2",
+   "U201.7"
+  ],
+  "Net-(U202-EN)": [
+   "C211.1",
+   "R208.2",
+   "U202.5",
+   "U202.8"
+  ],
+  "Net-(U202-FB)": [
+   "C214.2",
+   "R210.2",
+   "R211.1",
+   "U202.2"
+  ],
+  "Net-(U202-NR)": [
+   "C212.1",
+   "U202.6"
+  ],
+  "Net-(U203-EN)": [
+   "C215.1",
+   "R209.2",
+   "U203.5",
+   "U203.8"
+  ],
+  "Net-(U203-FB)": [
+   "C218.2",
+   "R212.2",
+   "R213.1",
+   "U203.2"
+  ],
+  "Net-(U203-NR)": [
+   "C216.1",
+   "U203.6"
+  ],
+  "Net-(U204-ILIM)": [
+   "R217.1",
+   "U204.11"
+  ],
+  "Net-(U204-OVP)": [
+   "R215.2",
+   "R216.1",
+   "U204.5"
+  ],
+  "Net-(U204-UVLO)": [
+   "R214.2",
+   "R215.1",
+   "U204.3"
+  ],
+  "Net-(U204-dVdT)": [
+   "C219.1",
+   "U204.12"
+  ],
   "unconnected-(P109-P-Pad1)": [
    "P109.1"
   ],
@@ -3202,6 +3590,36 @@
   ],
   "unconnected-(U13-TRI-Pad10)": [
    "U13.10"
+  ],
+  "unconnected-(U202-DNC-Pad7)": [
+   "U202.7"
+  ],
+  "unconnected-(U202-NC-Pad3)": [
+   "U202.3"
+  ],
+  "unconnected-(U203-DNC-Pad7)": [
+   "U203.7"
+  ],
+  "unconnected-(U203-NC-Pad3)": [
+   "U203.3"
+  ],
+  "unconnected-(U204-IMON-Pad10)": [
+   "U204.10"
+  ],
+  "unconnected-(U204-MODE-Pad6)": [
+   "U204.6"
+  ],
+  "unconnected-(U204-NC-Pad4)": [
+   "U204.4"
+  ],
+  "unconnected-(U204-NC-Pad13)": [
+   "U204.13"
+  ],
+  "unconnected-(U204-~{FLT}-Pad14)": [
+   "U204.14"
+  ],
+  "unconnected-(U204-~{SHDN}-Pad7)": [
+   "U204.7"
   ]
  }
 }

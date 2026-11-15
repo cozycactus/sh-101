@@ -3,7 +3,7 @@
   "netlist": "/Users/ruslanmigirov/cozycactus/sh-101/mechanical/service-manual-check/synth/cmp/synth-orig.json",
   "method": "endpoint equivalence; no net-name equality; exhaustive passive pin injections; no arbitrary tie resolution",
   "inputs": {
-    "mechanical/service-manual-check/synth/cmp/synth-orig.json": "a70854dfbf314bd25ba2d275b3a7ef426c058269e69d689276fcbe766b3be578",
+    "mechanical/service-manual-check/synth/cmp/synth-orig.json": "ccf54812203ce3d316bd6de2daf00d279c4f7352ff1dc9cc8a79422a41306563",
     "mechanical/service-manual-check/synth/mapping.json": "7f30650dae38a0f8bacc1130e5444dc5bd225ea454386721fdcf7065ae5b4a6d",
     "mechanical/service-manual-check/synth/scan/region_S1.json": "28a99b850a4f3fb4b1d55d38a8ce7f875e56c6c1e37a8158d3f6bc780620452e",
     "mechanical/service-manual-check/synth/scan/region_S2.json": "775e3de3fc0bf6b490e3a81c0bd10f0e04b0d03abbc95b4c1b7d1763c610d6e6",
@@ -16,8 +16,8 @@
     "mechanical/service-manual-check/synth/compare_orig.py": "f44e719485288cf5db082436dba87da70c856a49480464dedbb8c37ad7722d8f"
   },
   "summary": {
-    "kicad_parts": 430,
-    "kicad_nets": 267,
+    "kicad_parts": 482,
+    "kicad_nets": 301,
     "regional_scan_groups": 317,
     "scan_groups": 262,
     "group_status": {
@@ -39,7 +39,7 @@
       "type_review": 74
     },
     "missing_parts": 13,
-    "extra_parts": 120,
+    "extra_parts": 172,
     "unresolved_pin_roles": 2,
     "endpoint_collisions": 0,
     "review_categories": {
@@ -11703,6 +11703,7 @@
         "C49.1",
         "D14.1",
         "D8.1",
+        "F201.1",
         "P15.1",
         "P6.1",
         "P94.1",
@@ -11971,7 +11972,38 @@
     "T1"
   ],
   "extra_parts": [
+    "C201",
+    "C202",
+    "C203",
+    "C204",
+    "C205",
+    "C206",
+    "C207",
+    "C208",
+    "C209",
+    "C210",
+    "C211",
+    "C212",
+    "C213",
+    "C214",
+    "C215",
+    "C216",
+    "C217",
+    "C218",
+    "C219",
+    "C220",
+    "C221",
+    "D202",
+    "D203",
+    "D204",
+    "D205",
+    "D206",
+    "F201",
     "JP1",
+    "L201",
+    "L202",
+    "L203",
+    "L204",
     "MH1",
     "MH2",
     "MH3",
@@ -12090,7 +12122,28 @@
     "P109",
     "P110",
     "P111",
-    "R162"
+    "R162",
+    "R201",
+    "R202",
+    "R203",
+    "R204",
+    "R205",
+    "R206",
+    "R207",
+    "R208",
+    "R209",
+    "R210",
+    "R211",
+    "R212",
+    "R213",
+    "R214",
+    "R215",
+    "R216",
+    "R217",
+    "U201",
+    "U202",
+    "U203",
+    "U204"
   ],
   "values": [
     {
@@ -17745,12 +17798,396 @@
   "endpoint_collisions": [],
   "kicad_pins_not_in_scan": [
     {
+      "pin": "F201.1",
+      "net": "+9V"
+    },
+    {
       "pin": "JP1.2",
       "net": "+15V"
     },
     {
+      "pin": "C213.1",
+      "net": "/+18V MAXIMUM"
+    },
+    {
+      "pin": "C214.1",
+      "net": "/+18V MAXIMUM"
+    },
+    {
+      "pin": "D204.1",
+      "net": "/+18V MAXIMUM"
+    },
+    {
+      "pin": "R210.1",
+      "net": "/+18V MAXIMUM"
+    },
+    {
+      "pin": "U202.1",
+      "net": "/+18V MAXIMUM"
+    },
+    {
+      "pin": "C217.1",
+      "net": "/-18V MAXIMUM"
+    },
+    {
+      "pin": "C218.1",
+      "net": "/-18V MAXIMUM"
+    },
+    {
+      "pin": "D205.2",
+      "net": "/-18V MAXIMUM"
+    },
+    {
+      "pin": "R212.1",
+      "net": "/-18V MAXIMUM"
+    },
+    {
+      "pin": "U203.1",
+      "net": "/-18V MAXIMUM"
+    },
+    {
+      "pin": "C205.1",
+      "net": "/DC_BST"
+    },
+    {
+      "pin": "C206.1",
+      "net": "/DC_BST"
+    },
+    {
+      "pin": "D202.1",
+      "net": "/DC_BST"
+    },
+    {
+      "pin": "R203.1",
+      "net": "/DC_BST"
+    },
+    {
+      "pin": "R208.1",
+      "net": "/DC_BST"
+    },
+    {
+      "pin": "C206.2",
+      "net": "/DC_FB1"
+    },
+    {
+      "pin": "R203.2",
+      "net": "/DC_FB1"
+    },
+    {
+      "pin": "R204.1",
+      "net": "/DC_FB1"
+    },
+    {
+      "pin": "U201.1",
+      "net": "/DC_FB1"
+    },
+    {
+      "pin": "C210.2",
+      "net": "/DC_FB2"
+    },
+    {
+      "pin": "R205.2",
+      "net": "/DC_FB2"
+    },
+    {
+      "pin": "R206.1",
+      "net": "/DC_FB2"
+    },
+    {
+      "pin": "U201.4",
+      "net": "/DC_FB2"
+    },
+    {
+      "pin": "C209.1",
+      "net": "/DC_NEG"
+    },
+    {
+      "pin": "C210.1",
+      "net": "/DC_NEG"
+    },
+    {
+      "pin": "L203.2",
+      "net": "/DC_NEG"
+    },
+    {
+      "pin": "R205.1",
+      "net": "/DC_NEG"
+    },
+    {
+      "pin": "R207.1",
+      "net": "/DC_NEG"
+    },
+    {
+      "pin": "R209.1",
+      "net": "/DC_NEG"
+    },
+    {
+      "pin": "C219.2",
+      "net": "/DC_RTN"
+    },
+    {
+      "pin": "R216.2",
+      "net": "/DC_RTN"
+    },
+    {
+      "pin": "R217.2",
+      "net": "/DC_RTN"
+    },
+    {
+      "pin": "U204.17",
+      "net": "/DC_RTN"
+    },
+    {
+      "pin": "U204.8",
+      "net": "/DC_RTN"
+    },
+    {
+      "pin": "D202.2",
+      "net": "/DC_SW1"
+    },
+    {
+      "pin": "L201.2",
+      "net": "/DC_SW1"
+    },
+    {
+      "pin": "U201.10",
+      "net": "/DC_SW1"
+    },
+    {
+      "pin": "C208.1",
+      "net": "/DC_SW2"
+    },
+    {
+      "pin": "L202.2",
+      "net": "/DC_SW2"
+    },
+    {
+      "pin": "U201.6",
+      "net": "/DC_SW2"
+    },
+    {
+      "pin": "C201.1",
+      "net": "/DC_VIN"
+    },
+    {
+      "pin": "C202.1",
+      "net": "/DC_VIN"
+    },
+    {
+      "pin": "L201.1",
+      "net": "/DC_VIN"
+    },
+    {
+      "pin": "L202.1",
+      "net": "/DC_VIN"
+    },
+    {
+      "pin": "L204.2",
+      "net": "/DC_VIN"
+    },
+    {
+      "pin": "R201.1",
+      "net": "/DC_VIN"
+    },
+    {
+      "pin": "R202.1",
+      "net": "/DC_VIN"
+    },
+    {
+      "pin": "U201.8",
+      "net": "/DC_VIN"
+    },
+    {
+      "pin": "C207.1",
+      "net": "/DC_VREF"
+    },
+    {
+      "pin": "R206.2",
+      "net": "/DC_VREF"
+    },
+    {
+      "pin": "U201.2",
+      "net": "/DC_VREF"
+    },
+    {
+      "pin": "U201.3",
+      "net": "/DC_VREF"
+    },
+    {
+      "pin": "C201.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C202.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C203.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C204.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C205.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C207.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C209.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C211.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C212.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C213.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C215.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C216.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C217.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C220.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C221.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "D203.1",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "D204.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "D205.1",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "D206.1",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "R204.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "R207.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "R211.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "R213.2",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "U201.11",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "U201.5",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "U202.4",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "U202.9",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "U203.4",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "U203.9",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "U204.9",
+      "net": "GNDPWR"
+    },
+    {
+      "pin": "C221.1",
+      "net": "Net-(C221-Pad1)"
+    },
+    {
+      "pin": "L204.1",
+      "net": "Net-(C221-Pad1)"
+    },
+    {
+      "pin": "U204.15",
+      "net": "Net-(C221-Pad1)"
+    },
+    {
+      "pin": "U204.16",
+      "net": "Net-(C221-Pad1)"
+    },
+    {
       "pin": "R162.2",
       "net": "Net-(D33-A)"
+    },
+    {
+      "pin": "C208.2",
+      "net": "Net-(D203-A)"
+    },
+    {
+      "pin": "D203.2",
+      "net": "Net-(D203-A)"
+    },
+    {
+      "pin": "L203.1",
+      "net": "Net-(D203-A)"
+    },
+    {
+      "pin": "C220.1",
+      "net": "Net-(D206-A2)"
+    },
+    {
+      "pin": "D206.2",
+      "net": "Net-(D206-A2)"
+    },
+    {
+      "pin": "F201.2",
+      "net": "Net-(D206-A2)"
+    },
+    {
+      "pin": "R214.1",
+      "net": "Net-(D206-A2)"
+    },
+    {
+      "pin": "U204.1",
+      "net": "Net-(D206-A2)"
+    },
+    {
+      "pin": "U204.2",
+      "net": "Net-(D206-A2)"
     },
     {
       "pin": "R162.1",
@@ -17763,9 +18200,365 @@
     {
       "pin": "JP1.1",
       "net": "Net-(JP1-A)"
+    },
+    {
+      "pin": "C203.1",
+      "net": "Net-(U201-~{SHDN}/SS1)"
+    },
+    {
+      "pin": "R201.2",
+      "net": "Net-(U201-~{SHDN}/SS1)"
+    },
+    {
+      "pin": "U201.9",
+      "net": "Net-(U201-~{SHDN}/SS1)"
+    },
+    {
+      "pin": "C204.1",
+      "net": "Net-(U201-~{SHDN}/SS2)"
+    },
+    {
+      "pin": "R202.2",
+      "net": "Net-(U201-~{SHDN}/SS2)"
+    },
+    {
+      "pin": "U201.7",
+      "net": "Net-(U201-~{SHDN}/SS2)"
+    },
+    {
+      "pin": "C211.1",
+      "net": "Net-(U202-EN)"
+    },
+    {
+      "pin": "R208.2",
+      "net": "Net-(U202-EN)"
+    },
+    {
+      "pin": "U202.5",
+      "net": "Net-(U202-EN)"
+    },
+    {
+      "pin": "U202.8",
+      "net": "Net-(U202-EN)"
+    },
+    {
+      "pin": "C214.2",
+      "net": "Net-(U202-FB)"
+    },
+    {
+      "pin": "R210.2",
+      "net": "Net-(U202-FB)"
+    },
+    {
+      "pin": "R211.1",
+      "net": "Net-(U202-FB)"
+    },
+    {
+      "pin": "U202.2",
+      "net": "Net-(U202-FB)"
+    },
+    {
+      "pin": "C212.1",
+      "net": "Net-(U202-NR)"
+    },
+    {
+      "pin": "U202.6",
+      "net": "Net-(U202-NR)"
+    },
+    {
+      "pin": "C215.1",
+      "net": "Net-(U203-EN)"
+    },
+    {
+      "pin": "R209.2",
+      "net": "Net-(U203-EN)"
+    },
+    {
+      "pin": "U203.5",
+      "net": "Net-(U203-EN)"
+    },
+    {
+      "pin": "U203.8",
+      "net": "Net-(U203-EN)"
+    },
+    {
+      "pin": "C218.2",
+      "net": "Net-(U203-FB)"
+    },
+    {
+      "pin": "R212.2",
+      "net": "Net-(U203-FB)"
+    },
+    {
+      "pin": "R213.1",
+      "net": "Net-(U203-FB)"
+    },
+    {
+      "pin": "U203.2",
+      "net": "Net-(U203-FB)"
+    },
+    {
+      "pin": "C216.1",
+      "net": "Net-(U203-NR)"
+    },
+    {
+      "pin": "U203.6",
+      "net": "Net-(U203-NR)"
+    },
+    {
+      "pin": "R217.1",
+      "net": "Net-(U204-ILIM)"
+    },
+    {
+      "pin": "U204.11",
+      "net": "Net-(U204-ILIM)"
+    },
+    {
+      "pin": "R215.2",
+      "net": "Net-(U204-OVP)"
+    },
+    {
+      "pin": "R216.1",
+      "net": "Net-(U204-OVP)"
+    },
+    {
+      "pin": "U204.5",
+      "net": "Net-(U204-OVP)"
+    },
+    {
+      "pin": "R214.2",
+      "net": "Net-(U204-UVLO)"
+    },
+    {
+      "pin": "R215.1",
+      "net": "Net-(U204-UVLO)"
+    },
+    {
+      "pin": "U204.3",
+      "net": "Net-(U204-UVLO)"
+    },
+    {
+      "pin": "C219.1",
+      "net": "Net-(U204-dVdT)"
+    },
+    {
+      "pin": "U204.12",
+      "net": "Net-(U204-dVdT)"
     }
   ],
-  "kicad_nets_not_in_scan": [],
+  "kicad_nets_not_in_scan": [
+    {
+      "net": "/DC_BST",
+      "pins": [
+        "C205.1",
+        "C206.1",
+        "D202.1",
+        "R203.1",
+        "R208.1"
+      ]
+    },
+    {
+      "net": "/DC_FB1",
+      "pins": [
+        "C206.2",
+        "R203.2",
+        "R204.1",
+        "U201.1"
+      ]
+    },
+    {
+      "net": "/DC_FB2",
+      "pins": [
+        "C210.2",
+        "R205.2",
+        "R206.1",
+        "U201.4"
+      ]
+    },
+    {
+      "net": "/DC_NEG",
+      "pins": [
+        "C209.1",
+        "C210.1",
+        "L203.2",
+        "R205.1",
+        "R207.1",
+        "R209.1"
+      ]
+    },
+    {
+      "net": "/DC_RTN",
+      "pins": [
+        "C219.2",
+        "R216.2",
+        "R217.2",
+        "U204.17",
+        "U204.8"
+      ]
+    },
+    {
+      "net": "/DC_SW1",
+      "pins": [
+        "D202.2",
+        "L201.2",
+        "U201.10"
+      ]
+    },
+    {
+      "net": "/DC_SW2",
+      "pins": [
+        "C208.1",
+        "L202.2",
+        "U201.6"
+      ]
+    },
+    {
+      "net": "/DC_VIN",
+      "pins": [
+        "C201.1",
+        "C202.1",
+        "L201.1",
+        "L202.1",
+        "L204.2",
+        "R201.1",
+        "R202.1",
+        "U201.8"
+      ]
+    },
+    {
+      "net": "/DC_VREF",
+      "pins": [
+        "C207.1",
+        "R206.2",
+        "U201.2",
+        "U201.3"
+      ]
+    },
+    {
+      "net": "Net-(C221-Pad1)",
+      "pins": [
+        "C221.1",
+        "L204.1",
+        "U204.15",
+        "U204.16"
+      ]
+    },
+    {
+      "net": "Net-(D203-A)",
+      "pins": [
+        "C208.2",
+        "D203.2",
+        "L203.1"
+      ]
+    },
+    {
+      "net": "Net-(D206-A2)",
+      "pins": [
+        "C220.1",
+        "D206.2",
+        "F201.2",
+        "R214.1",
+        "U204.1",
+        "U204.2"
+      ]
+    },
+    {
+      "net": "Net-(U201-~{SHDN}/SS1)",
+      "pins": [
+        "C203.1",
+        "R201.2",
+        "U201.9"
+      ]
+    },
+    {
+      "net": "Net-(U201-~{SHDN}/SS2)",
+      "pins": [
+        "C204.1",
+        "R202.2",
+        "U201.7"
+      ]
+    },
+    {
+      "net": "Net-(U202-EN)",
+      "pins": [
+        "C211.1",
+        "R208.2",
+        "U202.5",
+        "U202.8"
+      ]
+    },
+    {
+      "net": "Net-(U202-FB)",
+      "pins": [
+        "C214.2",
+        "R210.2",
+        "R211.1",
+        "U202.2"
+      ]
+    },
+    {
+      "net": "Net-(U202-NR)",
+      "pins": [
+        "C212.1",
+        "U202.6"
+      ]
+    },
+    {
+      "net": "Net-(U203-EN)",
+      "pins": [
+        "C215.1",
+        "R209.2",
+        "U203.5",
+        "U203.8"
+      ]
+    },
+    {
+      "net": "Net-(U203-FB)",
+      "pins": [
+        "C218.2",
+        "R212.2",
+        "R213.1",
+        "U203.2"
+      ]
+    },
+    {
+      "net": "Net-(U203-NR)",
+      "pins": [
+        "C216.1",
+        "U203.6"
+      ]
+    },
+    {
+      "net": "Net-(U204-ILIM)",
+      "pins": [
+        "R217.1",
+        "U204.11"
+      ]
+    },
+    {
+      "net": "Net-(U204-OVP)",
+      "pins": [
+        "R215.2",
+        "R216.1",
+        "U204.5"
+      ]
+    },
+    {
+      "net": "Net-(U204-UVLO)",
+      "pins": [
+        "R214.2",
+        "R215.1",
+        "U204.3"
+      ]
+    },
+    {
+      "net": "Net-(U204-dVdT)",
+      "pins": [
+        "C219.1",
+        "U204.12"
+      ]
+    }
+  ],
   "contacts": {
     "1": {
       "pin": "P1.1",

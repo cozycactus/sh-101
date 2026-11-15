@@ -8,6 +8,11 @@ Acceptance (brief task-6b-orig.md, step 3):
 - ERC orig = ERC euro minus what was removed plus only the explained new items (EXPLAINED_NEW);
 - compare.py (page 9 vs netlist) gives the same differences for orig as for euro, and only them;
 - text-level edit: every top-level block of euro outside J1..J15 / H1..H7 is in orig byte for byte and in the same order.
+
+Since Task 6b-2 the file also holds the power corner (tools/make_orig_power.py, tests/test_orig_power.py): the file is
+`mp.add_power(mo.build(euro, renamed))`. These 6b checks run on stage 1: the text with the power block taken out
+(`mp.strip_power`, exact inverse of the insertion) and the netlist without the 45 new parts (`mp.REFS`); the new block,
+the nets it touches (+9V, GNDPWR, /+18V MAXIMUM, /-18V MAXIMUM) and its own nets are checked in test_orig_power.py.
 """
 import collections
 import json
@@ -23,6 +28,7 @@ SYNTH = pathlib.Path(__file__).resolve().parents[1]
 REPO = SYNTH.parents[2]
 sys.path.insert(0, str(SYNTH / "tools"))
 import make_orig_sch as mo  # noqa: E402
+import make_orig_power as mp  # noqa: E402
 
 EURO = REPO / "sh101-synth-rb-euro" / "sh101-synth-rb-euro.kicad_sch"
 ORIG_DIR = REPO / "sh101-synth-rb-orig"
@@ -44,14 +50,18 @@ def run(cmd, **kw):
     return r
 
 
-def netlist(sch, out):
+def netlist(sch, out, drop=()):
+    """Nets and parts; parts in `drop` (the 6b-2 power block) are taken out with their pins and the nets left empty."""
     run([KICAD_CLI, "sch", "export", "netlist", "--format", "kicadxml", "-o", out, sch])
     root = ET.parse(out).getroot()
     nets = {}
     for n in root.find("nets"):
         assert n.get("name") not in nets
-        nets[n.get("name")] = frozenset((x.get("ref"), x.get("pin"), x.get("pintype") or "") for x in n)
-    comps = {c.get("ref"): (c.findtext("value"), c.findtext("footprint")) for c in root.find("components")}
+        nodes = frozenset((x.get("ref"), x.get("pin"), x.get("pintype") or "") for x in n if x.get("ref") not in drop)
+        if nodes:
+            nets[n.get("name")] = nodes
+    comps = {c.get("ref"): (c.findtext("value"), c.findtext("footprint")) for c in root.find("components")
+             if c.get("ref") not in drop}
     return nets, comps
 
 
@@ -64,7 +74,7 @@ def pads():
 @pytest.fixture(scope="module")
 def nl(tmp_path_factory):
     d = tmp_path_factory.mktemp("nl")
-    return netlist(EURO, d / "euro.xml"), netlist(ORIG, d / "orig.xml")
+    return netlist(EURO, d / "euro.xml"), netlist(ORIG, d / "orig.xml", drop=set(mp.REFS))
 
 
 # ---------------------------------------------------------------- project files
@@ -90,7 +100,7 @@ def test_project_files():
 
 def test_text_level_edit():
     """Every euro top-level block except J/H symbols is in orig verbatim and in order; orig adds only allowed blocks."""
-    et, ot = EURO.read_text(encoding="utf-8"), ORIG.read_text(encoding="utf-8")
+    et, ot = EURO.read_text(encoding="utf-8"), mp.strip_power(ORIG.read_text(encoding="utf-8"))   # stage 1
     er, orr = mo.parse(et), mo.parse(ot)
     keep = []
     for k in er.kids:
@@ -136,8 +146,11 @@ def mo_renamed():
 
 
 def test_generator_reproduces_file():
+    """make_orig_sch.build gives stage 1; make_orig_power.add_power on top of it gives the file byte for byte."""
     text, _ = mo.build(EURO.read_text(encoding="utf-8"), mo_renamed())
-    assert text == ORIG.read_text(encoding="utf-8")
+    final = ORIG.read_text(encoding="utf-8")
+    assert mp.strip_power(final) == text
+    assert mp.add_power(text) == final
 
 
 # ---------------------------------------------------------------- netlist
@@ -257,6 +270,12 @@ def test_compare_same_differences_as_euro(tmp_path, pads):
         j = WORK / f"test-{v}.json"
         run([KICAD_CLI, "sch", "export", "netlist", "--format", "kicadxml", "-o", x, sch])
         run([VPY, SYNTH.parent / "tools" / "verify_summary.py", "netlist", x, j])
+        if v == "orig":                         # stage 1: without the 6b-2 power block (its own check: test_orig_power.py)
+            nl = json.loads(j.read_text())
+            nl["parts"] = {r: p for r, p in nl["parts"].items() if r not in mp.REFS}
+            nl["nets"] = {n: [p for p in ps if p.split(".")[0] not in mp.REFS] for n, ps in nl["nets"].items()}
+            nl["nets"] = {n: ps for n, ps in nl["nets"].items() if ps}
+            j.write_text(json.dumps(nl, indent=1))
         script = SMC / ("compare.py" if v == "euro" else "compare_orig.py")
         run([VPY, script, "--netlist", j, "--output", WORK / f"test-diff-{v}.json"])
         out[v] = json.loads((WORK / f"test-diff-{v}.json").read_text())

@@ -1,0 +1,1475 @@
+{
+ "frame": "fold_mm (= control roland_mm); synth_xy_mm in synth roland_mm",
+ "task": "S-2b",
+ "inputs": {
+  "pair_mm": {
+   "path": "mechanical/roland-copper/synth/data/control/pair_mm.json",
+   "sha256": "744ff62e15f5e07f81e4fdb3fa2f43bfb889f49899a48f2b1823d3215bf5f595"
+  },
+  "synth_outline": {
+   "path": "mechanical/roland-copper/synth/data/outline_mm.json",
+   "sha256": "fe1a025608dfa2b93dbe1b08870739ff0ac8cfe6fd7c170120c088e2b2222757"
+  },
+  "control_outline": {
+   "path": "mechanical/roland-copper/synth/data/control/outline_mm.json",
+   "sha256": "d343bcdb0691cf029455812e18353f24d091152f93f5c8b77d234cf476a32a6a"
+  },
+  "synth_placement": {
+   "path": "mechanical/roland-copper/synth/data/placement.json",
+   "sha256": "a8115281600d5458556fac34bdce3a9e06d05770327386c54f86c905691d95e4"
+  },
+  "control_placement": {
+   "path": "mechanical/roland-copper/synth/data/control/placement.json",
+   "sha256": "78f4a654e16f68f2ae9fa1812ca9dccbd5f779e525301d598ce42a51a218be0e"
+  },
+  "synth_mask": {
+   "path": "mechanical/roland-copper/synth/work/mask.npz",
+   "sha256": "4776fc33f04aa75014ccad523f791681cd662a00fd8a5bc45c857e8ce681cd99"
+  },
+  "control_mask": {
+   "path": "mechanical/roland-copper/synth/work/control/mask.npz",
+   "sha256": "f41d0d0da61ebb7e24e12f2d20d819d182a19738ff3a2b89341bc01ae521ca57"
+  },
+  "heights_orig": {
+   "path": "mechanical/roland-copper/synth/data/heights-orig.json",
+   "sha256": "5c505c7cab8ec924209436c103ad20d74ac0f7dba979030619b1b0bdadad4125"
+  },
+  "cables": {
+   "path": "mechanical/roland-copper/synth/data/cables.json",
+   "sha256": "88cf0dff92cd079fd47d2eec72fb6c70ce33ec74af73876c40022b87c7dd3b99"
+  },
+  "warp": {
+   "path": "mechanical/roland-copper/synth/data/roland_warp.json",
+   "sha256": "c4ccd127cb9cc73d7036941757fc3519a473e2997a628e4919ff6e1c6110c926"
+  },
+  "courtyards": {
+   "path": "mechanical/roland-copper/synth/work/fold/courtyards.json",
+   "sha256": "7f9433cc7fe1a3c53d3d370dcfa0fcd72e474d9340ad58a1e3ca355b76e8c9ec"
+  },
+  "synth_holes": {
+   "path": "mechanical/roland-copper/synth/work/holes_mm.json",
+   "sha256": "5a2d58f17c24d0317d413eb627091bdfebaf4ae05feb5e6ef18fafcfe22a8399"
+  },
+  "control_holes": {
+   "path": "mechanical/roland-copper/synth/data/control/holes_mm.json",
+   "sha256": "3f290d98456dc1e505ad21aa0a6d06407e39c68a6a154f0bc070f043a6167b40"
+  },
+  "synth_wire_pads": {
+   "path": "mechanical/roland-copper/synth/data/wire_pads_mm.json",
+   "sha256": "6dec8658d8ebd3c2656c85a236cdaa707622476ff2b10f99ee459af2933521d6"
+  }
+ },
+ "K_mm": 518.3,
+ "g_mm": 10.0,
+ "rule": {
+  "construction": "synth hole = (x, K - y) of the control hole: the pair coincides by construction (0.000 mm)",
+  "zone_r_mm": 3.8,
+  "drill_mm": 3.2,
+  "copper": "distance from the hole centre to copper (Task 7 / 7c masks, copper | restored; control includes 49 faint islands - conservative) >= zone_r: free; >= zone_r - 2: copper moved <= 2 mm (allowed by R14); less: question to the user (not used)",
+  "parts": "courtyard (F.CrtYd + pads of the placed footprint) outside zone_r on both boards",
+  "jumpers": "wire jumpers of the scan (component side) outside zone_r",
+  "drilled_holes": "every drilled hole of the scan (with a 0.8 mm pad) outside zone_r on both boards",
+  "other_wire_pads": "synth wire-pad rows to the jack board, bender, SW board, keyboard: zone_r + 2.2 mm",
+  "edge_min_mm": 4.5,
+  "native_min_mm": 8.0,
+  "ribbon_keep_mm": 2.0,
+  "spread": "one per quarter of the overlap length; best combination of: all free, copper clearance, area of the support polygon, closeness to native hole columns",
+  "grid_mm": 0.5
+ },
+ "hardware": {
+  "standoff": "M3 hex female-female, 5.5 mm AF, length = g = 10 mm (brass or steel; Mouser / DigiKey / LCSC - stock to be read later)",
+  "screws": "2 x ISO 7380 M3 x 6 (black, as the panel decision of 7 Nov 2026), one from each outer side",
+  "washers": "optional M3 washers, OD 7 mm (inside the 3.8 mm zone)",
+  "thread_engagement_mm": 4.4
+ },
+ "native_hole_columns_x_mm": [
+  75.601,
+  150.104,
+  365.843,
+  440.892,
+  517.399
+ ],
+ "quarter_windows_x_mm": [
+  54.673,
+  174.468,
+  294.263,
+  414.058,
+  533.854
+ ],
+ "candidates_passing_non_copper_rules": 3718,
+ "candidates_by_class": {
+  "free": 2,
+  "copper shift <= 2 mm": 137,
+  "pour cut-out": 192,
+  "cuts copper": 3387
+ },
+ "classes": {
+  "free": "no copper within zone_r on both boards",
+  "copper shift <= 2 mm": "copper within zone_r but >= zone_r - 2 mm away: allowed (R14)",
+  "pour cut-out": "the zone takes a round cut-out from a wide copper area (>= 30 mm2) without splitting it locally: question to the user",
+  "cuts copper": "the cut would split copper / remove a trace: not used"
+ },
+ "support_polygon_area_mm2": 10905.0,
+ "support_polygon_min_width_mm": 60.639,
+ "support_min_width_rule_mm": 30.0,
+ "allowed_only_set": {
+  "count_positions": 139,
+  "x_mm_range": [
+   267.0,
+   473.5
+  ],
+  "y_mm_range": [
+   244.5,
+   253.5
+  ],
+  "quarters_with_allowed": [
+   2,
+   4
+  ],
+  "note": "positions allowed by the rule alone (free or copper move <= 2 mm on both boards)"
+ },
+ "standoffs": [
+  {
+   "id": "SO1",
+   "control_xy_mm": [
+    127.5,
+    237.0
+   ],
+   "synth_xy_mm": [
+    127.5,
+    281.3
+   ],
+   "fold_xy_mm": [
+    127.5,
+    237.0
+   ],
+   "match_mm": 0.0,
+   "drill_mm": 3.2,
+   "zone_r_mm": 3.8,
+   "copper_clearance_mm": {
+    "control": 3.178,
+    "synth": 0.631
+   },
+   "copper_shift_needed_mm": {
+    "control": 0.622,
+    "synth": 3.169
+   },
+   "status": "cuts copper",
+   "allowed_without_question": false,
+   "copper_move_needed_mm": 3.169,
+   "pour_cutout": {
+    "control": null,
+    "synth": {
+     "removed_mm2": 20.293,
+     "areas_touched_mm2": [
+      40.246,
+      19.821,
+      13.42
+     ],
+     "splits_copper_locally": true
+    }
+   },
+   "edge_dist_mm": {
+    "control": 21.435,
+    "synth": 21.651
+   },
+   "part_courtyard_dist_mm": {
+    "control": 6.558,
+    "synth": 3.886
+   },
+   "jumper_dist_mm": {
+    "control": 14.948,
+    "synth": 6.677
+   },
+   "ink_dist_mm": {
+    "control": 0.437,
+    "synth": 3.932
+   },
+   "ribbon_dist_mm": {
+    "control": 14.977,
+    "synth": 17.009
+   },
+   "drilled_hole_pad_dist_mm": {
+    "control": 4.857,
+    "synth": 5.724
+   },
+   "other_wire_pad_dist_mm": {
+    "synth": 15.592
+   },
+   "nearest_native_hole": {
+    "control": {
+     "id": "CMH6",
+     "dist_mm": 26.309
+    },
+    "synth": {
+     "id": "MH2",
+     "dist_mm": 26.502
+    }
+   },
+   "nearest_parts": {
+    "control": [
+     {
+      "ref": "R173",
+      "dist_mm": 6.553
+     },
+     {
+      "ref": "S2",
+      "dist_mm": 8.044
+     },
+     {
+      "ref": "R170",
+      "dist_mm": 8.166
+     }
+    ],
+    "synth": [
+     {
+      "ref": "R29",
+      "dist_mm": 3.869
+     },
+     {
+      "ref": "R35",
+      "dist_mm": 4.339
+     },
+     {
+      "ref": "R30",
+      "dist_mm": 5.048
+     }
+    ]
+   }
+  },
+  {
+   "id": "SO2",
+   "control_xy_mm": [
+    268.0,
+    250.5
+   ],
+   "synth_xy_mm": [
+    268.0,
+    267.8
+   ],
+   "fold_xy_mm": [
+    268.0,
+    250.5
+   ],
+   "match_mm": 0.0,
+   "drill_mm": 3.2,
+   "zone_r_mm": 3.8,
+   "copper_clearance_mm": {
+    "control": 2.281,
+    "synth": 2.186
+   },
+   "copper_shift_needed_mm": {
+    "control": 1.519,
+    "synth": 1.614
+   },
+   "status": "copper shift <= 2 mm",
+   "allowed_without_question": true,
+   "copper_move_needed_mm": 1.614,
+   "pour_cutout": {
+    "control": null,
+    "synth": null
+   },
+   "edge_dist_mm": {
+    "control": 8.016,
+    "synth": 8.069
+   },
+   "part_courtyard_dist_mm": {
+    "control": 4.008,
+    "synth": 7.185
+   },
+   "jumper_dist_mm": {
+    "control": 19.673,
+    "synth": 20.733
+   },
+   "ink_dist_mm": {
+    "control": 5.343,
+    "synth": 7.98
+   },
+   "ribbon_dist_mm": {
+    "control": 7.165,
+    "synth": 7.165
+   },
+   "drilled_hole_pad_dist_mm": {
+    "control": 8.839,
+    "synth": 9.272
+   },
+   "other_wire_pad_dist_mm": {
+    "synth": 15.127
+   },
+   "nearest_native_hole": {
+    "control": {
+     "id": "CMH8",
+     "dist_mm": 69.046
+    },
+    "synth": {
+     "id": "MH4",
+     "dist_mm": 25.156
+    }
+   },
+   "nearest_parts": {
+    "control": [
+     {
+      "ref": "RV14",
+      "dist_mm": 3.981
+     },
+     {
+      "ref": "RV13",
+      "dist_mm": 9.373
+     },
+     {
+      "ref": "RV15",
+      "dist_mm": 11.281
+     }
+    ],
+    "synth": [
+     {
+      "ref": "Q21",
+      "dist_mm": 6.983
+     },
+     {
+      "ref": "Q20",
+      "dist_mm": 11.107
+     },
+     {
+      "ref": "Q19",
+      "dist_mm": 14.981
+     }
+    ]
+   }
+  },
+  {
+   "id": "SO3",
+   "control_xy_mm": [
+    354.0,
+    190.5
+   ],
+   "synth_xy_mm": [
+    354.0,
+    327.8
+   ],
+   "fold_xy_mm": [
+    354.0,
+    190.5
+   ],
+   "match_mm": 0.0,
+   "drill_mm": 3.2,
+   "zone_r_mm": 3.8,
+   "copper_clearance_mm": {
+    "control": 3.687,
+    "synth": 0.995
+   },
+   "copper_shift_needed_mm": {
+    "control": 0.113,
+    "synth": 2.805
+   },
+   "status": "cuts copper",
+   "allowed_without_question": false,
+   "copper_move_needed_mm": 2.805,
+   "pour_cutout": {
+    "control": null,
+    "synth": {
+     "removed_mm2": 14.512,
+     "areas_touched_mm2": [
+      96.774,
+      96.052,
+      23.729
+     ],
+     "splits_copper_locally": true
+    }
+   },
+   "edge_dist_mm": {
+    "control": 4.676,
+    "synth": 7.881
+   },
+   "part_courtyard_dist_mm": {
+    "control": 10.444,
+    "synth": 14.573
+   },
+   "jumper_dist_mm": {
+    "control": 17.732,
+    "synth": 9.459
+   },
+   "ink_dist_mm": {
+    "control": 12.628,
+    "synth": 6.775
+   },
+   "ribbon_dist_mm": {
+    "control": 61.953,
+    "synth": 63.289
+   },
+   "drilled_hole_pad_dist_mm": {
+    "control": 15.103,
+    "synth": 11.266
+   },
+   "other_wire_pad_dist_mm": {
+    "synth": 60.766
+   },
+   "nearest_native_hole": {
+    "control": {
+     "id": "CMH10",
+     "dist_mm": 12.22
+    },
+    "synth": {
+     "id": "MH5",
+     "dist_mm": 11.87
+    }
+   },
+   "nearest_parts": {
+    "control": [
+     {
+      "ref": "RV17",
+      "dist_mm": 10.469
+     },
+     {
+      "ref": "RV18",
+      "dist_mm": 14.214
+     },
+     {
+      "ref": "RV16",
+      "dist_mm": 22.615
+     }
+    ],
+    "synth": [
+     {
+      "ref": "RV6",
+      "dist_mm": 14.64
+     },
+     {
+      "ref": "C43",
+      "dist_mm": 16.117
+     },
+     {
+      "ref": "RV7",
+      "dist_mm": 16.998
+     }
+    ]
+   }
+  },
+  {
+   "id": "SO4",
+   "control_xy_mm": [
+    469.5,
+    252.0
+   ],
+   "synth_xy_mm": [
+    469.5,
+    266.3
+   ],
+   "fold_xy_mm": [
+    469.5,
+    252.0
+   ],
+   "match_mm": 0.0,
+   "drill_mm": 3.2,
+   "zone_r_mm": 3.8,
+   "copper_clearance_mm": {
+    "control": 3.858,
+    "synth": 4.418
+   },
+   "copper_shift_needed_mm": {
+    "control": 0.0,
+    "synth": 0.0
+   },
+   "status": "free",
+   "allowed_without_question": true,
+   "copper_move_needed_mm": 0.0,
+   "pour_cutout": {
+    "control": null,
+    "synth": null
+   },
+   "edge_dist_mm": {
+    "control": 6.633,
+    "synth": 6.452
+   },
+   "part_courtyard_dist_mm": {
+    "control": 11.095,
+    "synth": 7.014
+   },
+   "jumper_dist_mm": {
+    "control": 4.392,
+    "synth": 27.603
+   },
+   "ink_dist_mm": {
+    "control": 3.06,
+    "synth": 0.0
+   },
+   "ribbon_dist_mm": {
+    "control": 18.945,
+    "synth": 18.945
+   },
+   "drilled_hole_pad_dist_mm": {
+    "control": 4.295,
+    "synth": 8.031
+   },
+   "other_wire_pad_dist_mm": {
+    "synth": 63.329
+   },
+   "nearest_native_hole": {
+    "control": {
+     "id": "CMH14",
+     "dist_mm": 11.874
+    },
+    "synth": {
+     "id": "MH6",
+     "dist_mm": 28.669
+    }
+   },
+   "nearest_parts": {
+    "control": [
+     {
+      "ref": "R197",
+      "dist_mm": 11.124
+     },
+     {
+      "ref": "S7",
+      "dist_mm": 15.954
+     },
+     {
+      "ref": "R196",
+      "dist_mm": 17.692
+     }
+    ],
+    "synth": [
+     {
+      "ref": "R143",
+      "dist_mm": 6.898
+     },
+     {
+      "ref": "R141",
+      "dist_mm": 7.844
+     },
+     {
+      "ref": "C57",
+      "dist_mm": 12.289
+     }
+    ]
+   }
+  }
+ ],
+ "alternatives_per_quarter": [
+  {
+   "quarter": 1,
+   "x_mm": [
+    54.673,
+    174.468
+   ],
+   "best_class": "cuts copper",
+   "allowed_in_quarter": 0,
+   "top": [
+    {
+     "id": "Q1-1",
+     "control_xy_mm": [
+      142.0,
+      198.5
+     ],
+     "synth_xy_mm": [
+      142.0,
+      319.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 1.384,
+      "synth": 0.34
+     },
+     "copper_move_needed_mm": 3.46,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 11.459,
+       "areas_touched_mm2": [
+        69.403,
+        69.181,
+        10.751
+       ],
+       "splits_copper_locally": true
+      },
+      "synth": {
+       "removed_mm2": 21.694,
+       "areas_touched_mm2": [
+        45.585,
+        24.82,
+        22.225
+       ],
+       "splits_copper_locally": true
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 4.736,
+      "synth": 4.611
+     }
+    },
+    {
+     "id": "Q1-2",
+     "control_xy_mm": [
+      66.5,
+      204.5
+     ],
+     "synth_xy_mm": [
+      66.5,
+      313.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 0.267,
+      "synth": 0.388
+     },
+     "copper_move_needed_mm": 3.533,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 18.877,
+       "areas_touched_mm2": [
+        118.217,
+        41.323
+       ],
+       "splits_copper_locally": true
+      },
+      "synth": {
+       "removed_mm2": 22.652,
+       "areas_touched_mm2": [
+        34.038,
+        9.498,
+        8.554
+       ],
+       "splits_copper_locally": true
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 13.237,
+      "synth": 3.884
+     }
+    },
+    {
+     "id": "Q1-3",
+     "control_xy_mm": [
+      127.5,
+      237.0
+     ],
+     "synth_xy_mm": [
+      127.5,
+      281.3
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 3.178,
+      "synth": 0.631
+     },
+     "copper_move_needed_mm": 3.169,
+     "pour_cutout": {
+      "control": null,
+      "synth": {
+       "removed_mm2": 20.293,
+       "areas_touched_mm2": [
+        40.246,
+        19.821,
+        13.42
+       ],
+       "splits_copper_locally": true
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 6.558,
+      "synth": 3.886
+     }
+    }
+   ]
+  },
+  {
+   "quarter": 2,
+   "x_mm": [
+    174.468,
+    294.263
+   ],
+   "best_class": "copper shift <= 2 mm",
+   "allowed_in_quarter": 4,
+   "top": [
+    {
+     "id": "Q2-1",
+     "control_xy_mm": [
+      219.5,
+      190.5
+     ],
+     "synth_xy_mm": [
+      219.5,
+      327.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 2.987,
+      "synth": 0.267
+     },
+     "copper_move_needed_mm": 3.533,
+     "pour_cutout": {
+      "control": null,
+      "synth": {
+       "removed_mm2": 17.859,
+       "areas_touched_mm2": [
+        64.492,
+        39.494,
+        29.009
+       ],
+       "splits_copper_locally": true
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 5.095,
+      "synth": 4.008
+     }
+    },
+    {
+     "id": "Q2-2",
+     "control_xy_mm": [
+      240.5,
+      190.5
+     ],
+     "synth_xy_mm": [
+      240.5,
+      327.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 0.243,
+      "synth": 0.243
+     },
+     "copper_move_needed_mm": 3.557,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 4.174,
+       "areas_touched_mm2": [
+        78.104
+       ],
+       "splits_copper_locally": true
+      },
+      "synth": {
+       "removed_mm2": 22.682,
+       "areas_touched_mm2": [
+        39.494,
+        15.146,
+        15.013
+       ],
+       "splits_copper_locally": true
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 13.157,
+      "synth": 3.836
+     }
+    },
+    {
+     "id": "Q2-3",
+     "control_xy_mm": [
+      290.5,
+      190.5
+     ],
+     "synth_xy_mm": [
+      290.5,
+      327.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 0.0,
+      "synth": 1.214
+     },
+     "copper_move_needed_mm": 3.8,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 17.078,
+       "areas_touched_mm2": [
+        124.5,
+        107.112,
+        91.804
+       ],
+       "splits_copper_locally": true
+      },
+      "synth": {
+       "removed_mm2": 18.582,
+       "areas_touched_mm2": [
+        96.774,
+        96.052,
+        53.785
+       ],
+       "splits_copper_locally": true
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 10.635,
+      "synth": 3.886
+     }
+    },
+    {
+     "id": "Q2-4",
+     "control_xy_mm": [
+      281.0,
+      190.5
+     ],
+     "synth_xy_mm": [
+      281.0,
+      327.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 0.0,
+      "synth": 0.0
+     },
+     "copper_move_needed_mm": 3.8,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 15.765,
+       "areas_touched_mm2": [
+        124.5,
+        107.112,
+        78.104
+       ],
+       "splits_copper_locally": true
+      },
+      "synth": {
+       "removed_mm2": 21.281,
+       "areas_touched_mm2": [
+        96.774,
+        96.052,
+        53.785
+       ],
+       "splits_copper_locally": true
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 10.444,
+      "synth": 3.931
+     }
+    },
+    {
+     "id": "Q2-5",
+     "control_xy_mm": [
+      268.0,
+      250.5
+     ],
+     "synth_xy_mm": [
+      268.0,
+      267.8
+     ],
+     "status": "copper shift <= 2 mm",
+     "copper_clearance_mm": {
+      "control": 2.281,
+      "synth": 2.186
+     },
+     "copper_move_needed_mm": 1.614,
+     "pour_cutout": {
+      "control": null,
+      "synth": null
+     },
+     "part_courtyard_dist_mm": {
+      "control": 4.008,
+      "synth": 7.185
+     }
+    },
+    {
+     "id": "Q2-6",
+     "control_xy_mm": [
+      264.0,
+      253.0
+     ],
+     "synth_xy_mm": [
+      264.0,
+      265.3
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 1.044,
+      "synth": 2.429
+     },
+     "copper_move_needed_mm": 2.756,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 11.975,
+       "areas_touched_mm2": [
+        214.372,
+        58.902
+       ],
+       "splits_copper_locally": true
+      },
+      "synth": null
+     },
+     "part_courtyard_dist_mm": {
+      "control": 6.558,
+      "synth": 4.758
+     }
+    },
+    {
+     "id": "Q2-7",
+     "control_xy_mm": [
+      259.5,
+      254.0
+     ],
+     "synth_xy_mm": [
+      259.5,
+      264.3
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 1.019,
+      "synth": 0.85
+     },
+     "copper_move_needed_mm": 2.95,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 9.158,
+       "areas_touched_mm2": [
+        214.372,
+        58.902
+       ],
+       "splits_copper_locally": true
+      },
+      "synth": {
+       "removed_mm2": 13.42,
+       "areas_touched_mm2": [
+        155.441,
+        84.091,
+        54.684
+       ],
+       "splits_copper_locally": true
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 7.529,
+      "synth": 4.736
+     }
+    }
+   ]
+  },
+  {
+   "quarter": 3,
+   "x_mm": [
+    294.263,
+    414.058
+   ],
+   "best_class": "cuts copper",
+   "allowed_in_quarter": 0,
+   "top": [
+    {
+     "id": "Q3-1",
+     "control_xy_mm": [
+      354.0,
+      190.5
+     ],
+     "synth_xy_mm": [
+      354.0,
+      327.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 3.687,
+      "synth": 0.995
+     },
+     "copper_move_needed_mm": 2.805,
+     "pour_cutout": {
+      "control": null,
+      "synth": {
+       "removed_mm2": 14.512,
+       "areas_touched_mm2": [
+        96.774,
+        96.052,
+        23.729
+       ],
+       "splits_copper_locally": true
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 10.444,
+      "synth": 14.573
+     }
+    },
+    {
+     "id": "Q3-2",
+     "control_xy_mm": [
+      358.0,
+      192.5
+     ],
+     "synth_xy_mm": [
+      358.0,
+      325.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 2.088,
+      "synth": 0.655
+     },
+     "copper_move_needed_mm": 3.145,
+     "pour_cutout": {
+      "control": null,
+      "synth": {
+       "removed_mm2": 14.379,
+       "areas_touched_mm2": [
+        96.774,
+        96.052,
+        23.729
+       ],
+       "splits_copper_locally": true
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 8.501,
+      "synth": 12.63
+     }
+    },
+    {
+     "id": "Q3-3",
+     "control_xy_mm": [
+      350.5,
+      192.5
+     ],
+     "synth_xy_mm": [
+      350.5,
+      325.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 0.8,
+      "synth": 0.607
+     },
+     "copper_move_needed_mm": 3.193,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 7.389,
+       "areas_touched_mm2": [
+        124.5,
+        91.804
+       ],
+       "splits_copper_locally": true
+      },
+      "synth": {
+       "removed_mm2": 12.108,
+       "areas_touched_mm2": [
+        96.052,
+        26.531,
+        23.729
+       ],
+       "splits_copper_locally": true
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 8.501,
+      "synth": 13.299
+     }
+    },
+    {
+     "id": "Q3-4",
+     "control_xy_mm": [
+      335.5,
+      193.5
+     ],
+     "synth_xy_mm": [
+      335.5,
+      324.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 0.534,
+      "synth": 0.534
+     },
+     "copper_move_needed_mm": 3.266,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 11.665,
+       "areas_touched_mm2": [
+        124.5,
+        107.112,
+        41.751
+       ],
+       "splits_copper_locally": true
+      },
+      "synth": {
+       "removed_mm2": 17.992,
+       "areas_touched_mm2": [
+        53.785,
+        26.531,
+        22.505
+       ],
+       "splits_copper_locally": true
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 7.816,
+      "synth": 7.765
+     }
+    },
+    {
+     "id": "Q3-5",
+     "control_xy_mm": [
+      301.0,
+      252.5
+     ],
+     "synth_xy_mm": [
+      301.0,
+      265.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 1.674,
+      "synth": 2.186
+     },
+     "copper_move_needed_mm": 2.126,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 11.946,
+       "areas_touched_mm2": [
+        48.033,
+        33.241,
+        16.532
+       ],
+       "splits_copper_locally": true
+      },
+      "synth": null
+     },
+     "part_courtyard_dist_mm": {
+      "control": 6.791,
+      "synth": 5.991
+     }
+    },
+    {
+     "id": "Q3-6",
+     "control_xy_mm": [
+      305.5,
+      252.5
+     ],
+     "synth_xy_mm": [
+      305.5,
+      265.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 1.457,
+      "synth": 2.186
+     },
+     "copper_move_needed_mm": 2.343,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 14.379,
+       "areas_touched_mm2": [
+        48.033,
+        33.241,
+        16.532
+       ],
+       "splits_copper_locally": true
+      },
+      "synth": null
+     },
+     "part_courtyard_dist_mm": {
+      "control": 6.193,
+      "synth": 7.089
+     }
+    },
+    {
+     "id": "Q3-7",
+     "control_xy_mm": [
+      353.5,
+      251.5
+     ],
+     "synth_xy_mm": [
+      353.5,
+      266.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 2.064,
+      "synth": 1.214
+     },
+     "copper_move_needed_mm": 2.586,
+     "pour_cutout": {
+      "control": null,
+      "synth": {
+       "removed_mm2": 16.34,
+       "areas_touched_mm2": [
+        36.692,
+        31.766,
+        30.66
+       ],
+       "splits_copper_locally": true
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 4.736,
+      "synth": 9.229
+     }
+    },
+    {
+     "id": "Q3-8",
+     "control_xy_mm": [
+      344.5,
+      251.5
+     ],
+     "synth_xy_mm": [
+      344.5,
+      266.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 2.064,
+      "synth": 1.117
+     },
+     "copper_move_needed_mm": 2.683,
+     "pour_cutout": {
+      "control": null,
+      "synth": {
+       "removed_mm2": 16.606,
+       "areas_touched_mm2": [
+        36.692,
+        31.766,
+        30.66
+       ],
+       "splits_copper_locally": true
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 6.311,
+      "synth": 9.958
+     }
+    }
+   ]
+  },
+  {
+   "quarter": 4,
+   "x_mm": [
+    414.058,
+    533.854
+   ],
+   "best_class": "free",
+   "allowed_in_quarter": 135,
+   "top": [
+    {
+     "id": "Q4-1",
+     "control_xy_mm": [
+      465.0,
+      217.5
+     ],
+     "synth_xy_mm": [
+      465.0,
+      300.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 0.947,
+      "synth": 4.979
+     },
+     "copper_move_needed_mm": 2.853,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 22.475,
+       "areas_touched_mm2": [
+        277.094,
+        63.68,
+        24.304
+       ],
+       "splits_copper_locally": true
+      },
+      "synth": null
+     },
+     "part_courtyard_dist_mm": {
+      "control": 6.193,
+      "synth": 12.265
+     }
+    },
+    {
+     "id": "Q4-2",
+     "control_xy_mm": [
+      460.0,
+      227.5
+     ],
+     "synth_xy_mm": [
+      460.0,
+      290.8
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 0.85,
+      "synth": 10.565
+     },
+     "copper_move_needed_mm": 2.95,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 21.015,
+       "areas_touched_mm2": [
+        277.094,
+        58.563
+       ],
+       "splits_copper_locally": true
+      },
+      "synth": null
+     },
+     "part_courtyard_dist_mm": {
+      "control": 3.886,
+      "synth": 13.61
+     }
+    },
+    {
+     "id": "Q4-3",
+     "control_xy_mm": [
+      460.0,
+      204.0
+     ],
+     "synth_xy_mm": [
+      460.0,
+      314.3
+     ],
+     "status": "pour cut-out",
+     "copper_clearance_mm": {
+      "control": 0.729,
+      "synth": 0.85
+     },
+     "copper_move_needed_mm": 3.071,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 6.902,
+       "areas_touched_mm2": [
+        1506.534,
+        41.161
+       ],
+       "splits_copper_locally": false
+      },
+      "synth": {
+       "removed_mm2": 33.448,
+       "areas_touched_mm2": [
+        331.085
+       ],
+       "splits_copper_locally": false
+      }
+     },
+     "part_courtyard_dist_mm": {
+      "control": 10.869,
+      "synth": 18.105
+     }
+    },
+    {
+     "id": "Q4-4",
+     "control_xy_mm": [
+      467.0,
+      221.0
+     ],
+     "synth_xy_mm": [
+      467.0,
+      297.3
+     ],
+     "status": "cuts copper",
+     "copper_clearance_mm": {
+      "control": 0.68,
+      "synth": 6.072
+     },
+     "copper_move_needed_mm": 3.12,
+     "pour_cutout": {
+      "control": {
+       "removed_mm2": 21.709,
+       "areas_touched_mm2": [
+        277.094,
+        6.651,
+        2.315
+       ],
+       "splits_copper_locally": false
+      },
+      "synth": null
+     },
+     "part_courtyard_dist_mm": {
+      "control": 4.25,
+      "synth": 9.594
+     }
+    },
+    {
+     "id": "Q4-5",
+     "control_xy_mm": [
+      469.5,
+      252.0
+     ],
+     "synth_xy_mm": [
+      469.5,
+      266.3
+     ],
+     "status": "free",
+     "copper_clearance_mm": {
+      "control": 3.858,
+      "synth": 4.418
+     },
+     "copper_move_needed_mm": 0.0,
+     "pour_cutout": {
+      "control": null,
+      "synth": null
+     },
+     "part_courtyard_dist_mm": {
+      "control": 11.095,
+      "synth": 7.014
+     }
+    },
+    {
+     "id": "Q4-6",
+     "control_xy_mm": [
+      447.0,
+      244.5
+     ],
+     "synth_xy_mm": [
+      447.0,
+      273.8
+     ],
+     "status": "copper shift <= 2 mm",
+     "copper_clearance_mm": {
+      "control": 3.105,
+      "synth": 3.468
+     },
+     "copper_move_needed_mm": 0.695,
+     "pour_cutout": {
+      "control": null,
+      "synth": null
+     },
+     "part_courtyard_dist_mm": {
+      "control": 4.008,
+      "synth": 6.697
+     }
+    },
+    {
+     "id": "Q4-7",
+     "control_xy_mm": [
+      449.0,
+      252.0
+     ],
+     "synth_xy_mm": [
+      449.0,
+      266.3
+     ],
+     "status": "copper shift <= 2 mm",
+     "copper_clearance_mm": {
+      "control": 2.887,
+      "synth": 7.671
+     },
+     "copper_move_needed_mm": 0.913,
+     "pour_cutout": {
+      "control": null,
+      "synth": null
+     },
+     "part_courtyard_dist_mm": {
+      "control": 11.415,
+      "synth": 11.182
+     }
+    },
+    {
+     "id": "Q4-8",
+     "control_xy_mm": [
+      453.0,
+      251.5
+     ],
+     "synth_xy_mm": [
+      453.0,
+      266.8
+     ],
+     "status": "copper shift <= 2 mm",
+     "copper_clearance_mm": {
+      "control": 2.646,
+      "synth": 11.583
+     },
+     "copper_move_needed_mm": 1.154,
+     "pour_cutout": {
+      "control": null,
+      "synth": null
+     },
+     "part_courtyard_dist_mm": {
+      "control": 10.93,
+      "synth": 15.02
+     }
+    }
+   ]
+  }
+ ]
+}

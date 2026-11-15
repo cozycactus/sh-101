@@ -2,4 +2,5 @@
   (version 7)
   (lib (name "sh-101")(type "KiCad")(uri "${KIPRJMOD}/../lib/symbols/sh-101.kicad_sym")(options "")(descr ""))
   (lib (name "sh101-rb")(type "KiCad")(uri "${KIPRJMOD}/../mechanical/roland-copper/synth/lib/sh101-rb.kicad_sym")(options "")(descr "Rev-B: wire pads P#"))
+  (lib (name "sh101-rb-power")(type "KiCad")(uri "${KIPRJMOD}/../mechanical/roland-copper/synth/lib/sh101-rb-power.kicad_sym")(options "")(descr "Rev-B orig: LDO symbols of the 6b-2 power corner"))
 )

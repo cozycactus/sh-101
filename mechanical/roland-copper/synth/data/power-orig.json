@@ -1,0 +1,808 @@
+{
+  "task": "6b-2",
+  "date": "2026-11-15",
+  "decision_source": "mechanical/service-manual-check/synth/decisions.md D1 (user 15.11: 'DC-DC на 9 В', input 6 batteries or 9 V adapter, ~6-10 V)",
+  "frame": "schematic mm (sh101-synth-rb-orig.kicad_sch) for the drawing; roland_mm for the board estimate",
+  "requirements": {
+    "input": {
+      "battery_6xAA_v": [
+        6.0,
+        9.9
+      ],
+      "adapter_9v_v": [
+        9.0,
+        13.0
+      ],
+      "abs_max_v": 16.0,
+      "note": "6 AA cells: 6 x 1.0-1.65 V; 9 V adapter up to 13 V (assumption for an unregulated adapter at light load, not measured). Above 13 V the eFuse U204 cuts the DC-DC off at 13.9-14.6 V (worst case), below the 16 V abs. max of LT3471. +9V itself (C4 16 V and Rev-A loads) is not protected by this block (as in Rev-A)."
+    },
+    "raw_plus": {
+      "net": "/+18V MAXIMUM",
+      "pins": [
+        "C1.1",
+        "Q3.2",
+        "U1.8"
+      ],
+      "target_v": 17.5,
+      "window_v": [
+        17.0,
+        18.0
+      ],
+      "load_ma_typ": 30,
+      "load_ma_design": 60,
+      "note": "Rev-A 30 mA estimate (spec 2026-11-08 'Rev-A 30 мА'); 390 Ohm / 45 mA of the power README is the bench dummy load of the Rev-A power board and includes the 1U board (LEDs, op amp, 78L15) and the +9 V LM317 fed from raw +; none of these exist in orig. Not measured."
+    },
+    "raw_minus": {
+      "net": "/-18V MAXIMUM",
+      "pins": [
+        "C8.2",
+        "U2.4"
+      ],
+      "target_v": -10.0,
+      "load_ma_typ": 15,
+      "load_ma_min": 10,
+      "load_ma_design": 30,
+      "note": "U2 (M5218L) V- only; 680 Ohm / 15 mA estimate of the power README. Not measured. C8 is 22u 16v."
+    },
+    "plus_9v": {
+      "net": "+9V",
+      "source": "native input through S1 POWER (P94/P103, P5/P6 as in Rev-A); not regulated, unchanged"
+    },
+    "headroom_u1": "M5218 guarantees output swing only 3 V below supply at +-15 V (power README step 5): raw + window 17.0-18.0 V, lower bound found on the bench"
+  },
+  "candidates": [
+    {
+      "id": "A",
+      "kind": "IC",
+      "status": "recommended",
+      "what": "ADI LT3471EDD#PBF dual 1.3 A 1.2 MHz boost/inverter (one clock, both channels): ch1 boost +20.1 V, ch2 Cuk inverter -12.0 V; input eFuse TPS26600 (OVP 13.7-15.0 V, UVLO ~5 V, 1 A, reverse polarity), then RC + LDO TI TPS7A4901 (+17.49 V) and TI TPS7A3001 (-10.0 V)",
+      "vin_v": [
+        2.4,
+        16.0
+      ],
+      "vin_source": "LT3471 datasheet Rev C p.1-2 (operating 2.4-16 V, abs max VIN 16 V)",
+      "outputs": "boost up to +40 V and inverter down to -40 V, 1.3 A switches (42 V)",
+      "fsw_mhz": [
+        1.0,
+        1.2,
+        1.4
+      ],
+      "ripple": "DC1280A demo (LT3471, 4.5-10 V in, +12 V/300 mA and -12 V/200 mA): boost 40 mV, inverter 10 mV, efficiency 84 % / 74 % (demo manual p.1). Estimate here (tools/make_orig_power.py calc, 6 V in, design loads): 11.4 mVpp boost and 9.1 mVpp Cuk at 1.2 MHz, 80 / 64 uVpp after the 4R7/10u RC (43 dB), then LDO PSRR (> 52 dB 10 Hz-400 kHz per TPS7A49 datasheet; at 1.2 MHz not given numerically)",
+      "size": "DFN-10 3 x 3 x 0.75 mm + 4 inductors 4 x 4 x 1.8 mm + 2 HVSSOP-8 LDOs; tallest part C201 6.3 x 7.7 mm",
+      "stock": [
+        {
+          "distributor": "LCSC",
+          "part": "C107839",
+          "mpn": "LT3471EDD#PBF",
+          "stock": 128,
+          "price_usd": {
+            "1": 6.4868,
+            "10": 5.6262,
+            "30": 4.5839,
+            "121": 4.1445
+          },
+          "read": "2026-11-15, product page in the browser"
+        },
+        {
+          "distributor": "DigiKey",
+          "part": "505-LT3471EDD#PBF-ND",
+          "mpn": "LT3471EDD#PBF",
+          "stock": 0,
+          "note": "121 expected 01-Feb-2027; lead time 23 weeks; $11.02 @1; Active",
+          "read": "2026-11-15, product page"
+        },
+        {
+          "distributor": "DigiKey",
+          "part": "LT3471EDD#TRPBF (cut tape)",
+          "stock": 0,
+          "read": "2026-11-15, product page"
+        },
+        {
+          "distributor": "Mouser",
+          "stock": null,
+          "note": "not read: Mouser served an anti-bot page",
+          "read": "2026-11-15"
+        },
+        {
+          "distributor": "LCSC",
+          "part": "C544399",
+          "mpn": "TPS26600PWPR",
+          "stock": 4351,
+          "price_usd": {
+            "1": 1.5247,
+            "10": 1.2505,
+            "100": 0.93
+          },
+          "read": "2026-11-15, product page in the browser (audit 6c fix)"
+        }
+      ],
+      "verdict_9v": "yes: duty boost 0.59, inverter 0.60 (CCM formula), peak switch current 0.36 A boost / 0.55 A Cuk (both inductor ripples; inverter in DCM at the design loads), input 0.26 A",
+      "verdict_6v": "yes: duty boost 0.73, inverter 0.70; peak switch current 0.40 / 0.51 A (limit 0.9 A min at max duty); input 0.40 A at design loads; still regulates at 4.5 V (0.81 / 0.76 < 0.86); 13 V: 0.30 / 0.62 A"
+    },
+    {
+      "id": "B",
+      "kind": "IC",
+      "status": "fallback",
+      "what": "XI'AN Aerosemi MT3608 (1.2 MHz boost, SOT-23-6) to +21 V; negative rail by a diode-capacitor charge pump from its switch node (~-19 V unregulated, same clock); then the same RC + TPS7A4901 / TPS7A3001",
+      "vin_v": [
+        2.0,
+        24.0
+      ],
+      "vin_source": "LCSC product page C84817 ('Operating Voltage 2V~24V', 'Frequency - Switching 1.2MHz')",
+      "outputs": "one boost output (up to 28 V per common datasheets - not read); negative rail unregulated, follows boost output and load",
+      "fsw_mhz": [
+        1.2
+      ],
+      "ripple": "not read (datasheet not opened); LCSC lists 'Light load efficient mode' = pulse skipping at light load -> needs a preload so skipping does not fall into the audio band",
+      "size": "SOT-23-6 + 1 inductor + 2 diodes + 2 caps for the charge pump",
+      "stock": [
+        {
+          "distributor": "LCSC",
+          "part": "C84817",
+          "mpn": "MT3608",
+          "stock": 83202,
+          "price_usd": {
+            "1": 0.0964,
+            "10": 0.0895,
+            "100": 0.0831
+          },
+          "read": "2026-11-15, product page in the browser"
+        },
+        {
+          "distributor": "DigiKey",
+          "stock": null,
+          "note": "not read"
+        },
+        {
+          "distributor": "Mouser",
+          "stock": null,
+          "note": "not read (anti-bot page)"
+        }
+      ],
+      "verdict_9v": "probably yes (not checked against the datasheet)",
+      "verdict_6v": "probably yes; not checked",
+      "why_not_first": "single source datasheet not read; light-load mode; negative rail not regulated by the converter (only by the LDO); KiCad symbol MT3608 exists"
+    },
+    {
+      "id": "C",
+      "kind": "modules",
+      "status": "rejected",
+      "what": "two isolated 3 W modules with 4:1 input 4.5-12 V: Traco TMR 3-0513WISM (15 V, stacked on +9 V -> +21...+25 V -> LDO 17.5 V) and TMR 3-0512WISM (12 V, + to GND -> -12 V -> LDO -10 V)",
+      "vin_v": [
+        4.5,
+        12.0
+      ],
+      "vin_source": "DigiKey product page TMR 3-0513WISM ('4.5V - 12V Input')",
+      "outputs": "TMR 3-0513WISM: 15 V 200 mA; TMR 3-0523WISM: +-15 V 100 mA (+15 V too low for raw +, so one dual module does not give both rails)",
+      "fsw_mhz": [
+        0.1
+      ],
+      "ripple": "50 mVp-p (LCSC listing of TMR 3-0513, 100 kHz)",
+      "size": "19.0 x 14.9 x 8.7 mm each (DigiKey)",
+      "stock": [
+        {
+          "distributor": "DigiKey",
+          "part": "TMR3-0513WISM-ND",
+          "stock": 0,
+          "note": "not kept in stock; lead time 16 weeks; $21.45858 @120 (MOQ by price break)",
+          "read": "2026-11-15, product page"
+        },
+        {
+          "distributor": "DigiKey",
+          "part": "TMR3-0523WISM-ND",
+          "stock": 0,
+          "note": "not kept in stock; 16 weeks; $22.346 @120",
+          "read": "2026-11-15, product page"
+        },
+        {
+          "distributor": "LCSC",
+          "part": "C6286564",
+          "mpn": "TMR 3-0513 (THT)",
+          "stock": 3,
+          "price_usd": {
+            "1": 40.402
+          },
+          "note": "input 4.5-9 V only (does not cover a 10 V battery / 9 V adapter)",
+          "read": "2026-11-15, search listing"
+        },
+        {
+          "distributor": "Mouser",
+          "stock": null,
+          "note": "not read (anti-bot page)"
+        }
+      ],
+      "verdict_9v": "yes",
+      "verdict_6v": "yes",
+      "why_rejected": "two free-running 100 kHz modules can beat in the audio band; ~$43 for two, not stocked (16 weeks, 120 pcs price break); 8.7 mm modules plus LDOs need more area than the T1 corner; 2:1 modules (4.5-9 / 9-18 V) and MEE1S12 (12 V in) do not cover 6-10 V"
+    }
+  ],
+  "choice": {
+    "recommended": "A",
+    "fallback": "B"
+  },
+  "design": {
+    "boost": {
+      "vref_v": 1.0,
+      "vref_tol_v": [
+        0.987,
+        1.013
+      ],
+      "r_top": 287000,
+      "r_bot": 15000,
+      "c_pl_f": 1e-11,
+      "r_tol": 0.01,
+      "ifb_max_a": 1e-07
+    },
+    "inverter": {
+      "r_top": 180000,
+      "r_bot": 15000,
+      "c_pl_f": 4.7e-11,
+      "r_preload": 820,
+      "r_tol": 0.01,
+      "ifb_max_a": 1e-07
+    },
+    "ldo_plus": {
+      "vfb_v": 1.185,
+      "acc": 0.025,
+      "r1": 150000,
+      "r2": 10900,
+      "c_nr_f": 1e-08,
+      "c_ff_f": 1e-08,
+      "dropout_v_100ma": 0.26,
+      "r_tol": 0.001,
+      "ifb_max_a": 1e-07
+    },
+    "ldo_minus": {
+      "vfb_v": -1.176,
+      "acc": 0.025,
+      "r1": 75000,
+      "r2": 10000,
+      "c_nr_f": 1e-08,
+      "c_ff_f": 1e-08,
+      "dropout_v_100ma": 0.216,
+      "r_tol": 0.01,
+      "ifb_max_a": 1e-07
+    },
+    "rc_filter": {
+      "r_ohm": 4.7,
+      "c_f": 1e-05,
+      "c_eff_f": 4e-06
+    },
+    "inductor": {
+      "l_h": 1e-05,
+      "isat_a": 1.5,
+      "dcr_ohm": 0.15
+    },
+    "converter": {
+      "fsw_hz": 1200000.0,
+      "dmax": 0.86,
+      "dmin": 0.15,
+      "vcesat_v": 0.33,
+      "vd_v": 0.45,
+      "i_lim_a_at_dmax": 0.9,
+      "eff_boost": 0.8,
+      "eff_inv": 0.7
+    },
+    "input": {
+      "efuse_ron_ohm": 0.25,
+      "ptc_r_ohm": 0.3,
+      "c_bulk_f": 4.7e-05,
+      "c_bulk_esr_ohm": 0.6,
+      "c_cer_f": 1e-05,
+      "l_in_h": 1e-05,
+      "l_dcr_ohm": 0.15
+    },
+    "protection": {
+      "lt3471_vin_abs_max_v": 16.0,
+      "input_max_operating_v": 13.0,
+      "efuse": {
+        "part": "TPS26600",
+        "v_ovpr_v": [
+          1.17,
+          1.19,
+          1.225
+        ],
+        "v_ovpf_v": [
+          1.085,
+          1.1,
+          1.125
+        ],
+        "v_uvlor_v": [
+          1.175,
+          1.19,
+          1.225
+        ],
+        "r1": 182000,
+        "r2": 37400,
+        "r3": 20000,
+        "r_tol": 0.01,
+        "i_ovp_leak_a": 1e-07,
+        "t_ovp_off_s": 6e-06,
+        "abs_max_in_v": 62.0,
+        "r_ilim": 12000,
+        "i_ol_a": [
+          0.95,
+          1.0,
+          1.05
+        ],
+        "c_dvdt_f": 2.2e-08
+      },
+      "tvs": {
+        "part": "SMAJ24CA",
+        "vwm_v": 24.0,
+        "vbr_min_v": 26.7,
+        "vc_max_v": 38.9,
+        "source": "Bourns SMAJ datasheet (bourns.com/docs/product-datasheets/smaj.pdf), row SMAJ24A/CA: VBR 26.7-29.5 V, VWM 24 V, Vc 38.9 V at 10.3 A"
+      }
+    }
+  },
+  "parts": {
+    "U201": {
+      "value": "LT3471",
+      "lib": "Regulator_Switching:LT3471",
+      "fp": "Package_DFN_QFN:DFN-10-1EP_3x3mm_P0.5mm_EP1.65x2.38mm",
+      "mpn": "LT3471EDD#PBF",
+      "supplier": "LCSC C107839",
+      "role": "dual boost / inverter 1.2 MHz"
+    },
+    "U202": {
+      "value": "TPS7A4901",
+      "lib": "sh101-rb-power:TPS7A4901",
+      "fp": "Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm",
+      "mpn": "TPS7A4901DGNR",
+      "supplier": "LCSC C16430",
+      "role": "LDO raw + 17.45 V"
+    },
+    "U203": {
+      "value": "TPS7A3001",
+      "lib": "sh101-rb-power:TPS7A3001",
+      "fp": "Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm",
+      "mpn": "TPS7A3001DGNR",
+      "supplier": "LCSC C33835",
+      "role": "LDO raw - -10.0 V"
+    },
+    "L201": {
+      "value": "10u",
+      "lib": "Device:L",
+      "fp": "Inductor_SMD:L_Bourns-SRN4018",
+      "mpn": "SRN4018TA-100M",
+      "supplier": "LCSC C2044417",
+      "role": "boost inductor"
+    },
+    "L202": {
+      "value": "10u",
+      "lib": "Device:L",
+      "fp": "Inductor_SMD:L_Bourns-SRN4018",
+      "mpn": "SRN4018TA-100M",
+      "supplier": "LCSC C2044417",
+      "role": "Cuk input inductor"
+    },
+    "L203": {
+      "value": "10u",
+      "lib": "Device:L",
+      "fp": "Inductor_SMD:L_Bourns-SRN4018",
+      "mpn": "SRN4018TA-100M",
+      "supplier": "LCSC C2044417",
+      "role": "Cuk output inductor"
+    },
+    "L204": {
+      "value": "10u",
+      "lib": "Device:L",
+      "fp": "Inductor_SMD:L_Bourns-SRN4018",
+      "mpn": "SRN4018TA-100M",
+      "supplier": "LCSC C2044417",
+      "role": "input filter (keeps 1.2 MHz off +9V)"
+    },
+    "D202": {
+      "value": "SS14",
+      "lib": "Device:D_Schottky",
+      "fp": "Diode_SMD:D_SMA",
+      "mpn": "SS14",
+      "supplier": "not checked",
+      "role": "boost rectifier (40 V)"
+    },
+    "D203": {
+      "value": "SS14",
+      "lib": "Device:D_Schottky",
+      "fp": "Diode_SMD:D_SMA",
+      "mpn": "SS14",
+      "supplier": "not checked",
+      "role": "Cuk rectifier (40 V)"
+    },
+    "D204": {
+      "value": "SS14",
+      "lib": "Device:D_Schottky",
+      "fp": "Diode_SMD:D_SMA",
+      "mpn": "SS14",
+      "supplier": "not checked",
+      "role": "raw + never below GND"
+    },
+    "D205": {
+      "value": "SS14",
+      "lib": "Device:D_Schottky",
+      "fp": "Diode_SMD:D_SMA",
+      "mpn": "SS14",
+      "supplier": "not checked",
+      "role": "raw - never above GND"
+    },
+    "D206": {
+      "value": "SMAJ24CA",
+      "lib": "Device:D_TVS",
+      "fp": "Diode_SMD:D_SMA",
+      "mpn": "SMAJ24CA",
+      "supplier": "not checked",
+      "role": "input TVS after the PTC, surges only (VWM 24 V > 13 V input; Vc 38.9 V < 62 V abs. max of U204)"
+    },
+    "F201": {
+      "value": "PTC 0.75A",
+      "lib": "Device:Polyfuse",
+      "fp": "Fuse:Fuse_1812_4532Metric",
+      "mpn": "PTC 1812, I_hold 0.75 A, >= 16 V (MPN to choose)",
+      "supplier": "not checked",
+      "role": "backup fuse of the DC-DC branch (the eFuse U204 limits at 1 A; the PTC opens only if U204 fails short)"
+    },
+    "C201": {
+      "value": "47u",
+      "lib": "Device:C_Polarized",
+      "fp": "Capacitor_SMD:CP_Elec_6.3x7.7",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "input bulk",
+      "spec": "47uF 25V aluminium electrolytic 6.3x7.7 SMD (ESR damps the input LC)"
+    },
+    "C202": {
+      "value": "10u",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_1206_3216Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "VIN bypass at U201",
+      "spec": "10uF 25v X7R 1206"
+    },
+    "C203": {
+      "value": "0.33u",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "soft-start ch1",
+      "spec": "0.33uF 0805"
+    },
+    "C204": {
+      "value": "0.33u",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "soft-start ch2",
+      "spec": "0.33uF 0805"
+    },
+    "C205": {
+      "value": "10u",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_1206_3216Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "boost output",
+      "spec": "10uF 50v X7R 1206"
+    },
+    "C206": {
+      "value": "10p",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "boost phase lead",
+      "spec": "10pF C0G 0805"
+    },
+    "C207": {
+      "value": "0.1u",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "VREF bypass",
+      "spec": "0.1uF 0805"
+    },
+    "C208": {
+      "value": "1u",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_1206_3216Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "Cuk coupling (sees Vin + 12 V)",
+      "spec": "1uF 50v X7R 1206"
+    },
+    "C209": {
+      "value": "10u",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_1206_3216Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "Cuk output",
+      "spec": "10uF 25v X7R 1206"
+    },
+    "C210": {
+      "value": "47p",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "inverter phase lead",
+      "spec": "47pF C0G 0805"
+    },
+    "C211": {
+      "value": "10u",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_1206_3216Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "RC filter + LDO+ input",
+      "spec": "10uF 50v X7R 1206"
+    },
+    "C212": {
+      "value": "10n",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "LDO+ NR/SS",
+      "spec": "10nF 0805"
+    },
+    "C213": {
+      "value": "10u",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_1206_3216Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "LDO+ output (>= 2.2 uF)",
+      "spec": "10uF 25v X7R 1206"
+    },
+    "C214": {
+      "value": "10n",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "LDO+ feed-forward",
+      "spec": "10nF 0805"
+    },
+    "C215": {
+      "value": "10u",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_1206_3216Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "RC filter + LDO- input",
+      "spec": "10uF 25v X7R 1206"
+    },
+    "C216": {
+      "value": "10n",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "LDO- NR/SS",
+      "spec": "10nF 0805"
+    },
+    "C217": {
+      "value": "10u",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_1206_3216Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "LDO- output (>= 2.2 uF)",
+      "spec": "10uF 25v X7R 1206"
+    },
+    "C218": {
+      "value": "10n",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "LDO- feed-forward",
+      "spec": "10nF 0805"
+    },
+    "R201": {
+      "value": "4k7",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "soft-start ch1",
+      "spec": "4k7 5% 0805"
+    },
+    "R202": {
+      "value": "4k7",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "soft-start ch2",
+      "spec": "4k7 5% 0805"
+    },
+    "R203": {
+      "value": "287k",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "boost divider top",
+      "spec": "287k 1% 0805"
+    },
+    "R204": {
+      "value": "15k",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "boost divider bottom",
+      "spec": "15k 1% 0805"
+    },
+    "R205": {
+      "value": "180k",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "inverter divider (to -12 V)",
+      "spec": "180k 1% 0805"
+    },
+    "R206": {
+      "value": "15k",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "inverter divider (to VREF)",
+      "spec": "15k 1% 0805"
+    },
+    "R207": {
+      "value": "820",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_2010_5025Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "preload -12 V, 14.6 mA: keeps the inverter at >= 15 % duty down to 10 mA raw - load at 13 V in",
+      "spec": "820 5% 2010 (0.5 W class; 0.18 W dissipated)"
+    },
+    "R208": {
+      "value": "4R7",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "RC filter +",
+      "spec": "4R7 5% 0805"
+    },
+    "R209": {
+      "value": "4R7",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "RC filter -",
+      "spec": "4R7 5% 0805"
+    },
+    "R210": {
+      "value": "150k",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "LDO+ R1 (0.1 %: raw + window 17.0-18.0 V worst case)",
+      "spec": "150k 0.1% 0805 (25 ppm)"
+    },
+    "R211": {
+      "value": "10k9",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "LDO+ R2 (0.1 %)",
+      "spec": "10k9 0.1% 0805 (25 ppm)"
+    },
+    "R212": {
+      "value": "75k",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "LDO- R1",
+      "spec": "75k 1% 0805"
+    },
+    "R213": {
+      "value": "10k",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "LDO- R2",
+      "spec": "10k 1% 0805"
+    },
+    "U204": {
+      "value": "TPS26600",
+      "lib": "Power_Management:TPS26600PWP",
+      "fp": "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.66x2.46mm_ThermalVias",
+      "mpn": "TPS26600PWPR",
+      "supplier": "LCSC C544399",
+      "role": "eFuse: overvoltage cut-off 14.2 V, UVLO 5.0 V, 1 A circuit breaker, reverse polarity -60 V (replaces the series Schottky)"
+    },
+    "R214": {
+      "value": "182k",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "U204 R1 (IN-UVLO)",
+      "spec": "182k 1% 0805"
+    },
+    "R215": {
+      "value": "37k4",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "U204 R2 (UVLO-OVP)",
+      "spec": "37k4 1% 0805"
+    },
+    "R216": {
+      "value": "20k",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "U204 R3 (OVP-RTN)",
+      "spec": "20k 1% 0805"
+    },
+    "R217": {
+      "value": "12k",
+      "lib": "Device:R",
+      "fp": "Resistor_SMD:R_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "U204 ILIM 1.0 A",
+      "spec": "12k 1% 0805"
+    },
+    "C219": {
+      "value": "22n",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "U204 dVdT: 1.6 ms ramp at 9 V, inrush 0.3 A",
+      "spec": "22nF 0805"
+    },
+    "C220": {
+      "value": "0.1u",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "U204 IN bypass",
+      "spec": "0.1uF 50V X7R 0805"
+    },
+    "C221": {
+      "value": "0.1u",
+      "lib": "Device:C",
+      "fp": "Capacitor_SMD:C_0805_2012Metric",
+      "mpn": "",
+      "supplier": "not checked",
+      "role": "U204 OUT (>= 0.1 uF)",
+      "spec": "0.1uF 50V X7R 0805"
+    }
+  },
+  "board_estimate": {
+    "where": "T1 corner of synth orig, roland_mm: freed holes of T1, TR1, TR2, D1-D3, D5, R1, R9, C5, C6 at x 55-92, y 295-322 (placement.json unused_holes); C4, D8, C1, RV1 stay",
+    "area_mm": "about 32 x 25 mm needed for 52 SMD parts on F (one side); T1 footprint alone ~14 x 15 mm",
+    "heights_mm": {
+      "tallest_new": 7.7,
+      "part": "C201 CP_Elec_6.3x7.7",
+      "others_max": 1.8,
+      "reference": "C1 8.0 mm, board max 16.0 mm (C41), heights-orig.json"
+    },
+    "side": "F (component side); nothing on B: in the orig pair the B (copper) side faces the control board",
+    "note": "estimate only; not placed (Task 5b follow-up / 13a / 13b)",
+    "keepout": "Roland fixing hole MH1 is inside this zone at roland_mm (75.45, 311.60), d 3.2 mm estimate: keep the screw head / washer area free"
+  }
+}

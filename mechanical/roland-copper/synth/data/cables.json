@@ -1,0 +1,782 @@
+{
+ "read_date": "2026-11-15",
+ "pass": 2,
+ "summary": "Шаг 2.50 мм не найден ни у Mouser, DigiKey, LCSC. Шаг 2.54 мм: лучшие кандидаты - готовые гибкие плоские шлейфы TE (AMP) A9AAT-xxxxF с лужёными контактными площадками (solder tab) на обоих концах, 5/8/9/10/12 жил, 50.8-203 мм, DigiKey, в наличии сотни штук (статус DigiKey: Discontinued - допродажа остатков). 7 жил на 2.54 мм не найдено (A9AAT-07xx - только 1.27 мм). Толщина проводника у A9AAT не прочитана (даташит не скачивался). Круглые ленты 3M 8124/8125 (22/24 AWG) на 2.54 мм годны только как катушка 100 ft за 100-300 USD.",
+ "source_notes": "Mouser: страницы товаров (ProductDetail) читались в браузере (запрос из сессии страницы); часть строк - листинг результатов поиска. DigiKey: страница товара A9AAT-1202F прочитана целиком, остальные A9AAT - строки таблицы категории 'Flat Flex Jumpers, Cables (FFC, FPC)' (наличие и цена 1 шт. из таблицы). LCSC: категории и карточка C18200. Mouser и DigiKey под конец прохода стали отдавать 403/429 (антибот), страницы не обходились.",
+ "candidates": [
+  {
+   "id": "DK-A9AAT-1202F",
+   "priority": 2,
+   "supplier": "DigiKey",
+   "supplier_pn": "A9AAT-1202F-ND",
+   "mpn": "A9AAT-1202F",
+   "manufacturer": "TE Connectivity AMP",
+   "pitch_mm": 2.54,
+   "conductors": 12,
+   "length": "50.80 mm (2.00 in)",
+   "conductor": "плоский ламинированный FFC (серия PS(R)-1635 по документам DigiKey); толщина/ширина проводника не прочитаны (даташит не скачивался)",
+   "terminations": "Solder Tab to Solder Tab (лужёные площадки на обоих концах), без разъёмов",
+   "price_1_piece": "$5.03",
+   "price_10_pieces": "$4.275 (за шт.)",
+   "stock": 548,
+   "status": "Discontinued at DigiKey (допродажа остатков), RoHS",
+   "url": "https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/A9AAT-1202F/151061",
+   "date_read": "2026-11-15",
+   "read_status": "страница товара прочитана",
+   "verdict": "пригоден (шаг 2.54, 12 жил = группа 1-12, длина 50.8 мм в диапазоне 25-60); оговорка: статус, перекос 2.54 против 2.50 до +-0.22 мм у крайних жил при 12 жилах",
+   "dimensions": {
+    "read_date": "2026-11-15",
+    "conductor_thickness_mm": {
+     "value": 0.076,
+     "note": "0.003 in, Parlex PS-1635 Rev B note 5 (27 AWG equivalent); A9AAT-xxxxF = this series per DigiKey page, TE drawing not available",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "conductor_width_mm": {
+     "value": 1.27,
+     "note": "0.050 in, Parlex PS-1635 Rev B note 5; confirmed by the drawing itself (document 1, eicom 18493.pdf, is byte-identical, same SHA256)",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "insulation_thickness_mm": {
+     "value": 0.051,
+     "note": "0.002 in polyester with flame-retardant adhesive, note 4",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "cable_width_mm": "(N+1) x 2.54, note 10 (PS-1635 Rev B, page 1)",
+    "conductor_equiv": "27 AWG equivalent, copper (PSR1635-20 page)",
+    "solder_tab_size": "не найдено: Parlex drawing is bulk cable (no tabs); 'FFC Assembly Length rev1' says only that specified length is measured before solder tabs/connectors are added",
+    "total_thickness_mm": {
+     "value": 0.178,
+     "note": "CALCULATED 0.003+2x0.002 in = 0.007 in without adhesive layer; not stated in any of the 4 documents",
+     "source": "calc"
+    },
+    "pitch_tolerance": {
+     "value": "+-0.127 mm (0.100 in +-0.005 in), typical, non-cumulative",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "min_bend_radius": "не найдено в документах; оценка инженерная: 10x толщины = 1.8 мм (см. отчёт S-2d), петля R 2.5-3.5 мм проходит",
+    "soldering_conditions": "не найдено",
+    "hole_diameter_guideline": "не найдено в документах; расчёт: отверстие 1.5 мм, площадка 2.2 мм (отчёт S-2d)",
+    "rating": "AWM style 2643, 105 C, VW-1, 300 V, 3 A max, dielectric 2500 V/mil (Parlex PS-1635 Rev B notes 6-8, page 1)",
+    "pdf_only": [
+     "TE customer drawing A9AAT (not on the DigiKey page; solder tab size, bend radius, soldering conditions only there if at all)"
+    ],
+    "edge_dim": {
+     "value": "0.075 in +-0.010 in (1.905 +-0.254 mm) dimension shown beside the cable edge; meaning not labeled on the drawing",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "length_tolerance": {
+     "value": "0-30 in: +0.25 in/-0; >30-60: +0.5/-0; >60-120: +1.0/-0; >120: +1%/-0",
+     "note": "specified length = before tabs/connectors added; custom: custom.orders@digikey.com",
+     "source": "mechanical/datasheets/synth-rb/te-a9aat-assembly-length/FFC Assembly Length rev1 - final.pdf, page 1"
+    },
+    "datasheets_read": "S-2d"
+   }
+  },
+  {
+   "id": "DK-A9AAT-0502F",
+   "priority": 2,
+   "supplier": "DigiKey",
+   "supplier_pn": "A9AAT-0502F (DK PN в -ND не читался)",
+   "mpn": "A9AAT-0502F",
+   "manufacturer": "TE Connectivity AMP",
+   "pitch_mm": 2.54,
+   "conductors": 5,
+   "length": "50.80 mm (2.00 in)",
+   "conductor": "не прочитано (см. A9AAT-1202F)",
+   "terminations": "Solder Tab to Solder Tab",
+   "price_1_piece": "$3.72",
+   "price_10_pieces": "не читалось (у 1202F скидка 15 % на 10 шт.)",
+   "stock": 803,
+   "status": "Discontinued at DigiKey",
+   "url": "https://www.digikey.com/en/products/filter/flat-flex-jumpers-cables-ffc-fpc/458 (строка таблицы, поиск A9AAT)",
+   "date_read": "2026-11-15",
+   "read_status": "строка таблицы категории",
+   "verdict": "пригоден (группа 57-61, 5 жил)",
+   "dimensions": {
+    "read_date": "2026-11-15",
+    "conductor_thickness_mm": {
+     "value": 0.076,
+     "note": "0.003 in, Parlex PS-1635 Rev B note 5 (27 AWG equivalent); A9AAT-xxxxF = this series per DigiKey page, TE drawing not available",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "conductor_width_mm": {
+     "value": 1.27,
+     "note": "0.050 in, Parlex PS-1635 Rev B note 5; confirmed by the drawing itself (document 1, eicom 18493.pdf, is byte-identical, same SHA256)",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "insulation_thickness_mm": {
+     "value": 0.051,
+     "note": "0.002 in polyester with flame-retardant adhesive, note 4",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "cable_width_mm": "(N+1) x 2.54, note 10 (PS-1635 Rev B, page 1)",
+    "conductor_equiv": "27 AWG equivalent, copper (PSR1635-20 page)",
+    "solder_tab_size": "не найдено: Parlex drawing is bulk cable (no tabs); 'FFC Assembly Length rev1' says only that specified length is measured before solder tabs/connectors are added",
+    "total_thickness_mm": {
+     "value": 0.178,
+     "note": "CALCULATED 0.003+2x0.002 in = 0.007 in without adhesive layer; not stated in any of the 4 documents",
+     "source": "calc"
+    },
+    "pitch_tolerance": {
+     "value": "+-0.127 mm (0.100 in +-0.005 in), typical, non-cumulative",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "min_bend_radius": "не найдено в документах; оценка инженерная: 10x толщины = 1.8 мм (см. отчёт S-2d), петля R 2.5-3.5 мм проходит",
+    "soldering_conditions": "не найдено",
+    "hole_diameter_guideline": "не найдено в документах; расчёт: отверстие 1.5 мм, площадка 2.2 мм (отчёт S-2d)",
+    "rating": "AWM style 2643, 105 C, VW-1, 300 V, 3 A max, dielectric 2500 V/mil (Parlex PS-1635 Rev B notes 6-8, page 1)",
+    "pdf_only": [
+     "TE customer drawing A9AAT (not on the DigiKey page; solder tab size, bend radius, soldering conditions only there if at all)"
+    ],
+    "edge_dim": {
+     "value": "0.075 in +-0.010 in (1.905 +-0.254 mm) dimension shown beside the cable edge; meaning not labeled on the drawing",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "length_tolerance": {
+     "value": "0-30 in: +0.25 in/-0; >30-60: +0.5/-0; >60-120: +1.0/-0; >120: +1%/-0",
+     "note": "specified length = before tabs/connectors added; custom: custom.orders@digikey.com",
+     "source": "mechanical/datasheets/synth-rb/te-a9aat-assembly-length/FFC Assembly Length rev1 - final.pdf, page 1"
+    },
+    "datasheets_read": "S-2d"
+   }
+  },
+  {
+   "id": "DK-A9AAT-0802F",
+   "priority": 2,
+   "supplier": "DigiKey",
+   "supplier_pn": "A9AAT-0802F",
+   "mpn": "A9AAT-0802F",
+   "manufacturer": "TE Connectivity AMP",
+   "pitch_mm": 2.54,
+   "conductors": 8,
+   "length": "50.80 mm (2.00 in)",
+   "conductor": "не прочитано",
+   "terminations": "Solder Tab to Solder Tab",
+   "price_1_piece": "$4.28",
+   "price_10_pieces": "не читалось",
+   "stock": 27,
+   "status": "Discontinued at DigiKey",
+   "url": "https://www.digikey.com/en/products/result?keywords=A9AAT-08 (строка таблицы)",
+   "date_read": "2026-11-15",
+   "read_status": "строка таблицы категории",
+   "verdict": "пригоден, но мало на складе (27)",
+   "dimensions": {
+    "read_date": "2026-11-15",
+    "conductor_thickness_mm": {
+     "value": 0.076,
+     "note": "0.003 in, Parlex PS-1635 Rev B note 5 (27 AWG equivalent); A9AAT-xxxxF = this series per DigiKey page, TE drawing not available",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "conductor_width_mm": {
+     "value": 1.27,
+     "note": "0.050 in, Parlex PS-1635 Rev B note 5; confirmed by the drawing itself (document 1, eicom 18493.pdf, is byte-identical, same SHA256)",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "insulation_thickness_mm": {
+     "value": 0.051,
+     "note": "0.002 in polyester with flame-retardant adhesive, note 4",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "cable_width_mm": "(N+1) x 2.54, note 10 (PS-1635 Rev B, page 1)",
+    "conductor_equiv": "27 AWG equivalent, copper (PSR1635-20 page)",
+    "solder_tab_size": "не найдено: Parlex drawing is bulk cable (no tabs); 'FFC Assembly Length rev1' says only that specified length is measured before solder tabs/connectors are added",
+    "total_thickness_mm": {
+     "value": 0.178,
+     "note": "CALCULATED 0.003+2x0.002 in = 0.007 in without adhesive layer; not stated in any of the 4 documents",
+     "source": "calc"
+    },
+    "pitch_tolerance": {
+     "value": "+-0.127 mm (0.100 in +-0.005 in), typical, non-cumulative",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "min_bend_radius": "не найдено в документах; оценка инженерная: 10x толщины = 1.8 мм (см. отчёт S-2d), петля R 2.5-3.5 мм проходит",
+    "soldering_conditions": "не найдено",
+    "hole_diameter_guideline": "не найдено в документах; расчёт: отверстие 1.5 мм, площадка 2.2 мм (отчёт S-2d)",
+    "rating": "AWM style 2643, 105 C, VW-1, 300 V, 3 A max, dielectric 2500 V/mil (Parlex PS-1635 Rev B notes 6-8, page 1)",
+    "pdf_only": [
+     "TE customer drawing A9AAT (not on the DigiKey page; solder tab size, bend radius, soldering conditions only there if at all)"
+    ],
+    "edge_dim": {
+     "value": "0.075 in +-0.010 in (1.905 +-0.254 mm) dimension shown beside the cable edge; meaning not labeled on the drawing",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "length_tolerance": {
+     "value": "0-30 in: +0.25 in/-0; >30-60: +0.5/-0; >60-120: +1.0/-0; >120: +1%/-0",
+     "note": "specified length = before tabs/connectors added; custom: custom.orders@digikey.com",
+     "source": "mechanical/datasheets/synth-rb/te-a9aat-assembly-length/FFC Assembly Length rev1 - final.pdf, page 1"
+    },
+    "datasheets_read": "S-2d"
+   }
+  },
+  {
+   "id": "DK-A9AAT-0903F",
+   "priority": 2,
+   "supplier": "DigiKey",
+   "supplier_pn": "A9AAT-0903F",
+   "mpn": "A9AAT-0903F",
+   "manufacturer": "TE Connectivity AMP",
+   "pitch_mm": 2.54,
+   "conductors": 9,
+   "length": "76.20 mm (3.00 in)",
+   "conductor": "не прочитано",
+   "terminations": "Solder Tab to Solder Tab",
+   "price_1_piece": "$4.62",
+   "price_10_pieces": "не читалось",
+   "stock": 710,
+   "status": "Discontinued at DigiKey",
+   "url": "https://www.digikey.com/en/products/result?keywords=A9AAT-09 (строка таблицы)",
+   "date_read": "2026-11-15",
+   "read_status": "строка таблицы категории",
+   "verdict": "пригоден (группа 74-82, 9 жил); 76 мм длиннее верхней оценки 60 мм, петля глубже; 2-дюймовый A9AAT-0902F в наличии 0 по таблице (цена $4.48, наличия нет)",
+   "dimensions": {
+    "read_date": "2026-11-15",
+    "conductor_thickness_mm": {
+     "value": 0.076,
+     "note": "0.003 in, Parlex PS-1635 Rev B note 5 (27 AWG equivalent); A9AAT-xxxxF = this series per DigiKey page, TE drawing not available",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "conductor_width_mm": {
+     "value": 1.27,
+     "note": "0.050 in, Parlex PS-1635 Rev B note 5; confirmed by the drawing itself (document 1, eicom 18493.pdf, is byte-identical, same SHA256)",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "insulation_thickness_mm": {
+     "value": 0.051,
+     "note": "0.002 in polyester with flame-retardant adhesive, note 4",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "cable_width_mm": "(N+1) x 2.54, note 10 (PS-1635 Rev B, page 1)",
+    "conductor_equiv": "27 AWG equivalent, copper (PSR1635-20 page)",
+    "solder_tab_size": "не найдено: Parlex drawing is bulk cable (no tabs); 'FFC Assembly Length rev1' says only that specified length is measured before solder tabs/connectors are added",
+    "total_thickness_mm": {
+     "value": 0.178,
+     "note": "CALCULATED 0.003+2x0.002 in = 0.007 in without adhesive layer; not stated in any of the 4 documents",
+     "source": "calc"
+    },
+    "pitch_tolerance": {
+     "value": "+-0.127 mm (0.100 in +-0.005 in), typical, non-cumulative",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "min_bend_radius": "не найдено в документах; оценка инженерная: 10x толщины = 1.8 мм (см. отчёт S-2d), петля R 2.5-3.5 мм проходит",
+    "soldering_conditions": "не найдено",
+    "hole_diameter_guideline": "не найдено в документах; расчёт: отверстие 1.5 мм, площадка 2.2 мм (отчёт S-2d)",
+    "rating": "AWM style 2643, 105 C, VW-1, 300 V, 3 A max, dielectric 2500 V/mil (Parlex PS-1635 Rev B notes 6-8, page 1)",
+    "pdf_only": [
+     "TE customer drawing A9AAT (not on the DigiKey page; solder tab size, bend radius, soldering conditions only there if at all)"
+    ],
+    "edge_dim": {
+     "value": "0.075 in +-0.010 in (1.905 +-0.254 mm) dimension shown beside the cable edge; meaning not labeled on the drawing",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "length_tolerance": {
+     "value": "0-30 in: +0.25 in/-0; >30-60: +0.5/-0; >60-120: +1.0/-0; >120: +1%/-0",
+     "note": "specified length = before tabs/connectors added; custom: custom.orders@digikey.com",
+     "source": "mechanical/datasheets/synth-rb/te-a9aat-assembly-length/FFC Assembly Length rev1 - final.pdf, page 1"
+    },
+    "datasheets_read": "S-2d"
+   }
+  },
+  {
+   "id": "DK-A9AAT-1004F",
+   "priority": 2,
+   "supplier": "DigiKey",
+   "supplier_pn": "A9AAT-1004F",
+   "mpn": "A9AAT-1004F",
+   "manufacturer": "TE Connectivity AMP",
+   "pitch_mm": 2.54,
+   "conductors": 10,
+   "length": "101.60 mm (4.00 in)",
+   "conductor": "не прочитано",
+   "terminations": "Solder Tab to Solder Tab",
+   "price_1_piece": "$4.99",
+   "price_10_pieces": "не читалось",
+   "stock": 293,
+   "status": "Discontinued at DigiKey",
+   "url": "https://www.digikey.com/en/products/result?keywords=A9AAT-10 (строка таблицы)",
+   "date_read": "2026-11-15",
+   "read_status": "строка таблицы категории",
+   "verdict": "пригоден с оговоркой: 101.6 мм слишком длинно; 2-дюймовый 1002F и 3-дюймовый 1003F в наличии 0; обрезать нельзя (лужёные площадки заводские), придётся делать длинную петлю",
+   "dimensions": {
+    "read_date": "2026-11-15",
+    "conductor_thickness_mm": {
+     "value": 0.076,
+     "note": "0.003 in, Parlex PS-1635 Rev B note 5 (27 AWG equivalent); A9AAT-xxxxF = this series per DigiKey page, TE drawing not available",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "conductor_width_mm": {
+     "value": 1.27,
+     "note": "0.050 in, Parlex PS-1635 Rev B note 5; confirmed by the drawing itself (document 1, eicom 18493.pdf, is byte-identical, same SHA256)",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "insulation_thickness_mm": {
+     "value": 0.051,
+     "note": "0.002 in polyester with flame-retardant adhesive, note 4",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "cable_width_mm": "(N+1) x 2.54, note 10 (PS-1635 Rev B, page 1)",
+    "conductor_equiv": "27 AWG equivalent, copper (PSR1635-20 page)",
+    "solder_tab_size": "не найдено: Parlex drawing is bulk cable (no tabs); 'FFC Assembly Length rev1' says only that specified length is measured before solder tabs/connectors are added",
+    "total_thickness_mm": {
+     "value": 0.178,
+     "note": "CALCULATED 0.003+2x0.002 in = 0.007 in without adhesive layer; not stated in any of the 4 documents",
+     "source": "calc"
+    },
+    "pitch_tolerance": {
+     "value": "+-0.127 mm (0.100 in +-0.005 in), typical, non-cumulative",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "min_bend_radius": "не найдено в документах; оценка инженерная: 10x толщины = 1.8 мм (см. отчёт S-2d), петля R 2.5-3.5 мм проходит",
+    "soldering_conditions": "не найдено",
+    "hole_diameter_guideline": "не найдено в документах; расчёт: отверстие 1.5 мм, площадка 2.2 мм (отчёт S-2d)",
+    "rating": "AWM style 2643, 105 C, VW-1, 300 V, 3 A max, dielectric 2500 V/mil (Parlex PS-1635 Rev B notes 6-8, page 1)",
+    "pdf_only": [
+     "TE customer drawing A9AAT (not on the DigiKey page; solder tab size, bend radius, soldering conditions only there if at all)"
+    ],
+    "edge_dim": {
+     "value": "0.075 in +-0.010 in (1.905 +-0.254 mm) dimension shown beside the cable edge; meaning not labeled on the drawing",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "length_tolerance": {
+     "value": "0-30 in: +0.25 in/-0; >30-60: +0.5/-0; >60-120: +1.0/-0; >120: +1%/-0",
+     "note": "specified length = before tabs/connectors added; custom: custom.orders@digikey.com",
+     "source": "mechanical/datasheets/synth-rb/te-a9aat-assembly-length/FFC Assembly Length rev1 - final.pdf, page 1"
+    },
+    "datasheets_read": "S-2d"
+   }
+  },
+  {
+   "id": "DK-A9AAT-1005F",
+   "priority": 2,
+   "supplier": "DigiKey",
+   "supplier_pn": "A9AAT-1005F",
+   "mpn": "A9AAT-1005F",
+   "manufacturer": "TE Connectivity AMP",
+   "pitch_mm": 2.54,
+   "conductors": 10,
+   "length": "127.00 mm (5.00 in)",
+   "conductor": "не прочитано",
+   "terminations": "Solder Tab to Solder Tab",
+   "price_1_piece": "$5.14",
+   "price_10_pieces": "не читалось",
+   "stock": 244,
+   "status": "Discontinued at DigiKey",
+   "url": "https://www.digikey.com/en/products/result?keywords=A9AAT-10 (строка таблицы)",
+   "date_read": "2026-11-15",
+   "read_status": "строка таблицы категории",
+   "verdict": "не пригоден по длине (127 мм) - запасной",
+   "dimensions": {
+    "read_date": "2026-11-15",
+    "conductor_thickness_mm": {
+     "value": 0.076,
+     "note": "0.003 in, Parlex PS-1635 Rev B note 5 (27 AWG equivalent); A9AAT-xxxxF = this series per DigiKey page, TE drawing not available",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "conductor_width_mm": {
+     "value": 1.27,
+     "note": "0.050 in, Parlex PS-1635 Rev B note 5; confirmed by the drawing itself (document 1, eicom 18493.pdf, is byte-identical, same SHA256)",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "insulation_thickness_mm": {
+     "value": 0.051,
+     "note": "0.002 in polyester with flame-retardant adhesive, note 4",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "cable_width_mm": "(N+1) x 2.54, note 10 (PS-1635 Rev B, page 1)",
+    "conductor_equiv": "27 AWG equivalent, copper (PSR1635-20 page)",
+    "solder_tab_size": "не найдено: Parlex drawing is bulk cable (no tabs); 'FFC Assembly Length rev1' says only that specified length is measured before solder tabs/connectors are added",
+    "total_thickness_mm": {
+     "value": 0.178,
+     "note": "CALCULATED 0.003+2x0.002 in = 0.007 in without adhesive layer; not stated in any of the 4 documents",
+     "source": "calc"
+    },
+    "pitch_tolerance": {
+     "value": "+-0.127 mm (0.100 in +-0.005 in), typical, non-cumulative",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "min_bend_radius": "не найдено в документах; оценка инженерная: 10x толщины = 1.8 мм (см. отчёт S-2d), петля R 2.5-3.5 мм проходит",
+    "soldering_conditions": "не найдено",
+    "hole_diameter_guideline": "не найдено в документах; расчёт: отверстие 1.5 мм, площадка 2.2 мм (отчёт S-2d)",
+    "rating": "AWM style 2643, 105 C, VW-1, 300 V, 3 A max, dielectric 2500 V/mil (Parlex PS-1635 Rev B notes 6-8, page 1)",
+    "pdf_only": [
+     "TE customer drawing A9AAT (not on the DigiKey page; solder tab size, bend radius, soldering conditions only there if at all)"
+    ],
+    "edge_dim": {
+     "value": "0.075 in +-0.010 in (1.905 +-0.254 mm) dimension shown beside the cable edge; meaning not labeled on the drawing",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "length_tolerance": {
+     "value": "0-30 in: +0.25 in/-0; >30-60: +0.5/-0; >60-120: +1.0/-0; >120: +1%/-0",
+     "note": "specified length = before tabs/connectors added; custom: custom.orders@digikey.com",
+     "source": "mechanical/datasheets/synth-rb/te-a9aat-assembly-length/FFC Assembly Length rev1 - final.pdf, page 1"
+    },
+    "datasheets_read": "S-2d"
+   }
+  },
+  {
+   "id": "DK-A9AAT-1204F",
+   "priority": 2,
+   "supplier": "DigiKey",
+   "supplier_pn": "A9AAT-1204F",
+   "mpn": "A9AAT-1204F",
+   "manufacturer": "TE Connectivity AMP",
+   "pitch_mm": 2.54,
+   "conductors": 12,
+   "length": "101.60 mm (4.00 in)",
+   "conductor": "не прочитано",
+   "terminations": "Solder Tab to Solder Tab",
+   "price_1_piece": "$5.34",
+   "price_10_pieces": "не читалось",
+   "stock": 169,
+   "status": "Discontinued at DigiKey",
+   "url": "https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/A9AAT-1202F/151061 (в списке Alternate Length)",
+   "date_read": "2026-11-15",
+   "read_status": "наличие и цена из блока Alternate Length страницы A9AAT-1202F",
+   "verdict": "запасной (длина 101.6 мм)",
+   "dimensions": {
+    "read_date": "2026-11-15",
+    "conductor_thickness_mm": {
+     "value": 0.076,
+     "note": "0.003 in, Parlex PS-1635 Rev B note 5 (27 AWG equivalent); A9AAT-xxxxF = this series per DigiKey page, TE drawing not available",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "conductor_width_mm": {
+     "value": 1.27,
+     "note": "0.050 in, Parlex PS-1635 Rev B note 5; confirmed by the drawing itself (document 1, eicom 18493.pdf, is byte-identical, same SHA256)",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "insulation_thickness_mm": {
+     "value": 0.051,
+     "note": "0.002 in polyester with flame-retardant adhesive, note 4",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "cable_width_mm": "(N+1) x 2.54, note 10 (PS-1635 Rev B, page 1)",
+    "conductor_equiv": "27 AWG equivalent, copper (PSR1635-20 page)",
+    "solder_tab_size": "не найдено: Parlex drawing is bulk cable (no tabs); 'FFC Assembly Length rev1' says only that specified length is measured before solder tabs/connectors are added",
+    "total_thickness_mm": {
+     "value": 0.178,
+     "note": "CALCULATED 0.003+2x0.002 in = 0.007 in without adhesive layer; not stated in any of the 4 documents",
+     "source": "calc"
+    },
+    "pitch_tolerance": {
+     "value": "+-0.127 mm (0.100 in +-0.005 in), typical, non-cumulative",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "min_bend_radius": "не найдено в документах; оценка инженерная: 10x толщины = 1.8 мм (см. отчёт S-2d), петля R 2.5-3.5 мм проходит",
+    "soldering_conditions": "не найдено",
+    "hole_diameter_guideline": "не найдено в документах; расчёт: отверстие 1.5 мм, площадка 2.2 мм (отчёт S-2d)",
+    "rating": "AWM style 2643, 105 C, VW-1, 300 V, 3 A max, dielectric 2500 V/mil (Parlex PS-1635 Rev B notes 6-8, page 1)",
+    "pdf_only": [
+     "TE customer drawing A9AAT (not on the DigiKey page; solder tab size, bend radius, soldering conditions only there if at all)"
+    ],
+    "edge_dim": {
+     "value": "0.075 in +-0.010 in (1.905 +-0.254 mm) dimension shown beside the cable edge; meaning not labeled on the drawing",
+     "source": "mechanical/datasheets/synth-rb/parlex-ps1635/PS-1635RevB1.pdf, page 1"
+    },
+    "length_tolerance": {
+     "value": "0-30 in: +0.25 in/-0; >30-60: +0.5/-0; >60-120: +1.0/-0; >120: +1%/-0",
+     "note": "specified length = before tabs/connectors added; custom: custom.orders@digikey.com",
+     "source": "mechanical/datasheets/synth-rb/te-a9aat-assembly-length/FFC Assembly Length rev1 - final.pdf, page 1"
+    },
+    "datasheets_read": "S-2d"
+   }
+  },
+  {
+   "id": "MO-8124-08-100",
+   "priority": 2,
+   "supplier": "Mouser",
+   "supplier_pn": "517-8124/08",
+   "mpn": "8124/08-100",
+   "manufacturer": "3M",
+   "pitch_mm": 2.54,
+   "conductors": 8,
+   "length": "катушка 100 ft (30.48 м), режется",
+   "conductor": "22 AWG, 7x30, лужёная медь, ПВХ, 300 В, -20..+105 C (страницы Mouser)",
+   "terminations": "нет, концы зачищать и лудить самому",
+   "price_1_piece": "$185.41 (катушка)",
+   "price_10_pieces": "$165.83 (за катушку)",
+   "stock": 88,
+   "status": "активный (лидтайм 8 нед. сверх склада)",
+   "url": "https://www.mouser.com/en/ProductDetail/3M-Electronic-Solutions-Division/8124-08-100?qs=yiCaORDwWV7H5QgJnmr77w%3D%3D",
+   "date_read": "2026-11-15",
+   "read_status": "страница товара прочитана",
+   "verdict": "не пригоден по цене и проводнику: катушка 100 ft за $185, 22 AWG 7x30 (около 0.76 мм) толще допуска 0.5-0.6 мм"
+  },
+  {
+   "id": "MO-8124-07-100",
+   "priority": 2,
+   "supplier": "Mouser",
+   "supplier_pn": "517-8124/07",
+   "mpn": "8124/07-100",
+   "manufacturer": "3M",
+   "pitch_mm": 2.54,
+   "conductors": 7,
+   "length": "катушка 100 ft, режется",
+   "conductor": "22 AWG, 7x30, лужёная медь",
+   "terminations": "нет",
+   "price_1_piece": "$172.66",
+   "price_10_pieces": "$145.86",
+   "stock": 7,
+   "status": "активный",
+   "url": "https://www.mouser.com/en/ProductDetail/3M-Electronic-Solutions-Division/8124-07-100?qs=yiCaORDwWV7%2F8WjkoEsxCQ%3D%3D",
+   "date_read": "2026-11-15",
+   "read_status": "страница товара прочитана",
+   "verdict": "единственная найденная лента 2.54 мм на 7 жил, но катушка 100 ft и 22 AWG: не пригоден как основной, нужен лишь для группы 42-48"
+  },
+  {
+   "id": "MO-8125-08-100",
+   "priority": 2,
+   "supplier": "Mouser",
+   "supplier_pn": "517-8125/8",
+   "mpn": "8125/08-100",
+   "manufacturer": "3M",
+   "pitch_mm": 2.54,
+   "conductors": 8,
+   "length": "катушка 100 ft",
+   "conductor": "24 AWG, 7x32, лужёная медь, ПВХ",
+   "terminations": "нет",
+   "price_1_piece": "$193.84",
+   "price_10_pieces": "$181.47",
+   "stock": 23,
+   "status": "активный",
+   "url": "https://www.mouser.com/en/ProductDetail/3M-Electronic-Solutions-Division/8125-08-100?qs=ZTK%252Bjoi3Sg649uh6TNUGZw%3D%3D",
+   "date_read": "2026-11-15",
+   "read_status": "страница товара прочитана",
+   "verdict": "не пригоден по цене (катушка); провод тоньше (24 AWG, около 0.6 мм), годится лишь как запасной"
+  },
+  {
+   "id": "MO-8125-10-100",
+   "priority": 2,
+   "supplier": "Mouser",
+   "supplier_pn": "517-8125/10",
+   "mpn": "8125/10-100",
+   "manufacturer": "3M",
+   "pitch_mm": 2.54,
+   "conductors": 10,
+   "length": "катушка 100 ft",
+   "conductor": "24 AWG, 7x32, лужёная медь",
+   "terminations": "нет",
+   "price_1_piece": "$317.64",
+   "price_10_pieces": "не показана на странице",
+   "stock": 12,
+   "status": "активный (лидтайм 17 нед.)",
+   "url": "https://www.mouser.com/en/ProductDetail/3M-Electronic-Solutions-Division/8125-10-100?qs=ZTK%252Bjoi3Sg6FZMmC2DTdbg%3D%3D",
+   "date_read": "2026-11-15",
+   "read_status": "страница товара прочитана",
+   "verdict": "не пригоден по цене"
+  },
+  {
+   "id": "MO-8125-09",
+   "priority": 2,
+   "supplier": "Mouser",
+   "supplier_pn": "517-8125/09",
+   "mpn": "8125/09",
+   "manufacturer": "3M",
+   "pitch_mm": 2.54,
+   "conductors": 9,
+   "length": "катушка 100 ft",
+   "conductor": "24 AWG",
+   "terminations": "нет",
+   "price_1_piece": "$210.18",
+   "price_10_pieces": "$186.88",
+   "stock": 2,
+   "status": "активный",
+   "url": "https://www.mouser.com/en/ProductDetail/3M-Electronic-Solutions-Division/8125-09?qs=wsSeN63H36lrYdxRdwaVOg%3D%3D",
+   "date_read": "2026-11-15",
+   "read_status": "страница товара прочитана",
+   "verdict": "не пригоден по цене и наличию"
+  },
+  {
+   "id": "MO-8124-12",
+   "priority": 2,
+   "supplier": "Mouser",
+   "supplier_pn": "517-8124/12",
+   "mpn": "8124/12",
+   "manufacturer": "3M",
+   "pitch_mm": 2.54,
+   "conductors": 12,
+   "length": "катушка 100 ft",
+   "conductor": "22 AWG, 7x30",
+   "terminations": "нет",
+   "price_1_piece": "$241.50",
+   "price_10_pieces": "$214.65",
+   "stock": 0,
+   "status": "активный, лидтайм 16 нед.",
+   "url": "https://www.mouser.com/en/ProductDetail/3M-Electronic-Solutions-Division/8124-12?qs=wsSeN63H36kUkPR8bmIapg%3D%3D",
+   "date_read": "2026-11-15",
+   "read_status": "страница товара прочитана",
+   "verdict": "не пригоден (нет на складе, катушка, 22 AWG)"
+  },
+  {
+   "id": "MO-PSR1635-10",
+   "priority": 2,
+   "supplier": "Mouser",
+   "supplier_pn": "906-PSR1635-10",
+   "mpn": "PSR1635-10",
+   "manufacturer": "Parlex (Johnson Electric)",
+   "pitch_mm": 2.54,
+   "conductors": 10,
+   "length": "катушка 500 ft (152.4 м)",
+   "conductor": "плоский ламинированный FFC; размеры не указаны на странице",
+   "terminations": "нет",
+   "price_1_piece": "$544.99",
+   "price_10_pieces": "не показана (3 шт. $519.33)",
+   "stock": 4,
+   "status": "активный (лидтайм 13 нед.)",
+   "url": "https://www.mouser.com/en/ProductDetail/Parlex/PSR1635-10?qs=0lSvoLzn4L%2FTNDkwsn9bRw%3D%3D",
+   "date_read": "2026-11-15",
+   "read_status": "страница товара прочитана",
+   "verdict": "не пригоден по цене: катушка 500 ft за $545; та же лента, из которой сделаны A9AAT (ссылка DigiKey PS(R)-1635)"
+  },
+  {
+   "id": "MO-PSR1635-12",
+   "priority": 2,
+   "supplier": "Mouser",
+   "supplier_pn": "906-PSR1635-12",
+   "mpn": "PSR1635-12",
+   "manufacturer": "Parlex (Johnson Electric)",
+   "pitch_mm": 2.54,
+   "conductors": 12,
+   "length": "катушка 500 ft",
+   "conductor": "см. PSR1635-10",
+   "terminations": "нет",
+   "price_1_piece": "$651.06",
+   "price_10_pieces": "$579.27",
+   "stock": 0,
+   "status": "активный (запрос доставки)",
+   "url": "https://www.mouser.com/en/ProductDetail/Parlex/PSR1635-12?qs=0lSvoLzn4L9M%2FemGw4OLfw%3D%3D",
+   "date_read": "2026-11-15",
+   "read_status": "страница товара прочитана",
+   "verdict": "не пригоден по цене и наличию"
+  },
+  {
+   "id": "MO-FSP-22A-4",
+   "priority": 3,
+   "supplier": "Mouser",
+   "supplier_pn": "571-FSP-22A-4",
+   "mpn": "FSP-22A-4",
+   "manufacturer": "TE Connectivity",
+   "pitch_mm": 2.54,
+   "conductors": 4,
+   "length": "2 in (50.8 мм)",
+   "conductor": "полиэстеровый FFC, 4 жилы .100",
+   "terminations": "не прочитано (в категории 'FFC/FPC Jumper Cables'); семейство FSP-22A-8 есть",
+   "price_1_piece": "$1.57",
+   "price_10_pieces": "не читалось",
+   "stock": 4824,
+   "status": "не читалось",
+   "url": "Mouser, строка результатов поиска 'jumper cable tinned ends 2.54mm flat flex' (страница товара не открыта: Mouser выдал 403)",
+   "date_read": "2026-11-15",
+   "read_status": "строка листинга, страница не прочитана (403)",
+   "verdict": "кандидат на проверку: 4 жилы, нужны 7-12; FSP-22A-8 (8 жил, 2 in, $2.35) в листинге без наличия; проверить страницы и наличие других FSP-2xA (число жил)"
+  },
+  {
+   "id": "MO-BELDEN-9L26010",
+   "priority": 0,
+   "supplier": "Mouser",
+   "supplier_pn": "566-9L26010",
+   "mpn": "9L26010 008H100",
+   "manufacturer": "Belden",
+   "pitch_mm": 1.27,
+   "conductors": 10,
+   "length": "катушка 100 ft",
+   "conductor": "26 AWG 7x34",
+   "terminations": "нет",
+   "price_1_piece": "$226.62",
+   "price_10_pieces": "$189.95",
+   "stock": 17,
+   "status": "активный",
+   "url": "https://www.mouser.com/en/ProductDetail/Belden-Wire-Cable/9L26010-008H100?qs=wJrTHojVIVRkUzDFxtU8CQ%3D%3D",
+   "date_read": "2026-11-15",
+   "read_status": "результаты поиска с параметрами",
+   "verdict": "не пригоден: шаг 1.27 мм (так же Belden 9L28xxx 28 AWG; 3M 3302/3365/C3365 - шаг 1.27)"
+  },
+  {
+   "id": "LC-C18200",
+   "priority": 0,
+   "supplier": "LCSC",
+   "supplier_pn": "C18200",
+   "mpn": "2.54-16P",
+   "manufacturer": "BOOMELE",
+   "pitch_mm": 1.27,
+   "conductors": 16,
+   "length": "продаётся метрами (полная катушка 76 м)",
+   "conductor": "UL2651 28AWG, диаметр 0.9 мм (по полю wire diameter)",
+   "terminations": "нет",
+   "price_1_piece": "$0.4122 за метр",
+   "price_10_pieces": "не показано",
+   "stock": 450,
+   "status": "активный (по странице)",
+   "url": "https://www.lcsc.com/product-detail/C18200.html",
+   "date_read": "2026-11-15",
+   "read_status": "страница товара прочитана",
+   "verdict": "не пригоден как 2.54 (поле 间距 = 1.27 мм, '2.54' в названии - шаг разъёма IDC). Вариант: взять каждую вторую жилу при расслоении (эффективно 2.54 мм), 28 AWG тонкий"
+  },
+  {
+   "id": "LC-C385826",
+   "priority": 0,
+   "supplier": "LCSC",
+   "supplier_pn": "C385826",
+   "mpn": "S108520016",
+   "manufacturer": "Ckmtw",
+   "pitch_mm": 2.54,
+   "conductors": 5,
+   "length": "30 см, с разъёмами 2 корпуса",
+   "conductor": "UL2468 26AWG",
+   "terminations": "разъёмы с обеих сторон",
+   "price_1_piece": "$0.3921",
+   "price_10_pieces": "$0.3689",
+   "stock": 145,
+   "status": "активный",
+   "url": "https://www.lcsc.com/category/1760.html (строка листинга)",
+   "date_read": "2026-11-15",
+   "read_status": "строка листинга категории",
+   "verdict": "не пригоден: концы с разъёмами, шлейф 5P с корпусами"
+  },
+  {
+   "id": "LC-C5170260",
+   "priority": 0,
+   "supplier": "LCSC",
+   "supplier_pn": "C5170260",
+   "mpn": "7-6437144-0",
+   "manufacturer": "TE Connectivity",
+   "pitch_mm": 2.54,
+   "conductors": 6,
+   "length": "н/п",
+   "conductor": "н/п",
+   "terminations": "штыревая колодка 1x6, а не шлейф",
+   "price_1_piece": "$1.4821",
+   "price_10_pieces": "не показано",
+   "stock": 0,
+   "status": "Pre/New",
+   "url": "https://www.lcsc.com/category/1510.html (фильтр 2.54 mm)",
+   "date_read": "2026-11-15",
+   "read_status": "строка листинга категории",
+   "verdict": "не пригоден: единственный товар 2.54 в категории 'Flat Flex Ribbon Jumpers', это разъём; наличия нет"
+  }
+ ],
+ "pitch_2_50": {
+  "found": false,
+  "checked": [
+   "Mouser: поиски 'ribbon cable 2.54mm 28 AWG', '3M 8124/8125/3302', '0.100 round conductor flat cable 28 AWG', 'Parlex PSR1635', 'FSP-xxA', jumper tinned ends 2.54mm, Samtec FJ/FJH (1.00/0.50 мм), GCT (0.5/1 мм), Amphenol Aorora (0.50 мм), Belden 9L (1.27), Harting (1.27), Wurth (WR-CAB 0.635, WR-FPC)",
+   "DigiKey: категория 'Flat Flex Jumpers, Cables (FFC, FPC)' - значения шага в фильтре: 0.35, 0.40, 0.50, 0.80, 1.00, 1.27, 2.54 мм (2.50 нет); поиск A9AAT (162 результата)",
+   "LCSC: категории 86 (FFC, шаг 0.5/1 мм), 1509 (FFC jumpers, 0.5/1 мм), 1510 (Flat Flex Ribbon Jumpers, 2.54 - один разъём), 1760 (Flat Ribbon Cables, шаги 1.27/2/2.54 по названию, 2.54 реально 1.27 мм)"
+  ]
+ },
+ "unread": [
+  {
+   "supplier": "DigiKey",
+   "what": "страницы A9AAT-0502F, 0802F, 0903F, 1004F, 1005F (цена за 10 шт., проводник, срок)",
+   "reason": "после 25 запросов DigiKey начал отвечать Cloudflare 429 'Just a moment'; страницы не обходились. Значения наличия и цены 1 шт. взяты из таблицы категории"
+  },
+  {
+   "supplier": "Mouser",
+   "what": "страницы TE FSP-22A-4, FSP-22A-8, Aries 10-012-173, Samtec FJH, Mouser-раздел 'FFC / FPC Jumper Cables' с шагом 2.54",
+   "reason": "после серии запросов Mouser ответил 403 'Access to this page has been denied'; Mouser сам по себе страницы ProductDetail 3M/Parlex/Belden читались"
+  },
+  {
+   "supplier": "все",
+   "what": "толщина и ширина плоского проводника A9AAT/PS(R)-1635 (нужна ширина под отверстия)",
+   "reason": "только в даташите (PDF), скачивание не разрешено"
+  }
+ ]
+}

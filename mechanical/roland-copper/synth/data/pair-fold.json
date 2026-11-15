@@ -1,0 +1,2204 @@
+{
+ "frame": "fold_mm",
+ "task": "S-2b",
+ "frame_definition": "fold_mm = control roland_mm (page 8, lower direct copy) seen from the control component side; synth (x, y_s) -> (x, K - y_s); z: synth copper face 0, synth component face -T, control copper face g, control component face g + T.",
+ "inputs": {
+  "pair_mm": {
+   "path": "mechanical/roland-copper/synth/data/control/pair_mm.json",
+   "sha256": "744ff62e15f5e07f81e4fdb3fa2f43bfb889f49899a48f2b1823d3215bf5f595"
+  },
+  "synth_outline": {
+   "path": "mechanical/roland-copper/synth/data/outline_mm.json",
+   "sha256": "fe1a025608dfa2b93dbe1b08870739ff0ac8cfe6fd7c170120c088e2b2222757"
+  },
+  "control_outline": {
+   "path": "mechanical/roland-copper/synth/data/control/outline_mm.json",
+   "sha256": "d343bcdb0691cf029455812e18353f24d091152f93f5c8b77d234cf476a32a6a"
+  },
+  "synth_placement": {
+   "path": "mechanical/roland-copper/synth/data/placement.json",
+   "sha256": "a8115281600d5458556fac34bdce3a9e06d05770327386c54f86c905691d95e4"
+  },
+  "control_placement": {
+   "path": "mechanical/roland-copper/synth/data/control/placement.json",
+   "sha256": "78f4a654e16f68f2ae9fa1812ca9dccbd5f779e525301d598ce42a51a218be0e"
+  },
+  "synth_mask": {
+   "path": "mechanical/roland-copper/synth/work/mask.npz",
+   "sha256": "4776fc33f04aa75014ccad523f791681cd662a00fd8a5bc45c857e8ce681cd99"
+  },
+  "control_mask": {
+   "path": "mechanical/roland-copper/synth/work/control/mask.npz",
+   "sha256": "f41d0d0da61ebb7e24e12f2d20d819d182a19738ff3a2b89341bc01ae521ca57"
+  },
+  "heights_orig": {
+   "path": "mechanical/roland-copper/synth/data/heights-orig.json",
+   "sha256": "5c505c7cab8ec924209436c103ad20d74ac0f7dba979030619b1b0bdadad4125"
+  },
+  "cables": {
+   "path": "mechanical/roland-copper/synth/data/cables.json",
+   "sha256": "88cf0dff92cd079fd47d2eec72fb6c70ce33ec74af73876c40022b87c7dd3b99"
+  },
+  "warp": {
+   "path": "mechanical/roland-copper/synth/data/roland_warp.json",
+   "sha256": "c4ccd127cb9cc73d7036941757fc3519a473e2997a628e4919ff6e1c6110c926"
+  },
+  "courtyards": {
+   "path": "mechanical/roland-copper/synth/work/fold/courtyards.json",
+   "sha256": "7f9433cc7fe1a3c53d3d370dcfa0fcd72e474d9340ad58a1e3ca355b76e8c9ec"
+  },
+  "synth_holes": {
+   "path": "mechanical/roland-copper/synth/work/holes_mm.json",
+   "sha256": "5a2d58f17c24d0317d413eb627091bdfebaf4ae05feb5e6ef18fafcfe22a8399"
+  },
+  "control_holes": {
+   "path": "mechanical/roland-copper/synth/data/control/holes_mm.json",
+   "sha256": "3f290d98456dc1e505ad21aa0a6d06407e39c68a6a154f0bc070f043a6167b40"
+  },
+  "synth_wire_pads": {
+   "path": "mechanical/roland-copper/synth/data/wire_pads_mm.json",
+   "sha256": "6dec8658d8ebd3c2656c85a236cdaa707622476ff2b10f99ee459af2933521d6"
+  }
+ },
+ "fold": {
+  "K_mm": 518.3,
+  "flat_fold_line_y_mm": 259.15,
+  "axis": "parallel to x (long side of both boards)",
+  "direction": "book: synth turned 180 deg about the x axis under the control board; copper sides face each other; component sides outwards (control up, synth down); the spine is the control lower edge + synth upper edge (the facing edges of page 8)",
+  "K_rule": "two spine edges flush: K = mean over the six ribbon groups of (control edge + synth edge) in the ribbon span, rounded to 0.05 mm (estimated edges, R12)",
+  "K_per_group": [
+   {
+    "group": "1-12",
+    "edge_control": 258.43,
+    "edge_synth": 259.625,
+    "K_flush": 518.054
+   },
+   {
+    "group": "42-48",
+    "edge_control": 258.492,
+    "edge_synth": 259.693,
+    "K_flush": 518.184
+   },
+   {
+    "group": "57-61",
+    "edge_control": 258.529,
+    "edge_synth": 259.735,
+    "K_flush": 518.264
+   },
+   {
+    "group": "62-69",
+    "edge_control": 258.556,
+    "edge_synth": 259.757,
+    "K_flush": 518.313
+   },
+   {
+    "group": "74-82",
+    "edge_control": 258.611,
+    "edge_synth": 259.811,
+    "K_flush": 518.422
+   },
+   {
+    "group": "83-92",
+    "edge_control": 258.661,
+    "edge_synth": 259.859,
+    "K_flush": 518.519
+   }
+  ],
+  "g_mm": 10.0,
+  "board_t_mm": 1.6,
+  "g_rule": "smallest standard M3 standoff length with: leads clear even if all overlapped (+1 mm), and every 2-inch ribbon fits at its shortest reading of the length",
+  "g_table": [
+   {
+    "g_mm": 5.0,
+    "leads_ok": false,
+    "all_ribbons_fit_low": true,
+    "loop_tip_high_mm": {
+     "1-12": 17.74,
+     "42-48": 17.433,
+     "57-61": 16.979,
+     "62-69": 17.2,
+     "74-82": 29.798,
+     "83-92": 42.482
+    },
+    "spare_low_mm": {
+     "1-12": 11.239,
+     "42-48": 10.885,
+     "57-61": 10.136,
+     "62-69": 10.651,
+     "74-82": 35.845,
+     "83-92": 61.215
+    }
+   },
+   {
+    "g_mm": 6.0,
+    "leads_ok": false,
+    "all_ribbons_fit_low": true,
+    "loop_tip_high_mm": {
+     "1-12": 17.455,
+     "42-48": 17.148,
+     "57-61": 16.693,
+     "62-69": 16.915,
+     "74-82": 29.512,
+     "83-92": 42.197
+    },
+    "spare_low_mm": {
+     "1-12": 9.668,
+     "42-48": 9.314,
+     "57-61": 8.566,
+     "62-69": 9.08,
+     "74-82": 34.274,
+     "83-92": 59.644
+    }
+   },
+   {
+    "g_mm": 8.0,
+    "leads_ok": false,
+    "all_ribbons_fit_low": true,
+    "loop_tip_high_mm": {
+     "1-12": 16.884,
+     "42-48": 16.577,
+     "57-61": 16.123,
+     "62-69": 16.344,
+     "74-82": 28.941,
+     "83-92": 41.626
+    },
+    "spare_low_mm": {
+     "1-12": 6.527,
+     "42-48": 6.172,
+     "57-61": 5.424,
+     "62-69": 5.938,
+     "74-82": 31.133,
+     "83-92": 56.503
+    }
+   },
+   {
+    "g_mm": 10.0,
+    "leads_ok": true,
+    "all_ribbons_fit_low": true,
+    "loop_tip_high_mm": {
+     "1-12": 16.313,
+     "42-48": 16.006,
+     "57-61": 15.552,
+     "62-69": 15.773,
+     "74-82": 28.371,
+     "83-92": 41.055
+    },
+    "spare_low_mm": {
+     "1-12": 3.385,
+     "42-48": 3.031,
+     "57-61": 2.282,
+     "62-69": 2.797,
+     "74-82": 27.991,
+     "83-92": 53.361
+    }
+   },
+   {
+    "g_mm": 12.0,
+    "leads_ok": true,
+    "all_ribbons_fit_low": false,
+    "loop_tip_high_mm": {
+     "1-12": 15.743,
+     "42-48": 15.436,
+     "57-61": 14.981,
+     "62-69": 15.203,
+     "74-82": 27.8,
+     "83-92": 40.485
+    },
+    "spare_low_mm": {
+     "1-12": 0.243,
+     "42-48": -0.111,
+     "57-61": -0.859,
+     "62-69": -0.345,
+     "74-82": 24.849,
+     "83-92": 50.219
+    }
+   },
+   {
+    "g_mm": 15.0,
+    "leads_ok": true,
+    "all_ribbons_fit_low": false,
+    "loop_tip_high_mm": {
+     "1-12": 14.886,
+     "42-48": 14.579,
+     "57-61": 14.125,
+     "62-69": 14.346,
+     "74-82": 26.944,
+     "83-92": 39.628
+    },
+    "spare_low_mm": {
+     "1-12": -4.469,
+     "42-48": -4.823,
+     "57-61": -5.572,
+     "62-69": -5.057,
+     "74-82": 20.137,
+     "83-92": 45.507
+    }
+   },
+   {
+    "g_mm": 20.0,
+    "leads_ok": true,
+    "all_ribbons_fit_low": false,
+    "loop_tip_high_mm": {
+     "1-12": 13.846,
+     "42-48": 13.716,
+     "57-61": 13.636,
+     "62-69": 13.6,
+     "74-82": 25.517,
+     "83-92": 38.201
+    },
+    "spare_low_mm": {
+     "1-12": -12.323,
+     "42-48": -12.677,
+     "57-61": -13.426,
+     "62-69": -12.911,
+     "74-82": 12.283,
+     "83-92": 37.653
+    }
+   }
+  ],
+  "stack_height_mm": {
+   "boards_and_gap": 13.2,
+   "with_screw_heads": 16.5
+  },
+  "native_hole_columns_after_fold": [
+   {
+    "synth": "MH1",
+    "control": "CMH4",
+    "dx_mm": -0.304,
+    "dy_mm": 0.519
+   },
+   {
+    "synth": "MH2",
+    "control": "CMH6",
+    "dx_mm": 0.112,
+    "dy_mm": 0.19
+   },
+   {
+    "synth": "MH5",
+    "control": "CMH10",
+    "dx_mm": -0.082,
+    "dy_mm": 1.579
+   },
+   {
+    "synth": "MH6",
+    "control": "CMH13",
+    "dx_mm": -0.01,
+    "dy_mm": -0.876
+   },
+   {
+    "synth": "MH7",
+    "control": "CMH15",
+    "dx_mm": -0.19,
+    "dy_mm": -0.722
+   }
+  ]
+ },
+ "ribbon_model": {
+  "soldered": "component side of both boards (the black cable rectangle of page 8 is drawn on the component-side view of both boards, between the two pad rows, i.e. the cable leaves each row towards the facing edge); tabs through the pad holes, solder on the copper side",
+  "path": "pad -> bend r_b -> leg on the component side -> half turn R_u = (g + 2T)/2 + r_b round the spine -> leg on the synth component side -> bend r_b -> pad",
+  "r_b_mm": 2.0,
+  "ribbon_t_mm": 0.178,
+  "pitch_mm": 2.54,
+  "length_low": "nominal - 2 x (T + 1.0): solder tabs counted inside the nominal length",
+  "length_high": "nominal + 6.35: tabs added beyond the nominal length (DigiKey FFC assembly note) + length tolerance +0.25 in / -0",
+  "loop_tip": "outermost point of the loop beyond the control spine edge, mm",
+  "loop_ok_mm": 20.0
+ },
+ "ribbons": [
+  {
+   "group": "1-12",
+   "first": 1,
+   "last": 12,
+   "mpn": "A9AAT-1202F",
+   "conductors": 12,
+   "length_mm": 50.8,
+   "pads": 12,
+   "ribbon_width_mm": 33.02,
+   "x_span_fold_mm": [
+    85.083,
+    118.424
+   ],
+   "row_y_control_mm": [
+    250.844,
+    250.969
+   ],
+   "row_y_synth_roland_mm": [
+    264.431,
+    264.807
+   ],
+   "row_y_synth_fold_mm": [
+    253.493,
+    253.869
+   ],
+   "edge_control_y_mm": 258.43,
+   "edge_control_y_min_mm": 258.41,
+   "edge_synth_y_roland_mm": 259.625,
+   "edge_synth_y_roland_max_mm": 259.644,
+   "edge_synth_y_fold_mm": 258.675,
+   "y_turn_mm": 258.675,
+   "d_control_mm": 7.529,
+   "d_synth_mm": 5.007,
+   "row_offset_after_fold_mm": 2.768,
+   "lateral_dx_mm": {
+    "mean": -0.321,
+    "min": -0.463,
+    "max": -0.196
+   },
+   "skew_deg": 0.512,
+   "pitch_mismatch_mm": {
+    "control_max": 0.264,
+    "synth_max": 0.194
+   },
+   "length_min_mm": 42.215,
+   "length_spread_across_row_mm": 0.315,
+   "length_low_mm": 45.6,
+   "length_high_mm": 57.15,
+   "spare_mm": {
+    "low": 3.385,
+    "nominal": 8.585,
+    "high": 14.935
+   },
+   "fits": true,
+   "bend_radius_mm": {
+    "pads": 2.0,
+    "spine": 8.6,
+    "min_estimate": [
+     1.1,
+     1.8
+    ],
+    "ok": true
+   },
+   "loop_tip_beyond_control_edge_mm": {
+    "min_length": 8.846,
+    "low": 10.538,
+    "nominal": 13.138,
+    "high": 16.313
+   },
+   "loop_class": "compact",
+   "path_yz_nominal_mm": [
+    [
+     250.901,
+     11.6
+    ],
+    [
+     250.921,
+     11.885
+    ],
+    [
+     250.982,
+     12.163
+    ],
+    [
+     251.082,
+     12.431
+    ],
+    [
+     251.218,
+     12.681
+    ],
+    [
+     251.389,
+     12.91
+    ],
+    [
+     251.591,
+     13.111
+    ],
+    [
+     251.82,
+     13.283
+    ],
+    [
+     252.07,
+     13.419
+    ],
+    [
+     252.337,
+     13.519
+    ],
+    [
+     252.616,
+     13.58
+    ],
+    [
+     252.901,
+     13.6
+    ],
+    [
+     263.034,
+     13.6
+    ],
+    [
+     263.034,
+     13.6
+    ],
+    [
+     264.205,
+     13.52
+    ],
+    [
+     265.355,
+     13.281
+    ],
+    [
+     266.461,
+     12.888
+    ],
+    [
+     267.503,
+     12.348
+    ],
+    [
+     268.462,
+     11.671
+    ],
+    [
+     269.32,
+     10.87
+    ],
+    [
+     270.06,
+     9.959
+    ],
+    [
+     270.67,
+     8.957
+    ],
+    [
+     271.138,
+     7.88
+    ],
+    [
+     271.454,
+     6.75
+    ],
+    [
+     271.614,
+     5.587
+    ],
+    [
+     271.614,
+     4.413
+    ],
+    [
+     271.454,
+     3.25
+    ],
+    [
+     271.138,
+     2.12
+    ],
+    [
+     270.67,
+     1.043
+    ],
+    [
+     270.06,
+     0.041
+    ],
+    [
+     269.32,
+     -0.87
+    ],
+    [
+     268.462,
+     -1.671
+    ],
+    [
+     267.503,
+     -2.348
+    ],
+    [
+     266.461,
+     -2.888
+    ],
+    [
+     265.355,
+     -3.281
+    ],
+    [
+     264.205,
+     -3.52
+    ],
+    [
+     263.034,
+     -3.6
+    ],
+    [
+     255.669,
+     -3.6
+    ],
+    [
+     255.669,
+     -3.6
+    ],
+    [
+     255.384,
+     -3.58
+    ],
+    [
+     255.105,
+     -3.519
+    ],
+    [
+     254.838,
+     -3.419
+    ],
+    [
+     254.587,
+     -3.283
+    ],
+    [
+     254.359,
+     -3.111
+    ],
+    [
+     254.157,
+     -2.91
+    ],
+    [
+     253.986,
+     -2.681
+    ],
+    [
+     253.849,
+     -2.431
+    ],
+    [
+     253.75,
+     -2.163
+    ],
+    [
+     253.689,
+     -1.885
+    ],
+    [
+     253.669,
+     -1.6
+    ]
+   ],
+   "conductor_x_mm": {
+    "control": [
+     87.944,
+     90.484,
+     93.024,
+     95.564,
+     98.104,
+     100.644,
+     103.184,
+     105.724,
+     108.264,
+     110.804,
+     113.344,
+     115.884
+    ],
+    "synth": [
+     87.623,
+     90.163,
+     92.703,
+     95.243,
+     97.783,
+     100.323,
+     102.863,
+     105.403,
+     107.943,
+     110.483,
+     113.023,
+     115.563
+    ]
+   }
+  },
+  {
+   "group": "42-48",
+   "first": 42,
+   "last": 48,
+   "mpn": "A9AAT-0802F",
+   "conductors": 8,
+   "length_mm": 50.8,
+   "spare_conductor": "one, not soldered, end insulated with Kapton (Addendum 6)",
+   "pads": 7,
+   "ribbon_width_mm": 22.86,
+   "x_span_fold_mm": [
+    202.157,
+    225.252
+   ],
+   "row_y_control_mm": [
+    251.107,
+    251.191
+   ],
+   "row_y_synth_roland_mm": [
+    265.349,
+    265.478
+   ],
+   "row_y_synth_fold_mm": [
+    252.822,
+    252.951
+   ],
+   "edge_control_y_mm": 258.492,
+   "edge_control_y_min_mm": 258.478,
+   "edge_synth_y_roland_mm": 259.693,
+   "edge_synth_y_roland_max_mm": 259.706,
+   "edge_synth_y_fold_mm": 258.607,
+   "y_turn_mm": 258.607,
+   "d_control_mm": 7.348,
+   "d_synth_mm": 5.747,
+   "row_offset_after_fold_mm": 1.716,
+   "lateral_dx_mm": {
+    "mean": -0.235,
+    "min": -0.313,
+    "max": -0.093
+   },
+   "skew_deg": 0.371,
+   "pitch_mismatch_mm": {
+    "control_max": 0.149,
+    "synth_max": 0.188
+   },
+   "length_min_mm": 42.569,
+   "length_spread_across_row_mm": 0.182,
+   "length_low_mm": 45.6,
+   "length_high_mm": 57.15,
+   "spare_mm": {
+    "low": 3.031,
+    "nominal": 8.231,
+    "high": 14.581
+   },
+   "fits": true,
+   "bend_radius_mm": {
+    "pads": 2.0,
+    "spine": 8.6,
+    "min_estimate": [
+     1.1,
+     1.8
+    ],
+    "ok": true
+   },
+   "loop_tip_beyond_control_edge_mm": {
+    "min_length": 8.716,
+    "low": 10.231,
+    "nominal": 12.831,
+    "high": 16.006
+   },
+   "loop_class": "compact",
+   "path_yz_nominal_mm": [
+    [
+     251.144,
+     11.6
+    ],
+    [
+     251.164,
+     11.885
+    ],
+    [
+     251.225,
+     12.163
+    ],
+    [
+     251.325,
+     12.431
+    ],
+    [
+     251.461,
+     12.681
+    ],
+    [
+     251.632,
+     12.91
+    ],
+    [
+     251.834,
+     13.111
+    ],
+    [
+     252.063,
+     13.283
+    ],
+    [
+     252.313,
+     13.419
+    ],
+    [
+     252.58,
+     13.519
+    ],
+    [
+     252.859,
+     13.58
+    ],
+    [
+     253.144,
+     13.6
+    ],
+    [
+     262.751,
+     13.6
+    ],
+    [
+     262.751,
+     13.6
+    ],
+    [
+     263.923,
+     13.52
+    ],
+    [
+     265.072,
+     13.281
+    ],
+    [
+     266.178,
+     12.888
+    ],
+    [
+     267.22,
+     12.348
+    ],
+    [
+     268.179,
+     11.671
+    ],
+    [
+     269.037,
+     10.87
+    ],
+    [
+     269.777,
+     9.959
+    ],
+    [
+     270.387,
+     8.957
+    ],
+    [
+     270.855,
+     7.88
+    ],
+    [
+     271.172,
+     6.75
+    ],
+    [
+     271.331,
+     5.587
+    ],
+    [
+     271.331,
+     4.413
+    ],
+    [
+     271.172,
+     3.25
+    ],
+    [
+     270.855,
+     2.12
+    ],
+    [
+     270.387,
+     1.043
+    ],
+    [
+     269.777,
+     0.041
+    ],
+    [
+     269.037,
+     -0.87
+    ],
+    [
+     268.179,
+     -1.671
+    ],
+    [
+     267.22,
+     -2.348
+    ],
+    [
+     266.178,
+     -2.888
+    ],
+    [
+     265.072,
+     -3.281
+    ],
+    [
+     263.923,
+     -3.52
+    ],
+    [
+     262.751,
+     -3.6
+    ],
+    [
+     254.86,
+     -3.6
+    ],
+    [
+     254.86,
+     -3.6
+    ],
+    [
+     254.575,
+     -3.58
+    ],
+    [
+     254.296,
+     -3.519
+    ],
+    [
+     254.029,
+     -3.419
+    ],
+    [
+     253.779,
+     -3.283
+    ],
+    [
+     253.55,
+     -3.111
+    ],
+    [
+     253.348,
+     -2.91
+    ],
+    [
+     253.177,
+     -2.681
+    ],
+    [
+     253.041,
+     -2.431
+    ],
+    [
+     252.941,
+     -2.163
+    ],
+    [
+     252.88,
+     -1.885
+    ],
+    [
+     252.86,
+     -1.6
+    ]
+   ],
+   "conductor_x_mm": {
+    "control": [
+     204.932,
+     207.472,
+     210.012,
+     212.552,
+     215.092,
+     217.632,
+     220.172
+    ],
+    "synth": [
+     204.697,
+     207.237,
+     209.777,
+     212.317,
+     214.857,
+     217.397,
+     219.937
+    ]
+   }
+  },
+  {
+   "group": "57-61",
+   "first": 57,
+   "last": 61,
+   "mpn": "A9AAT-0502F",
+   "conductors": 5,
+   "length_mm": 50.8,
+   "pads": 5,
+   "ribbon_width_mm": 15.24,
+   "x_span_fold_mm": [
+    275.15,
+    290.608
+   ],
+   "row_y_control_mm": [
+    251.066,
+    251.146
+   ],
+   "row_y_synth_roland_mm": [
+    266.0,
+    266.266
+   ],
+   "row_y_synth_fold_mm": [
+    252.034,
+    252.3
+   ],
+   "edge_control_y_mm": 258.529,
+   "edge_control_y_min_mm": 258.521,
+   "edge_synth_y_roland_mm": 259.735,
+   "edge_synth_y_roland_max_mm": 259.744,
+   "edge_synth_y_fold_mm": 258.565,
+   "y_turn_mm": 258.565,
+   "d_control_mm": 7.424,
+   "d_synth_mm": 6.368,
+   "row_offset_after_fold_mm": 1.092,
+   "lateral_dx_mm": {
+    "mean": -0.218,
+    "min": -0.282,
+    "max": -0.097
+   },
+   "skew_deg": 0.338,
+   "pitch_mismatch_mm": {
+    "control_max": 0.092,
+    "synth_max": 0.093
+   },
+   "length_min_mm": 43.318,
+   "length_spread_across_row_mm": 0.314,
+   "length_low_mm": 45.6,
+   "length_high_mm": 57.15,
+   "spare_mm": {
+    "low": 2.282,
+    "nominal": 7.482,
+    "high": 13.832
+   },
+   "fits": true,
+   "bend_radius_mm": {
+    "pads": 2.0,
+    "spine": 8.6,
+    "min_estimate": [
+     1.1,
+     1.8
+    ],
+    "ok": true
+   },
+   "loop_tip_beyond_control_edge_mm": {
+    "min_length": 8.636,
+    "low": 9.777,
+    "nominal": 12.377,
+    "high": 15.552
+   },
+   "loop_class": "compact",
+   "path_yz_nominal_mm": [
+    [
+     251.105,
+     11.6
+    ],
+    [
+     251.125,
+     11.885
+    ],
+    [
+     251.186,
+     12.163
+    ],
+    [
+     251.286,
+     12.431
+    ],
+    [
+     251.422,
+     12.681
+    ],
+    [
+     251.593,
+     12.91
+    ],
+    [
+     251.795,
+     13.111
+    ],
+    [
+     252.024,
+     13.283
+    ],
+    [
+     252.274,
+     13.419
+    ],
+    [
+     252.542,
+     13.519
+    ],
+    [
+     252.82,
+     13.58
+    ],
+    [
+     253.105,
+     13.6
+    ],
+    [
+     262.4,
+     13.6
+    ],
+    [
+     262.4,
+     13.6
+    ],
+    [
+     263.571,
+     13.52
+    ],
+    [
+     264.721,
+     13.281
+    ],
+    [
+     265.827,
+     12.888
+    ],
+    [
+     266.869,
+     12.348
+    ],
+    [
+     267.828,
+     11.671
+    ],
+    [
+     268.686,
+     10.87
+    ],
+    [
+     269.426,
+     9.959
+    ],
+    [
+     270.036,
+     8.957
+    ],
+    [
+     270.504,
+     7.88
+    ],
+    [
+     270.82,
+     6.75
+    ],
+    [
+     270.98,
+     5.587
+    ],
+    [
+     270.98,
+     4.413
+    ],
+    [
+     270.82,
+     3.25
+    ],
+    [
+     270.504,
+     2.12
+    ],
+    [
+     270.036,
+     1.043
+    ],
+    [
+     269.426,
+     0.041
+    ],
+    [
+     268.686,
+     -0.87
+    ],
+    [
+     267.828,
+     -1.671
+    ],
+    [
+     266.869,
+     -2.348
+    ],
+    [
+     265.827,
+     -2.888
+    ],
+    [
+     264.721,
+     -3.281
+    ],
+    [
+     263.571,
+     -3.52
+    ],
+    [
+     262.4,
+     -3.6
+    ],
+    [
+     254.197,
+     -3.6
+    ],
+    [
+     254.197,
+     -3.6
+    ],
+    [
+     253.912,
+     -3.58
+    ],
+    [
+     253.633,
+     -3.519
+    ],
+    [
+     253.366,
+     -3.419
+    ],
+    [
+     253.115,
+     -3.283
+    ],
+    [
+     252.887,
+     -3.111
+    ],
+    [
+     252.685,
+     -2.91
+    ],
+    [
+     252.514,
+     -2.681
+    ],
+    [
+     252.377,
+     -2.431
+    ],
+    [
+     252.278,
+     -2.163
+    ],
+    [
+     252.217,
+     -1.885
+    ],
+    [
+     252.197,
+     -1.6
+    ]
+   ],
+   "conductor_x_mm": {
+    "control": [
+     277.908,
+     280.448,
+     282.988,
+     285.528,
+     288.068
+    ],
+    "synth": [
+     277.69,
+     280.23,
+     282.77,
+     285.31,
+     287.85
+    ]
+   }
+  },
+  {
+   "group": "62-69",
+   "first": 62,
+   "last": 69,
+   "mpn": "A9AAT-0802F",
+   "conductors": 8,
+   "length_mm": 50.8,
+   "pads": 8,
+   "ribbon_width_mm": 22.86,
+   "x_span_fold_mm": [
+    313.607,
+    336.612
+   ],
+   "row_y_control_mm": [
+    251.142,
+    251.3
+   ],
+   "row_y_synth_roland_mm": [
+    265.658,
+    265.907
+   ],
+   "row_y_synth_fold_mm": [
+    252.393,
+    252.642
+   ],
+   "edge_control_y_mm": 258.556,
+   "edge_control_y_min_mm": 258.543,
+   "edge_synth_y_roland_mm": 259.757,
+   "edge_synth_y_roland_max_mm": 259.771,
+   "edge_synth_y_fold_mm": 258.543,
+   "y_turn_mm": 258.556,
+   "d_control_mm": 7.316,
+   "d_synth_mm": 6.006,
+   "row_offset_after_fold_mm": 1.297,
+   "lateral_dx_mm": {
+    "mean": -0.145,
+    "min": -0.236,
+    "max": -0.054
+   },
+   "skew_deg": 0.227,
+   "pitch_mismatch_mm": {
+    "control_max": 0.211,
+    "synth_max": 0.163
+   },
+   "length_min_mm": 42.803,
+   "length_spread_across_row_mm": 0.303,
+   "length_low_mm": 45.6,
+   "length_high_mm": 57.15,
+   "spare_mm": {
+    "low": 2.797,
+    "nominal": 7.997,
+    "high": 14.347
+   },
+   "fits": true,
+   "bend_radius_mm": {
+    "pads": 2.0,
+    "spine": 8.6,
+    "min_estimate": [
+     1.1,
+     1.8
+    ],
+    "ok": true
+   },
+   "loop_tip_beyond_control_edge_mm": {
+    "min_length": 8.6,
+    "low": 9.998,
+    "nominal": 12.598,
+    "high": 15.773
+   },
+   "loop_class": "compact",
+   "path_yz_nominal_mm": [
+    [
+     251.24,
+     11.6
+    ],
+    [
+     251.26,
+     11.885
+    ],
+    [
+     251.321,
+     12.163
+    ],
+    [
+     251.421,
+     12.431
+    ],
+    [
+     251.558,
+     12.681
+    ],
+    [
+     251.729,
+     12.91
+    ],
+    [
+     251.93,
+     13.111
+    ],
+    [
+     252.159,
+     13.283
+    ],
+    [
+     252.409,
+     13.419
+    ],
+    [
+     252.677,
+     13.519
+    ],
+    [
+     252.955,
+     13.58
+    ],
+    [
+     253.24,
+     13.6
+    ],
+    [
+     262.638,
+     13.6
+    ],
+    [
+     262.638,
+     13.6
+    ],
+    [
+     263.809,
+     13.52
+    ],
+    [
+     264.958,
+     13.281
+    ],
+    [
+     266.064,
+     12.888
+    ],
+    [
+     267.107,
+     12.348
+    ],
+    [
+     268.066,
+     11.671
+    ],
+    [
+     268.923,
+     10.87
+    ],
+    [
+     269.664,
+     9.959
+    ],
+    [
+     270.274,
+     8.957
+    ],
+    [
+     270.742,
+     7.88
+    ],
+    [
+     271.058,
+     6.75
+    ],
+    [
+     271.218,
+     5.587
+    ],
+    [
+     271.218,
+     4.413
+    ],
+    [
+     271.058,
+     3.25
+    ],
+    [
+     270.742,
+     2.12
+    ],
+    [
+     270.274,
+     1.043
+    ],
+    [
+     269.664,
+     0.041
+    ],
+    [
+     268.923,
+     -0.87
+    ],
+    [
+     268.066,
+     -1.671
+    ],
+    [
+     267.107,
+     -2.348
+    ],
+    [
+     266.064,
+     -2.888
+    ],
+    [
+     264.958,
+     -3.281
+    ],
+    [
+     263.809,
+     -3.52
+    ],
+    [
+     262.638,
+     -3.6
+    ],
+    [
+     254.537,
+     -3.6
+    ],
+    [
+     254.537,
+     -3.6
+    ],
+    [
+     254.252,
+     -3.58
+    ],
+    [
+     253.974,
+     -3.519
+    ],
+    [
+     253.706,
+     -3.419
+    ],
+    [
+     253.456,
+     -3.283
+    ],
+    [
+     253.227,
+     -3.111
+    ],
+    [
+     253.026,
+     -2.91
+    ],
+    [
+     252.855,
+     -2.681
+    ],
+    [
+     252.718,
+     -2.431
+    ],
+    [
+     252.618,
+     -2.163
+    ],
+    [
+     252.557,
+     -1.885
+    ],
+    [
+     252.537,
+     -1.6
+    ]
+   ],
+   "conductor_x_mm": {
+    "control": [
+     316.292,
+     318.832,
+     321.372,
+     323.912,
+     326.452,
+     328.992,
+     331.532,
+     334.072
+    ],
+    "synth": [
+     316.147,
+     318.687,
+     321.227,
+     323.767,
+     326.307,
+     328.847,
+     331.387,
+     333.927
+    ]
+   }
+  },
+  {
+   "group": "74-82",
+   "first": 74,
+   "last": 82,
+   "mpn": "A9AAT-0903F",
+   "conductors": 9,
+   "length_mm": 76.2,
+   "pads": 9,
+   "ribbon_width_mm": 25.4,
+   "x_span_fold_mm": [
+    406.077,
+    431.63
+   ],
+   "row_y_control_mm": [
+    251.331,
+    251.591
+   ],
+   "row_y_synth_roland_mm": [
+    265.893,
+    266.119
+   ],
+   "row_y_synth_fold_mm": [
+    252.181,
+    252.407
+   ],
+   "edge_control_y_mm": 258.611,
+   "edge_control_y_min_mm": 258.596,
+   "edge_synth_y_roland_mm": 259.811,
+   "edge_synth_y_roland_max_mm": 259.826,
+   "edge_synth_y_fold_mm": 258.489,
+   "y_turn_mm": 258.611,
+   "d_control_mm": 7.138,
+   "d_synth_mm": 6.219,
+   "row_offset_after_fold_mm": 0.796,
+   "lateral_dx_mm": {
+    "mean": -0.153,
+    "min": -0.276,
+    "max": -0.096
+   },
+   "skew_deg": 0.239,
+   "pitch_mismatch_mm": {
+    "control_max": 0.177,
+    "synth_max": 0.188
+   },
+   "length_min_mm": 43.009,
+   "length_spread_across_row_mm": 0.421,
+   "length_low_mm": 71.0,
+   "length_high_mm": 82.55,
+   "spare_mm": {
+    "low": 27.991,
+    "nominal": 33.191,
+    "high": 39.541
+   },
+   "fits": true,
+   "bend_radius_mm": {
+    "pads": 2.0,
+    "spine": 8.6,
+    "min_estimate": [
+     1.1,
+     1.8
+    ],
+    "ok": true
+   },
+   "loop_tip_beyond_control_edge_mm": {
+    "min_length": 8.6,
+    "low": 22.596,
+    "nominal": 25.196,
+    "high": 28.371
+   },
+   "loop_class": "long loop",
+   "path_yz_nominal_mm": [
+    [
+     251.474,
+     11.6
+    ],
+    [
+     251.494,
+     11.885
+    ],
+    [
+     251.555,
+     12.163
+    ],
+    [
+     251.654,
+     12.431
+    ],
+    [
+     251.791,
+     12.681
+    ],
+    [
+     251.962,
+     12.91
+    ],
+    [
+     252.164,
+     13.111
+    ],
+    [
+     252.392,
+     13.283
+    ],
+    [
+     252.643,
+     13.419
+    ],
+    [
+     252.91,
+     13.519
+    ],
+    [
+     253.189,
+     13.58
+    ],
+    [
+     253.474,
+     13.6
+    ],
+    [
+     275.321,
+     13.6
+    ],
+    [
+     275.321,
+     13.6
+    ],
+    [
+     276.492,
+     13.52
+    ],
+    [
+     277.642,
+     13.281
+    ],
+    [
+     278.748,
+     12.888
+    ],
+    [
+     279.79,
+     12.348
+    ],
+    [
+     280.749,
+     11.671
+    ],
+    [
+     281.607,
+     10.87
+    ],
+    [
+     282.347,
+     9.959
+    ],
+    [
+     282.957,
+     8.957
+    ],
+    [
+     283.425,
+     7.88
+    ],
+    [
+     283.741,
+     6.75
+    ],
+    [
+     283.901,
+     5.587
+    ],
+    [
+     283.901,
+     4.413
+    ],
+    [
+     283.741,
+     3.25
+    ],
+    [
+     283.425,
+     2.12
+    ],
+    [
+     282.957,
+     1.043
+    ],
+    [
+     282.347,
+     0.041
+    ],
+    [
+     281.607,
+     -0.87
+    ],
+    [
+     280.749,
+     -1.671
+    ],
+    [
+     279.79,
+     -2.348
+    ],
+    [
+     278.748,
+     -2.888
+    ],
+    [
+     277.642,
+     -3.281
+    ],
+    [
+     276.492,
+     -3.52
+    ],
+    [
+     275.321,
+     -3.6
+    ],
+    [
+     254.27,
+     -3.6
+    ],
+    [
+     254.27,
+     -3.6
+    ],
+    [
+     253.985,
+     -3.58
+    ],
+    [
+     253.707,
+     -3.519
+    ],
+    [
+     253.439,
+     -3.419
+    ],
+    [
+     253.189,
+     -3.283
+    ],
+    [
+     252.96,
+     -3.111
+    ],
+    [
+     252.759,
+     -2.91
+    ],
+    [
+     252.588,
+     -2.681
+    ],
+    [
+     252.451,
+     -2.431
+    ],
+    [
+     252.351,
+     -2.163
+    ],
+    [
+     252.29,
+     -1.885
+    ],
+    [
+     252.27,
+     -1.6
+    ]
+   ],
+   "conductor_x_mm": {
+    "control": [
+     408.77,
+     411.31,
+     413.85,
+     416.39,
+     418.93,
+     421.47,
+     424.01,
+     426.55,
+     429.09
+    ],
+    "synth": [
+     408.617,
+     411.157,
+     413.697,
+     416.237,
+     418.777,
+     421.317,
+     423.857,
+     426.397,
+     428.937
+    ]
+   }
+  },
+  {
+   "group": "83-92",
+   "first": 83,
+   "last": 92,
+   "mpn": "A9AAT-1004F",
+   "conductors": 10,
+   "length_mm": 101.6,
+   "pads": 10,
+   "ribbon_width_mm": 27.94,
+   "x_span_fold_mm": [
+    488.424,
+    516.549
+   ],
+   "row_y_control_mm": [
+    251.412,
+    251.597
+   ],
+   "row_y_synth_roland_mm": [
+    266.011,
+    266.147
+   ],
+   "row_y_synth_fold_mm": [
+    252.153,
+    252.289
+   ],
+   "edge_control_y_mm": 258.661,
+   "edge_control_y_min_mm": 258.644,
+   "edge_synth_y_roland_mm": 259.859,
+   "edge_synth_y_roland_max_mm": 259.875,
+   "edge_synth_y_fold_mm": 258.441,
+   "y_turn_mm": 258.661,
+   "d_control_mm": 7.165,
+   "d_synth_mm": 6.232,
+   "row_offset_after_fold_mm": 0.714,
+   "lateral_dx_mm": {
+    "mean": -0.185,
+    "min": -0.297,
+    "max": -0.083
+   },
+   "skew_deg": 0.288,
+   "pitch_mismatch_mm": {
+    "control_max": 0.197,
+    "synth_max": 0.239
+   },
+   "length_min_mm": 43.039,
+   "length_spread_across_row_mm": 0.247,
+   "length_low_mm": 96.4,
+   "length_high_mm": 107.95,
+   "spare_mm": {
+    "low": 53.361,
+    "nominal": 58.561,
+    "high": 64.911
+   },
+   "fits": true,
+   "bend_radius_mm": {
+    "pads": 2.0,
+    "spine": 8.6,
+    "min_estimate": [
+     1.1,
+     1.8
+    ],
+    "ok": true
+   },
+   "loop_tip_beyond_control_edge_mm": {
+    "min_length": 8.6,
+    "low": 35.28,
+    "nominal": 37.88,
+    "high": 41.055
+   },
+   "loop_class": "long loop",
+   "path_yz_nominal_mm": [
+    [
+     251.495,
+     11.6
+    ],
+    [
+     251.516,
+     11.885
+    ],
+    [
+     251.576,
+     12.163
+    ],
+    [
+     251.676,
+     12.431
+    ],
+    [
+     251.813,
+     12.681
+    ],
+    [
+     251.984,
+     12.91
+    ],
+    [
+     252.186,
+     13.111
+    ],
+    [
+     252.414,
+     13.283
+    ],
+    [
+     252.664,
+     13.419
+    ],
+    [
+     252.932,
+     13.519
+    ],
+    [
+     253.211,
+     13.58
+    ],
+    [
+     253.495,
+     13.6
+    ],
+    [
+     288.002,
+     13.6
+    ],
+    [
+     288.002,
+     13.6
+    ],
+    [
+     289.173,
+     13.52
+    ],
+    [
+     290.322,
+     13.281
+    ],
+    [
+     291.428,
+     12.888
+    ],
+    [
+     292.47,
+     12.348
+    ],
+    [
+     293.429,
+     11.671
+    ],
+    [
+     294.287,
+     10.87
+    ],
+    [
+     295.028,
+     9.959
+    ],
+    [
+     295.638,
+     8.957
+    ],
+    [
+     296.105,
+     7.88
+    ],
+    [
+     296.422,
+     6.75
+    ],
+    [
+     296.582,
+     5.587
+    ],
+    [
+     296.582,
+     4.413
+    ],
+    [
+     296.422,
+     3.25
+    ],
+    [
+     296.105,
+     2.12
+    ],
+    [
+     295.638,
+     1.043
+    ],
+    [
+     295.028,
+     0.041
+    ],
+    [
+     294.287,
+     -0.87
+    ],
+    [
+     293.429,
+     -1.671
+    ],
+    [
+     292.47,
+     -2.348
+    ],
+    [
+     291.428,
+     -2.888
+    ],
+    [
+     290.322,
+     -3.281
+    ],
+    [
+     289.173,
+     -3.52
+    ],
+    [
+     288.002,
+     -3.6
+    ],
+    [
+     254.209,
+     -3.6
+    ],
+    [
+     254.209,
+     -3.6
+    ],
+    [
+     253.925,
+     -3.58
+    ],
+    [
+     253.646,
+     -3.519
+    ],
+    [
+     253.378,
+     -3.419
+    ],
+    [
+     253.128,
+     -3.283
+    ],
+    [
+     252.9,
+     -3.111
+    ],
+    [
+     252.698,
+     -2.91
+    ],
+    [
+     252.527,
+     -2.681
+    ],
+    [
+     252.39,
+     -2.431
+    ],
+    [
+     252.29,
+     -2.163
+    ],
+    [
+     252.23,
+     -1.885
+    ],
+    [
+     252.209,
+     -1.6
+    ]
+   ],
+   "conductor_x_mm": {
+    "control": [
+     491.149,
+     493.689,
+     496.229,
+     498.769,
+     501.309,
+     503.849,
+     506.389,
+     508.929,
+     511.469,
+     514.009
+    ],
+    "synth": [
+     490.964,
+     493.504,
+     496.044,
+     498.584,
+     501.124,
+     503.664,
+     506.204,
+     508.744,
+     511.284,
+     513.824
+    ]
+   }
+  }
+ ],
+ "ribbon_vs_boards_beyond_spine": [
+  {
+   "group": "1-12",
+   "nearest_board_beyond_spine": "control",
+   "gap_mm": 5.015,
+   "intersects": false
+  },
+  {
+   "group": "42-48",
+   "nearest_board_beyond_spine": "synth",
+   "gap_mm": 86.171,
+   "intersects": false
+  },
+  {
+   "group": "57-61",
+   "nearest_board_beyond_spine": "synth",
+   "gap_mm": 86.171,
+   "intersects": false
+  },
+  {
+   "group": "62-69",
+   "nearest_board_beyond_spine": "control",
+   "gap_mm": 86.169,
+   "intersects": false
+  },
+  {
+   "group": "74-82",
+   "nearest_board_beyond_spine": "control",
+   "gap_mm": 86.121,
+   "intersects": false
+  },
+  {
+   "group": "83-92",
+   "nearest_board_beyond_spine": "control",
+   "gap_mm": 408.343,
+   "intersects": false
+  }
+ ],
+ "parts_under_ribbon_legs": [
+  {
+   "group": "1-12",
+   "control": [],
+   "synth": []
+  },
+  {
+   "group": "42-48",
+   "control": [],
+   "synth": []
+  },
+  {
+   "group": "57-61",
+   "control": [],
+   "synth": []
+  },
+  {
+   "group": "62-69",
+   "control": [],
+   "synth": []
+  },
+  {
+   "group": "74-82",
+   "control": [],
+   "synth": []
+  },
+  {
+   "group": "83-92",
+   "control": [],
+   "synth": []
+  }
+ ],
+ "collisions": {
+  "pins": {
+   "control": 339,
+   "synth": 907
+  },
+  "max_protrusion_mm": {
+   "synth": {
+    "ref": "RV1",
+    "mm": 4.344,
+    "source": "heights-orig (CAD, untrimmed)"
+   },
+   "control": {
+    "ref": "S2",
+    "mm": 4.5,
+    "source": "estimate"
+   }
+  },
+  "overlapping_pin_pairs": 155,
+  "worst_overlapping_pair": {
+   "synth": "RV5",
+   "control": "RV16",
+   "dist_mm": 1.961,
+   "sum_mm": 8.344
+  },
+  "g_needed_mm": 9.344,
+  "g_needed_if_all_overlap_mm": 9.844,
+  "g_mm": 10.0,
+  "ok": true,
+  "outer_sides": "components on both outer sides point away from each other: no part-to-part collision"
+ },
+ "outline_overlap": {
+  "synth_area_mm2": 35962.601,
+  "control_area_mm2": 36256.507,
+  "intersection_mm2": 32089.44,
+  "share": {
+   "synth": 0.892,
+   "control": 0.885
+  },
+  "intersection_bbox_mm": [
+   54.673,
+   182.671,
+   533.854,
+   258.543
+  ],
+  "synth_only_mm2": 3873.161,
+  "control_only_mm2": 4167.067
+ },
+ "status_note": "outlines, edges and hole diameters are estimates (R12); drop-in into an original SH-101 not checked; synth pad centres: 13 of 51 seen on the scan, 38 estimated from ticks (C-0)"
+}

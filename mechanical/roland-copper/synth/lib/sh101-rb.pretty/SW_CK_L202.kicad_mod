@@ -1,0 +1,176 @@
+(footprint "SW_CK_L202"
+	(version 20241229)
+	(generator "task_C3b")
+	(layer "F.Cu")
+	(descr "C&K L202011MS02Q slide switch DPDT ON-ON (S1 POWER of control orig, Task C-3b, R19), PC thru-hole MS 02; origin = body centre = actuator mid-travel, travel along Y. Data sheet: C&K L Series (Littelfuse, revised VL 06/03/25; local mechanical/datasheets/ck-l-series/ck-l-series.pdf) p.2 'MS PC Thru-hole, 2 Position Models': body .752 x .425 (19.1 x 10.8), housing .288 (7.32) high on two .07 (1.78) feet, terminals 2 columns .225 (5.72) x 3 rows .181 (4.6), recommended holes .065 (1.65) dia, terminal tip .050 x .020 (1.27 x 0.51), length .226 (5.74) below the housing; actuator 01 .200 (5.08) above the housing, .20 x .125 (5.08 x 3.18), travel .15 (3.81). Housing top 9.10 mm, actuator top 14.18 mm above the board. DPDT: commons 2 and 5, contacts make on the side the actuator is thrown to: -Y end (3, 6) = ON. Pad numbering and 2.4 mm pads as sh-101:SW_Slide_CK_L102011MS02Q_SPDT. No 3D model.")
+	(tags "slide switch C&K L202 DPDT ON-ON SH-101 POWER")
+	(property "Reference" "REF**"
+		(at 0 -11.55 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SW_CK_L202"
+		(at 0 10.85 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start 5.52 -9.67)
+		(end -5.52 -9.67)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -5.52 -9.67)
+		(end -5.52 9.67)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -5.52 9.67)
+		(end 5.52 9.67)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 5.52 9.67)
+		(end 5.52 -9.67)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1 -9.97)
+		(end 0 -10.57)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 0 -10.57)
+		(end 1 -9.97)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_rect
+		(start -5.65 -9.8)
+		(end 5.65 9.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+	)
+	(fp_rect
+		(start -5.4 -9.55)
+		(end 5.4 9.55)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_rect
+		(start -1.59 -4.445)
+		(end 1.59 4.445)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+	)
+	(fp_text user "ON"
+		(at 0 -5.345 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 2.8575 4.5974)
+		(size 2.4 2.4)
+		(drill 1.651)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "2" thru_hole circle
+		(at 2.8575 0)
+		(size 2.4 2.4)
+		(drill 1.651)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "3" thru_hole circle
+		(at 2.8575 -4.5974)
+		(size 2.4 2.4)
+		(drill 1.651)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "4" thru_hole circle
+		(at -2.8575 4.5974)
+		(size 2.4 2.4)
+		(drill 1.651)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "5" thru_hole circle
+		(at -2.8575 0)
+		(size 2.4 2.4)
+		(drill 1.651)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(pad "6" thru_hole circle
+		(at -2.8575 -4.5974)
+		(size 2.4 2.4)
+		(drill 1.651)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+	)
+	(embedded_fonts no)
+)

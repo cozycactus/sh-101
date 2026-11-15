@@ -220,10 +220,13 @@ def test_variants_composition():
     v = json.loads(VARIANTS.read_text())
     orig, euro = v["variants"]["orig"], v["variants"]["euro"]
     assert orig["counts"]["connectors_J"] == 0 and orig["counts"]["holes_H"] == 0 and orig["counts"]["breadboard"] == 0
-    assert not [r for r in orig["parts"] if re.fullmatch(r"(J|H|JP)\d+", r)]
+    assert not [r for r in orig["parts"] if re.fullmatch(r"(J|H)\d+", r)]
     assert len(euro["interboard_connectors"]) == 6 and len(euro["holes_H"]) == 7
     assert {c["ref"] for c in euro["interboard_connectors"]} == {"J15", "J11", "J5", "J3", "J2", "J1"}
-    assert set(orig["parts"]) <= set(euro["parts"])
+    # since Task 6b-2 / audit 6c: orig = Rev-A parts (R162, JP1 back by D2/D6) + the power block (not placed yet)
+    power = set(orig["power_6b2"]["refs"])
+    assert {"R162", "JP1"} <= set(orig["parts"]) and set(orig["parts"]) - power <= set(euro["parts"])
+    assert orig["n_parts"] == len(orig["parts"]) == orig["counts"]["parts"]
     assert {c["ref"] for c in euro["other_connectors"]} == {"J4", "J6", "J7", "J8", "J9", "J10", "J12", "J13", "J14"}
     assert euro["bus_reserve"]["rects"] and "power_variant_notes" in v
     assert {q["id"] for q in v["questions_5c"]} >= {"Q1", "Q2"}

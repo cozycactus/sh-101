@@ -1,0 +1,24 @@
+{
+ "part": "CW Industries GF-161-0005",
+ "read_date": "2026-11-15",
+ "status": "geometry NOT extracted: dimension drawing GF-161-Dimension-DRAWING.pdf returns HTTP 404 (dead link); the parts-list PDF (page 6) has no dimensions",
+ "source_page": "https://www.digikey.com/en/products/detail/cw-industries/GF-161-0005/4089836",
+ "from_digikey_html": {
+  "circuit": "3PDT",
+  "function": "ON-ON",
+  "current": "0.5 A AC/DC",
+  "voltage_ac_v": 125,
+  "voltage_dc_v": 125,
+  "actuator": "Radius Knurled, black, standard",
+  "actuator_length_mm": 5.08,
+  "travel_mm": 3.61,
+  "mounting": "through hole, PC pin, no mounting ears (parts list p.6)",
+  "temp_c": "-10..104",
+  "life": "10000 mech / 6000 elec cycles",
+  "status": "Obsolete",
+  "contact": "Cu body, Ag finish"
+ },
+ "pins": null,
+ "pin_pitch_mm": null,
+ "roland_s1_match": "unknown: scan shows 8 holes in a row at ~2.03 mm; cannot be checked without the drawing"
+}

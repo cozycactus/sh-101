@@ -2,8 +2,1193 @@
  "frame": "scan_px",
  "scan": "mechanical/routing/sm-p8-052H398-300dpi-gray.jpg",
  "scan_sha256": "1b0a19bc07ea8687264349fd71674237669bc08e8c597a45b7aa4bceb7050b69",
- "note": "Hand decisions on the synth board copper mask (Task 7; Task 8 adds joins). Each entry: id, why, checked (how it was checked on a zoom / 400 ppi), and the point in scan px. bridge_accept: restore the one rejected ink piece within 3 px of 'at'; bridge_reject: keep as ink the one restored piece there; cuts: paper along a-b, w_px wide.",
- "bridge_accept": [],
- "bridge_reject": [],
- "cuts": []
+ "note": "Hand decisions on the synth board copper (Task 7 mask, Task 8 joins). Each entry: id, why, checked (how it was checked on a zoom / 400 ppi), the point in scan px, and for Task 8 'resolves': the review id of sc.joins it closes. bridge_accept: restore the one rejected ink piece within 3 px of 'at' (sc.mask; Task 8 uses it for the boundary pieces judged copper by hand); bridge_reject: keep as ink the one restored piece there; cuts: paper along a-b, w_px wide. reviewed: places looked at on a zoom and left as the rules made them (no mask change); decision 'keep' = the gap is real, 'task8' = copper probably continues under ink / a dropout, left for Task 8 (joins) or Task 11 (nets). Task 8 (sc.joins): joins = manual joints a -> b, w_px wide; no_joins = vetoes of the automatic joint whose midpoint is within 4 px of 'at'; pieces_ink = an ink piece a Task 8 rule would accept stays ink. Task 11 (sc.nets): no_joins / pieces_ink / bridge_reject entries 't11-cf-*' remove Task 7/8 inferred copper that put two nets of the orig netlist on one piece (each found by the item-level test, checked on crops); 'nets' = Task 11 decisions on nets: kind 'place' (D2/D5/D6 places: sheet vs Rev-A tests, answer of the user), 'exception' (pins out of the comparison until answered), 'jumper' (J verdict override), 'link' (hand link a -> b, mm), 'assign'; pad_fix: a pin of 5b moved / dropped (sc.graph).",
+ "bridge_accept": [
+  {
+   "id": "t8-boundary-2067-2269",
+   "at": [
+    2067,
+    2269
+   ],
+   "why": "bottom of a U outline: the pad inside the U and its track below are one neck of copper",
+   "decision": "copper continues under the line",
+   "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
+   "resolves": "rv-boundary-2067-2269"
+  },
+  {
+   "id": "t8-boundary-2098-2270",
+   "at": [
+    2098,
+    2270
+   ],
+   "why": "bottom of a U outline: the pad inside the U and its track below are one neck of copper",
+   "decision": "copper continues under the line",
+   "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
+   "resolves": "rv-boundary-2098-2270"
+  },
+  {
+   "id": "t8-boundary-1327-2310",
+   "at": [
+    1327,
+    2310
+   ],
+   "why": "bottom of a U outline: the pad inside the U and its track below are one neck of copper",
+   "decision": "copper continues under the line",
+   "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
+   "resolves": "rv-boundary-1327-2310"
+  },
+  {
+   "id": "t8-boundary-3592-2350",
+   "at": [
+    3592,
+    2350
+   ],
+   "why": "arc of a part outline drawn across a pour: wide copper on both sides, the pour edges continue past the arc",
+   "decision": "copper continues under the line",
+   "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
+   "resolves": "rv-boundary-3592-2350"
+  },
+  {
+   "id": "t8-boundary-1138-2350",
+   "at": [
+    1138,
+    2350
+   ],
+   "why": "arc of a part outline drawn across a pour: wide copper on both sides",
+   "decision": "copper continues under the line",
+   "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
+   "resolves": "rv-boundary-1138-2350"
+  },
+  {
+   "id": "t8-boundary-2710-2442-1",
+   "at": [
+    2710,
+    2442
+   ],
+   "why": "strokes of the label C37/C38 printed over copper",
+   "decision": "copper continues under the line",
+   "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
+   "resolves": "rv-boundary-2710-2442"
+  },
+  {
+   "id": "t8-boundary-2710-2442-2",
+   "at": [
+    2710,
+    2447
+   ],
+   "why": "strokes of the label C37/C38 printed over copper",
+   "decision": "copper continues under the line",
+   "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
+   "resolves": "rv-boundary-2710-2442"
+  },
+  {
+   "id": "t8-boundary-2885-2479",
+   "at": [
+    2885,
+    2479
+   ],
+   "why": "arc of a circle outline across a copper area: copper on both sides of the arc",
+   "decision": "copper continues under the line",
+   "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
+   "resolves": "rv-boundary-2885-2479"
+  },
+  {
+   "id": "t8-boundary-2573-2519",
+   "at": [
+    2573,
+    2519
+   ],
+   "why": "arc of a circle outline across a large pour",
+   "decision": "copper continues under the line",
+   "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
+   "resolves": "rv-boundary-2573-2519"
+  },
+  {
+   "id": "t8-boundary-3051-2518-1",
+   "at": [
+    3051,
+    2518
+   ],
+   "why": "arc of a circle outline across copper; copper on both sides at both pieces",
+   "decision": "copper continues under the line",
+   "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
+   "resolves": "rv-boundary-3051-2518"
+  },
+  {
+   "id": "t8-boundary-3051-2518-2",
+   "at": [
+    3065,
+    2544
+   ],
+   "why": "arc of a circle outline across copper; copper on both sides at both pieces",
+   "decision": "copper continues under the line",
+   "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
+   "resolves": "rv-boundary-3051-2518"
+  },
+  {
+   "id": "t8-boundary-2642-2575",
+   "at": [
+    2642,
+    2575
+   ],
+   "why": "arc of a circle outline across a pour (long piece along the arc, pour on both sides)",
+   "decision": "copper continues under the line",
+   "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
+   "resolves": "rv-boundary-2642-2575"
+  },
+  {
+   "id": "t11-rv-boundary-1277-2199",
+   "at": [
+    1277,
+    2199
+   ],
+   "why": "Task 8 review place: both sides carry +14V",
+   "decision": "copper continues under the line",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-1277-2199"
+  },
+  {
+   "id": "t11-rv-boundary-3189-2248",
+   "at": [
+    3189,
+    2248
+   ],
+   "why": "Task 8 review place: both sides carry Net-(D30-A)",
+   "decision": "copper continues under the line",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-3189-2248"
+  },
+  {
+   "id": "t11-rv-boundary-3485-2411",
+   "at": [
+    3485,
+    2411
+   ],
+   "why": "Task 8 review place: both sides carry Net-(Q27-E)",
+   "decision": "copper continues under the line",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-3485-2411"
+  },
+  {
+   "id": "t11-rv-boundary-3177-2458",
+   "at": [
+    3177,
+    2458
+   ],
+   "why": "Task 8 review place: both sides carry Net-(U14-IN2)",
+   "decision": "copper continues under the line",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-3177-2458"
+  },
+  {
+   "id": "t11-rv-boundary-1752-2551",
+   "at": [
+    1752,
+    2551
+   ],
+   "why": "Task 8 review place: both sides carry GNDPWR",
+   "decision": "copper continues under the line",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-1752-2551"
+  },
+  {
+   "id": "t11-rv-boundary-1803-2568",
+   "at": [
+    1803,
+    2568
+   ],
+   "why": "Task 8 review place: both sides carry Net-(RV3-Pad2)",
+   "decision": "copper continues under the line",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-1803-2568"
+  },
+  {
+   "id": "t11-rv-boundary-3997-2592",
+   "at": [
+    3997,
+    2591
+   ],
+   "why": "Task 8 review place: both sides carry +14V",
+   "decision": "copper continues under the line",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-3997-2592"
+  },
+  {
+   "id": "t11-rv-boundary-1334-2643",
+   "at": [
+    1334,
+    2643
+   ],
+   "why": "Task 8 review place: both sides carry GNDPWR",
+   "decision": "copper continues under the line",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-1334-2643"
+  },
+  {
+   "id": "t11-rv-boundary-630-2694",
+   "at": [
+    629,
+    2693
+   ],
+   "why": "Task 8 review place: both sides carry Net-(U1A--)",
+   "decision": "copper continues under the line",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-630-2694"
+  },
+  {
+   "id": "t11-rv-boundary-762-2784",
+   "at": [
+    762,
+    2784
+   ],
+   "why": "Task 8 review place: both sides carry Net-(U2B--)",
+   "decision": "copper continues under the line",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-762-2784"
+  },
+  {
+   "id": "t11-rv-boundary-630-2801",
+   "at": [
+    629,
+    2801
+   ],
+   "why": "Task 8 review place: both sides carry +15V",
+   "decision": "copper continues under the line",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-630-2801"
+  }
+ ],
+ "bridge_reject": [
+  {
+   "id": "t11-cf-528-bridge-973-2410",
+   "at": [
+    973,
+    2410
+   ],
+   "why": "Task 11: cf-528 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 7 bridge restored under ink)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-7-bridge-2406-2501",
+   "at": [
+    2406,
+    2501
+   ],
+   "why": "Task 11: cf-7 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 7 bridge restored under ink)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-7-bridge-2387-2500",
+   "at": [
+    2387,
+    2500
+   ],
+   "why": "Task 11 round 2: cf-7 (+5V vs +14V) -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the rebuilt 9a copper + 300 dpi crop x4"
+  }
+ ],
+ "cuts": [],
+ "joins": [],
+ "no_joins": [
+  {
+   "id": "t11-cf-1024-sj-768-2734",
+   "at": [
+    768.5,
+    2734.0
+   ],
+   "why": "Task 11: cf-1024 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (joint sj-768-2734, auto/track, gap 2.679 mm)",
+   "decision": "no joint: ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-188-sj-1311-2303",
+   "at": [
+    1311.5,
+    2303.0
+   ],
+   "why": "Task 11: cf-188 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (joint sj-1311-2303, auto/track, gap 0.965 mm)",
+   "decision": "no joint: ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-188-sj-1285-2309",
+   "at": [
+    1285.5,
+    2308.68
+   ],
+   "why": "Task 11: cf-188 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (joint sj-1285-2309, auto/track, gap 0.684 mm)",
+   "decision": "no joint: ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-248-sj-1355-2301",
+   "at": [
+    1355.0,
+    2301.49
+   ],
+   "why": "Task 11: cf-248 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (joint sj-1355-2301, auto/track, gap 0.874 mm)",
+   "decision": "no joint: ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-25-sj-2468-2380",
+   "at": [
+    2467.78,
+    2380.28
+   ],
+   "why": "Task 11: cf-25 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (joint sj-2468-2380, auto/track, gap 0.966 mm)",
+   "decision": "no joint: ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-376-sj-3492-2486",
+   "at": [
+    3492.23,
+    2485.77
+   ],
+   "why": "Task 11: cf-376 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (joint sj-3492-2486, auto/track, gap 1.274 mm)",
+   "decision": "no joint: ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-611-sj-992-2490",
+   "at": [
+    992.5,
+    2489.5
+   ],
+   "why": "Task 11: cf-611 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (joint sj-992-2490, auto/track, gap 1.334 mm)",
+   "decision": "no joint: ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-717-sj-1852-2607",
+   "at": [
+    1852.0,
+    2607.0
+   ],
+   "why": "Task 11: cf-717 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (joint sj-1852-2607, auto/end, gap 1.753 mm)",
+   "decision": "no joint: ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-871-sj-1474-2613",
+   "at": [
+    1474.5,
+    2612.66
+   ],
+   "why": "Task 11: cf-871 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (joint sj-1474-2613, auto/track, gap 0.656 mm)",
+   "decision": "no joint: ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-624-sj-998-2496",
+   "at": [
+    998.24,
+    2495.74
+   ],
+   "why": "Task 11 round 2: cf-624 (R27/R37 vs Q7.3) -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (joint sj-998-2496 found after the round-1 veto)",
+   "decision": "no joint: ink",
+   "checked": "Task 11: item-level test on the rebuilt 9a copper + 300 dpi crop x4"
+  },
+  {
+   "id": "t11-cf-7-sj-2406-2500",
+   "at": [
+    2406.0,
+    2500.5
+   ],
+   "why": "Task 11 round 3: cf-7 (+5V vs +14V) -- after the Task 7 bridge there was rejected this joint re-made the same short; removing it separates the nets (no new open)",
+   "decision": "no joint: ink",
+   "checked": "Task 11: item-level test + 300 dpi crop x4"
+  }
+ ],
+ "pieces_ink": [
+  {
+   "id": "t11-cf-101-piece-2056-2208",
+   "at": [
+    2056,
+    2208
+   ],
+   "why": "Task 11: cf-101 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-1024-piece-663-2728",
+   "at": [
+    663,
+    2728
+   ],
+   "why": "Task 11: cf-1024 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-1043-piece-588-2742",
+   "at": [
+    588,
+    2742
+   ],
+   "why": "Task 11: cf-1043 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-167-piece-963-2284",
+   "at": [
+    963,
+    2284
+   ],
+   "why": "Task 11: cf-167 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-423-piece-3562-2627",
+   "at": [
+    3562,
+    2627
+   ],
+   "why": "Task 11: cf-423 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-423-piece-3601-2608",
+   "at": [
+    3601,
+    2608
+   ],
+   "why": "Task 11: cf-423 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-425-piece-956-2364",
+   "at": [
+    956,
+    2364
+   ],
+   "why": "Task 11: cf-425 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-44-piece-1064-2792",
+   "at": [
+    1064,
+    2792
+   ],
+   "why": "Task 11: cf-44 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-44-piece-1150-2705",
+   "at": [
+    1150,
+    2705
+   ],
+   "why": "Task 11: cf-44 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-44-piece-1070-2784",
+   "at": [
+    1070,
+    2784
+   ],
+   "why": "Task 11: cf-44 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-441-piece-1178-2521",
+   "at": [
+    1178,
+    2521
+   ],
+   "why": "Task 11: cf-441 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-461-piece-1336-2409",
+   "at": [
+    1336,
+    2409
+   ],
+   "why": "Task 11: cf-461 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-461-piece-1304-2388",
+   "at": [
+    1304,
+    2388
+   ],
+   "why": "Task 11: cf-461 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-483-piece-2055-2421",
+   "at": [
+    2055,
+    2421
+   ],
+   "why": "Task 11: cf-483 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-508-piece-950-2466",
+   "at": [
+    950,
+    2466
+   ],
+   "why": "Task 11: cf-508 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-685-piece-1952-2545",
+   "at": [
+    1952,
+    2545
+   ],
+   "why": "Task 11: cf-685 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-7-piece-1959-2463",
+   "at": [
+    1959,
+    2463
+   ],
+   "why": "Task 11: cf-7 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-786-piece-1342-2564",
+   "at": [
+    1342,
+    2564
+   ],
+   "why": "Task 11: cf-786 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-8-piece-921-2172",
+   "at": [
+    921,
+    2172
+   ],
+   "why": "Task 11: cf-8 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-845-piece-518-2715",
+   "at": [
+    518,
+    2715
+   ],
+   "why": "Task 11: cf-845 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+  },
+  {
+   "id": "t11-cf-539-piece-973-2410",
+   "at": [
+    973,
+    2410
+   ],
+   "why": "Task 11 round 2: cf-539 (Q5.2 vs Q6 base) -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (the Task 7 bridge rejected in round 1 was then accepted by a Task 8 rule)",
+   "decision": "ink",
+   "checked": "Task 11: item-level test on the rebuilt 9a copper + 300 dpi crop x4"
+  }
+ ],
+ "reviewed": [
+  {
+   "id": "gap-01",
+   "at": [
+    1220,
+    2275
+   ],
+   "what": "narrowest paper gap rank 1 (work/gaps.json, splits 115/214)",
+   "why": "light dropout line between a track and a pour; 400 ppi shows halftone dots on both sides of the line, no clear paper",
+   "decision": "task8",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered locally by template matching, NCC >= 0.89)"
+  },
+  {
+   "id": "gap-02",
+   "at": [
+    3888,
+    2297
+   ],
+   "what": "narrowest paper gap rank 2 (work/gaps.json, splits 115/214)",
+   "why": "gap next to the letters 'R14' over copper; 400 ppi: letters, copper dots around them",
+   "decision": "task8",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered locally by template matching, NCC >= 0.89)"
+  },
+  {
+   "id": "gap-03",
+   "at": [
+    2980,
+    2367
+   ],
+   "what": "narrowest paper gap rank 3 (work/gaps.json, splits 115/214)",
+   "why": "gap at the letters 'R10' over copper (counter of '0'); 400 ppi: dots around the letters",
+   "decision": "task8",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered locally by template matching, NCC >= 0.89)"
+  },
+  {
+   "id": "gap-04",
+   "at": [
+    2360,
+    2490
+   ],
+   "what": "narrowest paper gap rank 4 (work/gaps.json, splits 115/214)",
+   "why": "paper between two horizontal tracks; 400 ppi: white band between the two dotted tracks",
+   "decision": "keep",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered locally by template matching, NCC >= 0.89)"
+  },
+  {
+   "id": "gap-05",
+   "at": [
+    4145,
+    2528
+   ],
+   "what": "narrowest paper gap rank 5 (work/gaps.json, splits 115/214)",
+   "why": "gap at the label 'R160' over copper; 400 ppi: copper dots around the glyphs",
+   "decision": "task8",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered locally by template matching, NCC >= 0.89)"
+  },
+  {
+   "id": "gap-06",
+   "at": [
+    808,
+    2577
+   ],
+   "what": "narrowest paper gap rank 6 (work/gaps.json, splits 115/214)",
+   "why": "paper between two parallel diagonal tracks; 400 ppi: white column between them",
+   "decision": "keep",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered locally by template matching, NCC >= 0.89)"
+  },
+  {
+   "id": "gap-07",
+   "at": [
+    1068,
+    2610
+   ],
+   "what": "narrowest paper gap rank 7 (work/gaps.json, splits 115/214)",
+   "why": "gap beside the label 'D14' and the diode lead; 400 ppi shows dots left of the point and paper right of it: unclear",
+   "decision": "task8",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered locally by template matching, NCC >= 0.89)"
+  },
+  {
+   "id": "gap-08",
+   "at": [
+    2836,
+    2624
+   ],
+   "what": "narrowest paper gap rank 8 (work/gaps.json, splits 115/214)",
+   "why": "paper between the ring under the '0' of a label and the track below; 400 ppi: white",
+   "decision": "keep",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered locally by template matching, NCC >= 0.89)"
+  },
+  {
+   "id": "gap-09",
+   "at": [
+    2447,
+    2718
+   ],
+   "what": "narrowest paper gap rank 9 (work/gaps.json, splits 115/214)",
+   "why": "paper between a pour edge and the track below; 400 ppi: white",
+   "decision": "keep",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered locally by template matching, NCC >= 0.89)"
+  },
+  {
+   "id": "gap-10",
+   "at": [
+    3255,
+    2246
+   ],
+   "what": "narrowest paper gap rank 10 (work/gaps.json, splits 115/214)",
+   "why": "inside a capacitor outline circle; 400 ppi shows dots across: copper probably continuous",
+   "decision": "task8",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered locally by template matching, NCC >= 0.89)"
+  },
+  {
+   "id": "gap-11",
+   "at": [
+    4132,
+    2251
+   ],
+   "what": "narrowest paper gap rank 11 (work/gaps.json, splits 115/214)",
+   "why": "gap at the label 'R16' over copper; 400 ppi: copper dots around the glyphs",
+   "decision": "task8",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered locally by template matching, NCC >= 0.89)"
+  },
+  {
+   "id": "gap-12",
+   "at": [
+    2918,
+    2297
+   ],
+   "what": "narrowest paper gap rank 12 (work/gaps.json, splits 115/214)",
+   "why": "paper notch between a pad land and the pour; 400 ppi: white",
+   "decision": "keep",
+   "checked": "300 dpi crop x8 with the mask contour + 400 ppi crop (sm-p8-052H398-400ppi-bw.jp2, registered locally by template matching, NCC >= 0.89)"
+  },
+  {
+   "id": "t11-cf-156-undo-t8-boundary-3533-2288",
+   "at": [
+    3533,
+    2287
+   ],
+   "why": "Task 11: cf-156 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (was bridge_accept t8-boundary-3533-2288: 'top of a circle outline: the strip inside the circle runs on into the pour above it'; removed)",
+   "decision": "ink (Task 8 hand acceptance withdrawn)",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)",
+   "resolves": "rv-boundary-3533-2288"
+  },
+  {
+   "id": "t11-cf-5-undo-t8-boundary-3590-2252",
+   "at": [
+    3590,
+    2252
+   ],
+   "why": "Task 11: cf-5 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (was bridge_accept t8-boundary-3590-2252: 'a lead line over the neck where the diagonal track meets the pad copper above it'; removed)",
+   "decision": "ink (Task 8 hand acceptance withdrawn)",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)",
+   "resolves": "rv-boundary-3590-2252"
+  },
+  {
+   "id": "t11-cf-688-undo-t8-boundary-1802-2560",
+   "at": [
+    1802,
+    2560
+   ],
+   "why": "Task 11: cf-688 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (was bridge_accept t8-boundary-1802-2560: 'arc of a circle outline across a pour'; removed)",
+   "decision": "ink (Task 8 hand acceptance withdrawn)",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)",
+   "resolves": "rv-boundary-1802-2560"
+  },
+  {
+   "id": "t11-cf-691-undo-t8-boundary-1276-2525",
+   "at": [
+    1276,
+    2525
+   ],
+   "why": "Task 11: cf-691 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (was bridge_accept t8-boundary-1276-2525: 'arc of a circle outline where the copper inside meets the copper outside'; removed)",
+   "decision": "ink (Task 8 hand acceptance withdrawn)",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)",
+   "resolves": "rv-boundary-1276-2525"
+  },
+  {
+   "id": "t11-cf-833-undo-t8-boundary-1313-2602",
+   "at": [
+    1313,
+    2602
+   ],
+   "why": "Task 11: cf-833 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (was bridge_accept t8-boundary-1313-2602: 'bottom of a U outline: the pad inside the U and its track below are one neck of copper'; removed)",
+   "decision": "ink (Task 8 hand acceptance withdrawn)",
+   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)",
+   "resolves": "rv-boundary-1313-2602"
+  },
+  {
+   "id": "t11-rv-boundary-1313-2303",
+   "at": [
+    1313,
+    2303
+   ],
+   "why": "Task 8 review place: the sides carry /GATE_OUT and Net-(Q9-B) -- a boundary line, not copper",
+   "decision": "ink",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-1313-2303"
+  },
+  {
+   "id": "t11-rv-boundary-1284-2309",
+   "at": [
+    1284,
+    2309
+   ],
+   "why": "Task 8 review place: the sides carry GNDPWR and /GATE_OUT -- a boundary line, not copper",
+   "decision": "ink",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-1284-2309"
+  },
+  {
+   "id": "t11-rv-boundary-3124-2308",
+   "at": [
+    3124,
+    2308
+   ],
+   "why": "Task 8 review place: the sides carry +5V and Net-(C45-Pad1) -- a boundary line, not copper",
+   "decision": "ink",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-3124-2308"
+  },
+  {
+   "id": "t11-rv-boundary-2941-2491",
+   "at": [
+    2941,
+    2491
+   ],
+   "why": "Task 8 review place: the sides carry Net-(C43-Pad2) and Net-(R106-Pad1) -- a boundary line, not copper",
+   "decision": "ink",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-2941-2491"
+  },
+  {
+   "id": "t11-rv-boundary-4126-2537",
+   "at": [
+    4126,
+    2537
+   ],
+   "why": "Task 8 review place: the sides carry +14V and Net-(R156-Pad1) -- a boundary line, not copper",
+   "decision": "ink",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-4126-2537"
+  },
+  {
+   "id": "t11-rv-boundary-1566-2640",
+   "at": [
+    1566,
+    2640
+   ],
+   "why": "Task 8 review place: the sides carry Net-(U6-DB1) and Net-(U6-DB0) -- a boundary line, not copper",
+   "decision": "ink",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-1566-2640"
+  },
+  {
+   "id": "t11-rv-boundary-1353-2642",
+   "at": [
+    1353,
+    2642
+   ],
+   "why": "Task 8 review place: the sides carry GNDPWR and Net-(U6-XTAL2) -- a boundary line, not copper",
+   "decision": "ink",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-1353-2642"
+  },
+  {
+   "id": "t11-rv-boundary-737-2676",
+   "at": [
+    737,
+    2676
+   ],
+   "why": "Task 8 review place: the sides carry Net-(D6-K) and +5V -- a boundary line, not copper",
+   "decision": "ink",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-737-2676"
+  },
+  {
+   "id": "t11-rv-boundary-1289-2705",
+   "at": [
+    1289,
+    2705
+   ],
+   "why": "Task 8 review place: the sides carry Net-(J13-Pin_2) and -5V -- a boundary line, not copper",
+   "decision": "ink",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-1289-2705"
+  },
+  {
+   "id": "t11-rv-boundary-763-2734",
+   "at": [
+    763,
+    2734
+   ],
+   "why": "Task 8 review place: the sides carry Net-(U2B--) and /-18V MAXIMUM -- a boundary line, not copper",
+   "decision": "ink",
+   "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
+   "resolves": "rv-boundary-763-2734"
+  }
+ ],
+ "nets": [
+  {
+   "id": "D2-B01",
+   "kind": "place",
+   "what": "NOISE bias: lower ends of C31 / R87 / R88 -- sheet GND, Rev-A +5V",
+   "sheet": [
+    {
+     "a": [
+      "C31.1",
+      "R87.2",
+      "R88.2"
+     ],
+     "b": [
+      "net:GNDPWR"
+     ]
+    }
+   ],
+   "reva": [
+    {
+     "a": [
+      "C31.1",
+      "R87.2",
+      "R88.2"
+     ],
+     "b": [
+      "net:+5V"
+     ]
+    }
+   ],
+   "note": "decisions.md D2: both boards Rev-A nets; if page 8 copper is as on the sheet -- list it and ask the user, do not fix silently; R87 / R88 / U12 pins are 5b predictions (not_found)"
+  },
+  {
+   "id": "D2-B02",
+   "kind": "place",
+   "what": "VR8 (VCF WIDTH): sheet -- left end and W on P72 / R91, right end on P79; Rev-A -- RV8.1 P73, RV8.2 P79, RV8.3 NC",
+   "sheet": [
+    {
+     "a": [
+      "RV8.2"
+     ],
+     "b": [
+      "P72.1"
+     ]
+    }
+   ],
+   "reva": [
+    {
+     "a": [
+      "RV8.1"
+     ],
+     "b": [
+      "P73.1"
+     ]
+    },
+    {
+     "a": [
+      "RV8.2"
+     ],
+     "b": [
+      "P79.1"
+     ]
+    }
+   ],
+   "note": "decisions.md D2: both boards Rev-A nets; if page 8 copper is as on the sheet -- list it and ask the user, do not fix silently"
+  },
+  {
+   "id": "D2-B03",
+   "kind": "place",
+   "what": "C14 150p across R23 (IC5.6 - IC5.7): on the sheet, not in Rev-A",
+   "sheet": [],
+   "reva": [],
+   "note": "decisions.md D2: both boards Rev-A nets; if page 8 copper is as on the sheet -- list it and ask the user, do not fix silently; not a pin test: C14 has no pins in orig; holes next to R23 checked on the crop"
+  },
+  {
+   "id": "D2-B06",
+   "kind": "place",
+   "what": "R162 (Rev-A only) between U16.7/6 / P85 and U16.3 / D33.A / D34.K; the sheet has a wire",
+   "sheet": [
+    {
+     "a": [
+      "U16.7"
+     ],
+     "b": [
+      "net:Net-(D33-A)"
+     ]
+    }
+   ],
+   "reva": [
+    {
+     "a": [
+      "U16.7"
+     ],
+     "b": [
+      "net:Net-(D33-A)"
+     ],
+     "expect": false
+    }
+   ],
+   "note": "decisions.md D2: both boards Rev-A nets; if page 8 copper is as on the sheet -- list it and ask the user, do not fix silently; R162 is not placed (5b) -- no pads"
+  },
+  {
+   "id": "D2-B07",
+   "kind": "place",
+   "what": "VR2: sheet -- W tied to the -5V end; Rev-A -- RV2.1 and RV2.2 (W) tied on the R62 side, RV2.3 -5V",
+   "sheet": [
+    {
+     "a": [
+      "RV2.2#2"
+     ],
+     "b": [
+      "RV2.3#2"
+     ]
+    }
+   ],
+   "reva": [
+    {
+     "a": [
+      "RV2.2#2"
+     ],
+     "b": [
+      "RV2.1#2"
+     ]
+    },
+    {
+     "a": [
+      "RV2.2#2"
+     ],
+     "b": [
+      "RV2.3#2"
+     ],
+     "expect": false
+    }
+   ],
+   "note": "decisions.md D2: both boards Rev-A nets; if page 8 copper is as on the sheet -- list it and ask the user, do not fix silently; the bottom row of the universal footprint (#2) is where the drawing's copper is"
+  },
+  {
+   "id": "D5-GATE",
+   "kind": "place",
+   "what": "GATE IN: P20, P97 and R151.1 on one net (Rev-A /GATE_IN); the sheet does not prove the long lines",
+   "sheet": [
+    {
+     "a": [
+      "P20.1"
+     ],
+     "b": [
+      "P97.1"
+     ],
+     "expect": false
+    }
+   ],
+   "reva": [
+    {
+     "a": [
+      "P20.1"
+     ],
+     "b": [
+      "P97.1"
+     ]
+    },
+    {
+     "a": [
+      "P20.1"
+     ],
+     "b": [
+      "R151.1"
+     ]
+    }
+   ],
+   "note": "decisions.md D5: Rev-A; check by page 8 copper"
+  },
+  {
+   "id": "D5-P82",
+   "kind": "place",
+   "what": "P82 far end: Rev-A /CPU_T1 with U6.39, Q11.2, R134.1",
+   "sheet": [],
+   "reva": [
+    {
+     "a": [
+      "P82.1"
+     ],
+     "b": [
+      "R134.1"
+     ]
+    },
+    {
+     "a": [
+      "P82.1"
+     ],
+     "b": [
+      "U6.39"
+     ]
+    },
+    {
+     "a": [
+      "P82.1"
+     ],
+     "b": [
+      "Q11.2"
+     ]
+    }
+   ],
+   "note": "decisions.md D5"
+  },
+  {
+   "id": "D6-JP1",
+   "kind": "place",
+   "what": "JP1 / R102: R102.1 to +15V through JP1 (Rev-A: open solder jumper; the sheet: two half-circles under +15V)",
+   "sheet": [
+    {
+     "a": [
+      "R102.1"
+     ],
+     "b": [
+      "net:+15V"
+     ]
+    }
+   ],
+   "reva": [
+    {
+     "a": [
+      "R102.1"
+     ],
+     "b": [
+      "net:+15V"
+     ],
+     "expect": false
+    }
+   ],
+   "note": "decisions.md D6: JP1 in orig by page 8 copper; 'sheet' here = JP1 closed in copper"
+  },
+  {
+   "id": "X-B01",
+   "kind": "exception",
+   "pins": [
+    "C31.1",
+    "R87.2",
+    "R88.2"
+   ],
+   "why": "D2-B01 waits for the user's answer (Task 11 table)"
+  },
+  {
+   "id": "X-B07",
+   "kind": "exception",
+   "pins": [
+    "RV2.1",
+    "RV2.2",
+    "RV2.3"
+   ],
+   "why": "D2-B07 waits for the user's answer: page 8 copper ties W to the end that goes on to -5V (J-1548-2746, J-1102-2757)"
+  },
+  {
+   "id": "X-D5-GATE",
+   "kind": "exception",
+   "pins": [
+    "P20.1",
+    "P97.1",
+    "R151.1"
+   ],
+   "why": "D5: /GATE_IN far lines, waits for the user's answer"
+  },
+  {
+   "id": "X-POWER",
+   "kind": "exception",
+   "box": [
+    55.0,
+    295.0,
+    92.0,
+    322.0
+   ],
+   "nets": [
+    "/+18V MAXIMUM",
+    "/-18V MAXIMUM"
+   ],
+   "why": "D1 / 6b-2: the orig power corner (T1, TR1, TR2 ... replaced by the DC-DC block, not placed yet); Roland copper there differs by design -- adaptations.md, compared separately"
+  }
+ ]
 }

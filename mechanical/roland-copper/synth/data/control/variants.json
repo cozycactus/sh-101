@@ -1,0 +1,1440 @@
+{
+ "frame": "roland_mm",
+ "task": "C-2b",
+ "note": "Состав control orig. Вариант control-euro не записывается (Дополнение 3, п. 8: нынешняя control — не вариант нового проекта).",
+ "variants": {
+  "control-orig": {
+   "frame": "roland_mm (рамка страницы 8, нижняя прямая копия control)",
+   "parts": [
+    "C60",
+    "C61",
+    "C63",
+    "C64",
+    "C162",
+    "D35",
+    "D36",
+    "D37",
+    "D38",
+    "D39",
+    "Q38",
+    "Q39",
+    "Q40",
+    "Q41",
+    "Q42",
+    "R13",
+    "R14",
+    "R167",
+    "R168",
+    "R169",
+    "R170",
+    "R171",
+    "R172",
+    "R173",
+    "R174",
+    "R175",
+    "R176",
+    "R177",
+    "R178",
+    "R179",
+    "R180",
+    "R181",
+    "R182",
+    "R183",
+    "R184",
+    "R185",
+    "R186",
+    "R187",
+    "R188",
+    "R189",
+    "R190",
+    "R191",
+    "R192",
+    "R193",
+    "R195",
+    "R196",
+    "R197",
+    "R198",
+    "RV9",
+    "RV10",
+    "RV11",
+    "RV12",
+    "RV13",
+    "RV14",
+    "RV15",
+    "RV16",
+    "RV17",
+    "RV18",
+    "RV19",
+    "RV20",
+    "RV21",
+    "RV22",
+    "RV23",
+    "RV24",
+    "RV25",
+    "S1",
+    "S2",
+    "S3",
+    "S6",
+    "S7",
+    "SW4",
+    "SW5",
+    "U17",
+    "U18"
+   ],
+   "n_parts": 74,
+   "placement": "data/control/placement.json",
+   "excluded": {
+    "connectors_J": [
+     "J1",
+     "J2",
+     "J4",
+     "J5",
+     "J6",
+     "J11"
+    ],
+    "holes_H": [
+     "H1",
+     "H2",
+     "H3",
+     "H4",
+     "H5",
+     "H6",
+     "H7"
+    ],
+    "standoffs_SO": [
+     "SO1",
+     "SO2",
+     "SO3",
+     "SO4",
+     "SO5",
+     "SO6",
+     "SO7",
+     "SO8"
+    ],
+    "why": "межплатные гнёзда J1/J2/J4/J5/J6/J11 заменены площадками проводов P#; H1–H7 и SO1–SO8 — крепёж Eurorack-версии; у Roland крепёж CMH1–CMH18"
+   },
+   "restored": {
+    "S1": {
+     "status": "placed",
+     "what": "S1 POWER на языке control (нижняя копия стр. 8): C&K L202011MS02Q (DPDT, R18/R19) на центре нарисованного контура Roland S1 (ось рычага; D37 на той же вертикали), ход вдоль y как у Roland; медь S1 перерисовывается (C-4) по copper_plan",
+     "part": "C&K L202011MS02Q (DPDT ON-ON, 4 A @ 28 V DC; R19)",
+     "fpid": "sh101-rb:SW_CK_L202",
+     "value": "L202011MS02Q",
+     "x": 62.639,
+     "y": 274.802,
+     "kicad_rot": 0.0,
+     "pins": [
+      {
+       "num": "1",
+       "x": 65.4965,
+       "y": 279.3994,
+       "net": null,
+       "role": "pole 1 OFF",
+       "pad_mm": 2.4,
+       "drill_mm": 1.651
+      },
+      {
+       "num": "2",
+       "x": 65.4965,
+       "y": 274.802,
+       "net": "P1",
+       "role": "pole 1 common",
+       "pad_mm": 2.4,
+       "drill_mm": 1.651
+      },
+      {
+       "num": "3",
+       "x": 65.4965,
+       "y": 270.2046,
+       "net": "P2",
+       "role": "pole 1 ON",
+       "pad_mm": 2.4,
+       "drill_mm": 1.651
+      },
+      {
+       "num": "4",
+       "x": 59.7815,
+       "y": 279.3994,
+       "net": null,
+       "role": "pole 2 OFF",
+       "pad_mm": 2.4,
+       "drill_mm": 1.651
+      },
+      {
+       "num": "5",
+       "x": 59.7815,
+       "y": 274.802,
+       "net": "P5",
+       "role": "pole 2 common",
+       "pad_mm": 2.4,
+       "drill_mm": 1.651
+      },
+      {
+       "num": "6",
+       "x": 59.7815,
+       "y": 270.2046,
+       "net": "P6",
+       "role": "pole 2 ON",
+       "pad_mm": 2.4,
+       "drill_mm": 1.651
+      }
+     ],
+     "actuator": {
+      "centre": [
+       62.639,
+       274.802
+      ],
+      "travel_axis": "y",
+      "on_end": "-y (pins 3, 6)",
+      "envelope_mm": [
+       3.18,
+       8.89
+      ]
+     },
+     "row": {
+      "holes": [
+       {
+        "id": "k0537_2201",
+        "xy_mm": [
+         65.4556,
+         267.3507
+        ]
+       },
+       {
+        "id": "k0536_2218",
+        "xy_mm": [
+         65.3481,
+         269.465
+        ]
+       },
+       {
+        "id": "k0536_2234",
+        "xy_mm": [
+         65.3453,
+         271.3524
+        ]
+       },
+       {
+        "id": "k0536_2251",
+        "xy_mm": [
+         65.371,
+         273.4709
+        ]
+       },
+       {
+        "id": "k0537_2267",
+        "xy_mm": [
+         65.4509,
+         275.4005
+        ]
+       },
+       {
+        "id": "k0537_2284",
+        "xy_mm": [
+         65.4295,
+         277.4447
+        ]
+       },
+       {
+        "id": "k0536_2300",
+        "xy_mm": [
+         65.3474,
+         279.3877
+        ]
+       },
+       {
+        "id": "k0536_2318",
+        "xy_mm": [
+         65.3259,
+         281.5331
+        ]
+       }
+      ],
+      "n_holes": 8,
+      "pitch_mm": 2.0261,
+      "gaps_mm": [
+       2.115,
+       1.887,
+       2.118,
+       1.929,
+       2.044,
+       1.943,
+       2.145
+      ],
+      "row_angle_deg": 90.198,
+      "line_rms_mm": 0.0465,
+      "centre": [
+       65.3842,
+       274.4256
+      ]
+     },
+     "nets_via": "P1/P2 (полюс 1: общий 2, ON 3), P5/P6 (полюс 2 = полюса 2+3 листа: общий 5, ON 6); 1 и 4 свободны",
+     "copper_plan": "data/control/placement.json → restored.S1.copper_plan (план перерисовки для C-4)"
+    }
+   },
+   "wire_pads": {
+    "footprint": "sh101-rb:P_wire",
+    "symbol": "sh101-rb:P_wire",
+    "lib": "synth/lib/sh101-rb.*",
+    "n": 51,
+    "source": "data/control/pair_mm.json contacts[].ctrl_pad_mm (C-0: точка сверла control, скан 51/51) — решение R13: точно по рисунку Roland, шаг 2.50, без общей сетки и сдвига групп; data/pair.json не используется",
+    "pads": [
+     {
+      "ref": "P1",
+      "id": "control-wpad-1",
+      "roland_no": 1,
+      "group": "control_1_12",
+      "xy_roland": [
+       88.20849,
+       250.88216
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.743,
+      "drill_mm": 0.428,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J1.1"
+     },
+     {
+      "ref": "P2",
+      "id": "control-wpad-2",
+      "roland_no": 2,
+      "group": "control_1_12",
+      "xy_roland": [
+       90.66691,
+       250.85151
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.74,
+      "drill_mm": 0.428,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J1.2"
+     },
+     {
+      "ref": "P3",
+      "id": "control-wpad-3",
+      "roland_no": 3,
+      "group": "control_1_12",
+      "xy_roland": [
+       93.14953,
+       250.88682
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.823,
+      "drill_mm": 0.457,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J1.3"
+     },
+     {
+      "ref": "P4",
+      "id": "control-wpad-4",
+      "roland_no": 4,
+      "group": "control_1_12",
+      "xy_roland": [
+       95.64591,
+       250.84351
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.725,
+      "drill_mm": 0.509,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J1.4"
+     },
+     {
+      "ref": "P5",
+      "id": "control-wpad-5",
+      "roland_no": 5,
+      "group": "control_1_12",
+      "xy_roland": [
+       98.17491,
+       250.86198
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.774,
+      "drill_mm": 0.396,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J1.5"
+     },
+     {
+      "ref": "P6",
+      "id": "control-wpad-6",
+      "roland_no": 6,
+      "group": "control_1_12",
+      "xy_roland": [
+       100.62559,
+       250.89473
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.743,
+      "drill_mm": 0.457,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J1.6"
+     },
+     {
+      "ref": "P7",
+      "id": "control-wpad-7",
+      "roland_no": 7,
+      "group": "control_1_12",
+      "xy_roland": [
+       103.07144,
+       250.9319
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.823,
+      "drill_mm": 0.412,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J1.7"
+     },
+     {
+      "ref": "P8",
+      "id": "control-wpad-8",
+      "roland_no": 8,
+      "group": "control_1_12",
+      "xy_roland": [
+       105.58225,
+       250.85837
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.729,
+      "drill_mm": 0.497,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J1.8"
+     },
+     {
+      "ref": "P9",
+      "id": "control-wpad-9",
+      "roland_no": 9,
+      "group": "control_1_12",
+      "xy_roland": [
+       108.19745,
+       250.94353
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.736,
+      "drill_mm": 0.509,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J1.9"
+     },
+     {
+      "ref": "P10",
+      "id": "control-wpad-10",
+      "roland_no": 10,
+      "group": "control_1_12",
+      "xy_roland": [
+       110.67205,
+       250.96914
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.752,
+      "drill_mm": 0.533,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J1.10"
+     },
+     {
+      "ref": "P11",
+      "id": "control-wpad-11",
+      "roland_no": 11,
+      "group": "control_1_12",
+      "xy_roland": [
+       113.19106,
+       250.92467
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.743,
+      "drill_mm": 0.457,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J1.11"
+     },
+     {
+      "ref": "P12",
+      "id": "control-wpad-12",
+      "roland_no": 12,
+      "group": "control_1_12",
+      "xy_roland": [
+       115.78627,
+       250.96172
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.98,
+      "drill_mm": 0.457,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J1.12"
+     },
+     {
+      "ref": "P42",
+      "id": "control-wpad-42",
+      "roland_no": 42,
+      "group": "control_42_48",
+      "xy_roland": [
+       205.08071,
+       251.17807
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.732,
+      "drill_mm": 0.521,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J11.1"
+     },
+     {
+      "ref": "P43",
+      "id": "control-wpad-43",
+      "roland_no": 43,
+      "group": "control_42_48",
+      "xy_roland": [
+       207.54838,
+       251.14154
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.824,
+      "drill_mm": 0.533,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J11.2"
+     },
+     {
+      "ref": "P44",
+      "id": "control-wpad-44",
+      "roland_no": 44,
+      "group": "control_42_48",
+      "xy_roland": [
+       209.95651,
+       251.13781
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.736,
+      "drill_mm": 0.576,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J11.3"
+     },
+     {
+      "ref": "P45",
+      "id": "control-wpad-45",
+      "roland_no": 45,
+      "group": "control_42_48",
+      "xy_roland": [
+       212.56145,
+       251.12944
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.75,
+      "drill_mm": 0.509,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J11.4"
+     },
+     {
+      "ref": "P46",
+      "id": "control-wpad-46",
+      "roland_no": 46,
+      "group": "control_42_48",
+      "xy_roland": [
+       215.07283,
+       251.12283
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.709,
+      "drill_mm": 0.502,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J11.5"
+     },
+     {
+      "ref": "P47",
+      "id": "control-wpad-47",
+      "roland_no": 47,
+      "group": "control_42_48",
+      "xy_roland": [
+       217.58473,
+       251.19104
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.707,
+      "drill_mm": 0.533,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J11.6"
+     },
+     {
+      "ref": "P48",
+      "id": "control-wpad-48",
+      "roland_no": 48,
+      "group": "control_42_48",
+      "xy_roland": [
+       220.05667,
+       251.1068
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.729,
+      "drill_mm": 0.448,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J11.7"
+     },
+     {
+      "ref": "P57",
+      "id": "control-wpad-57",
+      "roland_no": 57,
+      "group": "control_57_61",
+      "xy_roland": [
+       278.00058,
+       251.07906
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.738,
+      "drill_mm": 0.428,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J2.1"
+     },
+     {
+      "ref": "P58",
+      "id": "control-wpad-58",
+      "roland_no": 58,
+      "group": "control_57_61",
+      "xy_roland": [
+       280.49151,
+       251.06561
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.829,
+      "drill_mm": 0.435,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J2.2"
+     },
+     {
+      "ref": "P59",
+      "id": "control-wpad-59",
+      "roland_no": 59,
+      "group": "control_57_61",
+      "xy_roland": [
+       283.0026,
+       251.10382
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.75,
+      "drill_mm": 0.358,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J2.3"
+     },
+     {
+      "ref": "P60",
+      "id": "control-wpad-60",
+      "roland_no": 60,
+      "group": "control_57_61",
+      "xy_roland": [
+       285.46103,
+       251.1306
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.75,
+      "drill_mm": 0.443,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J2.4"
+     },
+     {
+      "ref": "P61",
+      "id": "control-wpad-61",
+      "roland_no": 61,
+      "group": "control_57_61",
+      "xy_roland": [
+       287.98543,
+       251.14588
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "estimate",
+      "d_mm": 1.75,
+      "drill_mm": 0.457,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J2.5"
+     },
+     {
+      "ref": "P62",
+      "id": "control-wpad-62",
+      "roland_no": 62,
+      "group": "control_62_69",
+      "xy_roland": [
+       316.50236,
+       251.288
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.825,
+      "drill_mm": 0.497,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J4.1"
+     },
+     {
+      "ref": "P63",
+      "id": "control-wpad-63",
+      "roland_no": 63,
+      "group": "control_62_69",
+      "xy_roland": [
+       318.94894,
+       251.27136
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.773,
+      "drill_mm": 0.315,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J4.2"
+     },
+     {
+      "ref": "P64",
+      "id": "control-wpad-64",
+      "roland_no": 64,
+      "group": "control_62_69",
+      "xy_roland": [
+       321.474,
+       251.29982
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.791,
+      "drill_mm": 0.403,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J4.3"
+     },
+     {
+      "ref": "P65",
+      "id": "control-wpad-65",
+      "roland_no": 65,
+      "group": "control_62_69",
+      "xy_roland": [
+       323.83146,
+       251.14205
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.79,
+      "drill_mm": 0.428,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J4.4"
+     },
+     {
+      "ref": "P66",
+      "id": "control-wpad-66",
+      "roland_no": 66,
+      "group": "control_62_69",
+      "xy_roland": [
+       326.4394,
+       251.25035
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.794,
+      "drill_mm": 0.396,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J4.5"
+     },
+     {
+      "ref": "P67",
+      "id": "control-wpad-67",
+      "roland_no": 67,
+      "group": "control_62_69",
+      "xy_roland": [
+       328.90633,
+       251.21666
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.861,
+      "drill_mm": 0.428,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J4.6"
+     },
+     {
+      "ref": "P68",
+      "id": "control-wpad-68",
+      "roland_no": 68,
+      "group": "control_62_69",
+      "xy_roland": [
+       331.35716,
+       251.22091
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.735,
+      "drill_mm": 0.457,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J4.7"
+     },
+     {
+      "ref": "P69",
+      "id": "control-wpad-69",
+      "roland_no": 69,
+      "group": "control_62_69",
+      "xy_roland": [
+       333.99279,
+       251.23142
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.791,
+      "drill_mm": 0.412,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J4.8"
+     },
+     {
+      "ref": "P74",
+      "id": "control-wpad-74",
+      "roland_no": 74,
+      "group": "control_74_82",
+      "xy_roland": [
+       408.92705,
+       251.50334
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.764,
+      "drill_mm": 0.443,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J5.1"
+     },
+     {
+      "ref": "P75",
+      "id": "control-wpad-75",
+      "roland_no": 75,
+      "group": "control_74_82",
+      "xy_roland": [
+       411.48685,
+       251.59143
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.718,
+      "drill_mm": 0.537,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J5.2"
+     },
+     {
+      "ref": "P76",
+      "id": "control-wpad-76",
+      "roland_no": 76,
+      "group": "control_74_82",
+      "xy_roland": [
+       413.94091,
+       251.51163
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.678,
+      "drill_mm": 0.484,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J5.3"
+     },
+     {
+      "ref": "P77",
+      "id": "control-wpad-77",
+      "roland_no": 77,
+      "group": "control_74_82",
+      "xy_roland": [
+       416.4259,
+       251.33072
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.806,
+      "drill_mm": 0.457,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J5.4"
+     },
+     {
+      "ref": "P78",
+      "id": "control-wpad-78",
+      "roland_no": 78,
+      "group": "control_74_82",
+      "xy_roland": [
+       418.87522,
+       251.38224
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.764,
+      "drill_mm": 0.396,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J5.5"
+     },
+     {
+      "ref": "P79",
+      "id": "control-wpad-79",
+      "roland_no": 79,
+      "group": "control_74_82",
+      "xy_roland": [
+       421.41889,
+       251.5138
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "estimate",
+      "d_mm": 1.835,
+      "drill_mm": 0.457,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J5.6"
+     },
+     {
+      "ref": "P80",
+      "id": "control-wpad-80",
+      "roland_no": 80,
+      "group": "control_74_82",
+      "xy_roland": [
+       423.95792,
+       251.41279
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.73,
+      "drill_mm": 0.484,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J5.7"
+     },
+     {
+      "ref": "P81",
+      "id": "control-wpad-81",
+      "roland_no": 81,
+      "group": "control_74_82",
+      "xy_roland": [
+       426.40366,
+       251.44396
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.773,
+      "drill_mm": 0.428,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J5.8"
+     },
+     {
+      "ref": "P82",
+      "id": "control-wpad-82",
+      "roland_no": 82,
+      "group": "control_74_82",
+      "xy_roland": [
+       428.93664,
+       251.57244
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.764,
+      "drill_mm": 0.544,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J5.9"
+     },
+     {
+      "ref": "P83",
+      "id": "control-wpad-83",
+      "roland_no": 83,
+      "group": "control_83_92",
+      "xy_roland": [
+       491.283,
+       251.56209
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.72,
+      "drill_mm": 0.57,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J6.1"
+     },
+     {
+      "ref": "P84",
+      "id": "control-wpad-84",
+      "roland_no": 84,
+      "group": "control_83_92",
+      "xy_roland": [
+       493.801,
+       251.59688
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.744,
+      "drill_mm": 0.478,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J6.2"
+     },
+     {
+      "ref": "P85",
+      "id": "control-wpad-85",
+      "roland_no": 85,
+      "group": "control_83_92",
+      "xy_roland": [
+       496.30193,
+       251.52976
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.751,
+      "drill_mm": 0.49,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J6.3"
+     },
+     {
+      "ref": "P86",
+      "id": "control-wpad-86",
+      "roland_no": 86,
+      "group": "control_83_92",
+      "xy_roland": [
+       498.77541,
+       251.43535
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.748,
+      "drill_mm": 0.428,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J6.4"
+     },
+     {
+      "ref": "P87",
+      "id": "control-wpad-87",
+      "roland_no": 87,
+      "group": "control_83_92",
+      "xy_roland": [
+       501.44478,
+       251.48303
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.708,
+      "drill_mm": 0.476,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J6.5"
+     },
+     {
+      "ref": "P88",
+      "id": "control-wpad-88",
+      "roland_no": 88,
+      "group": "control_83_92",
+      "xy_roland": [
+       503.91224,
+       251.41246
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.709,
+      "drill_mm": 0.587,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J6.6"
+     },
+     {
+      "ref": "P89",
+      "id": "control-wpad-89",
+      "roland_no": 89,
+      "group": "control_83_92",
+      "xy_roland": [
+       506.30923,
+       251.44976
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.636,
+      "drill_mm": 0.478,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J6.7"
+     },
+     {
+      "ref": "P90",
+      "id": "control-wpad-90",
+      "roland_no": 90,
+      "group": "control_83_92",
+      "xy_roland": [
+       508.86874,
+       251.53861
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.706,
+      "drill_mm": 0.521,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J6.8"
+     },
+     {
+      "ref": "P91",
+      "id": "control-wpad-91",
+      "roland_no": 91,
+      "group": "control_83_92",
+      "xy_roland": [
+       511.27139,
+       251.51766
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.731,
+      "drill_mm": 0.428,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J6.9"
+     },
+     {
+      "ref": "P92",
+      "id": "control-wpad-92",
+      "roland_no": 92,
+      "group": "control_83_92",
+      "xy_roland": [
+       513.82053,
+       251.42727
+      ],
+      "coordinate_status": "scan (drill dot)",
+      "c1_coordinate_status": "scan",
+      "d_mm": 1.72,
+      "drill_mm": 0.576,
+      "shape": "round (кольцо с отверстием)",
+      "shape_status": "оценка (C-1)",
+      "replaces": "J6.10"
+     }
+    ]
+   },
+   "mounting": [
+    {
+     "id": "CMH1",
+     "xy_roland": [
+      62.46863,
+      287.4213
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH2",
+     "xy_roland": [
+      62.82525,
+      196.03788
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH3",
+     "xy_roland": [
+      71.17312,
+      250.32642
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH4",
+     "xy_roland": [
+      75.75273,
+      206.18562
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH5",
+     "xy_roland": [
+      122.75578,
+      196.25481
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH6",
+     "xy_roland": [
+      150.04828,
+      250.55434
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH7",
+     "xy_roland": [
+      198.11166,
+      192.2303
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH8",
+     "xy_roland": [
+      225.12966,
+      196.37493
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH9",
+     "xy_roland": [
+      325.01401,
+      196.49361
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH10",
+     "xy_roland": [
+      365.88371,
+      187.6522
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH11",
+     "xy_roland": [
+      378.35532,
+      250.92969
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH12",
+     "xy_roland": [
+      429.99874,
+      196.79741
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH13",
+     "xy_roland": [
+      440.89685,
+      251.08742
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH14",
+     "xy_roland": [
+      481.3364,
+      251.05017
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH15",
+     "xy_roland": [
+      517.49397,
+      200.79497
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH16",
+     "xy_roland": [
+      533.04064,
+      196.73575
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH17",
+     "xy_roland": [
+      539.80982,
+      250.96265
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    },
+    {
+     "id": "CMH18",
+     "xy_roland": [
+      542.02953,
+      192.73345
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка",
+     "center_status": "скан"
+    }
+   ],
+   "outline": "data/control/outline_mm.json → edge (статус «оценка», R12)",
+   "off_board": {
+    "sw_board": "SW-плата OPH177-3 / плитка 1U (SW8–SW14, D40–D46) — не на этой плате: её провода P26–P33 и P49–P56 идут на synth (C-1); у control площадок для них нет",
+    "power_tab": "S1 POWER и D37 — на языке самой control (восстановлены, см. restored и parts)"
+   },
+   "counts": {
+    "parts": 74,
+    "connectors_J": 0,
+    "holes_H": 0,
+    "standoffs_SO": 0,
+    "wire_pads": 51,
+    "mounting_CMH": 18
+   }
+  }
+ },
+ "questions": [
+  {
+   "id": "Q1",
+   "topic": "S1 POWER: выбор детали",
+   "status": "решено (R18, R19, пользователь): движковый DPDT C&K L202011MS02Q; полюса 2+3 листа — полюс 2; посадка sh101-rb:SW_CK_L202, расстановка — restored.S1 (Task C-3b)",
+   "facts": "на языке control 8 отверстий в один ряд, шаг ≈ 2.0261 мм (промежутки [2.115, 1.887, 2.118, 1.929, 2.044, 1.943, 2.145]), прямоугольник корпуса ≈ 9 × 16 мм; цепи — P1/P2/P5/P6 (C-3)",
+   "options": [
+    "(a) подобрать движковый выключатель с выводами в один ряд под отверстия Roland (поиск Mouser/DigiKey/LCSC; рекомендую — плата остаётся «как Roland»)",
+    "(b) C&K L202 / L203 (как SW4/SW5/S7) на месте S1 — выводы другие, медь языка подгоняется",
+    "(c) S1 вне платы на проводах, как в нынешней control (язык без выключателя)"
+   ]
+  },
+  {
+   "id": "Q2",
+   "topic": "Движки RV10–RV25: высота середины хода",
+   "status": "решено (R16, пользователь): на одну линию",
+   "facts": "середина хода каждого движка — на общей линии y 223.744 мм Roland; по рисунку y 223.30…224.18 мм (разброс 0.88 мм), наибольший сдвиг 0.440 мм вдоль оси движка; медь под выводы адаптируется в C-4"
+  },
+  {
+   "id": "Q3",
+   "topic": "Детали панели с другими выводами",
+   "facts": "16 движков, RV9, S2, S3, S6, S7, SW4, SW5 — модели BOM control (bom.md); выводы до нескольких мм от отверстий Roland; медь у выводов подгоняется (C-4, adaptations.md)",
+   "options": [
+    "(a) оставить детали BOM (рекомендую: они утверждены и есть на складе)",
+    "(b) искать детали с раскладкой Roland (ALPS 38 × 7 мм и др.) — вне Mouser/DigiKey/LCSC скорее нет"
+   ]
+  }
+ ],
+ "bom_options": {
+  "decision": "R16: оставить как вариант",
+  "condition": "нужны, если родные колпачки SH-101 не надеваются на наши движки (Bourns PTA3043 / PTL30)",
+  "source": [
+   "mechanical/roland-copper/bom.md",
+   "mechanical/roland-copper/bom.csv"
+  ],
+  "items": [
+   {
+    "group": "CAP",
+    "refs": "RV10, RV11, RV12, RV13, RV14, RV15, RV16, RV17, RV18, RV19, RV20, RV21, RV24",
+    "part": "SH101-CAP-PTA (печать JLC3DP, MJF PA11-HP, чёрный)",
+    "qty": "13 + 1 запасной + 2 пробных",
+    "bom": "bom.md: раздел «Колпачки движков RV10–RV25», строка группы CAP",
+    "applies": "direct"
+   },
+   {
+    "group": "CAP",
+    "refs": "RV22, RV23, RV25",
+    "part": "SH101-CAP-PTL30 (печать JLC3DP, MJF PA11-HP, чёрный)",
+    "qty": "3 + 1 запасной + 2 пробных",
+    "bom": "bom.md: раздел «Колпачки движков RV10–RV25»",
+    "applies": "direct"
+   },
+   {
+    "group": "CAP fallback",
+    "refs": "RV10–RV21, RV24",
+    "part": "Davies Molding 1300-F (DigiKey)",
+    "qty": "13",
+    "bom": "bom.md: строка fallback",
+    "applies": "direct"
+   },
+   {
+    "group": "CAP fallback",
+    "refs": "RV22, RV23, RV25",
+    "part": "Davies Molding 1300-A (DigiKey)",
+    "qty": "3",
+    "bom": "bom.md: строка fallback",
+    "applies": "direct"
+   },
+   {
+    "group": "LP",
+    "refs": "LP1, LP2",
+    "part": "Bivar PLP2-125 (световоды над D36, D37)",
+    "qty": "2",
+    "bom": "bom.csv: группа LP",
+    "applies": "panel, not caps: нужны, если панель вставляет световоды (зависит от панели, не от колпачков)"
+   },
+   {
+    "group": "SO",
+    "refs": "SO1–SO8",
+    "part": "Würth 970100321 (стойки панели M3 × 10) + винты RM3X6MM 2701 (плата) + чёрные ISO 7380 M3 × 6 (лицо панели)",
+    "qty": "8 + 8 + 8",
+    "bom": "bom.csv: группа SO; bom.md: «Стойки панели», «Винты»",
+    "applies": "panel, not caps: у control orig нет SO (крепёж — CMH1–CMH18), решение при выпуске панели"
+   }
+  ]
+ },
+ "inputs": {
+  "mechanical/roland-copper/synth/data/control/placement.json": "78f4a654e16f68f2ae9fa1812ca9dccbd5f779e525301d598ce42a51a218be0e",
+  "mechanical/roland-copper/synth/data/control/pair_mm.json": "744ff62e15f5e07f81e4fdb3fa2f43bfb889f49899a48f2b1823d3215bf5f595",
+  "mechanical/roland-copper/synth/data/control/wire_pads.json": "d092f87f63c96a4ca3642ef09a3dbfc7b2a2355bdd21fcf3c162416d67b8d03f",
+  "mechanical/roland-copper/synth/data/control/outline_mm.json": "d343bcdb0691cf029455812e18353f24d091152f93f5c8b77d234cf476a32a6a"
+ }
+}

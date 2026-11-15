@@ -1,0 +1,330 @@
+{
+ "date": "2026-11-15",
+ "source": "DigiKey product/category pages via built-in browser; Mouser returned HTTP 403 (not read); LCSC search too noisy (not read)",
+ "requirement": "3PDT ON-ON, through-hole PC pin, >=0.5 A DC, Active",
+ "slide_3pdt_digikey_all_obsolete": [
+  {
+   "mpn": "GF-661-0010",
+   "status": "Obsolete",
+   "stock": 1297,
+   "price_1": 3.27,
+   "lever_mm": 8.74,
+   "current": "6A AC, 500mA DC"
+  },
+  {
+   "mpn": "GF-161-0005",
+   "status": "Obsolete",
+   "stock": 0,
+   "lever_mm": 5.08,
+   "current": "500mA AC/DC"
+  },
+  {
+   "mpn": "GF-165-0019",
+   "status": "Obsolete",
+   "stock": 0,
+   "lever_mm": 8.33,
+   "current": "500mA AC/DC, right angle"
+  },
+  {
+   "mpn": "GF-361-0063",
+   "status": "Obsolete",
+   "stock": 0,
+   "lever_mm": 8.74,
+   "current": "3A AC, 500mA DC"
+  }
+ ],
+ "candidates": [
+  {
+   "mpn": "MN32SS2W30",
+   "mfr": "NKK",
+   "type": "toggle",
+   "status": "Active",
+   "stock": 311,
+   "price_1": 17.42,
+   "lever_mm": 10.5,
+   "dc": "3A DC / 30V",
+   "mount": "TH right angle",
+   "life": 25000,
+   "url": "https://www.digikey.com/en/products/detail/nkk-switches/MN32SS2W30/20839119",
+   "pitch": "not read"
+  },
+  {
+   "mpn": "MN32S2A2W30",
+   "mfr": "NKK",
+   "type": "toggle",
+   "status": "Active",
+   "stock": 4,
+   "price_1": 17.63,
+   "lever_mm": 6.86,
+   "dc": "3A DC / 30V",
+   "mount": "TH right angle",
+   "life": 25000,
+   "url": "https://www.digikey.com/en/products/detail/nkk-switches/MN32S2A2W30/20839423",
+   "pitch": "not read"
+  },
+  {
+   "mpn": "E301MD1AGE",
+   "mfr": "C&K",
+   "type": "toggle",
+   "status": "Active",
+   "stock": 450,
+   "price_1": 31.0,
+   "lever_mm": 7.62,
+   "dc": "5A AC/DC (28V DC)",
+   "mount": "TH right angle",
+   "life": 30000,
+   "url": "https://www.digikey.com/en/products/detail/c-k/E301MD1AGE/484058",
+   "pitch": "not read"
+  },
+  {
+   "mpn": "1003P1T2B2M2QE",
+   "mfr": "E-Switch",
+   "type": "toggle",
+   "status": "Active",
+   "stock": 0,
+   "price_1": 6.4028,
+   "price_qty": 200,
+   "lead": "11 weeks, to order",
+   "lever_mm": 5.08,
+   "dc": "5A AC/DC (28V DC)",
+   "mount": "TH vertical",
+   "life": 40000,
+   "url": "https://www.digikey.com/en/products/detail/e-switch/1003P1T2B2M2QE/1802938",
+   "pitch": "not read"
+  },
+  {
+   "mpn": "1003P1T2B4M6QE",
+   "mfr": "E-Switch",
+   "type": "toggle",
+   "status": "Active",
+   "stock": 0,
+   "price_1": 7.2848,
+   "price_qty": 200,
+   "lever_mm": 5.08,
+   "dc": "5A AC/DC",
+   "mount": "TH right angle",
+   "source": "category list only"
+  },
+  {
+   "mpn": "34BW3P12B4M7QT",
+   "mfr": "Grayhill",
+   "type": "toggle",
+   "status": "Active",
+   "stock": 0,
+   "marketplace": 96,
+   "price_qty": 10,
+   "price": 12.83,
+   "lever_mm": 7.6,
+   "dc": "5A AC/DC",
+   "source": "category list only"
+  },
+  {
+   "mpn": "8J3012-Z",
+   "mfr": "Nidec",
+   "type": "toggle",
+   "status": "Active",
+   "stock": 0,
+   "price_1": 12.31,
+   "lever_mm": 6.8,
+   "dc": "4A DC 30V",
+   "source": "category list only"
+  },
+  {
+   "mpn": "34A3P12B4M6RT",
+   "mfr": "Grayhill",
+   "type": "toggle",
+   "status": "Active",
+   "lever_mm": 5.08,
+   "dc": "0.4VA only - rejected"
+  },
+  {
+   "mpn": "7301MD9ABE / E301SD1CBE",
+   "mfr": "C&K",
+   "type": "toggle",
+   "dc": "0.4VA only - rejected"
+  }
+ ],
+ "best": [
+  "E301MD1AGE",
+  "MN32S2A2W30",
+  "1003P1T2B2M2QE"
+ ],
+ "pdfs": [
+  {
+   "doc": "NKK M-series datasheet",
+   "url": "https://www.nkkswitches.com/pdf/MN_ToggleSections_DP.pdf",
+   "size": "HEAD 403, unknown"
+  },
+  {
+   "doc": "C&K/Littelfuse E-series datasheet",
+   "url": "https://www.littelfuse.com/assetdocs/littelfuse-c-k-toggle-e-series-datasheet?assetguid=42bac468-e027-43b9-9eb3-2cd815f06f09",
+   "size": "HEAD 403, unknown"
+  },
+  {
+   "doc": "E-Switch 100 series datasheet",
+   "url": "https://configured-product-images.s3.amazonaws.com/Datasheets/100.pdf",
+   "size_bytes": 1603982
+  },
+  {
+   "doc": "E-Switch 1003P1T2B2M2QE drawing",
+   "url": "https://configured-product-images.s3.amazonaws.com/2D/specs/1003P1T2B2M2QE.pdf",
+   "size_bytes": 36880
+  }
+ ],
+ "alt2": {
+  "date": "2026-11-15",
+  "requirement": "slide DPDT ON-ON, through-hole PC pin, >=1 A DC per pole, Active",
+  "source": "DigiKey product pages via built-in browser (Mouser HTTP 403, LCSC search page returned no readable results: not read)",
+  "candidates": [
+   {
+    "mpn": "L202011MS02Q",
+    "mfr": "C&K (Littelfuse)",
+    "series": "L",
+    "status": "Active",
+    "stock": 4401,
+    "price_1": 6.82,
+    "price_100": 4.69,
+    "current": "4A AC/DC",
+    "v_dc": 28,
+    "v_ac": 125,
+    "lever_mm": 5.08,
+    "travel_mm": 3.81,
+    "life": "10000 cycles electrical",
+    "temp": "-30..65C",
+    "url": "https://www.digikey.com/en/products/detail/c-k/L202011MS02Q/13853",
+    "pins": "2 cols x 3, pitch 4.6 along travel, cols 5.72 apart (from project footprint/bom)",
+    "dc_ok": true
+   },
+   {
+    "mpn": "L202021MS02Q",
+    "mfr": "C&K",
+    "series": "L",
+    "status": "Active",
+    "stock": 0,
+    "stock_note": "not kept in stock, min qty 1000 at $4.1945",
+    "lever_mm": 8.51,
+    "travel_mm": 3.81,
+    "current": "4A AC/DC",
+    "v_dc": 28,
+    "url": "https://www.digikey.com/en/products/detail/c-k/L202021MS02Q/3753616",
+    "lead": "15 weeks",
+    "dc_ok": true
+   },
+   {
+    "mpn": "L202031MS02Q",
+    "mfr": "C&K",
+    "series": "L",
+    "status": "Active",
+    "stock": 853,
+    "price_1": 7.52,
+    "lever_mm": 9.53,
+    "current": "4A AC/DC",
+    "v_dc": 28,
+    "url": "https://www.digikey.com/en/products/detail/c-k/L202031MS02Q/484145",
+    "note": "same lever 03 as SW4/SW5/S7",
+    "dc_ok": true
+   },
+   {
+    "mpn": "S202031MS02Q",
+    "mfr": "C&K",
+    "series": "S",
+    "status": "Active",
+    "stock": 7085,
+    "price_1": 6.33,
+    "lever_mm": 8.51,
+    "travel_mm": 4.57,
+    "current": "6A AC, 1A DC",
+    "v_dc": 125,
+    "life": "10000 cycles",
+    "url": "https://www.digikey.com/en/products/detail/c-k/S202031MS02Q/463879",
+    "pins": "not read",
+    "dc_ok": true,
+    "note": "exactly 1 A DC, no margin"
+   },
+   {
+    "mpn": "25146NAH",
+    "mfr": "APEM",
+    "series": "25000N",
+    "status": "Active",
+    "stock": 4856,
+    "price_1": 6.6,
+    "lever_mm": 2.8,
+    "travel_mm": 4.0,
+    "current": "4A AC, 1A DC",
+    "v_dc": 30,
+    "life": "10000 el / 20000 mech",
+    "url": "https://www.digikey.com/en/products/detail/apem-inc/25146NAH/1798366",
+    "pins": "not read",
+    "dc_ok": true,
+    "note": "lever too short (2.8 mm)"
+   },
+   {
+    "mpn": "CS22BNW03",
+    "mfr": "NKK",
+    "series": "CS",
+    "status": "Active",
+    "stock": 7115,
+    "price_1": 6.35,
+    "lever_mm": 5.1,
+    "travel_mm": 2.2,
+    "current": "3A AC only, DC not stated",
+    "life": "20000 el / 50000 mech",
+    "url": "https://www.digikey.com/en/products/detail/nkk-switches/CS22BNW03/1014828",
+    "pins": "not read",
+    "dc_ok": "not stated",
+    "note": "travel 2.2 mm vs 3.61 slot"
+   },
+   {
+    "mpn": "V80213MS02Q",
+    "mfr": "C&K",
+    "series": "V",
+    "status": "Active",
+    "stock": 4701,
+    "price_1": 9.03,
+    "current": "10A AC, 4A DC 30V",
+    "lever": "screwdriver slot, flush",
+    "url": "https://www.digikey.com/en/products/detail/littelfuse-c-k/V80213MS02Q/484269",
+    "dc_ok": true,
+    "note": "voltage selector, no lever: rejected"
+   },
+   {
+    "mpn": "1201M2S3CQE2",
+    "mfr": "C&K",
+    "status": "Active",
+    "stock": 2230,
+    "price_1": 14.84,
+    "lever_mm": 5.08,
+    "current": "6A AC/DC, 28V DC",
+    "url": "https://www.digikey.com/en/products/detail/littelfuse-c-k/1201M2S3CQE2/67046",
+    "pins": "not read",
+    "dc_ok": true,
+    "note": "expensive; footprint not read"
+   }
+  ],
+  "rejected_low_current": [
+   "SSSS8 (Alps) 0.3A SMD",
+   "JS202011CQN 0.3A",
+   "OS202013MT5QN1 0.3A",
+   "EG2208 0.2A",
+   "CL-SB-22C-01/02 (Nidec) 0.2A",
+   "SS22SDP2 0.1A",
+   "SLW (Same Sky) 0.3-0.5A",
+   "MFP 221 N 0.35A"
+  ],
+  "best_alt2": [
+   "L202011MS02Q",
+   "L202031MS02Q",
+   "S202031MS02Q"
+  ],
+  "pdfs_needed": [
+   {
+    "doc": "C&K L-series datasheet (L202 drawing)",
+    "note": "already local: mechanical/datasheets/ck-l-series/ck-l-series.pdf; no download needed"
+   },
+   {
+    "doc": "C&K S-series datasheet (S202031MS02Q drawing)",
+    "url": "not read, DigiKey Datasheet link; size unchecked"
+   }
+  ]
+ }
+}

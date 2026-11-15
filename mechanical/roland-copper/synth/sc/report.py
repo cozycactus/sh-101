@@ -7,6 +7,16 @@ metrics(geom, mask) -> dict
     counted apart), arc radii and piece lengths.  Task 14b moves this to the filled KiCad board.
 images(geom, mask, out_dir) -> {name: path}: scan.png, copper.png, overlay.png, diff.png (window only).
 write_live(data_path, ...) -> dict: updates work/live-data.json, which work/live.html loads.
+
+Task 10 -- metrics on the FILLED KiCad board of a window (tools/board_copper.py -> polygons in mm):
+coverage(O, N, tol_px=0) -> {"orig_covered", "extra"}
+    covered = |O & N| / |O|, extra = |N \\ O| / |N| (plan formulas); with tol_px a mismatch within tol_px px (square,
+    i.e. 8-neighbourhood for 1 px) of the other set is not counted: covered = |O & dil(N)| / |O|,
+    extra = |N \\ dil(O)| / |N|.
+board_raster(doc, m2p, shape) -> bool raster N of every copper polygon of the filled board (tracks, pads, zone fills),
+    a pixel is copper when its centre is inside (fill_centres; method="fillpoly" = the biased Task 1 raster).
+tiles(O, N, tile_px) -> per-tile coverage (plan: 10 x 10 mm tiles >= 0.85).
+places(O, N, ...) -> the largest connected misses / extras (tolerance 1 px), for the report table.
 """
 import datetime
 import json
@@ -186,3 +196,95 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------- Task 10: metrics on the filled board
+def _dil(m, tol_px):
+    k = 2 * int(tol_px) + 1
+    return cv2.dilate(m.astype(np.uint8), np.ones((k, k), np.uint8)).astype(bool)
+
+
+def coverage(O, N, tol_px=0):
+    O, N = np.asarray(O, bool), np.asarray(N, bool)
+    Nd, Od = (_dil(N, tol_px), _dil(O, tol_px)) if tol_px else (N, O)
+    return {"orig_covered": round(float((O & Nd).sum() / max(O.sum(), 1)), 4),
+            "extra": round(float((N & ~Od).sum() / max(N.sum(), 1)), 4)}
+
+
+def polys_px(polys, m2p):
+    """[{"outline", "holes"}] mm -> shapely polygons in raster px."""
+    out = []
+    for p in polys:
+        if len(p["outline"]) < 3:
+            continue
+        o = m2p(np.asarray(p["outline"], float))
+        hs = [m2p(np.asarray(h, float)) for h in p.get("holes", []) if len(h) >= 3]
+        out.append(Polygon(o, hs))
+    return out
+
+
+def fill_centres(m, coords, value):
+    """Pixels whose CENTRE lies inside the ring (skimage.draw.polygon): unbiased.  cv2.fillPoly with rounded vertices
+    (raster(), Task 1) also fills every boundary pixel -- on average +0.5 px per edge (a 4.1 px wide track becomes
+    5.1 px), which inflates `extra` and `covered` alike."""
+    from skimage.draw import polygon
+    c = np.asarray(coords, float)
+    rr, cc = polygon(c[:, 1], c[:, 0], m.shape)
+    m[rr, cc] = value
+
+
+def board_raster(doc, m2p, shape, kinds=("tracks", "pads", "zones"), method="centre"):
+    """Copper of a filled board (tools/board_copper.py document) as a bool raster of `shape`.
+    method "centre": a pixel is copper when its centre is inside (unbiased); "fillpoly": cv2.fillPoly with rounded
+    vertices, as raster() / metrics() of Task 1 and the pilot (for comparison with their numbers)."""
+    m = np.zeros(shape, np.uint8)
+    polys = []
+    for k in kinds:
+        for it in doc.get(k, []):
+            polys += it.get("filled", []) if k == "zones" else it.get("poly", [])
+    for p in polys_px(polys, m2p):
+        ext = np.asarray(p.exterior.coords)
+        x0, y0 = np.maximum(np.floor(ext.min(axis=0)).astype(int) - 2, 0)
+        x1, y1 = np.ceil(ext.max(axis=0)).astype(int) + 3
+        if x1 <= x0 or y1 <= y0 or x0 >= shape[1] or y0 >= shape[0]:
+            continue
+        sub = np.zeros((min(y1, shape[0]) - y0, min(x1, shape[1]) - x0), np.uint8)
+        if method == "centre":
+            fill_centres(sub, ext - (x0, y0), 1)
+            for h in p.interiors:
+                fill_centres(sub, np.asarray(h.coords) - (x0, y0), 0)
+        else:
+            cv2.fillPoly(sub, [np.round(ext - (x0, y0)).astype(np.int32)], 1)
+            for h in p.interiors:
+                cv2.fillPoly(sub, [np.round(np.asarray(h.coords) - (x0, y0)).astype(np.int32)], 0)
+        m[y0:y0 + sub.shape[0], x0:x0 + sub.shape[1]] |= sub
+    return m.astype(bool)
+
+
+def tiles(O, N, tile_px, min_o_px=50):
+    """Coverage per tile_px x tile_px tile with at least min_o_px scan copper pixels."""
+    H, W = O.shape
+    rows = []
+    for y in range(0, H, tile_px):
+        for x in range(0, W, tile_px):
+            o, n = O[y:y + tile_px, x:x + tile_px], N[y:y + tile_px, x:x + tile_px]
+            if o.sum() < min_o_px:
+                continue
+            rows.append({"x": x, "y": y, "orig_px": int(o.sum()), **coverage(o, n), **{
+                k + "_tol1": v for k, v in coverage(o, n, 1).items()}})
+    cov = np.array([r["orig_covered"] for r in rows]) if rows else np.zeros(0)
+    return {"tiles": len(rows), "below_0.85": int((cov < 0.85).sum()), "min": round(float(cov.min()), 4) if len(cov)
+            else None, "rows": rows}
+
+
+def places(O, N, tol_px=1, n=20, min_px=6):
+    """The largest connected misses (O not covered, beyond tol_px of N) and extras (N beyond tol_px of O)."""
+    out = {}
+    for kind, m in (("missing", O & ~_dil(N, tol_px)), ("extra", N & ~_dil(O, tol_px))):
+        k, lab, st, cen = cv2.connectedComponentsWithStats(m.astype(np.uint8), connectivity=8)
+        rows = [{"area_px": int(st[i, 4]), "xy_px": [round(float(cen[i, 0]), 1), round(float(cen[i, 1]), 1)],
+                 "bbox_px": [int(st[i, 0]), int(st[i, 1]), int(st[i, 0] + st[i, 2]), int(st[i, 1] + st[i, 3])]}
+                for i in range(1, k) if st[i, 4] >= min_px]
+        rows.sort(key=lambda r: -r["area_px"])
+        out[kind] = {"pieces": len(rows), "px": int(m.sum()), "top": rows[:n]}
+    return out

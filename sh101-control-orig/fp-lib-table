@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "sh-101")(type "KiCad")(uri "${KIPRJMOD}/../lib/footprints/sh-101.pretty")(options "")(descr ""))
+  (lib (name "sh101-rb")(type "KiCad")(uri "${KIPRJMOD}/../mechanical/roland-copper/synth/lib/sh101-rb.pretty")(options "")(descr "Rev-B: wire pads P#, S1 C&K L202"))
+)

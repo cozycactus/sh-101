@@ -795,13 +795,17 @@ def run(outline, name, curation_path, out_dir, cache_dir=None, sweep=False, log=
     local = None
     if vco and tiles and tiles[0][0] == "vco":
         w = geom.window("vco")
-        rv = region_mask(geom.load_scan(), region(w["box"], pad=w["pad"], polygon=reg["polygon"]),
-                         curation=cur_mask)
-        vx0, vy0 = rv["origin"]
-        bx0, by0, bx1, by1 = w["box"]
-        a = rv["copper"][by0 - vy0:by1 - vy0, bx0 - vx0:bx1 - vx0]
-        b = r["copper"][by0 - oy:by1 - oy, bx0 - ox:bx1 - ox]
-        local = {"window": "vco", "differing_px": int((a ^ b).sum()), "copper_px": int(b.sum())}
+        try:
+            rv = region_mask(geom.load_scan(), region(w["box"], pad=w["pad"], polygon=reg["polygon"]),
+                             curation=cur_mask)
+        except ValueError as ex:      # a hand entry at the window edge names a piece the window cuts in two (Task 11)
+            rv, local = None, {"window": "vco", "error": str(ex)}
+        if rv is not None:
+            vx0, vy0 = rv["origin"]
+            bx0, by0, bx1, by1 = w["box"]
+            a = rv["copper"][by0 - vy0:by1 - vy0, bx0 - vx0:bx1 - vx0]
+            b = r["copper"][by0 - oy:by1 - oy, bx0 - ox:bx1 - ox]
+            local = {"window": "vco", "differing_px": int((a ^ b).sum()), "copper_px": int(b.sum())}
     summ = {"frame": "scan_px", "region": name, "inputs": inputs, "box": list(r["box"]), "origin": list(r["origin"]),
             "stats": r["stats"], "curation_applied": r["curation_applied"],
             "windows": wins, "vco_alone_vs_board": local,

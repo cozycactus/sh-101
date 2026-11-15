@@ -1,0 +1,20 @@
+{
+  "task": "6b-2 (plan Task 6b step 3: Task 11 starts only with this file)",
+  "rule": "netlist_sha256 = sha256 of canonical_netlist() (tools/make_orig_power.py): JSON of nets {name: sorted REF.PIN} and parts {ref: [value, footprint]}, sort_keys, separators (',', ':'); kicad-cli kicadxml export (the raw .xml carries an export date, so its own hash is not stable)",
+  "orig": {
+    "schematic": "sh101-synth-rb-orig/sh101-synth-rb-orig.kicad_sch",
+    "schematic_sha256": "87d4c93e08d861af5e48933add55b9987b205a97cba11e08176d2cbe6f13160e",
+    "netlist_sha256": "a4f6861fbaa64e4dff1a94b14562ea580f351033f647ddddc525c8f6bddc08a2",
+    "nets": 301,
+    "parts": 482
+  },
+  "euro": "frozen (Addendum 2, R11): not locked",
+  "control_orig": {
+    "schematic": "sh101-control-orig/sh101-control-orig.kicad_sch",
+    "schematic_sha256": "b6019d277f015aeac0abe3721277115bf130af36a5b77627afa86f945ca3a00c",
+    "netlist_sha256": "d00b2de189e55daea11144f3f104f94cfb0abef3a20511defd6fb3a70dc95d73",
+    "nets": 97,
+    "parts": 143,
+    "added": "controller, 15.11 (after Task C-3b); same canonical_netlist() as synth orig"
+  }
+}
