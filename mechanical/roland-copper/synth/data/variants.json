@@ -1,0 +1,5270 @@
+{
+ "frame": "roland_mm",
+ "task": "5b",
+ "note": "Расстановка одна (placement.json, roland_mm); euro = roland + сдвиг frame-euro.json.",
+ "placement": {
+  "path": "mechanical/roland-copper/synth/data/placement.json",
+  "sha256": "a8115281600d5458556fac34bdce3a9e06d05770327386c54f86c905691d95e4"
+ },
+ "variants": {
+  "orig": {
+   "frame": "roland_mm (тождественная рамка)",
+   "parts": [
+    "C1",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C1919",
+    "C2",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C3",
+    "C30",
+    "C31",
+    "C32",
+    "C33",
+    "C34",
+    "C35",
+    "C36",
+    "C37",
+    "C38",
+    "C39",
+    "C4",
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C45",
+    "C46",
+    "C47",
+    "C48",
+    "C49",
+    "C50",
+    "C51",
+    "C52",
+    "C53",
+    "C54",
+    "C55",
+    "C56",
+    "C57",
+    "C58",
+    "C59",
+    "C65",
+    "C7",
+    "C8",
+    "C9",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D24",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32",
+    "D33",
+    "D34",
+    "D4",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q20",
+    "Q21",
+    "Q22",
+    "Q23",
+    "Q24",
+    "Q25",
+    "Q26",
+    "Q27",
+    "Q28",
+    "Q29",
+    "Q3",
+    "Q30",
+    "Q31",
+    "Q32",
+    "Q33",
+    "Q34",
+    "Q35",
+    "Q36",
+    "Q37",
+    "Q4",
+    "Q5",
+    "Q6",
+    "Q7",
+    "Q8",
+    "Q9",
+    "R10",
+    "R100",
+    "R101",
+    "R102",
+    "R103",
+    "R104",
+    "R105",
+    "R106",
+    "R107",
+    "R108",
+    "R109",
+    "R11",
+    "R110",
+    "R111",
+    "R112",
+    "R113",
+    "R114",
+    "R115",
+    "R116",
+    "R117",
+    "R118",
+    "R119",
+    "R12",
+    "R120",
+    "R121",
+    "R122",
+    "R123",
+    "R124",
+    "R125",
+    "R126",
+    "R127",
+    "R128",
+    "R129",
+    "R130",
+    "R131",
+    "R132",
+    "R133",
+    "R134",
+    "R135",
+    "R136",
+    "R137",
+    "R138",
+    "R139",
+    "R140",
+    "R141",
+    "R142",
+    "R143",
+    "R144",
+    "R145",
+    "R146",
+    "R147",
+    "R148",
+    "R149",
+    "R15",
+    "R150",
+    "R151",
+    "R152",
+    "R153",
+    "R154",
+    "R155",
+    "R156",
+    "R157",
+    "R158",
+    "R159",
+    "R16",
+    "R160",
+    "R161",
+    "R163",
+    "R164",
+    "R165",
+    "R166",
+    "R17",
+    "R18",
+    "R19",
+    "R199",
+    "R2",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R3",
+    "R30",
+    "R31",
+    "R32",
+    "R33",
+    "R34",
+    "R35",
+    "R36",
+    "R37",
+    "R38",
+    "R39",
+    "R4",
+    "R40",
+    "R41",
+    "R42",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "R47",
+    "R48",
+    "R49",
+    "R5",
+    "R50",
+    "R51",
+    "R52",
+    "R53",
+    "R54",
+    "R55",
+    "R56",
+    "R57",
+    "R58",
+    "R59",
+    "R6",
+    "R60",
+    "R61",
+    "R62",
+    "R63",
+    "R64",
+    "R65",
+    "R66",
+    "R67",
+    "R68",
+    "R69",
+    "R7",
+    "R70",
+    "R71",
+    "R72",
+    "R73",
+    "R74",
+    "R75",
+    "R76",
+    "R77",
+    "R78",
+    "R79",
+    "R80",
+    "R81",
+    "R82",
+    "R83",
+    "R84",
+    "R85",
+    "R86",
+    "R87",
+    "R88",
+    "R89",
+    "R90",
+    "R91",
+    "R92",
+    "R93",
+    "R94",
+    "R95",
+    "R96",
+    "R97",
+    "R98",
+    "R99",
+    "RV1",
+    "RV2",
+    "RV3",
+    "RV4",
+    "RV5",
+    "RV6",
+    "RV7",
+    "RV8",
+    "TH1",
+    "U1",
+    "U10",
+    "U11",
+    "U12",
+    "U13",
+    "U14",
+    "U15",
+    "U16",
+    "U2",
+    "U3",
+    "U4",
+    "U5",
+    "U6",
+    "U7",
+    "U8",
+    "U9",
+    "Y1"
+   ],
+   "n_parts": 310,
+   "excluded": {
+    "connectors_J": [
+     "J1",
+     "J2",
+     "J3",
+     "J4",
+     "J5",
+     "J6",
+     "J7",
+     "J8",
+     "J9",
+     "J10",
+     "J11",
+     "J12",
+     "J13",
+     "J14",
+     "J15"
+    ],
+    "holes_H": [
+     "H1",
+     "H2",
+     "H3",
+     "H4",
+     "H5",
+     "H6",
+     "H7"
+    ],
+    "breadboard_pads": 156,
+    "reva_only_parts": [
+     "R162",
+     "JP1"
+    ],
+    "reva_unnamed_pads_other": "96 (питание-провода и 3 NPTH Rev-A) — см. power_variant_notes"
+   },
+   "wire_pads": {
+    "footprint": "sh101-rb:P_wire",
+    "symbol": "sh101-rb:P_wire",
+    "lib": "synth/lib/sh101-rb.*",
+    "n": 111,
+    "pads": [
+     {
+      "ref": "P1",
+      "id": "wpad-1",
+      "group": "control_1_12",
+      "xy_roland": [
+       87.8475,
+       264.4335
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.798,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P2",
+      "id": "wpad-2",
+      "group": "control_1_12",
+      "xy_roland": [
+       90.2763,
+       264.4349
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.7,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P3",
+      "id": "wpad-3",
+      "group": "control_1_12",
+      "xy_roland": [
+       92.8265,
+       264.5578
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.795,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P4",
+      "id": "wpad-4",
+      "group": "control_1_12",
+      "xy_roland": [
+       95.2698,
+       264.5592
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.774,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P5",
+      "id": "wpad-5",
+      "group": "control_1_12",
+      "xy_roland": [
+       97.82,
+       264.6821
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.76,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P6",
+      "id": "wpad-6",
+      "group": "control_1_12",
+      "xy_roland": [
+       100.386,
+       264.6836
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.843,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P7",
+      "id": "wpad-7",
+      "group": "control_1_12",
+      "xy_roland": [
+       102.906,
+       264.5637
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.791,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P8",
+      "id": "wpad-8",
+      "group": "control_1_12",
+      "xy_roland": [
+       105.4076,
+       264.5651
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.731,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P9",
+      "id": "wpad-9",
+      "group": "control_1_12",
+      "xy_roland": [
+       107.8849,
+       264.8094
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.78,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P10",
+      "id": "wpad-10",
+      "group": "control_1_12",
+      "xy_roland": [
+       110.4352,
+       264.6895
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.75,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P11",
+      "id": "wpad-11",
+      "group": "control_1_12",
+      "xy_roland": [
+       112.9248,
+       264.5695
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.729,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P12",
+      "id": "wpad-12",
+      "group": "control_1_12",
+      "xy_roland": [
+       115.5357,
+       264.6924
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.852,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P13",
+      "id": "wpad-13",
+      "group": "bender_13_20",
+      "xy_roland": [
+       123.1761,
+       265.0302
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.832,
+      "drill_mm": 0.406
+     },
+     {
+      "ref": "P14",
+      "id": "wpad-14",
+      "group": "bender_13_20",
+      "xy_roland": [
+       125.6304,
+       265.1701
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.835,
+      "drill_mm": 0.289
+     },
+     {
+      "ref": "P15",
+      "id": "wpad-15",
+      "group": "bender_13_20",
+      "xy_roland": [
+       128.12,
+       264.9772
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.857,
+      "drill_mm": 0.457
+     },
+     {
+      "ref": "P16",
+      "id": "wpad-16",
+      "group": "bender_13_20",
+      "xy_roland": [
+       130.5487,
+       265.1207
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.824,
+      "drill_mm": 0.396
+     },
+     {
+      "ref": "P17",
+      "id": "wpad-17",
+      "group": "bender_13_20",
+      "xy_roland": [
+       133.0722,
+       265.178
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.83,
+      "drill_mm": 0.359
+     },
+     {
+      "ref": "P18",
+      "id": "wpad-18",
+      "group": "bender_13_20",
+      "xy_roland": [
+       135.6529,
+       265.0435
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.808,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P19",
+      "id": "wpad-19",
+      "group": "bender_13_20",
+      "xy_roland": [
+       138.0416,
+       265.0813
+      ],
+      "coordinate_status": "estimate",
+      "d_mm": 1.784,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P20",
+      "id": "wpad-20",
+      "group": "bender_13_20",
+      "xy_roland": [
+       140.4838,
+       265.0536
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.832,
+      "drill_mm": 0.42
+     },
+     {
+      "ref": "P21",
+      "id": "wpad-21",
+      "group": "bender_21_25",
+      "xy_roland": [
+       155.0225,
+       265.0596
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 2.096,
+      "drill_mm": 0.457
+     },
+     {
+      "ref": "P22",
+      "id": "wpad-22",
+      "group": "bender_21_25",
+      "xy_roland": [
+       157.5181,
+       265.0756
+      ],
+      "coordinate_status": "estimate",
+      "d_mm": 1.846,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P23",
+      "id": "wpad-23",
+      "group": "bender_21_25",
+      "xy_roland": [
+       160.0137,
+       265.0916
+      ],
+      "coordinate_status": "estimate",
+      "d_mm": 1.928,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P24",
+      "id": "wpad-24",
+      "group": "bender_21_25",
+      "xy_roland": [
+       162.5093,
+       265.1077
+      ],
+      "coordinate_status": "estimate",
+      "d_mm": 2.0,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P25",
+      "id": "wpad-25",
+      "group": "bender_21_25",
+      "xy_roland": [
+       165.0049,
+       265.1237
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.967,
+      "drill_mm": 0.394
+     },
+     {
+      "ref": "P26",
+      "id": "wpad-26",
+      "group": "sw_26_33",
+      "xy_roland": [
+       176.2199,
+       269.2591
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 2.157,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P27",
+      "id": "wpad-27",
+      "group": "sw_26_33",
+      "xy_roland": [
+       178.7252,
+       269.2217
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.812,
+      "drill_mm": 0.338
+     },
+     {
+      "ref": "P28",
+      "id": "wpad-28",
+      "group": "sw_26_33",
+      "xy_roland": [
+       181.1868,
+       269.2207
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.75,
+      "drill_mm": 0.457
+     },
+     {
+      "ref": "P29",
+      "id": "wpad-29",
+      "group": "sw_26_33",
+      "xy_roland": [
+       183.8488,
+       269.2393
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.766,
+      "drill_mm": 0.443
+     },
+     {
+      "ref": "P30",
+      "id": "wpad-30",
+      "group": "sw_26_33",
+      "xy_roland": [
+       186.2266,
+       269.1957
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.78,
+      "drill_mm": 0.412
+     },
+     {
+      "ref": "P31",
+      "id": "wpad-31",
+      "group": "sw_26_33",
+      "xy_roland": [
+       188.6554,
+       269.2178
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.817,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P32",
+      "id": "wpad-32",
+      "group": "sw_26_33",
+      "xy_roland": [
+       191.2056,
+       269.2253
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.726,
+      "drill_mm": 0.299
+     },
+     {
+      "ref": "P33",
+      "id": "wpad-33",
+      "group": "sw_26_33",
+      "xy_roland": [
+       193.7656,
+       269.2183
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.78,
+      "drill_mm": 0.497
+     },
+     {
+      "ref": "P34",
+      "id": "wpad-34",
+      "group": "keyboard_34_41",
+      "xy_roland": [
+       175.0034,
+       287.6153
+      ],
+      "coordinate_status": "estimate",
+      "d_mm": 2.167,
+      "drill_mm": 0.533
+     },
+     {
+      "ref": "P35",
+      "id": "wpad-35",
+      "group": "keyboard_34_41",
+      "xy_roland": [
+       177.4187,
+       287.6993
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.721,
+      "drill_mm": 0.533
+     },
+     {
+      "ref": "P36",
+      "id": "wpad-36",
+      "group": "keyboard_34_41",
+      "xy_roland": [
+       179.9471,
+       287.7943
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.769,
+      "drill_mm": 0.497
+     },
+     {
+      "ref": "P37",
+      "id": "wpad-37",
+      "group": "keyboard_34_41",
+      "xy_roland": [
+       182.4828,
+       287.6731
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.722,
+      "drill_mm": 0.566
+     },
+     {
+      "ref": "P38",
+      "id": "wpad-38",
+      "group": "keyboard_34_41",
+      "xy_roland": [
+       184.9335,
+       287.6612
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.742,
+      "drill_mm": 0.521
+     },
+     {
+      "ref": "P39",
+      "id": "wpad-39",
+      "group": "keyboard_34_41",
+      "xy_roland": [
+       187.4509,
+       287.7634
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.75,
+      "drill_mm": 0.457
+     },
+     {
+      "ref": "P40",
+      "id": "wpad-40",
+      "group": "keyboard_34_41",
+      "xy_roland": [
+       189.9331,
+       287.8183
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.762,
+      "drill_mm": 0.497
+     },
+     {
+      "ref": "P41",
+      "id": "wpad-41",
+      "group": "keyboard_34_41",
+      "xy_roland": [
+       192.5429,
+       287.6388
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.747,
+      "drill_mm": 0.519
+     },
+     {
+      "ref": "P42",
+      "id": "wpad-42",
+      "group": "control_42_48",
+      "xy_roland": [
+       204.8666,
+       265.3514
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.734,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P43",
+      "id": "wpad-43",
+      "group": "control_42_48",
+      "xy_roland": [
+       207.2224,
+       265.4743
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.786,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P44",
+      "id": "wpad-44",
+      "group": "control_42_48",
+      "xy_roland": [
+       209.8941,
+       265.4758
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.731,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P45",
+      "id": "wpad-45",
+      "group": "control_42_48",
+      "xy_roland": [
+       212.3229,
+       265.4772
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.73,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P46",
+      "id": "wpad-46",
+      "group": "control_42_48",
+      "xy_roland": [
+       214.9339,
+       265.4787
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.716,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P47",
+      "id": "wpad-47",
+      "group": "control_42_48",
+      "xy_roland": [
+       217.302,
+       265.4801
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.609,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P48",
+      "id": "wpad-48",
+      "group": "control_42_48",
+      "xy_roland": [
+       219.8523,
+       265.3601
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.674,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P49",
+      "id": "wpad-49",
+      "group": "sw_49_56",
+      "xy_roland": [
+       234.9258,
+       266.2171
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.721,
+      "drill_mm": 0.597
+     },
+     {
+      "ref": "P50",
+      "id": "wpad-50",
+      "group": "sw_49_56",
+      "xy_roland": [
+       237.4299,
+       266.1712
+      ],
+      "coordinate_status": "estimate",
+      "d_mm": 1.721,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P51",
+      "id": "wpad-51",
+      "group": "sw_49_56",
+      "xy_roland": [
+       239.9049,
+       266.1107
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.721,
+      "drill_mm": 0.509
+     },
+     {
+      "ref": "P52",
+      "id": "wpad-52",
+      "group": "sw_49_56",
+      "xy_roland": [
+       242.4721,
+       266.1729
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.721,
+      "drill_mm": 0.54
+     },
+     {
+      "ref": "P53",
+      "id": "wpad-53",
+      "group": "sw_49_56",
+      "xy_roland": [
+       244.8353,
+       266.1828
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.78,
+      "drill_mm": 0.521
+     },
+     {
+      "ref": "P54",
+      "id": "wpad-54",
+      "group": "sw_49_56",
+      "xy_roland": [
+       247.4463,
+       266.1649
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.697,
+      "drill_mm": 0.471
+     },
+     {
+      "ref": "P55",
+      "id": "wpad-55",
+      "group": "sw_49_56",
+      "xy_roland": [
+       249.8799,
+       266.1833
+      ],
+      "coordinate_status": "estimate",
+      "d_mm": 1.721,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P56",
+      "id": "wpad-56",
+      "group": "sw_49_56",
+      "xy_roland": [
+       252.3427,
+       266.2115
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.721,
+      "drill_mm": 0.566
+     },
+     {
+      "ref": "P57",
+      "id": "wpad-57",
+      "group": "control_57_61",
+      "xy_roland": [
+       277.718,
+       266.1224
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.764,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P58",
+      "id": "wpad-58",
+      "group": "control_57_61",
+      "xy_roland": [
+       280.329,
+       266.0024
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.809,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P59",
+      "id": "wpad-59",
+      "group": "control_57_61",
+      "xy_roland": [
+       282.697,
+       266.1253
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.805,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P60",
+      "id": "wpad-60",
+      "group": "control_57_61",
+      "xy_roland": [
+       285.2473,
+       266.0053
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.798,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P61",
+      "id": "wpad-61",
+      "group": "control_57_61",
+      "xy_roland": [
+       287.7975,
+       266.1282
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.95,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P62",
+      "id": "wpad-62",
+      "group": "control_62_69",
+      "xy_roland": [
+       316.3361,
+       265.7805
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.852,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P63",
+      "id": "wpad-63",
+      "group": "control_62_69",
+      "xy_roland": [
+       318.8864,
+       265.6605
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.753,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P64",
+      "id": "wpad-64",
+      "group": "control_62_69",
+      "xy_roland": [
+       321.3759,
+       265.7834
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.829,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P65",
+      "id": "wpad-65",
+      "group": "control_62_69",
+      "xy_roland": [
+       323.8048,
+       265.6633
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.769,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P66",
+      "id": "wpad-66",
+      "group": "control_62_69",
+      "xy_roland": [
+       326.2335,
+       265.7862
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.807,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P67",
+      "id": "wpad-67",
+      "group": "control_62_69",
+      "xy_roland": [
+       328.74,
+       265.7876
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.765,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P68",
+      "id": "wpad-68",
+      "group": "control_62_69",
+      "xy_roland": [
+       331.334,
+       265.7892
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.755,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P69",
+      "id": "wpad-69",
+      "group": "control_62_69",
+      "xy_roland": [
+       333.7628,
+       265.7906
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.756,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P70",
+      "id": "wpad-70",
+      "group": "bender_70_73",
+      "xy_roland": [
+       316.5902,
+       273.1174
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 2.03,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P71",
+      "id": "wpad-71",
+      "group": "bender_70_73",
+      "xy_roland": [
+       319.0797,
+       273.1188
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.837,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P72",
+      "id": "wpad-72",
+      "group": "bender_70_73",
+      "xy_roland": [
+       321.5692,
+       273.1203
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.835,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P73",
+      "id": "wpad-73",
+      "group": "bender_70_73",
+      "xy_roland": [
+       324.0587,
+       273.1217
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.837,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P74",
+      "id": "wpad-74",
+      "group": "control_74_82",
+      "xy_roland": [
+       408.8126,
+       265.9555
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.739,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P75",
+      "id": "wpad-75",
+      "group": "control_74_82",
+      "xy_roland": [
+       411.2413,
+       266.0784
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.774,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P76",
+      "id": "wpad-76",
+      "group": "control_74_82",
+      "xy_roland": [
+       413.7916,
+       265.9584
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.776,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P77",
+      "id": "wpad-77",
+      "group": "control_74_82",
+      "xy_roland": [
+       416.3272,
+       266.0814
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.761,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P78",
+      "id": "wpad-78",
+      "group": "control_74_82",
+      "xy_roland": [
+       418.75,
+       266.0828
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.717,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P79",
+      "id": "wpad-79",
+      "group": "control_74_82",
+      "xy_roland": [
+       421.3209,
+       265.9628
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.602,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P80",
+      "id": "wpad-80",
+      "group": "control_74_82",
+      "xy_roland": [
+       423.7741,
+       265.8428
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.638,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P81",
+      "id": "wpad-81",
+      "group": "control_74_82",
+      "xy_roland": [
+       426.2999,
+       266.0871
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.712,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P82",
+      "id": "wpad-82",
+      "group": "control_74_82",
+      "xy_roland": [
+       428.7895,
+       265.9671
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.815,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P83",
+      "id": "wpad-83",
+      "group": "control_83_92",
+      "xy_roland": [
+       491.2096,
+       266.0034
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.681,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P84",
+      "id": "wpad-84",
+      "group": "control_83_92",
+      "xy_roland": [
+       493.6991,
+       266.1262
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.681,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P85",
+      "id": "wpad-85",
+      "group": "control_83_92",
+      "xy_roland": [
+       496.2493,
+       266.1277
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.681,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P86",
+      "id": "wpad-86",
+      "group": "control_83_92",
+      "xy_roland": [
+       498.5567,
+       266.1291
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.681,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P87",
+      "id": "wpad-87",
+      "group": "control_83_92",
+      "xy_roland": [
+       501.107,
+       266.0091
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.769,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P88",
+      "id": "wpad-88",
+      "group": "control_83_92",
+      "xy_roland": [
+       503.6973,
+       266.0106
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.757,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P89",
+      "id": "wpad-89",
+      "group": "control_83_92",
+      "xy_roland": [
+       506.1467,
+       266.1335
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.681,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P90",
+      "id": "wpad-90",
+      "group": "control_83_92",
+      "xy_roland": [
+       508.6363,
+       266.0135
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.671,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P91",
+      "id": "wpad-91",
+      "group": "control_83_92",
+      "xy_roland": [
+       511.1864,
+       266.1364
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.639,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P92",
+      "id": "wpad-92",
+      "group": "control_83_92",
+      "xy_roland": [
+       513.6153,
+       266.0164
+      ],
+      "coordinate_status": "ambiguous",
+      "d_mm": 1.681,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P93",
+      "id": "wpad-93",
+      "group": "jack_a_93_104",
+      "xy_roland": [
+       133.017,
+       326.861
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 2.196,
+      "drill_mm": 0.38
+     },
+     {
+      "ref": "P94",
+      "id": "wpad-94",
+      "group": "jack_a_93_104",
+      "xy_roland": [
+       135.4786,
+       326.8673
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.87,
+      "drill_mm": 0.404
+     },
+     {
+      "ref": "P95",
+      "id": "wpad-95",
+      "group": "jack_a_93_104",
+      "xy_roland": [
+       137.9207,
+       326.8444
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.862,
+      "drill_mm": 0.378
+     },
+     {
+      "ref": "P96",
+      "id": "wpad-96",
+      "group": "jack_a_93_104",
+      "xy_roland": [
+       140.5657,
+       326.8484
+      ],
+      "coordinate_status": "estimate",
+      "d_mm": 1.872,
+      "drill_mm": 0.347
+     },
+     {
+      "ref": "P97",
+      "id": "wpad-97",
+      "group": "jack_a_93_104",
+      "xy_roland": [
+       143.0212,
+       326.8753
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.842,
+      "drill_mm": 0.315
+     },
+     {
+      "ref": "P98",
+      "id": "wpad-98",
+      "group": "jack_a_93_104",
+      "xy_roland": [
+       145.4342,
+       326.8694
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.862,
+      "drill_mm": 0.412
+     },
+     {
+      "ref": "P99",
+      "id": "wpad-99",
+      "group": "jack_a_93_104",
+      "xy_roland": [
+       147.5825,
+       326.8573
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.544,
+      "drill_mm": 0.289
+     },
+     {
+      "ref": "P100",
+      "id": "wpad-100",
+      "group": "jack_a_93_104",
+      "xy_roland": [
+       149.9032,
+       326.8186
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.841,
+      "drill_mm": 0.396
+     },
+     {
+      "ref": "P101",
+      "id": "wpad-101",
+      "group": "jack_a_93_104",
+      "xy_roland": [
+       152.5008,
+       326.8772
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.848,
+      "drill_mm": 0.443
+     },
+     {
+      "ref": "P102",
+      "id": "wpad-102",
+      "group": "jack_a_93_104",
+      "xy_roland": [
+       154.9223,
+       326.8652
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.818,
+      "drill_mm": 0.394
+     },
+     {
+      "ref": "P103",
+      "id": "wpad-103",
+      "group": "jack_a_93_104",
+      "xy_roland": [
+       157.3511,
+       326.863
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.821,
+      "drill_mm": 0.396
+     },
+     {
+      "ref": "P104",
+      "id": "wpad-104",
+      "group": "jack_a_93_104",
+      "xy_roland": [
+       160.0762,
+       326.8852
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.848,
+      "drill_mm": 0.364
+     },
+     {
+      "ref": "P105",
+      "id": "wpad-105",
+      "group": "keyboard_105_108",
+      "xy_roland": [
+       177.3425,
+       322.8707
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.763,
+      "drill_mm": 0.509
+     },
+     {
+      "ref": "P106",
+      "id": "wpad-106",
+      "group": "keyboard_105_108",
+      "xy_roland": [
+       177.5297,
+       320.4141
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.745,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P107",
+      "id": "wpad-107",
+      "group": "keyboard_105_108",
+      "xy_roland": [
+       177.3672,
+       317.8613
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.763,
+      "drill_mm": 0.412
+     },
+     {
+      "ref": "P108",
+      "id": "wpad-108",
+      "group": "keyboard_105_108",
+      "xy_roland": [
+       177.455,
+       315.2504
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.844,
+      "drill_mm": 0.509
+     },
+     {
+      "ref": "P109",
+      "id": "wpad-109",
+      "group": "bender_109_111",
+      "xy_roland": [
+       421.2854,
+       314.0548
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.816,
+      "drill_mm": 0.503
+     },
+     {
+      "ref": "P110",
+      "id": "wpad-110",
+      "group": "bender_109_111",
+      "xy_roland": [
+       423.8162,
+       314.1134
+      ],
+      "coordinate_status": "estimate",
+      "d_mm": 1.797,
+      "drill_mm": 0.428
+     },
+     {
+      "ref": "P111",
+      "id": "wpad-111",
+      "group": "bender_109_111",
+      "xy_roland": [
+       426.3482,
+       314.1707
+      ],
+      "coordinate_status": "scan",
+      "d_mm": 1.808,
+      "drill_mm": 0.338
+     }
+    ]
+   },
+   "mounting": [
+    {
+     "id": "MH1",
+     "xy_roland": [
+      75.44869,
+      311.59539
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка"
+    },
+    {
+     "id": "MH2",
+     "xy_roland": [
+      150.15986,
+      267.55601
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка"
+    },
+    {
+     "id": "MH3",
+     "xy_roland": [
+      163.90602,
+      331.80576
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка"
+    },
+    {
+     "id": "MH4",
+     "xy_roland": [
+      293.15541,
+      267.6997
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка"
+    },
+    {
+     "id": "MH5",
+     "xy_roland": [
+      365.80166,
+      329.06907
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка"
+    },
+    {
+     "id": "MH6",
+     "xy_roland": [
+      440.88698,
+      268.08902
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка"
+    },
+    {
+     "id": "MH7",
+     "xy_roland": [
+      517.30439,
+      318.22737
+     ],
+     "d_mm": 3.2,
+     "d_status": "оценка"
+    }
+   ],
+   "outline": "data/outline_mm.json → edge (статус «оценка»)",
+   "counts": {
+    "connectors_J": 0,
+    "holes_H": 0,
+    "breadboard": 0,
+    "parts": 310,
+    "wire_pads": 111,
+    "mounting_MH": 7
+   }
+  },
+  "euro": {
+   "frame": "euro_mm = roland_mm + (dx, dy)",
+   "shift": {
+    "dx": -22.4353,
+    "dy": -81.9053
+   },
+   "parts": [
+    "C1",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C1919",
+    "C2",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C3",
+    "C30",
+    "C31",
+    "C32",
+    "C33",
+    "C34",
+    "C35",
+    "C36",
+    "C37",
+    "C38",
+    "C39",
+    "C4",
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C45",
+    "C46",
+    "C47",
+    "C48",
+    "C49",
+    "C50",
+    "C51",
+    "C52",
+    "C53",
+    "C54",
+    "C55",
+    "C56",
+    "C57",
+    "C58",
+    "C59",
+    "C65",
+    "C7",
+    "C8",
+    "C9",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D24",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32",
+    "D33",
+    "D34",
+    "D4",
+    "D6",
+    "D7",
+    "D8",
+    "D9",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q20",
+    "Q21",
+    "Q22",
+    "Q23",
+    "Q24",
+    "Q25",
+    "Q26",
+    "Q27",
+    "Q28",
+    "Q29",
+    "Q3",
+    "Q30",
+    "Q31",
+    "Q32",
+    "Q33",
+    "Q34",
+    "Q35",
+    "Q36",
+    "Q37",
+    "Q4",
+    "Q5",
+    "Q6",
+    "Q7",
+    "Q8",
+    "Q9",
+    "R10",
+    "R100",
+    "R101",
+    "R102",
+    "R103",
+    "R104",
+    "R105",
+    "R106",
+    "R107",
+    "R108",
+    "R109",
+    "R11",
+    "R110",
+    "R111",
+    "R112",
+    "R113",
+    "R114",
+    "R115",
+    "R116",
+    "R117",
+    "R118",
+    "R119",
+    "R12",
+    "R120",
+    "R121",
+    "R122",
+    "R123",
+    "R124",
+    "R125",
+    "R126",
+    "R127",
+    "R128",
+    "R129",
+    "R130",
+    "R131",
+    "R132",
+    "R133",
+    "R134",
+    "R135",
+    "R136",
+    "R137",
+    "R138",
+    "R139",
+    "R140",
+    "R141",
+    "R142",
+    "R143",
+    "R144",
+    "R145",
+    "R146",
+    "R147",
+    "R148",
+    "R149",
+    "R15",
+    "R150",
+    "R151",
+    "R152",
+    "R153",
+    "R154",
+    "R155",
+    "R156",
+    "R157",
+    "R158",
+    "R159",
+    "R16",
+    "R160",
+    "R161",
+    "R163",
+    "R164",
+    "R165",
+    "R166",
+    "R17",
+    "R18",
+    "R19",
+    "R199",
+    "R2",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R25",
+    "R26",
+    "R27",
+    "R28",
+    "R29",
+    "R3",
+    "R30",
+    "R31",
+    "R32",
+    "R33",
+    "R34",
+    "R35",
+    "R36",
+    "R37",
+    "R38",
+    "R39",
+    "R4",
+    "R40",
+    "R41",
+    "R42",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "R47",
+    "R48",
+    "R49",
+    "R5",
+    "R50",
+    "R51",
+    "R52",
+    "R53",
+    "R54",
+    "R55",
+    "R56",
+    "R57",
+    "R58",
+    "R59",
+    "R6",
+    "R60",
+    "R61",
+    "R62",
+    "R63",
+    "R64",
+    "R65",
+    "R66",
+    "R67",
+    "R68",
+    "R69",
+    "R7",
+    "R70",
+    "R71",
+    "R72",
+    "R73",
+    "R74",
+    "R75",
+    "R76",
+    "R77",
+    "R78",
+    "R79",
+    "R80",
+    "R81",
+    "R82",
+    "R83",
+    "R84",
+    "R85",
+    "R86",
+    "R87",
+    "R88",
+    "R89",
+    "R90",
+    "R91",
+    "R92",
+    "R93",
+    "R94",
+    "R95",
+    "R96",
+    "R97",
+    "R98",
+    "R99",
+    "RV1",
+    "RV2",
+    "RV3",
+    "RV4",
+    "RV5",
+    "RV6",
+    "RV7",
+    "RV8",
+    "TH1",
+    "U1",
+    "U10",
+    "U11",
+    "U12",
+    "U13",
+    "U14",
+    "U15",
+    "U16",
+    "U2",
+    "U3",
+    "U4",
+    "U5",
+    "U6",
+    "U7",
+    "U8",
+    "U9",
+    "Y1",
+    "R162",
+    "JP1"
+   ],
+   "n_parts": 312,
+   "reva_only_parts": [
+    {
+     "ref": "R162",
+     "value": "100k",
+     "reason": "деталь добавлена в Rev-A, на листе 9 и рисунке Roland её нет (service-manual-check)",
+     "proposal": "место Rev-A, перенесённое сдвигом",
+     "pins_roland": [
+      [
+       516.7525,
+       281.1955
+      ],
+      [
+       516.7525,
+       291.3555
+      ]
+     ],
+     "check": {
+      "bus_reserve": [],
+      "h_keepout": [],
+      "copper_pins": 2,
+      "part_pads": [
+       "C58"
+      ],
+      "unused_holes_near": 0,
+      "wire_pads": [],
+      "body_rect_roland": [
+       515.283,
+       279.725,
+       518.223,
+       292.826
+      ]
+     }
+    },
+    {
+     "ref": "JP1",
+     "value": "SolderJumper_2_Open",
+     "reason": "паяная перемычка Rev-A между R102 и +15V; на рисунке Roland площадки нет (reva-extras A1: ambiguous)",
+     "proposal": "место Rev-A, перенесённое сдвигом",
+     "pins_roland": [
+      [
+       359.8325,
+       274.6455
+      ],
+      [
+       359.8325,
+       275.9455
+      ]
+     ],
+     "check": {
+      "bus_reserve": [],
+      "h_keepout": [],
+      "copper_pins": 2,
+      "part_pads": [],
+      "unused_holes_near": 0,
+      "wire_pads": [],
+      "body_rect_roland": [
+       358.362,
+       273.175,
+       361.303,
+       277.416
+      ]
+     }
+    }
+   ],
+   "interboard_connectors": [
+    {
+     "ref": "J15",
+     "mate": "J1",
+     "side": "B",
+     "x_euro": 56.5,
+     "y_euro": 178.0,
+     "rot": -90.0,
+     "pins_euro": [
+      [
+       56.5,
+       178.0
+      ],
+      [
+       59.04,
+       178.0
+      ],
+      [
+       61.58,
+       178.0
+      ],
+      [
+       64.12,
+       178.0
+      ],
+      [
+       66.66,
+       178.0
+      ],
+      [
+       69.2,
+       178.0
+      ],
+      [
+       71.74,
+       178.0
+      ],
+      [
+       74.28,
+       178.0
+      ],
+      [
+       76.82,
+       178.0
+      ],
+      [
+       79.36,
+       178.0
+      ],
+      [
+       81.9,
+       178.0
+      ],
+      [
+       84.44,
+       178.0
+      ]
+     ],
+     "pins_roland": [
+      [
+       78.9353,
+       259.9053
+      ],
+      [
+       81.4753,
+       259.9053
+      ],
+      [
+       84.0153,
+       259.9053
+      ],
+      [
+       86.5553,
+       259.9053
+      ],
+      [
+       89.0953,
+       259.9053
+      ],
+      [
+       91.6353,
+       259.9053
+      ],
+      [
+       94.1753,
+       259.9053
+      ],
+      [
+       96.7153,
+       259.9053
+      ],
+      [
+       99.2553,
+       259.9053
+      ],
+      [
+       101.7953,
+       259.9053
+      ],
+      [
+       104.3353,
+       259.9053
+      ],
+      [
+       106.8753,
+       259.9053
+      ]
+     ],
+     "place": "Rev-A, как есть"
+    },
+    {
+     "ref": "J11",
+     "mate": "J11",
+     "side": "B",
+     "x_euro": 179.0,
+     "y_euro": 178.3,
+     "rot": -90.0,
+     "pins_euro": [
+      [
+       179.0,
+       178.3
+      ],
+      [
+       181.54,
+       178.3
+      ],
+      [
+       184.08,
+       178.3
+      ],
+      [
+       186.62,
+       178.3
+      ],
+      [
+       189.16,
+       178.3
+      ],
+      [
+       191.7,
+       178.3
+      ],
+      [
+       194.24,
+       178.3
+      ]
+     ],
+     "pins_roland": [
+      [
+       201.4353,
+       260.2053
+      ],
+      [
+       203.9753,
+       260.2053
+      ],
+      [
+       206.5153,
+       260.2053
+      ],
+      [
+       209.0553,
+       260.2053
+      ],
+      [
+       211.5953,
+       260.2053
+      ],
+      [
+       214.1353,
+       260.2053
+      ],
+      [
+       216.6753,
+       260.2053
+      ]
+     ],
+     "place": "Rev-A, как есть"
+    },
+    {
+     "ref": "J5",
+     "mate": "J2",
+     "side": "B",
+     "x_euro": 255.537199,
+     "y_euro": 179.060235,
+     "rot": -90.0,
+     "pins_euro": [
+      [
+       255.537199,
+       179.060235
+      ],
+      [
+       258.077199,
+       179.060235
+      ],
+      [
+       260.617199,
+       179.060235
+      ],
+      [
+       263.157199,
+       179.060235
+      ],
+      [
+       265.697199,
+       179.060235
+      ]
+     ],
+     "pins_roland": [
+      [
+       277.9725,
+       260.9655
+      ],
+      [
+       280.5125,
+       260.9655
+      ],
+      [
+       283.0525,
+       260.9655
+      ],
+      [
+       285.5925,
+       260.9655
+      ],
+      [
+       288.1325,
+       260.9655
+      ]
+     ],
+     "place": "Rev-A, как есть"
+    },
+    {
+     "ref": "J3",
+     "mate": "J4",
+     "side": "B",
+     "x_euro": 295.797199,
+     "y_euro": 178.460235,
+     "rot": -90.0,
+     "pins_euro": [
+      [
+       295.797199,
+       178.460235
+      ],
+      [
+       298.337199,
+       178.460235
+      ],
+      [
+       300.877199,
+       178.460235
+      ],
+      [
+       303.417199,
+       178.460235
+      ],
+      [
+       305.957199,
+       178.460235
+      ],
+      [
+       308.497199,
+       178.460235
+      ],
+      [
+       311.037199,
+       178.460235
+      ],
+      [
+       313.577199,
+       178.460235
+      ]
+     ],
+     "pins_roland": [
+      [
+       318.2325,
+       260.3655
+      ],
+      [
+       320.7725,
+       260.3655
+      ],
+      [
+       323.3125,
+       260.3655
+      ],
+      [
+       325.8525,
+       260.3655
+      ],
+      [
+       328.3925,
+       260.3655
+      ],
+      [
+       330.9325,
+       260.3655
+      ],
+      [
+       333.4725,
+       260.3655
+      ],
+      [
+       336.0125,
+       260.3655
+      ]
+     ],
+     "place": "Rev-A, как есть"
+    },
+    {
+     "ref": "J2",
+     "mate": "J5",
+     "side": "B",
+     "x_euro": 391.672199,
+     "y_euro": 179.150235,
+     "rot": -90.0,
+     "pins_euro": [
+      [
+       391.672199,
+       179.150235
+      ],
+      [
+       394.212199,
+       179.150235
+      ],
+      [
+       396.752199,
+       179.150235
+      ],
+      [
+       399.292199,
+       179.150235
+      ],
+      [
+       401.832199,
+       179.150235
+      ],
+      [
+       404.372199,
+       179.150235
+      ],
+      [
+       406.912199,
+       179.150235
+      ],
+      [
+       409.452199,
+       179.150235
+      ],
+      [
+       411.992199,
+       179.150235
+      ]
+     ],
+     "pins_roland": [
+      [
+       414.1075,
+       261.0555
+      ],
+      [
+       416.6475,
+       261.0555
+      ],
+      [
+       419.1875,
+       261.0555
+      ],
+      [
+       421.7275,
+       261.0555
+      ],
+      [
+       424.2675,
+       261.0555
+      ],
+      [
+       426.8075,
+       261.0555
+      ],
+      [
+       429.3475,
+       261.0555
+      ],
+      [
+       431.8875,
+       261.0555
+      ],
+      [
+       434.4275,
+       261.0555
+      ]
+     ],
+     "place": "Rev-A, как есть"
+    },
+    {
+     "ref": "J1",
+     "mate": "J6",
+     "side": "B",
+     "x_euro": 477.232199,
+     "y_euro": 179.050235,
+     "rot": -90.0,
+     "pins_euro": [
+      [
+       477.232199,
+       179.050235
+      ],
+      [
+       479.772199,
+       179.050235
+      ],
+      [
+       482.312199,
+       179.050235
+      ],
+      [
+       484.852199,
+       179.050235
+      ],
+      [
+       487.392199,
+       179.050235
+      ],
+      [
+       489.932199,
+       179.050235
+      ],
+      [
+       492.472199,
+       179.050235
+      ],
+      [
+       495.012199,
+       179.050235
+      ],
+      [
+       497.552199,
+       179.050235
+      ],
+      [
+       500.092199,
+       179.050235
+      ]
+     ],
+     "pins_roland": [
+      [
+       499.6675,
+       260.9555
+      ],
+      [
+       502.2075,
+       260.9555
+      ],
+      [
+       504.7475,
+       260.9555
+      ],
+      [
+       507.2875,
+       260.9555
+      ],
+      [
+       509.8275,
+       260.9555
+      ],
+      [
+       512.3675,
+       260.9555
+      ],
+      [
+       514.9075,
+       260.9555
+      ],
+      [
+       517.4475,
+       260.9555
+      ],
+      [
+       519.9875,
+       260.9555
+      ],
+      [
+       522.5275,
+       260.9555
+      ]
+     ],
+     "place": "Rev-A, как есть"
+    }
+   ],
+   "holes_H": [
+    {
+     "ref": "H1",
+     "euro_xy": [
+      424.7,
+      181.2
+     ],
+     "roland_xy": [
+      447.1353,
+      263.1053
+     ],
+     "d": 3.2
+    },
+    {
+     "ref": "H2",
+     "euro_xy": [
+      121.1,
+      180.6
+     ],
+     "roland_xy": [
+      143.5353,
+      262.5053
+     ],
+     "d": 3.2
+    },
+    {
+     "ref": "H3",
+     "euro_xy": [
+      271.4,
+      180.5
+     ],
+     "roland_xy": [
+      293.8353,
+      262.4053
+     ],
+     "d": 3.2
+    },
+    {
+     "ref": "H4",
+     "euro_xy": [
+      135.7,
+      247.6
+     ],
+     "roland_xy": [
+      158.1353,
+      329.5053
+     ],
+     "d": 3.2
+    },
+    {
+     "ref": "H5",
+     "euro_xy": [
+      347.1,
+      244.6
+     ],
+     "roland_xy": [
+      369.5353,
+      326.5053
+     ],
+     "d": 3.2
+    },
+    {
+     "ref": "H6",
+     "euro_xy": [
+      504.1,
+      233.1
+     ],
+     "roland_xy": [
+      526.5353,
+      315.0053
+     ],
+     "d": 3.2
+    },
+    {
+     "ref": "H7",
+     "euro_xy": [
+      42.8,
+      226.8
+     ],
+     "roland_xy": [
+      65.2353,
+      308.7053
+     ],
+     "d": 3.2
+    }
+   ],
+   "other_connectors": [
+    {
+     "ref": "J4",
+     "value": "Conn_01x04",
+     "side": "F",
+     "n_pins": 4,
+     "function": [
+      "бендер OPH178-1"
+     ],
+     "roland_pads": [
+      "P70",
+      "P71",
+      "P72",
+      "P73"
+     ],
+     "A_reva_place": {
+      "pins_euro": [
+       [
+        295.877199,
+        185.960235
+       ],
+       [
+        298.417199,
+        185.960235
+       ],
+       [
+        300.957199,
+        185.960235
+       ],
+       [
+        303.497199,
+        185.960235
+       ]
+      ],
+      "pins_roland": [
+       [
+        318.3125,
+        267.8655
+       ],
+       [
+        320.8525,
+        267.8655
+       ],
+       [
+        323.3925,
+        267.8655
+       ],
+       [
+        325.9325,
+        267.8655
+       ]
+      ],
+      "check": {
+       "bus_reserve": [
+        "J3"
+       ],
+       "h_keepout": [],
+       "copper_pins": 4,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        316.842,
+        266.395,
+        327.403,
+        269.336
+       ]
+      }
+     },
+     "B_roland_pads": {
+      "pins_roland": [
+       [
+        316.5145,
+        273.1173
+       ],
+       [
+        319.0545,
+        273.1188
+       ],
+       [
+        321.5945,
+        273.1203
+       ],
+       [
+        324.1345,
+        273.1218
+       ]
+      ],
+      "pins_euro": [
+       [
+        294.0792,
+        191.212
+       ],
+       [
+        296.6192,
+        191.2135
+       ],
+       [
+        299.1592,
+        191.215
+       ],
+       [
+        301.6992,
+        191.2165
+       ]
+      ],
+      "axis_deg": 0.03,
+      "pad_pitch_mm": 2.49,
+      "max_pin_to_pad_mm": 0.076,
+      "pad_coordinate_status": [
+       "ambiguous"
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [],
+       "copper_pins": 4,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        315.044,
+        271.647,
+        325.604,
+        274.592
+       ]
+      }
+     },
+     "issues": {
+      "A": [
+       "резерв шин J3",
+       "медь Roland у 4 выводов"
+      ],
+      "B": []
+     },
+     "recommendation": "B",
+     "why": "на площадках Roland того же назначения (P70–P73): медь Roland уже подходит к ним; шаг площадок 2.49 мм против 2.54 — вывод до 0.076 мм от центра площадки"
+    },
+    {
+     "ref": "J6",
+     "value": "Conn_01x03",
+     "side": "F",
+     "n_pins": 3,
+     "function": [
+      "бендер OPH178-1, аудио"
+     ],
+     "roland_pads": [
+      "P109",
+      "P110",
+      "P111"
+     ],
+     "A_reva_place": {
+      "pins_euro": [
+       [
+        404.517199,
+        228.860235
+       ],
+       [
+        407.057199,
+        228.860235
+       ],
+       [
+        409.597199,
+        228.860235
+       ]
+      ],
+      "pins_roland": [
+       [
+        426.9525,
+        310.7655
+       ],
+       [
+        429.4925,
+        310.7655
+       ],
+       [
+        432.0325,
+        310.7655
+       ]
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [],
+       "copper_pins": 1,
+       "part_pads": [
+        "U15"
+       ],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        425.482,
+        309.295,
+        433.503,
+        312.236
+       ]
+      }
+     },
+     "B_roland_pads": {
+      "pins_roland": [
+       [
+        421.2772,
+        314.0549
+       ],
+       [
+        423.8166,
+        314.113
+       ],
+       [
+        426.3559,
+        314.1711
+       ]
+      ],
+      "pins_euro": [
+       [
+        398.8419,
+        232.1496
+       ],
+       [
+        401.3813,
+        232.2077
+       ],
+       [
+        403.9206,
+        232.2658
+       ]
+      ],
+      "axis_deg": 1.31,
+      "pad_pitch_mm": 2.532,
+      "max_pin_to_pad_mm": 0.008,
+      "pad_coordinate_status": [
+       "estimate",
+       "scan"
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [],
+       "copper_pins": 3,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        419.807,
+        312.585,
+        427.826,
+        315.641
+       ]
+      }
+     },
+     "issues": {
+      "A": [
+       "площадки U15",
+       "медь Roland у 1 выводов"
+      ],
+      "B": []
+     },
+     "recommendation": "B",
+     "why": "на площадках Roland того же назначения (P109–P111): медь Roland уже подходит к ним; шаг площадок 2.532 мм против 2.54 — вывод до 0.008 мм от центра площадки"
+    },
+    {
+     "ref": "J7",
+     "value": "Conn_01x08",
+     "side": "F",
+     "n_pins": 8,
+     "function": [
+      "SW BOARD OPH177-3, LED"
+     ],
+     "roland_pads": [
+      "P49",
+      "P50",
+      "P51",
+      "P52",
+      "P53",
+      "P54",
+      "P55",
+      "P56"
+     ],
+     "A_reva_place": {
+      "pins_euro": [
+       [
+        210.417199,
+        178.660235
+       ],
+       [
+        212.957199,
+        178.660235
+       ],
+       [
+        215.497199,
+        178.660235
+       ],
+       [
+        218.037199,
+        178.660235
+       ],
+       [
+        220.577199,
+        178.660235
+       ],
+       [
+        223.117199,
+        178.660235
+       ],
+       [
+        225.657199,
+        178.660235
+       ],
+       [
+        228.197199,
+        178.660235
+       ]
+      ],
+      "pins_roland": [
+       [
+        232.8525,
+        260.5655
+       ],
+       [
+        235.3925,
+        260.5655
+       ],
+       [
+        237.9325,
+        260.5655
+       ],
+       [
+        240.4725,
+        260.5655
+       ],
+       [
+        243.0125,
+        260.5655
+       ],
+       [
+        245.5525,
+        260.5655
+       ],
+       [
+        248.0925,
+        260.5655
+       ],
+       [
+        250.6325,
+        260.5655
+       ]
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [],
+       "copper_pins": 8,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        231.382,
+        259.095,
+        252.102,
+        262.036
+       ]
+      }
+     },
+     "B_roland_pads": {
+      "pins_roland": [
+       [
+        234.7646,
+        266.1687
+       ],
+       [
+        237.3046,
+        266.171
+       ],
+       [
+        239.8446,
+        266.1733
+       ],
+       [
+        242.3846,
+        266.1756
+       ],
+       [
+        244.9246,
+        266.178
+       ],
+       [
+        247.4646,
+        266.1803
+       ],
+       [
+        250.0046,
+        266.1826
+       ],
+       [
+        252.5446,
+        266.185
+       ]
+      ],
+      "pins_euro": [
+       [
+        212.3293,
+        184.2634
+       ],
+       [
+        214.8693,
+        184.2657
+       ],
+       [
+        217.4093,
+        184.268
+       ],
+       [
+        219.9493,
+        184.2703
+       ],
+       [
+        222.4893,
+        184.2727
+       ],
+       [
+        225.0293,
+        184.275
+       ],
+       [
+        227.5693,
+        184.2773
+       ],
+       [
+        230.1093,
+        184.2797
+       ]
+      ],
+      "axis_deg": 0.05,
+      "pad_pitch_mm": 2.488,
+      "max_pin_to_pad_mm": 0.204,
+      "pad_coordinate_status": [
+       "estimate",
+       "scan"
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [],
+       "copper_pins": 8,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        233.295,
+        264.699,
+        254.015,
+        267.655
+       ]
+      }
+     },
+     "issues": {
+      "A": [
+       "медь Roland у 8 выводов"
+      ],
+      "B": []
+     },
+     "recommendation": "B",
+     "why": "на площадках Roland того же назначения (P49–P56): медь Roland уже подходит к ним; шаг площадок 2.488 мм против 2.54 — вывод до 0.204 мм от центра площадки"
+    },
+    {
+     "ref": "J8",
+     "value": "Conn_01x08",
+     "side": "F",
+     "n_pins": 8,
+     "function": [
+      "SW BOARD OPH177-3, кнопки"
+     ],
+     "roland_pads": [
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P30",
+      "P31",
+      "P32",
+      "P33"
+     ],
+     "A_reva_place": {
+      "pins_euro": [
+       [
+        148.9,
+        182.3
+       ],
+       [
+        151.44,
+        182.3
+       ],
+       [
+        153.98,
+        182.3
+       ],
+       [
+        156.52,
+        182.3
+       ],
+       [
+        159.06,
+        182.3
+       ],
+       [
+        161.6,
+        182.3
+       ],
+       [
+        164.14,
+        182.3
+       ],
+       [
+        166.68,
+        182.3
+       ]
+      ],
+      "pins_roland": [
+       [
+        171.3353,
+        264.2053
+       ],
+       [
+        173.8753,
+        264.2053
+       ],
+       [
+        176.4153,
+        264.2053
+       ],
+       [
+        178.9553,
+        264.2053
+       ],
+       [
+        181.4953,
+        264.2053
+       ],
+       [
+        184.0353,
+        264.2053
+       ],
+       [
+        186.5753,
+        264.2053
+       ],
+       [
+        189.1153,
+        264.2053
+       ]
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [],
+       "copper_pins": 8,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        169.865,
+        262.735,
+        190.585,
+        265.675
+       ]
+      }
+     },
+     "B_roland_pads": {
+      "pins_roland": [
+       [
+        176.0892,
+        269.2383
+       ],
+       [
+        178.6292,
+        269.2344
+       ],
+       [
+        181.1692,
+        269.2305
+       ],
+       [
+        183.7092,
+        269.2267
+       ],
+       [
+        186.2492,
+        269.2228
+       ],
+       [
+        188.7892,
+        269.219
+       ],
+       [
+        191.3292,
+        269.2151
+       ],
+       [
+        193.8692,
+        269.2113
+       ]
+      ],
+      "pins_euro": [
+       [
+        153.6539,
+        187.333
+       ],
+       [
+        156.1939,
+        187.3291
+       ],
+       [
+        158.7339,
+        187.3252
+       ],
+       [
+        161.2739,
+        187.3214
+       ],
+       [
+        163.8139,
+        187.3175
+       ],
+       [
+        166.3539,
+        187.3137
+       ],
+       [
+        168.8939,
+        187.3098
+       ],
+       [
+        171.4339,
+        187.306
+       ]
+      ],
+      "axis_deg": -0.09,
+      "pad_pitch_mm": 2.507,
+      "max_pin_to_pad_mm": 0.14,
+      "pad_coordinate_status": [
+       "scan"
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [],
+       "copper_pins": 8,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        174.619,
+        267.741,
+        195.339,
+        270.708
+       ]
+      }
+     },
+     "issues": {
+      "A": [
+       "медь Roland у 8 выводов"
+      ],
+      "B": []
+     },
+     "recommendation": "B",
+     "why": "на площадках Roland того же назначения (P26–P33): медь Roland уже подходит к ним; шаг площадок 2.507 мм против 2.54 — вывод до 0.14 мм от центра площадки"
+    },
+    {
+     "ref": "J9",
+     "value": "Conn_01x08",
+     "side": "F",
+     "n_pins": 8,
+     "function": [
+      "клавиатура"
+     ],
+     "roland_pads": [
+      "P34",
+      "P35",
+      "P36",
+      "P37",
+      "P38",
+      "P39",
+      "P40",
+      "P41"
+     ],
+     "A_reva_place": {
+      "pins_euro": [
+       [
+        147.64,
+        201.7
+       ],
+       [
+        150.18,
+        201.7
+       ],
+       [
+        152.72,
+        201.7
+       ],
+       [
+        155.26,
+        201.7
+       ],
+       [
+        157.8,
+        201.7
+       ],
+       [
+        160.34,
+        201.7
+       ],
+       [
+        162.88,
+        201.7
+       ],
+       [
+        165.42,
+        201.7
+       ]
+      ],
+      "pins_roland": [
+       [
+        170.0753,
+        283.6053
+       ],
+       [
+        172.6153,
+        283.6053
+       ],
+       [
+        175.1553,
+        283.6053
+       ],
+       [
+        177.6953,
+        283.6053
+       ],
+       [
+        180.2353,
+        283.6053
+       ],
+       [
+        182.7753,
+        283.6053
+       ],
+       [
+        185.3153,
+        283.6053
+       ],
+       [
+        187.8553,
+        283.6053
+       ]
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [],
+       "copper_pins": 8,
+       "part_pads": [
+        "D17",
+        "D18",
+        "D19",
+        "D20",
+        "D21",
+        "D22",
+        "D23"
+       ],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        168.605,
+        282.135,
+        189.325,
+        285.075
+       ]
+      }
+     },
+     "B_roland_pads": {
+      "pins_roland": [
+       [
+        174.8241,
+        287.6808
+       ],
+       [
+        177.3641,
+        287.6885
+       ],
+       [
+        179.9041,
+        287.6963
+       ],
+       [
+        182.444,
+        287.7041
+       ],
+       [
+        184.984,
+        287.7118
+       ],
+       [
+        187.524,
+        287.7196
+       ],
+       [
+        190.064,
+        287.7274
+       ],
+       [
+        192.604,
+        287.7352
+       ]
+      ],
+      "pins_euro": [
+       [
+        152.3888,
+        205.7755
+       ],
+       [
+        154.9288,
+        205.7832
+       ],
+       [
+        157.4688,
+        205.791
+       ],
+       [
+        160.0087,
+        205.7988
+       ],
+       [
+        162.5487,
+        205.8065
+       ],
+       [
+        165.0887,
+        205.8143
+       ],
+       [
+        167.6287,
+        205.8221
+       ],
+       [
+        170.1687,
+        205.8299
+       ]
+      ],
+      "axis_deg": 0.18,
+      "pad_pitch_mm": 2.508,
+      "max_pin_to_pad_mm": 0.191,
+      "pad_coordinate_status": [
+       "estimate",
+       "scan"
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [],
+       "copper_pins": 8,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        173.354,
+        286.211,
+        194.074,
+        289.205
+       ]
+      }
+     },
+     "issues": {
+      "A": [
+       "площадки D17, D18, D19, D20, D21, D22",
+       "медь Roland у 8 выводов"
+      ],
+      "B": []
+     },
+     "recommendation": "B",
+     "why": "на площадках Roland того же назначения (P34–P41): медь Roland уже подходит к ним; шаг площадок 2.508 мм против 2.54 — вывод до 0.191 мм от центра площадки"
+    },
+    {
+     "ref": "J10",
+     "value": "Conn_01x05",
+     "side": "F",
+     "n_pins": 5,
+     "function": [
+      "бендер OPH178-1, октава/портаменто"
+     ],
+     "roland_pads": [
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P25"
+     ],
+     "A_reva_place": {
+      "pins_euro": [
+       [
+        126.74,
+        177.8
+       ],
+       [
+        129.28,
+        177.8
+       ],
+       [
+        131.82,
+        177.8
+       ],
+       [
+        134.36,
+        177.8
+       ],
+       [
+        136.9,
+        177.8
+       ]
+      ],
+      "pins_roland": [
+       [
+        149.1753,
+        259.7053
+       ],
+       [
+        151.7153,
+        259.7053
+       ],
+       [
+        154.2553,
+        259.7053
+       ],
+       [
+        156.7953,
+        259.7053
+       ],
+       [
+        159.3353,
+        259.7053
+       ]
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [],
+       "copper_pins": 0,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        147.705,
+        258.235,
+        160.805,
+        261.175
+       ]
+      }
+     },
+     "B_roland_pads": {
+      "pins_roland": [
+       [
+        154.9338,
+        265.059
+       ],
+       [
+        157.4738,
+        265.0753
+       ],
+       [
+        160.0137,
+        265.0916
+       ],
+       [
+        162.5537,
+        265.1079
+       ],
+       [
+        165.0936,
+        265.1242
+       ]
+      ],
+      "pins_euro": [
+       [
+        132.4985,
+        183.1537
+       ],
+       [
+        135.0385,
+        183.17
+       ],
+       [
+        137.5784,
+        183.1863
+       ],
+       [
+        140.1184,
+        183.2026
+       ],
+       [
+        142.6583,
+        183.2189
+       ]
+      ],
+      "axis_deg": 0.37,
+      "pad_pitch_mm": 2.496,
+      "max_pin_to_pad_mm": 0.089,
+      "pad_coordinate_status": [
+       "estimate",
+       "scan"
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [],
+       "copper_pins": 5,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        153.464,
+        263.589,
+        166.564,
+        266.594
+       ]
+      }
+     },
+     "issues": {
+      "A": [],
+      "B": []
+     },
+     "recommendation": "B",
+     "why": "на площадках Roland того же назначения (P21–P25): медь Roland уже подходит к ним; шаг площадок 2.496 мм против 2.54 — вывод до 0.089 мм от центра площадки"
+    },
+    {
+     "ref": "J12",
+     "value": "Conn_01x04",
+     "side": "F",
+     "n_pins": 4,
+     "function": [
+      "клавиатура"
+     ],
+     "roland_pads": [
+      "P108",
+      "P107",
+      "P106",
+      "P105"
+     ],
+     "A_reva_place": {
+      "pins_euro": [
+       [
+        149.9,
+        230.52
+       ],
+       [
+        149.9,
+        233.06
+       ],
+       [
+        149.9,
+        235.6
+       ],
+       [
+        149.9,
+        238.14
+       ]
+      ],
+      "pins_roland": [
+       [
+        172.3353,
+        312.4253
+       ],
+       [
+        172.3353,
+        314.9653
+       ],
+       [
+        172.3353,
+        317.5053
+       ],
+       [
+        172.3353,
+        320.0453
+       ]
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [],
+       "copper_pins": 2,
+       "part_pads": [
+        "R51"
+       ],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        170.865,
+        310.955,
+        173.805,
+        321.515
+       ]
+      }
+     },
+     "B_roland_pads": {
+      "pins_roland": [
+       [
+        177.4493,
+        315.2892
+       ],
+       [
+        177.4322,
+        317.8292
+       ],
+       [
+        177.415,
+        320.3691
+       ],
+       [
+        177.3979,
+        322.9091
+       ]
+      ],
+      "pins_euro": [
+       [
+        155.014,
+        233.3839
+       ],
+       [
+        154.9969,
+        235.9239
+       ],
+       [
+        154.9797,
+        238.4638
+       ],
+       [
+        154.9626,
+        241.0038
+       ]
+      ],
+      "axis_deg": 90.39,
+      "pad_pitch_mm": 2.545,
+      "max_pin_to_pad_mm": 0.123,
+      "pad_coordinate_status": [
+       "scan"
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [],
+       "copper_pins": 4,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        175.928,
+        313.819,
+        178.919,
+        324.379
+       ]
+      }
+     },
+     "issues": {
+      "A": [
+       "площадки R51",
+       "медь Roland у 2 выводов"
+      ],
+      "B": []
+     },
+     "recommendation": "B",
+     "why": "на площадках Roland того же назначения (P108–P105): медь Roland уже подходит к ним; шаг площадок 2.545 мм против 2.54 — вывод до 0.123 мм от центра площадки"
+    },
+    {
+     "ref": "J13",
+     "value": "Conn_01x12",
+     "side": "F",
+     "n_pins": 12,
+     "function": [
+      "плата гнёзд A OPH178-2 / питание"
+     ],
+     "roland_pads": [
+      "P104",
+      "P103",
+      "P102",
+      "P101",
+      "P100",
+      "P99",
+      "P98",
+      "P97",
+      "P96",
+      "P95",
+      "P94",
+      "P93"
+     ],
+     "A_reva_place": {
+      "pins_euro": [
+       [
+        131.54,
+        242.7
+       ],
+       [
+        129.0,
+        242.7
+       ],
+       [
+        126.46,
+        242.7
+       ],
+       [
+        123.92,
+        242.7
+       ],
+       [
+        121.38,
+        242.7
+       ],
+       [
+        118.84,
+        242.7
+       ],
+       [
+        116.3,
+        242.7
+       ],
+       [
+        113.76,
+        242.7
+       ],
+       [
+        111.22,
+        242.7
+       ],
+       [
+        108.68,
+        242.7
+       ],
+       [
+        106.14,
+        242.7
+       ],
+       [
+        103.6,
+        242.7
+       ]
+      ],
+      "pins_roland": [
+       [
+        153.9753,
+        324.6053
+       ],
+       [
+        151.4353,
+        324.6053
+       ],
+       [
+        148.8953,
+        324.6053
+       ],
+       [
+        146.3553,
+        324.6053
+       ],
+       [
+        143.8153,
+        324.6053
+       ],
+       [
+        141.2753,
+        324.6053
+       ],
+       [
+        138.7353,
+        324.6053
+       ],
+       [
+        136.1953,
+        324.6053
+       ],
+       [
+        133.6553,
+        324.6053
+       ],
+       [
+        131.1153,
+        324.6053
+       ],
+       [
+        128.5753,
+        324.6053
+       ],
+       [
+        126.0353,
+        324.6053
+       ]
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [],
+       "copper_pins": 12,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        124.565,
+        323.135,
+        155.445,
+        326.075
+       ]
+      }
+     },
+     "B_roland_pads": {
+      "pins_roland": [
+       [
+        160.4511,
+        326.868
+       ],
+       [
+        157.9111,
+        326.8667
+       ],
+       [
+        155.3711,
+        326.8655
+       ],
+       [
+        152.8311,
+        326.8642
+       ],
+       [
+        150.2911,
+        326.8629
+       ],
+       [
+        147.7511,
+        326.8617
+       ],
+       [
+        145.2111,
+        326.8604
+       ],
+       [
+        142.6711,
+        326.8591
+       ],
+       [
+        140.1311,
+        326.8579
+       ],
+       [
+        137.5911,
+        326.8566
+       ],
+       [
+        135.0511,
+        326.8553
+       ],
+       [
+        132.5111,
+        326.8541
+       ]
+      ],
+      "pins_euro": [
+       [
+        138.0158,
+        244.9627
+       ],
+       [
+        135.4758,
+        244.9614
+       ],
+       [
+        132.9358,
+        244.9602
+       ],
+       [
+        130.3958,
+        244.9589
+       ],
+       [
+        127.8558,
+        244.9576
+       ],
+       [
+        125.3158,
+        244.9564
+       ],
+       [
+        122.7758,
+        244.9551
+       ],
+       [
+        120.2358,
+        244.9538
+       ],
+       [
+        117.6958,
+        244.9526
+       ],
+       [
+        115.1558,
+        244.9513
+       ],
+       [
+        112.6158,
+        244.95
+       ],
+       [
+        110.0758,
+        244.9488
+       ]
+      ],
+      "axis_deg": -179.97,
+      "pad_pitch_mm": 2.46,
+      "max_pin_to_pad_mm": 0.56,
+      "pad_coordinate_status": [
+       "estimate",
+       "scan"
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [
+        "H4"
+       ],
+       "copper_pins": 12,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        131.041,
+        325.384,
+        161.921,
+        328.338
+       ]
+      }
+     },
+     "issues": {
+      "A": [
+       "медь Roland у 12 выводов"
+      ],
+      "B": [
+       "зона H4",
+       "шаг площадок 2.46 мм: вывод до 0.56 мм от площадки"
+      ]
+     },
+     "recommendation": "5c",
+     "why": "у обоих мест помехи — решение пользователя на 5c"
+    },
+    {
+     "ref": "J14",
+     "value": "Conn_01x08",
+     "side": "F",
+     "n_pins": 8,
+     "function": [
+      "бендер OPH178-1"
+     ],
+     "roland_pads": [
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20"
+     ],
+     "A_reva_place": {
+      "pins_euro": [
+       [
+        93.02,
+        178.6
+       ],
+       [
+        95.56,
+        178.6
+       ],
+       [
+        98.1,
+        178.6
+       ],
+       [
+        100.64,
+        178.6
+       ],
+       [
+        103.18,
+        178.6
+       ],
+       [
+        105.72,
+        178.6
+       ],
+       [
+        108.26,
+        178.6
+       ],
+       [
+        110.8,
+        178.6
+       ]
+      ],
+      "pins_roland": [
+       [
+        115.4553,
+        260.5053
+       ],
+       [
+        117.9953,
+        260.5053
+       ],
+       [
+        120.5353,
+        260.5053
+       ],
+       [
+        123.0753,
+        260.5053
+       ],
+       [
+        125.6153,
+        260.5053
+       ],
+       [
+        128.1553,
+        260.5053
+       ],
+       [
+        130.6953,
+        260.5053
+       ],
+       [
+        133.2353,
+        260.5053
+       ]
+      ],
+      "check": {
+       "bus_reserve": [
+        "J15"
+       ],
+       "h_keepout": [],
+       "copper_pins": 8,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        113.985,
+        259.035,
+        134.705,
+        261.975
+       ]
+      }
+     },
+     "B_roland_pads": {
+      "pins_roland": [
+       [
+        122.9507,
+        265.0831
+       ],
+       [
+        125.4907,
+        265.0827
+       ],
+       [
+        128.0307,
+        265.0824
+       ],
+       [
+        130.5707,
+        265.082
+       ],
+       [
+        133.1107,
+        265.0816
+       ],
+       [
+        135.6507,
+        265.0813
+       ],
+       [
+        138.1907,
+        265.0809
+       ],
+       [
+        140.7307,
+        265.0806
+       ]
+      ],
+      "pins_euro": [
+       [
+        100.5154,
+        183.1778
+       ],
+       [
+        103.0554,
+        183.1774
+       ],
+       [
+        105.5954,
+        183.1771
+       ],
+       [
+        108.1354,
+        183.1767
+       ],
+       [
+        110.6754,
+        183.1763
+       ],
+       [
+        113.2154,
+        183.176
+       ],
+       [
+        115.7554,
+        183.1756
+       ],
+       [
+        118.2954,
+        183.1753
+       ]
+      ],
+      "axis_deg": -0.01,
+      "pad_pitch_mm": 2.475,
+      "max_pin_to_pad_mm": 0.248,
+      "pad_coordinate_status": [
+       "estimate",
+       "scan"
+      ],
+      "check": {
+       "bus_reserve": [],
+       "h_keepout": [
+        "H2"
+       ],
+       "copper_pins": 8,
+       "part_pads": [],
+       "unused_holes_near": 0,
+       "wire_pads": [],
+       "body_rect_roland": [
+        121.481,
+        263.611,
+        142.201,
+        266.553
+       ]
+      }
+     },
+     "issues": {
+      "A": [
+       "резерв шин J15",
+       "медь Roland у 8 выводов"
+      ],
+      "B": [
+       "зона H2"
+      ]
+     },
+     "recommendation": "5c",
+     "why": "у обоих мест помехи — решение пользователя на 5c"
+    }
+   ],
+   "bus_reserve": {
+    "layer": "F.Cu",
+    "why": "Task 5a, рекомендация 1: шины к шести межплатным разъёмам по F.Cu в полосе ≈ 5–6 мм под верхним краем; туда нельзя ставить другие разъёмы Rev-A и перемычки Roland",
+    "rects": [
+     {
+      "group": "control_1_12",
+      "connector": "J15",
+      "rect_euro": [
+       55.5,
+       176.53,
+       94.1,
+       184.094
+      ],
+      "rect_roland": [
+       77.935,
+       258.435,
+       116.536,
+       265.999
+      ]
+     },
+     {
+      "group": "control_42_48",
+      "connector": "J11",
+      "rect_euro": [
+       178.0,
+       176.83,
+       198.417,
+       184.762
+      ],
+      "rect_roland": [
+       200.435,
+       258.735,
+       220.852,
+       266.667
+      ]
+     },
+     {
+      "group": "control_57_61",
+      "connector": "J5",
+      "rect_euro": [
+       254.283,
+       177.59,
+       266.697,
+       185.498
+      ],
+      "rect_roland": [
+       276.718,
+       259.495,
+       289.132,
+       267.403
+      ]
+     },
+     {
+      "group": "control_62_69",
+      "connector": "J3",
+      "rect_euro": [
+       292.901,
+       176.99,
+       314.577,
+       185.101
+      ],
+      "rect_roland": [
+       315.336,
+       258.895,
+       337.012,
+       267.007
+      ]
+     },
+     {
+      "group": "control_74_82",
+      "connector": "J2",
+      "rect_euro": [
+       385.377,
+       177.68,
+       412.992,
+       185.36
+      ],
+      "rect_roland": [
+       407.813,
+       259.586,
+       435.428,
+       267.265
+      ]
+     },
+     {
+      "group": "control_83_92",
+      "connector": "J1",
+      "rect_euro": [
+       467.774,
+       177.58,
+       501.092,
+       185.369
+      ],
+      "rect_roland": [
+       490.21,
+       259.486,
+       523.528,
+       267.274
+      ]
+     }
+    ],
+    "band_euro_y": [
+     176.53,
+     185.498
+    ],
+    "unused_roland_holes_inside": [
+     {
+      "id": "c2280_2156",
+      "kind": "unclear",
+      "xy_mm": [
+       277.097,
+       261.991
+      ]
+     }
+    ]
+   },
+   "mounting_roland": "вопрос Q1",
+   "breadboard": "вопрос Q2",
+   "wire_pads_roland": "остаются (шлейф можно паять и проводом); у разъёмов из other_connectors с выбором B на них стоит разъём",
+   "counts": {
+    "interboard_connectors": 6,
+    "holes_H": 7,
+    "other_connectors": 9,
+    "parts_with_twin": 310,
+    "reva_only_parts": 2
+   }
+  }
+ },
+ "power_variant_notes": {
+  "status": "ожидает решений остановки 6 (сверка листа 9 со схемой Rev-A); поле зарезервировано",
+  "candidates": [
+   {
+    "where": "блок питания Roland: T1, TR1, TR2, D1–D3, D5, R1, R8, R9, C5, C6, C14",
+    "orig": "по листу 9 (Task 6b)",
+    "euro": "нет в Rev-A (питание Eurorack)",
+    "copper": "медь Roland этого блока в euro не нужна или разрывается; отверстия этих деталей — в unused_holes placement.json"
+   },
+   {
+    "where": "JP1 (R102 — +15V)",
+    "orig": "нет",
+    "euro": "есть (Rev-A)"
+   },
+   {
+    "where": "R162",
+    "orig": "нет",
+    "euro": "есть (Rev-A)"
+   },
+   {
+    "where": "96 безымянных площадок Rev-A (69 питание, 24 прочие, 3 NPTH)",
+    "orig": "нет",
+    "euro": "решение после остановки 6 (reva-extras.json A2)"
+   }
+  ],
+  "how": "перемычки 0 Ом / DNP или медь варианта — по решению; связность «одна медь» (план, п. 10) записывает исключения здесь"
+ },
+ "questions_5c": [
+  {
+   "id": "Q1",
+   "question": "Крепёжные отверстия Roland MH1–MH7 в варианте euro — ставить?",
+   "context": "В euro плата крепится к control board через H1–H7 Rev-A (стойки, как у Rev-A). MH1–MH7 — крепёж в корпусе SH-101; в 4U-корпусе Eurorack ответных стоек нет. Зона под винт r 3.80 мм (Task 5a). Медь Roland обходит MH по рисунку (кольцо без меди).",
+   "per_hole": [
+    {
+     "id": "MH1",
+     "roland_xy": [
+      75.449,
+      311.595
+     ],
+     "euro_xy": [
+      53.0134,
+      229.6901
+     ],
+     "nearest_H": "H7",
+     "dist_to_H_mm": 10.61,
+     "overlaps_H_keepout": false,
+     "copper_dist_mm": 3.21,
+     "part_pad_dist_mm": 8.64,
+     "bus_reserve": [],
+     "inside_reva_outline": true,
+     "free_for_screw": false
+    },
+    {
+     "id": "MH2",
+     "roland_xy": [
+      150.16,
+      267.556
+     ],
+     "euro_xy": [
+      127.7246,
+      185.6507
+     ],
+     "nearest_H": "H2",
+     "dist_to_H_mm": 8.33,
+     "overlaps_H_keepout": false,
+     "copper_dist_mm": 3.94,
+     "part_pad_dist_mm": 6.44,
+     "bus_reserve": [],
+     "inside_reva_outline": true,
+     "free_for_screw": true
+    },
+    {
+     "id": "MH3",
+     "roland_xy": [
+      163.906,
+      331.806
+     ],
+     "euro_xy": [
+      141.4707,
+      249.9005
+     ],
+     "nearest_H": "H4",
+     "dist_to_H_mm": 6.21,
+     "overlaps_H_keepout": true,
+     "copper_dist_mm": 3.32,
+     "part_pad_dist_mm": 6.88,
+     "bus_reserve": [],
+     "inside_reva_outline": true,
+     "free_for_screw": false
+    },
+    {
+     "id": "MH4",
+     "roland_xy": [
+      293.155,
+      267.7
+     ],
+     "euro_xy": [
+      270.7201,
+      185.7944
+     ],
+     "nearest_H": "H3",
+     "dist_to_H_mm": 5.34,
+     "overlaps_H_keepout": true,
+     "copper_dist_mm": 0.9,
+     "part_pad_dist_mm": 6.59,
+     "bus_reserve": [],
+     "inside_reva_outline": true,
+     "free_for_screw": false
+    },
+    {
+     "id": "MH5",
+     "roland_xy": [
+      365.802,
+      329.069
+     ],
+     "euro_xy": [
+      343.3664,
+      247.1638
+     ],
+     "nearest_H": "H5",
+     "dist_to_H_mm": 4.53,
+     "overlaps_H_keepout": true,
+     "copper_dist_mm": 3.7,
+     "part_pad_dist_mm": 18.38,
+     "bus_reserve": [],
+     "inside_reva_outline": true,
+     "free_for_screw": false
+    },
+    {
+     "id": "MH6",
+     "roland_xy": [
+      440.887,
+      268.089
+     ],
+     "euro_xy": [
+      418.4517,
+      186.1837
+     ],
+     "nearest_H": "H1",
+     "dist_to_H_mm": 7.99,
+     "overlaps_H_keepout": false,
+     "copper_dist_mm": 4.59,
+     "part_pad_dist_mm": 5.75,
+     "bus_reserve": [],
+     "inside_reva_outline": true,
+     "free_for_screw": true
+    },
+    {
+     "id": "MH7",
+     "roland_xy": [
+      517.304,
+      318.227
+     ],
+     "euro_xy": [
+      494.8691,
+      236.3221
+     ],
+     "nearest_H": "H6",
+     "dist_to_H_mm": 9.78,
+     "overlaps_H_keepout": false,
+     "copper_dist_mm": 5.63,
+     "part_pad_dist_mm": 8.15,
+     "bus_reserve": [],
+     "inside_reva_outline": true,
+     "free_for_screw": true
+    }
+   ],
+   "options": [
+    {
+     "id": "a",
+     "text": "не ставить (только H1–H7)",
+     "consequences": "ничего не мешает; 0 лишних отверстий; плата euro не встаёт в корпус SH-101 (и не должна)"
+    },
+    {
+     "id": "b",
+     "text": "поставить все MH1–MH7 как NPTH 3.2 (без винтов)",
+     "consequences": "+7 отверстий; рядом с H: MH1→H7 10.61, MH2→H2 8.33, MH3→H4 6.21, MH4→H3 5.34, MH5→H5 4.53, MH6→H1 7.99, MH7→H6 9.78 мм; свободно под винт 3 из 7; механического смысла в euro нет, только «как у Roland»"
+    },
+    {
+     "id": "c",
+     "text": "поставить только свободные (без меди, деталей и резерва шин в r 3.8 мм)",
+     "consequences": "3 отверстий: MH2, MH6, MH7"
+    }
+   ],
+   "recommendation": "a"
+  },
+  {
+   "id": "Q2",
+   "question": "Макетное поле Rev-A (156 площадок, 12 × 13, шаг 2.54) в варианте euro — ставить?",
+   "context": "На рисунке Roland макетного поля нет; в orig его нет по спецификации. На месте Rev-A поле лежит в вырезе под S1 (левый верхний угол), вне края Roland.",
+   "reva_place": {
+    "bbox_euro": [
+     22.86,
+     177.8,
+     50.8,
+     208.28
+    ],
+    "bbox_roland": [
+     45.3,
+     259.71,
+     73.24,
+     290.19
+    ],
+    "pads": 156,
+    "inside_roland_edge": 0,
+    "min_dist_to_roland_edge_mm": 5.01,
+    "min_dist_to_roland_copper_mm": 6.55,
+    "on_roland_copper": 0,
+    "near_part_pads": 0,
+    "in_bus_reserve": 0,
+    "in_H_keepout": 0,
+    "connector_bodies": [],
+    "free": 156
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": "не ставить",
+     "consequences": "0 площадок; место в вырезе S1 пустое"
+    },
+    {
+     "id": "b",
+     "text": "на месте Rev-A целиком (как в Rev-A, без цепей)",
+     "consequences": "156 из 156 свободны; на меди Roland 0, у площадок деталей 0, в резерве шин 0, в зонах H 0, разъёмы: нет; до края Roland ≥ 5.0 мм, до меди Roland ≥ 6.6 мм — медь Roland не трогается"
+    },
+    {
+     "id": "c",
+     "text": "меньше поле (часть столбцов/рядов)",
+     "consequences": "то же место, меньше площадок; смысл — только если место нужно под другое (сейчас не нужно)"
+    }
+   ],
+   "recommendation": "b"
+  },
+  {
+   "id": "Q3",
+   "question": "71 деталей, у которых на рисунке не видно всех отверстий (выводы под знаком корпуса, буквами или краской): как ставить?",
+   "context": "Место таких деталей — по найденным выводам и прогнозу из Rev-A с местной поправкой по соседям (ошибка прогноза на отложенных деталях: медиана 0.169 мм, p90 0.407 мм).",
+   "parts": [
+    {
+     "ref": "C1",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C10",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C12",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C13",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C15",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C16",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C17",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C18",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C19",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C20",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C21",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C22",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C23",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C24",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C26",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C27",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C3",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C34",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C35",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C36",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C38",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C39",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C40",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C41",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C48",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C49",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C50",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C51",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C52",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C53",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C54",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C57",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C58",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "C59",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C7",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "C8",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "D16",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "D24",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "D8",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "Q11",
+     "status": "not_found",
+     "found": "0/3"
+    },
+    {
+     "ref": "Q14",
+     "status": "partial",
+     "found": "2/3"
+    },
+    {
+     "ref": "Q22",
+     "status": "partial",
+     "found": "1/3"
+    },
+    {
+     "ref": "Q23",
+     "status": "not_found",
+     "found": "0/3"
+    },
+    {
+     "ref": "Q25",
+     "status": "not_found",
+     "found": "0/3"
+    },
+    {
+     "ref": "Q29",
+     "status": "partial",
+     "found": "2/3"
+    },
+    {
+     "ref": "Q3",
+     "status": "partial",
+     "found": "1/3"
+    },
+    {
+     "ref": "Q33",
+     "status": "not_found",
+     "found": "0/3"
+    },
+    {
+     "ref": "Q5",
+     "status": "partial",
+     "found": "2/3"
+    },
+    {
+     "ref": "Q8",
+     "status": "partial",
+     "found": "2/3"
+    },
+    {
+     "ref": "R10",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "R100",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "R101",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "R104",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "R114",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "R12",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "R147",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "R15",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "R163",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "R164",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "R199",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "R34",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "R71",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "R77",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "R85",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "R87",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "R88",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "R90",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "R93",
+     "status": "partial",
+     "found": "1/2"
+    },
+    {
+     "ref": "R98",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "TH1",
+     "status": "not_found",
+     "found": "0/2"
+    },
+    {
+     "ref": "U12",
+     "status": "not_found",
+     "found": "0/8"
+    }
+   ],
+   "options": [
+    {
+     "id": "a",
+     "text": "принять прогноз; медь Roland у этих выводов подогнать на месте (Task 9–11)",
+     "consequences": "работы сейчас нет; ошибка места до ≈ 0.4 мм (p90), у отдельных до ≈ 0.7"
+    },
+    {
+     "id": "b",
+     "text": "ручная проверка по увеличенным вырезкам скана (центр знака корпуса, кольцо площадки)",
+     "consequences": "71 вырезок, правки в data/curation.json с причиной"
+    },
+    {
+     "id": "c",
+     "text": "серый скан страницы 8 на 600–1200 dpi (если найдётся бумажный мануал)",
+     "consequences": "закрывает и это, и узкие зазоры; зависит от источника"
+    }
+   ],
+   "recommendation": "a, затем b для деталей у межплатных разъёмов и в тесных местах"
+  },
+  {
+   "id": "Q4",
+   "question": "Остальные разъёмы Rev-A в euro (J4, J6–J10, J12–J14): места",
+   "context": "A — место Rev-A (перенесено сдвигом), B — на площадках проводов Roland того же назначения (reva-extras.json connector_pins); длины кабелей к плиткам 1U — Task 14b.",
+   "proposed": {
+    "J4": {
+     "choice": "B",
+     "why": "на площадках Roland того же назначения (P70–P73): медь Roland уже подходит к ним; шаг площадок 2.49 мм против 2.54 — вывод до 0.076 мм от центра площадки",
+     "issues": {
+      "A": [
+       "резерв шин J3",
+       "медь Roland у 4 выводов"
+      ],
+      "B": []
+     }
+    },
+    "J6": {
+     "choice": "B",
+     "why": "на площадках Roland того же назначения (P109–P111): медь Roland уже подходит к ним; шаг площадок 2.532 мм против 2.54 — вывод до 0.008 мм от центра площадки",
+     "issues": {
+      "A": [
+       "площадки U15",
+       "медь Roland у 1 выводов"
+      ],
+      "B": []
+     }
+    },
+    "J7": {
+     "choice": "B",
+     "why": "на площадках Roland того же назначения (P49–P56): медь Roland уже подходит к ним; шаг площадок 2.488 мм против 2.54 — вывод до 0.204 мм от центра площадки",
+     "issues": {
+      "A": [
+       "медь Roland у 8 выводов"
+      ],
+      "B": []
+     }
+    },
+    "J8": {
+     "choice": "B",
+     "why": "на площадках Roland того же назначения (P26–P33): медь Roland уже подходит к ним; шаг площадок 2.507 мм против 2.54 — вывод до 0.14 мм от центра площадки",
+     "issues": {
+      "A": [
+       "медь Roland у 8 выводов"
+      ],
+      "B": []
+     }
+    },
+    "J9": {
+     "choice": "B",
+     "why": "на площадках Roland того же назначения (P34–P41): медь Roland уже подходит к ним; шаг площадок 2.508 мм против 2.54 — вывод до 0.191 мм от центра площадки",
+     "issues": {
+      "A": [
+       "площадки D17, D18, D19, D20, D21, D22",
+       "медь Roland у 8 выводов"
+      ],
+      "B": []
+     }
+    },
+    "J10": {
+     "choice": "B",
+     "why": "на площадках Roland того же назначения (P21–P25): медь Roland уже подходит к ним; шаг площадок 2.496 мм против 2.54 — вывод до 0.089 мм от центра площадки",
+     "issues": {
+      "A": [],
+      "B": []
+     }
+    },
+    "J12": {
+     "choice": "B",
+     "why": "на площадках Roland того же назначения (P108–P105): медь Roland уже подходит к ним; шаг площадок 2.545 мм против 2.54 — вывод до 0.123 мм от центра площадки",
+     "issues": {
+      "A": [
+       "площадки R51",
+       "медь Roland у 2 выводов"
+      ],
+      "B": []
+     }
+    }
+   },
+   "open": [
+    {
+     "ref": "J13",
+     "pads": "P104–P93",
+     "issues": {
+      "A": [
+       "медь Roland у 12 выводов"
+      ],
+      "B": [
+       "зона H4",
+       "шаг площадок 2.46 мм: вывод до 0.56 мм от площадки"
+      ]
+     },
+     "options": [
+      {
+       "id": "A",
+       "text": "место Rev-A",
+       "consequences": "медь Roland у 12 выводов — медь Roland под выводами разрезать/обвести на месте, к площадкам Roland новые дорожки"
+      },
+      {
+       "id": "B",
+       "text": "на площадках P104–P93",
+       "consequences": "зона H4; шаг площадок 2.46 мм: вывод до 0.56 мм от площадки — у зоны H: пластиковая стойка/винт или сдвиг разъёма на 1–2 мм"
+      },
+      {
+       "id": "C",
+       "text": "разъём в свободном месте у края, к площадкам Roland — провода или дорожки",
+       "consequences": "место ищется в Task 13c; длиннее связи"
+      }
+     ]
+    },
+    {
+     "ref": "J14",
+     "pads": "P13–P20",
+     "issues": {
+      "A": [
+       "резерв шин J15",
+       "медь Roland у 8 выводов"
+      ],
+      "B": [
+       "зона H2"
+      ]
+     },
+     "options": [
+      {
+       "id": "A",
+       "text": "место Rev-A",
+       "consequences": "резерв шин J15; медь Roland у 8 выводов — медь Roland под выводами разрезать/обвести на месте, к площадкам Roland новые дорожки"
+      },
+      {
+       "id": "B",
+       "text": "на площадках P13–P20",
+       "consequences": "зона H2 — у зоны H: пластиковая стойка/винт или сдвиг разъёма на 1–2 мм"
+      },
+      {
+       "id": "C",
+       "text": "разъём в свободном месте у края, к площадкам Roland — провода или дорожки",
+       "consequences": "место ищется в Task 13c; длиннее связи"
+      }
+     ]
+    }
+   ],
+   "recommendation": {
+    "J13": "C",
+    "J14": "B"
+   }
+  }
+ ],
+ "inputs": {
+  "mechanical/roland-copper/synth/data/placement.json": "a8115281600d5458556fac34bdce3a9e06d05770327386c54f86c905691d95e4",
+  "mechanical/roland-copper/synth/work/reva.json": "0a75a5a9b6761feb9ef1ea53b55850f4203e18c3a87d8039d679e7ffe9a20fd3",
+  "mechanical/roland-copper/synth/data/reva-extras.json": "ea488cfa792fbfbe7e45d023a0227376a625efb99811b4134ec276aa05ad5489",
+  "mechanical/roland-copper/synth/data/wire_pads_mm.json": "6dec8658d8ebd3c2656c85a236cdaa707622476ff2b10f99ee459af2933521d6",
+  "mechanical/roland-copper/synth/data/outline_mm.json": "fe1a025608dfa2b93dbe1b08870739ff0ac8cfe6fd7c170120c088e2b2222757",
+  "mechanical/roland-copper/synth/data/frame-euro.json": "7ee3bfe8c1546fbd0d1433a7edb55309a90f0e74f8225ffe717cd66e5e4bcfd4",
+  "mechanical/roland-copper/synth/sc/variants.py": "d31bfdfb0ae0dbe9f876f02409dc15bda060b651b4a5f1443a3eff9b8f79a109"
+ }
+}

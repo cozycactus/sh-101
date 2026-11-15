@@ -1,0 +1,1494 @@
+{
+  "region": "S2 CPU TMP80C49, keyboard matrix, IC8 and TR15–21; scan_px [1750, 1560, 1260, 1500]",
+  "source": "mechanical/routing/sm-p9-synth-schematic-300dpi-gray.jpg",
+  "parts": [
+    {
+      "ref": "IC6",
+      "value": "TMP80C49P-6-7301",
+      "type": "IC",
+      "note": "~[2200,2170] scan_px. Над прямоугольником написано TMP80C49, полная маркировка из таблицы. Тип — таблица справа листа."
+    },
+    {
+      "ref": "IC8",
+      "value": "HD14556B",
+      "type": "IC",
+      "note": "~[2740,1880] scan_px. На прямоугольнике 4556. Правые выводы питания без цифр; не присвоены по справочнику. Тип — таблица справа листа."
+    },
+    {
+      "ref": "X1",
+      "value": "",
+      "type": "crystal",
+      "note": "~[2040,2340] scan_px. Кварц/резонатор между Xtal pin 2/3 IC6; частота и маркировка не напечатаны."
+    },
+    {
+      "ref": "R40",
+      "value": "3.3k",
+      "type": "resistor",
+      "note": "~[2070,2500] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R41",
+      "value": "100k",
+      "type": "resistor",
+      "note": "~[1890,2470] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R42",
+      "value": "100k",
+      "type": "resistor",
+      "note": "~[1950,2470] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R43",
+      "value": "100k",
+      "type": "resistor",
+      "note": "~[1980,2390] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R44",
+      "value": "33k",
+      "type": "resistor",
+      "note": "~[1960,2520] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R47",
+      "value": "22k",
+      "type": "resistor",
+      "note": "~[1830,1840] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R49",
+      "value": "100k",
+      "type": "resistor",
+      "note": "~[1950,1930] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R51",
+      "value": "100k",
+      "type": "resistor",
+      "note": "~[2150,2490] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R52",
+      "value": "470k",
+      "type": "resistor",
+      "note": "~[2070,2530] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R48",
+      "value": "100k",
+      "type": "resistor",
+      "note": "~[2510,1860] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R50",
+      "value": "100k",
+      "type": "resistor",
+      "note": "~[2460,1930] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R64",
+      "value": "150",
+      "type": "resistor",
+      "note": "~[2400,2020] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R66",
+      "value": "150",
+      "type": "resistor",
+      "note": "~[2420,2020] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R53",
+      "value": "150",
+      "type": "resistor",
+      "note": "~[2345,2615] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R54",
+      "value": "150",
+      "type": "resistor",
+      "note": "~[2325,2615] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R55",
+      "value": "150",
+      "type": "resistor",
+      "note": "~[2302,2615] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R56",
+      "value": "150",
+      "type": "resistor",
+      "note": "~[2279,2615] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R68",
+      "value": "33k",
+      "type": "resistor",
+      "note": "~[2660,1800] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R69",
+      "value": "33k",
+      "type": "resistor",
+      "note": "~[2600,1800] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R76",
+      "value": "33k",
+      "type": "resistor",
+      "note": "~[2730,1800] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R77",
+      "value": "33k",
+      "type": "resistor",
+      "note": "~[2790,1800] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R78",
+      "value": "33k",
+      "type": "resistor",
+      "note": "~[2850,1800] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R79",
+      "value": "33k",
+      "type": "resistor",
+      "note": "~[2910,1800] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R80",
+      "value": "33k",
+      "type": "resistor",
+      "note": "~[2970,1800] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "C16",
+      "value": "2.2/50",
+      "type": "capacitor polarized",
+      "note": "~[1905,2280] scan_px. Полярность — по символу/пометке у соответствующего узла; Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C17",
+      "value": "10/16",
+      "type": "capacitor polarized",
+      "note": "~[1905,2370] scan_px. Полярность — по символу/пометке у соответствующего узла; Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C18",
+      "value": "10/16",
+      "type": "capacitor polarized",
+      "note": "~[2010,2060] scan_px. Полярность — по символу/пометке у соответствующего узла; Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C20",
+      "value": "1/50",
+      "type": "capacitor polarized",
+      "note": "~[2180,2560] scan_px. Полярность — по символу/пометке у соответствующего узла; Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C21",
+      "value": "1/50",
+      "type": "capacitor polarized",
+      "note": "~[2065,2570] scan_px. Полярность — по символу/пометке у соответствующего узла; Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C22",
+      "value": "2.2/50",
+      "type": "capacitor polarized",
+      "note": "~[2010,2570] scan_px. Полярность — по символу/пометке у соответствующего узла; Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C25",
+      "value": "2.2/50",
+      "type": "capacitor polarized",
+      "note": "~[2755,2215] scan_px. Полярность — по символу/пометке у соответствующего узла; Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C19",
+      "value": "",
+      "type": "dual capacitor",
+      "note": "~[2050,2340] scan_px. Две емкости в общей рамке, общий вывод к GND; внешние к IC6.2/IC6.3. Номинал не напечатан, это одна обозначенная сборка C19."
+    },
+    {
+      "ref": "TR9",
+      "value": "2SC1815GR",
+      "type": "transistor NPN",
+      "note": "~[1830,1930] scan_px.  Тип — таблица справа листа, стрелка — по символу."
+    },
+    {
+      "ref": "TR10",
+      "value": "2SC1815GR",
+      "type": "transistor NPN",
+      "note": "~[2460,1930] scan_px.  Тип — таблица справа листа, стрелка — по символу."
+    },
+    {
+      "ref": "TR12",
+      "value": "2SC1815GR",
+      "type": "transistor NPN",
+      "note": "~[1950,2460] scan_px.  Тип — таблица справа листа, стрелка — по символу."
+    },
+    {
+      "ref": "TR13",
+      "value": "2SC1815GR",
+      "type": "transistor NPN",
+      "note": "~[2220,2530] scan_px.  Тип — таблица справа листа, стрелка — по символу."
+    },
+    {
+      "ref": "TR14",
+      "value": "2SC1815GR",
+      "type": "transistor NPN",
+      "note": "~[2160,2560] scan_px.  Тип — таблица справа листа, стрелка — по символу."
+    },
+    {
+      "ref": "TR15",
+      "value": "2SC1815GR",
+      "type": "transistor NPN",
+      "note": "~[2520,1690] scan_px. B вниз, E вправо, C влево; коллектор следующего соединен с эмиттером предыдущего. Тип — таблица справа листа, стрелка — по символу."
+    },
+    {
+      "ref": "TR16",
+      "value": "2SC1815GR",
+      "type": "transistor NPN",
+      "note": "~[2585,1690] scan_px. B вниз, E вправо, C влево; коллектор следующего соединен с эмиттером предыдущего. Тип — таблица справа листа, стрелка — по символу."
+    },
+    {
+      "ref": "TR17",
+      "value": "2SC1815GR",
+      "type": "transistor NPN",
+      "note": "~[2650,1690] scan_px. B вниз, E вправо, C влево; коллектор следующего соединен с эмиттером предыдущего. Тип — таблица справа листа, стрелка — по символу."
+    },
+    {
+      "ref": "TR18",
+      "value": "2SC1815GR",
+      "type": "transistor NPN",
+      "note": "~[2715,1690] scan_px. B вниз, E вправо, C влево; коллектор следующего соединен с эмиттером предыдущего. Тип — таблица справа листа, стрелка — по символу."
+    },
+    {
+      "ref": "TR19",
+      "value": "2SC1815GR",
+      "type": "transistor NPN",
+      "note": "~[2780,1690] scan_px. B вниз, E вправо, C влево; коллектор следующего соединен с эмиттером предыдущего. Тип — таблица справа листа, стрелка — по символу."
+    },
+    {
+      "ref": "TR20",
+      "value": "2SC1815GR",
+      "type": "transistor NPN",
+      "note": "~[2845,1690] scan_px. B вниз, E вправо, C влево; коллектор следующего соединен с эмиттером предыдущего. Тип — таблица справа листа, стрелка — по символу."
+    },
+    {
+      "ref": "TR21",
+      "value": "2SC1815GR",
+      "type": "transistor NPN",
+      "note": "~[2910,1690] scan_px. B вниз, E вправо, C влево; коллектор следующего соединен с эмиттером предыдущего. Тип — таблица справа листа, стрелка — по символу."
+    },
+    {
+      "ref": "D16",
+      "value": "1S2473",
+      "type": "diode",
+      "note": "~[2250,1680] scan_px.  Тип — таблица справа; координаты группы."
+    },
+    {
+      "ref": "D17",
+      "value": "1S2473",
+      "type": "diode",
+      "note": "~[2250,1680] scan_px.  Тип — таблица справа; координаты группы."
+    },
+    {
+      "ref": "D18",
+      "value": "1S2473",
+      "type": "diode",
+      "note": "~[2250,1680] scan_px.  Тип — таблица справа; координаты группы."
+    },
+    {
+      "ref": "D19",
+      "value": "1S2473",
+      "type": "diode",
+      "note": "~[2250,1680] scan_px.  Тип — таблица справа; координаты группы."
+    },
+    {
+      "ref": "D20",
+      "value": "1S2473",
+      "type": "diode",
+      "note": "~[2250,1680] scan_px.  Тип — таблица справа; координаты группы."
+    },
+    {
+      "ref": "D21",
+      "value": "1S2473",
+      "type": "diode",
+      "note": "~[2250,1680] scan_px.  Тип — таблица справа; координаты группы."
+    },
+    {
+      "ref": "D22",
+      "value": "1S2473",
+      "type": "diode",
+      "note": "~[2250,1680] scan_px.  Тип — таблица справа; координаты группы."
+    },
+    {
+      "ref": "D23",
+      "value": "1S2473",
+      "type": "diode",
+      "note": "~[2250,1680] scan_px.  Тип — таблица справа; координаты группы."
+    },
+    {
+      "ref": "D24",
+      "value": "1S2473",
+      "type": "diode",
+      "note": "~[2250,1680] scan_px.  Тип — таблица справа; координаты группы."
+    },
+    {
+      "ref": "D25",
+      "value": "1S2473",
+      "type": "diode",
+      "note": "~[2250,1680] scan_px.  Тип — таблица справа; координаты группы."
+    },
+    {
+      "ref": "D26",
+      "value": "1S2473",
+      "type": "diode",
+      "note": "~[2250,1680] scan_px.  Тип — таблица справа; координаты группы."
+    },
+    {
+      "ref": "D27",
+      "value": "1S2473",
+      "type": "diode",
+      "note": "~[2250,1680] scan_px.  Тип — таблица справа; координаты группы."
+    },
+    {
+      "ref": "D28",
+      "value": "1S2473",
+      "type": "diode",
+      "note": "~[2250,1680] scan_px.  Тип — таблица справа; координаты группы."
+    },
+    {
+      "ref": "D29",
+      "value": "1S2473",
+      "type": "diode",
+      "note": "~[2250,1680] scan_px.  Тип — таблица справа; координаты группы."
+    },
+    {
+      "ref": "P21",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P22",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P23",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P24",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P25",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P26",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P27",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P28",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P29",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P30",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P31",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P32",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P33",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P34",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P35",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P36",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P37",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P38",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P39",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P40",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P41",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P42",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P43",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P44",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P45",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P46",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P47",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P48",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P49",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P50",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P51",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P52",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P53",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P54",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P55",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P56",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,1600] scan_px. P21–25 к BENDER; P34–41 к KEYBOARD; остальные верхние ленты к control board."
+    },
+    {
+      "ref": "P105",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,2910] scan_px. to KEYBOARD; индивидуальные названия кроме номеров не напечатаны."
+    },
+    {
+      "ref": "P106",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,2910] scan_px. to KEYBOARD; индивидуальные названия кроме номеров не напечатаны."
+    },
+    {
+      "ref": "P107",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,2910] scan_px. to KEYBOARD; индивидуальные названия кроме номеров не напечатаны."
+    },
+    {
+      "ref": "P108",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[2300,2910] scan_px. to KEYBOARD; индивидуальные названия кроме номеров не напечатаны."
+    }
+  ],
+  "nets": [
+    {
+      "name": "+5V",
+      "pins": [
+        "IC6.26",
+        "IC6.5",
+        "IC6.6",
+        "C16",
+        "R43",
+        "R51",
+        "C25"
+      ],
+      "uncertain": false,
+      "note": "Т-символ с точкой. Питание IC8 справа имеет такой же символ, но номер вывода не напечатан."
+    },
+    {
+      "name": "+4.5V",
+      "pins": [
+        "IC6.40",
+        "C18"
+      ],
+      "uncertain": false,
+      "note": "Пустой треугольник вверх."
+    },
+    {
+      "name": "+14V",
+      "pins": [
+        "R47",
+        "R48",
+        "C17",
+        "P21",
+        "BENDER.+14V"
+      ],
+      "uncertain": false,
+      "note": "Сплошной треугольник вверх."
+    },
+    {
+      "name": "+9V",
+      "pins": [
+        "R40",
+        "R41"
+      ],
+      "uncertain": true,
+      "note": "Тонкая стрелка вверх. Конфликт буквального ref R41: разные физические вхождения, см. unclear; автоматическая склейка по этому ref запрещена."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.2",
+        "X1",
+        "C19"
+      ],
+      "uncertain": false,
+      "note": "Левый вывод X1 и левая емкость сборки C19."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.3",
+        "X1",
+        "C19"
+      ],
+      "uncertain": false,
+      "note": "Правый вывод X1 и правая емкость сборки C19; общий C19 на GND."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.4",
+        "TR13.C",
+        "C20"
+      ],
+      "uncertain": false,
+      "note": "RESET, C20 вниз к земле; полярность C20 в скане без +, символ штрихован."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R52",
+        "C21",
+        "C22",
+        "R40"
+      ],
+      "uncertain": false,
+      "note": "Узел задержки сброса: верх C21/C22 и R52/R40. Линия IC6.35 проходит рядом без точки и сюда не включена."
+    },
+    {
+      "name": null,
+      "pins": [
+        "TR14.B",
+        "C21",
+        "R52"
+      ],
+      "uncertain": false,
+      "note": "Нижние концы C21/R52."
+    },
+    {
+      "name": null,
+      "pins": [
+        "TR14.C",
+        "TR13.B",
+        "R51"
+      ],
+      "uncertain": false,
+      "note": "Средняя точка двух транзисторов сброса."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.1",
+        "R43",
+        "TR12.C"
+      ],
+      "uncertain": false,
+      "note": "T0, коллектор TR12."
+    },
+    {
+      "name": null,
+      "pins": [
+        "TR12.B",
+        "R42",
+        "R44"
+      ],
+      "uncertain": false,
+      "note": "База TR12."
+    },
+    {
+      "name": "P102",
+      "pins": [
+        "P102",
+        "R41",
+        "R42",
+        "JACK_A.HOLD"
+      ],
+      "uncertain": true,
+      "note": "Узел HOLD из JACK BOARD A; повторяется в S1. R41 также конфликтует с надписью в S5. Конфликт буквального ref R41: разные физические вхождения, см. unclear; автоматическая склейка по этому ref запрещена."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.39",
+        "TR11.C",
+        "R134"
+      ],
+      "uncertain": false,
+      "note": "T1 от коллектора TR11, повтор в S1; прослежено на cpu-r49-lines и s1-s2-lines."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.37",
+        "R50"
+      ],
+      "uncertain": false,
+      "note": "P26 CPU к R50, второй конец на базе TR10; номер 37 прочитан в cpu-ic8-lines."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R50",
+        "TR10.B"
+      ],
+      "uncertain": false,
+      "note": "База TR10."
+    },
+    {
+      "name": null,
+      "pins": [
+        "TR10.C",
+        "R48",
+        "D16.A"
+      ],
+      "uncertain": false,
+      "note": "Анод D16 внизу, катод сверху."
+    },
+    {
+      "name": null,
+      "pins": [
+        "D16.K",
+        "R69"
+      ],
+      "uncertain": false,
+      "note": "Катод D16 к R69 33k."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R69",
+        "TR15.B"
+      ],
+      "uncertain": false,
+      "note": "База TR15."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R68",
+        "TR16.B"
+      ],
+      "uncertain": false,
+      "note": "База TR16."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.36",
+        "R68"
+      ],
+      "uncertain": false,
+      "note": "P25 CPU; отдельная линия к низу R68 33k, видна слева от трех входных шин IC8 на cpu-ic8-lines."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC8.9",
+        "R76"
+      ],
+      "uncertain": false,
+      "note": "Вывод IC8 9 сверху, через R76 к базе TR17."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R76",
+        "TR17.B"
+      ],
+      "uncertain": false,
+      "note": "Нижний вывод резистора к IC8, верхний к базе."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC8.11",
+        "R77"
+      ],
+      "uncertain": false,
+      "note": "Вывод IC8 11 сверху, через R77 к базе TR18."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R77",
+        "TR18.B"
+      ],
+      "uncertain": false,
+      "note": "Нижний вывод резистора к IC8, верхний к базе."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC8.7",
+        "R78"
+      ],
+      "uncertain": false,
+      "note": "Вывод IC8 7 сверху, через R78 к базе TR19."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R78",
+        "TR19.B"
+      ],
+      "uncertain": false,
+      "note": "Нижний вывод резистора к IC8, верхний к базе."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC8.6",
+        "R79"
+      ],
+      "uncertain": false,
+      "note": "Вывод IC8 6 сверху, через R79 к базе TR20."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R79",
+        "TR20.B"
+      ],
+      "uncertain": false,
+      "note": "Нижний вывод резистора к IC8, верхний к базе."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC8.5",
+        "R80"
+      ],
+      "uncertain": false,
+      "note": "Вывод IC8 5 сверху, через R80 к базе TR21."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R80",
+        "TR21.B"
+      ],
+      "uncertain": false,
+      "note": "Нижний вывод резистора к IC8, верхний к базе."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.21",
+        "IC8.13",
+        "IC8.2"
+      ],
+      "uncertain": false,
+      "note": "P20 CPU; две точки нижнего ряда IC8."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.22",
+        "IC8.15",
+        "IC8.3"
+      ],
+      "uncertain": false,
+      "note": "P21 CPU; две точки нижнего ряда IC8."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.23",
+        "IC8.14",
+        "IC8.1"
+      ],
+      "uncertain": false,
+      "note": "P22 CPU; две точки нижнего ряда IC8."
+    },
+    {
+      "name": "P47",
+      "pins": [
+        "P47",
+        "P49",
+        "TR15.C"
+      ],
+      "uncertain": false,
+      "note": "Прямая горизонталь над TR15, затем к первому коллектору."
+    },
+    {
+      "name": "P50",
+      "pins": [
+        "P50",
+        "TR15.E",
+        "TR16.C"
+      ],
+      "uncertain": false,
+      "note": "Последовательная цепь NPN на верхней кромке; стрелки вправо."
+    },
+    {
+      "name": "P51",
+      "pins": [
+        "P51",
+        "TR16.E",
+        "TR17.C"
+      ],
+      "uncertain": false,
+      "note": "Последовательная цепь NPN на верхней кромке; стрелки вправо."
+    },
+    {
+      "name": "P52",
+      "pins": [
+        "P52",
+        "TR17.E",
+        "TR18.C"
+      ],
+      "uncertain": false,
+      "note": "Последовательная цепь NPN на верхней кромке; стрелки вправо."
+    },
+    {
+      "name": "P53",
+      "pins": [
+        "P53",
+        "TR18.E",
+        "TR19.C"
+      ],
+      "uncertain": false,
+      "note": "Последовательная цепь NPN на верхней кромке; стрелки вправо."
+    },
+    {
+      "name": "P54",
+      "pins": [
+        "P54",
+        "TR19.E",
+        "TR20.C"
+      ],
+      "uncertain": false,
+      "note": "Последовательная цепь NPN на верхней кромке; стрелки вправо."
+    },
+    {
+      "name": "P55",
+      "pins": [
+        "P55",
+        "TR20.E",
+        "TR21.C"
+      ],
+      "uncertain": false,
+      "note": "Последовательная цепь NPN на верхней кромке; стрелки вправо."
+    },
+    {
+      "name": "GND",
+      "pins": [
+        "IC6.7",
+        "IC6.20",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C22",
+        "C25",
+        "R44",
+        "TR9.E",
+        "TR10.E",
+        "TR12.E",
+        "TR13.E",
+        "TR14.E",
+        "TR21.E",
+        "P56"
+      ],
+      "uncertain": true,
+      "note": "Также безномерный нижний правый вывод питания IC8. P56 верхняя последняя линия идет к земле; проверить только точку на рисунке. Правый выход цепи транзисторов к GND."
+    },
+    {
+      "name": "P48",
+      "pins": [
+        "P48",
+        "IC11.1",
+        "R82"
+      ],
+      "uncertain": false,
+      "note": "P48 отдельной вертикалью/нижней петлей к выходу 11a, прослежено в p9_x2300_y1500 и cpu-dac-all; повтор S3."
+    },
+    {
+      "name": "P46",
+      "pins": [
+        "P46",
+        "P25",
+        "BENDER.OCT COM",
+        "R66"
+      ],
+      "uncertain": false,
+      "note": "P46 соединен с горизонталью P25 точкой, затем влево и вниз к R66 150. На port46-lines видны оба поворота."
+    },
+    {
+      "name": "P24",
+      "pins": [
+        "P24",
+        "IC6.24",
+        "BENDER.PORTA OFF"
+      ],
+      "uncertain": false,
+      "note": "P23 CPU. Прямая линия без последовательного резистора."
+    },
+    {
+      "name": "P30",
+      "pins": [
+        "P30",
+        "R64"
+      ],
+      "uncertain": false,
+      "note": "P30 — без диода, через R64 150 к DB5 CPU."
+    },
+    {
+      "name": "P22",
+      "pins": [
+        "P22",
+        "D17.K",
+        "BENDER.OCT UP"
+      ],
+      "uncertain": false,
+      "note": "Надпись OCT UP у P22."
+    },
+    {
+      "name": "P23",
+      "pins": [
+        "P23",
+        "D18.K",
+        "BENDER.OCT DOWN"
+      ],
+      "uncertain": false,
+      "note": "Надпись OCT DOWN у P23."
+    },
+    {
+      "name": "P34",
+      "pins": [
+        "P34",
+        "KEYBOARD.34",
+        "IC6.34",
+        "D19.A"
+      ],
+      "uncertain": false,
+      "note": "Индивидуальной подписи у KEYBOARD нет; после точки IC6 использован напечатанный номер. Матрица прочитана по точкам enlarged matrix.png."
+    },
+    {
+      "name": "P35",
+      "pins": [
+        "P35",
+        "KEYBOARD.35",
+        "IC6.33",
+        "D18.A"
+      ],
+      "uncertain": false,
+      "note": "Индивидуальной подписи у KEYBOARD нет; после точки IC6 использован напечатанный номер. Матрица прочитана по точкам enlarged matrix.png."
+    },
+    {
+      "name": "P36",
+      "pins": [
+        "P36",
+        "KEYBOARD.36",
+        "IC6.32",
+        "D17.A",
+        "D20.A"
+      ],
+      "uncertain": false,
+      "note": "Индивидуальной подписи у KEYBOARD нет; после точки IC6 использован напечатанный номер. Матрица прочитана по точкам enlarged matrix.png."
+    },
+    {
+      "name": "P37",
+      "pins": [
+        "P37",
+        "KEYBOARD.37",
+        "IC6.31",
+        "D21.A",
+        "D26.A"
+      ],
+      "uncertain": false,
+      "note": "Индивидуальной подписи у KEYBOARD нет; после точки IC6 использован напечатанный номер. Матрица прочитана по точкам enlarged matrix.png."
+    },
+    {
+      "name": "P38",
+      "pins": [
+        "P38",
+        "KEYBOARD.38",
+        "IC6.30",
+        "D22.A",
+        "D27.A"
+      ],
+      "uncertain": false,
+      "note": "Индивидуальной подписи у KEYBOARD нет; после точки IC6 использован напечатанный номер. Матрица прочитана по точкам enlarged matrix.png."
+    },
+    {
+      "name": "P39",
+      "pins": [
+        "P39",
+        "KEYBOARD.39",
+        "IC6.29",
+        "D23.A"
+      ],
+      "uncertain": false,
+      "note": "Индивидуальной подписи у KEYBOARD нет; после точки IC6 использован напечатанный номер. Матрица прочитана по точкам enlarged matrix.png."
+    },
+    {
+      "name": "P40",
+      "pins": [
+        "P40",
+        "KEYBOARD.40",
+        "IC6.28",
+        "D24.A",
+        "D28.A"
+      ],
+      "uncertain": false,
+      "note": "Индивидуальной подписи у KEYBOARD нет; после точки IC6 использован напечатанный номер. Матрица прочитана по точкам enlarged matrix.png."
+    },
+    {
+      "name": "P41",
+      "pins": [
+        "P41",
+        "KEYBOARD.41",
+        "IC6.27",
+        "D25.A",
+        "D29.A"
+      ],
+      "uncertain": false,
+      "note": "Индивидуальной подписи у KEYBOARD нет; после точки IC6 использован напечатанный номер. Матрица прочитана по точкам enlarged matrix.png."
+    },
+    {
+      "name": "P26",
+      "pins": [
+        "P26",
+        "D19.K"
+      ],
+      "uncertain": false,
+      "note": "Катод диода наверху к контакту; анод к соответствующей строке KEYBOARD."
+    },
+    {
+      "name": "P27",
+      "pins": [
+        "P27",
+        "D20.K"
+      ],
+      "uncertain": false,
+      "note": "Катод диода наверху к контакту; анод к соответствующей строке KEYBOARD."
+    },
+    {
+      "name": "P28",
+      "pins": [
+        "P28",
+        "D21.K"
+      ],
+      "uncertain": false,
+      "note": "Катод диода наверху к контакту; анод к соответствующей строке KEYBOARD."
+    },
+    {
+      "name": "P29",
+      "pins": [
+        "P29",
+        "D22.K"
+      ],
+      "uncertain": false,
+      "note": "Катод диода наверху к контакту; анод к соответствующей строке KEYBOARD."
+    },
+    {
+      "name": "P31",
+      "pins": [
+        "P31",
+        "D23.K"
+      ],
+      "uncertain": false,
+      "note": "Катод диода наверху к контакту; анод к соответствующей строке KEYBOARD."
+    },
+    {
+      "name": "P32",
+      "pins": [
+        "P32",
+        "D24.K"
+      ],
+      "uncertain": false,
+      "note": "Катод диода наверху к контакту; анод к соответствующей строке KEYBOARD."
+    },
+    {
+      "name": "P33",
+      "pins": [
+        "P33",
+        "D25.K"
+      ],
+      "uncertain": false,
+      "note": "Катод диода наверху к контакту; анод к соответствующей строке KEYBOARD."
+    },
+    {
+      "name": "P42",
+      "pins": [
+        "P42",
+        "D26.K"
+      ],
+      "uncertain": false,
+      "note": "Катод диода наверху к контакту; анод к соответствующей строке KEYBOARD."
+    },
+    {
+      "name": "P43",
+      "pins": [
+        "P43",
+        "D27.K"
+      ],
+      "uncertain": false,
+      "note": "Катод диода наверху к контакту; анод к соответствующей строке KEYBOARD."
+    },
+    {
+      "name": "P44",
+      "pins": [
+        "P44",
+        "D28.K"
+      ],
+      "uncertain": false,
+      "note": "Катод диода наверху к контакту; анод к соответствующей строке KEYBOARD."
+    },
+    {
+      "name": "P45",
+      "pins": [
+        "P45",
+        "D29.K"
+      ],
+      "uncertain": false,
+      "note": "Катод диода наверху к контакту; анод к соответствующей строке KEYBOARD."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.12",
+        "R56",
+        "R61"
+      ],
+      "uncertain": false,
+      "note": "DB0..DB3; верхний конец резистора 150 и соответствующий разряд DAC; проверено на cpu-dac-all, повтор S3."
+    },
+    {
+      "name": "P105",
+      "pins": [
+        "R56",
+        "P105",
+        "KEYBOARD.105"
+      ],
+      "uncertain": false,
+      "note": "Нижний контакт to KEYBOARD; подписи только цифровые."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.13",
+        "R55",
+        "R60"
+      ],
+      "uncertain": false,
+      "note": "DB0..DB3; верхний конец резистора 150 и соответствующий разряд DAC; проверено на cpu-dac-all, повтор S3."
+    },
+    {
+      "name": "P106",
+      "pins": [
+        "R55",
+        "P106",
+        "KEYBOARD.106"
+      ],
+      "uncertain": false,
+      "note": "Нижний контакт to KEYBOARD; подписи только цифровые."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.14",
+        "R54",
+        "R59"
+      ],
+      "uncertain": false,
+      "note": "DB0..DB3; верхний конец резистора 150 и соответствующий разряд DAC; проверено на cpu-dac-all, повтор S3."
+    },
+    {
+      "name": "P107",
+      "pins": [
+        "R54",
+        "P107",
+        "KEYBOARD.107"
+      ],
+      "uncertain": false,
+      "note": "Нижний контакт to KEYBOARD; подписи только цифровые."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.15",
+        "R53",
+        "IC7.3",
+        "R63"
+      ],
+      "uncertain": false,
+      "note": "DB0..DB3; верхний конец резистора 150 и соответствующий разряд DAC; проверено на cpu-dac-all, повтор S3."
+    },
+    {
+      "name": "P108",
+      "pins": [
+        "R53",
+        "P108",
+        "KEYBOARD.108"
+      ],
+      "uncertain": false,
+      "note": "Нижний контакт to KEYBOARD; подписи только цифровые."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R66",
+        "IC6.16",
+        "IC7.5",
+        "IC7.7",
+        "R65"
+      ],
+      "uncertain": false,
+      "note": "DB4 CPU. DB4, две параллельные секции 4050; повтор S3."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R64",
+        "IC6.17",
+        "IC7.9",
+        "IC7.11",
+        "IC7.14",
+        "R67"
+      ],
+      "uncertain": false,
+      "note": "DB5 CPU. DB5, три параллельные секции 4050; повтор S3."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.18",
+        "IC10.10"
+      ],
+      "uncertain": false,
+      "note": "DB6 к A IC10, нижняя из двух длинных горизонталей; повтор S3."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.19",
+        "IC10.9"
+      ],
+      "uncertain": false,
+      "note": "DB7 к B IC10, верхняя из двух длинных горизонталей; повтор S3."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.38",
+        "R49"
+      ],
+      "uncertain": false,
+      "note": "P27 CPU прямо к R49, отчетливо на cpu-r49-lines."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.35",
+        "R36"
+      ],
+      "uncertain": false,
+      "note": "P24 CPU уходит вокруг RESET-блока, по верхней нижней шине к R36. Сам RC-узел RESET пересечен без точки, повтор S1."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R49",
+        "TR9.B"
+      ],
+      "uncertain": false,
+      "note": "База TR9."
+    },
+    {
+      "name": "P99",
+      "pins": [
+        "TR9.C",
+        "R47",
+        "P99",
+        "JACK_A.GATE OUT"
+      ],
+      "uncertain": false,
+      "note": "Выход GATE OUT с коллектора TR9; повтор в S1."
+    }
+  ],
+  "variants": "Внутри контура SYNTH BOARD OPH177-2 серийные варианты FIG-A/FIG-B и явно штриховые неустанавливаемые детали не обнаружены. FIG-A/FIG-B относятся к другой части листа и здесь не переписаны.",
+  "unclear": [
+    {
+      "what": "Частота/марка X1, номинал сборки C19 и номера двух безномерных выводов питания IC8 на листе отсутствуют.",
+      "crop": [
+        1910,
+        1650,
+        1150,
+        930
+      ]
+    },
+    {
+      "what": "Матрица и длинные ветви P24/25/P30/P46, R64/R66, P48/IC11a требуют выборочного независимого перечитывания; здесь записано чтение по enlarged matrix, port46-lines, cpu-ic8-lines, cpu-dac-all, без данных KiCad.",
+      "crop": [
+        1800,
+        1570,
+        1500,
+        1150
+      ]
+    },
+    {
+      "what": "C20/C21/C22 штрихованные символы без читаемого +; знак полярности не выведен из типовой схемы.",
+      "crop": [
+        2080,
+        2420,
+        250,
+        260
+      ]
+    }
+  ],
+  "notes": [
+    "frame: scan_px. Все crop = [x,y,w,h] исходного JPEG 7340x3490; увеличенные кадры в mechanical/roland-copper/synth/work/crops-p9/. Координаты рядом с отдельной записью приблизительные; координаты группы указывают область поиска, не положение на PCB.",
+    "Только скан; номиналы с точкой, /вольтажом и BP не нормализованы. Незнакомые типы и отсутствующие номера выводов не дополнены из справочника.",
+    "Двухвыводные R/C записаны без индекса стороны и закономерно встречаются в двух разных nets. По одному R/C объединять nets нельзя. Номер IC, E/B/C, A/K, END_TOP/END_BOTTOM/W прочитан с рисунка.",
+    "У горизонтальных VR END_TOP соответствует левому концу рисунка, END_BOTTOM правому; эта условность указана также в part.note. У вертикальных VR top/bottom совпадают с изображением.",
+    "parts с пустым ref — отдельные видимые символы без читаемого обозначения, не придуманные R/C по последовательности; их провода описаны в note/unclear. Значение пустое, когда его нет/не прочитано.",
+    "Обозначения, найденные на листе, но не попавшие в parts: [] (для читаемых обозначений этой части; неназванные символы сохранены с пустым ref). Полнота pin-level netlist и уникальность конфликтных ref этим НЕ утверждаются.",
+    "Цепи через границы повторяются с общими контактами/номерами выводов. Ссылки на деталь соседней части допускаются в nets и не означают, что ее нужно второй раз устанавливать.",
+    "R41 100k здесь конфликтует с буквальной надписью R41 33k в S5; все использующие R41 узлы uncertain.",
+    "Проверка количества: parts=101, nets=83, unclear=3. Строгая проверка уникальности и полной идентификации — см. отчет task-6a.md; имеется FAIL из-за нечитаемых/повторенных обозначений, а не молчаливое PASS.",
+    "Task 6b: подтвержденные исправления перечислены в ../scan-fixes.md; исходные количества Task 6a исторические, текущие вычисляет compare.py."
+  ]
+}

@@ -1,0 +1,3207 @@
+{
+ "parts": {
+  "C1": {
+   "value": "22u 25v",
+   "fp": "Capacitor_THT:CP_Radial_D8.0mm_P3.80mm"
+  },
+  "C2": {
+   "value": "10n",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+  },
+  "C3": {
+   "value": "10n",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+  },
+  "C4": {
+   "value": "100u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+  },
+  "C7": {
+   "value": "22u 25v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C8": {
+   "value": "22u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C9": {
+   "value": "100n",
+   "fp": "Capacitor_THT:C_Disc_D7.5mm_W5.0mm_P7.50mm"
+  },
+  "C10": {
+   "value": "1u 50v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C11": {
+   "value": "100u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D8.0mm_P2.50mm"
+  },
+  "C12": {
+   "value": "2u2 50v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C13": {
+   "value": "4n7",
+   "fp": "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
+  },
+  "C15": {
+   "value": "10n",
+   "fp": "Capacitor_THT:C_Disc_D4.3mm_W1.9mm_P5.00mm"
+  },
+  "C16": {
+   "value": "2u2 50v",
+   "fp": "Capacitor_THT:CP_Radial_D8.0mm_P2.50mm"
+  },
+  "C17": {
+   "value": "10u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D8.0mm_P2.50mm"
+  },
+  "C18": {
+   "value": "10u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D8.0mm_P3.80mm"
+  },
+  "C19": {
+   "value": "C",
+   "fp": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
+  },
+  "C20": {
+   "value": "1u 50v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C21": {
+   "value": "1u 50v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C22": {
+   "value": "2u2 50v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C23": {
+   "value": "47u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C24": {
+   "value": "1u 50v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C25": {
+   "value": "2u2 50v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C26": {
+   "value": "1u 50v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C27": {
+   "value": "1u 50v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C28": {
+   "value": "15n",
+   "fp": "Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
+  },
+  "C29": {
+   "value": "15n",
+   "fp": "Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
+  },
+  "C30": {
+   "value": "15n",
+   "fp": "Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
+  },
+  "C31": {
+   "value": "10n",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+  },
+  "C32": {
+   "value": "240p",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+  },
+  "C33": {
+   "value": "10u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D8.0mm_P3.80mm"
+  },
+  "C34": {
+   "value": "10u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C35": {
+   "value": "680p",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+  },
+  "C36": {
+   "value": "2u2 50v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C37": {
+   "value": "10n",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+  },
+  "C38": {
+   "value": "10n",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+  },
+  "C39": {
+   "value": "2u2 50v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C40": {
+   "value": "2u2 50v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C41": {
+   "value": "1000p",
+   "fp": "Capacitor_THT:C_Radial_D10.0mm_H16.0mm_P5.00mm"
+  },
+  "C42": {
+   "value": "10n",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+  },
+  "C43": {
+   "value": "10n",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+  },
+  "C44": {
+   "value": "10n",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+  },
+  "C45": {
+   "value": "10u 16v BP",
+   "fp": "Capacitor_THT:C_Radial_D8.0mm_H11.5mm_P3.50mm"
+  },
+  "C46": {
+   "value": "2u2 50v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C47": {
+   "value": "240p",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+  },
+  "C48": {
+   "value": "240p",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+  },
+  "C49": {
+   "value": "10u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C50": {
+   "value": "240p",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+  },
+  "C51": {
+   "value": "240p",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+  },
+  "C52": {
+   "value": "10u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C53": {
+   "value": "10u 16v BP",
+   "fp": "Capacitor_THT:C_Radial_D6.3mm_H7.0mm_P2.50mm"
+  },
+  "C54": {
+   "value": "10u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+  },
+  "C55": {
+   "value": "22u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C56": {
+   "value": "10u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C57": {
+   "value": "47n",
+   "fp": "Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
+  },
+  "C58": {
+   "value": "10u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C59": {
+   "value": "4.7u 16v",
+   "fp": "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+  },
+  "C65": {
+   "value": "47p",
+   "fp": "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
+  },
+  "C1919": {
+   "value": "C",
+   "fp": "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
+  },
+  "D4": {
+   "value": "1SZ46A",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D6": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D7": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D8": {
+   "value": "1N4007",
+   "fp": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+  },
+  "D9": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D10": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D11": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D12": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D13": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D14": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D15": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D16": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D17": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D18": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D19": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D20": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D21": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D22": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D23": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D24": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D25": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D26": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D27": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D28": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D29": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D30": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D31": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D32": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D33": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "D34": {
+   "value": "1N4148",
+   "fp": "sh-101:D_DO-35_SOD27_P10.16mm_Horizontal"
+  },
+  "JP1": {
+   "value": "SolderJumper_2_Open",
+   "fp": "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+  },
+  "MH1": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "MH2": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "MH3": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "MH4": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "MH5": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "MH6": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "MH7": {
+   "value": "MountingHole",
+   "fp": "MountingHole:MountingHole_3.2mm_M3"
+  },
+  "P1": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P2": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P3": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P4": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P5": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P6": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P7": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P8": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P9": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P10": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P11": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P12": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P13": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P14": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P15": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P16": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P17": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P18": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P19": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P20": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P21": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P22": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P23": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P24": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P25": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P26": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P27": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P28": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P29": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P30": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P31": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P32": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P33": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P34": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P35": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P36": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P37": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P38": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P39": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P40": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P41": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P42": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P43": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P44": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P45": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P46": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P47": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P48": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P49": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P50": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P51": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P52": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P53": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P54": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P55": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P56": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P57": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P58": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P59": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P60": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P61": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P62": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P63": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P64": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P65": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P66": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P67": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P68": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P69": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P70": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P71": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P72": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P73": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P74": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P75": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P76": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P77": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P78": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P79": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P80": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P81": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P82": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P83": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P84": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P85": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P86": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P87": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P88": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P89": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P90": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P91": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P92": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P93": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P94": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P95": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P96": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P97": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P98": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P99": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P100": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P101": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P102": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P103": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P104": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P105": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P106": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P107": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P108": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P109": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P110": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "P111": {
+   "value": "P_wire",
+   "fp": "sh101-rb:P_wire"
+  },
+  "Q3": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q4": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q5": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q6": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q7": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q8": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q9": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q10": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q11": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q12": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q13": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q14": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q15": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q16": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q17": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q18": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q19": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q20": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q21": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q22": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q23": {
+   "value": "2SC945",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q24": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q25": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q26": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q27": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q28": {
+   "value": "2SA1015",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q29": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q30": {
+   "value": "2SA1015",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q31": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q32": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q33": {
+   "value": "2SA1015",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q34": {
+   "value": "2SA1015",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q35": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q36": {
+   "value": "2SA1015",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "Q37": {
+   "value": "2SC1815",
+   "fp": "sh-101:TO-92_Inline_Wide"
+  },
+  "R2": {
+   "value": "8k2",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R3": {
+   "value": "10k 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R4": {
+   "value": "6k8 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R5": {
+   "value": "20k 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R6": {
+   "value": "10k 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R7": {
+   "value": "68k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R10": {
+   "value": "22k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R11": {
+   "value": "22k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R12": {
+   "value": "10k 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R15": {
+   "value": "120k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R16": {
+   "value": "15k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R17": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R18": {
+   "value": "10k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R19": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R20": {
+   "value": "22k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R21": {
+   "value": "68k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R22": {
+   "value": "15k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R23": {
+   "value": "470k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R24": {
+   "value": "82k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R25": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R26": {
+   "value": "220k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R27": {
+   "value": "56k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R28": {
+   "value": "220k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R29": {
+   "value": "10k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R30": {
+   "value": "10k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R31": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R32": {
+   "value": "220k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R33": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R34": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R35": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R36": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R37": {
+   "value": "120k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R38": {
+   "value": "12k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R39": {
+   "value": "1k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R40": {
+   "value": "3k3",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R41": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R42": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R43": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R44": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R45": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R46": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R47": {
+   "value": "22k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R48": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R49": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R50": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R51": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R52": {
+   "value": "470k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R53": {
+   "value": "150",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R54": {
+   "value": "150",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R55": {
+   "value": "150",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R56": {
+   "value": "150",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R57": {
+   "value": "62k5 0.1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R58": {
+   "value": "125k 0.1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R59": {
+   "value": "250k 0.5% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R60": {
+   "value": "500k 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R61": {
+   "value": "1M 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R62": {
+   "value": "15k4 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R63": {
+   "value": "1M",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R64": {
+   "value": "150",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R65": {
+   "value": "1M",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R66": {
+   "value": "150",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R67": {
+   "value": "1M",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R68": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R69": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R70": {
+   "value": "30k1 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R71": {
+   "value": "16k9 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R72": {
+   "value": "220",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R73": {
+   "value": "1k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R74": {
+   "value": "15k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R75": {
+   "value": "3k3",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R76": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R77": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R78": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R79": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R80": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R81": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R82": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R83": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R84": {
+   "value": "1M",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R85": {
+   "value": "470k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R86": {
+   "value": "220k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R87": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R88": {
+   "value": "10k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R89": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R90": {
+   "value": "4M7",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R91": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R92": {
+   "value": "68k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R93": {
+   "value": "1k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R94": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R95": {
+   "value": "10k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R96": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R97": {
+   "value": "5k6 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R98": {
+   "value": "28k 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R99": {
+   "value": "97k6 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R100": {
+   "value": "1M5",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R101": {
+   "value": "1M5 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R102": {
+   "value": "1M5 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R103": {
+   "value": "100k 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R104": {
+   "value": "100k 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R105": {
+   "value": "560",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R106": {
+   "value": "1k69 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R107": {
+   "value": "560",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R108": {
+   "value": "470k 1% MF",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R109": {
+   "value": "150k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R110": {
+   "value": "680k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R111": {
+   "value": "470k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R112": {
+   "value": "820k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R113": {
+   "value": "15k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R114": {
+   "value": "68k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R115": {
+   "value": "560",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R116": {
+   "value": "560",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R117": {
+   "value": "68k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R118": {
+   "value": "68k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R119": {
+   "value": "68k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R120": {
+   "value": "560",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R121": {
+   "value": "68k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R122": {
+   "value": "68k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R123": {
+   "value": "560",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R124": {
+   "value": "68k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R125": {
+   "value": "820",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R126": {
+   "value": "1k8",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R127": {
+   "value": "5k6",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R128": {
+   "value": "4k7",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R129": {
+   "value": "5k6",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R130": {
+   "value": "150k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R131": {
+   "value": "10k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R132": {
+   "value": "150k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R133": {
+   "value": "12k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R134": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R135": {
+   "value": "1k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R136": {
+   "value": "15k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R137": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R138": {
+   "value": "1k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R139": {
+   "value": "1k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R140": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R141": {
+   "value": "270",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R142": {
+   "value": "12k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R143": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R144": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R145": {
+   "value": "10k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R146": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R147": {
+   "value": "220k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R148": {
+   "value": "220",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R149": {
+   "value": "220k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R150": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R151": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R152": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R153": {
+   "value": "10k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R154": {
+   "value": "10k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R155": {
+   "value": "10k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R156": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R157": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R158": {
+   "value": "82k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R159": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R160": {
+   "value": "47k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R161": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R162": {
+   "value": "100k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R163": {
+   "value": "47",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R164": {
+   "value": "150",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R165": {
+   "value": "10k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R166": {
+   "value": "33k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "R199": {
+   "value": "10k",
+   "fp": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+  },
+  "RV1": {
+   "value": "2k  RVS0707V101-3-104 thermet(blue) 100ppm",
+   "fp": "sh-101:Potentiometer_Bourns_Universal"
+  },
+  "RV2": {
+   "value": "1k  RVS0707V101-3-104 thermet(blue) 100ppm",
+   "fp": "sh-101:Potentiometer_Bourns_Universal"
+  },
+  "RV3": {
+   "value": "2k  RVS0707V101-3-104 thermet(blue) 100ppm",
+   "fp": "sh-101:Potentiometer_Bourns_Universal"
+  },
+  "RV4": {
+   "value": "50k RVF8P01 CARBON 25%",
+   "fp": "sh-101:Potentiometer_Bourns_Universal"
+  },
+  "RV5": {
+   "value": "5k  RVG0707 black",
+   "fp": "sh-101:Potentiometer_Bourns_Universal"
+  },
+  "RV6": {
+   "value": "300  RVS0707V101-3-301 thermet(blue) 100ppm",
+   "fp": "sh-101:Potentiometer_Bourns_Universal"
+  },
+  "RV7": {
+   "value": "100k  RVS0707V101-3-104 thermet(blue) 100ppm",
+   "fp": "sh-101:Potentiometer_Bourns_Universal"
+  },
+  "RV8": {
+   "value": "47k RVF8P01 CARBON 25%",
+   "fp": "sh-101:Potentiometer_Bourns_Universal"
+  },
+  "TH1": {
+   "value": "Thermistor",
+   "fp": "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P2.54mm_Vertical"
+  },
+  "U1": {
+   "value": "M5218L",
+   "fp": "Package_SIP:SIP-8_19x3mm_P2.54mm"
+  },
+  "U2": {
+   "value": "M5218L",
+   "fp": "Package_SIP:SIP-8_19x3mm_P2.54mm"
+  },
+  "U3": {
+   "value": "TL022",
+   "fp": "Package_DIP:DIP-8_W7.62mm"
+  },
+  "U4": {
+   "value": "TL022",
+   "fp": "Package_DIP:DIP-8_W7.62mm"
+  },
+  "U5": {
+   "value": "TL022",
+   "fp": "Package_DIP:DIP-8_W7.62mm"
+  },
+  "U6": {
+   "value": "MCU_80C49",
+   "fp": "Package_DIP:DIP-40_W15.24mm"
+  },
+  "U7": {
+   "value": "4050",
+   "fp": "Package_DIP:DIP-16_W7.62mm"
+  },
+  "U8": {
+   "value": "HD14556B",
+   "fp": "Package_DIP:DIP-16_W7.62mm"
+  },
+  "U9": {
+   "value": "TL062",
+   "fp": "Package_DIP:DIP-8_W7.62mm"
+  },
+  "U10": {
+   "value": "~",
+   "fp": "Package_DIP:DIP-16_W7.62mm"
+  },
+  "U11": {
+   "value": "TL062",
+   "fp": "Package_DIP:DIP-8_W7.62mm"
+  },
+  "U12": {
+   "value": "TL022",
+   "fp": "Package_DIP:DIP-8_W7.62mm"
+  },
+  "U13": {
+   "value": "CEM3340",
+   "fp": "Package_DIP:DIP-16_W7.62mm"
+  },
+  "U14": {
+   "value": "IR3109",
+   "fp": "Package_DIP:DIP-16_W7.62mm"
+  },
+  "U15": {
+   "value": "BA662",
+   "fp": "Package_SIP:SIP9_Housing_BigPads"
+  },
+  "U16": {
+   "value": "TL022",
+   "fp": "Package_DIP:DIP-8_W7.62mm"
+  },
+  "Y1": {
+   "value": "Crystal",
+   "fp": "Crystal:Crystal_HC49-U_Vertical"
+  }
+ },
+ "nets": {
+  "+5V": [
+   "C16.1",
+   "C25.1",
+   "C31.1",
+   "C46.1",
+   "C47.2",
+   "C48.2",
+   "C50.2",
+   "C51.2",
+   "C56.1",
+   "D30.1",
+   "D31.2",
+   "P16.1",
+   "P61.1",
+   "P77.1",
+   "P89.1",
+   "Q28.3",
+   "R115.2",
+   "R116.2",
+   "R120.2",
+   "R123.2",
+   "R125.2",
+   "R134.2",
+   "R138.1",
+   "R139.1",
+   "R140.1",
+   "R143.2",
+   "R146.2",
+   "R163.2",
+   "R43.2",
+   "R51.1",
+   "R75.2",
+   "R87.2",
+   "R88.2",
+   "U12.5",
+   "U14.1",
+   "U15.4",
+   "U2.1",
+   "U2.2",
+   "U3.3",
+   "U6.26",
+   "U6.5",
+   "U6.6",
+   "U8.16"
+  ],
+  "+9V": [
+   "C11.1",
+   "C4.1",
+   "C49.1",
+   "D14.1",
+   "D8.1",
+   "P15.1",
+   "P6.1",
+   "P94.1",
+   "R18.1",
+   "R33.1",
+   "R40.1",
+   "R41.2",
+   "U14.16",
+   "U2.8",
+   "U5.8"
+  ],
+  "+14V": [
+   "C17.1",
+   "C26.1",
+   "C36.1",
+   "C55.1",
+   "P21.1",
+   "P3.1",
+   "P81.1",
+   "Q25.2",
+   "Q3.1",
+   "Q30.1",
+   "Q33.1",
+   "Q34.1",
+   "Q37.2",
+   "R135.2",
+   "R145.2",
+   "R153.1",
+   "R154.1",
+   "R158.1",
+   "R161.1",
+   "R47.2",
+   "R48.1",
+   "R74.1",
+   "R83.1",
+   "R84.1",
+   "R92.2",
+   "U11.8",
+   "U12.8",
+   "U15.9",
+   "U16.8",
+   "U9.8"
+  ],
+  "+15V": [
+   "C12.1",
+   "C3.1",
+   "C40.1",
+   "JP1.2",
+   "P19.1",
+   "P74.1",
+   "Q3.3",
+   "R101.1",
+   "R2.2",
+   "R24.1",
+   "R3.1",
+   "R35.2",
+   "R5.1",
+   "U1.7",
+   "U13.16",
+   "U3.8",
+   "U4.8"
+  ],
+  "-5V": [
+   "C10.2",
+   "C24.2",
+   "C39.2",
+   "P93.1",
+   "R12.1",
+   "R97.2",
+   "R98.2",
+   "RV2.3",
+   "RV7.3",
+   "U10.7",
+   "U11.4",
+   "U13.3",
+   "U2.7",
+   "U3.4",
+   "U4.4",
+   "U5.4",
+   "U9.4"
+  ],
+  "/+18V MAXIMUM": [
+   "C1.1",
+   "Q3.2",
+   "U1.8"
+  ],
+  "/-18V MAXIMUM": [
+   "C8.2",
+   "U2.4"
+  ],
+  "/CLK": [
+   "C15.1",
+   "P100.1",
+   "Q8.2",
+   "R33.2"
+  ],
+  "/CLK_IN": [
+   "P101.1",
+   "R45.1"
+  ],
+  "/CPU_P21": [
+   "U6.22",
+   "U8.15",
+   "U8.3"
+  ],
+  "/CPU_T1": [
+   "P82.1",
+   "Q11.2",
+   "R134.1",
+   "U6.39"
+  ],
+  "/CPU_Vcc": [
+   "C18.1",
+   "C23.1",
+   "D15.1",
+   "P2.1",
+   "U6.40",
+   "U7.1"
+  ],
+  "/CV_IN": [
+   "P98.1",
+   "R39.1"
+  ],
+  "/CV_OUT": [
+   "P96.1",
+   "R73.1",
+   "U9.6"
+  ],
+  "/ENV_A_WIPER": [
+   "P86.1",
+   "R141.1"
+  ],
+  "/ENV_D": [
+   "P92.1",
+   "R164.1"
+  ],
+  "/ENV_D_R_WIPER": [
+   "C59.1",
+   "P88.1",
+   "U16.5"
+  ],
+  "/ENV_R": [
+   "P87.1",
+   "R148.1"
+  ],
+  "/ENV_S_WIPER": [
+   "P91.1",
+   "Q37.3"
+  ],
+  "/GATE_IN": [
+   "P20.1",
+   "P97.1",
+   "R151.1"
+  ],
+  "/GATE_OUT": [
+   "P99.1",
+   "Q9.2",
+   "R47.1"
+  ],
+  "/VCA_OUT": [
+   "P111.1",
+   "U15.8"
+  ],
+  "/VCF_RES_POT": [
+   "P75.1",
+   "R122.1",
+   "R130.2",
+   "U14.15"
+  ],
+  "/VCF_RES_POT_WIPER": [
+   "P76.1",
+   "Q26.3"
+  ],
+  "GNDPWR": [
+   "C1.2",
+   "C10.1",
+   "C11.2",
+   "C12.2",
+   "C15.2",
+   "C16.2",
+   "C17.2",
+   "C18.2",
+   "C19.2",
+   "C1919.2",
+   "C2.1",
+   "C20.2",
+   "C22.2",
+   "C23.2",
+   "C24.1",
+   "C25.2",
+   "C26.2",
+   "C27.2",
+   "C28.1",
+   "C29.1",
+   "C30.1",
+   "C36.2",
+   "C37.1",
+   "C38.1",
+   "C39.1",
+   "C4.2",
+   "C40.2",
+   "C41.2",
+   "C42.2",
+   "C43.1",
+   "C44.2",
+   "C46.2",
+   "C49.2",
+   "C54.2",
+   "C55.2",
+   "C56.2",
+   "C57.1",
+   "C58.2",
+   "C59.2",
+   "C7.2",
+   "C8.1",
+   "D13.2",
+   "D4.2",
+   "D8.2",
+   "P110.1",
+   "P17.1",
+   "P56.1",
+   "P69.1",
+   "P95.1",
+   "Q10.1",
+   "Q11.1",
+   "Q12.1",
+   "Q13.1",
+   "Q14.1",
+   "Q21.1",
+   "Q22.1",
+   "Q23.2",
+   "Q23.3",
+   "Q24.1",
+   "Q29.1",
+   "Q32.1",
+   "Q36.2",
+   "Q5.1",
+   "Q6.1",
+   "Q7.1",
+   "Q8.1",
+   "Q9.1",
+   "R10.2",
+   "R11.2",
+   "R131.1",
+   "R137.1",
+   "R150.1",
+   "R166.2",
+   "R199.2",
+   "R21.1",
+   "R22.1",
+   "R25.1",
+   "R34.2",
+   "R38.1",
+   "R44.1",
+   "R46.1",
+   "R63.2",
+   "R65.2",
+   "R67.2",
+   "R81.2",
+   "R93.2",
+   "RV1.2",
+   "RV1.3",
+   "RV4.2",
+   "RV4.3",
+   "RV6.1",
+   "RV6.2",
+   "RV7.1",
+   "U1.4",
+   "U10.11",
+   "U10.12",
+   "U10.13",
+   "U10.14",
+   "U10.15",
+   "U10.6",
+   "U10.8",
+   "U12.4",
+   "U13.12",
+   "U14.8",
+   "U15.5",
+   "U16.4",
+   "U2.5",
+   "U6.20",
+   "U6.7",
+   "U7.8",
+   "U8.8",
+   "U9.3"
+  ],
+  "Net-(C21-Pad1)": [
+   "C21.1",
+   "C22.1",
+   "R40.2",
+   "R52.1"
+  ],
+  "Net-(C35-Pad2)": [
+   "C35.2",
+   "R103.1",
+   "R89.1",
+   "U12.7"
+  ],
+  "Net-(C43-Pad2)": [
+   "C43.2",
+   "R105.1"
+  ],
+  "Net-(C44-Pad1)": [
+   "C44.1",
+   "R107.2"
+  ],
+  "Net-(C45-Pad1)": [
+   "C45.1",
+   "R109.1",
+   "R110.1",
+   "R111.1",
+   "R112.1"
+  ],
+  "Net-(C52-Pad2)": [
+   "C52.2",
+   "R129.1"
+  ],
+  "Net-(C53-Pad1)": [
+   "C53.1",
+   "R130.1",
+   "R132.2"
+  ],
+  "Net-(C65-Pad2)": [
+   "C65.2",
+   "R71.2",
+   "R72.2",
+   "U9.1"
+  ],
+  "Net-(D4-K)": [
+   "C2.2",
+   "D4.1",
+   "R2.1",
+   "U1.5"
+  ],
+  "Net-(D6-A)": [
+   "D6.2",
+   "U1.1"
+  ],
+  "Net-(D6-K)": [
+   "D6.1",
+   "P1.1",
+   "R7.2"
+  ],
+  "Net-(D7-A)": [
+   "D7.2",
+   "U4.1"
+  ],
+  "Net-(D7-K)": [
+   "D7.1",
+   "P4.1"
+  ],
+  "Net-(D9-A)": [
+   "D9.2",
+   "R16.2"
+  ],
+  "Net-(D9-K)": [
+   "D9.1",
+   "Q4.2"
+  ],
+  "Net-(D10-A)": [
+   "D10.2",
+   "Q7.2",
+   "R24.2",
+   "R26.1"
+  ],
+  "Net-(D10-K)": [
+   "D10.1",
+   "R17.2"
+  ],
+  "Net-(D11-A)": [
+   "D11.2",
+   "R20.1"
+  ],
+  "Net-(D11-K)": [
+   "D11.1",
+   "D12.2",
+   "R23.2",
+   "U5.7"
+  ],
+  "Net-(D12-K)": [
+   "D12.1",
+   "R11.1",
+   "U5.3"
+  ],
+  "Net-(D13-K)": [
+   "D13.1",
+   "D14.2",
+   "R39.2",
+   "U4.5"
+  ],
+  "Net-(D15-A)": [
+   "D15.2",
+   "P104.1"
+  ],
+  "Net-(D16-A)": [
+   "D16.2",
+   "Q10.2",
+   "R48.2"
+  ],
+  "Net-(D16-K)": [
+   "D16.1",
+   "R69.2"
+  ],
+  "Net-(D17-A)": [
+   "D17.2",
+   "D20.2",
+   "P36.1",
+   "U6.32"
+  ],
+  "Net-(D17-K)": [
+   "D17.1",
+   "P22.1"
+  ],
+  "Net-(D18-A)": [
+   "D18.2",
+   "P35.1",
+   "U6.33"
+  ],
+  "Net-(D18-K)": [
+   "D18.1",
+   "P23.1"
+  ],
+  "Net-(D19-A)": [
+   "D19.2",
+   "P34.1",
+   "U6.34"
+  ],
+  "Net-(D19-K)": [
+   "D19.1",
+   "P26.1"
+  ],
+  "Net-(D20-K)": [
+   "D20.1",
+   "P27.1"
+  ],
+  "Net-(D21-A)": [
+   "D21.2",
+   "D26.2",
+   "P37.1",
+   "U6.31"
+  ],
+  "Net-(D21-K)": [
+   "D21.1",
+   "P28.1"
+  ],
+  "Net-(D22-A)": [
+   "D22.2",
+   "D27.2",
+   "P38.1",
+   "U6.30"
+  ],
+  "Net-(D22-K)": [
+   "D22.1",
+   "P29.1"
+  ],
+  "Net-(D23-A)": [
+   "D23.2",
+   "P39.1",
+   "U6.29"
+  ],
+  "Net-(D23-K)": [
+   "D23.1",
+   "P31.1"
+  ],
+  "Net-(D24-A)": [
+   "D24.2",
+   "D28.2",
+   "P40.1",
+   "U6.28"
+  ],
+  "Net-(D24-K)": [
+   "D24.1",
+   "P32.1"
+  ],
+  "Net-(D25-A)": [
+   "D25.2",
+   "D29.2",
+   "P41.1",
+   "U6.27"
+  ],
+  "Net-(D25-K)": [
+   "D25.1",
+   "P33.1"
+  ],
+  "Net-(D26-K)": [
+   "D26.1",
+   "P42.1"
+  ],
+  "Net-(D27-K)": [
+   "D27.1",
+   "P43.1"
+  ],
+  "Net-(D28-K)": [
+   "D28.1",
+   "P44.1"
+  ],
+  "Net-(D29-K)": [
+   "D29.1",
+   "P45.1"
+  ],
+  "Net-(D30-A)": [
+   "D30.2",
+   "D31.1",
+   "R113.1",
+   "R129.2"
+  ],
+  "Net-(D32-A)": [
+   "D32.2",
+   "Q33.2",
+   "R146.1",
+   "R157.1"
+  ],
+  "Net-(D32-K)": [
+   "D32.1",
+   "R155.1",
+   "R156.2"
+  ],
+  "Net-(D33-A)": [
+   "D33.2",
+   "D34.1",
+   "R162.2",
+   "U16.3"
+  ],
+  "Net-(D33-K)": [
+   "D33.1",
+   "Q32.2",
+   "R152.1"
+  ],
+  "Net-(D34-A)": [
+   "D34.2",
+   "R160.1",
+   "R161.2"
+  ],
+  "Net-(J1-Pin_1)": [
+   "C57.2",
+   "P83.1",
+   "R142.2",
+   "R143.1"
+  ],
+  "Net-(J1-Pin_2)": [
+   "P84.1",
+   "R147.2"
+  ],
+  "Net-(J1-Pin_3)": [
+   "P85.1",
+   "R162.1",
+   "U16.6",
+   "U16.7"
+  ],
+  "Net-(J1-Pin_8)": [
+   "P90.1",
+   "R158.2",
+   "U16.2"
+  ],
+  "Net-(J2-Pin_5)": [
+   "P78.1",
+   "R128.2"
+  ],
+  "Net-(J2-Pin_6)": [
+   "P79.1",
+   "RV8.2"
+  ],
+  "Net-(J2-Pin_7)": [
+   "P80.1",
+   "R133.2"
+  ],
+  "Net-(J3-Pin_1)": [
+   "P62.1",
+   "R90.1"
+  ],
+  "Net-(J3-Pin_2)": [
+   "P63.1",
+   "P70.1"
+  ],
+  "Net-(J3-Pin_3)": [
+   "P64.1",
+   "P71.1"
+  ],
+  "Net-(J3-Pin_4)": [
+   "P65.1",
+   "R112.2"
+  ],
+  "Net-(J3-Pin_5)": [
+   "P66.1",
+   "R111.2"
+  ],
+  "Net-(J3-Pin_6)": [
+   "P67.1",
+   "R110.2"
+  ],
+  "Net-(J3-Pin_7)": [
+   "P68.1",
+   "R109.2"
+  ],
+  "Net-(J4-Pin_3)": [
+   "P72.1",
+   "R91.1"
+  ],
+  "Net-(J4-Pin_4)": [
+   "P73.1",
+   "R104.1",
+   "RV8.1"
+  ],
+  "Net-(J5-Pin_1)": [
+   "P57.1",
+   "U13.8"
+  ],
+  "Net-(J5-Pin_2)": [
+   "P58.1",
+   "Q24.2",
+   "R92.1"
+  ],
+  "Net-(J5-Pin_3)": [
+   "P59.1",
+   "Q25.3"
+  ],
+  "Net-(J5-Pin_4)": [
+   "C32.1",
+   "P60.1",
+   "R86.2",
+   "U12.1"
+  ],
+  "Net-(J7-Pin_2)": [
+   "P50.1",
+   "Q15.1",
+   "Q16.2"
+  ],
+  "Net-(J7-Pin_3)": [
+   "P51.1",
+   "Q16.1",
+   "Q17.2"
+  ],
+  "Net-(J7-Pin_4)": [
+   "P52.1",
+   "Q17.1",
+   "Q18.2"
+  ],
+  "Net-(J7-Pin_5)": [
+   "P53.1",
+   "Q18.1",
+   "Q19.2"
+  ],
+  "Net-(J7-Pin_6)": [
+   "P54.1",
+   "Q19.1",
+   "Q20.2"
+  ],
+  "Net-(J7-Pin_7)": [
+   "P55.1",
+   "Q20.1",
+   "Q21.2"
+  ],
+  "Net-(J8-Pin_5)": [
+   "P30.1",
+   "R64.1"
+  ],
+  "Net-(J10-Pin_4)": [
+   "P24.1",
+   "U6.24"
+  ],
+  "Net-(J10-Pin_5)": [
+   "P25.1",
+   "P46.1",
+   "R66.1"
+  ],
+  "Net-(J11-Pin_6)": [
+   "P47.1",
+   "P49.1",
+   "Q15.2"
+  ],
+  "Net-(J11-Pin_7)": [
+   "P48.1",
+   "R82.1",
+   "U11.1"
+  ],
+  "Net-(J12-Pin_1)": [
+   "P108.1",
+   "R53.2"
+  ],
+  "Net-(J12-Pin_2)": [
+   "P107.1",
+   "R54.2"
+  ],
+  "Net-(J12-Pin_3)": [
+   "P106.1",
+   "R55.2"
+  ],
+  "Net-(J12-Pin_4)": [
+   "P105.1",
+   "R56.2"
+  ],
+  "Net-(J13-Pin_2)": [
+   "P103.1",
+   "P5.1"
+  ],
+  "Net-(J13-Pin_3)": [
+   "P102.1",
+   "R41.1",
+   "R42.2"
+  ],
+  "Net-(J14-Pin_1)": [
+   "P12.1",
+   "P13.1"
+  ],
+  "Net-(J14-Pin_2)": [
+   "C9.1",
+   "P10.1",
+   "P14.1",
+   "R30.2",
+   "U3.1"
+  ],
+  "Net-(J14-Pin_6)": [
+   "C13.2",
+   "P18.1",
+   "U4.6",
+   "U4.7"
+  ],
+  "Net-(J15-Pin_7)": [
+   "P7.1",
+   "R19.1",
+   "U5.1"
+  ],
+  "Net-(J15-Pin_8)": [
+   "P8.1",
+   "R15.1"
+  ],
+  "Net-(J15-Pin_9)": [
+   "P9.1",
+   "R16.1",
+   "R28.2",
+   "R32.1",
+   "U3.7"
+  ],
+  "Net-(J15-Pin_11)": [
+   "P11.1",
+   "R31.2"
+  ],
+  "Net-(JP1-A)": [
+   "JP1.1",
+   "R102.1"
+  ],
+  "Net-(Q4-B)": [
+   "Q4.3",
+   "R17.1"
+  ],
+  "Net-(Q4-E)": [
+   "C9.2",
+   "Q4.1",
+   "R15.2",
+   "U3.2"
+  ],
+  "Net-(Q5-B)": [
+   "Q5.3",
+   "R25.2",
+   "R28.1"
+  ],
+  "Net-(Q5-C)": [
+   "Q5.2",
+   "Q6.2",
+   "R27.1",
+   "R29.1",
+   "R31.1",
+   "R35.1"
+  ],
+  "Net-(Q6-B)": [
+   "Q6.3",
+   "R26.2"
+  ],
+  "Net-(Q7-B)": [
+   "Q7.3",
+   "R36.2"
+  ],
+  "Net-(Q8-B)": [
+   "Q8.3",
+   "R32.2",
+   "R34.1"
+  ],
+  "Net-(Q9-B)": [
+   "Q9.3",
+   "R49.1"
+  ],
+  "Net-(Q10-B)": [
+   "Q10.3",
+   "R50.2"
+  ],
+  "Net-(Q11-B)": [
+   "Q11.3",
+   "R45.2",
+   "R46.2"
+  ],
+  "Net-(Q12-B)": [
+   "Q12.3",
+   "R42.1",
+   "R44.2"
+  ],
+  "Net-(Q12-C)": [
+   "Q12.2",
+   "R43.1",
+   "U6.1"
+  ],
+  "Net-(Q13-B)": [
+   "Q13.3",
+   "Q14.2",
+   "R51.2"
+  ],
+  "Net-(Q13-C)": [
+   "C20.1",
+   "Q13.2",
+   "U6.4"
+  ],
+  "Net-(Q14-B)": [
+   "C21.2",
+   "Q14.3",
+   "R52.2"
+  ],
+  "Net-(Q15-B)": [
+   "Q15.3",
+   "R69.1"
+  ],
+  "Net-(Q16-B)": [
+   "Q16.3",
+   "R68.1"
+  ],
+  "Net-(Q17-B)": [
+   "Q17.3",
+   "R76.1"
+  ],
+  "Net-(Q18-B)": [
+   "Q18.3",
+   "R77.1"
+  ],
+  "Net-(Q19-B)": [
+   "Q19.3",
+   "R78.1"
+  ],
+  "Net-(Q20-B)": [
+   "Q20.3",
+   "R79.1"
+  ],
+  "Net-(Q21-B)": [
+   "Q21.3",
+   "R80.1"
+  ],
+  "Net-(Q22-B)": [
+   "C34.2",
+   "Q22.3",
+   "R85.2"
+  ],
+  "Net-(Q22-C)": [
+   "C33.2",
+   "Q22.2",
+   "R83.2",
+   "R85.1"
+  ],
+  "Net-(Q23-E)": [
+   "C34.1",
+   "Q23.1",
+   "R84.2"
+  ],
+  "Net-(Q24-B)": [
+   "Q24.3",
+   "R93.1",
+   "R95.1"
+  ],
+  "Net-(Q25-E)": [
+   "Q25.1",
+   "R96.1"
+  ],
+  "Net-(Q26-C)": [
+   "Q26.2",
+   "Q27.3",
+   "R136.2"
+  ],
+  "Net-(Q26-E)": [
+   "Q26.1",
+   "R131.2",
+   "R132.1"
+  ],
+  "Net-(Q27-C)": [
+   "C54.1",
+   "Q27.2",
+   "R135.1",
+   "R136.1"
+  ],
+  "Net-(Q27-E)": [
+   "C52.1",
+   "Q27.1",
+   "R137.2"
+  ],
+  "Net-(Q28-C)": [
+   "Q28.2",
+   "U15.1"
+  ],
+  "Net-(Q28-E)": [
+   "Q28.1",
+   "R133.1"
+  ],
+  "Net-(Q29-B)": [
+   "Q29.3",
+   "R150.2",
+   "R151.2"
+  ],
+  "Net-(Q29-C)": [
+   "Q29.2",
+   "R144.1",
+   "R149.1"
+  ],
+  "Net-(Q30-B)": [
+   "Q30.3",
+   "R144.2",
+   "R145.1"
+  ],
+  "Net-(Q30-C)": [
+   "Q30.2",
+   "R142.1"
+  ],
+  "Net-(Q31-B)": [
+   "Q31.3",
+   "R157.2"
+  ],
+  "Net-(Q31-C)": [
+   "Q31.2",
+   "R148.2"
+  ],
+  "Net-(Q31-E)": [
+   "C58.1",
+   "Q31.1",
+   "R163.1"
+  ],
+  "Net-(Q32-B)": [
+   "Q32.3",
+   "R147.1",
+   "R149.2"
+  ],
+  "Net-(Q33-B)": [
+   "Q33.3",
+   "R152.2",
+   "R153.2"
+  ],
+  "Net-(Q34-B)": [
+   "Q34.3",
+   "R154.2",
+   "R155.2"
+  ],
+  "Net-(Q34-C)": [
+   "Q34.2",
+   "R141.2"
+  ],
+  "Net-(Q35-B)": [
+   "Q35.3",
+   "R159.2",
+   "R165.1"
+  ],
+  "Net-(Q35-C)": [
+   "Q35.2",
+   "R164.2"
+  ],
+  "Net-(Q35-E)": [
+   "Q35.1",
+   "Q36.1",
+   "R165.2"
+  ],
+  "Net-(Q36-B)": [
+   "Q36.3",
+   "Q37.1",
+   "R166.1"
+  ],
+  "Net-(R4-Pad2)": [
+   "R4.2",
+   "RV1.1"
+  ],
+  "Net-(R37-Pad1)": [
+   "R37.1",
+   "R38.2"
+  ],
+  "Net-(R57-Pad1)": [
+   "R57.1",
+   "U7.4",
+   "U7.6"
+  ],
+  "Net-(R58-Pad1)": [
+   "R58.1",
+   "U7.2"
+  ],
+  "Net-(R62-Pad1)": [
+   "R62.1",
+   "RV2.1",
+   "RV2.2"
+  ],
+  "Net-(R70-Pad2)": [
+   "R70.2",
+   "RV3.1"
+  ],
+  "Net-(R73-Pad2)": [
+   "R73.2",
+   "U9.7"
+  ],
+  "Net-(R94-Pad2)": [
+   "R94.2",
+   "RV4.1"
+  ],
+  "Net-(R99-Pad2)": [
+   "R99.2",
+   "RV5.1"
+  ],
+  "Net-(R106-Pad1)": [
+   "R106.1",
+   "RV6.3"
+  ],
+  "Net-(R108-Pad2)": [
+   "R108.2",
+   "RV7.2"
+  ],
+  "Net-(R126-Pad1)": [
+   "R126.1",
+   "TH1.1"
+  ],
+  "Net-(R126-Pad2)": [
+   "R126.2",
+   "R127.2",
+   "R128.1"
+  ],
+  "Net-(R140-Pad2)": [
+   "R140.2",
+   "U15.6",
+   "U15.7"
+  ],
+  "Net-(R156-Pad1)": [
+   "R156.1",
+   "R159.1",
+   "R160.2",
+   "U16.1"
+  ],
+  "Net-(RV3-Pad2)": [
+   "RV3.2",
+   "RV3.3",
+   "U7.10",
+   "U7.12",
+   "U7.15"
+  ],
+  "Net-(U1A-+)": [
+   "C7.1",
+   "R5.2",
+   "R6.1",
+   "U1.3",
+   "U2.3"
+  ],
+  "Net-(U1A--)": [
+   "R7.1",
+   "U1.2"
+  ],
+  "Net-(U1B--)": [
+   "C3.2",
+   "R3.2",
+   "R4.1",
+   "U1.6"
+  ],
+  "Net-(U2B--)": [
+   "R12.2",
+   "R6.2",
+   "U2.6"
+  ],
+  "Net-(U3B-+)": [
+   "R30.1",
+   "U3.5"
+  ],
+  "Net-(U3B--)": [
+   "R29.2",
+   "U3.6"
+  ],
+  "Net-(U4A-+)": [
+   "R27.2",
+   "R37.2",
+   "U4.3"
+  ],
+  "Net-(U4A--)": [
+   "R18.2",
+   "U4.2"
+  ],
+  "Net-(U5A--)": [
+   "R10.1",
+   "R19.2",
+   "R20.2",
+   "U5.2"
+  ],
+  "Net-(U5B-+)": [
+   "C13.1",
+   "R21.2",
+   "U5.5"
+  ],
+  "Net-(U5B--)": [
+   "R22.2",
+   "R23.1",
+   "U5.6"
+  ],
+  "Net-(U6-DB0)": [
+   "R56.1",
+   "R61.2",
+   "U6.12"
+  ],
+  "Net-(U6-DB1)": [
+   "R55.1",
+   "R60.1",
+   "U6.13"
+  ],
+  "Net-(U6-DB2)": [
+   "R54.1",
+   "R59.1",
+   "U6.14"
+  ],
+  "Net-(U6-DB3)": [
+   "R53.1",
+   "R67.1",
+   "U6.15",
+   "U7.3"
+  ],
+  "Net-(U6-DB4)": [
+   "R65.1",
+   "R66.2",
+   "U6.16",
+   "U7.5",
+   "U7.7"
+  ],
+  "Net-(U6-DB5)": [
+   "R63.1",
+   "R64.2",
+   "U6.17",
+   "U7.11",
+   "U7.14",
+   "U7.9"
+  ],
+  "Net-(U6-P20)": [
+   "U6.21",
+   "U8.13",
+   "U8.2"
+  ],
+  "Net-(U6-P22)": [
+   "U6.23",
+   "U8.1",
+   "U8.14"
+  ],
+  "Net-(U6-P24)": [
+   "R36.1",
+   "U6.35"
+  ],
+  "Net-(U6-P25)": [
+   "R68.2",
+   "U6.36"
+  ],
+  "Net-(U6-P26)": [
+   "R50.1",
+   "U6.37"
+  ],
+  "Net-(U6-P27)": [
+   "R49.2",
+   "U6.38"
+  ],
+  "Net-(U6-XTAL1)": [
+   "C19.1",
+   "U6.2",
+   "Y1.1"
+  ],
+  "Net-(U6-XTAL2)": [
+   "C1919.1",
+   "U6.3",
+   "Y1.2"
+  ],
+  "Net-(U8-Q1a)": [
+   "R80.2",
+   "U8.5"
+  ],
+  "Net-(U8-Q1b)": [
+   "R77.2",
+   "U8.11"
+  ],
+  "Net-(U8-Q2a)": [
+   "R79.2",
+   "U8.6"
+  ],
+  "Net-(U8-Q3a)": [
+   "R78.2",
+   "U8.7"
+  ],
+  "Net-(U8-Q3b)": [
+   "R76.2",
+   "U8.9"
+  ],
+  "Net-(U9A--)": [
+   "C65.1",
+   "R57.2",
+   "R58.2",
+   "R59.2",
+   "R60.2",
+   "R61.1",
+   "R62.2",
+   "R70.1",
+   "R71.1",
+   "U9.2"
+  ],
+  "Net-(U10-0Y)": [
+   "C30.2",
+   "U10.1",
+   "U9.5"
+  ],
+  "Net-(U10-1Y)": [
+   "C28.2",
+   "U10.5",
+   "U11.5"
+  ],
+  "Net-(U10-2Y)": [
+   "C29.2",
+   "U10.2",
+   "U11.3"
+  ],
+  "Net-(U10-A)": [
+   "U10.10",
+   "U6.18"
+  ],
+  "Net-(U10-B)": [
+   "U10.9",
+   "U6.19"
+  ],
+  "Net-(U10-Vdd)": [
+   "C27.1",
+   "R74.2",
+   "R75.1",
+   "U10.16"
+  ],
+  "Net-(U10-Y-COM)": [
+   "R72.1",
+   "U10.3"
+  ],
+  "Net-(U11A--)": [
+   "R81.1",
+   "R82.2",
+   "U11.2"
+  ],
+  "Net-(U11B--)": [
+   "RV5.2",
+   "RV5.3",
+   "U11.6",
+   "U11.7"
+  ],
+  "Net-(U12A-+)": [
+   "C31.2",
+   "C33.1",
+   "R87.1",
+   "U12.3"
+  ],
+  "Net-(U12A--)": [
+   "C32.2",
+   "R86.1",
+   "R88.1",
+   "U12.2"
+  ],
+  "Net-(U12B--)": [
+   "C35.1",
+   "R89.2",
+   "R90.2",
+   "R91.2",
+   "U12.6"
+  ],
+  "Net-(U13-Cf)": [
+   "C41.1",
+   "U13.11"
+  ],
+  "Net-(U13-FREQ_CTRL)": [
+   "R100.2",
+   "R102.2",
+   "R103.2",
+   "R104.2",
+   "R107.1",
+   "R108.1",
+   "R99.1",
+   "U13.15"
+  ],
+  "Net-(U13-HARD_SYNC)": [
+   "C38.2",
+   "U13.6"
+  ],
+  "Net-(U13-HI-FREQ_TRACK)": [
+   "R100.1",
+   "R199.1",
+   "U13.7"
+  ],
+  "Net-(U13-LINEAR_FM)": [
+   "R101.2",
+   "R105.2",
+   "U13.13"
+  ],
+  "Net-(U13-PRECISION_MULTIPLIER)": [
+   "R106.2",
+   "U13.14"
+  ],
+  "Net-(U13-PULSE)": [
+   "R95.2",
+   "U13.4"
+  ],
+  "Net-(U13-PWM_CTRL)": [
+   "C37.2",
+   "R94.1",
+   "R96.2",
+   "U13.5"
+  ],
+  "Net-(U13-SOFT_SYNC)": [
+   "C42.1",
+   "U13.9"
+  ],
+  "Net-(U13-TEMPCO_GEN1)": [
+   "R98.1",
+   "U13.1"
+  ],
+  "Net-(U13-TEMPCO_GEN2)": [
+   "R97.1",
+   "U13.2"
+  ],
+  "Net-(U14-CAP1)": [
+   "C48.1",
+   "U14.3"
+  ],
+  "Net-(U14-CAP2)": [
+   "C47.1",
+   "U14.6"
+  ],
+  "Net-(U14-CAP3)": [
+   "C50.1",
+   "U14.11"
+  ],
+  "Net-(U14-CAP4)": [
+   "C51.1",
+   "U14.14"
+  ],
+  "Net-(U14-IN1)": [
+   "C45.2",
+   "R113.2",
+   "R114.2",
+   "R115.1",
+   "U14.2"
+  ],
+  "Net-(U14-IN2)": [
+   "R116.1",
+   "R117.1",
+   "R118.2",
+   "U14.5"
+  ],
+  "Net-(U14-IN3)": [
+   "R119.1",
+   "R120.1",
+   "R121.2",
+   "U14.10"
+  ],
+  "Net-(U14-IN4)": [
+   "R122.2",
+   "R123.1",
+   "R124.1",
+   "U14.13"
+  ],
+  "Net-(U14-OUT1)": [
+   "R114.1",
+   "R117.2",
+   "U14.4"
+  ],
+  "Net-(U14-OUT2)": [
+   "R118.1",
+   "R119.2",
+   "U14.7"
+  ],
+  "Net-(U14-OUT3)": [
+   "R121.1",
+   "R124.2",
+   "U14.12"
+  ],
+  "Net-(U14-Vcont)": [
+   "R125.1",
+   "R127.1",
+   "TH1.2",
+   "U14.9"
+  ],
+  "Net-(U15A-+)": [
+   "C53.2",
+   "R139.2",
+   "U15.3"
+  ],
+  "Net-(U15A--)": [
+   "R138.2",
+   "U15.2"
+  ],
+  "unconnected-(P109-P-Pad1)": [
+   "P109.1"
+  ],
+  "unconnected-(RV8-Pad3)": [
+   "RV8.3"
+  ],
+  "unconnected-(U6-ALE-Pad11)": [
+   "U6.11"
+  ],
+  "unconnected-(U6-PROG-Pad25)": [
+   "U6.25"
+  ],
+  "unconnected-(U6-PSEN-Pad9)": [
+   "U6.9"
+  ],
+  "unconnected-(U6-RD-Pad8)": [
+   "U6.8"
+  ],
+  "unconnected-(U6-WR-Pad10)": [
+   "U6.10"
+  ],
+  "unconnected-(U7G-NC-Pad13)": [
+   "U7.13"
+  ],
+  "unconnected-(U7G-NC-Pad16)": [
+   "U7.16"
+  ],
+  "unconnected-(U8-Q0a-Pad4)": [
+   "U8.4"
+  ],
+  "unconnected-(U8-Q0b-Pad12)": [
+   "U8.12"
+  ],
+  "unconnected-(U8-Q2b-Pad10)": [
+   "U8.10"
+  ],
+  "unconnected-(U10-3Y-Pad4)": [
+   "U10.4"
+  ],
+  "unconnected-(U13-TRI-Pad10)": [
+   "U13.10"
+  ]
+ }
+}

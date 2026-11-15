@@ -1,0 +1,5211 @@
+{
+ "frame": "roland_mm",
+ "task": "C-0",
+ "warp": {
+  "path": "mechanical/roland-copper/synth/data/roland_warp.json",
+  "sha256": "c4ccd127cb9cc73d7036941757fc3519a473e2997a628e4919ff6e1c6110c926"
+ },
+ "source": {
+  "path": "mechanical/roland-copper/synth/data/control/holes.json",
+  "frame": "scan_px"
+ },
+ "holes": [
+  {
+   "id": "k0488_1972",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    488.2,
+    1971.5
+   ],
+   "xy_mm": [
+    59.54544,
+    239.51151
+   ]
+  },
+  {
+   "id": "k0503_2167",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    502.8181818181818,
+    2167.4545454545455
+   ],
+   "xy_mm": [
+    61.30686,
+    263.30926
+   ]
+  },
+  {
+   "id": "k0513_2366",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "peak",
+   "src_px": [
+    512.8333333333334,
+    2365.8333333333335
+   ],
+   "xy_mm": [
+    62.50912,
+    287.40108
+   ]
+  },
+  {
+   "id": "k0515_1614",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "paper",
+   "src_px": [
+    515.1666666666666,
+    1614.1666666666667
+   ],
+   "xy_mm": [
+    62.84545,
+    196.11885
+   ]
+  },
+  {
+   "id": "k0523_2168",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    523.1111111111111,
+    2168.3333333333335
+   ],
+   "xy_mm": [
+    63.77117,
+    263.41741
+   ]
+  },
+  {
+   "id": "k0536_2318",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    536.0,
+    2317.5
+   ],
+   "xy_mm": [
+    65.32589,
+    281.53311
+   ]
+  },
+  {
+   "id": "k0536_2234",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    536.1111111111111,
+    2233.6666666666665
+   ],
+   "xy_mm": [
+    65.34529,
+    271.3524
+   ]
+  },
+  {
+   "id": "k0536_2218",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    536.125,
+    2218.125
+   ],
+   "xy_mm": [
+    65.34807,
+    269.46502
+   ]
+  },
+  {
+   "id": "k0536_2300",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    536.1666666666666,
+    2299.8333333333335
+   ],
+   "xy_mm": [
+    65.34737,
+    279.38768
+   ]
+  },
+  {
+   "id": "k0536_2251",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    536.3333333333334,
+    2251.1111111111113
+   ],
+   "xy_mm": [
+    65.37105,
+    273.47087
+   ]
+  },
+  {
+   "id": "k0537_2284",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    536.8333333333334,
+    2283.8333333333335
+   ],
+   "xy_mm": [
+    65.42946,
+    277.44469
+   ]
+  },
+  {
+   "id": "k0537_2201",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    537.0,
+    2200.714285714286
+   ],
+   "xy_mm": [
+    65.45556,
+    267.35073
+   ]
+  },
+  {
+   "id": "k0537_2267",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    537.0,
+    2267.0
+   ],
+   "xy_mm": [
+    65.45089,
+    275.40046
+   ]
+  },
+  {
+   "id": "k0584_2060",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "peak",
+   "src_px": [
+    584.0,
+    2060.2
+   ],
+   "xy_mm": [
+    71.17314,
+    250.28998
+   ]
+  },
+  {
+   "id": "k0620_1982",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    620.1111111111111,
+    1982.3333333333333
+   ],
+   "xy_mm": [
+    75.56396,
+    240.8364
+   ]
+  },
+  {
+   "id": "k0620_1961",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    620.5,
+    1961.0
+   ],
+   "xy_mm": [
+    75.61269,
+    238.24571
+   ]
+  },
+  {
+   "id": "k0621_2023",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    621.2857142857142,
+    2023.0
+   ],
+   "xy_mm": [
+    75.70374,
+    245.77504
+   ]
+  },
+  {
+   "id": "k0622_1697",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "peak",
+   "src_px": [
+    622.2857142857142,
+    1696.5714285714287
+   ],
+   "xy_mm": [
+    75.84818,
+    206.13363
+   ]
+  },
+  {
+   "id": "k0623_1816",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    623.2,
+    1816.5
+   ],
+   "xy_mm": [
+    75.95076,
+    220.69782
+   ]
+  },
+  {
+   "id": "k0662_1960",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    662.2857142857142,
+    1960.0
+   ],
+   "xy_mm": [
+    80.68721,
+    238.12721
+   ]
+  },
+  {
+   "id": "k0663_1857",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    662.6666666666666,
+    1857.111111111111
+   ],
+   "xy_mm": [
+    80.74073,
+    225.63242
+   ]
+  },
+  {
+   "id": "k0664_1982",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    663.5,
+    1982.0
+   ],
+   "xy_mm": [
+    80.83313,
+    240.79898
+   ]
+  },
+  {
+   "id": "k0700_1912",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    699.7142857142858,
+    1912.0
+   ],
+   "xy_mm": [
+    85.23592,
+    232.30073
+   ]
+  },
+  {
+   "id": "k0703_2023",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    703.125,
+    2023.125
+   ],
+   "xy_mm": [
+    85.64229,
+    245.79599
+   ]
+  },
+  {
+   "id": "k0718_1994",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    718.0,
+    1994.5
+   ],
+   "xy_mm": [
+    87.45073,
+    242.32082
+   ]
+  },
+  {
+   "id": "k0720_1912",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    719.7142857142858,
+    1912.0
+   ],
+   "xy_mm": [
+    87.66472,
+    232.30214
+   ]
+  },
+  {
+   "id": "k0724_2065",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    724.1666666666667,
+    2064.8333333333335
+   ],
+   "xy_mm": [
+    88.19465,
+    250.86253
+   ]
+  },
+  {
+   "id": "k0744_2065",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    744.3333333333333,
+    2064.7333333333336
+   ],
+   "xy_mm": [
+    90.6437,
+    250.85181
+   ]
+  },
+  {
+   "id": "k0754_1983",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    753.8333333333333,
+    1982.8333333333333
+   ],
+   "xy_mm": [
+    91.80315,
+    240.90654
+   ]
+  },
+  {
+   "id": "k0765_2065",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    765.0,
+    2065.0
+   ],
+   "xy_mm": [
+    93.15344,
+    250.88565
+   ]
+  },
+  {
+   "id": "k0770_1938",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    769.6666666666667,
+    1938.125
+   ],
+   "xy_mm": [
+    93.7291,
+    235.47828
+   ]
+  },
+  {
+   "id": "k0770_1755",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    770.15,
+    1755.3
+   ],
+   "xy_mm": [
+    93.80068,
+    213.27605
+   ]
+  },
+  {
+   "id": "k0784_1983",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    784.2857142857142,
+    1983.0
+   ],
+   "xy_mm": [
+    95.50127,
+    240.92893
+   ]
+  },
+  {
+   "id": "k0785_1693",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    785.1818181818182,
+    1693.4545454545455
+   ],
+   "xy_mm": [
+    95.6305,
+    205.7666
+   ]
+  },
+  {
+   "id": "k0786_2065",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    785.7,
+    2064.7
+   ],
+   "xy_mm": [
+    95.66727,
+    250.85068
+   ]
+  },
+  {
+   "id": "k0806_2065",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    806.2,
+    2065.0
+   ],
+   "xy_mm": [
+    98.15677,
+    250.88855
+   ]
+  },
+  {
+   "id": "k0826_1900",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    826.1111111111111,
+    1899.6666666666667
+   ],
+   "xy_mm": [
+    100.58642,
+    230.81188
+   ]
+  },
+  {
+   "id": "k0826_1924",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    826.1176470588235,
+    1923.5882352941176
+   ],
+   "xy_mm": [
+    100.58553,
+    233.71691
+   ]
+  },
+  {
+   "id": "k0826_2065",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    826.3333333333333,
+    2064.8888888888887
+   ],
+   "xy_mm": [
+    100.60177,
+    250.87648
+   ]
+  },
+  {
+   "id": "k0828_1755",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    827.5,
+    1755.0
+   ],
+   "xy_mm": [
+    100.76528,
+    213.24366
+   ]
+  },
+  {
+   "id": "k0846_1982",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    846.5,
+    1982.5
+   ],
+   "xy_mm": [
+    103.05661,
+    240.87259
+   ]
+  },
+  {
+   "id": "k0847_2065",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    846.875,
+    2065.125
+   ],
+   "xy_mm": [
+    103.09633,
+    250.9066
+   ]
+  },
+  {
+   "id": "k0862_1590",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    862.4117647058824,
+    1589.8823529411766
+   ],
+   "xy_mm": [
+    105.0166,
+    193.19423
+   ]
+  },
+  {
+   "id": "k0867_2065",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    867.3333333333333,
+    2064.8888888888887
+   ],
+   "xy_mm": [
+    105.5808,
+    250.87937
+   ]
+  },
+  {
+   "id": "k0868_1648",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    868.5,
+    1647.5
+   ],
+   "xy_mm": [
+    105.7519,
+    200.19175
+   ]
+  },
+  {
+   "id": "k0888_2066",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    888.5,
+    2065.5
+   ],
+   "xy_mm": [
+    108.15124,
+    250.95507
+   ]
+  },
+  {
+   "id": "k0889_1953",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    889.0,
+    1953.2857142857142
+   ],
+   "xy_mm": [
+    108.21987,
+    237.32781
+   ]
+  },
+  {
+   "id": "k0909_2066",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    909.1111111111111,
+    2065.6666666666665
+   ],
+   "xy_mm": [
+    110.65424,
+    250.97677
+   ]
+  },
+  {
+   "id": "k0910_1756",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    910.0,
+    1755.5
+   ],
+   "xy_mm": [
+    110.78404,
+    213.31019
+   ]
+  },
+  {
+   "id": "k0911_1647",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    911.0,
+    1647.2857142857142
+   ],
+   "xy_mm": [
+    110.91311,
+    200.16872
+   ]
+  },
+  {
+   "id": "k0922_1852",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    921.8888888888889,
+    1852.3333333333333
+   ],
+   "xy_mm": [
+    112.22101,
+    225.07047
+   ]
+  },
+  {
+   "id": "k0926_1811",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    925.6666666666667,
+    1810.888888888889
+   ],
+   "xy_mm": [
+    112.6827,
+    220.03772
+   ]
+  },
+  {
+   "id": "k0930_1982",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    929.5,
+    1982.5
+   ],
+   "xy_mm": [
+    113.13613,
+    240.87844
+   ]
+  },
+  {
+   "id": "k0930_2066",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    930.0,
+    2065.5
+   ],
+   "xy_mm": [
+    113.191,
+    250.958
+   ]
+  },
+  {
+   "id": "k0939_1890",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    939.4545454545455,
+    1890.1818181818182
+   ],
+   "xy_mm": [
+    114.35151,
+    229.66803
+   ]
+  },
+  {
+   "id": "k0948_1776",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    948.5,
+    1776.5
+   ],
+   "xy_mm": [
+    115.458,
+    215.86314
+   ]
+  },
+  {
+   "id": "k0951_2066",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    951.1666666666666,
+    2065.8333333333335
+   ],
+   "xy_mm": [
+    115.76146,
+    250.99997
+   ]
+  },
+  {
+   "id": "k0951_1623",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    951.3846153846154,
+    1622.6153846153845
+   ],
+   "xy_mm": [
+    115.81916,
+    197.1756
+   ]
+  },
+  {
+   "id": "k0951_1861",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    951.4444444444445,
+    1860.6666666666667
+   ],
+   "xy_mm": [
+    115.80965,
+    226.08455
+   ]
+  },
+  {
+   "id": "k0971_1954",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    970.6666666666666,
+    1953.888888888889
+   ],
+   "xy_mm": [
+    118.13742,
+    237.40681
+   ]
+  },
+  {
+   "id": "k0973_1911",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    972.7142857142857,
+    1911.0
+   ],
+   "xy_mm": [
+    118.38911,
+    232.19853
+   ]
+  },
+  {
+   "id": "k0987_1760",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    987.0,
+    1759.5
+   ],
+   "xy_mm": [
+    120.13464,
+    213.80138
+   ]
+  },
+  {
+   "id": "k1005_1785",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1005.1666666666666,
+    1785.1666666666667
+   ],
+   "xy_mm": [
+    122.33899,
+    216.91962
+   ]
+  },
+  {
+   "id": "k1008_1615",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "peak",
+   "src_px": [
+    1008.0,
+    1615.0
+   ],
+   "xy_mm": [
+    122.69506,
+    196.25478
+   ]
+  },
+  {
+   "id": "k1013_1918",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1013.2857142857143,
+    1918.0
+   ],
+   "xy_mm": [
+    123.31561,
+    233.05147
+   ]
+  },
+  {
+   "id": "k1042_1870",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1042.2,
+    1870.0
+   ],
+   "xy_mm": [
+    126.83034,
+    227.22439
+   ]
+  },
+  {
+   "id": "k1050_1900",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1050.25,
+    1899.6666666666667
+   ],
+   "xy_mm": [
+    127.80584,
+    230.82767
+   ]
+  },
+  {
+   "id": "k1074_1866",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1074.0,
+    1865.7142857142858
+   ],
+   "xy_mm": [
+    130.69244,
+    226.70617
+   ]
+  },
+  {
+   "id": "k1095_1681",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    1094.7142857142858,
+    1681.0
+   ],
+   "xy_mm": [
+    133.22099,
+    204.27593
+   ]
+  },
+  {
+   "id": "k1114_1984",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    1114.3,
+    1983.7
+   ],
+   "xy_mm": [
+    135.57815,
+    241.03719
+   ]
+  },
+  {
+   "id": "k1116_1788",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    1115.5,
+    1788.5
+   ],
+   "xy_mm": [
+    135.73764,
+    217.33219
+   ]
+  },
+  {
+   "id": "k1120_1648",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    1119.5,
+    1648.5
+   ],
+   "xy_mm": [
+    136.23326,
+    200.33087
+   ]
+  },
+  {
+   "id": "k1158_1681",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    1157.5384615384614,
+    1680.6923076923076
+   ],
+   "xy_mm": [
+    140.85038,
+    204.24299
+   ]
+  },
+  {
+   "id": "k1178_1680",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    1177.909090909091,
+    1680.3636363636365
+   ],
+   "xy_mm": [
+    143.32422,
+    204.20451
+   ]
+  },
+  {
+   "id": "k1234_2062",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "peak",
+   "src_px": [
+    1233.5,
+    2062.5
+   ],
+   "xy_mm": [
+    150.04825,
+    250.61506
+   ]
+  },
+  {
+   "id": "k1235_1983",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    1235.3846153846152,
+    1983.3846153846152
+   ],
+   "xy_mm": [
+    150.28269,
+    241.00742
+   ]
+  },
+  {
+   "id": "k1251_1757",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1251.0,
+    1757.0
+   ],
+   "xy_mm": [
+    152.19498,
+    213.51638
+   ]
+  },
+  {
+   "id": "k1251_1941",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1251.05,
+    1941.1
+   ],
+   "xy_mm": [
+    152.18807,
+    235.87348
+   ]
+  },
+  {
+   "id": "k1265_1983",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1265.3,
+    1982.7
+   ],
+   "xy_mm": [
+    153.91566,
+    240.92639
+   ]
+  },
+  {
+   "id": "k1266_1694",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    1265.6153846153848,
+    1693.6153846153845
+   ],
+   "xy_mm": [
+    153.97433,
+    205.81998
+   ]
+  },
+  {
+   "id": "k1311_1984",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1311.3,
+    1983.9
+   ],
+   "xy_mm": [
+    159.50182,
+    241.07536
+   ]
+  },
+  {
+   "id": "k1358_1664",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    1357.9166666666665,
+    1663.8333333333333
+   ],
+   "xy_mm": [
+    165.1855,
+    202.20975
+   ]
+  },
+  {
+   "id": "k1391_1664",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1391.2857142857142,
+    1664.0
+   ],
+   "xy_mm": [
+    169.23782,
+    202.23235
+   ]
+  },
+  {
+   "id": "k1394_1983",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1394.3,
+    1982.7
+   ],
+   "xy_mm": [
+    169.58142,
+    240.93548
+   ]
+  },
+  {
+   "id": "k1404_1853",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1403.5,
+    1852.7142857142858
+   ],
+   "xy_mm": [
+    170.70783,
+    225.15067
+   ]
+  },
+  {
+   "id": "k1406_1812",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1406.5,
+    1812.5
+   ],
+   "xy_mm": [
+    171.07498,
+    220.26726
+   ]
+  },
+  {
+   "id": "k1420_1890",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1420.5,
+    1890.5
+   ],
+   "xy_mm": [
+    172.76965,
+    229.74056
+   ]
+  },
+  {
+   "id": "k1432_1861",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1432.0,
+    1860.7142857142858
+   ],
+   "xy_mm": [
+    174.16831,
+    226.12419
+   ]
+  },
+  {
+   "id": "k1454_1912",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1454.111111111111,
+    1911.6666666666667
+   ],
+   "xy_mm": [
+    176.84989,
+    232.31341
+   ]
+  },
+  {
+   "id": "k1486_1785",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1485.7857142857142,
+    1785.357142857143
+   ],
+   "xy_mm": [
+    180.70535,
+    216.97661
+   ]
+  },
+  {
+   "id": "k1494_1918",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1493.7857142857142,
+    1917.642857142857
+   ],
+   "xy_mm": [
+    181.66755,
+    233.04195
+   ]
+  },
+  {
+   "id": "k1524_1870",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1524.3333333333333,
+    1870.2222222222222
+   ],
+   "xy_mm": [
+    185.38059,
+    227.28534
+   ]
+  },
+  {
+   "id": "k1531_1900",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1531.357142857143,
+    1899.7857142857142
+   ],
+   "xy_mm": [
+    186.23148,
+    230.87603
+   ]
+  },
+  {
+   "id": "k1542_1788",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1542.111111111111,
+    1787.6666666666667
+   ],
+   "xy_mm": [
+    187.54534,
+    217.26105
+   ]
+  },
+  {
+   "id": "k1555_1866",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1554.6153846153845,
+    1865.6153846153848
+   ],
+   "xy_mm": [
+    189.05837,
+    226.72802
+   ]
+  },
+  {
+   "id": "k1558_1826",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1557.6153846153845,
+    1825.6153846153848
+   ],
+   "xy_mm": [
+    189.42551,
+    221.87064
+   ]
+  },
+  {
+   "id": "k1563_2009",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1563.0,
+    2009.0
+   ],
+   "xy_mm": [
+    190.06649,
+    244.14124
+   ]
+  },
+  {
+   "id": "k1563_1975",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1563.3,
+    1975.3
+   ],
+   "xy_mm": [
+    190.1053,
+    240.04873
+   ]
+  },
+  {
+   "id": "k1580_1652",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    1579.9166666666667,
+    1652.1666666666667
+   ],
+   "xy_mm": [
+    192.146,
+    200.8086
+   ]
+  },
+  {
+   "id": "k1613_1674",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1612.8,
+    1673.5
+   ],
+   "xy_mm": [
+    196.13785,
+    203.40163
+   ]
+  },
+  {
+   "id": "k1629_1582",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "peak",
+   "src_px": [
+    1629.4545454545455,
+    1581.8181818181818
+   ],
+   "xy_mm": [
+    198.16683,
+    192.26897
+   ]
+  },
+  {
+   "id": "k1645_1975",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    1645.0,
+    1975.4166666666667
+   ],
+   "xy_mm": [
+    200.02694,
+    240.06866
+   ]
+  },
+  {
+   "id": "k1645_1730",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1645.2857142857142,
+    1730.0
+   ],
+   "xy_mm": [
+    200.07893,
+    210.26528
+   ]
+  },
+  {
+   "id": "k1646_2009",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1646.0,
+    2008.8
+   ],
+   "xy_mm": [
+    200.14603,
+    244.1228
+   ]
+  },
+  {
+   "id": "k1687_2067",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1686.9166666666667,
+    2066.8333333333335
+   ],
+   "xy_mm": [
+    205.11086,
+    251.17325
+   ]
+  },
+  {
+   "id": "k1693_1984",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1692.5454545454545,
+    1984.3636363636365
+   ],
+   "xy_mm": [
+    205.80023,
+    241.15853
+   ]
+  },
+  {
+   "id": "k1700_1874",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1699.9,
+    1874.3
+   ],
+   "xy_mm": [
+    206.70112,
+    227.79292
+   ]
+  },
+  {
+   "id": "k1707_2067",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1706.923076923077,
+    2066.6153846153848
+   ],
+   "xy_mm": [
+    207.54045,
+    251.14819
+   ]
+  },
+  {
+   "id": "k1708_1756",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1707.5185185185185,
+    1756.4074074074074
+   ],
+   "xy_mm": [
+    207.63462,
+    213.47658
+   ]
+  },
+  {
+   "id": "k1708_1943",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1707.5238095238096,
+    1942.6190476190477
+   ],
+   "xy_mm": [
+    207.62214,
+    236.09012
+   ]
+  },
+  {
+   "id": "k1722_1984",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1721.5,
+    1984.0
+   ],
+   "xy_mm": [
+    209.31649,
+    241.11641
+   ]
+  },
+  {
+   "id": "k1723_1694",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1722.6666666666667,
+    1694.125
+   ],
+   "xy_mm": [
+    209.4786,
+    205.91407
+   ]
+  },
+  {
+   "id": "k1727_2067",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1726.8666666666668,
+    2066.5333333333333
+   ],
+   "xy_mm": [
+    209.96241,
+    251.13963
+   ]
+  },
+  {
+   "id": "k1748_2066",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1748.5,
+    2066.5
+   ],
+   "xy_mm": [
+    212.58956,
+    251.13711
+   ]
+  },
+  {
+   "id": "k1769_2066",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1769.090909090909,
+    2066.3636363636365
+   ],
+   "xy_mm": [
+    215.09013,
+    251.122
+   ]
+  },
+  {
+   "id": "k1777_1615",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1777.111111111111,
+    1615.3333333333333
+   ],
+   "xy_mm": [
+    216.09588,
+    196.34945
+   ]
+  },
+  {
+   "id": "k1778_1933",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    1777.7692307692307,
+    1932.923076923077
+   ],
+   "xy_mm": [
+    216.15343,
+    234.91759
+   ]
+  },
+  {
+   "id": "k1790_2067",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1789.6153846153848,
+    2066.6153846153848
+   ],
+   "xy_mm": [
+    217.5826,
+    251.15402
+   ]
+  },
+  {
+   "id": "k1810_2066",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1810.0,
+    2066.285714285714
+   ],
+   "xy_mm": [
+    220.05814,
+    251.11542
+   ]
+  },
+  {
+   "id": "k1811_2056",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    1811.0,
+    2056.0
+   ],
+   "xy_mm": [
+    220.1803,
+    249.8664
+   ]
+  },
+  {
+   "id": "k1828_1938",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1827.5,
+    1937.5
+   ],
+   "xy_mm": [
+    222.19241,
+    235.47692
+   ]
+  },
+  {
+   "id": "k1829_1739",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1828.842105263158,
+    1739.157894736842
+   ],
+   "xy_mm": [
+    222.36937,
+    211.39035
+   ]
+  },
+  {
+   "id": "k1847_1905",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1847.3333333333333,
+    1904.7333333333333
+   ],
+   "xy_mm": [
+    224.60328,
+    231.49913
+   ]
+  },
+  {
+   "id": "k1847_1773",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1847.3529411764707,
+    1773.4117647058824
+   ],
+   "xy_mm": [
+    224.61491,
+    215.55144
+   ]
+  },
+  {
+   "id": "k1847_1806",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1847.3846153846152,
+    1805.6153846153848
+   ],
+   "xy_mm": [
+    224.61649,
+    219.46225
+   ]
+  },
+  {
+   "id": "k1848_1838",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1847.5,
+    1838.5
+   ],
+   "xy_mm": [
+    224.62819,
+    223.45577
+   ]
+  },
+  {
+   "id": "k1880_1905",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1879.7,
+    1905.3
+   ],
+   "xy_mm": [
+    228.53385,
+    231.57023
+   ]
+  },
+  {
+   "id": "k1880_1838",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1879.9411764705883,
+    1838.235294117647
+   ],
+   "xy_mm": [
+    228.56786,
+    223.42591
+   ]
+  },
+  {
+   "id": "k1880_1806",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1880.0,
+    1806.3529411764707
+   ],
+   "xy_mm": [
+    228.57725,
+    219.55412
+   ]
+  },
+  {
+   "id": "k1881_1773",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1880.5882352941176,
+    1773.1176470588234
+   ],
+   "xy_mm": [
+    228.65103,
+    215.51807
+   ]
+  },
+  {
+   "id": "k1898_1938",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1898.3636363636365,
+    1937.909090909091
+   ],
+   "xy_mm": [
+    230.79806,
+    235.53159
+   ]
+  },
+  {
+   "id": "k1899_1739",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1899.4,
+    1739.4
+   ],
+   "xy_mm": [
+    230.9379,
+    211.42472
+   ]
+  },
+  {
+   "id": "k1934_1806",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1934.25,
+    1806.4166666666667
+   ],
+   "xy_mm": [
+    235.16537,
+    219.56568
+   ]
+  },
+  {
+   "id": "k1934_1773",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    1934.3636363636365,
+    1772.5454545454545
+   ],
+   "xy_mm": [
+    235.18155,
+    215.45237
+   ]
+  },
+  {
+   "id": "k1958_1975",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    1957.5833333333333,
+    1975.0
+   ],
+   "xy_mm": [
+    237.98709,
+    240.04008
+   ]
+  },
+  {
+   "id": "k2016_1773",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2016.0,
+    1773.0
+   ],
+   "xy_mm": [
+    245.09544,
+    215.51332
+   ]
+  },
+  {
+   "id": "k2016_1806",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2016.0,
+    1805.8
+   ],
+   "xy_mm": [
+    245.09313,
+    219.49655
+   ]
+  },
+  {
+   "id": "k2039_2000",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2039.090909090909,
+    1999.6363636363635
+   ],
+   "xy_mm": [
+    247.88363,
+    243.03767
+   ]
+  },
+  {
+   "id": "k2074_1984",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2074.5,
+    1983.5
+   ],
+   "xy_mm": [
+    252.18485,
+    241.08056
+   ]
+  },
+  {
+   "id": "k2089_1941",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2088.909090909091,
+    1940.909090909091
+   ],
+   "xy_mm": [
+    253.93769,
+    235.90934
+   ]
+  },
+  {
+   "id": "k2090_1756",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2089.5,
+    1756.2727272727273
+   ],
+   "xy_mm": [
+    254.02246,
+    213.48714
+   ]
+  },
+  {
+   "id": "k2104_1983",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2104.3333333333335,
+    1982.888888888889
+   ],
+   "xy_mm": [
+    255.80785,
+    241.00845
+   ]
+  },
+  {
+   "id": "k2106_1693",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2106.0,
+    1693.0
+   ],
+   "xy_mm": [
+    256.03068,
+    205.80447
+   ]
+  },
+  {
+   "id": "k2141_1789",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2140.6153846153848,
+    1789.3846153846152
+   ],
+   "xy_mm": [
+    260.22758,
+    217.51185
+   ]
+  },
+  {
+   "id": "k2164_1851",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2163.8888888888887,
+    1851.3333333333333
+   ],
+   "xy_mm": [
+    263.04954,
+    225.03654
+   ]
+  },
+  {
+   "id": "k2165_1809",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2164.7,
+    1809.3
+   ],
+   "xy_mm": [
+    263.15101,
+    219.93207
+   ]
+  },
+  {
+   "id": "k2198_1982",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2198.0,
+    1982.5
+   ],
+   "xy_mm": [
+    267.18276,
+    240.96783
+   ]
+  },
+  {
+   "id": "k2214_1756",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2213.75,
+    1756.25
+   ],
+   "xy_mm": [
+    269.11138,
+    213.49314
+   ]
+  },
+  {
+   "id": "k2214_1942",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2214.157894736842,
+    1942.157894736842
+   ],
+   "xy_mm": [
+    269.14781,
+    236.06982
+   ]
+  },
+  {
+   "id": "k2228_1983",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2228.5,
+    1983.0
+   ],
+   "xy_mm": [
+    270.88664,
+    241.03069
+   ]
+  },
+  {
+   "id": "k2229_1693",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2229.45,
+    1693.35
+   ],
+   "xy_mm": [
+    271.02242,
+    205.85567
+   ]
+  },
+  {
+   "id": "k2287_2066",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2287.153846153846,
+    2065.5384615384614
+   ],
+   "xy_mm": [
+    278.00375,
+    251.0583
+   ]
+  },
+  {
+   "id": "k2288_1789",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2287.5,
+    1789.0
+   ],
+   "xy_mm": [
+    278.06527,
+    217.47549
+   ]
+  },
+  {
+   "id": "k2308_2066",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2307.5,
+    2065.5
+   ],
+   "xy_mm": [
+    280.47459,
+    251.05506
+   ]
+  },
+  {
+   "id": "k2322_1983",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2321.8,
+    1983.0
+   ],
+   "xy_mm": [
+    282.21699,
+    241.03727
+   ]
+  },
+  {
+   "id": "k2329_2066",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2328.6666666666665,
+    2065.8888888888887
+   ],
+   "xy_mm": [
+    283.04504,
+    251.10378
+   ]
+  },
+  {
+   "id": "k2337_1756",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2336.842105263158,
+    1755.842105263158
+   ],
+   "xy_mm": [
+    284.05971,
+    213.45228
+   ]
+  },
+  {
+   "id": "k2337_1941",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2337.357142857143,
+    1941.2142857142858
+   ],
+   "xy_mm": [
+    284.10919,
+    235.96391
+   ]
+  },
+  {
+   "id": "k2348_2066",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2348.5,
+    2066.0
+   ],
+   "xy_mm": [
+    285.45359,
+    251.11867
+   ]
+  },
+  {
+   "id": "k2352_1693",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2351.7692307692305,
+    1693.2307692307693
+   ],
+   "xy_mm": [
+    285.87687,
+    205.84981
+   ]
+  },
+  {
+   "id": "k2352_1984",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2351.875,
+    1983.875
+   ],
+   "xy_mm": [
+    285.86924,
+    241.14565
+   ]
+  },
+  {
+   "id": "k2404_1904",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2404.5,
+    1904.5
+   ],
+   "xy_mm": [
+    292.26561,
+    231.51006
+   ]
+  },
+  {
+   "id": "k2407_2110",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot in pad",
+   "src": "paper",
+   "src_px": [
+    2407.0,
+    2110.5
+   ],
+   "xy_mm": [
+    292.55469,
+    256.52687
+   ]
+  },
+  {
+   "id": "k2412_2110",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2412.5,
+    2110.0
+   ],
+   "xy_mm": [
+    293.22265,
+    256.46654
+   ]
+  },
+  {
+   "id": "k2424_1686",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2423.6923076923076,
+    1686.4615384615386
+   ],
+   "xy_mm": [
+    294.61169,
+    205.03282
+   ]
+  },
+  {
+   "id": "k2469_1806",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2469.3333333333335,
+    1806.111111111111
+   ],
+   "xy_mm": [
+    300.1459,
+    219.56628
+   ]
+  },
+  {
+   "id": "k2469_1773",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2469.4545454545455,
+    1773.1818181818182
+   ],
+   "xy_mm": [
+    300.16294,
+    215.56736
+   ]
+  },
+  {
+   "id": "k2470_1905",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2469.9333333333334,
+    1905.2666666666667
+   ],
+   "xy_mm": [
+    300.21178,
+    231.60777
+   ]
+  },
+  {
+   "id": "k2470_1839",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2470.0,
+    1839.0
+   ],
+   "xy_mm": [
+    300.22454,
+    223.56035
+   ]
+  },
+  {
+   "id": "k2502_1773",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2502.333333333333,
+    1773.111111111111
+   ],
+   "xy_mm": [
+    304.15575,
+    215.56109
+   ]
+  },
+  {
+   "id": "k2502_1839",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2502.333333333333,
+    1839.111111111111
+   ],
+   "xy_mm": [
+    304.1511,
+    223.57612
+   ]
+  },
+  {
+   "id": "k2503_1806",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2502.714285714286,
+    1806.0
+   ],
+   "xy_mm": [
+    304.19969,
+    219.55514
+   ]
+  },
+  {
+   "id": "k2503_1906",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2502.909090909091,
+    1905.6363636363635
+   ],
+   "xy_mm": [
+    304.21633,
+    231.65499
+   ]
+  },
+  {
+   "id": "k2518_1975",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2518.214285714286,
+    1975.357142857143
+   ],
+   "xy_mm": [
+    306.07008,
+    240.12296
+   ]
+  },
+  {
+   "id": "k2518_2018",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2518.3846153846152,
+    2017.6153846153848
+   ],
+   "xy_mm": [
+    306.08778,
+    245.25481
+   ]
+  },
+  {
+   "id": "k2519_1997",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2519.1111111111113,
+    1996.6666666666667
+   ],
+   "xy_mm": [
+    306.17749,
+    242.71085
+   ]
+  },
+  {
+   "id": "k2520_1740",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2520.2307692307695,
+    1740.2307692307693
+   ],
+   "xy_mm": [
+    306.33153,
+    211.56936
+   ]
+  },
+  {
+   "id": "k2520_1939",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2520.5,
+    1939.0
+   ],
+   "xy_mm": [
+    306.35022,
+    235.70791
+   ]
+  },
+  {
+   "id": "k2555_1851",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2555.0,
+    1851.2857142857142
+   ],
+   "xy_mm": [
+    310.54608,
+    225.05832
+   ]
+  },
+  {
+   "id": "k2555_1894",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2555.0,
+    1893.5
+   ],
+   "xy_mm": [
+    310.5431,
+    230.18482
+   ]
+  },
+  {
+   "id": "k2555_1936",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2555.1111111111113,
+    1935.6666666666667
+   ],
+   "xy_mm": [
+    310.55362,
+    235.30555
+   ]
+  },
+  {
+   "id": "k2556_1873",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2555.8333333333335,
+    1872.8333333333333
+   ],
+   "xy_mm": [
+    310.64576,
+    227.67512
+   ]
+  },
+  {
+   "id": "k2556_1914",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2556.0,
+    1914.5
+   ],
+   "xy_mm": [
+    310.66306,
+    232.73513
+   ]
+  },
+  {
+   "id": "k2556_1956",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2556.0,
+    1956.5
+   ],
+   "xy_mm": [
+    310.6601,
+    237.83561
+   ]
+  },
+  {
+   "id": "k2556_1978",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2556.0,
+    1977.8
+   ],
+   "xy_mm": [
+    310.6586,
+    240.42228
+   ]
+  },
+  {
+   "id": "k2559_1810",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2559.3333333333335,
+    1810.3333333333333
+   ],
+   "xy_mm": [
+    311.0752,
+    220.08537
+   ]
+  },
+  {
+   "id": "k2564_2007",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2563.785714285714,
+    2006.642857142857
+   ],
+   "xy_mm": [
+    311.60207,
+    243.92551
+   ]
+  },
+  {
+   "id": "k2604_2067",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2604.3636363636365,
+    2067.090909090909
+   ],
+   "xy_mm": [
+    316.52559,
+    251.26918
+   ]
+  },
+  {
+   "id": "k2625_2067",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2624.5714285714284,
+    2067.214285714286
+   ],
+   "xy_mm": [
+    318.97962,
+    251.28558
+   ]
+  },
+  {
+   "id": "k2641_1810",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2640.6153846153848,
+    1810.3846153846152
+   ],
+   "xy_mm": [
+    320.94609,
+    220.09732
+   ]
+  },
+  {
+   "id": "k2642_1736",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2641.6666666666665,
+    1736.111111111111
+   ],
+   "xy_mm": [
+    321.07899,
+    211.07762
+   ]
+  },
+  {
+   "id": "k2642_1761",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2641.6666666666665,
+    1760.888888888889
+   ],
+   "xy_mm": [
+    321.07725,
+    214.08664
+   ]
+  },
+  {
+   "id": "k2642_1786",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2642.0,
+    1786.0
+   ],
+   "xy_mm": [
+    321.11596,
+    217.13615
+   ]
+  },
+  {
+   "id": "k2645_2067",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2644.8888888888887,
+    2067.3333333333335
+   ],
+   "xy_mm": [
+    321.44696,
+    251.30147
+   ]
+  },
+  {
+   "id": "k2653_1852",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2652.785714285714,
+    1851.642857142857
+   ],
+   "xy_mm": [
+    322.42115,
+    225.10858
+   ]
+  },
+  {
+   "id": "k2664_2066",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2664.1875,
+    2066.0625
+   ],
+   "xy_mm": [
+    323.79067,
+    251.1485
+   ]
+  },
+  {
+   "id": "k2674_1617",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "peak",
+   "src_px": [
+    2674.0,
+    1616.7142857142858
+   ],
+   "xy_mm": [
+    325.01396,
+    196.58035
+   ]
+  },
+  {
+   "id": "k2686_2067",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2686.3,
+    2066.7
+   ],
+   "xy_mm": [
+    326.47597,
+    251.22748
+   ]
+  },
+  {
+   "id": "k2688_1985",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2687.7,
+    1985.3
+   ],
+   "xy_mm": [
+    326.65172,
+    241.34236
+   ]
+  },
+  {
+   "id": "k2702_1758",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2702.0,
+    1758.107142857143
+   ],
+   "xy_mm": [
+    328.40432,
+    213.75307
+   ]
+  },
+  {
+   "id": "k2703_1944",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2703.3809523809523,
+    1943.5238095238096
+   ],
+   "xy_mm": [
+    328.55896,
+    236.27017
+   ]
+  },
+  {
+   "id": "k2706_2067",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2706.1666666666665,
+    2066.8333333333335
+   ],
+   "xy_mm": [
+    328.88857,
+    251.24507
+   ]
+  },
+  {
+   "id": "k2717_1695",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2717.0,
+    1695.0
+   ],
+   "xy_mm": [
+    330.23037,
+    206.0904
+   ]
+  },
+  {
+   "id": "k2718_1984",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2717.8888888888887,
+    1984.3333333333333
+   ],
+   "xy_mm": [
+    330.31793,
+    241.2271
+   ]
+  },
+  {
+   "id": "k2726_2067",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2726.25,
+    2066.75
+   ],
+   "xy_mm": [
+    331.32749,
+    251.23637
+   ]
+  },
+  {
+   "id": "k2748_2066",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2748.0,
+    2066.5
+   ],
+   "xy_mm": [
+    333.96883,
+    251.20754
+   ]
+  },
+  {
+   "id": "k2768_1696",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2767.5,
+    1695.75
+   ],
+   "xy_mm": [
+    336.36303,
+    206.18504
+   ]
+  },
+  {
+   "id": "k2850_1696",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2850.5,
+    1695.5
+   ],
+   "xy_mm": [
+    346.44257,
+    206.16053
+   ]
+  },
+  {
+   "id": "k2895_1985",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2895.3333333333335,
+    1984.6666666666667
+   ],
+   "xy_mm": [
+    351.86675,
+    241.28008
+   ]
+  },
+  {
+   "id": "k2913_1760",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2912.6,
+    1759.56
+   ],
+   "xy_mm": [
+    353.97948,
+    213.94435
+   ]
+  },
+  {
+   "id": "k2927_1985",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2926.6153846153848,
+    1984.6153846153848
+   ],
+   "xy_mm": [
+    355.66565,
+    241.27606
+   ]
+  },
+  {
+   "id": "k2928_1695",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2927.8333333333335,
+    1695.125
+   ],
+   "xy_mm": [
+    355.83396,
+    206.12043
+   ]
+  },
+  {
+   "id": "k2961_1985",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    2961.0,
+    1984.8
+   ],
+   "xy_mm": [
+    359.8413,
+    241.3009
+   ]
+  },
+  {
+   "id": "k2986_1985",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    2986.125,
+    1984.875
+   ],
+   "xy_mm": [
+    362.89248,
+    241.31178
+   ]
+  },
+  {
+   "id": "k3021_1985",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3020.65,
+    1984.9
+   ],
+   "xy_mm": [
+    367.08519,
+    241.31725
+   ]
+  },
+  {
+   "id": "k3036_1758",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3036.217391304348,
+    1758.1304347826087
+   ],
+   "xy_mm": [
+    368.99168,
+    213.77945
+   ]
+  },
+  {
+   "id": "k3036_1944",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3036.2916666666665,
+    1943.7916666666667
+   ],
+   "xy_mm": [
+    368.98761,
+    236.32615
+   ]
+  },
+  {
+   "id": "k3050_1985",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3050.285714285714,
+    1985.4285714285716
+   ],
+   "xy_mm": [
+    370.68412,
+    241.38353
+   ]
+  },
+  {
+   "id": "k3050_1695",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3050.2962962962965,
+    1695.4074074074074
+   ],
+   "xy_mm": [
+    370.70584,
+    206.16336
+   ]
+  },
+  {
+   "id": "k3057_1694",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3057.0,
+    1694.2857142857142
+   ],
+   "xy_mm": [
+    371.52001,
+    206.02761
+   ]
+  },
+  {
+   "id": "k3092_1791",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3092.153846153846,
+    1790.5384615384614
+   ],
+   "xy_mm": [
+    375.78231,
+    217.71902
+   ]
+  },
+  {
+   "id": "k3093_1832",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3093.3846153846152,
+    1832.3846153846152
+   ],
+   "xy_mm": [
+    375.92883,
+    222.80091
+   ]
+  },
+  {
+   "id": "k3093_1853",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3093.3846153846152,
+    1853.3846153846152
+   ],
+   "xy_mm": [
+    375.92735,
+    225.35115
+   ]
+  },
+  {
+   "id": "k3094_1812",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3093.8333333333335,
+    1811.8333333333333
+   ],
+   "xy_mm": [
+    375.98477,
+    220.30519
+   ]
+  },
+  {
+   "id": "k3110_1902",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    3109.5,
+    1901.5
+   ],
+   "xy_mm": [
+    377.88101,
+    231.19541
+   ]
+  },
+  {
+   "id": "k3114_2064",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "paper",
+   "src_px": [
+    3114.125,
+    2063.875
+   ],
+   "xy_mm": [
+    378.43123,
+    250.91456
+   ]
+  },
+  {
+   "id": "k3118_1675",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3118.125,
+    1674.875
+   ],
+   "xy_mm": [
+    378.9444,
+    203.67468
+   ]
+  },
+  {
+   "id": "k3138_1984",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3138.0,
+    1984.5
+   ],
+   "xy_mm": [
+    381.3362,
+    241.27694
+   ]
+  },
+  {
+   "id": "k3138_1902",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3138.5,
+    1902.2
+   ],
+   "xy_mm": [
+    381.40272,
+    231.28246
+   ]
+  },
+  {
+   "id": "k3159_1700",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3158.8,
+    1699.5
+   ],
+   "xy_mm": [
+    383.88224,
+    206.66801
+   ]
+  },
+  {
+   "id": "k3160_1617",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3160.2,
+    1617.0
+   ],
+   "xy_mm": [
+    384.05807,
+    196.64931
+   ]
+  },
+  {
+   "id": "k3197_1986",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3197.157894736842,
+    1986.157894736842
+   ],
+   "xy_mm": [
+    388.52022,
+    241.48244
+   ]
+  },
+  {
+   "id": "k3213_1758",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3212.5925925925926,
+    1758.1851851851852
+   ],
+   "xy_mm": [
+    390.41067,
+    213.79853
+   ]
+  },
+  {
+   "id": "k3213_1944",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3212.777777777778,
+    1943.7037037037037
+   ],
+   "xy_mm": [
+    390.42009,
+    236.32791
+   ]
+  },
+  {
+   "id": "k3228_1986",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3227.5882352941176,
+    1985.8823529411766
+   ],
+   "xy_mm": [
+    392.2157,
+    241.45113
+   ]
+  },
+  {
+   "id": "k3228_1695",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3228.214285714286,
+    1695.357142857143
+   ],
+   "xy_mm": [
+    392.3122,
+    206.16979
+   ]
+  },
+  {
+   "id": "k3273_1998",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3273.0,
+    1997.5
+   ],
+   "xy_mm": [
+    397.72969,
+    242.86517
+   ]
+  },
+  {
+   "id": "k3274_1914",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3273.818181818182,
+    1914.1818181818182
+   ],
+   "xy_mm": [
+    397.83492,
+    232.74707
+   ]
+  },
+  {
+   "id": "k3274_1886",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3274.0,
+    1886.5
+   ],
+   "xy_mm": [
+    397.85895,
+    229.3854
+   ]
+  },
+  {
+   "id": "k3320_1986",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3319.9333333333334,
+    1985.7333333333333
+   ],
+   "xy_mm": [
+    403.4301,
+    241.43954
+   ]
+  },
+  {
+   "id": "k3336_1758",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3336.05,
+    1758.1
+   ],
+   "xy_mm": [
+    405.40335,
+    213.79688
+   ]
+  },
+  {
+   "id": "k3336_1944",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3336.125,
+    1943.6666666666667
+   ],
+   "xy_mm": [
+    405.39938,
+    236.3321
+   ]
+  },
+  {
+   "id": "k3351_1986",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3350.9333333333334,
+    1985.7333333333333
+   ],
+   "xy_mm": [
+    407.19474,
+    241.44172
+   ]
+  },
+  {
+   "id": "k3365_2069",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3365.125,
+    2068.875
+   ],
+   "xy_mm": [
+    408.91232,
+    251.53944
+   ]
+  },
+  {
+   "id": "k3386_2070",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3386.285714285714,
+    2069.5
+   ],
+   "xy_mm": [
+    411.48203,
+    251.61683
+   ]
+  },
+  {
+   "id": "k3398_1784",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3397.875,
+    1783.875
+   ],
+   "xy_mm": [
+    412.90956,
+    216.93135
+   ]
+  },
+  {
+   "id": "k3398_1886",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3398.1666666666665,
+    1885.8333333333333
+   ],
+   "xy_mm": [
+    412.93779,
+    229.31319
+   ]
+  },
+  {
+   "id": "k3398_1613",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3398.4545454545455,
+    1613.3636363636363
+   ],
+   "xy_mm": [
+    412.99195,
+    196.2245
+   ]
+  },
+  {
+   "id": "k3406_2069",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3406.5,
+    2069.0
+   ],
+   "xy_mm": [
+    413.93689,
+    251.55754
+   ]
+  },
+  {
+   "id": "k3427_2067",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3427.0,
+    2067.0
+   ],
+   "xy_mm": [
+    416.42655,
+    251.3161
+   ]
+  },
+  {
+   "id": "k3444_1986",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3444.157894736842,
+    1985.842105263158
+   ],
+   "xy_mm": [
+    418.51592,
+    241.4615
+   ]
+  },
+  {
+   "id": "k3447_2068",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3447.0,
+    2067.5
+   ],
+   "xy_mm": [
+    418.85531,
+    251.37823
+   ]
+  },
+  {
+   "id": "k3460_1943",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3459.8076923076924,
+    1943.0
+   ],
+   "xy_mm": [
+    420.41945,
+    236.25986
+   ]
+  },
+  {
+   "id": "k3460_1759",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3460.12,
+    1758.72
+   ],
+   "xy_mm": [
+    420.47036,
+    213.88092
+   ]
+  },
+  {
+   "id": "k3468_2069",
+   "board": "control",
+   "class": "hole",
+   "why": "grid row6",
+   "src": "peak",
+   "src_px": [
+    3468.272727272727,
+    2069.181818181818
+   ],
+   "xy_mm": [
+    421.43855,
+    251.58397
+   ]
+  },
+  {
+   "id": "k3475_1986",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3474.5833333333335,
+    1986.25
+   ],
+   "xy_mm": [
+    422.21076,
+    241.51318
+   ]
+  },
+  {
+   "id": "k3475_1696",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3474.8888888888887,
+    1695.888888888889
+   ],
+   "xy_mm": [
+    422.26832,
+    206.25175
+   ]
+  },
+  {
+   "id": "k3489_2068",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3489.0,
+    2067.8
+   ],
+   "xy_mm": [
+    423.95577,
+    251.41762
+   ]
+  },
+  {
+   "id": "k3509_2068",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3509.285714285714,
+    2068.0
+   ],
+   "xy_mm": [
+    426.41925,
+    251.44334
+   ]
+  },
+  {
+   "id": "k3518_1955",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3517.714285714286,
+    1955.0
+   ],
+   "xy_mm": [
+    427.45078,
+    237.72122
+   ]
+  },
+  {
+   "id": "k3529_1896",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    3529.25,
+    1895.5
+   ],
+   "xy_mm": [
+    428.85587,
+    230.49635
+   ]
+  },
+  {
+   "id": "k3530_1932",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3529.5,
+    1932.0
+   ],
+   "xy_mm": [
+    428.88366,
+    234.92893
+   ]
+  },
+  {
+   "id": "k3530_2069",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3530.0,
+    2069.0
+   ],
+   "xy_mm": [
+    428.93472,
+    251.56624
+   ]
+  },
+  {
+   "id": "k3538_1617",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "peak",
+   "src_px": [
+    3538.166666666667,
+    1617.1666666666667
+   ],
+   "xy_mm": [
+    429.95832,
+    196.69618
+   ]
+  },
+  {
+   "id": "k3612_1894",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3612.125,
+    1894.125
+   ],
+   "xy_mm": [
+    438.92031,
+    230.33521
+   ]
+  },
+  {
+   "id": "k3613_1932",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    3612.923076923077,
+    1932.1538461538462
+   ],
+   "xy_mm": [
+    439.01455,
+    234.95349
+   ]
+  },
+  {
+   "id": "k3628_2064",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "peak",
+   "src_px": [
+    3628.2,
+    2064.4
+   ],
+   "xy_mm": [
+    440.86046,
+    251.01454
+   ]
+  },
+  {
+   "id": "k3661_1966",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3660.875,
+    1965.875
+   ],
+   "xy_mm": [
+    444.83545,
+    239.05196
+   ]
+  },
+  {
+   "id": "k3672_1774",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3671.5,
+    1774.5
+   ],
+   "xy_mm": [
+    446.13923,
+    215.81214
+   ]
+  },
+  {
+   "id": "k3672_1907",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3671.6111111111113,
+    1906.7222222222222
+   ],
+   "xy_mm": [
+    446.14341,
+    231.86921
+   ]
+  },
+  {
+   "id": "k3690_1874",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3690.076923076923,
+    1873.6923076923076
+   ],
+   "xy_mm": [
+    448.38823,
+    227.85936
+   ]
+  },
+  {
+   "id": "k3690_1840",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3690.1111111111113,
+    1840.3333333333333
+   ],
+   "xy_mm": [
+    448.39473,
+    223.80825
+   ]
+  },
+  {
+   "id": "k3690_1807",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    3690.2,
+    1807.0
+   ],
+   "xy_mm": [
+    448.40787,
+    219.76025
+   ]
+  },
+  {
+   "id": "k3722_1874",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3722.3636363636365,
+    1873.909090909091
+   ],
+   "xy_mm": [
+    452.30911,
+    227.88796
+   ]
+  },
+  {
+   "id": "k3723_1841",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3722.923076923077,
+    1840.6153846153848
+   ],
+   "xy_mm": [
+    452.37939,
+    223.84481
+   ]
+  },
+  {
+   "id": "k3724_1808",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3723.6666666666665,
+    1807.6666666666667
+   ],
+   "xy_mm": [
+    452.47202,
+    219.84357
+   ]
+  },
+  {
+   "id": "k3741_1906",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3740.6153846153848,
+    1906.3846153846152
+   ],
+   "xy_mm": [
+    454.52331,
+    231.83307
+   ]
+  },
+  {
+   "id": "k3744_1965",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    3743.8571428571427,
+    1965.0714285714284
+   ],
+   "xy_mm": [
+    454.91286,
+    238.96023
+   ]
+  },
+  {
+   "id": "k3797_2047",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    3796.9166666666665,
+    2046.9166666666665
+   ],
+   "xy_mm": [
+    461.35064,
+    248.90325
+   ]
+  },
+  {
+   "id": "k3798_1966",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3797.5,
+    1965.5
+   ],
+   "xy_mm": [
+    461.42721,
+    239.01605
+   ]
+  },
+  {
+   "id": "k3828_2049",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3828.285714285714,
+    2049.0
+   ],
+   "xy_mm": [
+    465.15995,
+    249.15846
+   ]
+  },
+  {
+   "id": "k3830_1964",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3829.875,
+    1963.875
+   ],
+   "xy_mm": [
+    465.35895,
+    238.82099
+   ]
+  },
+  {
+   "id": "k3890_1741",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3890.3333333333335,
+    1741.4444444444443
+   ],
+   "xy_mm": [
+    472.71668,
+    211.81329
+   ]
+  },
+  {
+   "id": "k3890_1940",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3890.3846153846152,
+    1940.3846153846152
+   ],
+   "xy_mm": [
+    472.70889,
+    235.97258
+   ]
+  },
+  {
+   "id": "k3907_1807",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3907.2631578947367,
+    1807.4736842105262
+   ],
+   "xy_mm": [
+    474.76799,
+    219.83307
+   ]
+  },
+  {
+   "id": "k3908_1907",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3907.772727272727,
+    1906.8181818181818
+   ],
+   "xy_mm": [
+    474.82287,
+    231.8975
+   ]
+  },
+  {
+   "id": "k3908_1840",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3908.0,
+    1840.5
+   ],
+   "xy_mm": [
+    474.85514,
+    223.84384
+   ]
+  },
+  {
+   "id": "k3909_1775",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3909.0,
+    1774.8
+   ],
+   "xy_mm": [
+    474.98121,
+    215.8653
+   ]
+  },
+  {
+   "id": "k3933_1990",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3932.8333333333335,
+    1990.1666666666667
+   ],
+   "xy_mm": [
+    477.86036,
+    242.02111
+   ]
+  },
+  {
+   "id": "k3941_1807",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3941.125,
+    1806.875
+   ],
+   "xy_mm": [
+    478.88021,
+    219.76275
+   ]
+  },
+  {
+   "id": "k3941_1907",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3941.3846153846152,
+    1906.6153846153848
+   ],
+   "xy_mm": [
+    478.90471,
+    231.87524
+   ]
+  },
+  {
+   "id": "k3942_1841",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3941.6666666666665,
+    1841.111111111111
+   ],
+   "xy_mm": [
+    478.94358,
+    223.92042
+   ]
+  },
+  {
+   "id": "k3942_1775",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3941.714285714286,
+    1775.0
+   ],
+   "xy_mm": [
+    478.95402,
+    215.8919
+   ]
+  },
+  {
+   "id": "k3959_1940",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3959.3846153846152,
+    1939.6153846153848
+   ],
+   "xy_mm": [
+    481.0883,
+    235.88403
+   ]
+  },
+  {
+   "id": "k3960_1741",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    3959.6923076923076,
+    1741.0
+   ],
+   "xy_mm": [
+    481.13967,
+    211.7642
+   ]
+  },
+  {
+   "id": "k3961_2065",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "paper",
+   "src_px": [
+    3960.8888888888887,
+    2064.6666666666665
+   ],
+   "xy_mm": [
+    481.26217,
+    251.07036
+   ]
+  },
+  {
+   "id": "k4015_1989",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4014.818181818182,
+    1989.4545454545455
+   ],
+   "xy_mm": [
+    487.81664,
+    241.9404
+   ]
+  },
+  {
+   "id": "k4043_2069",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4043.375,
+    2068.625
+   ],
+   "xy_mm": [
+    491.27901,
+    251.55688
+   ]
+  },
+  {
+   "id": "k4056_1986",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4056.5,
+    1985.5
+   ],
+   "xy_mm": [
+    492.87876,
+    241.4631
+   ]
+  },
+  {
+   "id": "k4064_2069",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4064.25,
+    2069.0833333333335
+   ],
+   "xy_mm": [
+    493.81403,
+    251.61401
+   ]
+  },
+  {
+   "id": "k4072_1759",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4072.125,
+    1758.6875
+   ],
+   "xy_mm": [
+    494.79224,
+    213.92009
+   ]
+  },
+  {
+   "id": "k4073_1945",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4072.6,
+    1945.04
+   ],
+   "xy_mm": [
+    494.8368,
+    236.55077
+   ]
+  },
+  {
+   "id": "k4085_2068",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4084.8888888888887,
+    2068.3333333333335
+   ],
+   "xy_mm": [
+    496.32047,
+    251.52438
+   ]
+  },
+  {
+   "id": "k4088_1985",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4088.0,
+    1985.2
+   ],
+   "xy_mm": [
+    496.70414,
+    241.42889
+   ]
+  },
+  {
+   "id": "k4088_1697",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4088.3333333333335,
+    1696.888888888889
+   ],
+   "xy_mm": [
+    496.76494,
+    206.41641
+   ]
+  },
+  {
+   "id": "k4105_2068",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4105.0,
+    2067.714285714286
+   ],
+   "xy_mm": [
+    498.76281,
+    251.45062
+   ]
+  },
+  {
+   "id": "k4127_2068",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4127.461538461538,
+    2068.153846153846
+   ],
+   "xy_mm": [
+    501.49051,
+    251.50558
+   ]
+  },
+  {
+   "id": "k4147_2068",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4147.0,
+    2067.5
+   ],
+   "xy_mm": [
+    503.8633,
+    251.42756
+   ]
+  },
+  {
+   "id": "k4167_2068",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4167.3,
+    2067.7
+   ],
+   "xy_mm": [
+    506.32852,
+    251.45328
+   ]
+  },
+  {
+   "id": "k4168_2039",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4167.882352941177,
+    2039.4117647058824
+   ],
+   "xy_mm": [
+    506.40124,
+    248.01799
+   ]
+  },
+  {
+   "id": "k4182_1985",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4181.5,
+    1985.0
+   ],
+   "xy_mm": [
+    508.0588,
+    241.41119
+   ]
+  },
+  {
+   "id": "k4188_2068",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4188.2,
+    2068.0
+   ],
+   "xy_mm": [
+    508.8666,
+    251.49118
+   ]
+  },
+  {
+   "id": "k4196_1944",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4195.92,
+    1944.0
+   ],
+   "xy_mm": [
+    509.81285,
+    236.43317
+   ]
+  },
+  {
+   "id": "k4197_1758",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4196.526315789473,
+    1758.2631578947369
+   ],
+   "xy_mm": [
+    509.89957,
+    213.87733
+   ]
+  },
+  {
+   "id": "k4208_2068",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4208.0,
+    2068.2
+   ],
+   "xy_mm": [
+    511.27109,
+    251.51686
+   ]
+  },
+  {
+   "id": "k4212_1698",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4212.0,
+    1697.5
+   ],
+   "xy_mm": [
+    511.78297,
+    206.49934
+   ]
+  },
+  {
+   "id": "k4213_1985",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4212.583333333333,
+    1984.75
+   ],
+   "xy_mm": [
+    511.83357,
+    241.38302
+   ]
+  },
+  {
+   "id": "k4229_2067",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4228.642857142857,
+    2067.214285714286
+   ],
+   "xy_mm": [
+    513.77803,
+    251.39861
+   ]
+  },
+  {
+   "id": "k4250_2039",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4249.833333333333,
+    2038.8333333333335
+   ],
+   "xy_mm": [
+    516.3534,
+    247.95352
+   ]
+  },
+  {
+   "id": "k4258_1861",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4258.214285714285,
+    1860.642857142857
+   ],
+   "xy_mm": [
+    517.38374,
+    226.31466
+   ]
+  },
+  {
+   "id": "k4260_1651",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "peak",
+   "src_px": [
+    4259.5,
+    1651.0
+   ],
+   "xy_mm": [
+    517.55465,
+    200.85573
+   ]
+  },
+  {
+   "id": "k4306_1985",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4306.0,
+    1985.0
+   ],
+   "xy_mm": [
+    523.17808,
+    241.41996
+   ]
+  },
+  {
+   "id": "k4320_1758",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4320.285714285715,
+    1758.095238095238
+   ],
+   "xy_mm": [
+    524.92892,
+    213.86566
+   ]
+  },
+  {
+   "id": "k4335_1985",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4334.8,
+    1984.9333333333334
+   ],
+   "xy_mm": [
+    526.67555,
+    241.4139
+   ]
+  },
+  {
+   "id": "k4336_1695",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4336.181818181818,
+    1695.4545454545455
+   ],
+   "xy_mm": [
+    526.86376,
+    206.25969
+   ]
+  },
+  {
+   "id": "k4342_1817",
+   "board": "control",
+   "class": "hole",
+   "why": "faint dot",
+   "src": "peak",
+   "src_px": [
+    4342.0,
+    1816.7142857142858
+   ],
+   "xy_mm": [
+    527.56177,
+    220.98588
+   ]
+  },
+  {
+   "id": "k4427_1984",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4427.0,
+    1984.357142857143
+   ],
+   "xy_mm": [
+    537.87236,
+    241.35042
+   ]
+  },
+  {
+   "id": "k4443_2063",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "peak",
+   "src_px": [
+    4442.833333333333,
+    2063.1666666666665
+   ],
+   "xy_mm": [
+    539.78961,
+    250.92216
+   ]
+  },
+  {
+   "id": "k4443_1942",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4442.9,
+    1942.4333333333334
+   ],
+   "xy_mm": [
+    539.80621,
+    236.26031
+   ]
+  },
+  {
+   "id": "k4443_1758",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4443.25,
+    1757.75
+   ],
+   "xy_mm": [
+    539.86173,
+    213.8324
+   ]
+  },
+  {
+   "id": "k4458_1984",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4457.5,
+    1984.5
+   ],
+   "xy_mm": [
+    541.57627,
+    241.36992
+   ]
+  },
+  {
+   "id": "k4459_1695",
+   "board": "control",
+   "class": "hole",
+   "why": "dot in pad",
+   "src": "paper",
+   "src_px": [
+    4459.090909090909,
+    1694.909090909091
+   ],
+   "xy_mm": [
+    541.78987,
+    206.20211
+   ]
+  },
+  {
+   "id": "k4461_1583",
+   "board": "control",
+   "class": "hole",
+   "why": "mounting ring",
+   "src": "peak",
+   "src_px": [
+    4460.7,
+    1583.3
+   ],
+   "xy_mm": [
+    541.99315,
+    192.64842
+   ]
+  }
+ ],
+ "grid_candidates": [
+  {
+   "id": "kg3155_1791",
+   "board": "control",
+   "src": "dip-hidden",
+   "src_px": [
+    3155.398604352718,
+    1790.6717948717946
+   ],
+   "xy_mm": [
+    383.46275,
+    217.73967
+   ],
+   "status": "кандидат для C-2, не отверстие"
+  },
+  {
+   "id": "kg3156_1812",
+   "board": "control",
+   "src": "dip-hidden",
+   "src_px": [
+    3155.7256031603074,
+    1811.580769230769
+   ],
+   "xy_mm": [
+    383.50099,
+    220.27888
+   ],
+   "status": "кандидат для C-2, не отверстие"
+  },
+  {
+   "id": "kg3156_1832",
+   "board": "control",
+   "src": "dip-hidden",
+   "src_px": [
+    3156.0526019678964,
+    1832.4897435897433
+   ],
+   "xy_mm": [
+    383.53922,
+    222.81809
+   ],
+   "status": "кандидат для C-2, не отверстие"
+  },
+  {
+   "id": "kg3156_1853",
+   "board": "control",
+   "src": "dip-hidden",
+   "src_px": [
+    3156.379600775486,
+    1853.3987179487176
+   ],
+   "xy_mm": [
+    383.57746,
+    225.3573
+   ],
+   "status": "кандидат для C-2, не отверстие"
+  },
+  {
+   "id": "kg2618_1851",
+   "board": "control",
+   "src": "dip-hidden",
+   "src_px": [
+    2617.893747376355,
+    1851.4719387755092
+   ],
+   "xy_mm": [
+    318.18388,
+    225.08537
+   ],
+   "status": "кандидат для C-2, не отверстие"
+  },
+  {
+   "id": "kg2618_1873",
+   "board": "control",
+   "src": "dip-hidden",
+   "src_px": [
+    2618.0169956054006,
+    1872.5091836734687
+   ],
+   "xy_mm": [
+    318.19736,
+    227.64014
+   ],
+   "status": "кандидат для C-2, не отверстие"
+  },
+  {
+   "id": "kg2618_1894",
+   "board": "control",
+   "src": "dip-hidden",
+   "src_px": [
+    2618.1402438344458,
+    1893.5464285714281
+   ],
+   "xy_mm": [
+    318.21085,
+    230.19491
+   ],
+   "status": "кандидат для C-2, не отверстие"
+  },
+  {
+   "id": "kg2618_1915",
+   "board": "control",
+   "src": "dip-hidden",
+   "src_px": [
+    2618.263492063491,
+    1914.5836734693876
+   ],
+   "xy_mm": [
+    318.22433,
+    232.74968
+   ],
+   "status": "кандидат для C-2, не отверстие"
+  },
+  {
+   "id": "kg2618_1936",
+   "board": "control",
+   "src": "dip-hidden",
+   "src_px": [
+    2618.386740292536,
+    1935.620918367347
+   ],
+   "xy_mm": [
+    318.23782,
+    235.30445
+   ],
+   "status": "кандидат для C-2, не отверстие"
+  },
+  {
+   "id": "kg2619_1957",
+   "board": "control",
+   "src": "dip-hidden",
+   "src_px": [
+    2618.509988521582,
+    1956.6581632653063
+   ],
+   "xy_mm": [
+    318.2513,
+    237.85922
+   ],
+   "status": "кандидат для C-2, не отверстие"
+  },
+  {
+   "id": "kg2619_1978",
+   "board": "control",
+   "src": "dip-hidden",
+   "src_px": [
+    2618.633236750627,
+    1977.6954081632657
+   ],
+   "xy_mm": [
+    318.26479,
+    240.41399
+   ],
+   "status": "кандидат для C-2, не отверстие"
+  },
+  {
+   "id": "kg2967_1985",
+   "board": "control",
+   "src": "row-gap",
+   "src_px": [
+    2967.0636446886456,
+    1984.836904185302
+   ],
+   "xy_mm": [
+    360.57767,
+    241.30581
+   ],
+   "status": "кандидат для C-2, не отверстие"
+  },
+  {
+   "id": "kg3029_1985",
+   "board": "control",
+   "src": "row-gap",
+   "src_px": [
+    3028.8988095238105,
+    1985.24514767335
+   ],
+   "xy_mm": [
+    368.0869,
+    241.35974
+   ],
+   "status": "кандидат для C-2, не отверстие"
+  },
+  {
+   "id": "kg0621_2003",
+   "board": "control",
+   "src": "row-gap",
+   "src_px": [
+    620.8359067433654,
+    2002.52380952381
+   ],
+   "xy_mm": [
+    75.65055,
+    243.28838
+   ],
+   "status": "кандидат для C-2, не отверстие"
+  }
+ ],
+ "counts": {
+  "holes": 333,
+  "grid_candidates": 14
+ }
+}

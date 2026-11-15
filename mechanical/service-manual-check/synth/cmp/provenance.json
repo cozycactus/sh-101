@@ -1,0 +1,28 @@
+{
+  "inputs": {
+    "mechanical/service-manual-check/synth/compare.py": "8b83744cea1e4aeec10288751293ab2d0ef7df1b4d4eb33712bae8e588035f5b",
+    "mechanical/service-manual-check/synth/mapping.json": "7f30650dae38a0f8bacc1130e5444dc5bd225ea454386721fdcf7065ae5b4a6d",
+    "mechanical/service-manual-check/synth/review.json": "0e50b344157ca493ead121240ad3ec0fdee1330ed0e4189d9e2431e3a34cc6b6",
+    "mechanical/service-manual-check/synth/cmp/synth.json": "cb8dcdb2543749a4d212b6524cfcc4aa57bafea19bc124377b29dd04cd48dc28",
+    "mechanical/roland-copper/synth/work/task-6b/synth.xml": "52e6e40e39a7ff1d7aeeac90d7682f8b25825aa2b592cad4e2e8df7103a016e5",
+    "sh101-synth-rb-euro/sh101-synth-rb-euro.kicad_sch": "117d659738ae9256e3091345b6d2cbd7e7be5f431d6d12ad488ff77c17a64c89",
+    "mechanical/routing/sm-p9-synth-schematic-300dpi-gray.jpg": "43cceba27a7d4ef72d46d35b82a9ce8411504d75d00f25d9e4e6b460371ca318",
+    "mechanical/routing/sm-p7-jack-bender-300dpi-gray.jpg": "da4dcaf84603e7e3f6806c4feb53c5e49b48e42087cbfc3da92bba57a6e8c389",
+    "mechanical/roland-copper/synth/work/reva.json": "0a75a5a9b6761feb9ef1ea53b55850f4203e18c3a87d8039d679e7ffe9a20fd3",
+    "mechanical/service-manual-check/synth/scan/region_S1.json": "28a99b850a4f3fb4b1d55d38a8ce7f875e56c6c1e37a8158d3f6bc780620452e",
+    "mechanical/service-manual-check/synth/scan/region_S2.json": "775e3de3fc0bf6b490e3a81c0bd10f0e04b0d03abbc95b4c1b7d1763c610d6e6",
+    "mechanical/service-manual-check/synth/scan/region_S3.json": "b503d7770c524092a24e5190ec120d2e5207c534029ca9ac5bcb53453aa9b64c",
+    "mechanical/service-manual-check/synth/scan/region_S4.json": "cc34da0910d14b4f362d3117f010cfb539909a90ac718a4c4bd3630fff4e03cc",
+    "mechanical/service-manual-check/synth/scan/region_S5.json": "4fb64279b84b8b52d428761970ef2d04e03e3b8ede88558bd77aa9a6477d30e7"
+  },
+  "export_command": "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli sch export netlist --format kicadxml -o mechanical/roland-copper/synth/work/task-6b/synth.xml sh101-synth-rb-euro/sh101-synth-rb-euro.kicad_sch",
+  "converter": "mechanical/roland-copper/tools/verify_summary.py netlist",
+  "board_cache": {
+    "tag": "Rev-A",
+    "commit": "68f0691623e0236a3baf7e6dbd69d07623aec934",
+    "file": "sh-101.kicad_pcb",
+    "sha256": "4c33c343cb9ee0752d8f7a0c61ae669ae9ce13f4ddccd56eda4664c37c01e579"
+  },
+  "cache_check": "334 reference sets equal; pad net assignments differ at 0 pins; no working PCB opened",
+  "scope": "Only mechanical/service-manual-check/synth/ and mechanical/roland-copper/synth/work/ were written."
+}

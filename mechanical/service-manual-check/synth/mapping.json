@@ -1,0 +1,955 @@
+{
+  "source": "Adaptation of ../cmp/compare.py; observed page-9 identities; Rev-A exported XML pin numbers",
+  "contacts": {
+    "1": {
+      "pin": "J15.1",
+      "position": 1,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "p8-to-r15.png"
+    },
+    "2": {
+      "pin": "J15.2",
+      "position": 2,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "p8-to-r15.png"
+    },
+    "3": {
+      "pin": "J15.3",
+      "position": 3,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "p8-to-r15.png"
+    },
+    "4": {
+      "pin": "J15.4",
+      "position": 4,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "p8-to-r15.png"
+    },
+    "5": {
+      "pin": "J15.5",
+      "position": 5,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "p8-to-r15.png"
+    },
+    "6": {
+      "pin": "J15.6",
+      "position": 6,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "p8-to-r15.png"
+    },
+    "7": {
+      "pin": "J15.7",
+      "position": 7,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "p8-to-r15.png"
+    },
+    "8": {
+      "pin": "J15.8",
+      "position": 8,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "p8-to-r15.png"
+    },
+    "9": {
+      "pin": "J15.9",
+      "position": 9,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "p8-to-r15.png"
+    },
+    "10": {
+      "pin": "J15.10",
+      "position": 10,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "p8-to-r15.png"
+    },
+    "11": {
+      "pin": "J15.11",
+      "position": 11,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "p8-to-r15.png"
+    },
+    "12": {
+      "pin": "J15.12",
+      "position": 12,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "p8-to-r15.png"
+    },
+    "13": {
+      "pin": "J14.1",
+      "position": 1,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "lfo-top.png"
+    },
+    "14": {
+      "pin": "J14.2",
+      "position": 2,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "lfo-top.png"
+    },
+    "15": {
+      "pin": "J14.3",
+      "position": 3,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "lfo-top.png"
+    },
+    "16": {
+      "pin": "J14.4",
+      "position": 4,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "lfo-top.png"
+    },
+    "17": {
+      "pin": "J14.5",
+      "position": 5,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "lfo-top.png"
+    },
+    "18": {
+      "pin": "J14.6",
+      "position": 6,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "lfo-top.png"
+    },
+    "19": {
+      "pin": "J14.7",
+      "position": 7,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "lfo-top.png"
+    },
+    "20": {
+      "pin": "J14.8",
+      "position": 8,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "lfo-top.png"
+    },
+    "21": {
+      "pin": "J10.1",
+      "position": 1,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "22": {
+      "pin": "J10.2",
+      "position": 2,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "23": {
+      "pin": "J10.3",
+      "position": 3,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "24": {
+      "pin": "J10.4",
+      "position": 4,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "25": {
+      "pin": "J10.5",
+      "position": 5,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "26": {
+      "pin": "J8.1",
+      "position": 1,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "27": {
+      "pin": "J8.2",
+      "position": 2,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "28": {
+      "pin": "J8.3",
+      "position": 3,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "29": {
+      "pin": "J8.4",
+      "position": 4,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "30": {
+      "pin": "J8.5",
+      "position": 5,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "31": {
+      "pin": "J8.6",
+      "position": 6,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "32": {
+      "pin": "J8.7",
+      "position": 7,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "33": {
+      "pin": "J8.8",
+      "position": 8,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "34": {
+      "pin": "J9.1",
+      "position": 1,
+      "kind": "keyboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "35": {
+      "pin": "J9.2",
+      "position": 2,
+      "kind": "keyboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "36": {
+      "pin": "J9.3",
+      "position": 3,
+      "kind": "keyboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "37": {
+      "pin": "J9.4",
+      "position": 4,
+      "kind": "keyboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "38": {
+      "pin": "J9.5",
+      "position": 5,
+      "kind": "keyboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "39": {
+      "pin": "J9.6",
+      "position": 6,
+      "kind": "keyboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "40": {
+      "pin": "J9.7",
+      "position": 7,
+      "kind": "keyboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "41": {
+      "pin": "J9.8",
+      "position": 8,
+      "kind": "keyboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-top.png"
+    },
+    "42": {
+      "pin": "J11.1",
+      "position": 1,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "43": {
+      "pin": "J11.2",
+      "position": 2,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "44": {
+      "pin": "J11.3",
+      "position": 3,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "45": {
+      "pin": "J11.4",
+      "position": 4,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "46": {
+      "pin": "J11.5",
+      "position": 5,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "47": {
+      "pin": "J11.6",
+      "position": 6,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "48": {
+      "pin": "J11.7",
+      "position": 7,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "49": {
+      "pin": "J7.49",
+      "position": 1,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "50": {
+      "pin": "J7.50",
+      "position": 2,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "51": {
+      "pin": "J7.51",
+      "position": 3,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "52": {
+      "pin": "J7.52",
+      "position": 4,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "53": {
+      "pin": "J7.53",
+      "position": 5,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "54": {
+      "pin": "J7.54",
+      "position": 6,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "55": {
+      "pin": "J7.55",
+      "position": 7,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "56": {
+      "pin": "J7.56",
+      "position": 8,
+      "kind": "switch_board",
+      "status": "mapped_by_function",
+      "evidence": "matrix-right.png"
+    },
+    "57": {
+      "pin": "J5.57",
+      "position": 1,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "58": {
+      "pin": "J5.58",
+      "position": 2,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "59": {
+      "pin": "J5.59",
+      "position": 3,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "60": {
+      "pin": "J5.60",
+      "position": 4,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "61": {
+      "pin": "J5.61",
+      "position": 5,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "62": {
+      "pin": "J3.62",
+      "position": 1,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "63": {
+      "pin": "J3.63",
+      "position": 2,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "64": {
+      "pin": "J3.64",
+      "position": 3,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "65": {
+      "pin": "J3.65",
+      "position": 4,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "66": {
+      "pin": "J3.66",
+      "position": 5,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "67": {
+      "pin": "J3.67",
+      "position": 6,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "68": {
+      "pin": "J3.68",
+      "position": 7,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "69": {
+      "pin": "J3.69",
+      "position": 8,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "70": {
+      "pin": "J4.70",
+      "position": 1,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "71": {
+      "pin": "J4.71",
+      "position": 2,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "72": {
+      "pin": "J4.72",
+      "position": 3,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "73": {
+      "pin": "J4.73",
+      "position": 4,
+      "kind": "bender",
+      "status": "mapped_by_function",
+      "evidence": "vco-top.png"
+    },
+    "74": {
+      "pin": "J2.74",
+      "position": 1,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vcf-p82.png"
+    },
+    "75": {
+      "pin": "J2.75",
+      "position": 2,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vcf-p82.png"
+    },
+    "76": {
+      "pin": "J2.76",
+      "position": 3,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vcf-p82.png"
+    },
+    "77": {
+      "pin": "J2.77",
+      "position": 4,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vcf-p82.png"
+    },
+    "78": {
+      "pin": "J2.78",
+      "position": 5,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vcf-p82.png"
+    },
+    "79": {
+      "pin": "J2.79",
+      "position": 6,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vcf-p82.png"
+    },
+    "80": {
+      "pin": "J2.80",
+      "position": 7,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vcf-p82.png"
+    },
+    "81": {
+      "pin": "J2.81",
+      "position": 8,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vcf-p82.png"
+    },
+    "82": {
+      "pin": "J2.82",
+      "position": 9,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "vcf-p82.png"
+    },
+    "83": {
+      "pin": "J1.83",
+      "position": 1,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "env-ribbon.png"
+    },
+    "84": {
+      "pin": "J1.84",
+      "position": 2,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "env-ribbon.png"
+    },
+    "85": {
+      "pin": "J1.85",
+      "position": 3,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "env-ribbon.png"
+    },
+    "86": {
+      "pin": "J1.86",
+      "position": 4,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "env-ribbon.png"
+    },
+    "87": {
+      "pin": "J1.87",
+      "position": 5,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "env-ribbon.png"
+    },
+    "88": {
+      "pin": "J1.88",
+      "position": 6,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "env-ribbon.png"
+    },
+    "89": {
+      "pin": "J1.89",
+      "position": 7,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "env-ribbon.png"
+    },
+    "90": {
+      "pin": "J1.90",
+      "position": 8,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "env-ribbon.png"
+    },
+    "91": {
+      "pin": "J1.91",
+      "position": 9,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "env-ribbon.png"
+    },
+    "92": {
+      "pin": "J1.92",
+      "position": 10,
+      "kind": "interboard",
+      "status": "mapped_by_function",
+      "evidence": "env-ribbon.png"
+    },
+    "109": {
+      "pin": "J6.109",
+      "position": 1,
+      "kind": "bender_audio",
+      "status": "mapped_by_function",
+      "evidence": "vcf-floor.png"
+    },
+    "110": {
+      "pin": "J6.110",
+      "position": 2,
+      "kind": "bender_audio",
+      "status": "mapped_by_function",
+      "evidence": "vcf-floor.png"
+    },
+    "111": {
+      "pin": "J6.111",
+      "position": 3,
+      "kind": "bender_audio",
+      "status": "mapped_by_function",
+      "evidence": "vcf-floor.png"
+    },
+    "93": {
+      "pin": "J13.12",
+      "position": 12,
+      "kind": "jack_board_A",
+      "status": "mapped_by_function",
+      "evidence": "gate-floor-1.png"
+    },
+    "94": {
+      "pin": "J13.11",
+      "position": 11,
+      "kind": "jack_board_A",
+      "status": "mapped_by_function",
+      "evidence": "gate-floor-1.png"
+    },
+    "95": {
+      "pin": "J13.10",
+      "position": 10,
+      "kind": "jack_board_A",
+      "status": "mapped_by_function",
+      "evidence": "gate-floor-1.png"
+    },
+    "96": {
+      "pin": "J13.9",
+      "position": 9,
+      "kind": "jack_board_A",
+      "status": "mapped_by_function",
+      "evidence": "gate-floor-1.png"
+    },
+    "97": {
+      "pin": "J13.8",
+      "position": 8,
+      "kind": "jack_board_A",
+      "status": "mapped_by_function",
+      "evidence": "gate-floor-1.png"
+    },
+    "98": {
+      "pin": "J13.7",
+      "position": 7,
+      "kind": "jack_board_A",
+      "status": "mapped_by_function",
+      "evidence": "gate-floor-1.png"
+    },
+    "99": {
+      "pin": "J13.6",
+      "position": 6,
+      "kind": "jack_board_A",
+      "status": "mapped_by_function",
+      "evidence": "gate-floor-1.png"
+    },
+    "100": {
+      "pin": "J13.5",
+      "position": 5,
+      "kind": "jack_board_A",
+      "status": "mapped_by_function",
+      "evidence": "gate-floor-1.png"
+    },
+    "101": {
+      "pin": "J13.4",
+      "position": 4,
+      "kind": "jack_board_A",
+      "status": "mapped_by_function",
+      "evidence": "gate-floor-1.png"
+    },
+    "102": {
+      "pin": "J13.3",
+      "position": 3,
+      "kind": "jack_board_A",
+      "status": "mapped_by_function",
+      "evidence": "gate-floor-1.png"
+    },
+    "103": {
+      "pin": "J13.2",
+      "position": 2,
+      "kind": "jack_board_A",
+      "status": "mapped_by_function",
+      "evidence": "gate-floor-1.png"
+    },
+    "104": {
+      "pin": "J13.1",
+      "position": 1,
+      "kind": "jack_board_A",
+      "status": "mapped_by_function",
+      "evidence": "gate-floor-1.png"
+    },
+    "105": {
+      "pin": "J12.4",
+      "position": 4,
+      "kind": "keyboard",
+      "status": "mapped_by_function",
+      "evidence": "dac-cpu-bottom.png",
+      "basis": "P105 -> R56; Rev-A pins by resistor, not by assumed cable order"
+    },
+    "106": {
+      "pin": "J12.3",
+      "position": 3,
+      "kind": "keyboard",
+      "status": "mapped_by_function",
+      "evidence": "dac-cpu-bottom.png",
+      "basis": "P106 -> R55; Rev-A pins by resistor, not by assumed cable order"
+    },
+    "107": {
+      "pin": "J12.2",
+      "position": 2,
+      "kind": "keyboard",
+      "status": "mapped_by_function",
+      "evidence": "dac-cpu-bottom.png",
+      "basis": "P107 -> R54; Rev-A pins by resistor, not by assumed cable order"
+    },
+    "108": {
+      "pin": "J12.1",
+      "position": 1,
+      "kind": "keyboard",
+      "status": "mapped_by_function",
+      "evidence": "dac-cpu-bottom.png",
+      "basis": "P108 -> R53; Rev-A pins by resistor, not by assumed cable order"
+    }
+  },
+  "rail_anchor_contacts": {
+    "+5V": 16,
+    "+14V": 21,
+    "+15V": 19,
+    "GND": 95,
+    "+9V": 15,
+    "-5V": 93,
+    "+4.5V": 2
+  },
+  "aliases": {
+    "C2_LOWER": "C7",
+    "R99_LOWER": "R199",
+    "R41_ENV": "R143",
+    "X1": "Y1",
+    "C19_LEFT": "C19",
+    "C19_RIGHT": "C1919",
+    "ANON_C_TR8": "C15",
+    "ANON_R_TR5": "R31",
+    "ANON_R_TR6": "R35",
+    "ANON_R_TR7": "R24",
+    "ANON_R_TR27": "R137"
+  },
+  "electrical_equivalences": {
+    "D30": "D31",
+    "D31": "D30",
+    "R63": "R67",
+    "R67": "R63"
+  },
+  "part_ids": {
+    "S1:43": "C2_LOWER",
+    "S5:30": "R41_ENV",
+    "S2:34": "C19_LEFT",
+    "S1:50": "ANON_C_TR8",
+    "S1:51": "ANON_R_TR5",
+    "S1:52": "ANON_R_TR6",
+    "S1:53": "ANON_R_TR7",
+    "S4:49": "ANON_R_TR27",
+    "S4:100": "R99_LOWER"
+  },
+  "member_replacements": {
+    "S1:6": {
+      "C2": [
+        "C2",
+        "C2_LOWER"
+      ]
+    },
+    "S1:17": {
+      "C2": [
+        "C2_LOWER"
+      ]
+    },
+    "S2:4": {
+      "C19": [
+        "C19_LEFT"
+      ]
+    },
+    "S2:5": {
+      "C19": [
+        "C19_RIGHT"
+      ]
+    },
+    "S2:41": {
+      "C19": [
+        "C19_LEFT",
+        "C19_RIGHT"
+      ]
+    },
+    "S4:4": {
+      "R99": [
+        "R99_LOWER"
+      ]
+    },
+    "S4:14": {
+      "R99": [
+        "R99_LOWER"
+      ]
+    },
+    "S5:1": {
+      "R41": [
+        "R41_ENV"
+      ]
+    },
+    "S5:13": {
+      "R41": [
+        "R41_ENV"
+      ]
+    }
+  },
+  "supplemental_members": {
+    "S1:0": [
+      "IC2.8"
+    ],
+    "S1:1": [
+      "IC1.7",
+      "R5",
+      "ANON_R_TR6",
+      "ANON_R_TR7"
+    ],
+    "S1:3": [
+      "IC2.1",
+      "IC2.2"
+    ],
+    "S1:4": [
+      "IC2.7"
+    ],
+    "S1:6": [
+      "IC1.4",
+      "IC2.5",
+      "ANON_C_TR8"
+    ],
+    "S1:7": [
+      "IC1.8"
+    ],
+    "S1:8": [
+      "IC2.4"
+    ],
+    "S1:14": [
+      "IC1.5"
+    ],
+    "S1:15": [
+      "IC1.6"
+    ],
+    "S1:17": [
+      "IC1.3",
+      "IC2.3"
+    ],
+    "S1:18": [
+      "IC2.6"
+    ],
+    "S1:19": [
+      "IC1.2"
+    ],
+    "S1:66": [
+      "IC1.1"
+    ],
+    "S1:31": [
+      "ANON_R_TR5",
+      "ANON_R_TR6"
+    ],
+    "S1:33": [
+      "ANON_R_TR7"
+    ],
+    "S1:44": [
+      "ANON_C_TR8"
+    ],
+    "S1:68": [
+      "ANON_R_TR5"
+    ],
+    "S2:0": [
+      "IC8.16"
+    ],
+    "S2:41": [
+      "IC8.8"
+    ],
+    "S4:4": [
+      "ANON_R_TR27"
+    ],
+    "S4:42": [
+      "ANON_R_TR27"
+    ]
+  },
+  "notes": [
+    "C2_LOWER/R99_LOWER/R41_ENV preserve literal repeated text; topology-based identities, not scan ref corrections.",
+    "Anonymous identities do not certify the unprinted value or ref.",
+    "U1/U2 section roles are inferred by local feedback and section labels; physical pin numbers are absent from sheet.",
+    "C19 is one drawn dual capacitor assembly; C1919 implements its second element.",
+    "J1,J2,J3,J4,J5,J6,J7 use original contact numbers in KiCad; position is not pin number.",
+    "J12 external pins are matched electrically; original wire numbers run in reverse relative to KiCad pin order."
+  ]
+}

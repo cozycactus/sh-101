@@ -1,0 +1,21 @@
+(version 1)
+
+# Rev-B board rules (plan 2026-11-15, "Общие ограничения"). Mirrored in .kicad_pro (board setup minimums, net classes).
+# Rule names start with "RB " so DRC reports show where a violation comes from.
+
+(rule "RB min clearance"
+  (constraint clearance (min 0.2mm)))
+
+(rule "RB min track width"
+  (constraint track_width (min 0.3mm)))
+
+(rule "RB min annular ring"
+  (constraint annular_width (min 0.15mm)))
+
+(rule "RB copper to edge"
+  (constraint edge_clearance (min 0.3mm)))
+
+# Track and arc widths only from the set 0.4 / 0.5 / 0.6 / 0.8 / 1 / 1.27 / 1.5 / 2 mm (zones and teardrops are not tracks).
+(rule "RB track width set"
+  (condition "A.Type == 'Track' || A.Type == 'Arc'")
+  (constraint assertion "A.Width == 0.4mm || A.Width == 0.5mm || A.Width == 0.6mm || A.Width == 0.8mm || A.Width == 1mm || A.Width == 1.27mm || A.Width == 1.5mm || A.Width == 2mm"))

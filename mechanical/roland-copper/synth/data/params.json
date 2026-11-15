@@ -1,0 +1,14 @@
+{
+ "frame": "scan_px",
+ "note": "Task 7 (final): grey levels of the median-3 scan inside the synth board edge, class splits of the region mask (sc.mask.region_mask), bridge and speck limits. Mirrors sc.geom.MASK_LEVELS / MASK_SPLITS and sc.mask (tests/test_mask.py checks). Why: work/reports/task-7.md.",
+ "ink_max": 95,
+ "cu_lo": 121,
+ "cu_hi": 208,
+ "paper_min": 229,
+ "mask_split_ink_cu": 115.0,
+ "mask_split_cu_paper": 214.0,
+ "mask_bridge_px": 4,
+ "mask_diag_stair_px": 6,
+ "mask_speck_mm2": 0.3,
+ "mask_pour_auto": false
+}

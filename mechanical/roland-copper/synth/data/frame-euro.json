@@ -1,0 +1,4703 @@
+{
+ "frame": "euro_mm",
+ "variant": "euro",
+ "from_frame": "roland_mm",
+ "task": "5a",
+ "transform": {
+  "type": "translate",
+  "rule": "euro_mm = roland_mm + (dx, dy); no rotation, no scale",
+  "dx": -22.4353,
+  "dy": -81.9053
+ },
+ "status": "gate NOT passed: shift is the best compromise; decision at stop 5c",
+ "selection": {
+  "rule": [
+   "(d) Roland edge (estimate) inside the Rev-A outline — hard",
+   "(b) draft bus geometry (layer-independent) feasible, else largest slack",
+   "(c) fewest H keep-outs with Roland copper",
+   "(c) fewest connector bodies with copper",
+   "(c) fewest connectors whose pins touch copper",
+   "(a) smallest largest sideways shift",
+   "largest bus slack"
+  ],
+  "grid_step_mm": 0.1,
+  "range_d": [
+   -40.6078,
+   -10.0613,
+   -88.4744,
+   -81.9053
+  ],
+  "range_copper_hull_0.3": [
+   -41.1913,
+   -9.1327,
+   -89.2163,
+   -81.0681
+  ],
+  "candidates": [
+   {
+    "dx": -22.4353,
+    "dy": -81.9053,
+    "bus_slack": 0.0818,
+    "bus_ok": true,
+    "n_holes": 5,
+    "n_bodies": 6,
+    "n_pins": 5,
+    "smax": 8.9122
+   },
+   {
+    "dx": -22.4353,
+    "dy": -81.9744,
+    "bus_slack": 0.0651,
+    "bus_ok": true,
+    "n_holes": 5,
+    "n_bodies": 6,
+    "n_pins": 5,
+    "smax": 8.9122
+   },
+   {
+    "dx": -22.4353,
+    "dy": -82.0744,
+    "bus_slack": 0.0408,
+    "bus_ok": true,
+    "n_holes": 5,
+    "n_bodies": 6,
+    "n_pins": 5,
+    "smax": 8.9122
+   },
+   {
+    "dx": -22.4353,
+    "dy": -82.1744,
+    "bus_slack": 0.0162,
+    "bus_ok": true,
+    "n_holes": 5,
+    "n_bodies": 6,
+    "n_pins": 6,
+    "smax": 8.9122
+   },
+   {
+    "dx": -39.8078,
+    "dy": -87.1744,
+    "bus_slack": -1.348,
+    "bus_ok": false,
+    "n_holes": 3,
+    "n_bodies": 5,
+    "n_pins": 4,
+    "smax": 26.2847
+   },
+   {
+    "dx": -39.8078,
+    "dy": -87.2744,
+    "bus_slack": -1.3595,
+    "bus_ok": false,
+    "n_holes": 3,
+    "n_bodies": 5,
+    "n_pins": 4,
+    "smax": 26.2847
+   },
+   {
+    "dx": -39.8078,
+    "dy": -87.3744,
+    "bus_slack": -1.3169,
+    "bus_ok": false,
+    "n_holes": 3,
+    "n_bodies": 5,
+    "n_pins": 5,
+    "smax": 26.2847
+   },
+   {
+    "dx": -39.4078,
+    "dy": -87.1744,
+    "bus_slack": -1.3503,
+    "bus_ok": false,
+    "n_holes": 3,
+    "n_bodies": 6,
+    "n_pins": 4,
+    "smax": 25.8847
+   },
+   {
+    "dx": -39.5078,
+    "dy": -87.1744,
+    "bus_slack": -1.3497,
+    "bus_ok": false,
+    "n_holes": 3,
+    "n_bodies": 6,
+    "n_pins": 4,
+    "smax": 25.9847
+   },
+   {
+    "dx": -39.6078,
+    "dy": -87.1744,
+    "bus_slack": -1.3491,
+    "bus_ok": false,
+    "n_holes": 3,
+    "n_bodies": 6,
+    "n_pins": 4,
+    "smax": 26.0847
+   },
+   {
+    "dx": -39.6078,
+    "dy": -87.0744,
+    "bus_slack": -1.3748,
+    "bus_ok": false,
+    "n_holes": 3,
+    "n_bodies": 6,
+    "n_pins": 4,
+    "smax": 26.0847
+   },
+   {
+    "dx": -39.7078,
+    "dy": -87.1744,
+    "bus_slack": -1.3486,
+    "bus_ok": false,
+    "n_holes": 3,
+    "n_bodies": 6,
+    "n_pins": 4,
+    "smax": 26.1847
+   },
+   {
+    "dx": -39.7078,
+    "dy": -87.2744,
+    "bus_slack": -1.3587,
+    "bus_ok": false,
+    "n_holes": 3,
+    "n_bodies": 6,
+    "n_pins": 4,
+    "smax": 26.1847
+   },
+   {
+    "dx": -36.0078,
+    "dy": -87.0744,
+    "bus_slack": -1.3745,
+    "bus_ok": false,
+    "n_holes": 3,
+    "n_bodies": 6,
+    "n_pins": 5,
+    "smax": 22.4847
+   },
+   {
+    "dx": -36.1078,
+    "dy": -87.1744,
+    "bus_slack": -1.3744,
+    "bus_ok": false,
+    "n_holes": 3,
+    "n_bodies": 6,
+    "n_pins": 5,
+    "smax": 22.5847
+   }
+  ]
+ },
+ "gate": {
+  "a_max_shift_mm": 8.912,
+  "a_minimax_possible_mm": 8.912,
+  "a_minimax_dx": -22.435,
+  "b_bcu_lines_crossing": 49,
+  "b_bcu_crossings": 108,
+  "b_bcu_unreachable_any_path": 45,
+  "b_geometry_violations": 0,
+  "b_geometry_violations_uncert": 18,
+  "b_fcu_comp_pad_violations": 0,
+  "c_holes_with_copper": [
+   "H2",
+   "H3",
+   "H4",
+   "H5",
+   "H7"
+  ],
+  "c_holes_never_free": [
+   "H2",
+   "H4",
+   "H7"
+  ],
+  "c_bodies_with_copper": [
+   "J15",
+   "J11",
+   "J5",
+   "J3",
+   "J2",
+   "J1"
+  ],
+  "c_bodies_never_free": [
+   "J15",
+   "J11",
+   "J1"
+  ],
+  "c_connectors_pins_hit": [
+   "J15",
+   "J11",
+   "J5",
+   "J2",
+   "J1"
+  ],
+  "d_outline_inside": true,
+  "pass": false,
+  "pass_fcu_bus": true
+ },
+ "alternative_d_by_copper": {
+  "shift": [
+   -22.4353,
+   -81.0682
+  ],
+  "why": "dy at the limit of copper hull + 0.3 mm inside Rev-A (instead of the Roland edge estimate)",
+  "gate": {
+   "a_max_shift_mm": 8.912,
+   "a_minimax_possible_mm": 8.912,
+   "a_minimax_dx": -22.435,
+   "b_bcu_lines_crossing": 48,
+   "b_bcu_crossings": 106,
+   "b_bcu_unreachable_any_path": 45,
+   "b_geometry_violations": 0,
+   "b_geometry_violations_uncert": 8,
+   "b_fcu_comp_pad_violations": 0,
+   "c_holes_with_copper": [
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "H6",
+    "H7"
+   ],
+   "c_holes_never_free": [
+    "H2",
+    "H4",
+    "H7"
+   ],
+   "c_bodies_with_copper": [
+    "J5",
+    "J2",
+    "J1"
+   ],
+   "c_bodies_never_free": [
+    "J15",
+    "J11",
+    "J1"
+   ],
+   "c_connectors_pins_hit": [
+    "J5"
+   ],
+   "d_outline_inside": false,
+   "pass": false,
+   "pass_fcu_bus": true
+  },
+  "holes": {
+   "H1": {
+    "dist_to_copper_mm": 7.649,
+    "intrusion_mm": 0,
+    "bad": false
+   },
+   "H2": {
+    "dist_to_copper_mm": 0.0,
+    "intrusion_mm": 3.8,
+    "bad": true
+   },
+   "H3": {
+    "dist_to_copper_mm": 0.0,
+    "intrusion_mm": 3.8,
+    "bad": true
+   },
+   "H4": {
+    "dist_to_copper_mm": 0.35,
+    "intrusion_mm": 3.45,
+    "bad": true
+   },
+   "H5": {
+    "dist_to_copper_mm": 1.679,
+    "intrusion_mm": 2.121,
+    "bad": true
+   },
+   "H6": {
+    "dist_to_copper_mm": 3.0,
+    "intrusion_mm": 0.8,
+    "bad": true
+   },
+   "H7": {
+    "dist_to_copper_mm": 0.0,
+    "intrusion_mm": 3.8,
+    "bad": true
+   }
+  },
+  "connectors": {
+   "J15": {
+    "body_copper_mm2": 0.0,
+    "pins_hit": [],
+    "max_pin_intrusion_mm": 0
+   },
+   "J11": {
+    "body_copper_mm2": 0.0,
+    "pins_hit": [],
+    "max_pin_intrusion_mm": 0
+   },
+   "J5": {
+    "body_copper_mm2": 8.22,
+    "pins_hit": [
+     "57",
+     "58",
+     "59",
+     "60",
+     "61"
+    ],
+    "max_pin_intrusion_mm": 0.29
+   },
+   "J3": {
+    "body_copper_mm2": 0.0,
+    "pins_hit": [],
+    "max_pin_intrusion_mm": 0
+   },
+   "J2": {
+    "body_copper_mm2": 0.103,
+    "pins_hit": [],
+    "max_pin_intrusion_mm": 0
+   },
+   "J1": {
+    "body_copper_mm2": 0.555,
+    "pins_hit": [],
+    "max_pin_intrusion_mm": 0
+   }
+  },
+  "groups": [
+   {
+    "ref": "J15",
+    "slack": 0.295,
+    "slack_uncert": -0.156,
+    "dy_pin_pad": 5.365,
+    "max_abs_shift": 8.912,
+    "geom_violations_uncert": 7
+   },
+   {
+    "ref": "J11",
+    "slack": 1.066,
+    "slack_uncert": 0.566,
+    "dy_pin_pad": 5.983,
+    "max_abs_shift": 3.431,
+    "geom_violations_uncert": 0
+   },
+   {
+    "ref": "J5",
+    "slack": 1.063,
+    "slack_uncert": 0.563,
+    "dy_pin_pad": 5.874,
+    "max_abs_shift": 0.355,
+    "geom_violations_uncert": 0
+   },
+   {
+    "ref": "J3",
+    "slack": 1.117,
+    "slack_uncert": 0.617,
+    "dy_pin_pad": 6.132,
+    "max_abs_shift": 2.25,
+    "geom_violations_uncert": 0
+   },
+   {
+    "ref": "J2",
+    "slack": 0.783,
+    "slack_uncert": 0.324,
+    "dy_pin_pad": 5.624,
+    "max_abs_shift": 5.638,
+    "geom_violations_uncert": 0
+   },
+   {
+    "ref": "J1",
+    "slack": 0.422,
+    "slack_uncert": -0.01,
+    "dy_pin_pad": 5.885,
+    "max_abs_shift": 8.912,
+    "geom_violations_uncert": 1
+   }
+  ]
+ },
+ "keepout": {
+  "r_mm": 3.8,
+  "parts_d_mm": {
+   "hole": 3.2,
+   "standoff_corners": 6.351,
+   "screw_head": 5.6,
+   "washer": 7.0
+  },
+  "margin_mm": 0.3,
+  "sensitivity": {
+   "standoff_B_only": {
+    "r_keep_mm": 3.475,
+    "min_bad_over_range": 3,
+    "never_free": [
+     "H2",
+     "H4",
+     "H7"
+    ],
+    "at_shift": [
+     "H2",
+     "H3",
+     "H4",
+     "H5",
+     "H7"
+    ]
+   },
+   "hole_only": {
+    "r_keep_mm": 1.9,
+    "min_bad_over_range": 2,
+    "never_free": [],
+    "at_shift": [
+     "H2",
+     "H3",
+     "H4",
+     "H7"
+    ]
+   }
+  }
+ },
+ "outline": {
+  "reva_bbox": [
+   13.992199,
+   171.150235,
+   523.792199,
+   268.150235
+  ],
+  "reva_polygon": [
+   [
+    523.792199,
+    268.150235
+   ],
+   [
+    13.992199,
+    268.150235
+   ],
+   [
+    13.992199,
+    171.150235
+   ],
+   [
+    523.792199,
+    171.150235
+   ]
+  ],
+  "roland_edge_shifted": [
+   [
+    33.1952,
+    213.2842
+   ],
+   [
+    33.0002,
+    213.3033
+   ],
+   [
+    32.8127,
+    213.36
+   ],
+   [
+    32.6399,
+    213.4523
+   ],
+   [
+    32.4884,
+    213.5764
+   ],
+   [
+    32.3641,
+    213.7278
+   ],
+   [
+    32.2716,
+    213.9005
+   ],
+   [
+    32.2147,
+    214.0879
+   ],
+   [
+    32.1954,
+    214.2829
+   ],
+   [
+    32.1647,
+    267.0538
+   ],
+   [
+    32.1838,
+    267.2487
+   ],
+   [
+    32.2406,
+    267.4362
+   ],
+   [
+    32.3328,
+    267.609
+   ],
+   [
+    32.457,
+    267.7605
+   ],
+   [
+    32.6084,
+    267.8849
+   ],
+   [
+    32.7811,
+    267.9773
+   ],
+   [
+    32.9685,
+    268.0343
+   ],
+   [
+    33.1634,
+    268.0536
+   ],
+   [
+    199.7236,
+    268.1503
+   ],
+   [
+    199.9186,
+    268.1312
+   ],
+   [
+    200.1061,
+    268.0744
+   ],
+   [
+    200.2789,
+    267.9822
+   ],
+   [
+    200.4304,
+    267.858
+   ],
+   [
+    200.5547,
+    267.7066
+   ],
+   [
+    200.6472,
+    267.534
+   ],
+   [
+    200.7041,
+    267.3465
+   ],
+   [
+    200.7234,
+    267.1516
+   ],
+   [
+    200.7306,
+    254.7478
+   ],
+   [
+    200.7547,
+    254.5048
+   ],
+   [
+    200.8114,
+    254.3182
+   ],
+   [
+    200.9034,
+    254.1464
+   ],
+   [
+    201.0272,
+    253.9958
+   ],
+   [
+    201.1779,
+    253.8722
+   ],
+   [
+    201.3499,
+    253.7804
+   ],
+   [
+    201.5365,
+    253.7239
+   ],
+   [
+    201.7796,
+    253.7001
+   ],
+   [
+    347.5245,
+    253.7847
+   ],
+   [
+    347.7194,
+    253.7656
+   ],
+   [
+    347.9069,
+    253.7088
+   ],
+   [
+    348.0797,
+    253.6166
+   ],
+   [
+    348.2312,
+    253.4924
+   ],
+   [
+    348.3556,
+    253.341
+   ],
+   [
+    348.448,
+    253.1683
+   ],
+   [
+    348.505,
+    252.9809
+   ],
+   [
+    348.5243,
+    252.786
+   ],
+   [
+    348.529,
+    244.6326
+   ],
+   [
+    348.5531,
+    244.3896
+   ],
+   [
+    348.6098,
+    244.203
+   ],
+   [
+    348.7018,
+    244.0312
+   ],
+   [
+    348.8256,
+    243.8805
+   ],
+   [
+    348.9763,
+    243.757
+   ],
+   [
+    349.1483,
+    243.6652
+   ],
+   [
+    349.3349,
+    243.6087
+   ],
+   [
+    349.578,
+    243.5849
+   ],
+   [
+    447.7184,
+    243.6418
+   ],
+   [
+    447.9133,
+    243.6228
+   ],
+   [
+    448.1008,
+    243.566
+   ],
+   [
+    448.2736,
+    243.4738
+   ],
+   [
+    448.4251,
+    243.3496
+   ],
+   [
+    448.5495,
+    243.1982
+   ],
+   [
+    448.6419,
+    243.0255
+   ],
+   [
+    448.6989,
+    242.8381
+   ],
+   [
+    448.7182,
+    242.6432
+   ],
+   [
+    448.7183,
+    242.5048
+   ],
+   [
+    448.7424,
+    242.2618
+   ],
+   [
+    448.7991,
+    242.0752
+   ],
+   [
+    448.8911,
+    241.9034
+   ],
+   [
+    449.0148,
+    241.7528
+   ],
+   [
+    449.1656,
+    241.6292
+   ],
+   [
+    449.3376,
+    241.5374
+   ],
+   [
+    449.5241,
+    241.4809
+   ],
+   [
+    449.7672,
+    241.4571
+   ],
+   [
+    510.3827,
+    241.4923
+   ],
+   [
+    510.5776,
+    241.4732
+   ],
+   [
+    510.7651,
+    241.4164
+   ],
+   [
+    510.9379,
+    241.3242
+   ],
+   [
+    511.0894,
+    241.2
+   ],
+   [
+    511.2138,
+    241.0487
+   ],
+   [
+    511.3062,
+    240.876
+   ],
+   [
+    511.3632,
+    240.6885
+   ],
+   [
+    511.3825,
+    240.4936
+   ],
+   [
+    511.4182,
+    178.979
+   ],
+   [
+    511.3991,
+    178.784
+   ],
+   [
+    511.3424,
+    178.5965
+   ],
+   [
+    511.2501,
+    178.4237
+   ],
+   [
+    511.1259,
+    178.2722
+   ],
+   [
+    510.9746,
+    178.1479
+   ],
+   [
+    510.8019,
+    178.0554
+   ],
+   [
+    510.6145,
+    177.9985
+   ],
+   [
+    510.4195,
+    177.9792
+   ],
+   [
+    62.6043,
+    177.7193
+   ],
+   [
+    62.4094,
+    177.7384
+   ],
+   [
+    62.2219,
+    177.7952
+   ],
+   [
+    62.0491,
+    177.8874
+   ],
+   [
+    61.8976,
+    178.0116
+   ],
+   [
+    61.7732,
+    178.1629
+   ],
+   [
+    61.6808,
+    178.3356
+   ],
+   [
+    61.6238,
+    178.5231
+   ],
+   [
+    61.6045,
+    178.718
+   ],
+   [
+    61.585,
+    212.2523
+   ],
+   [
+    61.5609,
+    212.4954
+   ],
+   [
+    61.5042,
+    212.6819
+   ],
+   [
+    61.4122,
+    212.8538
+   ],
+   [
+    61.2885,
+    213.0044
+   ],
+   [
+    61.1377,
+    213.128
+   ],
+   [
+    60.9658,
+    213.2198
+   ],
+   [
+    60.7792,
+    213.2762
+   ],
+   [
+    60.5361,
+    213.3
+   ]
+  ]
+ },
+ "holes": {
+  "H1": {
+   "x": 424.7,
+   "y": 181.2,
+   "roland_xy": [
+    447.135,
+    263.105
+   ],
+   "dist_to_copper_mm": 7.137,
+   "bad": false,
+   "intrusion_mm": 0,
+   "hole_itself_hit": false,
+   "copper_pieces": 0,
+   "copper_area_mm2": 0.0
+  },
+  "H2": {
+   "x": 121.1,
+   "y": 180.6,
+   "roland_xy": [
+    143.535,
+    262.505
+   ],
+   "dist_to_copper_mm": 0.589,
+   "bad": true,
+   "intrusion_mm": 3.211,
+   "hole_itself_hit": true,
+   "copper_pieces": 3,
+   "copper_area_mm2": 19.053
+  },
+  "H3": {
+   "x": 271.4,
+   "y": 180.5,
+   "roland_xy": [
+    293.835,
+    262.405
+   ],
+   "dist_to_copper_mm": 0.0,
+   "bad": true,
+   "intrusion_mm": 3.8,
+   "hole_itself_hit": true,
+   "copper_pieces": 2,
+   "copper_area_mm2": 11.884
+  },
+  "H4": {
+   "x": 135.7,
+   "y": 247.6,
+   "roland_xy": [
+    158.135,
+    329.505
+   ],
+   "dist_to_copper_mm": 0.42,
+   "bad": true,
+   "intrusion_mm": 3.38,
+   "hole_itself_hit": true,
+   "copper_pieces": 2,
+   "copper_area_mm2": 22.009
+  },
+  "H5": {
+   "x": 347.1,
+   "y": 244.6,
+   "roland_xy": [
+    369.535,
+    326.505
+   ],
+   "dist_to_copper_mm": 2.529,
+   "bad": true,
+   "intrusion_mm": 1.271,
+   "hole_itself_hit": false,
+   "copper_pieces": 2,
+   "copper_area_mm2": 3.475
+  },
+  "H6": {
+   "x": 504.1,
+   "y": 233.1,
+   "roland_xy": [
+    526.535,
+    315.005
+   ],
+   "dist_to_copper_mm": 3.85,
+   "bad": false,
+   "intrusion_mm": 0,
+   "hole_itself_hit": false,
+   "copper_pieces": 0,
+   "copper_area_mm2": 0.0
+  },
+  "H7": {
+   "x": 42.8,
+   "y": 226.8,
+   "roland_xy": [
+    65.235,
+    308.705
+   ],
+   "dist_to_copper_mm": 0.0,
+   "bad": true,
+   "intrusion_mm": 3.8,
+   "hole_itself_hit": true,
+   "copper_pieces": 5,
+   "copper_area_mm2": 26.982
+  }
+ },
+ "connectors": {
+  "J15": {
+   "mate": "J1",
+   "side": "B",
+   "body_rect_mm": [
+    55.03,
+    176.53,
+    85.91,
+    179.47
+   ],
+   "body_copper_mm2": 4.448,
+   "pins_hit": [
+    "11",
+    "12"
+   ],
+   "max_pin_intrusion_mm": 0.25,
+   "pins": [
+    {
+     "pin": "1",
+     "dist_to_copper_mm": 7.071,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "2",
+     "dist_to_copper_mm": 4.897,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "3",
+     "dist_to_copper_mm": 3.108,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "4",
+     "dist_to_copper_mm": 1.898,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "5",
+     "dist_to_copper_mm": 1.5,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "6",
+     "dist_to_copper_mm": 1.439,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "7",
+     "dist_to_copper_mm": 2.39,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "8",
+     "dist_to_copper_mm": 4.036,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "9",
+     "dist_to_copper_mm": 2.509,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "10",
+     "dist_to_copper_mm": 1.258,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "11",
+     "dist_to_copper_mm": 0.81,
+     "intrusion_mm": 0.24
+    },
+    {
+     "pin": "12",
+     "dist_to_copper_mm": 0.8,
+     "intrusion_mm": 0.25
+    }
+   ]
+  },
+  "J11": {
+   "mate": "J11",
+   "side": "B",
+   "body_rect_mm": [
+    177.53,
+    176.83,
+    195.71,
+    179.77
+   ],
+   "body_copper_mm2": 12.728,
+   "pins_hit": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "max_pin_intrusion_mm": 0.25,
+   "pins": [
+    {
+     "pin": "1",
+     "dist_to_copper_mm": 0.8,
+     "intrusion_mm": 0.25
+    },
+    {
+     "pin": "2",
+     "dist_to_copper_mm": 0.8,
+     "intrusion_mm": 0.25
+    },
+    {
+     "pin": "3",
+     "dist_to_copper_mm": 0.8,
+     "intrusion_mm": 0.25
+    },
+    {
+     "pin": "4",
+     "dist_to_copper_mm": 0.8,
+     "intrusion_mm": 0.25
+    },
+    {
+     "pin": "5",
+     "dist_to_copper_mm": 0.8,
+     "intrusion_mm": 0.25
+    },
+    {
+     "pin": "6",
+     "dist_to_copper_mm": 0.8,
+     "intrusion_mm": 0.25
+    },
+    {
+     "pin": "7",
+     "dist_to_copper_mm": 0.8,
+     "intrusion_mm": 0.25
+    }
+   ]
+  },
+  "J5": {
+   "mate": "J2",
+   "side": "B",
+   "body_rect_mm": [
+    254.067199,
+    177.590235,
+    267.16719900000004,
+    180.530235
+   ],
+   "body_copper_mm2": 14.678,
+   "pins_hit": [
+    "57",
+    "58",
+    "59",
+    "60",
+    "61"
+   ],
+   "max_pin_intrusion_mm": 1.05,
+   "pins": [
+    {
+     "pin": "57",
+     "dist_to_copper_mm": 0.11,
+     "intrusion_mm": 0.94
+    },
+    {
+     "pin": "58",
+     "dist_to_copper_mm": 0.1,
+     "intrusion_mm": 0.95
+    },
+    {
+     "pin": "59",
+     "dist_to_copper_mm": 0.0,
+     "intrusion_mm": 1.05
+    },
+    {
+     "pin": "60",
+     "dist_to_copper_mm": 0.1,
+     "intrusion_mm": 0.95
+    },
+    {
+     "pin": "61",
+     "dist_to_copper_mm": 0.1,
+     "intrusion_mm": 0.95
+    }
+   ]
+  },
+  "J3": {
+   "mate": "J4",
+   "side": "B",
+   "body_rect_mm": [
+    294.32719899999995,
+    176.990235,
+    315.04719900000003,
+    179.930235
+   ],
+   "body_copper_mm2": 0.75,
+   "pins_hit": [],
+   "max_pin_intrusion_mm": 0,
+   "pins": [
+    {
+     "pin": "62",
+     "dist_to_copper_mm": 1.408,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "63",
+     "dist_to_copper_mm": 1.33,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "64",
+     "dist_to_copper_mm": 1.47,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "65",
+     "dist_to_copper_mm": 1.55,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "66",
+     "dist_to_copper_mm": 1.55,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "67",
+     "dist_to_copper_mm": 1.55,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "68",
+     "dist_to_copper_mm": 1.55,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "69",
+     "dist_to_copper_mm": 1.55,
+     "intrusion_mm": 0
+    }
+   ]
+  },
+  "J2": {
+   "mate": "J5",
+   "side": "B",
+   "body_rect_mm": [
+    390.20219899999995,
+    177.680235,
+    413.46219900000006,
+    180.620235
+   ],
+   "body_copper_mm2": 8.275,
+   "pins_hit": [
+    "74",
+    "75",
+    "76",
+    "77",
+    "78"
+   ],
+   "max_pin_intrusion_mm": 0.351,
+   "pins": [
+    {
+     "pin": "74",
+     "dist_to_copper_mm": 0.8,
+     "intrusion_mm": 0.25
+    },
+    {
+     "pin": "75",
+     "dist_to_copper_mm": 0.699,
+     "intrusion_mm": 0.351
+    },
+    {
+     "pin": "76",
+     "dist_to_copper_mm": 0.7,
+     "intrusion_mm": 0.35
+    },
+    {
+     "pin": "77",
+     "dist_to_copper_mm": 0.739,
+     "intrusion_mm": 0.311
+    },
+    {
+     "pin": "78",
+     "dist_to_copper_mm": 0.8,
+     "intrusion_mm": 0.25
+    },
+    {
+     "pin": "79",
+     "dist_to_copper_mm": 1.15,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "80",
+     "dist_to_copper_mm": 1.968,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "81",
+     "dist_to_copper_mm": 3.468,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "82",
+     "dist_to_copper_mm": 5.754,
+     "intrusion_mm": 0
+    }
+   ]
+  },
+  "J1": {
+   "mate": "J6",
+   "side": "B",
+   "body_rect_mm": [
+    475.76219899999995,
+    177.580235,
+    501.562199,
+    180.52023499999999
+   ],
+   "body_copper_mm2": 14.28,
+   "pins_hit": [
+    "87",
+    "88",
+    "89",
+    "90",
+    "91",
+    "92"
+   ],
+   "max_pin_intrusion_mm": 0.45,
+   "pins": [
+    {
+     "pin": "83",
+     "dist_to_copper_mm": 1.23,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "84",
+     "dist_to_copper_mm": 1.21,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "85",
+     "dist_to_copper_mm": 1.2,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "86",
+     "dist_to_copper_mm": 1.97,
+     "intrusion_mm": 0
+    },
+    {
+     "pin": "87",
+     "dist_to_copper_mm": 0.85,
+     "intrusion_mm": 0.2
+    },
+    {
+     "pin": "88",
+     "dist_to_copper_mm": 0.7,
+     "intrusion_mm": 0.35
+    },
+    {
+     "pin": "89",
+     "dist_to_copper_mm": 0.7,
+     "intrusion_mm": 0.35
+    },
+    {
+     "pin": "90",
+     "dist_to_copper_mm": 0.6,
+     "intrusion_mm": 0.45
+    },
+    {
+     "pin": "91",
+     "dist_to_copper_mm": 0.62,
+     "intrusion_mm": 0.43
+    },
+    {
+     "pin": "92",
+     "dist_to_copper_mm": 0.6,
+     "intrusion_mm": 0.45
+    }
+   ]
+  }
+ },
+ "ribbon_pads": [
+  {
+   "group": "control_1_12",
+   "connector": "J15",
+   "pin": "1",
+   "roland_no": 1,
+   "pad_id": "wpad-1",
+   "net": "Net-(D6-K)",
+   "control_pin": "J1.1",
+   "pin_xy": [
+    56.5,
+    178.0
+   ],
+   "pad_xy": [
+    65.4122,
+    182.5282
+   ],
+   "tick_xy": [
+    65.8522,
+    183.3682
+   ],
+   "pad_d": 1.798
+  },
+  {
+   "group": "control_1_12",
+   "connector": "J15",
+   "pin": "2",
+   "roland_no": 2,
+   "pad_id": "wpad-2",
+   "net": "/CPU_Vcc",
+   "control_pin": "J1.2",
+   "pin_xy": [
+    59.04,
+    178.0
+   ],
+   "pad_xy": [
+    67.841,
+    182.5296
+   ],
+   "tick_xy": [
+    68.281,
+    183.3696
+   ],
+   "pad_d": 1.7
+  },
+  {
+   "group": "control_1_12",
+   "connector": "J15",
+   "pin": "3",
+   "roland_no": 3,
+   "pad_id": "wpad-3",
+   "net": "+14V",
+   "control_pin": "J1.3",
+   "pin_xy": [
+    61.58,
+    178.0
+   ],
+   "pad_xy": [
+    70.3912,
+    182.6525
+   ],
+   "tick_xy": [
+    70.8312,
+    183.4925
+   ],
+   "pad_d": 1.795
+  },
+  {
+   "group": "control_1_12",
+   "connector": "J15",
+   "pin": "4",
+   "roland_no": 4,
+   "pad_id": "wpad-4",
+   "net": "Net-(D7-K)",
+   "control_pin": "J1.4",
+   "pin_xy": [
+    64.12,
+    178.0
+   ],
+   "pad_xy": [
+    72.8345,
+    182.6539
+   ],
+   "tick_xy": [
+    73.2745,
+    183.4939
+   ],
+   "pad_d": 1.774
+  },
+  {
+   "group": "control_1_12",
+   "connector": "J15",
+   "pin": "5",
+   "roland_no": 5,
+   "pad_id": "wpad-5",
+   "net": "Net-(J13-Pin_2)",
+   "control_pin": "J1.5",
+   "pin_xy": [
+    66.66,
+    178.0
+   ],
+   "pad_xy": [
+    75.3847,
+    182.7768
+   ],
+   "tick_xy": [
+    75.8247,
+    183.6168
+   ],
+   "pad_d": 1.76
+  },
+  {
+   "group": "control_1_12",
+   "connector": "J15",
+   "pin": "6",
+   "roland_no": 6,
+   "pad_id": "wpad-6",
+   "net": "+9V",
+   "control_pin": "J1.6",
+   "pin_xy": [
+    69.2,
+    178.0
+   ],
+   "pad_xy": [
+    77.9507,
+    182.7783
+   ],
+   "tick_xy": [
+    78.3907,
+    183.6183
+   ],
+   "pad_d": 1.843
+  },
+  {
+   "group": "control_1_12",
+   "connector": "J15",
+   "pin": "7",
+   "roland_no": 7,
+   "pad_id": "wpad-7",
+   "net": "Net-(J15-Pin_7)",
+   "control_pin": "J1.7",
+   "pin_xy": [
+    71.74,
+    178.0
+   ],
+   "pad_xy": [
+    80.4707,
+    182.6584
+   ],
+   "tick_xy": [
+    80.9107,
+    183.4984
+   ],
+   "pad_d": 1.791
+  },
+  {
+   "group": "control_1_12",
+   "connector": "J15",
+   "pin": "8",
+   "roland_no": 8,
+   "pad_id": "wpad-8",
+   "net": "Net-(J15-Pin_8)",
+   "control_pin": "J1.8",
+   "pin_xy": [
+    74.28,
+    178.0
+   ],
+   "pad_xy": [
+    82.9723,
+    182.6598
+   ],
+   "tick_xy": [
+    83.4123,
+    183.4998
+   ],
+   "pad_d": 1.731
+  },
+  {
+   "group": "control_1_12",
+   "connector": "J15",
+   "pin": "9",
+   "roland_no": 9,
+   "pad_id": "wpad-9",
+   "net": "Net-(J15-Pin_9)",
+   "control_pin": "J1.9",
+   "pin_xy": [
+    76.82,
+    178.0
+   ],
+   "pad_xy": [
+    85.4496,
+    182.9041
+   ],
+   "tick_xy": [
+    85.8896,
+    183.7441
+   ],
+   "pad_d": 1.78
+  },
+  {
+   "group": "control_1_12",
+   "connector": "J15",
+   "pin": "10",
+   "roland_no": 10,
+   "pad_id": "wpad-10",
+   "net": "Net-(J14-Pin_2)",
+   "control_pin": "J1.10",
+   "pin_xy": [
+    79.36,
+    178.0
+   ],
+   "pad_xy": [
+    87.9999,
+    182.7842
+   ],
+   "tick_xy": [
+    88.4399,
+    183.6242
+   ],
+   "pad_d": 1.75
+  },
+  {
+   "group": "control_1_12",
+   "connector": "J15",
+   "pin": "11",
+   "roland_no": 11,
+   "pad_id": "wpad-11",
+   "net": "Net-(J15-Pin_11)",
+   "control_pin": "J1.11",
+   "pin_xy": [
+    81.9,
+    178.0
+   ],
+   "pad_xy": [
+    90.4895,
+    182.6642
+   ],
+   "tick_xy": [
+    90.9295,
+    183.5042
+   ],
+   "pad_d": 1.729
+  },
+  {
+   "group": "control_1_12",
+   "connector": "J15",
+   "pin": "12",
+   "roland_no": 12,
+   "pad_id": "wpad-12",
+   "net": "Net-(J14-Pin_1)",
+   "control_pin": "J1.12",
+   "pin_xy": [
+    84.44,
+    178.0
+   ],
+   "pad_xy": [
+    93.1004,
+    182.7871
+   ],
+   "tick_xy": [
+    93.5404,
+    183.6271
+   ],
+   "pad_d": 1.852
+  },
+  {
+   "group": "control_42_48",
+   "connector": "J11",
+   "pin": "1",
+   "roland_no": 42,
+   "pad_id": "wpad-42",
+   "net": "Net-(D26-K)",
+   "control_pin": "J11.1",
+   "pin_xy": [
+    179.0,
+    178.3
+   ],
+   "pad_xy": [
+    182.4313,
+    183.4461
+   ],
+   "tick_xy": [
+    182.8713,
+    184.2861
+   ],
+   "pad_d": 1.734
+  },
+  {
+   "group": "control_42_48",
+   "connector": "J11",
+   "pin": "2",
+   "roland_no": 43,
+   "pad_id": "wpad-43",
+   "net": "Net-(D27-K)",
+   "control_pin": "J11.2",
+   "pin_xy": [
+    181.54,
+    178.3
+   ],
+   "pad_xy": [
+    184.7871,
+    183.569
+   ],
+   "tick_xy": [
+    185.2271,
+    184.409
+   ],
+   "pad_d": 1.786
+  },
+  {
+   "group": "control_42_48",
+   "connector": "J11",
+   "pin": "3",
+   "roland_no": 44,
+   "pad_id": "wpad-44",
+   "net": "Net-(D28-K)",
+   "control_pin": "J11.3",
+   "pin_xy": [
+    184.08,
+    178.3
+   ],
+   "pad_xy": [
+    187.4588,
+    183.5705
+   ],
+   "tick_xy": [
+    187.8988,
+    184.4105
+   ],
+   "pad_d": 1.731
+  },
+  {
+   "group": "control_42_48",
+   "connector": "J11",
+   "pin": "4",
+   "roland_no": 45,
+   "pad_id": "wpad-45",
+   "net": "Net-(D29-K)",
+   "control_pin": "J11.4",
+   "pin_xy": [
+    186.62,
+    178.3
+   ],
+   "pad_xy": [
+    189.8876,
+    183.5719
+   ],
+   "tick_xy": [
+    190.3276,
+    184.4119
+   ],
+   "pad_d": 1.73
+  },
+  {
+   "group": "control_42_48",
+   "connector": "J11",
+   "pin": "5",
+   "roland_no": 46,
+   "pad_id": "wpad-46",
+   "net": "Net-(J10-Pin_5)",
+   "control_pin": "J11.5",
+   "pin_xy": [
+    189.16,
+    178.3
+   ],
+   "pad_xy": [
+    192.4986,
+    183.5734
+   ],
+   "tick_xy": [
+    192.9386,
+    184.4134
+   ],
+   "pad_d": 1.716
+  },
+  {
+   "group": "control_42_48",
+   "connector": "J11",
+   "pin": "6",
+   "roland_no": 47,
+   "pad_id": "wpad-47",
+   "net": "Net-(J11-Pin_6)",
+   "control_pin": "J11.6",
+   "pin_xy": [
+    191.7,
+    178.3
+   ],
+   "pad_xy": [
+    194.8666,
+    183.5748
+   ],
+   "tick_xy": [
+    195.3066,
+    184.4148
+   ],
+   "pad_d": 1.609
+  },
+  {
+   "group": "control_42_48",
+   "connector": "J11",
+   "pin": "7",
+   "roland_no": 48,
+   "pad_id": "wpad-48",
+   "net": "Net-(J11-Pin_7)",
+   "control_pin": "J11.7",
+   "pin_xy": [
+    194.24,
+    178.3
+   ],
+   "pad_xy": [
+    197.417,
+    183.4548
+   ],
+   "tick_xy": [
+    197.857,
+    184.2948
+   ],
+   "pad_d": 1.674
+  },
+  {
+   "group": "control_57_61",
+   "connector": "J5",
+   "pin": "57",
+   "roland_no": 57,
+   "pad_id": "wpad-57",
+   "net": "Net-(J5-Pin_1)",
+   "control_pin": "J2.1",
+   "pin_xy": [
+    255.537199,
+    179.060235
+   ],
+   "pad_xy": [
+    255.2827,
+    184.2171
+   ],
+   "tick_xy": [
+    255.7227,
+    185.0571
+   ],
+   "pad_d": 1.764
+  },
+  {
+   "group": "control_57_61",
+   "connector": "J5",
+   "pin": "58",
+   "roland_no": 58,
+   "pad_id": "wpad-58",
+   "net": "Net-(J5-Pin_2)",
+   "control_pin": "J2.2",
+   "pin_xy": [
+    258.077199,
+    179.060235
+   ],
+   "pad_xy": [
+    257.8937,
+    184.0971
+   ],
+   "tick_xy": [
+    258.3337,
+    184.9371
+   ],
+   "pad_d": 1.809
+  },
+  {
+   "group": "control_57_61",
+   "connector": "J5",
+   "pin": "59",
+   "roland_no": 59,
+   "pad_id": "wpad-59",
+   "net": "Net-(J5-Pin_3)",
+   "control_pin": "J2.3",
+   "pin_xy": [
+    260.617199,
+    179.060235
+   ],
+   "pad_xy": [
+    260.2617,
+    184.22
+   ],
+   "tick_xy": [
+    260.7017,
+    185.06
+   ],
+   "pad_d": 1.805
+  },
+  {
+   "group": "control_57_61",
+   "connector": "J5",
+   "pin": "60",
+   "roland_no": 60,
+   "pad_id": "wpad-60",
+   "net": "Net-(J5-Pin_4)",
+   "control_pin": "J2.4",
+   "pin_xy": [
+    263.157199,
+    179.060235
+   ],
+   "pad_xy": [
+    262.812,
+    184.1
+   ],
+   "tick_xy": [
+    263.252,
+    184.94
+   ],
+   "pad_d": 1.798
+  },
+  {
+   "group": "control_57_61",
+   "connector": "J5",
+   "pin": "61",
+   "roland_no": 61,
+   "pad_id": "wpad-61",
+   "net": "+5V",
+   "control_pin": "J2.5",
+   "pin_xy": [
+    265.697199,
+    179.060235
+   ],
+   "pad_xy": [
+    265.3622,
+    184.2229
+   ],
+   "tick_xy": [
+    265.8022,
+    185.0629
+   ],
+   "pad_d": 1.95
+  },
+  {
+   "group": "control_62_69",
+   "connector": "J3",
+   "pin": "62",
+   "roland_no": 62,
+   "pad_id": "wpad-62",
+   "net": "Net-(J3-Pin_1)",
+   "control_pin": "J4.1",
+   "pin_xy": [
+    295.797199,
+    178.460235
+   ],
+   "pad_xy": [
+    293.9008,
+    183.8752
+   ],
+   "tick_xy": [
+    294.3408,
+    184.7151
+   ],
+   "pad_d": 1.852
+  },
+  {
+   "group": "control_62_69",
+   "connector": "J3",
+   "pin": "63",
+   "roland_no": 63,
+   "pad_id": "wpad-63",
+   "net": "Net-(J3-Pin_2)",
+   "control_pin": "J4.2",
+   "pin_xy": [
+    298.337199,
+    178.460235
+   ],
+   "pad_xy": [
+    296.4511,
+    183.7552
+   ],
+   "tick_xy": [
+    296.8911,
+    184.5952
+   ],
+   "pad_d": 1.753
+  },
+  {
+   "group": "control_62_69",
+   "connector": "J3",
+   "pin": "64",
+   "roland_no": 64,
+   "pad_id": "wpad-64",
+   "net": "Net-(J3-Pin_3)",
+   "control_pin": "J4.3",
+   "pin_xy": [
+    300.877199,
+    178.460235
+   ],
+   "pad_xy": [
+    298.9406,
+    183.8781
+   ],
+   "tick_xy": [
+    299.3806,
+    184.7181
+   ],
+   "pad_d": 1.829
+  },
+  {
+   "group": "control_62_69",
+   "connector": "J3",
+   "pin": "65",
+   "roland_no": 65,
+   "pad_id": "wpad-65",
+   "net": "Net-(J3-Pin_4)",
+   "control_pin": "J4.4",
+   "pin_xy": [
+    303.417199,
+    178.460235
+   ],
+   "pad_xy": [
+    301.3695,
+    183.758
+   ],
+   "tick_xy": [
+    301.8095,
+    184.598
+   ],
+   "pad_d": 1.769
+  },
+  {
+   "group": "control_62_69",
+   "connector": "J3",
+   "pin": "66",
+   "roland_no": 66,
+   "pad_id": "wpad-66",
+   "net": "Net-(J3-Pin_5)",
+   "control_pin": "J4.5",
+   "pin_xy": [
+    305.957199,
+    178.460235
+   ],
+   "pad_xy": [
+    303.7982,
+    183.8809
+   ],
+   "tick_xy": [
+    304.2382,
+    184.7209
+   ],
+   "pad_d": 1.807
+  },
+  {
+   "group": "control_62_69",
+   "connector": "J3",
+   "pin": "67",
+   "roland_no": 67,
+   "pad_id": "wpad-67",
+   "net": "Net-(J3-Pin_6)",
+   "control_pin": "J4.6",
+   "pin_xy": [
+    308.497199,
+    178.460235
+   ],
+   "pad_xy": [
+    306.3047,
+    183.8823
+   ],
+   "tick_xy": [
+    306.7447,
+    184.7223
+   ],
+   "pad_d": 1.765
+  },
+  {
+   "group": "control_62_69",
+   "connector": "J3",
+   "pin": "68",
+   "roland_no": 68,
+   "pad_id": "wpad-68",
+   "net": "Net-(J3-Pin_7)",
+   "control_pin": "J4.7",
+   "pin_xy": [
+    311.037199,
+    178.460235
+   ],
+   "pad_xy": [
+    308.8987,
+    183.8838
+   ],
+   "tick_xy": [
+    309.3387,
+    184.7238
+   ],
+   "pad_d": 1.755
+  },
+  {
+   "group": "control_62_69",
+   "connector": "J3",
+   "pin": "69",
+   "roland_no": 69,
+   "pad_id": "wpad-69",
+   "net": "GNDPWR",
+   "control_pin": "J4.8",
+   "pin_xy": [
+    313.577199,
+    178.460235
+   ],
+   "pad_xy": [
+    311.3275,
+    183.8853
+   ],
+   "tick_xy": [
+    311.7675,
+    184.7253
+   ],
+   "pad_d": 1.756
+  },
+  {
+   "group": "control_74_82",
+   "connector": "J2",
+   "pin": "74",
+   "roland_no": 74,
+   "pad_id": "wpad-74",
+   "net": "+15V",
+   "control_pin": "J5.1",
+   "pin_xy": [
+    391.672199,
+    179.150235
+   ],
+   "pad_xy": [
+    386.3773,
+    184.0502
+   ],
+   "tick_xy": [
+    386.8173,
+    184.8902
+   ],
+   "pad_d": 1.739
+  },
+  {
+   "group": "control_74_82",
+   "connector": "J2",
+   "pin": "75",
+   "roland_no": 75,
+   "pad_id": "wpad-75",
+   "net": "/VCF_RES_POT",
+   "control_pin": "J5.2",
+   "pin_xy": [
+    394.212199,
+    179.150235
+   ],
+   "pad_xy": [
+    388.806,
+    184.1731
+   ],
+   "tick_xy": [
+    389.246,
+    185.0131
+   ],
+   "pad_d": 1.774
+  },
+  {
+   "group": "control_74_82",
+   "connector": "J2",
+   "pin": "76",
+   "roland_no": 76,
+   "pad_id": "wpad-76",
+   "net": "/VCF_RES_POT_WIPER",
+   "control_pin": "J5.3",
+   "pin_xy": [
+    396.752199,
+    179.150235
+   ],
+   "pad_xy": [
+    391.3563,
+    184.0531
+   ],
+   "tick_xy": [
+    391.7963,
+    184.8931
+   ],
+   "pad_d": 1.776
+  },
+  {
+   "group": "control_74_82",
+   "connector": "J2",
+   "pin": "77",
+   "roland_no": 77,
+   "pad_id": "wpad-77",
+   "net": "+5V",
+   "control_pin": "J5.4",
+   "pin_xy": [
+    399.292199,
+    179.150235
+   ],
+   "pad_xy": [
+    393.8919,
+    184.1761
+   ],
+   "tick_xy": [
+    394.3319,
+    185.0161
+   ],
+   "pad_d": 1.761
+  },
+  {
+   "group": "control_74_82",
+   "connector": "J2",
+   "pin": "78",
+   "roland_no": 78,
+   "pad_id": "wpad-78",
+   "net": "Net-(J2-Pin_5)",
+   "control_pin": "J5.5",
+   "pin_xy": [
+    401.832199,
+    179.150235
+   ],
+   "pad_xy": [
+    396.3147,
+    184.1775
+   ],
+   "tick_xy": [
+    396.7547,
+    185.0174
+   ],
+   "pad_d": 1.717
+  },
+  {
+   "group": "control_74_82",
+   "connector": "J2",
+   "pin": "79",
+   "roland_no": 79,
+   "pad_id": "wpad-79",
+   "net": "Net-(J2-Pin_6)",
+   "control_pin": "J5.6",
+   "pin_xy": [
+    404.372199,
+    179.150235
+   ],
+   "pad_xy": [
+    398.8856,
+    184.0575
+   ],
+   "tick_xy": [
+    399.3256,
+    184.8975
+   ],
+   "pad_d": 1.602
+  },
+  {
+   "group": "control_74_82",
+   "connector": "J2",
+   "pin": "80",
+   "roland_no": 80,
+   "pad_id": "wpad-80",
+   "net": "Net-(J2-Pin_7)",
+   "control_pin": "J5.7",
+   "pin_xy": [
+    406.912199,
+    179.150235
+   ],
+   "pad_xy": [
+    401.3388,
+    183.9375
+   ],
+   "tick_xy": [
+    401.7788,
+    184.7775
+   ],
+   "pad_d": 1.638
+  },
+  {
+   "group": "control_74_82",
+   "connector": "J2",
+   "pin": "81",
+   "roland_no": 81,
+   "pad_id": "wpad-81",
+   "net": "+14V",
+   "control_pin": "J5.8",
+   "pin_xy": [
+    409.452199,
+    179.150235
+   ],
+   "pad_xy": [
+    403.8646,
+    184.1818
+   ],
+   "tick_xy": [
+    404.3046,
+    185.0218
+   ],
+   "pad_d": 1.712
+  },
+  {
+   "group": "control_74_82",
+   "connector": "J2",
+   "pin": "82",
+   "roland_no": 82,
+   "pad_id": "wpad-82",
+   "net": "/CPU_T1",
+   "control_pin": "J5.9",
+   "pin_xy": [
+    411.992199,
+    179.150235
+   ],
+   "pad_xy": [
+    406.3542,
+    184.0618
+   ],
+   "tick_xy": [
+    406.7942,
+    184.9018
+   ],
+   "pad_d": 1.815
+  },
+  {
+   "group": "control_83_92",
+   "connector": "J1",
+   "pin": "83",
+   "roland_no": 83,
+   "pad_id": "wpad-83",
+   "net": "Net-(J1-Pin_1)",
+   "control_pin": "J6.1",
+   "pin_xy": [
+    477.232199,
+    179.050235
+   ],
+   "pad_xy": [
+    468.7743,
+    184.0981
+   ],
+   "tick_xy": [
+    469.2143,
+    184.938
+   ],
+   "pad_d": 1.681
+  },
+  {
+   "group": "control_83_92",
+   "connector": "J1",
+   "pin": "84",
+   "roland_no": 84,
+   "pad_id": "wpad-84",
+   "net": "Net-(J1-Pin_2)",
+   "control_pin": "J6.2",
+   "pin_xy": [
+    479.772199,
+    179.050235
+   ],
+   "pad_xy": [
+    471.2638,
+    184.2209
+   ],
+   "tick_xy": [
+    471.7038,
+    185.0609
+   ],
+   "pad_d": 1.681
+  },
+  {
+   "group": "control_83_92",
+   "connector": "J1",
+   "pin": "85",
+   "roland_no": 85,
+   "pad_id": "wpad-85",
+   "net": "Net-(J1-Pin_3)",
+   "control_pin": "J6.3",
+   "pin_xy": [
+    482.312199,
+    179.050235
+   ],
+   "pad_xy": [
+    473.814,
+    184.2224
+   ],
+   "tick_xy": [
+    474.254,
+    185.0624
+   ],
+   "pad_d": 1.681
+  },
+  {
+   "group": "control_83_92",
+   "connector": "J1",
+   "pin": "86",
+   "roland_no": 86,
+   "pad_id": "wpad-86",
+   "net": "/ENV_A_WIPER",
+   "control_pin": "J6.4",
+   "pin_xy": [
+    484.852199,
+    179.050235
+   ],
+   "pad_xy": [
+    476.1214,
+    184.2238
+   ],
+   "tick_xy": [
+    476.5614,
+    185.0638
+   ],
+   "pad_d": 1.681
+  },
+  {
+   "group": "control_83_92",
+   "connector": "J1",
+   "pin": "87",
+   "roland_no": 87,
+   "pad_id": "wpad-87",
+   "net": "/ENV_R",
+   "control_pin": "J6.5",
+   "pin_xy": [
+    487.392199,
+    179.050235
+   ],
+   "pad_xy": [
+    478.6717,
+    184.1038
+   ],
+   "tick_xy": [
+    479.1117,
+    184.9438
+   ],
+   "pad_d": 1.769
+  },
+  {
+   "group": "control_83_92",
+   "connector": "J1",
+   "pin": "88",
+   "roland_no": 88,
+   "pad_id": "wpad-88",
+   "net": "/ENV_D_R_WIPER",
+   "control_pin": "J6.6",
+   "pin_xy": [
+    489.932199,
+    179.050235
+   ],
+   "pad_xy": [
+    481.262,
+    184.1053
+   ],
+   "tick_xy": [
+    481.702,
+    184.9453
+   ],
+   "pad_d": 1.757
+  },
+  {
+   "group": "control_83_92",
+   "connector": "J1",
+   "pin": "89",
+   "roland_no": 89,
+   "pad_id": "wpad-89",
+   "net": "+5V",
+   "control_pin": "J6.7",
+   "pin_xy": [
+    492.472199,
+    179.050235
+   ],
+   "pad_xy": [
+    483.7114,
+    184.2282
+   ],
+   "tick_xy": [
+    484.1514,
+    185.0682
+   ],
+   "pad_d": 1.681
+  },
+  {
+   "group": "control_83_92",
+   "connector": "J1",
+   "pin": "90",
+   "roland_no": 90,
+   "pad_id": "wpad-90",
+   "net": "Net-(J1-Pin_8)",
+   "control_pin": "J6.8",
+   "pin_xy": [
+    495.012199,
+    179.050235
+   ],
+   "pad_xy": [
+    486.201,
+    184.1082
+   ],
+   "tick_xy": [
+    486.641,
+    184.9482
+   ],
+   "pad_d": 1.671
+  },
+  {
+   "group": "control_83_92",
+   "connector": "J1",
+   "pin": "91",
+   "roland_no": 91,
+   "pad_id": "wpad-91",
+   "net": "/ENV_S_WIPER",
+   "control_pin": "J6.9",
+   "pin_xy": [
+    497.552199,
+    179.050235
+   ],
+   "pad_xy": [
+    488.7511,
+    184.2311
+   ],
+   "tick_xy": [
+    489.1911,
+    185.0711
+   ],
+   "pad_d": 1.639
+  },
+  {
+   "group": "control_83_92",
+   "connector": "J1",
+   "pin": "92",
+   "roland_no": 92,
+   "pad_id": "wpad-92",
+   "net": "/ENV_D",
+   "control_pin": "J6.10",
+   "pin_xy": [
+    500.092199,
+    179.050235
+   ],
+   "pad_xy": [
+    491.18,
+    184.1111
+   ],
+   "tick_xy": [
+    491.62,
+    184.9511
+   ],
+   "pad_d": 1.681
+  }
+ ],
+ "groups": [
+  {
+   "ref": "J15",
+   "group": "control_1_12",
+   "mate": "J1",
+   "n": 12,
+   "l1": 0.6,
+   "l2": 0.7,
+   "slack": 0.11,
+   "slack_uncert": -0.39,
+   "geom_violations": 0,
+   "geom_violations_uncert": 11,
+   "shift_minmax": [
+    -8.91219000000001,
+    -8.589479999999995
+   ],
+   "max_abs_shift": 8.912,
+   "dy_pin_pad": 4.528,
+   "length_total": 127.93,
+   "length_max": 10.779,
+   "lines": [
+    {
+     "pin": "J15.1",
+     "pad": "P1",
+     "net": "Net-(D6-K)",
+     "control_pin": "J1.1",
+     "shift_mm": -8.912,
+     "length_mm": 10.779,
+     "geom_slack_mm": 0.179,
+     "geom_worst": "pin J15.2",
+     "geom_slack_uncert_mm": 0.179,
+     "geom_worst_uncert": "pin J15.2",
+     "bcu_crossings": 1,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 13.692,
+     "coords": [
+      [
+       56.5,
+       178.0
+      ],
+      [
+       56.5,
+       178.6
+      ],
+      [
+       65.4122,
+       181.8282
+      ],
+      [
+       65.4122,
+       182.5282
+      ]
+     ]
+    },
+    {
+     "pin": "J15.2",
+     "pad": "P2",
+     "net": "/CPU_Vcc",
+     "control_pin": "J1.2",
+     "shift_mm": -8.801,
+     "length_mm": 10.675,
+     "geom_slack_mm": 0.188,
+     "geom_worst": "pin J15.3",
+     "geom_slack_uncert_mm": -0.306,
+     "geom_worst_uncert": "pad J15.P1",
+     "bcu_crossings": 1,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 11.503,
+     "coords": [
+      [
+       59.04,
+       178.0
+      ],
+      [
+       59.04,
+       178.6
+      ],
+      [
+       67.841,
+       181.8296
+      ],
+      [
+       67.841,
+       182.5296
+      ]
+     ]
+    },
+    {
+     "pin": "J15.3",
+     "pad": "P3",
+     "net": "+14V",
+     "control_pin": "J1.3",
+     "shift_mm": -8.811,
+     "length_mm": 10.727,
+     "geom_slack_mm": 0.192,
+     "geom_worst": "line-line 2",
+     "geom_slack_uncert_mm": -0.304,
+     "geom_worst_uncert": "pad J15.P2",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 9.249,
+     "coords": [
+      [
+       61.58,
+       178.0
+      ],
+      [
+       61.58,
+       178.6
+      ],
+      [
+       70.3912,
+       181.9525
+      ],
+      [
+       70.3912,
+       182.6525
+      ]
+     ]
+    },
+    {
+     "pin": "J15.4",
+     "pad": "P4",
+     "net": "Net-(D7-K)",
+     "control_pin": "J1.4",
+     "shift_mm": -8.715,
+     "length_mm": 10.638,
+     "geom_slack_mm": 0.222,
+     "geom_worst": "pin J15.5",
+     "geom_slack_uncert_mm": -0.268,
+     "geom_worst_uncert": "pad J15.P3",
+     "bcu_crossings": 1,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": true,
+     "fcu_comp_pad_slack_mm": 7.329,
+     "coords": [
+      [
+       64.12,
+       178.0
+      ],
+      [
+       64.12,
+       178.6
+      ],
+      [
+       72.8345,
+       181.9539
+      ],
+      [
+       72.8345,
+       182.6539
+      ]
+     ]
+    },
+    {
+     "pin": "J15.5",
+     "pad": "P5",
+     "net": "Net-(J13-Pin_2)",
+     "control_pin": "J1.5",
+     "shift_mm": -8.725,
+     "length_mm": 10.692,
+     "geom_slack_mm": 0.193,
+     "geom_worst": "pad J15.P4",
+     "geom_slack_uncert_mm": -0.307,
+     "geom_worst_uncert": "pad J15.P4",
+     "bcu_crossings": 1,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": true,
+     "fcu_comp_pad_slack_mm": 5.58,
+     "coords": [
+      [
+       66.66,
+       178.0
+      ],
+      [
+       66.66,
+       178.6
+      ],
+      [
+       75.3847,
+       182.0768
+      ],
+      [
+       75.3847,
+       182.7768
+      ]
+     ]
+    },
+    {
+     "pin": "J15.6",
+     "pad": "P6",
+     "net": "+9V",
+     "control_pin": "J1.6",
+     "shift_mm": -8.751,
+     "length_mm": 10.717,
+     "geom_slack_mm": 0.246,
+     "geom_worst": "pin J15.7",
+     "geom_slack_uncert_mm": -0.183,
+     "geom_worst_uncert": "pad J15.P5",
+     "bcu_crossings": 0,
+     "bcu_clear_mm": -0.039,
+     "bcu_reachable": true,
+     "fcu_comp_pad_slack_mm": 4.582,
+     "coords": [
+      [
+       69.2,
+       178.0
+      ],
+      [
+       69.2,
+       178.6
+      ],
+      [
+       77.9507,
+       182.0783
+      ],
+      [
+       77.9507,
+       182.7783
+      ]
+     ]
+    },
+    {
+     "pin": "J15.7",
+     "pad": "P7",
+     "net": "Net-(J15-Pin_7)",
+     "control_pin": "J1.7",
+     "shift_mm": -8.731,
+     "length_mm": 10.654,
+     "geom_slack_mm": 0.222,
+     "geom_worst": "pin J15.8",
+     "geom_slack_uncert_mm": -0.151,
+     "geom_worst_uncert": "pad J15.P6",
+     "bcu_crossings": 1,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 4.658,
+     "coords": [
+      [
+       71.74,
+       178.0
+      ],
+      [
+       71.74,
+       178.6
+      ],
+      [
+       80.4707,
+       181.9584
+      ],
+      [
+       80.4707,
+       182.6584
+      ]
+     ]
+    },
+    {
+     "pin": "J15.8",
+     "pad": "P8",
+     "net": "Net-(J15-Pin_8)",
+     "control_pin": "J1.8",
+     "shift_mm": -8.692,
+     "length_mm": 10.619,
+     "geom_slack_mm": 0.129,
+     "geom_worst": "line-line 8",
+     "geom_slack_uncert_mm": -0.242,
+     "geom_worst_uncert": "pad J15.P7",
+     "bcu_crossings": 1,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 3.49,
+     "coords": [
+      [
+       74.28,
+       178.0
+      ],
+      [
+       74.28,
+       178.6
+      ],
+      [
+       82.9723,
+       181.9598
+      ],
+      [
+       82.9723,
+       182.6598
+      ]
+     ]
+    },
+    {
+     "pin": "J15.9",
+     "pad": "P9",
+     "net": "Net-(J15-Pin_9)",
+     "control_pin": "J1.9",
+     "shift_mm": -8.63,
+     "length_mm": 10.652,
+     "geom_slack_mm": 0.11,
+     "geom_worst": "pad J15.P8",
+     "geom_slack_uncert_mm": -0.39,
+     "geom_worst_uncert": "pad J15.P8",
+     "bcu_crossings": 1,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 2.377,
+     "coords": [
+      [
+       76.82,
+       178.0
+      ],
+      [
+       76.82,
+       178.6
+      ],
+      [
+       85.4496,
+       182.2041
+      ],
+      [
+       85.4496,
+       182.9041
+      ]
+     ]
+    },
+    {
+     "pin": "J15.10",
+     "pad": "P10",
+     "net": "Net-(J14-Pin_2)",
+     "control_pin": "J1.10",
+     "shift_mm": -8.64,
+     "length_mm": 10.616,
+     "geom_slack_mm": 0.256,
+     "geom_worst": "pin J15.11",
+     "geom_slack_uncert_mm": -0.076,
+     "geom_worst_uncert": "pad J15.P9",
+     "bcu_crossings": 1,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 3.11,
+     "coords": [
+      [
+       79.36,
+       178.0
+      ],
+      [
+       79.36,
+       178.6
+      ],
+      [
+       87.9999,
+       182.0842
+      ],
+      [
+       87.9999,
+       182.7842
+      ]
+     ]
+    },
+    {
+     "pin": "J15.11",
+     "pad": "P11",
+     "net": "Net-(J15-Pin_11)",
+     "control_pin": "J1.11",
+     "shift_mm": -8.589,
+     "length_mm": 10.525,
+     "geom_slack_mm": 0.235,
+     "geom_worst": "pin J15.12",
+     "geom_slack_uncert_mm": -0.104,
+     "geom_worst_uncert": "pad J15.P10",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 4.721,
+     "coords": [
+      [
+       81.9,
+       178.0
+      ],
+      [
+       81.9,
+       178.6
+      ],
+      [
+       90.4895,
+       181.9642
+      ],
+      [
+       90.4895,
+       182.6642
+      ]
+     ]
+    },
+    {
+     "pin": "J15.12",
+     "pad": "P12",
+     "net": "Net-(J14-Pin_1)",
+     "control_pin": "J1.12",
+     "shift_mm": -8.66,
+     "length_mm": 10.636,
+     "geom_slack_mm": 0.246,
+     "geom_worst": "pad J15.P11",
+     "geom_slack_uncert_mm": -0.254,
+     "geom_worst_uncert": "pad J15.P11",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 5.608,
+     "coords": [
+      [
+       84.44,
+       178.0
+      ],
+      [
+       84.44,
+       178.6
+      ],
+      [
+       93.1004,
+       182.0871
+      ],
+      [
+       93.1004,
+       182.7871
+      ]
+     ]
+    }
+   ],
+   "width_0.5": {
+    "slack": 0.053,
+    "geom_violations": 0
+   }
+  },
+  {
+   "ref": "J11",
+   "group": "control_42_48",
+   "mate": "J11",
+   "n": 7,
+   "l1": 0.7,
+   "l2": 1.0,
+   "slack": 1.044,
+   "slack_uncert": 0.566,
+   "geom_violations": 0,
+   "geom_violations_uncert": 0,
+   "shift_minmax": [
+    -3.4312699999999836,
+    -3.166650000000004
+   ],
+   "max_abs_shift": 3.431,
+   "dy_pin_pad": 5.146,
+   "length_total": 45.704,
+   "length_max": 6.616,
+   "lines": [
+    {
+     "pin": "J11.1",
+     "pad": "P42",
+     "net": "Net-(D26-K)",
+     "control_pin": "J11.1",
+     "shift_mm": -3.431,
+     "length_mm": 6.563,
+     "geom_slack_mm": 1.044,
+     "geom_worst": "pin J11.2",
+     "geom_slack_uncert_mm": 0.566,
+     "geom_worst_uncert": "pad J11.P43",
+     "bcu_crossings": 3,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 3.939,
+     "coords": [
+      [
+       179.0,
+       178.3
+      ],
+      [
+       179.0,
+       179.0
+      ],
+      [
+       182.4313,
+       182.4461
+      ],
+      [
+       182.4313,
+       183.4461
+      ]
+     ]
+    },
+    {
+     "pin": "J11.2",
+     "pad": "P43",
+     "net": "Net-(D27-K)",
+     "control_pin": "J11.2",
+     "shift_mm": -3.247,
+     "length_mm": 6.525,
+     "geom_slack_mm": 1.06,
+     "geom_worst": "line-line 1",
+     "geom_slack_uncert_mm": 0.566,
+     "geom_worst_uncert": "pad J11.P42",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 4.282,
+     "coords": [
+      [
+       181.54,
+       178.3
+      ],
+      [
+       181.54,
+       179.0
+      ],
+      [
+       184.7871,
+       182.569
+      ],
+      [
+       184.7871,
+       183.569
+      ]
+     ]
+    },
+    {
+     "pin": "J11.3",
+     "pad": "P44",
+     "net": "Net-(D28-K)",
+     "control_pin": "J11.3",
+     "shift_mm": -3.379,
+     "length_mm": 6.616,
+     "geom_slack_mm": 1.076,
+     "geom_worst": "pin J11.4",
+     "geom_slack_uncert_mm": 0.664,
+     "geom_worst_uncert": "pad J11.P45",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 5.786,
+     "coords": [
+      [
+       184.08,
+       178.3
+      ],
+      [
+       184.08,
+       179.0
+      ],
+      [
+       187.4588,
+       182.5705
+      ],
+      [
+       187.4588,
+       183.5705
+      ]
+     ]
+    },
+    {
+     "pin": "J11.4",
+     "pad": "P45",
+     "net": "Net-(D29-K)",
+     "control_pin": "J11.4",
+     "shift_mm": -3.268,
+     "length_mm": 6.541,
+     "geom_slack_mm": 1.097,
+     "geom_worst": "pin J11.5",
+     "geom_slack_uncert_mm": 0.663,
+     "geom_worst_uncert": "pad J11.P44",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 4.615,
+     "coords": [
+      [
+       186.62,
+       178.3
+      ],
+      [
+       186.62,
+       179.0
+      ],
+      [
+       189.8876,
+       182.5719
+      ],
+      [
+       189.8876,
+       183.5719
+      ]
+     ]
+    },
+    {
+     "pin": "J11.5",
+     "pad": "P46",
+     "net": "Net-(J10-Pin_5)",
+     "control_pin": "J11.5",
+     "shift_mm": -3.339,
+     "length_mm": 6.59,
+     "geom_slack_mm": 1.084,
+     "geom_worst": "pin J11.6",
+     "geom_slack_uncert_mm": 0.664,
+     "geom_worst_uncert": "pad J11.P47",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 3.902,
+     "coords": [
+      [
+       189.16,
+       178.3
+      ],
+      [
+       189.16,
+       179.0
+      ],
+      [
+       192.4986,
+       182.5734
+      ],
+      [
+       192.4986,
+       183.5734
+      ]
+     ]
+    },
+    {
+     "pin": "J11.6",
+     "pad": "P47",
+     "net": "Net-(J11-Pin_6)",
+     "control_pin": "J11.6",
+     "shift_mm": -3.167,
+     "length_mm": 6.476,
+     "geom_slack_mm": 1.11,
+     "geom_worst": "pad J11.P46",
+     "geom_slack_uncert_mm": 0.61,
+     "geom_worst_uncert": "pad J11.P46",
+     "bcu_crossings": 3,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 4.327,
+     "coords": [
+      [
+       191.7,
+       178.3
+      ],
+      [
+       191.7,
+       179.0
+      ],
+      [
+       194.8666,
+       182.5748
+      ],
+      [
+       194.8666,
+       183.5748
+      ]
+     ]
+    },
+    {
+     "pin": "J11.7",
+     "pad": "P48",
+     "net": "Net-(J11-Pin_7)",
+     "control_pin": "J11.7",
+     "shift_mm": -3.177,
+     "length_mm": 6.394,
+     "geom_slack_mm": 1.29,
+     "geom_worst": "pin J11.6",
+     "geom_slack_uncert_mm": 0.849,
+     "geom_worst_uncert": "pad J11.P47",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 5.802,
+     "coords": [
+      [
+       194.24,
+       178.3
+      ],
+      [
+       194.24,
+       179.0
+      ],
+      [
+       197.417,
+       182.4548
+      ],
+      [
+       197.417,
+       183.4548
+      ]
+     ]
+    }
+   ],
+   "width_0.5": {
+    "slack": 0.962,
+    "geom_violations": 0
+   }
+  },
+  {
+   "ref": "J5",
+   "group": "control_57_61",
+   "mate": "J2",
+   "n": 5,
+   "l1": 0.3,
+   "l2": 0.3,
+   "slack": 1.063,
+   "slack_uncert": 0.563,
+   "geom_violations": 0,
+   "geom_violations_uncert": 0,
+   "shift_minmax": [
+    0.18346900000000232,
+    0.3554690000000278
+   ],
+   "max_abs_shift": 0.355,
+   "dy_pin_pad": 5.037,
+   "length_total": 25.606,
+   "length_max": 5.175,
+   "lines": [
+    {
+     "pin": "J5.57",
+     "pad": "P57",
+     "net": "Net-(J5-Pin_1)",
+     "control_pin": "J2.1",
+     "shift_mm": 0.255,
+     "length_mm": 5.164,
+     "geom_slack_mm": 1.29,
+     "geom_worst": "pin(exact) J5.58",
+     "geom_slack_uncert_mm": 0.807,
+     "geom_worst_uncert": "pad J5.P58",
+     "bcu_crossings": 4,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 14.272,
+     "coords": [
+      [
+       255.5372,
+       179.0602
+      ],
+      [
+       255.5372,
+       179.3602
+      ],
+      [
+       255.2827,
+       183.9171
+      ],
+      [
+       255.2827,
+       184.2171
+      ]
+     ]
+    },
+    {
+     "pin": "J5.58",
+     "pad": "P58",
+     "net": "Net-(J5-Pin_2)",
+     "control_pin": "J2.2",
+     "shift_mm": 0.183,
+     "length_mm": 5.041,
+     "geom_slack_mm": 1.069,
+     "geom_worst": "pad J5.P59",
+     "geom_slack_uncert_mm": 0.569,
+     "geom_worst_uncert": "pad J5.P59",
+     "bcu_crossings": 3,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 11.691,
+     "coords": [
+      [
+       258.0772,
+       179.0602
+      ],
+      [
+       258.0772,
+       179.3602
+      ],
+      [
+       257.8937,
+       183.7971
+      ],
+      [
+       257.8937,
+       184.0971
+      ]
+     ]
+    },
+    {
+     "pin": "J5.59",
+     "pad": "P59",
+     "net": "Net-(J5-Pin_3)",
+     "control_pin": "J2.3",
+     "shift_mm": 0.355,
+     "length_mm": 5.174,
+     "geom_slack_mm": 1.063,
+     "geom_worst": "pad J5.P58",
+     "geom_slack_uncert_mm": 0.563,
+     "geom_worst_uncert": "pad J5.P58",
+     "bcu_crossings": 3,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 9.328,
+     "coords": [
+      [
+       260.6172,
+       179.0602
+      ],
+      [
+       260.6172,
+       179.3602
+      ],
+      [
+       260.2617,
+       183.92
+      ],
+      [
+       260.2617,
+       184.22
+      ]
+     ]
+    },
+    {
+     "pin": "J5.60",
+     "pad": "P60",
+     "net": "Net-(J5-Pin_4)",
+     "control_pin": "J2.4",
+     "shift_mm": 0.345,
+     "length_mm": 5.053,
+     "geom_slack_mm": 1.178,
+     "geom_worst": "pad J5.P61",
+     "geom_slack_uncert_mm": 0.678,
+     "geom_worst_uncert": "pad J5.P61",
+     "bcu_crossings": 3,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 6.835,
+     "coords": [
+      [
+       263.1572,
+       179.0602
+      ],
+      [
+       263.1572,
+       179.3602
+      ],
+      [
+       262.812,
+       183.8
+      ],
+      [
+       262.812,
+       184.1
+      ]
+     ]
+    },
+    {
+     "pin": "J5.61",
+     "pad": "P61",
+     "net": "+5V",
+     "control_pin": "J2.5",
+     "shift_mm": 0.335,
+     "length_mm": 5.175,
+     "geom_slack_mm": 1.251,
+     "geom_worst": "pad J5.P60",
+     "geom_slack_uncert_mm": 0.751,
+     "geom_worst_uncert": "pad J5.P60",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 4.325,
+     "coords": [
+      [
+       265.6972,
+       179.0602
+      ],
+      [
+       265.6972,
+       179.3602
+      ],
+      [
+       265.3622,
+       183.9229
+      ],
+      [
+       265.3622,
+       184.2229
+      ]
+     ]
+    }
+   ],
+   "width_0.5": {
+    "slack": 1.013,
+    "geom_violations": 0
+   }
+  },
+  {
+   "ref": "J3",
+   "group": "control_62_69",
+   "mate": "J4",
+   "n": 8,
+   "l1": 0.3,
+   "l2": 0.6,
+   "slack": 1.117,
+   "slack_uncert": 0.617,
+   "geom_violations": 0,
+   "geom_violations_uncert": 0,
+   "shift_minmax": [
+    1.8860689999999636,
+    2.249738999999977
+   ],
+   "max_abs_shift": 2.25,
+   "dy_pin_pad": 5.295,
+   "length_total": 46.739,
+   "length_max": 5.953,
+   "lines": [
+    {
+     "pin": "J3.62",
+     "pad": "P62",
+     "net": "Net-(J3-Pin_1)",
+     "control_pin": "J4.1",
+     "shift_mm": 1.896,
+     "length_mm": 5.797,
+     "geom_slack_mm": 1.261,
+     "geom_worst": "pad J3.P63",
+     "geom_slack_uncert_mm": 0.761,
+     "geom_worst_uncert": "pad J3.P63",
+     "bcu_crossings": 3,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 9.762,
+     "coords": [
+      [
+       295.7972,
+       178.4602
+      ],
+      [
+       295.7972,
+       178.7602
+      ],
+      [
+       293.9008,
+       183.2752
+      ],
+      [
+       293.9008,
+       183.8752
+      ]
+     ]
+    },
+    {
+     "pin": "J3.63",
+     "pad": "P63",
+     "net": "Net-(J3-Pin_2)",
+     "control_pin": "J4.2",
+     "shift_mm": 1.886,
+     "length_mm": 5.683,
+     "geom_slack_mm": 1.178,
+     "geom_worst": "pad J3.P64",
+     "geom_slack_uncert_mm": 0.678,
+     "geom_worst_uncert": "pad J3.P64",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 10.0,
+     "coords": [
+      [
+       298.3372,
+       178.4602
+      ],
+      [
+       298.3372,
+       178.7602
+      ],
+      [
+       296.4511,
+       183.1552
+      ],
+      [
+       296.4511,
+       183.7552
+      ]
+     ]
+    },
+    {
+     "pin": "J3.64",
+     "pad": "P64",
+     "net": "Net-(J3-Pin_3)",
+     "control_pin": "J4.3",
+     "shift_mm": 1.937,
+     "length_mm": 5.815,
+     "geom_slack_mm": 1.137,
+     "geom_worst": "pad J3.P65",
+     "geom_slack_uncert_mm": 0.637,
+     "geom_worst_uncert": "pad J3.P65",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 10.536,
+     "coords": [
+      [
+       300.8772,
+       178.4602
+      ],
+      [
+       300.8772,
+       178.7602
+      ],
+      [
+       298.9406,
+       183.2781
+      ],
+      [
+       298.9406,
+       183.8781
+      ]
+     ]
+    },
+    {
+     "pin": "J3.65",
+     "pad": "P65",
+     "net": "Net-(J3-Pin_4)",
+     "control_pin": "J4.4",
+     "shift_mm": 2.048,
+     "length_mm": 5.751,
+     "geom_slack_mm": 1.117,
+     "geom_worst": "pad J3.P64",
+     "geom_slack_uncert_mm": 0.617,
+     "geom_worst_uncert": "pad J3.P64",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 11.718,
+     "coords": [
+      [
+       303.4172,
+       178.4602
+      ],
+      [
+       303.4172,
+       178.7602
+      ],
+      [
+       301.3695,
+       183.158
+      ],
+      [
+       301.3695,
+       183.758
+      ]
+     ]
+    },
+    {
+     "pin": "J3.66",
+     "pad": "P66",
+     "net": "Net-(J3-Pin_5)",
+     "control_pin": "J4.5",
+     "shift_mm": 2.159,
+     "length_mm": 5.91,
+     "geom_slack_mm": 1.144,
+     "geom_worst": "pad J3.P65",
+     "geom_slack_uncert_mm": 0.644,
+     "geom_worst_uncert": "pad J3.P65",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 13.026,
+     "coords": [
+      [
+       305.9572,
+       178.4602
+      ],
+      [
+       305.9572,
+       178.7602
+      ],
+      [
+       303.7982,
+       183.2809
+      ],
+      [
+       303.7982,
+       183.8809
+      ]
+     ]
+    },
+    {
+     "pin": "J3.67",
+     "pad": "P67",
+     "net": "Net-(J3-Pin_6)",
+     "control_pin": "J4.6",
+     "shift_mm": 2.192,
+     "length_mm": 5.926,
+     "geom_slack_mm": 1.166,
+     "geom_worst": "pin J3.66",
+     "geom_slack_uncert_mm": 0.703,
+     "geom_worst_uncert": "pad J3.P66",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 14.741,
+     "coords": [
+      [
+       308.4972,
+       178.4602
+      ],
+      [
+       308.4972,
+       178.7602
+      ],
+      [
+       306.3047,
+       183.2823
+      ],
+      [
+       306.3047,
+       183.8823
+      ]
+     ]
+    },
+    {
+     "pin": "J3.68",
+     "pad": "P68",
+     "net": "Net-(J3-Pin_7)",
+     "control_pin": "J4.7",
+     "shift_mm": 2.139,
+     "length_mm": 5.904,
+     "geom_slack_mm": 1.151,
+     "geom_worst": "pad J3.P69",
+     "geom_slack_uncert_mm": 0.651,
+     "geom_worst_uncert": "pad J3.P69",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 16.712,
+     "coords": [
+      [
+       311.0372,
+       178.4602
+      ],
+      [
+       311.0372,
+       178.7602
+      ],
+      [
+       308.8987,
+       183.2839
+      ],
+      [
+       308.8987,
+       183.8838
+      ]
+     ]
+    },
+    {
+     "pin": "J3.69",
+     "pad": "P69",
+     "net": "GNDPWR",
+     "control_pin": "J4.8",
+     "shift_mm": 2.25,
+     "length_mm": 5.953,
+     "geom_slack_mm": 1.151,
+     "geom_worst": "pad J3.P68",
+     "geom_slack_uncert_mm": 0.651,
+     "geom_worst_uncert": "pad J3.P68",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 15.495,
+     "coords": [
+      [
+       313.5772,
+       178.4602
+      ],
+      [
+       313.5772,
+       178.7602
+      ],
+      [
+       311.3275,
+       183.2853
+      ],
+      [
+       311.3275,
+       183.8853
+      ]
+     ]
+    }
+   ],
+   "width_0.5": {
+    "slack": 1.067,
+    "geom_violations": 0
+   }
+  },
+  {
+   "ref": "J2",
+   "group": "control_74_82",
+   "mate": "J5",
+   "n": 9,
+   "l1": 0.7,
+   "l2": 0.8,
+   "slack": 0.592,
+   "slack_uncert": 0.097,
+   "geom_violations": 0,
+   "geom_violations_uncert": 0,
+   "shift_minmax": [
+    5.294898999999987,
+    5.638018999999986
+   ],
+   "max_abs_shift": 5.638,
+   "dy_pin_pad": 4.787,
+   "length_total": 71.752,
+   "length_max": 8.11,
+   "lines": [
+    {
+     "pin": "J2.74",
+     "pad": "P74",
+     "net": "+15V",
+     "control_pin": "J5.1",
+     "shift_mm": 5.295,
+     "length_mm": 7.793,
+     "geom_slack_mm": 0.787,
+     "geom_worst": "line-line 1",
+     "geom_slack_uncert_mm": 0.302,
+     "geom_worst_uncert": "pad J2.P75",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 6.605,
+     "coords": [
+      [
+       391.6722,
+       179.1502
+      ],
+      [
+       391.6722,
+       179.8502
+      ],
+      [
+       386.3773,
+       183.2502
+      ],
+      [
+       386.3773,
+       184.0502
+      ]
+     ]
+    },
+    {
+     "pin": "J2.75",
+     "pad": "P75",
+     "net": "/VCF_RES_POT",
+     "control_pin": "J5.2",
+     "shift_mm": 5.406,
+     "length_mm": 7.953,
+     "geom_slack_mm": 0.674,
+     "geom_worst": "pad J2.P76",
+     "geom_slack_uncert_mm": 0.174,
+     "geom_worst_uncert": "pad J2.P76",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 6.927,
+     "coords": [
+      [
+       394.2122,
+       179.1502
+      ],
+      [
+       394.2122,
+       179.8502
+      ],
+      [
+       388.806,
+       183.3731
+      ],
+      [
+       388.806,
+       184.1731
+      ]
+     ]
+    },
+    {
+     "pin": "J2.76",
+     "pad": "P76",
+     "net": "/VCF_RES_POT_WIPER",
+     "control_pin": "J5.3",
+     "shift_mm": 5.396,
+     "length_mm": 7.879,
+     "geom_slack_mm": 0.692,
+     "geom_worst": "line-line 2",
+     "geom_slack_uncert_mm": 0.353,
+     "geom_worst_uncert": "pad J2.P77",
+     "bcu_crossings": 3,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 8.087,
+     "coords": [
+      [
+       396.7522,
+       179.1502
+      ],
+      [
+       396.7522,
+       179.8502
+      ],
+      [
+       391.3563,
+       183.2531
+      ],
+      [
+       391.3563,
+       184.0531
+      ]
+     ]
+    },
+    {
+     "pin": "J2.77",
+     "pad": "P77",
+     "net": "+5V",
+     "control_pin": "J5.4",
+     "shift_mm": 5.4,
+     "length_mm": 7.949,
+     "geom_slack_mm": 0.725,
+     "geom_worst": "pin J2.76",
+     "geom_slack_uncert_mm": 0.237,
+     "geom_worst_uncert": "pad J2.P78",
+     "bcu_crossings": 3,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 7.084,
+     "coords": [
+      [
+       399.2922,
+       179.1502
+      ],
+      [
+       399.2922,
+       179.8502
+      ],
+      [
+       393.8919,
+       183.3761
+      ],
+      [
+       393.8919,
+       184.1761
+      ]
+     ]
+    },
+    {
+     "pin": "J2.78",
+     "pad": "P78",
+     "net": "Net-(J2-Pin_5)",
+     "control_pin": "J5.5",
+     "shift_mm": 5.518,
+     "length_mm": 8.049,
+     "geom_slack_mm": 0.684,
+     "geom_worst": "line-line 5",
+     "geom_slack_uncert_mm": 0.257,
+     "geom_worst_uncert": "pad J2.P79",
+     "bcu_crossings": 3,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 5.564,
+     "coords": [
+      [
+       401.8322,
+       179.1502
+      ],
+      [
+       401.8322,
+       179.8502
+      ],
+      [
+       396.3147,
+       183.3775
+      ],
+      [
+       396.3147,
+       184.1775
+      ]
+     ]
+    },
+    {
+     "pin": "J2.79",
+     "pad": "P79",
+     "net": "Net-(J2-Pin_6)",
+     "control_pin": "J5.6",
+     "shift_mm": 5.487,
+     "length_mm": 7.958,
+     "geom_slack_mm": 0.592,
+     "geom_worst": "line-line 6",
+     "geom_slack_uncert_mm": 0.153,
+     "geom_worst_uncert": "pad J2.P80",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 4.001,
+     "coords": [
+      [
+       404.3722,
+       179.1502
+      ],
+      [
+       404.3722,
+       179.8502
+      ],
+      [
+       398.8856,
+       183.2575
+      ],
+      [
+       398.8856,
+       184.0575
+      ]
+     ]
+    },
+    {
+     "pin": "J2.80",
+     "pad": "P80",
+     "net": "Net-(J2-Pin_7)",
+     "control_pin": "J5.7",
+     "shift_mm": 5.573,
+     "length_mm": 7.971,
+     "geom_slack_mm": 0.592,
+     "geom_worst": "line-line 6",
+     "geom_slack_uncert_mm": 0.427,
+     "geom_worst_uncert": "pad J2.P81",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 3.429,
+     "coords": [
+      [
+       406.9122,
+       179.1502
+      ],
+      [
+       406.9122,
+       179.8502
+      ],
+      [
+       401.3388,
+       183.1375
+      ],
+      [
+       401.3388,
+       183.9375
+      ]
+     ]
+    },
+    {
+     "pin": "J2.81",
+     "pad": "P81",
+     "net": "+14V",
+     "control_pin": "J5.8",
+     "shift_mm": 5.588,
+     "length_mm": 8.11,
+     "geom_slack_mm": 0.597,
+     "geom_worst": "pad J2.P82",
+     "geom_slack_uncert_mm": 0.097,
+     "geom_worst_uncert": "pad J2.P82",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 3.763,
+     "coords": [
+      [
+       409.4522,
+       179.1502
+      ],
+      [
+       409.4522,
+       179.8502
+      ],
+      [
+       403.8646,
+       183.3818
+      ],
+      [
+       403.8646,
+       184.1818
+      ]
+     ]
+    },
+    {
+     "pin": "J2.82",
+     "pad": "P82",
+     "net": "/CPU_T1",
+     "control_pin": "J5.9",
+     "shift_mm": 5.638,
+     "length_mm": 8.09,
+     "geom_slack_mm": 0.629,
+     "geom_worst": "line-line 8",
+     "geom_slack_uncert_mm": 0.629,
+     "geom_worst_uncert": "line-line 8",
+     "bcu_crossings": 0,
+     "bcu_clear_mm": -0.09,
+     "bcu_reachable": true,
+     "fcu_comp_pad_slack_mm": 5.382,
+     "coords": [
+      [
+       411.9922,
+       179.1502
+      ],
+      [
+       411.9922,
+       179.8502
+      ],
+      [
+       406.3542,
+       183.2618
+      ],
+      [
+       406.3542,
+       184.0618
+      ]
+     ]
+    }
+   ],
+   "width_0.5": {
+    "slack": 0.52,
+    "geom_violations": 0
+   }
+  },
+  {
+   "ref": "J1",
+   "group": "control_83_92",
+   "mate": "J6",
+   "n": 10,
+   "l1": 0.6,
+   "l2": 0.7,
+   "slack": 0.27,
+   "slack_uncert": -0.23,
+   "geom_violations": 0,
+   "geom_violations_uncert": 7,
+   "shift_minmax": [
+    8.457858999999985,
+    8.912189000000069
+   ],
+   "max_abs_shift": 8.912,
+   "dy_pin_pad": 5.048,
+   "length_total": 107.883,
+   "length_max": 10.973,
+   "lines": [
+    {
+     "pin": "J1.83",
+     "pad": "P83",
+     "net": "Net-(J1-Pin_1)",
+     "control_pin": "J6.1",
+     "shift_mm": 8.458,
+     "length_mm": 10.551,
+     "geom_slack_mm": 0.452,
+     "geom_worst": "line-line 1",
+     "geom_slack_uncert_mm": 0.02,
+     "geom_worst_uncert": "pad J1.P84",
+     "bcu_crossings": 3,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 3.692,
+     "coords": [
+      [
+       477.2322,
+       179.0502
+      ],
+      [
+       477.2322,
+       179.6502
+      ],
+      [
+       468.7743,
+       183.3981
+      ],
+      [
+       468.7743,
+       184.0981
+      ]
+     ]
+    },
+    {
+     "pin": "J1.84",
+     "pad": "P84",
+     "net": "Net-(J1-Pin_2)",
+     "control_pin": "J6.2",
+     "shift_mm": 8.508,
+     "length_mm": 10.647,
+     "geom_slack_mm": 0.348,
+     "geom_worst": "pin J1.83",
+     "geom_slack_uncert_mm": -0.046,
+     "geom_worst_uncert": "pad J1.P85",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 5.433,
+     "coords": [
+      [
+       479.7722,
+       179.0502
+      ],
+      [
+       479.7722,
+       179.6502
+      ],
+      [
+       471.2638,
+       183.5209
+      ],
+      [
+       471.2638,
+       184.2209
+      ]
+     ]
+    },
+    {
+     "pin": "J1.85",
+     "pad": "P85",
+     "net": "Net-(J1-Pin_3)",
+     "control_pin": "J6.3",
+     "shift_mm": 8.498,
+     "length_mm": 10.639,
+     "geom_slack_mm": 0.349,
+     "geom_worst": "pin J1.84",
+     "geom_slack_uncert_mm": -0.146,
+     "geom_worst_uncert": "pad J1.P86",
+     "bcu_crossings": 3,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 3.811,
+     "coords": [
+      [
+       482.3122,
+       179.0502
+      ],
+      [
+       482.3122,
+       179.6502
+      ],
+      [
+       473.814,
+       183.5224
+      ],
+      [
+       473.814,
+       184.2224
+      ]
+     ]
+    },
+    {
+     "pin": "J1.86",
+     "pad": "P86",
+     "net": "/ENV_A_WIPER",
+     "control_pin": "J6.4",
+     "shift_mm": 8.731,
+     "length_mm": 10.852,
+     "geom_slack_mm": 0.28,
+     "geom_worst": "pad J1.P87",
+     "geom_slack_uncert_mm": -0.22,
+     "geom_worst_uncert": "pad J1.P87",
+     "bcu_crossings": 1,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 3.167,
+     "coords": [
+      [
+       484.8522,
+       179.0502
+      ],
+      [
+       484.8522,
+       179.6502
+      ],
+      [
+       476.1214,
+       183.5238
+      ],
+      [
+       476.1214,
+       184.2238
+      ]
+     ]
+    },
+    {
+     "pin": "J1.87",
+     "pad": "P87",
+     "net": "/ENV_R",
+     "control_pin": "J6.5",
+     "shift_mm": 8.72,
+     "length_mm": 10.794,
+     "geom_slack_mm": 0.305,
+     "geom_worst": "pin J1.86",
+     "geom_slack_uncert_mm": -0.11,
+     "geom_worst_uncert": "pad J1.P88",
+     "bcu_crossings": 1,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 3.859,
+     "coords": [
+      [
+       487.3922,
+       179.0502
+      ],
+      [
+       487.3922,
+       179.6502
+      ],
+      [
+       478.6717,
+       183.4038
+      ],
+      [
+       478.6717,
+       184.1038
+      ]
+     ]
+    },
+    {
+     "pin": "J1.88",
+     "pad": "P88",
+     "net": "/ENV_D_R_WIPER",
+     "control_pin": "J6.6",
+     "shift_mm": 8.67,
+     "length_mm": 10.748,
+     "geom_slack_mm": 0.31,
+     "geom_worst": "pin J1.87",
+     "geom_slack_uncert_mm": -0.012,
+     "geom_worst_uncert": "pad J1.P89",
+     "bcu_crossings": 3,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 5.451,
+     "coords": [
+      [
+       489.9322,
+       179.0502
+      ],
+      [
+       489.9322,
+       179.6502
+      ],
+      [
+       481.262,
+       183.4053
+      ],
+      [
+       481.262,
+       184.1053
+      ]
+     ]
+    },
+    {
+     "pin": "J1.89",
+     "pad": "P89",
+     "net": "+5V",
+     "control_pin": "J6.7",
+     "shift_mm": 8.761,
+     "length_mm": 10.881,
+     "geom_slack_mm": 0.298,
+     "geom_worst": "line-line 7",
+     "geom_slack_uncert_mm": -0.197,
+     "geom_worst_uncert": "pad J1.P90",
+     "bcu_crossings": 2,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": true,
+     "fcu_comp_pad_slack_mm": 7.347,
+     "coords": [
+      [
+       492.4722,
+       179.0502
+      ],
+      [
+       492.4722,
+       179.6502
+      ],
+      [
+       483.7114,
+       183.5282
+      ],
+      [
+       483.7114,
+       184.2282
+      ]
+     ]
+    },
+    {
+     "pin": "J1.90",
+     "pad": "P90",
+     "net": "Net-(J1-Pin_8)",
+     "control_pin": "J6.8",
+     "shift_mm": 8.811,
+     "length_mm": 10.879,
+     "geom_slack_mm": 0.298,
+     "geom_worst": "line-line 7",
+     "geom_slack_uncert_mm": 0.038,
+     "geom_worst_uncert": "pad J1.P91",
+     "bcu_crossings": 4,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": true,
+     "fcu_comp_pad_slack_mm": 6.755,
+     "coords": [
+      [
+       495.0122,
+       179.0502
+      ],
+      [
+       495.0122,
+       179.6502
+      ],
+      [
+       486.201,
+       183.4082
+      ],
+      [
+       486.201,
+       184.1082
+      ]
+     ]
+    },
+    {
+     "pin": "J1.91",
+     "pad": "P91",
+     "net": "/ENV_S_WIPER",
+     "control_pin": "J6.9",
+     "shift_mm": 8.801,
+     "length_mm": 10.919,
+     "geom_slack_mm": 0.27,
+     "geom_worst": "pad J1.P92",
+     "geom_slack_uncert_mm": -0.23,
+     "geom_worst_uncert": "pad J1.P92",
+     "bcu_crossings": 4,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 5.319,
+     "coords": [
+      [
+       497.5522,
+       179.0502
+      ],
+      [
+       497.5522,
+       179.6502
+      ],
+      [
+       488.7511,
+       183.5311
+      ],
+      [
+       488.7511,
+       184.2311
+      ]
+     ]
+    },
+    {
+     "pin": "J1.92",
+     "pad": "P92",
+     "net": "/ENV_D",
+     "control_pin": "J6.10",
+     "shift_mm": 8.912,
+     "length_mm": 10.973,
+     "geom_slack_mm": 0.27,
+     "geom_worst": "line-line 9",
+     "geom_slack_uncert_mm": 0.27,
+     "geom_worst_uncert": "line-line 9",
+     "bcu_crossings": 4,
+     "bcu_clear_mm": -0.2,
+     "bcu_reachable": false,
+     "fcu_comp_pad_slack_mm": 4.927,
+     "coords": [
+      [
+       500.0922,
+       179.0502
+      ],
+      [
+       500.0922,
+       179.6502
+      ],
+      [
+       491.18,
+       183.4111
+      ],
+      [
+       491.18,
+       184.1111
+      ]
+     ]
+    }
+   ],
+   "width_0.5": {
+    "slack": 0.17,
+    "geom_violations": 0
+   }
+  }
+ ],
+ "orientation": {
+  "fit_roland_vs_reva": {
+   "n_parts": 16,
+   "n_inliers": 14,
+   "slope_x": 0.957126605180311,
+   "slope_y": 0.9075042412101177,
+   "offset_x": 34.07921439856159,
+   "offset_y": 105.31982719256656,
+   "rms_mm": 0.8535042053624743
+  },
+  "mirror": false,
+  "best_inliers_by_slope_sign": {
+   "+x +y": 14,
+   "+x -y": 5
+  },
+  "mirror_x_hypothesis": {
+   "fit": {
+    "n_parts": 16,
+    "n_inliers": 2,
+    "slope_x": 1.0455815345159225,
+    "slope_y": 0.9363908969210227,
+    "offset_x": 510.86511293054076,
+    "offset_y": 99.55626393574173,
+    "rms_mm": 0.0
+   },
+   "parts_matched": 2
+  },
+  "parts": [
+   {
+    "ref": "U1",
+    "value": "M5218L",
+    "n_pads": 8,
+    "best_count": 8,
+    "n_candidates": 5,
+    "reva_xy": [
+     42.2,
+     249.99
+    ],
+    "roland_xy": [
+     74.83,
+     331.321
+    ],
+    "fit_err_mm": 0.938
+   },
+   {
+    "ref": "U2",
+    "value": "M5218L",
+    "n_pads": 8,
+    "best_count": 8,
+    "n_candidates": 8,
+    "reva_xy": [
+     59.2,
+     249.95
+    ],
+    "roland_xy": [
+     90.965,
+     331.178
+    ],
+    "fit_err_mm": 0.998
+   },
+   {
+    "ref": "U3",
+    "value": "TL022",
+    "n_pads": 8,
+    "best_count": 8,
+    "n_candidates": 3,
+    "reva_xy": [
+     82.205,
+     197.7
+    ],
+    "roland_xy": [
+     112.996,
+     283.78
+    ],
+    "fit_err_mm": 0.982
+   },
+   {
+    "ref": "U4",
+    "value": "TL022",
+    "n_pads": 8,
+    "best_count": 8,
+    "n_candidates": 3,
+    "reva_xy": [
+     80.905,
+     226.4
+    ],
+    "roland_xy": [
+     111.868,
+     311.356
+    ],
+    "fit_err_mm": 0.676
+   },
+   {
+    "ref": "U5",
+    "value": "TL022",
+    "n_pads": 8,
+    "best_count": 8,
+    "n_candidates": 3,
+    "reva_xy": [
+     81.005,
+     242.2
+    ],
+    "roland_xy": [
+     111.836,
+     323.976
+    ],
+    "fit_err_mm": 1.163
+   },
+   {
+    "ref": "U6",
+    "value": "MCU_80C49",
+    "n_pads": 40,
+    "best_count": 40,
+    "n_candidates": 1,
+    "reva_xy": [
+     156.37,
+     217.12
+    ],
+    "roland_xy": [
+     183.509,
+     302.772
+    ],
+    "fit_err_mm": 0.477
+   },
+   {
+    "ref": "U7",
+    "value": "4050",
+    "n_pads": 16,
+    "best_count": 16,
+    "n_candidates": 1,
+    "reva_xy": [
+     182.71,
+     233.71
+    ],
+    "roland_xy": [
+     208.722,
+     318.432
+    ],
+    "fit_err_mm": 1.046
+   },
+   {
+    "ref": "U8",
+    "value": "HD14556B",
+    "n_pads": 16,
+    "best_count": 16,
+    "n_candidates": 1,
+    "reva_xy": [
+     212.107,
+     201.27
+    ],
+    "roland_xy": [
+     236.742,
+     287.534
+    ],
+    "fit_err_mm": 0.562
+   },
+   {
+    "ref": "U9",
+    "value": "TL062",
+    "n_pads": 8,
+    "best_count": 8,
+    "n_candidates": 1,
+    "reva_xy": [
+     214.902,
+     233.76
+    ],
+    "roland_xy": [
+     239.509,
+     318.626
+    ],
+    "fit_err_mm": 1.196
+   },
+   {
+    "ref": "U10",
+    "value": "~",
+    "n_pads": 16,
+    "best_count": 16,
+    "n_candidates": 1,
+    "reva_xy": [
+     238.297,
+     222.555
+    ],
+    "roland_xy": [
+     261.616,
+     307.854
+    ],
+    "fit_err_mm": 0.784
+   },
+   {
+    "ref": "U11",
+    "value": "TL062",
+    "n_pads": 8,
+    "best_count": 8,
+    "n_candidates": 1,
+    "reva_xy": [
+     263.802,
+     233.76
+    ],
+    "roland_xy": [
+     286.129,
+     318.416
+    ],
+    "fit_err_mm": 1.055
+   },
+   {
+    "ref": "U12",
+    "value": "TL022",
+    "n_pads": 8,
+    "best_count": 2,
+    "n_candidates": 0,
+    "reva_xy": [
+     279.187,
+     197.75
+    ],
+    "roland_xy": null,
+    "fit_err_mm": null
+   },
+   {
+    "ref": "U13",
+    "value": "CEM3340",
+    "n_pads": 16,
+    "best_count": 16,
+    "n_candidates": 1,
+    "reva_xy": [
+     319.202,
+     208.46
+    ],
+    "roland_xy": [
+     339.276,
+     294.294
+    ],
+    "fit_err_mm": 0.38
+   },
+   {
+    "ref": "U14",
+    "value": "IR3109",
+    "n_pads": 16,
+    "best_count": 16,
+    "n_candidates": 1,
+    "reva_xy": [
+     378.107,
+     211.27
+    ],
+    "roland_xy": [
+     396.231,
+     296.989
+    ],
+    "fit_err_mm": 0.262
+   },
+   {
+    "ref": "U15",
+    "value": "BA662",
+    "n_pads": 9,
+    "best_count": 7,
+    "n_candidates": 0,
+    "reva_xy": [
+     415.392,
+     220.89
+    ],
+    "roland_xy": null,
+    "fit_err_mm": null
+   },
+   {
+    "ref": "U16",
+    "value": "TL022",
+    "n_pads": 8,
+    "best_count": 8,
+    "n_candidates": 1,
+    "reva_xy": [
+     501.317,
+     205.82
+    ],
+    "roland_xy": [
+     514.635,
+     292.038
+    ],
+    "fit_err_mm": 0.735
+   }
+  ]
+ },
+ "params": {
+  "track_w": 0.4,
+  "clearance": 0.2,
+  "edge_clearance": 0.3,
+  "pad_offset_mm": [
+   -0.44,
+   -0.84
+  ],
+  "pad_uncert_mm": 0.5,
+  "warp_end_uncert_mm": 0.25,
+  "body_half_mm": 1.27,
+  "body_margin_mm": 0.2,
+  "component_pad_d_assumed": 1.8,
+  "raster_res_mm": 0.05
+ },
+ "inputs": {
+  "mechanical/roland-copper/synth/work/reva.json": "0a75a5a9b6761feb9ef1ea53b55850f4203e18c3a87d8039d679e7ffe9a20fd3",
+  "mechanical/roland-copper/synth/data/wire_pads_mm.json": "6dec8658d8ebd3c2656c85a236cdaa707622476ff2b10f99ee459af2933521d6",
+  "mechanical/roland-copper/synth/data/outline_mm.json": "fe1a025608dfa2b93dbe1b08870739ff0ac8cfe6fd7c170120c088e2b2222757",
+  "mechanical/roland-copper/synth/data/roland_warp.json": "c4ccd127cb9cc73d7036941757fc3519a473e2997a628e4919ff6e1c6110c926",
+  "mechanical/roland-copper/synth/work/holes_mm.json": "5a2d58f17c24d0317d413eb627091bdfebaf4ae05feb5e6ef18fafcfe22a8399",
+  "mechanical/routing/sm-p8-052H398-300dpi-gray.jpg": "1b0a19bc07ea8687264349fd71674237669bc08e8c597a45b7aa4bceb7050b69",
+  "mechanical/roland-copper/synth/sc/euro.py": "668e5c28e009dd801dcf8808fb960a0e191688a58a02807e72e85a6422379e4b"
+ }
+}

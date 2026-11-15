@@ -1,0 +1,951 @@
+{
+  "region": "S3 D/A CONV and NOISE GEN; scan_px [2390, 1570, 1170, 1370]",
+  "source": "mechanical/routing/sm-p9-synth-schematic-300dpi-gray.jpg",
+  "parts": [
+    {
+      "ref": "IC7",
+      "value": "HD (or MC) 14050B",
+      "type": "IC",
+      "note": "~[2560,2440] scan_px. Шесть секций 4050, на трех группах входы/выходы напечатаны списками. Тип — таблица справа листа."
+    },
+    {
+      "ref": "IC9",
+      "value": "TL062",
+      "type": "IC",
+      "note": "~[2840,2490] scan_px.  Тип — таблица справа листа."
+    },
+    {
+      "ref": "IC10",
+      "value": "–4052B",
+      "type": "IC",
+      "note": "~[2940,2510] scan_px. Начальный знак в таблице — длинная черта перед 4052B; производитель не напечатан. Тип — таблица справа листа."
+    },
+    {
+      "ref": "IC11",
+      "value": "TL062",
+      "type": "IC",
+      "note": "~[3160,2490] scan_px.  Тип — таблица справа листа."
+    },
+    {
+      "ref": "IC12",
+      "value": "IR9022",
+      "type": "IC",
+      "note": "~[3350,1920] scan_px. Секция 12a NOISE GEN; 12b в S4, та же физическая IC12. Тип — таблица справа листа."
+    },
+    {
+      "ref": "R57",
+      "value": "62.5k",
+      "type": "resistor",
+      "note": "~[2670,2420] scan_px. ■: 0.1% MF, CP825BX."
+    },
+    {
+      "ref": "R58",
+      "value": "125k",
+      "type": "resistor",
+      "note": "~[2670,2460] scan_px. ■: 0.1% MF, CP825BX."
+    },
+    {
+      "ref": "R59",
+      "value": "250k",
+      "type": "resistor",
+      "note": "~[2670,2500] scan_px. ▲: 0.5% MF, CPB25DX."
+    },
+    {
+      "ref": "R60",
+      "value": "500k",
+      "type": "resistor",
+      "note": "~[2670,2540] scan_px. ●: 1% MF, SN14K2EF or CPB25FX."
+    },
+    {
+      "ref": "R61",
+      "value": "1M",
+      "type": "resistor",
+      "note": "~[2670,2580] scan_px. ●: 1% MF, SN14K2EF or CPB25FX."
+    },
+    {
+      "ref": "R62",
+      "value": "15.4k",
+      "type": "resistor",
+      "note": "~[2780,2600] scan_px. ●: 1% MF, SN14K2EF or CPB25FX."
+    },
+    {
+      "ref": "R63",
+      "value": "1M",
+      "type": "resistor",
+      "note": "~[2370,2630] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R65",
+      "value": "1M",
+      "type": "resistor",
+      "note": "~[2400,2630] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R67",
+      "value": "1M",
+      "type": "resistor",
+      "note": "~[2430,2630] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R70",
+      "value": "30.1k",
+      "type": "resistor",
+      "note": "~[2730,2370] scan_px. ●: 1% MF, SN14K2EF or CPB25FX."
+    },
+    {
+      "ref": "R71",
+      "value": "16.9k",
+      "type": "resistor",
+      "note": "~[2820,2450] scan_px. ●: 1% MF, SN14K2EF or CPB25FX."
+    },
+    {
+      "ref": "R72",
+      "value": "220",
+      "type": "resistor",
+      "note": "~[2890,2530] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R73",
+      "value": "1k",
+      "type": "resistor",
+      "note": "~[3280,2660] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R74",
+      "value": "15k",
+      "type": "resistor",
+      "note": "~[3065,2750] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R75",
+      "value": "3.3k",
+      "type": "resistor",
+      "note": "~[2940,2750] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R81",
+      "value": "100k",
+      "type": "resistor",
+      "note": "~[3090,2380] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R82",
+      "value": "100k",
+      "type": "resistor",
+      "note": "~[3190,2380] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R83",
+      "value": "47k",
+      "type": "resistor",
+      "note": "~[3210,1910] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R84",
+      "value": "1M",
+      "type": "resistor",
+      "note": "~[3080,1960] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R85",
+      "value": "470k",
+      "type": "resistor",
+      "note": "~[3150,1960] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R86",
+      "value": "220k",
+      "type": "resistor",
+      "note": "~[3350,1810] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R87",
+      "value": "47k",
+      "type": "resistor",
+      "note": "~[3290,2060] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "R88",
+      "value": "10k",
+      "type": "resistor",
+      "note": "~[3360,2060] scan_px. Без метки: R25J 5%."
+    },
+    {
+      "ref": "C23",
+      "value": "47/16",
+      "type": "capacitor polarized",
+      "note": "~[2510,2670] scan_px. Полярность — по символу/пометке у соответствующего узла; Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C24",
+      "value": "1/50",
+      "type": "capacitor polarized",
+      "note": "~[2840,2610] scan_px. Полярность — по символу/пометке у соответствующего узла; Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C26",
+      "value": "1/50",
+      "type": "capacitor polarized",
+      "note": "~[2920,2350] scan_px. Полярность — по символу/пометке у соответствующего узла; Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C27",
+      "value": "1/50",
+      "type": "capacitor polarized",
+      "note": "~[2990,2780] scan_px. Полярность — по символу/пометке у соответствующего узла; Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C28",
+      "value": ".015",
+      "type": "capacitor nonpolar",
+      "note": "~[3100,2520] scan_px. Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C29",
+      "value": ".015",
+      "type": "capacitor nonpolar",
+      "note": "~[3070,2450] scan_px. Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C30",
+      "value": ".015",
+      "type": "capacitor nonpolar",
+      "note": "~[3120,2660] scan_px. Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C65",
+      "value": "47p",
+      "type": "capacitor nonpolar",
+      "note": "~[2820,2410] scan_px. Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C31",
+      "value": ".01c",
+      "type": "capacitor nonpolar",
+      "note": "~[3250,2020] scan_px. Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C32",
+      "value": "240p",
+      "type": "capacitor nonpolar",
+      "note": "~[3350,1760] scan_px. Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C33",
+      "value": "10/16",
+      "type": "capacitor polarized",
+      "note": "~[3230,1950] scan_px. Полярность — по символу/пометке у соответствующего узла; Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C34",
+      "value": "10/16",
+      "type": "capacitor polarized",
+      "note": "~[3110,2020] scan_px. Полярность — по символу/пометке у соответствующего узла; Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "C36",
+      "value": "2.2/50",
+      "type": "capacitor polarized",
+      "note": "~[2900,2220] scan_px. Полярность — по символу/пометке у соответствующего узла; Приблизительная позиция надписи/символа."
+    },
+    {
+      "ref": "VR2",
+      "value": "1kB",
+      "type": "trimmer",
+      "note": "~[2790,2660] scan_px. ● RVS0707 Blue. D/A TUNE, W замкнут на END_BOTTOM, нижний конец к -5V."
+    },
+    {
+      "ref": "VR3",
+      "value": "2kB",
+      "type": "trimmer",
+      "note": "~[2600,2370] scan_px. ★ RVG0707 Black. D/A LINEAR. Горизонтально: END_TOP = левый конец рисунка; W закорочен к левому концу; END_BOTTOM = справа к R70."
+    },
+    {
+      "ref": "VR5",
+      "value": "5kB",
+      "type": "trimmer",
+      "note": "~[3300,2510] scan_px. ★ RVG0707 Black. RANGE WIDTH: верхний конец к R99, нижний к выходу 11b; W закорочен на нижний конец."
+    },
+    {
+      "ref": "TR22",
+      "value": "2SC1815GR",
+      "type": "transistor NPN",
+      "note": "~[3180,1990] scan_px. E снизу GND, C сверху R83/C33, B слева R85/C34. Тип — таблица справа листа, стрелка — по символу."
+    },
+    {
+      "ref": "TR23",
+      "value": "2SC945 Selected for Noise",
+      "type": "transistor NPN",
+      "note": "~[3050,2030] scan_px. Шумовой: E сверху R84/C34, C снизу GND, B слева GND. Тип из особой строки таблицы, соединения по рисунку. Тип — таблица справа листа, стрелка — по символу."
+    },
+    {
+      "ref": "P57",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P58",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P59",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P60",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P61",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P62",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P63",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P64",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P65",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P66",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P67",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P68",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P69",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P70",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P71",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P72",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    },
+    {
+      "ref": "P73",
+      "value": "",
+      "type": "wire contact",
+      "note": "~[3380,1600] scan_px. P57–61 лента; P70 VCF BEND, P71 VCF LFO, P72 VCO MOD, P73 CV: to BENDER BOARD."
+    }
+  ],
+  "nets": [
+    {
+      "name": "+4.5V",
+      "pins": [
+        "IC7.1",
+        "C23"
+      ],
+      "uncertain": false,
+      "note": "Открытый треугольник вверх, положительный конец C23."
+    },
+    {
+      "name": "+14V",
+      "pins": [
+        "IC9.8",
+        "IC11.8",
+        "R74",
+        "C26",
+        "R83",
+        "R84",
+        "C36"
+      ],
+      "uncertain": false,
+      "note": "Сплошной треугольник вверх."
+    },
+    {
+      "name": "-5V",
+      "pins": [
+        "VR2.END_BOTTOM",
+        "VR2.W",
+        "IC9.4",
+        "C24",
+        "IC10.7",
+        "IC11.4"
+      ],
+      "uncertain": false,
+      "note": "Открытый треугольник вниз; C24 отрицательной стороной к шине."
+    },
+    {
+      "name": "GND",
+      "pins": [
+        "IC7.8",
+        "IC9.3",
+        "IC10.6",
+        "IC10.8",
+        "IC10.11",
+        "IC10.12",
+        "IC10.13",
+        "IC10.14",
+        "IC10.15",
+        "R63",
+        "R65",
+        "R67",
+        "C23",
+        "C24",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C30",
+        "C31",
+        "C36",
+        "R81",
+        "R87",
+        "R88",
+        "TR22.E",
+        "TR23.B",
+        "TR23.C",
+        "IC12.4",
+        "P69"
+      ],
+      "uncertain": false,
+      "note": "Штриховая земля. Верхнее питание IC12.8 нарисовано у секции 12b в S4. Контакт P69 прямо к штриховой земле, повтор S4."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.15",
+        "R53",
+        "IC7.3",
+        "R63"
+      ],
+      "uncertain": false,
+      "note": "DB3, общий вывод с S2."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.12",
+        "R56",
+        "R61"
+      ],
+      "uncertain": false,
+      "note": "DB0, младший резистор 1M; повтор S2."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.13",
+        "R55",
+        "R60"
+      ],
+      "uncertain": false,
+      "note": "DB1, резистор 500k; повтор S2."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.14",
+        "R54",
+        "R59"
+      ],
+      "uncertain": false,
+      "note": "DB2, резистор 250k; повтор S2."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.16",
+        "IC7.5",
+        "IC7.7",
+        "R65",
+        "R66"
+      ],
+      "uncertain": false,
+      "note": "DB4, два входа параллельно, повтор S2."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.17",
+        "IC7.9",
+        "IC7.11",
+        "IC7.14",
+        "R67",
+        "R64"
+      ],
+      "uncertain": false,
+      "note": "DB5, три входа параллельно, повтор S2."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC7.10",
+        "IC7.12",
+        "IC7.15",
+        "VR3.END_TOP",
+        "VR3.W"
+      ],
+      "uncertain": false,
+      "note": "Параллельные выходы трех секций 4050, перед VR3."
+    },
+    {
+      "name": null,
+      "pins": [
+        "VR3.END_BOTTOM",
+        "R70"
+      ],
+      "uncertain": false,
+      "note": "R70 после подстройки D/A LINEAR."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC7.4",
+        "IC7.6",
+        "R57"
+      ],
+      "uncertain": false,
+      "note": "Параллельные выходы двух секций 4050."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC7.2",
+        "R58"
+      ],
+      "uncertain": false,
+      "note": "Один выход младшей буферизированной ступени."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R70",
+        "R57",
+        "R58",
+        "R59",
+        "R60",
+        "R61",
+        "R62",
+        "C65",
+        "R71",
+        "IC9.2"
+      ],
+      "uncertain": false,
+      "note": "Общий суммирующий узел DAC, все точки на вертикали."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R62",
+        "VR2.END_TOP"
+      ],
+      "uncertain": false,
+      "note": "D/A TUNE последовательно с R62."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC9.1",
+        "R71",
+        "C65",
+        "R72"
+      ],
+      "uncertain": false,
+      "note": "Обратная связь 9a."
+    },
+    {
+      "name": null,
+      "pins": [
+        "R72",
+        "IC10.3"
+      ],
+      "uncertain": false,
+      "note": "COM мультиплексора."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.19",
+        "IC10.9"
+      ],
+      "uncertain": false,
+      "note": "DB7, управление B; повтор S2."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC6.18",
+        "IC10.10"
+      ],
+      "uncertain": false,
+      "note": "DB6, управление A; повтор S2."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC10.2",
+        "C29",
+        "IC11.3"
+      ],
+      "uncertain": false,
+      "note": "Выход 2 мультиплексора."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC11.2",
+        "R81",
+        "R82"
+      ],
+      "uncertain": false,
+      "note": "Делитель обратной связи 11a."
+    },
+    {
+      "name": "P48",
+      "pins": [
+        "IC11.1",
+        "R82",
+        "P48"
+      ],
+      "uncertain": false,
+      "note": "Выход 11a идет длинной петлей влево/вверх к P48; повтор S2."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC10.5",
+        "C28",
+        "IC11.5"
+      ],
+      "uncertain": false,
+      "note": "Выход 1 мультиплексора."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC11.6",
+        "IC11.7",
+        "VR5.END_BOTTOM",
+        "VR5.W"
+      ],
+      "uncertain": false,
+      "note": "11b повторитель и нижняя точка RANGE WIDTH."
+    },
+    {
+      "name": null,
+      "pins": [
+        "VR5.END_TOP",
+        "R99"
+      ],
+      "uncertain": true,
+      "note": "R99 97.6k в S4; подстройка верхнего конца VR5. Конфликт буквального ref R99: разные физические вхождения, см. unclear; автоматическая склейка по этому ref запрещена."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC10.1",
+        "C30",
+        "IC9.5"
+      ],
+      "uncertain": false,
+      "note": "Выход 0 мультиплексора."
+    },
+    {
+      "name": "P96",
+      "pins": [
+        "IC9.6",
+        "R73",
+        "P96",
+        "JACK_A.CV OUT"
+      ],
+      "uncertain": true,
+      "note": "Обратная связь взята ПОСЛЕ R73; выход IC9.7 перед R73. Продолжение к VCO по нижней линии."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC9.7",
+        "R73"
+      ],
+      "uncertain": false,
+      "note": "Последовательный выходной резистор, перед точкой обратной связи."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC10.16",
+        "R74",
+        "R75",
+        "C27"
+      ],
+      "uncertain": false,
+      "note": "Питание VDD задается делителем; номер 16 напечатан."
+    },
+    {
+      "name": null,
+      "pins": [
+        "TR23.E",
+        "R84",
+        "C34"
+      ],
+      "uncertain": false,
+      "note": "C34 + слева к E TR23, правая обкладка к базе TR22."
+    },
+    {
+      "name": null,
+      "pins": [
+        "TR22.B",
+        "R85",
+        "C34"
+      ],
+      "uncertain": false,
+      "note": "Правая сторона C34."
+    },
+    {
+      "name": null,
+      "pins": [
+        "TR22.C",
+        "R83",
+        "R85",
+        "C33"
+      ],
+      "uncertain": false,
+      "note": "C33 + справа, то есть плюс к следующему узлу."
+    },
+    {
+      "name": null,
+      "pins": [
+        "C33",
+        "C31",
+        "R87",
+        "IC12.3"
+      ],
+      "uncertain": false,
+      "note": "Вход 12a. C33 + справа."
+    },
+    {
+      "name": null,
+      "pins": [
+        "IC12.2",
+        "R86",
+        "C32",
+        "R88"
+      ],
+      "uncertain": false,
+      "note": "Обратная связь 12a."
+    },
+    {
+      "name": "P60",
+      "pins": [
+        "IC12.1",
+        "R86",
+        "C32",
+        "P60"
+      ],
+      "uncertain": false,
+      "note": "Выход NOISE GEN к ленте P60; перечеркнутые без точек пересечения остальных вертикалей."
+    },
+    {
+      "name": "+5V",
+      "pins": [
+        "R75",
+        "C25",
+        "P61"
+      ],
+      "uncertain": false,
+      "note": "P61 заканчивается T-символом, та же шина у R75 и C25. Т-символ +5V прямо под контактом; включен в общую шину."
+    },
+    {
+      "name": "P59",
+      "pins": [
+        "P59",
+        "TR25.B"
+      ],
+      "uncertain": false,
+      "note": "Вертикаль из ленты к базе TR25 в S4."
+    },
+    {
+      "name": "P58",
+      "pins": [
+        "P58",
+        "TR24.C",
+        "R92"
+      ],
+      "uncertain": false,
+      "note": "Вертикаль к коллектору TR24 и R92 в S4."
+    },
+    {
+      "name": "P57",
+      "pins": [
+        "P57",
+        "IC13.8"
+      ],
+      "uncertain": false,
+      "note": "Вертикаль P57 до нижней петли VCO и IC13.8, повтор S4; прослежено на dac-vco-bridge."
+    },
+    {
+      "name": "P70",
+      "pins": [
+        "P70",
+        "BENDER.VCF BEND",
+        "P63"
+      ],
+      "uncertain": false,
+      "note": "P70 соединен с P63; пересечения P72 с этой горизонталью без точки."
+    },
+    {
+      "name": "P71",
+      "pins": [
+        "P71",
+        "BENDER.VCF LFO",
+        "P64"
+      ],
+      "uncertain": false,
+      "note": "P71 соединен с P64, отдельная линия."
+    },
+    {
+      "name": "P72",
+      "pins": [
+        "P72",
+        "BENDER.VCO MOD",
+        "R91",
+        "VR8.END_TOP",
+        "VR8.W"
+      ],
+      "uncertain": false,
+      "note": "Вниз к точке у R91/левого конца VR8; тот же узел в S4."
+    },
+    {
+      "name": "P73",
+      "pins": [
+        "P73",
+        "BENDER.CV",
+        "R104"
+      ],
+      "uncertain": false,
+      "note": "Вниз к R104 100k, пересекает R91 без точки; тот же узел в S4."
+    },
+    {
+      "name": "P62",
+      "pins": [
+        "P62",
+        "R90"
+      ],
+      "uncertain": false,
+      "note": "Вертикаль P62 к R90 4.7M, тот же контакт в S4; прочитано на p9_x3250_y1500."
+    },
+    {
+      "name": "P65",
+      "pins": [
+        "P65",
+        "R112"
+      ],
+      "uncertain": false,
+      "note": "Продолжение ленты к четырем аудиорезисторам, полный местный узел в S4."
+    },
+    {
+      "name": "P66",
+      "pins": [
+        "P66",
+        "R111"
+      ],
+      "uncertain": false,
+      "note": "Продолжение ленты к четырем аудиорезисторам, полный местный узел в S4."
+    },
+    {
+      "name": "P67",
+      "pins": [
+        "P67",
+        "R110"
+      ],
+      "uncertain": false,
+      "note": "Продолжение ленты к четырем аудиорезисторам, полный местный узел в S4."
+    },
+    {
+      "name": "P68",
+      "pins": [
+        "P68",
+        "R109"
+      ],
+      "uncertain": false,
+      "note": "Продолжение ленты к четырем аудиорезисторам, полный местный узел в S4."
+    }
+  ],
+  "variants": "Внутри контура SYNTH BOARD OPH177-2 серийные варианты FIG-A/FIG-B и явно штриховые неустанавливаемые детали не обнаружены. FIG-A/FIG-B относятся к другой части листа и здесь не переписаны.",
+  "unclear": [
+    {
+      "what": "Номера входных/выходных параллельных секций IC7 прочитаны непосредственно; C65 47p выглядит как C65 (выбивается из соседних номеров), так и сохранено.",
+      "crop": [
+        2450,
+        2320,
+        450,
+        320
+      ]
+    },
+    {
+      "what": "Дальний конец выхода R73, JACK_A.CV OUT и нижние шины: повторное чтение требует узкого длинного кадра, uncertain-группа не доказательство совпадения с Rev-A.",
+      "crop": [
+        1640,
+        2670,
+        1850,
+        300
+      ]
+    }
+  ],
+  "notes": [
+    "frame: scan_px. Все crop = [x,y,w,h] исходного JPEG 7340x3490; увеличенные кадры в mechanical/roland-copper/synth/work/crops-p9/. Координаты рядом с отдельной записью приблизительные; координаты группы указывают область поиска, не положение на PCB.",
+    "Только скан; номиналы с точкой, /вольтажом и BP не нормализованы. Незнакомые типы и отсутствующие номера выводов не дополнены из справочника.",
+    "Двухвыводные R/C записаны без индекса стороны и закономерно встречаются в двух разных nets. По одному R/C объединять nets нельзя. Номер IC, E/B/C, A/K, END_TOP/END_BOTTOM/W прочитан с рисунка.",
+    "У горизонтальных VR END_TOP соответствует левому концу рисунка, END_BOTTOM правому; эта условность указана также в part.note. У вертикальных VR top/bottom совпадают с изображением.",
+    "parts с пустым ref — отдельные видимые символы без читаемого обозначения, не придуманные R/C по последовательности; их провода описаны в note/unclear. Значение пустое, когда его нет/не прочитано.",
+    "Обозначения, найденные на листе, но не попавшие в parts: [] (для читаемых обозначений этой части; неназванные символы сохранены с пустым ref). Полнота pin-level netlist и уникальность конфликтных ref этим НЕ утверждаются.",
+    "Цепи через границы повторяются с общими контактами/номерами выводов. Ссылки на деталь соседней части допускаются в nets и не означают, что ее нужно второй раз устанавливать.",
+    "R99 97.6k физически показан в S4; его ref повторен в nets на границе с VR5. В S4 имеется также R99 10k: ref конфликтует.",
+    "Проверка количества: parts=63, nets=49, unclear=2. Строгая проверка уникальности и полной идентификации — см. отчет task-6a.md; имеется FAIL из-за нечитаемых/повторенных обозначений, а не молчаливое PASS.",
+    "Task 6b: подтвержденные исправления перечислены в ../scan-fixes.md; исходные количества Task 6a исторические, текущие вычисляет compare.py."
+  ]
+}

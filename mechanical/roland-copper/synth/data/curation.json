@@ -1,0 +1,9 @@
+{
+ "frame": "scan_px",
+ "scan": "mechanical/routing/sm-p8-052H398-300dpi-gray.jpg",
+ "scan_sha256": "1b0a19bc07ea8687264349fd71674237669bc08e8c597a45b7aa4bceb7050b69",
+ "note": "Hand decisions on the synth board copper mask (Task 7; Task 8 adds joins). Each entry: id, why, checked (how it was checked on a zoom / 400 ppi), and the point in scan px. bridge_accept: restore the one rejected ink piece within 3 px of 'at'; bridge_reject: keep as ink the one restored piece there; cuts: paper along a-b, w_px wide.",
+ "bridge_accept": [],
+ "bridge_reject": [],
+ "cuts": []
+}

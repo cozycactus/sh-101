@@ -18,6 +18,7 @@
 - **План:** `docs/superpowers/plans/2026-11-06-control-board-roland-copper.md`.
 - **Журнал выполнения и все решения (R1…)** — `.superpowers/sdd/2026-11-06-control-board-roland-copper/progress.md`. Перед продолжением прочитать его и `git log`.
 - **Живая страница хода работы:** конфигурация `sh101-live` в `.claude/launch.json` → `http://localhost:8765/mechanical/roland-copper/work/live.html`.
+- **Оригинальные платы Roland (с 15 ноября 2026, ветка `roland-orig-boards`):** пара synth 052H398-2 + control 052H398-1 в размерах Roland, складываются друг на друга; медь со скана плавными дорожками (дуги + капли + местные заливки). Спецификация `docs/superpowers/specs/2026-11-15-synth-board-rev-b-roland-copper-design.md`, журнал `.superpowers/sdd/2026-11-15-synth-board-rev-b/progress.md`, пилот `mechanical/roland-copper/synth/pilot/`, скан `mechanical/routing/sm-p8-052H398-300dpi-gray.jpg`.
 
 ## Правила работы с KiCad
 - **Никогда не сохранять рабочую плату через pcbnew `Board.Save()`** — он переписывает около 10 000 чужих строк. Порядок такой:
@@ -36,7 +37,10 @@
 - **Рисунок 052H398-1:** `mechanical/routing/kicad_pcb-reference-1.png`. Пересчёт в мм — `rc/geom.py`, совмещение — `work/registration.json` (аффинное). Участки x 251.6–300.6 и 447.8–546.0 мм не привязаны к точкам совмещения.
 
 ## Git
-- Ветка `fit-control-to-rev-a`. Без push, пока пользователь не попросит.
+- Ветки:
+  - `fit-control-to-rev-a` — Eurorack: control board под Rev-A, плитки 1U, питание;
+  - `roland-orig-boards` — оригинальные платы Roland (synth 052H398-2 и control 052H398-1, пара `orig`), начата от `fit-control-to-rev-a` 15 ноября 2026.
+- Без push, пока пользователь не попросит.
 - Добавлять файлы явными путями, без `git add -A`. Файлы больше 5 МБ не коммитить.
 - Коммиты оканчивать строкой `Co-Authored-By`, как просит среда.
 

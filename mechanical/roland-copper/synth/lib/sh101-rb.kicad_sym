@@ -1,0 +1,17 @@
+(kicad_symbol_lib (version 20231120) (generator "task_3b")
+  (symbol "P_wire"
+    (pin_names (offset 0) hide)
+    (exclude_from_sim no) (in_bom yes) (on_board yes)
+    (property "Reference" "P" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "P_wire" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "sh101-rb:P_wire" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Description" "One wire contact; scan-derived provisional pad" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (symbol "P_wire_0_1"
+      (circle (center 0 0) (radius 0.635) (stroke (width 0.254) (type default)) (fill (type none))))
+    (symbol "P_wire_1_1"
+      (pin passive line (at -2.54 0 0) (length 2.54)
+        (name "P" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27))))))
+  )
+)
