@@ -34,6 +34,8 @@ PARAMS = {
     "nets_j_close_mm": 1.0,       # a second pad within this of a J end is flagged (plan Task 11 step 4)
     "nets_j_snap_mm": 0.3,        # a J end without a pad joins the copper element within this
     "nets_arc_step_mm": 0.1,      # arcs are sampled at this step for the copper graph
+    "nets_j_pitch_mm": [9.4, 10.6],   # Task 13a: a J of this length is a drawn jumper (sheet pitch 10 mm), see
+                                      # jumper_verdict
 }
 
 
@@ -237,8 +239,16 @@ def jumper_ends(j, pads, params=None):
     return out
 
 
-def jumper_verdict(j, base):
-    """j {"piece_a", "piece_b"}; base: propagate() without J.  -> {"verdict": "J" | "not J" | "unclear", "why"}."""
+def jumper_verdict(j, base, pitch=None):
+    """j {"piece_a", "piece_b", "length_mm"}; base: propagate() without J.  -> {"verdict": "J" | "not J" |
+    "unclear", "why"}.
+    Task 13a (class rule): a J drawn at the jumper pitch of the sheet (length within PARAMS nets_j_pitch_mm: Roland's
+    10 mm wire jumpers; every one on synth checked by eye, work/task-13a/jsheets/) is taken also where the nets alone
+    could not decide it, as long as it brings no new net together: between two bare pieces, and to a conflict whose
+    nets already hold the other end's net(s) (nets(A) within nets(B) or the reverse).  Shorter dashed lines (partial
+    J, dashed part outlines and trimmer arrows of 7.8-7.9 mm) keep the old rule (only by nets)."""
+    lo, hi = pitch or PARAMS["nets_j_pitch_mm"]
+    drawn = lo <= float(j.get("length_mm") or 0.0) <= hi
     a, b = j.get("piece_a"), j.get("piece_b")
     if a is None or b is None:
         return {"verdict": "unclear", "why": "an end on no copper"}
@@ -249,6 +259,10 @@ def jumper_verdict(j, base):
         return {"verdict": "not J", "why": "both ends on one copper"}
     A, B = base["groups"][ga], base["groups"][gb]
     if "conflict" in (A["status"], B["status"]):
+        na, nb = set(A["nets"]), set(B["nets"])
+        if drawn and (na <= nb or nb <= na):
+            return {"verdict": "J", "why": "drawn J (pitch) adds no net to the conflict of "
+                                           + " / ".join(sorted(na | nb))}
         return {"verdict": "unclear", "why": "an end on a conflict"}
     if A["net"] and B["net"]:
         if A["net"] == B["net"]:
@@ -256,6 +270,8 @@ def jumper_verdict(j, base):
         return {"verdict": "not J", "why": f"would join {A['net']} and {B['net']}"}
     if A["net"] or B["net"]:
         return {"verdict": "J", "why": f"a bare piece gets {A['net'] or B['net']}"}
+    if drawn:
+        return {"verdict": "J", "why": "drawn J (pitch) between two bare pieces"}
     return {"verdict": "unclear", "why": "no net on either end"}
 
 

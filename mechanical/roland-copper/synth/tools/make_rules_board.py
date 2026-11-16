@@ -76,9 +76,9 @@ def tht_pad(board, n, p, d, drill):
     pad.SetNet(n)
 
 
-def build(kind):
+def build(kind, path):
     bad = kind == "bad"
-    b = pcbnew.NewBoard("rules") if hasattr(pcbnew, "NewBoard") else pcbnew.BOARD()
+    b = pcbnew.NewBoard(str(path)) if hasattr(pcbnew, "NewBoard") else pcbnew.BOARD()
     edge = pcbnew.PCB_SHAPE(b)
     edge.SetShape(pcbnew.SHAPE_T_RECT)
     edge.SetStart(v(0, 0))
@@ -110,8 +110,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     proj = pathlib.Path(a.project)
     name = f"rules-{a.kind}"
-    board = build(a.kind)
     path = out / f"{name}.kicad_pcb"
+    board = build(a.kind, path)          # NewBoard writes the file: never a relative name in the cwd
     pcbnew.SaveBoard(str(path), board)
     shutil.copyfile(proj / f"{proj.name}.kicad_pro", out / f"{name}.kicad_pro")
     shutil.copyfile(proj / f"{proj.name}.kicad_dru", out / f"{name}.kicad_dru")

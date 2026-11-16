@@ -2,7 +2,7 @@
  "frame": "scan_px",
  "scan": "mechanical/routing/sm-p8-052H398-300dpi-gray.jpg",
  "scan_sha256": "1b0a19bc07ea8687264349fd71674237669bc08e8c597a45b7aa4bceb7050b69",
- "note": "Hand decisions on the synth board copper (Task 7 mask, Task 8 joins). Each entry: id, why, checked (how it was checked on a zoom / 400 ppi), the point in scan px, and for Task 8 'resolves': the review id of sc.joins it closes. bridge_accept: restore the one rejected ink piece within 3 px of 'at' (sc.mask; Task 8 uses it for the boundary pieces judged copper by hand); bridge_reject: keep as ink the one restored piece there; cuts: paper along a-b, w_px wide. reviewed: places looked at on a zoom and left as the rules made them (no mask change); decision 'keep' = the gap is real, 'task8' = copper probably continues under ink / a dropout, left for Task 8 (joins) or Task 11 (nets). Task 8 (sc.joins): joins = manual joints a -> b, w_px wide; no_joins = vetoes of the automatic joint whose midpoint is within 4 px of 'at'; pieces_ink = an ink piece a Task 8 rule would accept stays ink. Task 11 (sc.nets): no_joins / pieces_ink / bridge_reject entries 't11-cf-*' remove Task 7/8 inferred copper that put two nets of the orig netlist on one piece (each found by the item-level test, checked on crops); 'nets' = Task 11 decisions on nets: kind 'place' (D2/D5/D6 places: sheet vs Rev-A tests, answer of the user), 'exception' (pins out of the comparison until answered), 'jumper' (J verdict override), 'link' (hand link a -> b, mm), 'assign'; pad_fix: a pin of 5b moved / dropped (sc.graph).",
+ "note": "Hand decisions on the synth board copper (Task 7 mask, Task 8 joins). Each entry: id, why, checked (how it was checked on a zoom / 400 ppi), the point in scan px, and for Task 8 'resolves': the review id of sc.joins it closes. bridge_accept: restore the one rejected ink piece within 3 px of 'at' (sc.mask; Task 8 uses it for the boundary pieces judged copper by hand); bridge_reject: keep as ink the one restored piece there; cuts: paper along a-b, w_px wide. reviewed: places looked at on a zoom and left as the rules made them (no mask change); decision 'keep' = the gap is real, 'task8' = copper probably continues under ink / a dropout, left for Task 8 (joins) or Task 11 (nets). Task 8 (sc.joins): joins = manual joints a -> b, w_px wide; no_joins = vetoes of the automatic joint whose midpoint is within 4 px of 'at'; pieces_ink = an ink piece a Task 8 rule would accept stays ink. Task 11 (sc.nets): no_joins / pieces_ink / bridge_reject entries 't11-cf-*' remove Task 7/8 inferred copper that put two nets of the orig netlist on one piece (each found by the item-level test, checked on crops); 'nets' = Task 11 decisions on nets: kind 'place' (D2/D5/D6 places: sheet vs Rev-A tests, answer of the user), 'exception' (pins out of the comparison until answered), 'jumper' (J verdict override), 'link' (hand link a -> b, mm), 'assign'; pad_fix: a pin of 5b moved / dropped (sc.graph). Task 12 key `repairs` (Roland mm, each record \"frame\": \"roland_mm\"): the copper fitted to the schematic (sc.repair; R22: by Rev-A; R23: only cut / bridge without a question). Task 13a: joins = manual joints (copper under ink, both sides seen on 300 dpi and 400 ppi), holes_drop = Task 3a holes that are no drill holes (sc.graph leaves them out as pads), pad_fix 'not_electrical' = the pin's ring is board copper without the part's lead (R25).",
  "bridge_accept": [
   {
    "id": "t8-boundary-2067-2269",
@@ -58,28 +58,6 @@
    "decision": "copper continues under the line",
    "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
    "resolves": "rv-boundary-1138-2350"
-  },
-  {
-   "id": "t8-boundary-2710-2442-1",
-   "at": [
-    2710,
-    2442
-   ],
-   "why": "strokes of the label C37/C38 printed over copper",
-   "decision": "copper continues under the line",
-   "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
-   "resolves": "rv-boundary-2710-2442"
-  },
-  {
-   "id": "t8-boundary-2710-2442-2",
-   "at": [
-    2710,
-    2447
-   ],
-   "why": "strokes of the label C37/C38 printed over copper",
-   "decision": "copper continues under the line",
-   "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
-   "resolves": "rv-boundary-2710-2442"
   },
   {
    "id": "t8-boundary-2885-2479",
@@ -290,8 +268,536 @@
    "checked": "Task 11: item-level test on the rebuilt 9a copper + 300 dpi crop x4"
   }
  ],
- "cuts": [],
- "joins": [],
+ "cuts": [
+  {
+   "id": "t12c-cut-r29-label",
+   "a": [
+    992,
+    2305
+   ],
+   "b": [
+    992,
+    2313
+   ],
+   "w_px": 3,
+   "why": "Task 12c q12b-ribbon1-12-01: R28.2 (J15-Pin_9) and R29.2 (U3B-) were one 9a piece across the R29 label: on the 400 ppi the label stands in a paper channel -- white between its '9' and '2' (400 px cols 26-35 = scan px 989-995, rows 2308-2310) and above the '9' (scan px 990-999, row 2297); at 300 dpi the channel between the digits is grey 208-223 and the mask (split 214) took part of it as copper. Cut: x 991-993.",
+   "checked": "Task 12c: 300 dpi and 400 ppi crops x9-x16 (work/task-12c/look.py), raw 400 ppi pixels (work/task-12c/ascii400.py); work/pilot2/decisions/ribbon1-12-01-*.png"
+  },
+  {
+   "id": "t12c-cut-ic12-label",
+   "a": [
+    2477,
+    2287
+   ],
+   "b": [
+    2477,
+    2304
+   ],
+   "w_px": 3,
+   "why": "Task 12c q12b-gap4-02: two tracks run down through the IC12 label and outline (left: U12A+ from C31.2; right: +5V from the C31.1 / R87 / R88 pour). On the 400 ppi they are apart above the label (paper at scan px x 2476-2479, rows 2282-2286) and just below it (paper x 2473-2478, rows 2302-2303); at 300 dpi the strip below the label is grey 192-207 and the mask (split 214) joined them there and through restored pixels at the top of the letter 'C' (row 2289). Cut: x 2476-2478, rows 2287-2304 (the joint sj-2472-2302 of the left track keeps its left 5 px).",
+   "checked": "Task 12c: 300 dpi / 400 ppi crops (work/task-12c/look.py), ascii.py / ascii400.py; work/pilot2/decisions/gap4-02-*.png"
+  },
+  {
+   "id": "t12c-cut-ic12-neck",
+   "a": [
+    2448.5,
+    2355.0
+   ],
+   "b": [
+    2448.5,
+    2361.5
+   ],
+   "w_px": 3,
+   "why": "Task 12c q12b-gap4-01 (opens2 subagent, checked): the U12.3 strip (U12A+) and the U12.4 strip (GND) were one 9a piece through a neck along the IC12 left outline at x 297.57; at y 286.3-287.0 the 300 dpi reads paper (241-249) on both sides of the line. Cut x 297.4-297.75, y 286.25-286.95.",
+   "checked": "Task 12c: 300 dpi and 400 ppi crops x9-x16 (work/task-12c/look.py), raw 400 ppi pixels (work/task-12c/ascii400.py); work/task-12c/opens2/p1-ic12-neck.png"
+  },
+  {
+   "id": "t13a-cut-r38-gap",
+   "a": [
+    1070,
+    2505
+   ],
+   "b": [
+    1070,
+    2513
+   ],
+   "w_px": 3,
+   "why": "cf-37 / J14-Pin_6: between the '3' and the '8' of the R38 label the 400 ppi shows a white column (400 px cols 1431-1434, rows 3330-3352 = scan px x 1069-1071, rows 2502-2518) and a 0.8-1 mm white gap between the halftone under the 3 (GND column, R38.1) and under the 8 (P18 column); at 300 dpi the gap is grey 160-175 and the mask took it as copper (a diagonal x 1069-1071, rows 2506-2513) that joined the GND column to P18's band.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/r38-zoom.png; work/task-12c/ascii.py 130.3,304.9; ascii400.py 130.35,305.1"
+  }
+ ],
+ "joins": [
+  {
+   "id": "t13a-j-vr8-gnd",
+   "a": [
+    3006.19,
+    2396.9
+   ],
+   "b": [
+    2991.79,
+    2422.85
+   ],
+   "w_px": 5,
+   "a_mm": [
+    365.3,
+    291.35
+   ],
+   "b_mm": [
+    363.55,
+    294.5
+   ],
+   "why": "R25 1A check (GND of P69 to the VCO ground): the RV8.3 ring copper runs on down-left as a 0.7 mm band under the '7' of R107, the R107 zigzag, the '8' of R108 and the R108 zigzag to the GNDPWR track at (363.5, 294.5); 400 ppi halftone between every stroke (copper under ink, R23).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/vr8-gnd.png"
+  },
+  {
+   "id": "t13a-j-vr8-ring",
+   "a": [
+    3020,
+    2367
+   ],
+   "b": [
+    3011,
+    2369
+   ],
+   "w_px": 4,
+   "a_mm": null,
+   "b_mm": null,
+   "why": "R25 1A: the end-3 ring copper runs out of the VR8 arch under its left outline line (y 287.6-288.4) into the tail that the dashed J lands on and that goes on down to GND; 400 ppi halftone on both sides of the line.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/vr8-bottom.png"
+  },
+  {
+   "id": "t13a-j-r103",
+   "a": [
+    2965.97,
+    2331.87
+   ],
+   "b": [
+    2972.39,
+    2334.67
+   ],
+   "w_px": 7,
+   "a_mm": [
+    360.42,
+    283.45
+   ],
+   "b_mm": [
+    361.2,
+    283.79
+   ],
+   "why": "+15V strip of R101.1 / C40.1 / U13.16 runs on under the R103 zigzag (400 ppi at y 283.4: copper 359.54-360.62 | ink | copper 361.4-362.78; helper B place 1, 12c q12c-vco-02 spots).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/C1-r103-r104.png"
+  },
+  {
+   "id": "t13a-j-r104",
+   "a": [
+    2986.06,
+    2329.8
+   ],
+   "b": [
+    2990.01,
+    2328.65
+   ],
+   "w_px": 7,
+   "a_mm": [
+    362.86,
+    283.2
+   ],
+   "b_mm": [
+    363.34,
+    283.06
+   ],
+   "why": "the same strip under the R104 zigzag (copper 361.4-362.78 | ink | copper 363.86-365.54) into the band that ends under the VR8 arrow head (no +15V copper beyond it: question q13a-15v-01).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/C1-r103-r104.png"
+  },
+  {
+   "id": "t13a-j-vco-O",
+   "a": [
+    3028.55,
+    2624.16
+   ],
+   "b": [
+    3035.55,
+    2623.75
+   ],
+   "w_px": 3,
+   "a_mm": [
+    368.0,
+    318.95
+   ],
+   "b_mm": [
+    368.85,
+    318.9
+   ],
+   "why": "VCO band (R199.2 / C37.1 / C38.1) to the C46.2 ground: a 0.25 mm copper row under the bottoms of 'C' and 'O' of the 'VCO' label goes on into the lower track right of the O (helper A place 1; 400 ppi halftone both sides).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/A1-vco-O.png"
+  },
+  {
+   "id": "t13a-j-u13-3",
+   "a": [
+    2764.91,
+    2391.69
+   ],
+   "b": [
+    2773.97,
+    2394.16
+   ],
+   "w_px": 4,
+   "a_mm": [
+    336.0,
+    290.7
+   ],
+   "b_mm": [
+    337.1,
+    291.0
+   ],
+   "why": "-5V: track T1 meets the IC13 outline line at y 290.6-291.2 with the U13.3 pad on its other side, copper both sides on 400 ppi (helper A place 2). Replaces the 12c trim r12c-vco-02 (made when T1 was taken for GND).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/A2d-u13-3.png",
+   "replaces_repair": {
+    "id": "r12c-vco-02",
+    "window": "vco",
+    "kind": "cut",
+    "frame": "roland_mm",
+    "at": [
+     336.79,
+     290.4
+    ],
+    "r_mm": 0.05,
+    "elements": [
+     "t0760.000"
+    ],
+    "nets": [
+     "GNDPWR",
+     "-5V"
+    ],
+    "what": "cut t0760.000 in a disc r 0.05 mm at [336.79, 290.4]",
+    "why": "R24 (our fit), q12b-vco-01 place 'U13.3': the GND track ends at the IC13 outline line, the U13.3 pad (-5V) on its other side; our track end reached under the line, 0.08 mm from the pad. Trimmed 0.45 mm back.",
+    "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after",
+    "frame_png": "work/pilot2/vco/repairs/r12c-vco-02.png"
+   }
+  },
+  {
+   "id": "t13a-j-vr6",
+   "a": [
+    2937.96,
+    2592.51
+   ],
+   "b": [
+    2968.42,
+    2591.67
+   ],
+   "w_px": 8,
+   "a_mm": [
+    357.0,
+    315.1
+   ],
+   "b_mm": [
+    360.7,
+    315.0
+   ],
+   "why": "-5V band under the 'VR6' letters (y 314.4-316.2): halftone between V, R, 6 and continuous white strips above and below the band on both scans (helper A place 2).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/A2e-vr6.png"
+  },
+  {
+   "id": "t13a-j-hft-1",
+   "a": [
+    2795.32,
+    2283.8
+   ],
+   "b": [
+    2806.02,
+    2284.62
+   ],
+   "w_px": 4,
+   "a_mm": [
+    339.7,
+    277.6
+   ],
+   "b_mm": [
+    341.0,
+    277.7
+   ],
+   "why": "HI-FREQ_TRACK: the y 277.6 track runs under 'C40' (400 ppi: copper and ink only along the row, helper A place 3).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/A3a-hft-top.png"
+  },
+  {
+   "id": "t13a-j-hft-2",
+   "a": [
+    2806.03,
+    2288.74
+   ],
+   "b": [
+    2806.85,
+    2292.03
+   ],
+   "w_px": 4,
+   "a_mm": [
+    341.0,
+    278.2
+   ],
+   "b_mm": [
+    341.1,
+    278.6
+   ],
+   "why": "HI-FREQ_TRACK: the same track down under the '0' of C40 to the end of the R100.1 track.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/A3a-hft-top.png"
+  },
+  {
+   "id": "t13a-j-hft-3",
+   "a": [
+    2737.68,
+    2283.42
+   ],
+   "b": [
+    2752.5,
+    2283.41
+   ],
+   "w_px": 4,
+   "a_mm": [
+    332.7,
+    277.55
+   ],
+   "b_mm": [
+    334.5,
+    277.55
+   ],
+   "why": "HI-FREQ_TRACK: the y 277.6 track under the '9' of the label left of C40.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/A3a-hft-top.png"
+  },
+  {
+   "id": "t13a-j-c46-a",
+   "a": [
+    3190.75,
+    2587.84
+   ],
+   "b": [
+    3191.17,
+    2594.84
+   ],
+   "w_px": 4,
+   "a_mm": [
+    387.7,
+    314.55
+   ],
+   "b_mm": [
+    387.75,
+    315.4
+   ],
+   "why": "+5V: the D30 / D31 / R115 / U14.1 copper meets the top of the C46 outer ring outline, the C46.1 band is under it; halftone both sides on 400 ppi (helper A place 4).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/A4-c46.png"
+  },
+  {
+   "id": "t13a-j-c46-b",
+   "a": [
+    3205.58,
+    2588.24
+   ],
+   "b": [
+    3206.4,
+    2595.65
+   ],
+   "w_px": 3,
+   "a_mm": [
+    389.5,
+    314.6
+   ],
+   "b_mm": [
+    389.6,
+    315.5
+   ],
+   "why": "+5V: the R120.2 / c3221_2601 copper meets the same ring top from the right (helper A place 4).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/A4-c46.png"
+  },
+  {
+   "id": "t13a-j-width",
+   "a": [
+    2676.13,
+    2654.84
+   ],
+   "b": [
+    2683.55,
+    2655.66
+   ],
+   "w_px": 3,
+   "a_mm": [
+    325.2,
+    322.65
+   ],
+   "b_mm": [
+    326.1,
+    322.75
+   ],
+   "why": "J x 345.2 lower strip: a halftone row between the RANGE and WIDTH label lines joins it to N_e_t1489 (helper A place 5).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/A5a-width.png"
+  },
+  {
+   "id": "t13a-j-c36",
+   "a": [
+    2529.93,
+    2586.57
+   ],
+   "b": [
+    2529.52,
+    2591.93
+   ],
+   "w_px": 3,
+   "a_mm": [
+    307.45,
+    314.35
+   ],
+   "b_mm": [
+    307.4,
+    315.0
+   ],
+   "why": "J x 345.2 lower strip -> +14V: a 0.3 mm copper strip runs on right beside the C36 ring outline (helper A place 5).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/A5b-c36.png"
+  },
+  {
+   "id": "t13a-j-r28-a",
+   "a": [
+    996.89,
+    2268.38
+   ],
+   "b": [
+    990.31,
+    2270.85
+   ],
+   "w_px": 3,
+   "a_mm": [
+    121.3,
+    275.6
+   ],
+   "b_mm": [
+    120.5,
+    275.9
+   ],
+   "why": "J15-Pin_9: the R28.2 track and the bare track N_e_t0211 meet under the ink dot at (121.2, 275.6) (helper B place 2).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B1-r28.png"
+  },
+  {
+   "id": "t13a-j-r28-b",
+   "a": [
+    1022.41,
+    2257.66
+   ],
+   "b": [
+    1022.83,
+    2260.95
+   ],
+   "w_px": 3,
+   "a_mm": [
+    124.4,
+    274.3
+   ],
+   "b_mm": [
+    124.45,
+    274.7
+   ],
+   "why": "J15-Pin_9: N_e_t0211 cut by a dash of the J-1087 dashed line (halftone both sides).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B1-r28.png"
+  },
+  {
+   "id": "t13a-j-r28-c",
+   "a": [
+    996,
+    2230
+   ],
+   "b": [
+    1004,
+    2235
+   ],
+   "w_px": 3,
+   "a_mm": null,
+   "b_mm": null,
+   "why": "J15-Pin_9: N_e_t0211 crosses the R31 lead line into the R32.1 copper: on 400 ppi copper above the line at x <= 121.65 and below at x >= 122.2 (helper B place 2; ends set on the mask copper of both sides).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B1-r28.png, ../look/j15-r5.png"
+  },
+  {
+   "id": "t13a-j-r32-L",
+   "a": [
+    1084,
+    2233
+   ],
+   "b": [
+    1078,
+    2244
+   ],
+   "w_px": 5,
+   "a_mm": null,
+   "b_mm": null,
+   "why": "cf-37: the P18 track (J14-Pin_6) through the R32 zigzag, kept apart from the P19 track (the diagonal paper gap runs on under the zigzag; replaces stitches st-1083-2238 / st-1093-2238, whose hull filled the gap).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B3-r32.png"
+  },
+  {
+   "id": "t13a-j-r32-R",
+   "a": [
+    1097,
+    2233
+   ],
+   "b": [
+    1090,
+    2244
+   ],
+   "w_px": 5,
+   "a_mm": null,
+   "b_mm": null,
+   "why": "cf-37: the P19 / R35.2 track (+15V) through the R32 zigzag (see t13a-j-r32-L).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B3-r32.png"
+  },
+  {
+   "id": "t13a-j-r36",
+   "a": [
+    1075,
+    2432
+   ],
+   "b": [
+    1076,
+    2457
+   ],
+   "w_px": 5,
+   "a_mm": null,
+   "b_mm": null,
+   "why": "cf-37: the P18 track (x 1073-1079 px) runs on under the '6' of R36 and the R36 zigzag: 400 ppi halftone above, between and below the strokes; the 300 dpi prints the 0.8 mm between the 6 and the zigzag light (mask paper), so the joint is drawn whole ('forced'); paper on both sides of it on 400 ppi (helper B place 2).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B4-r36.png; work/task-12c/ascii.py 130.82,296.55 / 130.82,298.4"
+  },
+  {
+   "id": "t13a-j-r38",
+   "a": [
+    1075.26,
+    2517.01
+   ],
+   "b": [
+    1075.27,
+    2521.95
+   ],
+   "w_px": 4,
+   "a_mm": [
+    130.8,
+    305.8
+   ],
+   "b_mm": [
+    130.8,
+    306.4
+   ],
+   "why": "cf-37: the P18 track runs on under the R38 lead line into the block (piece 650) that J-1074-2545 leaves.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B5-r38.png"
+  },
+  {
+   "id": "t13a-j-r38-8",
+   "a": [
+    1076,
+    2501
+   ],
+   "b": [
+    1076,
+    2514
+   ],
+   "w_px": 5,
+   "a_mm": null,
+   "b_mm": null,
+   "why": "cf-37: the P18 column (x 1073-1080 px) runs on under the '8' of R38 (400 ppi: halftone in the counters of the 8, the band below the 8 at rows 2514-2517) to the R38 lead line; its left neighbour, the GND column, runs under the '3' with a white gap between 3 and 8 (cut t13a-cut-r38-gap).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/r38-zoom.png"
+  }
+ ],
  "no_joins": [
   {
    "id": "t11-cf-1024-sj-768-2734",
@@ -402,6 +908,312 @@
    "why": "Task 11 round 3: cf-7 (+5V vs +14V) -- after the Task 7 bridge there was rejected this joint re-made the same short; removing it separates the nets (no new open)",
    "decision": "no joint: ink",
    "checked": "Task 11: item-level test + 300 dpi crop x4"
+  },
+  {
+   "id": "t12b-sw-1733-2693",
+   "at": [
+    1732.6,
+    2692.7
+   ],
+   "why": "Task 12b round 1: this wide stitch (a pour / wide copper continued through an ink line) puts two nets of the orig netlist on one piece: cf-773 (GNDPWR / R57-Pad1) -- the item-level test of Task 11 (taking it out alone separates the pins)",
+   "checked": "work/task-12b/culprits.py + conflict_paths.py; work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-1032-2176",
+   "at": [
+    1031.7,
+    2176.4
+   ],
+   "why": "Task 12b round 1: this wide stitch (a pour / wide copper continued through an ink line) puts two nets of the orig netlist on one piece: cf-1 (+9V / J14-Pin_2) -- the item-level test of Task 11 (taking it out alone separates the pins)",
+   "checked": "work/task-12b/culprits.py + conflict_paths.py; work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-2521-2440",
+   "at": [
+    2520.7,
+    2439.8
+   ],
+   "why": "Task 12b round 1: this wide stitch (a pour / wide copper continued through an ink line) puts two nets of the orig netlist on one piece: cf-394 (+14V / J5-Pin_3) -- the item-level test of Task 11 (taking it out alone separates the pins)",
+   "checked": "work/task-12b/culprits.py + conflict_paths.py; work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-2582-2389",
+   "at": [
+    2582.2,
+    2388.6
+   ],
+   "why": "Task 12b round 1: this wide stitch (a pour / wide copper continued through an ink line) puts two nets of the orig netlist on one piece: cf-394 (+14V / J5-Pin_3) -- the item-level test of Task 11 (taking it out alone separates the pins)",
+   "checked": "work/task-12b/culprits.py + conflict_paths.py; work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-764-2716",
+   "at": [
+    763.7,
+    2715.8
+   ],
+   "why": "Task 12b round 1: this wide stitch (a pour / wide copper continued through an ink line) puts two nets of the orig netlist on one piece: cf-880 (GNDPWR / U1A+) -- the item-level test of Task 11 (taking it out alone separates the pins)",
+   "checked": "work/task-12b/culprits.py + conflict_paths.py; work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-1706-2692",
+   "at": [
+    1705.7,
+    2692.2
+   ],
+   "why": "Task 12b round 1: this wide stitch (a pour / wide copper continued through an ink line) puts two nets of the orig netlist on one piece: cf-773 (GNDPWR / R57-Pad1) -- the item-level test of Task 11 (taking it out alone separates the pins)",
+   "checked": "work/task-12b/culprits.py + conflict_paths.py; work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-953-2156",
+   "at": [
+    952.9,
+    2156.0
+   ],
+   "why": "Task 12b round 1: this wide stitch (a pour / wide copper continued through an ink line) puts two nets of the orig netlist on one piece: cf-1 (+9V / J14-Pin_2) -- the item-level test of Task 11 (taking it out alone separates the pins)",
+   "checked": "work/task-12b/culprits.py + conflict_paths.py; work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-2387-2453",
+   "at": [
+    2387.1,
+    2453.1
+   ],
+   "why": "Task 12b round 1: this wide stitch (a pour / wide copper continued through an ink line) puts two nets of the orig netlist on one piece: cf-71 (J5-Pin_3 / Q22-C) -- the item-level test of Task 11 (taking it out alone separates the pins)",
+   "checked": "work/task-12b/culprits.py + conflict_paths.py; work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-982-2284",
+   "at": [
+    981.9,
+    2284.1
+   ],
+   "why": "Task 12b round 1: this wide stitch (a pour / wide copper continued through an ink line) puts two nets of the orig netlist on one piece: cf-146 (J15-Pin_9 / U3B-) -- the item-level test of Task 11 (taking it out alone separates the pins)",
+   "checked": "work/task-12b/culprits.py + conflict_paths.py; work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-2514-2454",
+   "at": [
+    2514.1,
+    2454.2
+   ],
+   "why": "Task 12b round 1: this wide stitch (a pour / wide copper continued through an ink line) puts two nets of the orig netlist on one piece: cf-394 (+14V / J5-Pin_3) -- the item-level test of Task 11 (taking it out alone separates the pins)",
+   "checked": "work/task-12b/culprits.py + conflict_paths.py; work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-984-2346",
+   "at": [
+    984.5,
+    2345.5
+   ],
+   "why": "Task 12b round 1: this wide stitch (a pour / wide copper continued through an ink line) puts two nets of the orig netlist on one piece: cf-190 (U3B+ / U3B-) -- the item-level test of Task 11 (taking it out alone separates the pins)",
+   "checked": "work/task-12b/culprits.py + conflict_paths.py; work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-1289-2199",
+   "at": [
+    1288.9,
+    2198.8
+   ],
+   "why": "Task 12b round 1: this wide stitch (a pour / wide copper continued through an ink line) puts two nets of the orig netlist on one piece: cf-43 (+14V / D17-K) -- the item-level test of Task 11 (taking it out alone separates the pins)",
+   "checked": "work/task-12b/culprits.py + conflict_paths.py; work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-2050-2434",
+   "at": [
+    2050.4,
+    2433.7
+   ],
+   "why": "Task 12b round 1: this wide stitch lies on the shortest copper path of a net conflict it made appear: cf-7 (+5V R75.2 / U8-Q1a R80.2); a wide stitch is weaker evidence than the conflict -- left out (several paths, so the single-removal test of Task 11 does not name it)",
+   "checked": "work/task-12b/conflict_paths.py (path through the stitch); work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-3051-2352",
+   "at": [
+    3051.1,
+    2352.5
+   ],
+   "why": "Task 12b round 1: this wide stitch lies on the shortest copper path of a net conflict it made appear: cf-296 (J2-Pin_6 RV8.2#2 / J4-Pin_4); a wide stitch is weaker evidence than the conflict -- left out (several paths, so the single-removal test of Task 11 does not name it)",
+   "checked": "work/task-12b/conflict_paths.py (path through the stitch); work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-2635-2244",
+   "at": [
+    2634.5,
+    2244.1
+   ],
+   "why": "Task 12b round 1: this wide stitch lies on the shortest copper path of a net conflict it made appear: cf-52 (J3-Pin_3 / J4-Pin_3, wire pads 71 / 72); a wide stitch is weaker evidence than the conflict -- left out (several paths, so the single-removal test of Task 11 does not name it)",
+   "checked": "work/task-12b/conflict_paths.py (path through the stitch); work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12b-sw-882-2428",
+   "at": [
+    882.4,
+    2428.0
+   ],
+   "why": "Task 12b round 1: this wide stitch lies on the shortest copper path of a net conflict it made appear: cf-21 (-5V C10.2 / GNDPWR C10.1); a wide stitch is weaker evidence than the conflict -- left out (several paths, so the single-removal test of Task 11 does not name it)",
+   "checked": "work/task-12b/conflict_paths.py (path through the stitch); work/task-12b/conflicts/",
+   "kind": "wide"
+  },
+  {
+   "id": "t12c-sj-3023-2587",
+   "at": [
+    3023.11,
+    2587.5
+   ],
+   "why": "Task 12c q12b-vco-01: Task 8 joint sj-3023-2587 (0.5 mm, gap 1.2 mm) ran from the 'VR7' label up to the -5V copper of RV7.3 across a white strip above the label (400 ppi: paper over the whole width); with the fit it put -5V on the GND copper of R199.2 (J-2808-2630).",
+   "decision": "no joint: paper",
+   "checked": "Task 12c: 300 dpi and 400 ppi crops x9-x16 (work/task-12c/look.py), raw 400 ppi pixels (work/task-12c/ascii400.py); work/pilot2/decisions/vco-01-*.png"
+  },
+  {
+   "id": "t12c-sj-3018-2248",
+   "at": [
+    3018.18,
+    2247.82
+   ],
+   "why": "Task 12c q12b-vco-07 (opens subagent, checked): Task 8 joint sj-3018-2248 tied the GND vertical at x 366.8 to R111.2 (J3-Pin_5) along R111's lead line; 400 ppi: paper above and below the line.",
+   "decision": "no joint: paper",
+   "checked": "Task 12c: 300 dpi and 400 ppi crops x9-x16 (work/task-12c/look.py), raw 400 ppi pixels (work/task-12c/ascii400.py); work/task-12c/chk-sj3018.png, opens/f-r111-*.png"
+  },
+  {
+   "id": "t12c-sw-3044-2247",
+   "at": [
+    3043.6,
+    2247.0
+   ],
+   "kind": "wide",
+   "why": "Task 12c q12b-vco-08/10 (opens subagent, checked): wide stitch sw-3044-2247 joined two parallel vertical tracks along the R111 zigzag; 400 ppi: paper between the tracks above and below the zigzag (each track keeps its own stitch st-3037-2246 / st-3051-2248 through the zigzag).",
+   "checked": "Task 12c: 300 dpi and 400 ppi crops x9-x16 (work/task-12c/look.py), raw 400 ppi pixels (work/task-12c/ascii400.py); work/task-12c/chk-sw3044.png, opens/r-g302.png"
+  },
+  {
+   "id": "t13a-sw-3036-2616",
+   "at": [
+    3036.0,
+    2616.2
+   ],
+   "why": "wide stitch across the paper strip between the two tracks right of the 'O' of 'VCO' (O interior paper too; helper A place 1).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/A1-vco-O.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13a-sw-2794-2421",
+   "at": [
+    2794.4,
+    2421.4
+   ],
+   "why": "wide stitch through the '0' of '3340': its interior is paper, the two tracks (T1 -5V, T2 / U13.12 GND) only touch the ring (helper A place 2).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/A2a-sw2794.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13a-sw-2904-2573",
+   "at": [
+    2904.2,
+    2572.8
+   ],
+   "why": "wide stitch through the '3' of 'C43': the white strip between the -5V arm and the C43.1 / C42.2 ground runs on both sides of the 3 (helper A place 2).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/A2b-sw2904.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13a-sw-3065-2588",
+   "at": [
+    3064.8,
+    2587.7
+   ],
+   "why": "wide stitch along a stroke of the dashed VR31 box across a 0.55 mm paper strip seen on both sides of the stroke (helper A place 2).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/A2c-sw3065.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13a-sw-1083-2714",
+   "at": [
+    1082.7,
+    2714.2
+   ],
+   "why": "cf-37: wide stitch under the '9' of the '93' label: the white gap between the +15V band and the P93 track (-5V) runs above and below the label (helper B place 2).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B6-93.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13a-sj-993-2262",
+   "at": [
+    993.0,
+    2262.0
+   ],
+   "why": "J15-Pin_9 / +15V: Task 8 joint through the ink dot at (120.6, 275.4) joined R28.2 to the J-1087 land; paper / light strip above the dot on both scans; by Rev-A they are two nets (R28.2 J15-Pin_9, the land +15V to U3.8) -- if the copper there were common, this is its narrowest place (R22).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B1-r28.png"
+  },
+  {
+   "id": "t13a-sj-1084-2514",
+   "at": [
+    1084.0,
+    2514.5
+   ],
+   "why": "cf-37: Task 8 joint at the start of the R38 zigzag from P18's band below the '8' to the +15V column; the paper gap 131.6-132.3 runs on under the zigzag (helper B place 2; before the cut t13a-cut-r38-gap the same crossing was joint sj-1086-2520).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B5-r38.png, ../look/r38-zoom.png"
+  },
+  {
+   "id": "t13a-st-1083-2238",
+   "at": [
+    1083.0,
+    2238.5
+   ],
+   "why": "cf-37: stitch hull through the R32 zigzag filled the gap between the P18 and P19 tracks; replaced by t13a-j-r32-L / -R.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B3-r32.png"
+  },
+  {
+   "id": "t13a-st-1093-2238",
+   "at": [
+    1093.0,
+    2238.5
+   ],
+   "why": "cf-37: see t13a-st-1083-2238.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B3-r32.png"
+  },
+  {
+   "id": "t13a-sw-1074-2239",
+   "at": [
+    1073.6,
+    2238.9
+   ],
+   "why": "cf-37: wide stitch in the R32 zigzag filled the diagonal paper gap between the P17 track (GND, x 1067-1074 px above / 1061-1067 below) and the P18 track (1080-1087 / 1072-1080); the P17 track keeps its own crossing (Task 7 restored pixels).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/cf37-r2.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13a-sw-1064-2366",
+   "at": [
+    1063.8,
+    2366.4
+   ],
+   "why": "cf-37: wide stitch along the R35 zigzag joined the two vertical columns (x ~128.9 GND / P17 side and ~129.8 P18 side); the white gap between them runs above and below the zigzag on 400 ppi; the left column keeps its face stitch st-1058-2368.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/cf37-2867.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13a-sw-1077-2369",
+   "at": [
+    1077.1,
+    2368.9
+   ],
+   "why": "cf-37: wide stitch along the R35 lead line joined the P18 column (x ~130.5) to the +15V band of R35.2 (x >= 131.6); white gap between them above and below the line on 400 ppi.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/cf37-2873.png",
+   "kind": "wide"
   }
  ],
  "pieces_ink": [
@@ -432,16 +1244,6 @@
     2742
    ],
    "why": "Task 11: cf-1043 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
-   "decision": "ink",
-   "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
-  },
-  {
-   "id": "t11-cf-167-piece-963-2284",
-   "at": [
-    963,
-    2284
-   ],
-   "why": "Task 11: cf-167 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
    "decision": "ink",
    "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
   },
@@ -614,6 +1416,148 @@
    "why": "Task 11 round 2: cf-539 (Q5.2 vs Q6 base) -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (the Task 7 bridge rejected in round 1 was then accepted by a Task 8 rule)",
    "decision": "ink",
    "checked": "Task 11: item-level test on the rebuilt 9a copper + 300 dpi crop x4"
+  },
+  {
+   "id": "t12c-c25-letters",
+   "at": [
+    1992.8,
+    2452.5
+   ],
+   "why": "Task 12c q12b-gap4-01: the letters 'C25' stand on the white gap between the +5V band (C25.1, R75.2, CPU) and the GND band (C25.2, then U10.11-15): both scans show the gap running between the letters and on past them. The Task 8 piece was accepted as 'boundary_irrelevant' (one group had no drill hole) and joined +5V and GNDPWR.",
+   "decision": "ink",
+   "checked": "Task 12c: 300 dpi and 400 ppi crops x9-x16 (work/task-12c/look.py), raw 400 ppi pixels (work/task-12c/ascii400.py); work/pilot2/decisions/gap4-01-*.png"
+  },
+  {
+   "id": "t12c-ic12-body",
+   "at": [
+    2480.5625,
+    2317.125
+   ],
+   "why": "Task 12c q12b-gap4-02: as t12c-ic12-notch, the piece below the notch (accepted as 'boundary_irrelevant') joined the U12A+ and +5V tracks across the paper strip seen on the 400 ppi.",
+   "decision": "ink",
+   "checked": "Task 12c: 300 dpi and 400 ppi crops x9-x16 (work/task-12c/look.py), raw 400 ppi pixels (work/task-12c/ascii400.py); work/pilot2/decisions/gap4-02-*.png"
+  },
+  {
+   "id": "t12c-ic12-r85",
+   "at": [
+    2467.0,
+    2382.0
+   ],
+   "why": "Task 12c q12b-gap4-01 (opens2 subagent, checked): this Task 8 piece ('boundary_irrelevant') joined the U12.4 band (GND) and R85.2 (Q22-B) across the IC12 bottom outline at y 289.45: above the line copper only at x >= 300.25, below it only at x <= 299.9 -- they never face each other, not copper under ink.",
+   "decision": "ink",
+   "checked": "Task 12c: 300 dpi and 400 ppi crops x9-x16 (work/task-12c/look.py), raw 400 ppi pixels (work/task-12c/ascii400.py); work/task-12c/opens2/p1-ic12-r85.png"
+  },
+  {
+   "id": "t13a-ink-b235",
+   "at": [
+    884.0,
+    2407.0
+   ],
+   "mm": [
+    107.58,
+    292.49
+   ],
+   "decision": "ink",
+   "why": "Task 8 boundary piece ('irrelevant', bare side): an ink speck in a white gap between two copper areas on 400 ppi.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/work/task-13a/bnd400/top-*.png (bnd400.py), #235"
+  },
+  {
+   "id": "t13a-ink-b359",
+   "at": [
+    1221.0,
+    2505.0
+   ],
+   "mm": [
+    148.49,
+    304.36
+   ],
+   "decision": "ink",
+   "why": "Task 8 boundary piece: the line runs along the left copper; paper between the line and the right copper on 400 ppi.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/work/task-13a/bnd400/top-*.png (bnd400.py), #359"
+  },
+  {
+   "id": "t13a-ink-b24",
+   "at": [
+    1116.0,
+    2199.0
+   ],
+   "mm": [
+    135.77,
+    267.15
+   ],
+   "decision": "ink",
+   "why": "cf-37: Task 8 boundary piece under the board-edge line joined P18 (above) to band 2 / P19 (below); paper column 135.84-136.56 above and 135.2-136.1 below the line (helper B place 2).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/work/task-13a/bnd400/top-*.png (bnd400.py), #24"
+  },
+  {
+   "id": "t13a-ink-b249",
+   "at": [
+    1175.0,
+    2421.0
+   ],
+   "mm": [
+    142.88,
+    294.18
+   ],
+   "decision": "ink",
+   "why": "Task 8 boundary piece at the 'C' of 'C16': the C counter is paper on 400 ppi -- letters on the gap.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/work/task-13a/bnd400/top-*.png (bnd400.py), #249"
+  },
+  {
+   "id": "t13a-ink-b584",
+   "at": [
+    2507.0,
+    2655.0
+   ],
+   "mm": [
+    304.66,
+    322.66
+   ],
+   "decision": "ink",
+   "why": "Task 8 boundary piece: the hook of a 'J' label over the white gap above the lower track.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/work/task-13a/bnd400/top-*.png (bnd400.py), #584"
+  },
+  {
+   "id": "t13a-ink-b323",
+   "at": [
+    1082.0,
+    2480.0
+   ],
+   "mm": [
+    131.5,
+    301.3
+   ],
+   "decision": "ink",
+   "why": "cf-37: Task 8 boundary piece ('same') at the foot of the '7' of R37 joined the P18 column (x ~130.9) to the +15V column (x ~132.2); 400 ppi: the paper gap between the columns runs from the 7 down to the R37 zigzag.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/cf37-mid.png"
+  },
+  {
+   "id": "t13a-ink-b328",
+   "at": [
+    1069.0,
+    2482.0
+   ],
+   "mm": [
+    129.9,
+    301.5
+   ],
+   "decision": "ink",
+   "why": "cf-37: Task 8 boundary piece ('bare') at the foot of the '3' of R37 joined the GND column (P17 / R38.1, x ~129.3) to the P18 column; paper gap between them on 400 ppi.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/cf37-mid.png"
+  },
+  {
+   "id": "t13a-ink-b551",
+   "at": [
+    775.0,
+    2638.0
+   ],
+   "mm": [
+    94.36,
+    320.47
+   ],
+   "decision": "ink",
+   "why": "Task 8 boundary piece: a dash of the J-833-2637 dashed line lying across the paper gap between two diagonal tracks.",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/work/task-13a/bnd400/top-*.png (bnd400.py), #551"
   }
  ],
  "reviewed": [
@@ -913,6 +1857,62 @@
    "decision": "ink",
    "checked": "Task 11: decided by nets -- the two copper groups the piece would join carry (same / different) nets of the orig netlist on the Task 11 copper; Task 8 crops work/joins-review/",
    "resolves": "rv-boundary-763-2734"
+  },
+  {
+   "id": "t12c-rv-boundary-2710-2442",
+   "at": [
+    2710,
+    2444.5
+   ],
+   "resolves": "rv-boundary-2710-2442",
+   "what": "Task 8 boundary candidate: the strokes of the label C37 between the PWM_CTRL copper (C37.2, upper band) and the HARD_SYNC copper (C38.2)",
+   "why": "Task 12c q12b-vco-02: replaces bridge_accept t8-boundary-2710-2442-1 / -2 (Task 8, 300 dpi crops only: 'strokes of the label C37/C38 printed over copper', 'copper continues under the line'). On the 400 ppi the inside of the letter 'C' left of the accepted stroke is white paper (400 px rows 3246-3254), and a white strip separates the upper band from the C38.2 pad copper right of the stroke (rows 3243-3246): copper on one side of the stroke only. Accepted, the strokes joined PWM_CTRL and HARD_SYNC (Task 11 cf-510), which Rev-A and the sheet keep apart.",
+   "decision": "ink",
+   "checked": "Task 12c: 300 dpi / 400 ppi crops x12-x16 (work/task-12c/look.py), raw 400 ppi pixels (work/task-12c/ascii400.py); work/pilot2/decisions/vco-02-*.png",
+   "replaced": [
+    {
+     "id": "t8-boundary-2710-2442-1",
+     "at": [
+      2710,
+      2442
+     ],
+     "why": "strokes of the label C37/C38 printed over copper",
+     "decision": "copper continues under the line",
+     "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
+     "resolves": "rv-boundary-2710-2442"
+    },
+    {
+     "id": "t8-boundary-2710-2442-2",
+     "at": [
+      2710,
+      2447
+     ],
+     "why": "strokes of the label C37/C38 printed over copper",
+     "decision": "copper continues under the line",
+     "checked": "Task 8: 300 dpi crops x3 and x6 (grey scan + mask overlay); the rule left it as a boundary candidate (one-sided copper along the line >= 1 mm) between two copper groups that both hold drill holes",
+     "resolves": "rv-boundary-2710-2442"
+    }
+   ]
+  },
+  {
+   "id": "t13a-rv-u3-8",
+   "at": [
+    963,
+    2284
+   ],
+   "decision": "copper continues under the line",
+   "why": "+15V to U3.8: the diagonal track from the J-1087 land crosses the R30 zigzag into the U3.8 copper -- halftone on both sides on 400 ppi (helper B place 2). Task 11 had kept this Task 8 'copper' piece as ink by nets only (cf-167: the track then carried J15-Pin_9 through the wrong ink-dot joint, now vetoed by t13a-sj-993-2262); the piece is copper again (record t11-cf-167-piece-963-2284 withdrawn).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B2-u3-8.png",
+   "replaces": {
+    "id": "t11-cf-167-piece-963-2284",
+    "at": [
+     963,
+     2284
+    ],
+    "why": "Task 11: cf-167 -- removing it separates the nets of that copper (no new open); the netlist (orig = Rev-A nets) has no such connection (Task 8 'copper' piece)",
+    "decision": "ink",
+    "checked": "Task 11: item-level test on the 9a copper (each Task 7/8 inferred piece removed in turn, pads re-assigned, conflicts and opens counted) + 300 dpi crop x4 (work/nets-frames/items-*.png)"
+   }
   }
  ],
  "nets": [
@@ -1189,6 +2189,1040 @@
     "/-18V MAXIMUM"
    ],
    "why": "D1 / 6b-2: the orig power corner (T1, TR1, TR2 ... replaced by the DC-DC block, not placed yet); Roland copper there differs by design -- adaptations.md, compared separately"
+  },
+  {
+   "id": "t12c-J-2748-2526",
+   "kind": "jumper",
+   "jumper": "J-2748-2526",
+   "decision": "not J",
+   "why": "Task 12c q12b-vco-04: the dashed line from c2748_2526 (= R199.1 since pf12b-R199.1) down to the U13.8 track is part of the dashed R199 drawing (dashed box with the zigzag of R199 and an arrow), not a wire: as a J it joined HI-FREQ_TRACK (U13.7, R199.1) and J5-Pin_1 (U13.8), which Rev-A keeps apart (R22)."
+  },
+  {
+   "id": "t12c-J-3007-2286",
+   "kind": "jumper",
+   "jumper": "J-3007-2286",
+   "decision": "not J",
+   "why": "Task 12c q12b-vco-06/07/09: Task 8 ended this J at (365.66, 282.25), where a dash lies on the J4-Pin_4 band; the dashed line goes on to about (365.77, 288.69) next to the RV8.3 hole. Its via there broke the clearance to two tracks and put J3-Pin_5 on a fleck of the J4-Pin_4 band. The real far end puts GND on the VR8 end-3 copper (Rev-A: RV8.3 not connected) -- part of the VR8 / B02 question to the user."
+  },
+  {
+   "id": "t12c-J-gap4-287",
+   "kind": "link",
+   "wire": true,
+   "a": [
+    287.45,
+    296.32
+   ],
+   "b": [
+    287.55,
+    306.85
+   ],
+   "why": "Task 12c q12b-gap4-01 (opens2 subagent, checked): a dashed line with its 'J' label at x 287.5 that Task 8 did not take as a J: from the drill hole at (287.45, 296.32) in the GND land of U10 / Q22.1 down to the end of the last dash inside the big GND pour (no drill visible there, as at J-2282-2470): a wire, both ends GNDPWR (Rev-A).",
+   "checked": "work/task-12c/opens2/p1-gap4-dash.png, p1-twoJ.png"
+  },
+  {
+   "id": "t12c-J-ribbon-268",
+   "kind": "link",
+   "wire": true,
+   "a": [
+    108.2,
+    268.5
+   ],
+   "b": [
+    118.16,
+    268.39
+   ],
+   "why": "Task 12c q12b-ribbon1-12-03 (opens2 subagent, checked): a horizontal dashed line with a 'J' label at y 268.9 that Task 8 did not take: from hole c0889_2210 (R16.1 / P9 copper) to a clear drill at (118.16, 268.39) on the R32.1 copper -- both Net-(J15-Pin_9) in Rev-A.",
+   "checked": "work/task-12c/opens2/p3-J1-ends.png"
+  },
+  {
+   "id": "t13a-J-vr8",
+   "kind": "link",
+   "wire": true,
+   "a": [
+    365.3911,
+    277.897
+   ],
+   "b": [
+    367.9773,
+    287.0347
+   ],
+   "why": "R25 1A (q12c-vco-01 -> A): the dashed line from hole c3007_2286 (P69 GND land) down x 365.4-365.8 ends on the copper of the VR8 end-3 ring (365.77, 288.69); the wire runs from c3007_2286 to that ring's hole c3028_2361 (no other hole at the dash end on either scan). Replaces J-3007-2286 (t12c, ended wrong).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/vr8-now.png, ../look/vr8-bottom.png"
+  },
+  {
+   "id": "t13a-J-3678-2494",
+   "kind": "jumper",
+   "jumper": "J-3678-2494",
+   "decision": "not J",
+   "why": "Task 13a J review: the dashed line from c3678_2494 down to a T on the bottom edge is the centre line of the dashed VR32 (VCA OFFSET) trimmer drawing (rounded top, box, holes c3678_2494 / c3658_2576 / c3698_2576), no 'J' label; Task 11 took it ('a bare piece gets +14V').",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../jlook/j3678.png, ../jlook/j3678w.png, ../jsheets/all-04.png"
+  },
+  {
+   "id": "t13a-J-3098-2493",
+   "kind": "jumper",
+   "jumper": "J-3098-2493",
+   "decision": "not J",
+   "why": "Task 13a J review (brief: check J-3098-2493): the dashed line from c3098_2493 ends in an arrow head under the dashed arc of VR31 -- the wiper arrow of the dashed VR31 drawing, not a wire (Task 11 dropped it by nets: +15V / GNDPWR).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../jsheets/all-04.png; helper B b2-p74down.png"
+  }
+ ],
+ "repairs": [
+  {
+   "id": "r12-gap4-01",
+   "window": "gap4",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    287.7264,
+    304.6871
+   ],
+   "r_mm": 0.12,
+   "elements": [
+    "t1227.001"
+   ],
+   "nets": [
+    "+14V",
+    "GNDPWR"
+   ],
+   "what": "cut the 9c track t1227.001 (0.4 mm wide) at the ink line: 0.24 mm of copper axis go (gap 0.24 mm), t1227.000 and the rest stay",
+   "why": "R22/R23: the region copper joins +14V (R83.1, R84.1, holes) and GNDPWR (U10.11-15, holes) through the branch t1227; along t1227.001 the scan shows ink, not copper (samples t 0.17-0.50); Rev-A has no such connection -> cut at the shortest place (the ink stretch), nothing else moved",
+   "checked": "winboard.ScanLook along t1227.001 (C C C i x9 C ...); no predicted pad on the conflict (test without 5b predictions: the conflict stays)",
+   "frame_png": "work/pilot2/gap4/repairs/r12-gap4-01.png"
+  },
+  {
+   "id": "r12-ribbon1-12-01",
+   "window": "ribbon1-12",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    107.1184,
+    274.2392
+   ],
+   "b": [
+    106.9543,
+    274.2374
+   ],
+   "width_mm": 0.8,
+   "comp": 182,
+   "nets": [
+    "Net-(J14-Pin_2)"
+   ],
+   "what": "new track 0.164 mm x 0.8 mm joining two pieces of Net-(J14-Pin_2)",
+   "why": "R23: a break under the ink; scan along the join: copper 0.0, ink 1.0, paper 0.0 (longest paper run 0.0 mm); no foreign copper within width/2 + 0.2 mm",
+   "checked": "winboard.open_candidates (Kruskal over the shortest joins of the net's pieces in the window)",
+   "frame_png": "work/pilot2/ribbon1-12/repairs/r12-ribbon1-12-01.png"
+  },
+  {
+   "id": "r12-vco-01",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    367.7459,
+    308.9804
+   ],
+   "b": [
+    368.251,
+    308.9778
+   ],
+   "width_mm": 0.6,
+   "comp": 582,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "new track 0.505 mm x 0.6 mm joining two pieces of GNDPWR",
+   "why": "R23: a break under the ink; scan along the join: copper 0.143, ink 0.857, paper 0.0 (longest paper run 0.0 mm); no foreign copper within width/2 + 0.2 mm",
+   "checked": "winboard.open_candidates (Kruskal over the shortest joins of the net's pieces in the window)",
+   "frame_png": "work/pilot2/vco/repairs/r12-vco-01.png"
+  },
+  {
+   "id": "r12-vco-02",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    346.054,
+    285.016
+   ],
+   "b": [
+    345.4373,
+    284.7933
+   ],
+   "width_mm": 0.6,
+   "comp": 310,
+   "nets": [
+    "+15V"
+   ],
+   "what": "new track 0.656 mm x 0.6 mm joining two pieces of +15V",
+   "why": "R23: a break under the ink; scan along the join: copper 0.056, ink 0.778, paper 0.167 (longest paper run 0.116 mm); no foreign copper within width/2 + 0.2 mm",
+   "checked": "winboard.open_candidates (Kruskal over the shortest joins of the net's pieces in the window)",
+   "frame_png": "work/pilot2/vco/repairs/r12-vco-02.png"
+  },
+  {
+   "id": "r12-vco-03",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    329.8711,
+    288.7274
+   ],
+   "b": [
+    329.8388,
+    288.8662
+   ],
+   "width_mm": 1.27,
+   "comp": 281,
+   "nets": [
+    "-5V"
+   ],
+   "what": "new track 0.142 mm x 1.27 mm joining two pieces of -5V",
+   "why": "R23: a break under the ink; scan along the join: copper 0.0, ink 1.0, paper 0.0 (longest paper run 0.0 mm); no foreign copper within width/2 + 0.2 mm",
+   "checked": "winboard.open_candidates (Kruskal over the shortest joins of the net's pieces in the window)",
+   "frame_png": "work/pilot2/vco/repairs/r12-vco-03.png"
+  },
+  {
+   "id": "r12-vco-04",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    324.3093,
+    313.9222
+   ],
+   "b": [
+    323.5376,
+    313.8077
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "Net-(U11B--)"
+   ],
+   "what": "new track 0.78 mm x 0.6 mm joining two pieces of Net-(U11B--)",
+   "why": "R23: Rev-A needs the connection (paper on the scan); scan along the join: copper 0.048, ink 0.0, paper 0.952 (longest paper run 0.78 mm); no foreign copper within width/2 + 0.2 mm",
+   "checked": "winboard.open_candidates (Kruskal over the shortest joins of the net's pieces in the window)",
+   "frame_png": "work/pilot2/vco/repairs/r12-vco-04.png"
+  },
+  {
+   "id": "r12-vco-05",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    362.005,
+    287.8634
+   ],
+   "b": [
+    362.0521,
+    287.8634
+   ],
+   "width_mm": 0.4,
+   "comp": 435,
+   "nets": [
+    "Net-(U13-FREQ_CTRL)"
+   ],
+   "what": "new track 0.047 mm x 0.4 mm joining two pieces of Net-(U13-FREQ_CTRL)",
+   "why": "R23: a break under the ink; scan along the join: copper 1.0, ink 0.0, paper 0.0 (longest paper run 0.0 mm); no foreign copper within width/2 + 0.2 mm",
+   "checked": "winboard.open_candidates (Kruskal over the shortest joins of the net's pieces in the window)",
+   "frame_png": "work/pilot2/vco/repairs/r12-vco-05.png"
+  },
+  {
+   "id": "r12-vco-06",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    360.0216,
+    267.913
+   ],
+   "b": [
+    362.6146,
+    267.0959
+   ],
+   "width_mm": 0.6,
+   "comp": 65,
+   "nets": [
+    "Net-(J3-Pin_7)"
+   ],
+   "what": "new track 2.719 mm x 0.6 mm joining two pieces of Net-(J3-Pin_7)",
+   "why": "R23: Rev-A needs the connection (paper on the scan); scan along the join: copper 0.261, ink 0.522, paper 0.217 (longest paper run 0.28 mm); no foreign copper within width/2 + 0.2 mm",
+   "checked": "winboard.open_candidates (Kruskal over the shortest joins of the net's pieces in the window)",
+   "frame_png": "work/pilot2/vco/repairs/r12-vco-06.png"
+  },
+  {
+   "id": "r12-vco-07",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    356.4764,
+    272.2802
+   ],
+   "b": [
+    359.4343,
+    272.9063
+   ],
+   "width_mm": 0.6,
+   "comp": 62,
+   "nets": [
+    "Net-(J3-Pin_4)"
+   ],
+   "what": "new track 3.023 mm x 0.6 mm joining two pieces of Net-(J3-Pin_4)",
+   "why": "R23: Rev-A needs the connection (paper on the scan); scan along the join: copper 0.0, ink 0.675, paper 0.325 (longest paper run 0.637 mm); no foreign copper within width/2 + 0.2 mm",
+   "checked": "winboard.open_candidates (Kruskal over the shortest joins of the net's pieces in the window)",
+   "frame_png": "work/pilot2/vco/repairs/r12-vco-07.png"
+  },
+  {
+   "id": "r12-vco-08",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    376.5734,
+    276.8389
+   ],
+   "b": [
+    377.1488,
+    276.9267
+   ],
+   "width_mm": 1.27,
+   "comp": 110,
+   "nets": [
+    "Net-(C45-Pad1)"
+   ],
+   "what": "new track 0.582 mm x 1.27 mm joining two pieces of Net-(C45-Pad1)",
+   "why": "R23: Rev-A needs the connection (paper on the scan); scan along the join: copper 0.625, ink 0.0, paper 0.375 (longest paper run 0.233 mm); no foreign copper within width/2 + 0.2 mm",
+   "checked": "winboard.open_candidates (Kruskal over the shortest joins of the net's pieces in the window)",
+   "frame_png": "work/pilot2/vco/repairs/r12-vco-08.png"
+  },
+  {
+   "id": "r12b-vco-01",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    338.2724,
+    283.3972
+   ],
+   "b": [
+    338.3248,
+    283.3389
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "new track 0.078 mm x 0.6 mm joining two pieces of GNDPWR",
+   "why": "R23: a break under the ink; scan along the join: copper 0.0, ink 1.0, paper 0.0 (longest paper run 0.0 mm); no foreign copper within width/2 + 0.2 mm; neither piece holds a net conflict",
+   "checked": "winboard.auto_bridges (Task 12b: open_candidates on the rebuilt copper)",
+   "frame_png": "work/pilot2/vco/repairs/r12b-vco-01.png"
+  },
+  {
+   "id": "r12b-vco-02",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    335.0206,
+    281.7469
+   ],
+   "b": [
+    335.3213,
+    281.6869
+   ],
+   "width_mm": 1.0,
+   "comp": null,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "new track 0.307 mm x 1.0 mm joining two pieces of GNDPWR",
+   "why": "R23: a break under the ink; scan along the join: copper 0.0, ink 1.0, paper 0.0 (longest paper run 0.0 mm); no foreign copper within width/2 + 0.2 mm; neither piece holds a net conflict",
+   "checked": "winboard.auto_bridges (Task 12b: open_candidates on the rebuilt copper)",
+   "frame_png": "work/pilot2/vco/repairs/r12b-vco-02.png"
+  },
+  {
+   "id": "r12b-vco-03",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    320.0241,
+    294.6568
+   ],
+   "b": [
+    320.09,
+    294.3899
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "Net-(R99-Pad2)"
+   ],
+   "what": "new track 0.275 mm x 0.6 mm, hop 1 of 2 joining two pieces of Net-(R99-Pad2) (through bare copper)",
+   "why": "R23: a break under the ink; scan along the join: copper 0.25, ink 0.75, paper 0.0 (longest paper run 0.0 mm); no foreign copper within width/2 + 0.2 mm; no piece of a net conflict",
+   "checked": "winboard.unconnected_bridges (Task 12b: chain through bare pieces, KiCad unconnected pair inside the window)",
+   "frame_png": "work/pilot2/vco/repairs/r12b-vco-03.png"
+  },
+  {
+   "id": "r12b-vco-04",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    320.7235,
+    293.6996
+   ],
+   "b": [
+    320.7698,
+    292.3912
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(R99-Pad2)"
+   ],
+   "what": "new track 1.309 mm x 0.4 mm, hop 2 of 2 joining two pieces of Net-(R99-Pad2) (through bare copper)",
+   "why": "R23: a break under the ink; scan along the join: copper 0.0, ink 1.0, paper 0.0 (longest paper run 0.0 mm); no foreign copper within width/2 + 0.2 mm; no piece of a net conflict",
+   "checked": "winboard.unconnected_bridges (Task 12b: chain through bare pieces, KiCad unconnected pair inside the window)",
+   "frame_png": "work/pilot2/vco/repairs/r12b-vco-04.png"
+  },
+  {
+   "id": "r12b-vco-05",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    317.3358,
+    282.2765
+   ],
+   "b": [
+    317.2277,
+    282.337
+   ],
+   "width_mm": 1.27,
+   "comp": null,
+   "nets": [
+    "Net-(C35-Pad2)"
+   ],
+   "what": "new track 0.124 mm x 1.27 mm, hop 1 of 1 joining two pieces of Net-(C35-Pad2) (through bare copper)",
+   "why": "R23: a break under the ink; scan along the join: copper 0.2, ink 0.8, paper 0.0 (longest paper run 0.0 mm); no foreign copper within width/2 + 0.2 mm; no piece of a net conflict",
+   "checked": "winboard.unconnected_bridges (Task 12b: chain through bare pieces, KiCad unconnected pair inside the window)",
+   "frame_png": "work/pilot2/vco/repairs/r12b-vco-05.png"
+  },
+  {
+   "id": "r12b-vco-06",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    378.8154,
+    279.028
+   ],
+   "b": [
+    378.9841,
+    279.3496
+   ],
+   "width_mm": 1.5,
+   "comp": null,
+   "nets": [
+    "Net-(C45-Pad1)"
+   ],
+   "what": "new track 0.363 mm x 1.5 mm joining two pieces of Net-(C45-Pad1)",
+   "why": "R23: a break under the ink; scan along the join: copper 0.273, ink 0.727, paper 0.0 (longest paper run 0.0 mm); no foreign copper within width/2 + 0.2 mm; neither piece holds a net conflict",
+   "checked": "winboard.auto_bridges (Task 12b: open_candidates on the rebuilt copper)",
+   "frame_png": "work/pilot2/vco/repairs/r12b-vco-06.png"
+  },
+  {
+   "id": "r12c-gap4-01",
+   "window": "gap4",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    279.82,
+    299.35
+   ],
+   "r_mm": 0.15,
+   "elements": [
+    "t1001.001"
+   ],
+   "nets": [
+    "+5V",
+    "+14V"
+   ],
+   "what": "cut t1001.001 in a disc r 0.15 mm at [279.82, 299.35]",
+   "why": "R22/R23, q12b-gap4-01: on both scans the +5V copper (CPU band U6.26 / U8.16, through the C25 outline, the band with R75.2, the pour by TR22) runs on without a break into the 1.5 mm track to R83.1 / R84.1 (+14V by Rev-A and the sheet); no gap at the C25 outline, the dashed J lines or the taper. Cut at the narrowest place: the track 1.2 mm below the taper (gap 0.3 mm); the pour, the bands and the R83/R84 track stay.",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after",
+   "frame_png": "work/pilot2/gap4/repairs/r12c-gap4-01.png"
+  },
+  {
+   "id": "r12c-gap4-02",
+   "window": "gap4",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    238.77,
+    298.0
+   ],
+   "r_mm": 0.15,
+   "elements": [
+    "t1000.000",
+    "t1000.001",
+    "t1000.002"
+   ],
+   "nets": [
+    "+5V",
+    "GNDPWR"
+   ],
+   "what": "cut t1000.000, t1000.001, t1000.002 in a disc r 0.15 mm at [238.77, 298.0]",
+   "why": "R24 (our fit), q12b-gap4-01: the left end of the GND band (C25.2) was fitted as a 1.5 mm stub whose round end reached 0.25 mm over the white gap that separates it from the +5V band (C25.1) at the C25 outline; trimmed back to the gap edge (end at y 298.15, gap edge 298.26 on the scan).",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after",
+   "frame_png": "work/pilot2/gap4/repairs/r12c-gap4-02.png"
+  },
+  {
+   "id": "r12c-vco-01",
+   "window": "vco",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    356.35,
+    302.38
+   ],
+   "r_mm": 0.2,
+   "elements": [
+    "t1089.000",
+    "t1089.001"
+   ],
+   "nets": [
+    "Net-(C43-Pad2)",
+    "Net-(R106-Pad1)"
+   ],
+   "what": "cut t1089.000, t1089.001 in a disc r 0.2 mm at [356.35, 302.38]",
+   "why": "R22/R23/R24, q12b-vco-05: the track from R105.1 (C43-Pad2) ran on under the R106 label up the R106 lead line to the R106.1 pad (R106-Pad1). On the 400 ppi the lead line has paper on its right, and between the '1' and 'R' of the label the copper is broken by white; 9a keeps the two apart (2 px of paper). Cut the track end back to x 355.87 (>= 0.25 mm from the R106.1 pad and its stub).",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-01.png"
+  },
+  {
+   "id": "r12c-vco-03",
+   "window": "vco",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    327.82,
+    320.91
+   ],
+   "r_mm": 0.1,
+   "elements": [
+    "t1236.013"
+   ],
+   "nets": [
+    "Net-(J5-Pin_1)",
+    "GNDPWR"
+   ],
+   "what": "cut t1236.013 in a disc r 0.1 mm at [327.82, 320.91]",
+   "why": "R24 (our fit), q12b-vco-06 place 1: the J5-Pin_1 track under the letters 'RANGE' ended 0.15 mm from the GND pour above; on the 400 ppi a paper strip separates the pour from the letters. The last 0.31 mm element (over that strip) goes.",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-03.png"
+  },
+  {
+   "id": "r12c-ribbon1-12-01",
+   "window": "ribbon1-12",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    110.4889,
+    279.6019
+   ],
+   "b": [
+    110.4791,
+    279.4927
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "N_e_t0405.000",
+    "Net-(J14-Pin_2)"
+   ],
+   "what": "new track 0.110 mm x 0.4 mm joining N_e_t0405.000 and Net-(J14-Pin_2)",
+   "why": "R23 (copper under ink), q12b-ribbon1-12-02 place 2: the bare piece inside the IC3 outline corner is the U3.1 copper (J14-Pin_2) seen on the inner side of the outline lines (400 ppi: halftone on both sides); joined.",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after",
+   "frame_png": "work/pilot2/ribbon1-12/repairs/r12c-ribbon1-12-01.png"
+  },
+  {
+   "id": "r12c-vco-04",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    331.1584,
+    297.5823
+   ],
+   "b": [
+    331.1641,
+    297.6401
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "N_e_t0968.000",
+    "Net-(U13-HARD_SYNC)"
+   ],
+   "what": "new track 0.058 mm x 0.6 mm joining N_e_t0968.000 and Net-(U13-HARD_SYNC)",
+   "why": "R23 (copper under ink), q12b-vco-06 places 3-4: the bare piece inside the letter 'C' of the C38 label is the C38.2 pad copper (HARD_SYNC) seen through the letter; joined to it.",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-04.png"
+  },
+  {
+   "id": "r12c-vco-05",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    347.0917,
+    306.7672
+   ],
+   "b": [
+    347.0817,
+    306.7953
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "GNDPWR",
+    "N_e_t1211.000"
+   ],
+   "what": "new track 0.030 mm x 0.6 mm joining N_e_t1211.000 and GNDPWR",
+   "why": "R23 (copper under ink), q12b-vco-06 place 5: the bare piece inside the letter 'C' of the C42 label is the GND copper below seen through the letter; joined to it.",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-05.png"
+  },
+  {
+   "id": "r12c-vco-06",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    363.7424,
+    265.6425
+   ],
+   "b": [
+    365.2432,
+    265.7466
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "GNDPWR",
+    "N_e_t0037.000"
+   ],
+   "what": "new track 1.504 mm x 0.4 mm joining GNDPWR and N_e_t0037.000",
+   "why": "R23 (copper under ink), q12b-vco-07: the P69 GND track runs on under the 'W' of the label WIDTH (halftone left of it and between 'W' and 'I').",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; place found by the opens subagent (work/task-12c/opens/), checked on its pictures and ours",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-06.png"
+  },
+  {
+   "id": "r12c-vco-07",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    365.692,
+    265.4521
+   ],
+   "b": [
+    365.8868,
+    265.4812
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "N_e_t0037.000",
+    "N_e_t0049.000"
+   ],
+   "what": "new track 0.197 mm x 0.4 mm joining N_e_t0037.000 and N_e_t0049.000",
+   "why": "R23 (copper under ink), q12b-vco-07: the same track under the 'I' of WIDTH into the vertical at x 366.8.",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; place found by the opens subagent (work/task-12c/opens/), checked on its pictures and ours",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-07.png"
+  },
+  {
+   "id": "r12c-vco-08",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    362.9329,
+    279.7366
+   ],
+   "b": [
+    363.2287,
+    280.2141
+   ],
+   "width_mm": 1.0,
+   "comp": null,
+   "nets": [
+    "N_e_t0422.000",
+    "Net-(J4-Pin_4)"
+   ],
+   "what": "new track 0.562 mm x 1.0 mm joining Net-(J4-Pin_4) and N_e_t0422.000",
+   "why": "R23 (copper under ink), q12b-vco-09: the J4-Pin_4 band from R104.1 under the top of R104's lead line.",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; place found by the opens subagent (work/task-12c/opens/), checked on its pictures and ours",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-08.png"
+  },
+  {
+   "id": "r12c-vco-09",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    365.46,
+    281.78
+   ],
+   "b": [
+    366.5,
+    281.8
+   ],
+   "width_mm": 0.8,
+   "comp": null,
+   "nets": [
+    "N_e_t0422.000",
+    "Net-(J4-Pin_4)"
+   ],
+   "what": "new track 1.040 mm x 0.8 mm joining N_e_t0422.000 and Net-(J4-Pin_4)",
+   "why": "R23 (copper under ink), q12b-vco-09: the same band under the dash of the jumper line and the VR8 outline to the RV8.1 ring (through the fleck that J-3007-2286 used to end on).",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; place found by the opens subagent (work/task-12c/opens/), checked on its pictures and ours",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-09.png"
+  },
+  {
+   "id": "r12c-vco-10",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    378.5907,
+    281.6473
+   ],
+   "b": [
+    378.8479,
+    281.5217
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "+5V",
+    "N_e_t0476.000"
+   ],
+   "what": "new track 0.286 mm x 0.6 mm joining N_e_t0476.000 and +5V",
+   "why": "R23 (copper under ink), q12b-vco-11: the +5V track turns under C45's inner outline.",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; place found by the opens subagent (work/task-12c/opens/), checked on its pictures and ours",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-10.png"
+  },
+  {
+   "id": "r12c-vco-11",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    377.6629,
+    297.7295
+   ],
+   "b": [
+    377.85,
+    298.6998
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "N_e_t0476.000",
+    "N_e_t1016.000"
+   ],
+   "what": "new track 0.988 mm x 0.6 mm joining N_e_t0476.000 and N_e_t1016.000",
+   "why": "R23 (copper under ink), q12b-vco-11: the +5V track under the 'R' of the R114 label.",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; place found by the opens subagent (work/task-12c/opens/), checked on its pictures and ours",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-11.png"
+  },
+  {
+   "id": "r12c-vco-12",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    380.0769,
+    303.8785
+   ],
+   "b": [
+    380.5899,
+    304.6705
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "+5V",
+    "N_e_t1016.000"
+   ],
+   "what": "new track 0.944 mm x 0.6 mm joining N_e_t1016.000 and +5V",
+   "why": "R23 (copper under ink), q12b-vco-11: the +5V track under a dash of the dashed line along it, to R116.2.",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; place found by the opens subagent (work/task-12c/opens/), checked on its pictures and ours",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-12.png"
+  },
+  {
+   "id": "r12c-vco-13",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    407.5032,
+    264.3865
+   ],
+   "b": [
+    409.3792,
+    263.6349
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "N_e_t0026.000",
+    "Net-(J2-Pin_6)"
+   ],
+   "what": "new track 2.021 mm x 0.5 mm joining N_e_t0026.000 and Net-(J2-Pin_6)",
+   "why": "R23 (copper under ink), q12b-vco-10: P79 (J2-Pin_6) runs on under the connector outline and the '4' of the label 74 to the outer track that goes down to the VR8 hole c3047_2278 (white strip to the P74 pad below).",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; place found by the opens subagent (work/task-12c/opens/), checked on its pictures and ours",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-13.png"
+  },
+  {
+   "id": "r12c-vco-14",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    322.9959,
+    294.8566
+   ],
+   "b": [
+    322.9081,
+    294.5828
+   ],
+   "width_mm": 1.5,
+   "comp": null,
+   "nets": [
+    "Net-(U13-PWM_CTRL)"
+   ],
+   "what": "new track 0.288 mm x 1.5 mm joining two pieces of Net-(U13-PWM_CTRL)",
+   "why": "R23: a break under the ink (the end of R94's lead line); scan along the join: copper 0.222, ink 0.778, paper 0.0; the bridge Task 12 held back until the C38.2 conflict was solved (q12-vco-03), now free",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; work/task-12c/chk-pwm.png",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-14.png"
+  },
+  {
+   "id": "r12c-vco-15",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    316.9149,
+    318.8248
+   ],
+   "b": [
+    316.908,
+    318.9303
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "new track 0.106 mm x 0.6 mm joining two pieces of GNDPWR",
+   "why": "R23: a break under the ink (an outline line, copper above and below on the 400 ppi); both sides GND",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; work/task-12c/chk-auto09.png",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-15.png"
+  },
+  {
+   "id": "r12c-ribbon1-12-02",
+   "window": "ribbon1-12",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    102.65,
+    278.3
+   ],
+   "b": [
+    104.45,
+    278.3
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "Net-(Q4-E)"
+   ],
+   "what": "new track 1.800 mm x 0.5 mm joining Net-(Q4-E) and Net-(Q4-E)",
+   "why": "R23 (copper under ink), q12b-ribbon1-12-02: the Q4-E band (y 278.0-278.6) runs from the R15.2 piece under the '6' of the R16 label and the R16 lead line to the C9.2 piece (400 ppi 0.33-0.56 on both sides of the line; paper at y 278.9 keeps it off the R16.2 / D9-A land).",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; place found by the opens2 subagent (work/task-12c/opens2/), checked on its pictures",
+   "frame_png": "work/pilot2/ribbon1-12/repairs/r12c-ribbon1-12-02.png"
+  },
+  {
+   "id": "r12c-vco-16",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    329.3,
+    304.9
+   ],
+   "b": [
+    329.4,
+    307.7
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "GNDPWR",
+    "N_e_t1260.000"
+   ],
+   "what": "new track 2.802 mm x 0.5 mm joining GNDPWR and N_e_t1260.000",
+   "why": "R23 (copper under ink), q12b-vco-03: the C37.1 / C38.1 GND triangle tapers into a strip under the 'R199' label (halftone in the letter counters on the 400 ppi), copper again below the label.",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; place found by the opens2 subagent (work/task-12c/opens2/), checked on its pictures",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-16.png"
+  },
+  {
+   "id": "r12c-vco-17",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    329.8,
+    308.9
+   ],
+   "b": [
+    330.55,
+    309.95
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "GNDPWR",
+    "N_e_t1260.000"
+   ],
+   "what": "new track 1.290 mm x 0.5 mm joining N_e_t1260.000 and GNDPWR",
+   "why": "R23 (copper under ink), q12b-vco-03: the same strip under the corner dash of the dashed trimmer outline into the GND band with R199.2 (the halftone strip continues under the dash).",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; place found by the opens2 subagent (work/task-12c/opens2/), checked on its pictures",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-17.png"
+  },
+  {
+   "id": "r12c-vco-18",
+   "window": "vco",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    346.3,
+    280.3
+   ],
+   "b": [
+    345.2,
+    280.3
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "N_e_t0362.000",
+    "Net-(U13-HI-FREQ_TRACK)"
+   ],
+   "what": "new track 1.100 mm x 0.5 mm joining Net-(U13-HI-FREQ_TRACK) and N_e_t0362.000",
+   "why": "R23 (copper under ink), q12b-vco-04: the R100.1 copper (HI-FREQ_TRACK) crosses the R99 lead line at y 280.0-280.6, copper on both sides (x 345.3-345.6 and 346.2-346.6).",
+   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; place found by the opens2 subagent (work/task-12c/opens2/), checked on its pictures",
+   "frame_png": "work/pilot2/vco/repairs/r12c-vco-18.png"
+  }
+ ],
+ "pad_fix": [
+  {
+   "id": "pf12b-R199.1",
+   "pin": "R199.1",
+   "to_hole": "c2748_2526",
+   "why": "5b: R199 not_found (0/2), the prediction lies 2.51 mm off any hole. The drill hole c2748_2526 (class hole, no pin on it) sits at the upper end of R199's lead line on the scan, the other end's hole c2728_2630 at the lower end: R199 on this board spans 12.9 mm (Rev-A footprint 10.16 mm). Rev-A net HI-FREQ_TRACK = the piece of c2748_2526 already. Our estimate, not Roland copper (R23 untouched).",
+   "checked": "300 dpi x4 crop (work/task-12b/pad_fix/R199.2.png and the R199 crop of the report), 400 ppi crop NCC 0.92"
+  },
+  {
+   "id": "pf12b-R199.2",
+   "pin": "R199.2",
+   "to_hole": "c2728_2630",
+   "why": "5b: R199 not_found; prediction 3.34 mm from the bare drill hole c2728_2630 at the lower end of R199's lead line (below the dashed line), see pf12b-R199.1. Rev-A net GNDPWR = the piece of c2728_2630 already.",
+   "checked": "as pf12b-R199.1"
+  },
+  {
+   "id": "pf12b-U11.8",
+   "pin": "U11.8",
+   "keep": true,
+   "why": "No ring on 300 dpi nor 400 ppi near the prediction: the pad is hidden under the corner of the U11 outline and the +14V track bend passes over it. The position is the DIP-8 grid of 5 found holes (pins 1-4, 6; dev <= 0.08 mm, pin 8 grid dev 0.008 mm): kept. The conflict it holds (+14V on the +5V copper, cf-20) is a copper question, not a pad error.",
+   "checked": "work/task-12b/pad_fix/U11.8.png (400 ppi NCC 0.95)"
+  },
+  {
+   "id": "pf12b-R28.2",
+   "pin": "R28.2",
+   "keep": true,
+   "why": "No drill hole seen; the 5b scan peak (dev 0.03 mm) at the top of R28's lead line, 10.16 mm above the found hole R28.1, is kept. R28.2 and R29.2 (2.54 mm apart) both fall on the copper around the labels 'R28' / 'R29': whether these are two pads hidden under the glyphs is a copper question (cf-149).",
+   "checked": "work/task-12b/pad_fix/R28.2.png, R29.2.png (400 ppi NCC 0.91 / 0.93)"
+  },
+  {
+   "id": "pf12b-R29.2",
+   "pin": "R29.2",
+   "keep": true,
+   "why": "As pf12b-R28.2 (scan peak dev 0.05 mm, 10.16 mm above the found hole R29.1).",
+   "checked": "work/task-12b/pad_fix/R29.2.png"
+  },
+  {
+   "id": "pf12b-C38.2",
+   "pin": "C38.2",
+   "keep": true,
+   "why": "No ring near the prediction on 300 dpi / 400 ppi. C38.1 is a found hole; the twin C37 beside it has both pads (C37.2 = hole c2698_2450) and the same 5.0 mm pitch up (41.8 px); C38.1 + (C37.2 - C37.1) is 0.7 px from the prediction: kept. The 'ring 1.7 mm away' of Task 12 is C37.2's own hole (PWM_CTRL). HARD_SYNC / PWM_CTRL on one copper piece is a copper question (cf-519).",
+   "checked": "work/task-12b/pad_fix/C38.2.png (400 ppi NCC 0.92)"
+  },
+  {
+   "id": "pf12b-R106.1",
+   "pin": "R106.1",
+   "keep": true,
+   "why": "5b scan peak (dev 0.02 mm), 10.16 mm below the found hole R106.2, level with the found hole R105.1 of the twin R105 beside it: kept. No other ring within 1.6 mm (only wide copper).",
+   "checked": "work/task-12b/pad_fix/R106.1.png (400 ppi NCC 0.92)"
+  },
+  {
+   "id": "pf12b-C17.1",
+   "pin": "C17.1",
+   "keep": true,
+   "why": "C17 not_found (0/2); the electrolytic's symbol has no drill dot, the prediction (2.5 mm from C17.2 on the black bar) lies on the vertical track through the circle. No ring, no found pin of C17: the position cannot be measured -- kept, the +14V/GNDPWR conflict it holds (cf-392) is a question.",
+   "checked": "work/task-12b/pad_fix/C17.1.png (400 ppi NCC 0.92)"
+  },
+  {
+   "id": "pf13a-RV8.2#1",
+   "pin": "RV8.2#1",
+   "to_hole": "c3047_2278",
+   "why": "R25 1A (q12c-vco-01 -> A): the VR8 wiper on the Roland hole c3047_2278 (370.31, 276.96), 10.1 mm above the row of ends 1 / 3 (c3068_2362, c3028_2361).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/vr8-now.png"
+  },
+  {
+   "id": "pf13a-RV8.2#2",
+   "pin": "RV8.2#2",
+   "drop": true,
+   "why": "R25 1A: the second (predicted) wiper pad of the universal footprint, in the row between ends 1 and 3, is no hole of Roland's (under the VR8 arrow head on both scans).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/vr8-now.png"
+  },
+  {
+   "id": "pf13a-RV8.3",
+   "pin": "RV8.3",
+   "drop": true,
+   "not_electrical": true,
+   "why": "R25 1A: RV8.3 is not connected (Rev-A); the end-3 ring c3028_2361 stays as a board hole whose copper is GNDPWR (P69 through the wire t13a-J-vr8 and the band t13a-j-vr8-gnd); the trimmer's leg 3 is not soldered. How KiCad shows it: data/build.json pins_not_electrical (builder).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/vr8-bottom.png, vr8-gnd.png"
+  }
+ ],
+ "holes_drop": [
+  {
+   "id": "hd13a-c1082_2469",
+   "hole": "c1082_2469",
+   "why": "cf-37: Task 3a 'faint dot' in the 0.42-0.48 mm paper gap between the P18 track and the +15V band; no copper ring on 400 ppi; its pad joined both (helper B place 2).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B7-holes.png"
+  },
+  {
+   "id": "hd13a-c1082_2487",
+   "hole": "c1082_2487",
+   "why": "cf-37: as hd13a-c1082_2469 ('dot in pad' in the same paper gap, next to the '7' of R37).",
+   "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/B7-holes.png"
   }
  ]
 }

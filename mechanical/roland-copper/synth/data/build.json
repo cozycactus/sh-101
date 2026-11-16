@@ -1,0 +1,146 @@
+{
+ "frame": "roland_mm",
+ "task": "13a",
+ "variant": "orig",
+ "note": "Настройки сборщика всей платы synth orig (sc.origboard, tools/build_pcb.py --board). Плата и служебное — work/task-13a/orig/.",
+ "uuid_namespace": "8f3c2a61-13a0-5b0d-9e4f-052a398b2001",
+ "uuid_rule": "uuid5(uuid_namespace, 'orig:<kind>:<id>/<k>'): дорожки по id 9c/ремонта, зоны по имени (id), посадочные места по обозначению (их площадки и графика — по порядку), via по месту",
+ "pads": {
+  "position": "drawing",
+  "size": "drawing",
+  "drill": "drawing",
+  "shape": "circle",
+  "ring_min_mm": 0.15,
+  "why": "площадки THT на отверстиях рисунка Roland (Task 11: ключ вывода -> отверстие), размер — кольцо меди рисунка (Task 10), сверло — вывода Rev-A (copper.json); форма круглая, как у Roland; графика, поля, 3D — из библиотеки"
+ },
+ "ribbon": {
+  "d_mm": 2.2,
+  "drill_mm": 1.5,
+  "override": {
+   "P1": {
+    "d_mm": 2.1,
+    "drill_mm": 1.5
+   },
+   "P2": {
+    "d_mm": 2.1,
+    "drill_mm": 1.5
+   }
+  },
+  "why": "R15: площадки шлейфа 2.2 / 1.5 (TE A9AAT); R25 3A (q12c-ribbon1-12-01 -> A): P1 и P2 — 2.1 (поясок 0.3), зазор 0.29 мм при шаге 2.39"
+ },
+ "footprint_override": {
+  "RV8": {
+   "lib": "sh101-rb:RV8_Piher_PT-10-V10_Roland",
+   "board_fpid": "sh101-rb:RV8_Piher_PT-10-V10_Roland",
+   "anchors": [
+    {
+     "pin": "1",
+     "lib_xy": [
+      0.0,
+      0.0
+     ],
+     "hole": "c3068_2362"
+    },
+    {
+     "pin": "2",
+     "lib_xy": [
+      10.109,
+      -2.619
+     ],
+     "hole": "c3047_2278"
+    },
+    {
+     "pin": "3 (GND ring)",
+     "lib_xy": [
+      0.0,
+      -4.8
+     ],
+     "hole": "c3028_2361"
+    }
+   ],
+   "why": "R25 1A (q12c-vco-01 -> A): VR8 на отверстиях Roland: 1 = c3068_2362, отвод 2 = c3047_2278 (10.1 мм над рядом), 3 = c3028_2361. Форма — Piher PT-10-V10 (PT10LV10-473A2020-S: 1–3 на 5 мм, отвод в 10 мм, отверстия 1.3 мм; контроллер 16.11), копия в synth/lib/sh101-rb.pretty с раскладкой по отверстиям Roland и без электрической площадки 3"
+  }
+ },
+ "pin_drill": {
+  "RV8": 1.3
+ },
+ "pins_not_electrical": {
+  "RV8.3": {
+   "what": "кольцо вывода 3 VR8: медь GNDPWR Roland, без вывода детали (R25 1A)",
+   "drill_mm": 1.3,
+   "why": "RV8.3 в схеме не подключён (Rev-A); отверстие c3028_2361 — отверстие платы (board-only, цепь своей меди: земля P69 через провод J); ножку 3 подстроечника не паять (лучше откусить: в металлизированном отверстии она касается земли)"
+  }
+ },
+ "drc_exclusions": [
+  {
+   "ref": "RV8",
+   "type": "net_conflict",
+   "why": "R25 1A: «No pad found for pin 3» — у RV8 нет электрической площадки 3 (кольцо вывода 3 — отверстие платы с землёй), RV8.3 в схеме не подключён"
+  },
+  {
+   "ref": "RV8",
+   "type": "footprint_symbol_mismatch",
+   "why": "R25 1A: посадочное место RV8 — sh101-rb:RV8_Piher_PT-10-V10_Roland, в схеме пока sh-101:Potentiometer_Bourns_Universal (поле Footprint схемы поменять в Task 13b — тогда исключение снять)"
+  }
+ ],
+ "mounting": {
+  "source": "variants.json -> orig.mounting (MH1–MH7, MountingHole_3.2mm_M3)",
+  "replace_drawing_pad_within_mm": 1.0,
+  "why": "кольцо крепёжного отверстия на рисунке — площадка без вывода в copper.json; на плате вместо неё MH"
+ },
+ "power_block": {
+  "area_mm": [
+   55.0,
+   295.0,
+   92.0,
+   322.0
+  ],
+  "overflow_area_mm": [
+   50.0,
+   285.0,
+   110.0,
+   340.0
+  ],
+  "edge_keep_mm": 1.0,
+  "start_mm": [
+   62.0,
+   300.0
+  ],
+  "keepout": {
+   "id": "MH1",
+   "r_mm": 4.5,
+   "why": "головка винта M3 и шайба (Ø 7 мм) + 1 мм"
+  },
+  "pad_clear_mm": 0.3,
+  "courtyard_gap_mm": 0.0,
+  "grid_mm": 0.25,
+  "common_nets": [
+   "GND",
+   "GNDPWR"
+  ],
+  "why": "area_mm — угол T1 (power-orig.json board_estimate); что не помещается — в overflow_area_mm (флаг «вне угла»), иначе где угодно на плате (флаг «далеко»); корпус детали может стоять над голым отверстием Roland, площадки — нет (pad_clear_mm); всё, что на B.Cu (сквозные выводы, тепловые via, площадки снизу), — не на меди Roland"
+ },
+ "draft_parts": {
+  "R162": {
+   "near": [
+    "U16.3",
+    "U16.6",
+    "D33.2"
+   ],
+   "search_mm": 25.0,
+   "why": "D2: R162 (Rev-A, 100k) в orig остаётся; на рисунке Roland места нет — черновое место без меди рядом (новые отверстия: вопрос пользователю в 13b)"
+  },
+  "JP1": {
+   "near": [
+    "R102.1"
+   ],
+   "search_mm": 12.0,
+   "why": "D6: JP1 (SolderJumper_2_Open) в orig остаётся, разомкнут; на рисунке Roland площадки нет — черновое место SMD на стороне F"
+  }
+ },
+ "scan_underlay": {
+  "file": "work/task-13a/orig/orig-scan.kicad_pcb",
+  "layer": "User.1",
+  "mm_per_px": 0.1
+ }
+}

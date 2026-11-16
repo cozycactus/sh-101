@@ -3112,10 +3112,10 @@ def kicad_roundtrip(tracks, board_path, readback_path=None, kicad_py=KICAD_PY):
     import json
     import pathlib
     import subprocess
-    r = subprocess.run("pgrep -fl -i 'kicad|eeschema|pcbnew' | grep -v pgrep", shell=True, capture_output=True,
-                       text=True)
-    if r.stdout.strip():
-        raise RuntimeError("KiCad is running: " + r.stdout.strip())
+    from . import kicadproc
+    busy = kicadproc.busy()
+    if busy:
+        raise RuntimeError("KiCad is running: " + "\n".join(busy))
     board_path = pathlib.Path(board_path)
     readback_path = pathlib.Path(readback_path or board_path.with_suffix(".readback.json"))
     pay = board_path.with_suffix(".tracks.json")

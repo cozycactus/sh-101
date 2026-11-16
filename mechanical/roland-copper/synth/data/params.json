@@ -1,6 +1,6 @@
 {
  "frame": "scan_px",
- "note": "Task 7 (final): grey levels of the median-3 scan inside the synth board edge, class splits of the region mask (sc.mask.region_mask), bridge and speck limits. Mirrors sc.geom.MASK_LEVELS / MASK_SPLITS and sc.mask (tests/test_mask.py checks). Why: work/reports/task-7.md. Task 8 (join_*): sc.joins (rc.join rules in mm + paper, tie, pour-edge and J limits), tests/test_joins.py checks; why: work/reports/task-8.md. Task 9a (graph_*): sc.graph.build (topology: hole fill, pad capture radius and tolerances, spur rule, through-joins at junctions, pours R6, contested places), tests/test_graph.py checks; why: work/reports/task-9a.md. Task 9b (axis_*, bus_*): sc.fit (axis and half-width from both copper edges in Roland mm, width set, buses, clearance), tests/test_axis.py checks; why: work/reports/task-9b.md. Task 9c (arc_*): sc.fit.fit_track / fit_tracks (curvature limit R >= 1.5 w before the arcs, biarcs 0.08 mm, flat arcs, ends at pads, width steps, buses as offsets; arc_denoise_mm, arc_par_*, arc_dk_max measured on the VCO / gap-4 / ribbon 1-12 windows and fixed before the whole board), tests/test_arcs.py checks; why: work/reports/task-9c.md. Task 10 (pour_*, fillet_*, td_*): sc.pours (local pours with every cut-out, measured zone clearance, fillets of track joins by the scan) and sc.teardrops.fit_teardrop (curved teardrops sized to the scan); pour_grow_px and td_tol_px measured on the VCO window; tests/test_pours.py checks; why: work/reports/task-10.md. Task 11 (nets_*): sc.nets (J ends to pads, the 1.0 mm two-pad flag, J end snap to copper, arc sampling of the copper graph), tests/test_nets.py checks; why: work/reports/task-11.md.",
+ "note": "Task 7 (final): grey levels of the median-3 scan inside the synth board edge, class splits of the region mask (sc.mask.region_mask), bridge and speck limits. Mirrors sc.geom.MASK_LEVELS / MASK_SPLITS and sc.mask (tests/test_mask.py checks). Why: work/reports/task-7.md. Task 8 (join_*): sc.joins (rc.join rules in mm + paper, tie, pour-edge and J limits), tests/test_joins.py checks; why: work/reports/task-8.md. Task 9a (graph_*): sc.graph.build (topology: hole fill, pad capture radius and tolerances, spur rule, through-joins at junctions, pours R6, contested places), tests/test_graph.py checks; why: work/reports/task-9a.md. Task 9b (axis_*, bus_*): sc.fit (axis and half-width from both copper edges in Roland mm, width set, buses, clearance), tests/test_axis.py checks; why: work/reports/task-9b.md. Task 9c (arc_*): sc.fit.fit_track / fit_tracks (curvature limit R >= 1.5 w before the arcs, biarcs 0.08 mm, flat arcs, ends at pads, width steps, buses as offsets; arc_denoise_mm, arc_par_*, arc_dk_max measured on the VCO / gap-4 / ribbon 1-12 windows and fixed before the whole board), tests/test_arcs.py checks; why: work/reports/task-9c.md. Task 10 (pour_*, fillet_*, td_*): sc.pours (local pours with every cut-out, measured zone clearance, fillets of track joins by the scan) and sc.teardrops.fit_teardrop (curved teardrops sized to the scan); pour_grow_px and td_tol_px measured on the VCO window; tests/test_pours.py checks; why: work/reports/task-10.md. Task 11 (nets_*): sc.nets (J ends to pads, the 1.0 mm two-pad flag, J end snap to copper, arc sampling of the copper graph; Task 13a: nets_j_pitch_mm -- a J of the sheet's 10 mm pitch is taken between bare pieces and into a conflict that already holds its nets), tests/test_nets.py checks; why: work/reports/task-11.md. Task 12b (stitch_*, join_supersede_px): sc.stitch (a track continued through an ink line by its copper faces: same direction, width within the width-set step, gap no longer than the ink line beside the track; thresholds measured on the 163 stitches rc.join confirms and on sheets of every stitch a looser threshold adds) and the rc.join joints a stitch supersedes; round 1 (stitch_wide_*): wide copper / pours through a thin ink line (thick on both sides, no two-sided edge run, no drill hole within 1.2 mm, each side reaching away >= max(1 mm, half the contact), never joining two pieces with drill holes); tests/test_stitch.py checks; why: work/reports/task-12b.md.",
  "ink_max": 95,
  "cu_lo": 121,
  "cu_hi": 208,
@@ -161,5 +161,32 @@
  "nets_j_end_mm": 0.6,
  "nets_j_close_mm": 1.0,
  "nets_j_snap_mm": 0.3,
- "nets_arc_step_mm": 0.1
+ "nets_arc_step_mm": 0.1,
+ "nets_j_pitch_mm": [
+  9.4,
+  10.6
+ ],
+ "join_supersede_px": 3,
+ "stitch_face_min_px": 3,
+ "stitch_dir_r_mm": 1.2,
+ "stitch_coherence_min": 0.5,
+ "stitch_out_cos_min": 0.5,
+ "stitch_out_probe_px": 2.0,
+ "stitch_width_max_mm": 2.2,
+ "stitch_gap_max_mm": 2.5,
+ "stitch_dir_max_deg": 40.0,
+ "stitch_lat_max_frac": 0.35,
+ "stitch_lat_px": 1.0,
+ "stitch_width_tol_px": 2.0,
+ "stitch_paper_max_px": 2,
+ "stitch_ink_slack_px": 2.0,
+ "stitch_passes": 3,
+ "stitch_glyph_dir_deg": 10.0,
+ "stitch_glyph_gap_mm": 1.6,
+ "stitch_wide_gap_max_px": 8,
+ "stitch_wide_dirs": 16,
+ "stitch_wide_contact_min_mm": 0.5,
+ "stitch_wide_hole_mm": 1.2,
+ "stitch_wide_reach_min_mm": 1.0,
+ "stitch_wide_reach_frac": 0.5
 }

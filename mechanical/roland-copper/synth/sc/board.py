@@ -403,10 +403,10 @@ def _hist(v):
 
 # ---------------------------------------------------------------- KiCad
 def kicad_closed():
-    r = subprocess.run("pgrep -fl -i 'kicad|eeschema|pcbnew' | grep -v pgrep", shell=True, capture_output=True,
-                       text=True)
-    if r.stdout.strip():
-        raise RuntimeError("KiCad is running: " + r.stdout.strip())
+    from . import kicadproc
+    busy = kicadproc.busy()
+    if busy:
+        raise RuntimeError("KiCad is running: " + "\n".join(busy))
 
 
 def _as_path(doc, path):

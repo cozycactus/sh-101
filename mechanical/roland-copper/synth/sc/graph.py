@@ -1033,14 +1033,20 @@ def _rel(p):
         return str(p)
 
 
-def load_pads(holes_mm, placement, wire_pads, ribbon=None, polygon=None, mm_to_px=None, params=None):
+def load_pads(holes_mm, placement, wire_pads, ribbon=None, polygon=None, mm_to_px=None, params=None, pad_fix=None,
+              holes_drop=None):
     """Pads of a region from the Task 4 / 5b / 3b files (paths or dicts; placement and wire_pads may be None).
     holes: work/holes_mm.json (src_px); pins: data/placement.json (x, y in roland_mm -> scan px by mm_to_px); wire
     pads: data/wire_pads_mm.json (src_px; a scan_px file with src_xy, as data/control/wire_pads.json, also works).
     Ribbon pads (group "control_<a>_<b>", R13): position from ribbon (data/control/pair_mm.json "contacts":
     synth_pad_px, drill dot where seen, else tick end + mean offset) if given, else the pad's own point; tolerance
     0.15 mm (drill dot / ring centre on the scan) or 0.5 mm (tick).  polygon: region edge (scan px) — points outside
-    by more than 2 px are left out.  -> (holes, pins, wires for merge_pads, extra info per wire pad id)"""
+    by more than 2 px are left out.
+    pad_fix (Task 12b, curation "pad_fix"): [{"id", "pin": "R199.1", "to_hole": "<holes_mm id>" | "to_px": [x, y]
+    | "keep": true | "drop": true, "why"}] -- a 5b prediction (no drill hole seen) put on a drill hole / ring seen
+    on the scan, confirmed where it is, or dropped; a moved pin gets kind "pad_fix" (its hole is "to_hole").  An
+    entry whose pin is not a pin of the placement raises ValueError.  -> (holes, pins, wires for merge_pads, extra
+    info per wire pad id; info["_pad_fix"] = the entries applied)"""
     import json
     import pathlib
     P = dict(PARAMS, **(params or {}))
@@ -1090,6 +1096,23 @@ def load_pads(holes_mm, placement, wire_pads, ribbon=None, polygon=None, mm_to_p
             info[w["id"]] = {"roland_no": w.get("roland_no"), "group": w.get("group")}
         if inside(xy):
             wires.append({"id": w["id"], "px": [float(v) for v in xy], "status": st, "tol_mm": tol})
+    fixes = {}
+    hole_px = {h["id"]: h["src_px"] for h in H["holes"]}
+    # Task 13a, curation "holes_drop": [{"id", "hole": "<holes_mm id>", "why"}] -- a Task 3a hole that is no drill hole
+    # (a dot on a paper gap, no copper ring on the 400 ppi scan): no pad (its ring would join the copper on both sides)
+    drop_holes = {}
+    for f in holes_drop or []:
+        if f["hole"] not in hole_px or f["hole"] in drop_holes:
+            raise ValueError(f"holes_drop {f.get('id')!r}: unknown or repeated hole {f['hole']}")
+        drop_holes[f["hole"]] = f
+    holes = [h for h in holes if h["id"] not in drop_holes]
+    for f in pad_fix or []:
+        if f["pin"] in fixes:
+            raise ValueError(f"pad_fix {f.get('id')!r}: pin {f['pin']} fixed twice")
+        if "to_hole" in f and f["to_hole"] not in hole_px:
+            raise ValueError(f"pad_fix {f.get('id')!r}: no hole {f['to_hole']}")
+        fixes[f["pin"]] = f
+    applied = []
     pins, skipped = [], []
     for prt in PL["parts"]:
         nums = defaultdict(list)
@@ -1105,16 +1128,34 @@ def load_pads(holes_mm, placement, wire_pads, ribbon=None, polygon=None, mm_to_p
                 if q not in use:
                     skipped.append(f"{prt['ref']}.{num}")
             for k, pin in enumerate(use):
+                pid = f"{prt['ref']}.{num}" + (f"#{k + 1}" if len(use) > 1 else "")
                 xy = mm_to_px([pin["x"], pin["y"]])[0]
+                f = fixes.get(pid)
+                if f is not None and f.get("drop"):
+                    applied.append(dict(f, from_px=[float(xy[0]), float(xy[1])]))
+                    continue
+                if f is not None and ("to_hole" in f or "to_px" in f):
+                    to = hole_px[f["to_hole"]] if "to_hole" in f else f["to_px"]
+                    applied.append(dict(f, from_px=[float(xy[0]), float(xy[1])], to=[float(v) for v in to]))
+                    pins.append({"id": pid, "px": [float(to[0]), float(to[1])], "hole": f.get("to_hole"),
+                                 "status": prt["status"], "kind": "pad_fix", "dev_mm": pin.get("dev")})
+                    continue
+                if f is not None:
+                    applied.append(dict(f, from_px=[float(xy[0]), float(xy[1])]))
                 if not inside(xy):
                     continue
                 matched = "hole_owner" not in pin and pin.get("hole") is not None
                 kind = pin.get("kind") if matched else "unmatched"
-                pins.append({"id": f"{prt['ref']}.{num}" + (f"#{k + 1}" if len(use) > 1 else ""),
+                pins.append({"id": pid,
                              "px": [float(xy[0]), float(xy[1])],
                              "hole": pin.get("hole") if pin.get("kind") == "hole" and matched else None,
                              "status": prt["status"], "kind": kind, "dev_mm": pin.get("dev")})
     info["_skipped_alternative_pins"] = skipped
+    missing = sorted(set(fixes) - {f["pin"] for f in applied})
+    if missing:
+        raise ValueError(f"pad_fix: pins not in the placement: {missing}")
+    info["_pad_fix"] = applied
+    info["_holes_drop"] = [dict(f, from_px=[float(v) for v in hole_px[h]]) for h, f in drop_holes.items()]
     return holes, pins, wires, info
 
 
@@ -1228,9 +1269,19 @@ def run(name="synth", joins_npz=None, joins_json=None, holes_mm=None, placement=
     A, t = similarity_matrix(warp)
     Ai = np.linalg.inv(A)
     mm_to_px = lambda q: (np.asarray(q, float).reshape(-1, 2) - t) @ Ai.T          # noqa: E731
-    holes, pins, wires, info = load_pads(holes_mm, placement, wire_pads, ribbon, reg["polygon"], mm_to_px)
+    cur_p = synth / "data" / "curation.json"
+    cur_d = json.loads(cur_p.read_text()) if name == "synth" and cur_p.exists() else {}
+    pad_fix = cur_d.get("pad_fix", [])
+    holes, pins, wires, info = load_pads(holes_mm, placement, wire_pads, ribbon, reg["polygon"], mm_to_px,
+                                         pad_fix=pad_fix, holes_drop=cur_d.get("holes_drop", []))
+    hd_applied = info.pop("_holes_drop", [])
+    log and log(f"graph: holes_drop {len(hd_applied)} ({', '.join(f['hole'] for f in hd_applied)})")
     pads = merge_pads(holes, pins, wires)
     skipped = info.pop("_skipped_alternative_pins", [])
+    pad_fix_applied = info.pop("_pad_fix", [])
+    log and log(f"graph: pad_fix {len(pad_fix_applied)} (moved "
+                f"{sum('to' in f for f in pad_fix_applied)}, kept {sum(bool(f.get('keep')) for f in pad_fix_applied)}, "
+                f"dropped {sum(bool(f.get('drop')) for f in pad_fix_applied)})")
     log and log(f"graph: pads {len(pads)} (holes {len(holes)}, wire pads {len(wires)}, pins {len(pins)}, "
                 f"alternative pads of universal footprints skipped {len(skipped)})")
     for p in pads:

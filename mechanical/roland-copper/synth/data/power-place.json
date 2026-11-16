@@ -1,0 +1,651 @@
+{
+ "frame": "roland_mm",
+ "task": "13a",
+ "status": "черновик 13a",
+ "what": "черновая расстановка блока питания 6b-2 (52 SMD) на стороне F в углу T1 и черновые места R162, JP1; без разводки (отдельная задача)",
+ "rules": {
+  "area_mm": [
+   55.0,
+   295.0,
+   92.0,
+   322.0
+  ],
+  "overflow_area_mm": [
+   50.0,
+   285.0,
+   110.0,
+   340.0
+  ],
+  "edge_keep_mm": 1.0,
+  "keepout": {
+   "id": "MH1",
+   "r_mm": 4.5,
+   "why": "головка винта M3 и шайба (Ø 7 мм) + 1 мм"
+  },
+  "pad_clear_mm": 0.3,
+  "courtyard_gap_mm": 0.0,
+  "grid_mm": 0.25,
+  "start_mm": [
+   62.0,
+   300.0
+  ]
+ },
+ "summary": {
+  "вне угла T1 (не поместилась)": 27,
+  "далеко от угла T1 (нет места с медью B.Cu)": 1,
+  "угол T1": 24
+ },
+ "avoid": "courtyard расставленных деталей (C4, D8, C1, RV1 и др.), площадки рисунка + pad_clear_mm, провода J, круг у MH1; R162 (THT) — ещё и вся медь B.Cu",
+ "parts": [
+  {
+   "ref": "C201",
+   "fpid": "Capacitor_SMD:CP_Elec_6.3x7.7",
+   "side": "F",
+   "xy": [
+    64.0,
+    300.0
+   ],
+   "rot": 0,
+   "where": "угол T1"
+  },
+  {
+   "ref": "U204",
+   "fpid": "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.66x2.46mm_ThermalVias",
+   "side": "F",
+   "xy": [
+    221.6,
+    270.625
+   ],
+   "rot": 90,
+   "where": "далеко от угла T1 (нет места с медью B.Cu)"
+  },
+  {
+   "ref": "D202",
+   "fpid": "Diode_SMD:D_SMA",
+   "side": "F",
+   "xy": [
+    60.0,
+    307.25
+   ],
+   "rot": 90,
+   "where": "угол T1"
+  },
+  {
+   "ref": "D203",
+   "fpid": "Diode_SMD:D_SMA",
+   "side": "F",
+   "xy": [
+    64.25,
+    307.25
+   ],
+   "rot": 90,
+   "where": "угол T1"
+  },
+  {
+   "ref": "D204",
+   "fpid": "Diode_SMD:D_SMA",
+   "side": "F",
+   "xy": [
+    68.0,
+    311.0
+   ],
+   "rot": 90,
+   "where": "угол T1"
+  },
+  {
+   "ref": "D205",
+   "fpid": "Diode_SMD:D_SMA",
+   "side": "F",
+   "xy": [
+    83.5,
+    309.25
+   ],
+   "rot": 0,
+   "where": "угол T1"
+  },
+  {
+   "ref": "D206",
+   "fpid": "Diode_SMD:D_SMA",
+   "side": "F",
+   "xy": [
+    89.0,
+    306.75
+   ],
+   "rot": 90,
+   "where": "угол T1"
+  },
+  {
+   "ref": "F201",
+   "fpid": "Fuse:Fuse_1812_4532Metric",
+   "side": "F",
+   "xy": [
+    90.0,
+    314.5
+   ],
+   "rot": 90,
+   "where": "угол T1"
+  },
+  {
+   "ref": "L201",
+   "fpid": "Inductor_SMD:L_Bourns-SRN4018",
+   "side": "F",
+   "xy": [
+    66.75,
+    317.0
+   ],
+   "rot": 0,
+   "where": "угол T1"
+  },
+  {
+   "ref": "L202",
+   "fpid": "Inductor_SMD:L_Bourns-SRN4018",
+   "side": "F",
+   "xy": [
+    87.5,
+    295.5
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "L203",
+   "fpid": "Inductor_SMD:L_Bourns-SRN4018",
+   "side": "F",
+   "xy": [
+    87.5,
+    290.25
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "L204",
+   "fpid": "Inductor_SMD:L_Bourns-SRN4018",
+   "side": "F",
+   "xy": [
+    96.5,
+    295.5
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "U202",
+   "fpid": "Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm",
+   "side": "F",
+   "xy": [
+    80.75,
+    318.75
+   ],
+   "rot": 0,
+   "where": "угол T1"
+  },
+  {
+   "ref": "U203",
+   "fpid": "Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm",
+   "side": "F",
+   "xy": [
+    94.0,
+    318.75
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R207",
+   "fpid": "Resistor_SMD:R_2010_5025Metric",
+   "side": "F",
+   "xy": [
+    69.5,
+    305.25
+   ],
+   "rot": 0,
+   "where": "угол T1"
+  },
+  {
+   "ref": "U201",
+   "fpid": "Package_DFN_QFN:DFN-10-1EP_3x3mm_P0.5mm_EP1.65x2.38mm",
+   "side": "F",
+   "xy": [
+    71.0,
+    299.25
+   ],
+   "rot": 90,
+   "where": "угол T1"
+  },
+  {
+   "ref": "C202",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "F",
+   "xy": [
+    82.75,
+    303.0
+   ],
+   "rot": 90,
+   "where": "угол T1"
+  },
+  {
+   "ref": "C205",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "F",
+   "xy": [
+    57.0,
+    307.25
+   ],
+   "rot": 90,
+   "where": "угол T1"
+  },
+  {
+   "ref": "C208",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "F",
+   "xy": [
+    61.5,
+    312.0
+   ],
+   "rot": 0,
+   "where": "угол T1"
+  },
+  {
+   "ref": "C209",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "F",
+   "xy": [
+    58.0,
+    314.5
+   ],
+   "rot": 0,
+   "where": "угол T1"
+  },
+  {
+   "ref": "C211",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "F",
+   "xy": [
+    94.5,
+    313.0
+   ],
+   "rot": 0,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "C213",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "F",
+   "xy": [
+    92.0,
+    306.25
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "C215",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "F",
+   "xy": [
+    97.0,
+    318.75
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "C217",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "F",
+   "xy": [
+    98.25,
+    314.0
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "C203",
+   "fpid": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    58.25,
+    298.25
+   ],
+   "rot": 90,
+   "where": "угол T1"
+  },
+  {
+   "ref": "C204",
+   "fpid": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    65.0,
+    312.75
+   ],
+   "rot": 90,
+   "where": "угол T1"
+  },
+  {
+   "ref": "C206",
+   "fpid": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    66.5,
+    320.5
+   ],
+   "rot": 0,
+   "where": "угол T1"
+  },
+  {
+   "ref": "C207",
+   "fpid": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    81.0,
+    313.0
+   ],
+   "rot": 90,
+   "where": "угол T1"
+  },
+  {
+   "ref": "C210",
+   "fpid": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    73.25,
+    318.25
+   ],
+   "rot": 0,
+   "where": "угол T1"
+  },
+  {
+   "ref": "C212",
+   "fpid": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    82.75,
+    315.75
+   ],
+   "rot": 0,
+   "where": "угол T1"
+  },
+  {
+   "ref": "C214",
+   "fpid": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    86.25,
+    312.25
+   ],
+   "rot": 0,
+   "where": "угол T1"
+  },
+  {
+   "ref": "C216",
+   "fpid": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    86.25,
+    317.25
+   ],
+   "rot": 0,
+   "where": "угол T1"
+  },
+  {
+   "ref": "C218",
+   "fpid": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    70.5,
+    320.5
+   ],
+   "rot": 0,
+   "where": "угол T1"
+  },
+  {
+   "ref": "C219",
+   "fpid": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    108.25,
+    290.25
+   ],
+   "rot": 0,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "C220",
+   "fpid": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    107.0,
+    287.5
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "C221",
+   "fpid": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    104.5,
+    296.0
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R201",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    91.0,
+    296.25
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R202",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    91.5,
+    293.5
+   ],
+   "rot": 0,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R203",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    73.75,
+    322.75
+   ],
+   "rot": 0,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R204",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    58.0,
+    327.25
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R205",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    93.0,
+    296.25
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R206",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    91.5,
+    291.5
+   ],
+   "rot": 0,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R208",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    68.5,
+    333.5
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R209",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    94.75,
+    323.0
+   ],
+   "rot": 0,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R210",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    94.75,
+    325.0
+   ],
+   "rot": 0,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R211",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    97.5,
+    323.0
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R212",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    99.25,
+    318.25
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R213",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    88.25,
+    330.5
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R214",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    104.5,
+    299.5
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R215",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    106.0,
+    309.0
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R216",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    106.0,
+    312.5
+   ],
+   "rot": 90,
+   "where": "вне угла T1 (не поместилась)"
+  },
+  {
+   "ref": "R217",
+   "fpid": "Resistor_SMD:R_0805_2012Metric",
+   "side": "F",
+   "xy": [
+    103.25,
+    312.5
+   ],
+   "rot": 0,
+   "where": "вне угла T1 (не поместилась)"
+  }
+ ],
+ "draft_parts": [
+  {
+   "ref": "R162",
+   "fpid": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "side": "F",
+   "xy": [
+    518.312,
+    298.654
+   ],
+   "rot": 0,
+   "near": [
+    "U16.3",
+    "U16.6",
+    "D33.2"
+   ],
+   "why": "D2: R162 (Rev-A, 100k) в orig остаётся; на рисунке Roland места нет — черновое место без меди рядом (новые отверстия: вопрос пользователю в 13b)"
+  },
+  {
+   "ref": "JP1",
+   "fpid": "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",
+   "side": "F",
+   "xy": [
+    356.825,
+    275.409
+   ],
+   "rot": 0,
+   "near": [
+    "R102.1"
+   ],
+   "why": "D6: JP1 (SolderJumper_2_Open) в orig остаётся, разомкнут; на рисунке Roland площадки нет — черновое место SMD на стороне F"
+  }
+ ],
+ "inputs": {
+  "mechanical/roland-copper/synth/data/variants.json": "1ce014fc8c2a13d61240c5a4fb014bb1569b33789ebf7087268d39e38951ab7f",
+  "mechanical/roland-copper/synth/data/placement.json": "a8115281600d5458556fac34bdce3a9e06d05770327386c54f86c905691d95e4",
+  "mechanical/roland-copper/synth/data/build.json": "c3698614effff82228ebe4a650bb67b639b5ef9aa753c827827d27fb292b7d5c",
+  "sh101-synth-rb-orig/sh101-synth-rb-orig.kicad_sch": "87d4c93e08d861af5e48933add55b9987b205a97cba11e08176d2cbe6f13160e"
+ }
+}

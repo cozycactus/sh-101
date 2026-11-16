@@ -67,9 +67,17 @@ def test_track_cut_by_resistor_zigzag_is_joined():
     assert lab0[60, 20] != lab0[60, 220]                 # Task 7 leaves it cut
     assert _lab(r, (20, 60)) == _lab(r, (220, 60)) != 0
     auto = [j for j in r["joins"] if j["kind"] == "auto"]
-    assert len(auto) == 1 and auto[0]["target"] in ("end", "track")
-    assert auto[0]["angle"] >= 150 and auto[0]["paper_px"] <= joins.PAPER_MAX_PX
-    assert auto[0]["width_mm"] == pytest.approx(0.6, abs=0.15)
+    # Task 12b: the crossing is a stitch (sc.stitch, read from the copper faces) and rc.join's joint over it is
+    # superseded; either one joins it, never both
+    st = r["stitches"]
+    assert len(auto) + len(st) == 1
+    if auto:
+        assert auto[0]["target"] in ("end", "track")
+        assert auto[0]["angle"] >= 150 and auto[0]["paper_px"] <= joins.PAPER_MAX_PX
+        assert auto[0]["width_mm"] == pytest.approx(0.6, abs=0.15)
+    else:
+        assert st[0]["width_mm"] == pytest.approx(0.6, abs=0.15) and st[0]["paper_px"] <= 2
+        assert len(r["superseded"]) == 1
     assert not r["review"]
     # the joint adds no paper: every added pixel is ink or copper-grey on the scan
     assert not (r["added"] & (r["gray"] > r["splits"][1])).any()
@@ -161,11 +169,11 @@ def test_no_join_veto_drops_the_automatic_joint():
     img[58:63, 10:230] = CU
     img[40:80, 114:126] = INK
     r = _run(img)
-    j = [j for j in r["joins"] if j["kind"] == "auto"]
+    j = [j for j in r["joins"] if j["kind"] == "auto"] + r["stitches"]     # Task 12b: a stitch or a joint
     assert len(j) == 1
     mid = [(j[0]["a"][0] + j[0]["b"][0]) / 2, (j[0]["a"][1] + j[0]["b"][1]) / 2]
     r2 = _run(img, curation={"no_joins": [{"id": "v1", "at": mid, "why": "test", "checked": "test"}]})
-    assert not [j for j in r2["joins"] if j["kind"] == "auto"]
+    assert not [j for j in r2["joins"] if j["kind"] == "auto"] and not r2["stitches"]
     assert _lab(r2, (20, 60)) != _lab(r2, (220, 60))
     with pytest.raises(ValueError):
         _run(img, curation={"no_joins": [{"id": "v2", "at": [5, 5]}]})
@@ -229,8 +237,9 @@ def test_region_offset_gives_the_same_joins_in_scan_px():
     img[40:80, 114:126] = INK
     r0 = _run(img)
     r1 = _run(img, origin=(1000, 2000))
-    assert r1["frame"] == "scan_px" and len(r0["joins"]) == len(r1["joins"]) == 1
-    a0, a1 = np.array(r0["joins"][0]["a"]), np.array(r1["joins"][0]["a"])
+    c0, c1 = r0["joins"] + r0["stitches"], r1["joins"] + r1["stitches"]    # Task 12b: a stitch or a joint
+    assert r1["frame"] == "scan_px" and len(c0) == len(c1) == 1
+    a0, a1 = np.array(c0[0]["a"]), np.array(c1[0]["a"])
     assert np.allclose(a1 - a0, [1000, 2000])
 
 

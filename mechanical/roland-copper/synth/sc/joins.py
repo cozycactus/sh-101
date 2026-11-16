@@ -55,6 +55,15 @@ jumpers    the dashed lines (sc.mask.jumpers), collinear pieces chained (a dash 
 review     ties and boundary pieces, ids "rv-<why>-<x>-<y>"; one is closed by any curation entry (joins, no_joins,
            pieces_ink, bridge_accept, reviewed) with "resolves": <id> (a piece accepted by bridge_accept is copper and
            drops out of the review).
+stitches   Task 12b (sc.stitch): a track seen on both sides of an ink line with the same width and direction is
+           continued through the line (copper faces, not skeleton tips); then wide copper / pours through a thin
+           line (sc.stitch.wide_stitches: thick on both sides, no boundary signature, no drill hole beside a
+           one-sided edge run).  rc.join and the pieces still read the
+           mask copper alone (with the stitches in its input rc.join's end - side rays ran along a line into a
+           stitched pad: a new short at the header by "93", cf-779), a piece under a stitch is "joined", and the
+           boundary groups are judged on copper | stitch | joint | accepted.  "joined" = copper | stitch | joint |
+           accepted.  An automatic joint with >= SUPERSEDE_PX px over a stitch (grown 1 px) is dropped: it explains the
+           same crossing from skeleton tips (a wrong one tied two parallel tracks across a diode line, cf-74).
 dangling   free ends (not on a drill hole) that no joint uses and whose next DANGLE_MM runs mostly over ink: listed for
            9a / 11 (most are skeleton tips at letters and zigzags inside copper, not cut tracks).
 """
@@ -77,6 +86,7 @@ from rc.segment import Masks  # noqa: E402
 
 from . import geom  # noqa: E402
 from . import mask as sm  # noqa: E402
+from . import stitch as stitch_mod  # noqa: E402
 
 PAPER_MAX_PX = 2
 PAPER_MAX_FRAC = 0.05
@@ -99,6 +109,7 @@ OUTLINE_MM = 1.0
 VETO_TOL_PX = 4.0
 DANGLE_MM = 1.0
 MANUAL_TOL_PX = 4.0
+SUPERSEDE_PX = 3       # Task 12b: an automatic joint with this many px over a stitch (grown 1 px) is dropped
 J_W_PX = 3
 
 PARAMS = {"join_gap_max_mm": rj.GAP_MAX_MM, "join_angle_min_deg": rj.ANGLE_MIN_DEG, "join_silk_min": rj.SILK_MIN,
@@ -107,7 +118,7 @@ PARAMS = {"join_gap_max_mm": rj.GAP_MAX_MM, "join_angle_min_deg": rj.ANGLE_MIN_D
           "join_pour_tail_mm": POUR_TAIL_MM, "join_pour_tol_px": POUR_TOL_PX, "join_thick_r_px": THICK_R_PX,
           "join_thick_share": THICK_SHARE, "join_edge_run_mm": EDGE_RUN_MM, "join_line_px": LINE_PX, "join_jumper_end_mm": J_END_MM, "join_jumper_lat_mm": J_LAT_MM, "join_jumper_pitch_mm": list(J_PITCH_MM),
           "join_jumper_len_min_mm": J_LEN_MIN_MM, "join_jumper_merge": [J_MERGE_DEG, J_MERGE_LAT_MM, J_MERGE_GAP_MM],
-          "join_outline_mm": OUTLINE_MM, "join_veto_tol_px": VETO_TOL_PX}
+          "join_outline_mm": OUTLINE_MM, "join_veto_tol_px": VETO_TOL_PX, "join_supersede_px": SUPERSEDE_PX}
 
 K = geom.MM_PX
 _SRC = np.array([[0.0, 0.0], [1000.0, 0.0], [0.0, 1000.0], [1000.0, 1000.0]])
@@ -468,7 +479,7 @@ def _rid(why, xy):
 
 # ---- the region ----------------------------------------------------------------------------------------------------
 
-def region_joins(gray, reg, holes=(), curation=None, splits=None, mask_result=None):
+def region_joins(gray, reg, holes=(), curation=None, splits=None, mask_result=None, extra_pads=()):
     """Joins of a region (module docstring).  gray: the whole scan (scan px); reg: sc.mask.region; holes [(x, y, r_px)]
     scan px; curation: dict (sc.mask keys + "joins", "no_joins", "pieces_ink"); mask_result: a precomputed
     sc.mask.region_mask of the same region and curation (else computed here).
@@ -478,13 +489,36 @@ def region_joins(gray, reg, holes=(), curation=None, splits=None, mask_result=No
     m = mask_result if mask_result is not None else sm.region_mask(gray, reg, splits=splits, curation=cur)
     origin = tuple(int(v) for v in m["origin"])
     ox, oy = origin
-    cu, ink, g = m["copper"], m["ink"], m["gray"]
+    cu0, ink, g = m["copper"], m["ink"], m["gray"]
     s2 = m["splits"][1]
     paper = g > s2
-    shape = cu.shape
+    shape = cu0.shape
+    # ---- Task 12b: tracks continued through ink lines (sc.stitch), before rc.join (which then sees them joined)
+    nj_px = [np.asarray(sp["at"], float) - origin for sp in cur.get("no_joins", []) if _in_box(origin, shape, sp["at"])]
+    plab0, _ = ndi.label(m["rejected"], structure=np.ones((3, 3)))
+    forbid = np.zeros(shape, bool)
+    for sp in cur.get("pieces_ink", []):
+        if not _in_box(origin, shape, sp["at"]):
+            continue
+        q = np.asarray(sp["at"], float) - origin
+        x_, y_ = int(round(q[0])), int(round(q[1]))
+        r_ = int(math.ceil(sm.ACCEPT_TOL_PX))
+        win = plab0[max(y_ - r_, 0):y_ + r_ + 1, max(x_ - r_, 0):x_ + r_ + 1]
+        for i_ in np.unique(win[win > 0]).tolist():
+            forbid |= plab0 == i_
+    stitch, stitch_recs, stitch_stats = stitch_mod.stitches(cu0, paper, nj_px, VETO_TOL_PX, forbid=forbid)
+    nj_stitch = set(stitch_stats.get("veto_hits", []))
+    cu = cu0          # rc.join, the pieces and the J lines see the mask copper as before Task 12b
     _, lab = cv2.connectedComponents(cu.astype(np.uint8), connectivity=8)
     holes_in = [(x, y, r) for x, y, r in holes if _in_box(origin, shape, (x, y))]
     hm = hole_mask(shape, origin, holes_in)
+    # Task 12b round 1: wide copper and pours through a thin ink line (sc.stitch.wide_stitches)
+    # extra_pads: pin points without a drill dot (the DIP grid completion of Task 3a) count as pads for the wide stitch
+    hm_w = hm | hole_mask(shape, origin, [(x, y, 2.0) for x, y in extra_pads if _in_box(origin, shape, (x, y))])
+    wide, wide_recs, wide_stats = stitch_mod.wide_stitches(cu0 | stitch, paper, forbid, nj_px, VETO_TOL_PX, holes=hm_w)
+    stitch = stitch | wide
+    stitch_stats.update(wide_stats)
+    nj_stitch |= set(wide_stats.get("wide_veto_hits", []))
     stats = {}
 
     # ---- automatic joints
@@ -539,11 +573,17 @@ def region_joins(gray, reg, holes=(), curation=None, splits=None, mask_result=No
 
     # vetoes
     vetoed = []
+    k_in = -1
     for sp in cur.get("no_joins", []):
         if not _in_box(origin, shape, sp["at"]):
             continue
+        k_in += 1
         q = np.asarray(sp["at"], float) - origin
         hit = [c for c in chosen if math.hypot(*((c["a_px"] + c["b_px"]) / 2 - q)) <= VETO_TOL_PX]
+        if not hit and (k_in in nj_stitch or sp.get("kind") == "wide"):
+            # a stitch veto (Task 12b); a "wide" veto may find nothing when the wide stitch is no longer proposed
+            vetoed.append({"id": sp.get("id"), "stitch": True, "hit": k_in in nj_stitch})
+            continue
         if len(hit) != 1:
             raise ValueError(f"no_joins {sp.get('id')!r}: {len(hit)} automatic joints within {VETO_TOL_PX} px of "
                              f"scan px {tuple(sp['at'])} (need exactly one)")
@@ -573,6 +613,26 @@ def region_joins(gray, reg, holes=(), curation=None, splits=None, mask_result=No
                       "paper_px": int(pp), "components": [la, lb], "why": sp.get("why"),
                       "resolves": sp.get("resolves")})
 
+    # Task 12b: an automatic joint over a stitch explains the same ink crossing with weaker evidence (skeleton tips):
+    # dropped ("superseded"), whether it repeats the stitch or ties other pieces (that is how a wrong joint across
+    # a diode line tied two parallel tracks, cf-74)
+    superseded = []
+    if stitch.any():
+        sdil = cv2.dilate(stitch.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+        _, slab = cv2.connectedComponents((cu | stitch).astype(np.uint8), connectivity=8)
+        keep_j = []
+        for j in joins:
+            if j["kind"] == "auto":
+                st0 = _stroke(shape, j["a_px"], j["b_px"], j["width_mm"] / K) & ~paper
+                ov = int((st0 & sdil).sum())
+                if ov >= SUPERSEDE_PX:
+                    la, lb = _nearest_label(slab, j["a_px"], 2.5), _nearest_label(slab, j["b_px"], 2.5)
+                    superseded.append({"a": (j["a_px"] + origin).tolist(), "b": (j["b_px"] + origin).tolist(),
+                                       "overlap_px": ov, "same": bool(la and la == lb)})
+                    continue
+            keep_j.append(j)
+        joins = keep_j
+
     # draw the joints
     joint = np.zeros(shape, bool)
     for j in joins:
@@ -591,7 +651,7 @@ def region_joins(gray, reg, holes=(), curation=None, splits=None, mask_result=No
     joint &= ~cu
 
     # ---- Task 7 pieces that stayed ink
-    rejected = m["rejected"] & ~joint
+    rejected = m["rejected"] & ~joint & ~stitch
     plab, npc = ndi.label(m["rejected"], structure=np.ones((3, 3)))
     t7 = [p for p in m.get("pieces", []) if not p["restored"]]
     T7 = np.array([p["at"] for p in t7], float).reshape(-1, 2)
@@ -623,7 +683,7 @@ def region_joins(gray, reg, holes=(), curation=None, splits=None, mask_result=No
         kk = int(np.argmin(np.hypot(xs + x0 - at[0], ys + y0 - at[1])))
         rec = {"rule": rule, "px": int(P.sum()), "at": (at + origin).tolist(),
                "on": [int(xs[kk] + x0 + ox), int(ys[kk] + y0 + oy)], "sides": len(sides)}
-        if joint[y0:y1, x0:x1][P].any():
+        if (joint[y0:y1, x0:x1] | stitch[y0:y1, x0:x1])[P].any():
             rec["decision"] = "joined"
         else:
             rec["decision"] = "ink"
@@ -652,7 +712,7 @@ def region_joins(gray, reg, holes=(), curation=None, splits=None, mask_result=No
     # boundary-signature pieces: accepted unless they would join two copper groups that both hold drill holes
     # (judged against the copper with every other joint and accepted piece); those go to review, one item per pair
     # of groups
-    _, blab = cv2.connectedComponents((cu | joint | accepted).astype(np.uint8), connectivity=8)
+    _, blab = cv2.connectedComponents((cu | stitch | joint | accepted).astype(np.uint8), connectivity=8)
     padded = set()
     for x, y, rr in holes_in:
         g_ = _nearest_label(blab, (x - ox, y - oy), rr + 2.5)
@@ -669,6 +729,9 @@ def region_joins(gray, reg, holes=(), curation=None, splits=None, mask_result=No
         if ga == gb or not (ga in padded and gb in padded):
             rec["decision"] = "copper"
             rec["boundary_irrelevant"] = True
+            # Task 13a: why it is irrelevant -- "same" (both sides one group already: the piece changes no
+            # connectivity) or "bare" (one side's group holds no drill hole: the piece gives it the other's copper)
+            rec["irrelevant_why"] = "same" if ga == gb else "bare"
             accepted[y0:y1, x0:x1] |= plab[y0:y1, x0:x1] == i
         else:
             rec["decision"] = "ink"
@@ -693,8 +756,8 @@ def region_joins(gray, reg, holes=(), curation=None, splits=None, mask_result=No
                 for e in cur.get(k, []) if e.get("resolves")}
     for rv_ in review:
         rv_["resolved"] = rv_["id"] in resolved
-    added = joint | accepted
-    joined = cu | added
+    added = stitch | joint | accepted
+    joined = cu0 | added
     # free ends (not on a drill hole) that no joint uses and that stop at ink: cut tracks left open (for 9a / 11)
     used = set()
     for c in chosen:
@@ -733,9 +796,22 @@ def region_joins(gray, reg, holes=(), curation=None, splits=None, mask_result=No
         "components_before": nb_before, "components_after": int(lab2.max()),
         "jumpers": {c: sum(L_["class"] == c for L_ in jl) for c in ("J", "outline", "other")},
         "dangling_ends": len(dangling),
-        "rejected_px_left": int((rejected & ~accepted).sum())})
+        "rejected_px_left": int((rejected & ~accepted).sum()),
+        "stitch": dict(stitch_stats, px=int(stitch.sum()), superseded_joints=len(superseded),
+                       superseded_other=sum(not x["same"] for x in superseded))})
+    stitches = [dict(r_, a=(np.asarray(r_["a"]) + origin).tolist(), b=(np.asarray(r_["b"]) + origin).tolist(),
+                     ca=None, cb=None) for r_ in stitch_recs]
+    for r_ in stitches:
+        r_.pop("ca")
+        r_.pop("cb")
+        mid = (np.asarray(r_["a"]) + r_["b"]) / 2
+        r_["id"] = f"st-{int(round(mid[0]))}-{int(round(mid[1]))}"
+    for r_ in wide_recs:
+        r_["at"] = (np.asarray(r_["at"]) + origin).tolist()
+        r_["id"] = f"sw-{int(round(r_['at'][0]))}-{int(round(r_['at'][1]))}"
     return {"frame": "scan_px", "origin": origin, "box": tuple(reg["box"]), "splits": tuple(m["splits"]),
-            "gray": g, "copper": cu, "joined": joined, "added": added, "joint": joint, "accepted": accepted,
+            "gray": g, "copper": cu0, "joined": joined, "added": added, "joint": joint, "accepted": accepted,
+            "stitch": stitch, "stitches": stitches, "wide_stitches": wide_recs, "superseded": superseded,
             "jlayer": jlayer, "joins": joins, "vetoed": vetoed, "review": review, "pieces": pieces, "jumpers": jl,
             "ends": [{"at": (e.p / K + origin).tolist(), "w_mm": e.w, "comp": int(e.comp)} for e in ends],
             "dangling": dangling,
@@ -813,11 +889,11 @@ def crop_png(r, at, path, half=36, scale=6, gray_full=None):
     cv2.imwrite(str(path), np.hstack([a, np.full((a.shape[0], 6, 3), 255, np.uint8), b]))
 
 
-def _joins_step(scan, reg, holes, curation, splits):
+def _joins_step(scan, reg, holes, curation, splits, extra_pads=()):
     gray = geom.load_scan(scan)
     m = sm.region_mask(gray, reg, splits=splits, curation=curation)
-    r = region_joins(gray, reg, holes=holes, curation=curation, mask_result=m)
-    r["rejected_left"] = m["rejected"] & ~r["joint"] & ~r["accepted"]
+    r = region_joins(gray, reg, holes=holes, curation=curation, mask_result=m, extra_pads=extra_pads)
+    r["rejected_left"] = m["rejected"] & ~r["joint"] & ~r["accepted"] & ~r["stitch"]
     return r
 
 
@@ -840,9 +916,12 @@ def run(outline, holes_path, name, curation_path, out_dir, cache_dir=None, log=p
                                     reg["box"][2] + reg["pad"], reg["box"][3] + reg["pad"]))
     keys = ("bridge_accept", "bridge_reject", "cuts", "joins", "no_joins", "pieces_ink", "reviewed")
     cur_j = {k: cur.get(k, []) for k in keys}
+    hd = json.loads(pathlib.Path(holes_path).read_text())
+    extra = [(float(c["x"]), float(c["y"])) for c in hd.get("grid_candidates", [])]
     r = pipeline.step(f"joins-{name}", {"scan": geom.SCAN, "reg": reg, "holes": holes, "curation": cur_j,
-                                        "splits": tuple(geom.MASK_SPLITS)}, _joins_step, cache_dir=cache_dir, log=log,
-                      code_deps=(geom, sm, sys.modules[__name__], rj, rv))
+                                        "splits": tuple(geom.MASK_SPLITS), "extra_pads": extra}, _joins_step,
+                      cache_dir=cache_dir, log=log,
+                      code_deps=(geom, sm, stitch_mod, sys.modules[__name__], rj, rv))
     warp = register.load_warp()
     mm = lambda p: [round(float(v), 4) for v in warp.apply(np.asarray(p, float))]   # noqa: E731
     sha = lambda p: hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()       # noqa: E731
@@ -863,21 +942,25 @@ def run(outline, holes_path, name, curation_path, out_dir, cache_dir=None, log=p
         L_["mm_a"], L_["mm_b"] = mm(L_["a"]), mm(L_["b"])
     doc = {"frame": "scan_px", "frame_mm": "roland_mm (mm_* fields, sc.register warp)", "region": name,
            "origin": list(r["origin"]), "box": list(r["box"]), "inputs": inputs, "params": PARAMS,
-           "stats": r["stats"], "joins": r["joins"], "vetoed": r["vetoed"], "review": r["review"],
+           "stats": r["stats"], "joins": r["joins"], "stitches": r["stitches"], "wide_stitches": r["wide_stitches"],
+           "stitch_params": stitch_mod.PARAMS,
+           "superseded": r["superseded"],
+           "vetoed": r["vetoed"], "review": r["review"],
            "dangling_ends": r["dangling"],
            "jumpers": r["jumpers"],
            "pieces": [p for p in r["pieces"] if p["rule"] in ("pour", "many") or p["decision"] != "ink"],
-           "layers": "joins.npz: joined = copper | added; added = joint | accepted; joint = joint strokes (non-paper "
+           "layers": "joins.npz: joined = copper | added; added = stitch | joint | accepted; stitch = Task 12b tracks continued through ink lines (sc.stitch); joint = joint strokes (non-paper "
                      "pixels); accepted = pour pieces with continuing edges; jlayer = J jumpers (hole to hole, "
                      "F.Cu, not copper of the mask); rejected_left = Task 7 ink pieces left as ink"}
     (out / "joins.json").write_text(json.dumps(doc, indent=1))
     np.savez_compressed(out / "joins.npz", frame="scan_px", origin=np.array(r["origin"]), box=np.array(r["box"]),
                         scan_sha256=geom.SCAN_SHA256, joined=r["joined"], added=r["added"], joint=r["joint"],
-                        accepted=r["accepted"], jlayer=r["jlayer"], rejected_left=r["rejected_left"])
+                        accepted=r["accepted"], jlayer=r["jlayer"], rejected_left=r["rejected_left"],
+                        stitch=r["stitch"])
     cv2.imwrite(str(out / "joins-overview.png"), overlay(r))
     for sub, items in (("joins-manual", [(j["id"], (np.asarray(j["a"]) + j["b"]) / 2) for j in r["joins"]
                                          if j["kind"] == "manual"]
-                        + [(v["id"], (np.asarray(v["a"]) + v["b"]) / 2) for v in r["vetoed"]]
+                        + [(v["id"], (np.asarray(v["a"]) + v["b"]) / 2) for v in r["vetoed"] if "a" in v]
                         + [(p.get("manual"), p["at"]) for p in r["pieces"] if p.get("manual")]
                         + [(e["id"], e["at"]) for e in cur.get("bridge_accept", []) if e.get("resolves")
                            and _in_box(r["origin"], r["copper"].shape, e["at"])]),

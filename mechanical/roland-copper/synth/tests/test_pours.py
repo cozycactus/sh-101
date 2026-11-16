@@ -88,9 +88,8 @@ def kicad_ok():
     if not (KICAD_PY.exists() and KICAD_CLI.exists()):
         return False
     import subprocess
-    r = subprocess.run("pgrep -fl -i 'kicad|eeschema|pcbnew' | grep -v pgrep", shell=True, capture_output=True,
-                       text=True)
-    return not r.stdout.strip()
+    from sc import kicadproc
+    return not kicadproc.busy()
 
 
 needs_kicad = pytest.mark.skipif(not kicad_ok(), reason="KiCad 10 not installed or its GUI is running")

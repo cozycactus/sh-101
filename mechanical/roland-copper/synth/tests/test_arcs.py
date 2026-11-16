@@ -74,10 +74,10 @@ def all_pieces_ok(pcs):
 def kicad_ready():
     if not KICAD_PY.exists():
         return "KiCad Python not installed"
-    r = subprocess.run("pgrep -fl -i 'kicad|eeschema|pcbnew' | grep -v pgrep", shell=True, capture_output=True,
-                       text=True)
-    if r.stdout.strip():
-        return "KiCad GUI is open: " + r.stdout.strip()
+    from sc import kicadproc
+    busy = kicadproc.busy()
+    if busy:
+        return "KiCad is busy: " + "\n".join(busy)
     return None
 
 
