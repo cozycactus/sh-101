@@ -446,7 +446,9 @@ def board_doc(items, conn, symbols, cfg, facts, p2n, log=print):
             extra["placed_by"] = "placement.json"
         elif ref in power:
             pose = {"xy": power[ref]["xy"], "rot": power[ref]["rot"]}
-            extra["placed_by"] = "power-place.json (черновик 13a)"
+            extra["placed_by"] = "power-place.json (%s)" % pp.get("status", "")
+            if power[ref].get("lib") and power[ref]["lib"] in facts:   # Task 6b2-route: geometry of this library
+                lib, ov = power[ref]["lib"], {"board_fpid": s["footprint"]}   # footprint, board fpid = schematic
         elif ref in drafts:
             pose = {"xy": drafts[ref]["xy"], "rot": drafts[ref]["rot"]}
             extra["placed_by"] = "power-place.json draft_parts (черновик 13a)"
@@ -474,9 +476,18 @@ def board_doc(items, conn, symbols, cfg, facts, p2n, log=print):
     for m in mh:
         fps.append(part_fp(m["id"], symbols[m["id"]]["footprint"], {"xy": m["xy_roland"], "rot": 0.0}))
     # bare drawing holes (and pins the build says are not electrical): board-only footprints with their copper's net
+    from . import power6b2                          # Task 6b2-route: R26 (2A) holes under the block are not drilled
+    undr = power6b2.undrilled(pp)
     for p in bare:
         d, drill = float(p["d"]), float(p["drill"])
         why = "hole"
+        if p["id"] in undr and not p.get("not_electrical"):
+            fps.append({"ref": "H" + p["id"].replace("_", "x").replace(".", "_").replace("#", "_"),
+                        "value": "hole not drilled (R26)", "fpid": "", "path": "", "board_only": True, "xy": p["xy"],
+                        "kind": "hole", "pads": [{"num": "1", "xy": p["xy"], "d": round(d, 3), "drill": 0, "layer": "B.Cu",
+                                                  "net": inet["p:" + p["id"]], "id": p["id"]}]})
+            stats["bare_holes_not_drilled"] += 1
+            continue
         if p.get("not_electrical"):
             ne = cfg["pins_not_electrical"][p["not_electrical"]]
             drill = float(ne.get("drill_mm", drill))
@@ -514,6 +525,10 @@ def board_doc(items, conn, symbols, cfg, facts, p2n, log=print):
                           "holes": z.get("holes", []), "priority": int(z.get("priority", 1)),
                           "clearance_mm": 0 if k == "teardrop" else float(z.get("clearance_mm", 0.2)),
                           "min_th": W.TD_MIN_TH if k == "teardrop" else 0.1, "comp": z.get("comp")})
+    t6, v6, z6 = power6b2.doc_items(pp)               # Task 6b2-route: F.Cu tracks, vias, zones of the block
+    tracks += t6
+    vias += v6
+    zones += z6
     for lst in (tracks, zones, vias, [q for f in fps for q in f["pads"]]):
         for it in lst:
             if it.get("net"):
@@ -571,7 +586,8 @@ def exclusions_for(board, cfg):
     return out
 
 
-def kicad_build(doc, board):
+def kicad_build(doc, board, touch_cfg=None):
+    """touch_cfg: net_touches settings instead of data/build.json (tests whose nets are scan pieces, not Rev-A)."""
     board = pathlib.Path(board)
     board.parent.mkdir(parents=True, exist_ok=True)
     for f in board.parent.glob(board.stem + ".kicad_*"):
@@ -583,7 +599,10 @@ def kicad_build(doc, board):
                        capture_output=True, text=True)
     if p.returncode != 0:
         raise RuntimeError("build_pcb.py --board failed: " + (p.stderr or p.stdout)[-3000:])
-    return _j(board.with_name(board.stem + ".build.json"))
+    b = _j(board.with_name(board.stem + ".build.json"))
+    from . import netcheck                       # copper of different nets touching: KiCad merges their nets
+    b["net_check"] = netcheck.check(b, doc, board.read_text(), cfg=touch_cfg)
+    return b
 
 
 def drc(board, out_json, refill=True, parity=True, save=True):
@@ -606,10 +625,14 @@ def classify(drc_doc, doc, cfg):
     warnings; items of the 6b-2 power block and the draft parts apart."""
     power_refs = set(_j(DATA / "variants.json")["variants"]["orig"]["power_6b2"]["refs"]) | set(cfg.get("draft_parts", {}))
     parea = shp_box(*cfg["power_block"]["area_mm"]).buffer(1.0)
+    from . import power6b2                       # Task 6b2-route: items on nets of the block itself count as power
+    bnets = {kicad_net(n) for n in power6b2.block_nets()} if POWER_PLACE.exists() else set()
 
     def is_power(v):
         for it in v.get("items", []):
             dsc = it.get("description", "")
+            if "'6b2:" in dsc:                       # Task 6b2-route: the block's own tracks / zones (GND pour)
+                return True
             if any(re.search(r"\b%s\b" % re.escape(r), dsc) for r in power_refs):
                 return True
         return False
@@ -665,7 +688,7 @@ def classify(drc_doc, doc, cfg):
         for v in drc_doc.get(key, []):
             nets = sorted({m for it in v.get("items", []) for m in _NET.findall(it.get("description", ""))})
             pl = place(v)
-            grp = "power" if is_power(v) or (pl is not None and parea.contains(Point(*pl)) and any(
+            grp = "power" if is_power(v) or (set(nets) & bnets) or (pl is not None and parea.contains(Point(*pl)) and any(
                 re.search(r"\bof (%s)\b" % "|".join(map(re.escape, power_refs)), d_) for d_ in
                 [it.get("description", "") for it in v.get("items", [])])) else "main"
             rows.append({"section": sec, "type": v["type"], "severity": v.get("severity"),
@@ -872,12 +895,15 @@ def build(out_dir=OUT, run_drc=True, underlay=True, log=print):
     syms = W.read_symbols()
     var = _j(DATA / "variants.json")["variants"]["orig"]
     fpids = {syms[r]["footprint"] for r in var["parts"]} | {syms[m["id"]]["footprint"] for m in var["mounting"]} | \
-        {var["wire_pads"]["footprint"]} | {o["lib"] for o in cfg.get("footprint_override", {}).values()}
+        {var["wire_pads"]["footprint"]} | {o["lib"] for o in cfg.get("footprint_override", {}).values()} | \
+        {p["lib"] for p in (_j(POWER_PLACE).get("parts", []) if POWER_PLACE.exists() else []) if p.get("lib")}
     facts = lib_facts(fpids, out_dir)
     doc, ctx = board_doc(items, conn, syms, cfg, facts, p2n, log=log)
     board = out_dir / "orig.kicad_pcb"
     b = kicad_build(doc, board)
     write_project(board, cfg, exclusions_for(board, cfg))
+    from . import power6b2                           # Task 6b2-route: HVSSOP-8 pin gap, GENERATED .kicad_dru only
+    power6b2.patch_generated_dru(board.with_suffix(".kicad_dru"))
     shutil.copyfile(board, out_dir / "orig.built.kicad_pcb")          # as built (before fill), for the tests
     res = {"task": "13a", "board": B._rel(board), "counts": counts(doc, ctx), "build": {k: v for k, v in b.items()
                                                                                          if k != "items"},

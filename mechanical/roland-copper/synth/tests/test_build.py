@@ -31,8 +31,13 @@ def kicad_ready():
 def build(doc, name):
     TW.mkdir(parents=True, exist_ok=True)
     board = TW / f"{name}.kicad_pcb"
-    O.kicad_build(doc, board)
+    O.kicad_build(doc, board, touch_cfg=REPORT_TOUCHES)
     return board
+
+
+# nets here are scan pieces (N<comp>), not Rev-A: two pieces of one Rev-A net may touch, so touches are only reported
+# (the VCO window has 4 such touches of one net on the whole board, 17.11; sc.netcheck)
+REPORT_TOUCHES = {"mode": "report", "exceptions": []}
 
 
 def read_tracks(txt):

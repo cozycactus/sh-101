@@ -324,6 +324,48 @@
    "w_px": 3,
    "why": "cf-37 / J14-Pin_6: between the '3' and the '8' of the R38 label the 400 ppi shows a white column (400 px cols 1431-1434, rows 3330-3352 = scan px x 1069-1071, rows 2502-2518) and a 0.8-1 mm white gap between the halftone under the 3 (GND column, R38.1) and under the 8 (P18 column); at 300 dpi the gap is grey 160-175 and the mask took it as copper (a diagonal x 1069-1071, rows 2506-2513) that joined the GND column to P18's band.",
    "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/r38-zoom.png; work/task-12c/ascii.py 130.3,304.9; ascii400.py 130.35,305.1"
+  },
+  {
+   "id": "t13n-cut-r87-7top",
+   "a": [
+    2388.5,
+    2255
+   ],
+   "b": [
+    2388.5,
+    2260
+   ],
+   "w_px": 2,
+   "why": "U12A+/- (helper A): paper sliver between the R88 lead line and the top bar of the '7' of R87 (px 2383-2391, 300 dpi 192-239), left of the band crossing at px 2393-2397",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/helpers/A/img/p1-proposal.png"
+  },
+  {
+   "id": "t13n-cut-r87-left",
+   "a": [
+    2376,
+    2268
+   ],
+   "b": [
+    2375,
+    2284
+   ],
+   "w_px": 3,
+   "why": "U12A+ / U12A- (helper A): the channel x 288.3-288.9 between the R87.1 column and the copper under '87' / the C32.2 band; 400 ppi white px 2374-2379 rows 2271-2273, 300 dpi 176-239 above and below the line",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/helpers/A/img/p1-proposal.png"
+  },
+  {
+   "id": "t13n-cut-clk-glyph",
+   "a": [
+    1246,
+    2663
+   ],
+   "b": [
+    1250,
+    2667
+   ],
+   "w_px": 2,
+   "why": "/CLK_IN / J13-Pin_3 (helper A): 3 px of the glyph rim at px (1248, 2665) in the Task 7 mask joined the CLK band to the J13 band across the paper channel between them",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/helpers/A/img/p2-proposal.png"
   }
  ],
  "joins": [
@@ -796,6 +838,116 @@
    "b_mm": null,
    "why": "cf-37: the P18 column (x 1073-1080 px) runs on under the '8' of R38 (400 ppi: halftone in the counters of the 8, the band below the 8 at rows 2514-2517) to the R38 lead line; its left neighbour, the GND column, runs under the '3' with a white gap between 3 and 8 (cut t13a-cut-r38-gap).",
    "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/r38-zoom.png"
+  },
+  {
+   "id": "t13n-j-r88-label",
+   "a": [
+    2373.0,
+    2232.0
+   ],
+   "b": [
+    2395.0,
+    2257.0
+   ],
+   "w_px": 4,
+   "a_mm": [
+    288.417,
+    271.279
+   ],
+   "b_mm": [
+    291.087,
+    274.317
+   ],
+   "why": "J5-Pin_4 (helper A): band A from P60 runs under the '88' of R88 and on under the R88 lead line into band 2 (replaces the 1.2 mm joint sj-2382-2240; 4 px keeps it >= 3.5 px off the R88.1 land)",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/helpers/A/img/p1-proposal.png"
+  },
+  {
+   "id": "t13n-j-r87-zigzag",
+   "a": [
+    2408,
+    2269
+   ],
+   "b": [
+    2415,
+    2281
+   ],
+   "w_px": 6,
+   "a_mm": [
+    292.665,
+    275.775
+   ],
+   "b_mm": [
+    293.514,
+    277.233
+   ],
+   "why": "J5-Pin_4 (helper A): band 2 runs on under the R87 zigzag into the C32.1 band (edges in line, paper on the left above and below)",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/helpers/A/img/p1-proposal.png"
+  },
+  {
+   "id": "t13n-j-g12",
+   "a": [
+    3145.49,
+    2635.21
+   ],
+   "b": [
+    3156.2,
+    2635.62
+   ],
+   "w_px": 5,
+   "a_mm": [
+    382.2,
+    320.3
+   ],
+   "b_mm": [
+    383.501,
+    320.35
+   ],
+   "why": "J-3146-2551 lower end: the track t1599 ends under the last dash of the J, its tip shows right of the dash; the J end and its via sit on that copper (both pieces have no pin)",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g12-via-382.png"
+  },
+  {
+   "id": "t13n-j-g13",
+   "a": [
+    3630.84,
+    2641.85
+   ],
+   "b": [
+    3637.92,
+    2640.69
+   ],
+   "w_px": 4,
+   "a_mm": [
+    441.14,
+    321.14
+   ],
+   "b_mm": [
+    442.0,
+    321.0
+   ],
+   "why": "J-3633-2557 lower end: the sliver between the ring line and the last dash is the GND land the J lands on (copper on both sides of the dash)",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g13-via-441.png"
+  },
+  {
+   "id": "t13n-j-testwin",
+   "a": [
+    2742.57,
+    2343.62
+   ],
+   "b": [
+    2744.3,
+    2350.2
+   ],
+   "w_px": 4,
+   "a_mm": [
+    333.29,
+    284.861
+   ],
+   "b_mm": [
+    333.5,
+    285.66
+   ],
+   "why": "test window (330, 280)-(340, 290): comps 341 and 342 meet under the ring line (copper on both sides on both scans) and are one net on the whole board (U13 TEMPCO_GEN1); our two fits overlapped by 0.01 mm there",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/t-test-window.png"
   }
  ],
  "no_joins": [
@@ -1214,6 +1366,132 @@
    "why": "cf-37: wide stitch along the R35 lead line joined the P18 column (x ~130.5) to the +15V band of R35.2 (x >= 131.6); white gap between them above and below the line on 400 ppi.",
    "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/cf37-2873.png",
    "kind": "wide"
+  },
+  {
+   "id": "t13n-sw-466-2631",
+   "at": [
+    465.88,
+    2631.1
+   ],
+   "why": "+14V / +18V MAX (C1): the wide stitch crosses the C1 outline ring at its top-left and joins the outer track (+14V: Q3.1 -> around the power corner -> P3) to the C1.1 land (+18V MAX, inner track to U1.8 / Q3.2); the outer track's edge runs tangent to the ring, a white crescent lies between the ring and the copper inside it",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g02-c1.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13n-sw-466-2683",
+   "at": [
+    465.62,
+    2682.8
+   ],
+   "why": "+14V / +18V MAX (C1): as t13n-sw-466-2631, at the bottom-left of the C1 ring",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g02-c1.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13n-sw-730-2496",
+   "at": [
+    730.17,
+    2496.2
+   ],
+   "why": "/CPU_Vcc / D6-K: the wide stitch runs along a horizontal ink line across the paper gap between two vertical tracks (P1 -> D6.1 / R7.2 and P2 -> CPU_Vcc); white paper above and below the line on both scans",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g03-link.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13n-st-1389-2220",
+   "at": [
+    1388.83,
+    2220.15
+   ],
+   "why": "J10-Pin_4 / D18-K (R22 cut by Rev-A): the diagonal track from the P24 finger crosses the D16 symbol line into the track to D18.1; the copper is hidden by the line, the stitch is our inference -- Rev-A has P24 -> U6.24 and P23 -> D18.1, so the track is cut here (the narrowest place, 0.49 mm, under the ink; no visible copper changes)",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g04-mid.png"
+  },
+  {
+   "id": "t13n-sw-2448-2359",
+   "at": [
+    2447.64,
+    2358.79
+   ],
+   "why": "U12A+ / GNDPWR: the wide stitch runs along the vertical IC12 outline line between the U12.3 land and the U12.4 land; paper on both sides of the line above and below the stitch",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g06-mid.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13n-sj-2450-2379",
+   "at": [
+    2450.29,
+    2379.0
+   ],
+   "why": "GNDPWR / Q22-B: the joint runs down the corner where the IC12 outline lines cross, from the U12.4 land into the '8' of the R85 label (R85.2 copper); the bottom-left quadrant is paper, the lines are the boundary",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g06-mid.png"
+  },
+  {
+   "id": "t13n-sw-2433-2276",
+   "at": [
+    2433.14,
+    2275.71
+   ],
+   "why": "+5V / J5-Pin_4 (helper A): the wide stitch at the right end of the R87 lead line joined the +5V copper above the line to the C32.1 / U12.1 band below; 300 dpi paper below the line end at x 295.5-296.6",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/helpers/A/img/p1-now.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13n-sj-2382-2240",
+   "at": [
+    2381.81,
+    2240.48
+   ],
+   "why": "J5-Pin_4 / U12A- (helper A): the 1.2 mm joint under the '88' of R88 touches the R88.1 land; replaced by the narrow joint t13n-j-r88-label on the same path (band from P60 under '88' into the band between R88 and R87)",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/helpers/A/img/p1-now.png"
+  },
+  {
+   "id": "t13n-sj-1253-2704",
+   "at": [
+    1253.0,
+    2703.5
+   ],
+   "why": "/CLK_IN / J13-Pin_3 (helper A): the 1.6 mm joint joined the P101 finger to the band of R41.1 across the lower connector line",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/helpers/A/img/p2-now.png"
+  },
+  {
+   "id": "t13n-sw-804-2557",
+   "at": [
+    803.79,
+    2557.15
+   ],
+   "why": "-5V / +9V: the wide stitch runs along a horizontal ink line (with blobs) between two vertical tracks (the C11.1 +9V track and the -5V track); paper between the tracks above and below the line on both scans",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g11-link.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13n-sw-976-2833",
+   "at": [
+    976.11,
+    2832.55
+   ],
+   "why": "+15V / GNDPWR: the wide stitch goes under the 'R' of the vertical label between two horizontal bands; the paper gap between the bands runs on both sides of the glyph",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g16-gnd-15v.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13n-sw-1285-2851",
+   "at": [
+    1284.57,
+    2851.28
+   ],
+   "why": "+14V / +15V (after r1: proposed once sw-976-2833 was vetoed): the wide stitch wraps the 'o' glyph that stands on the paper gap between two diagonal bands (the +15V band and the +14V bus); paper left and right of the glyph",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/r1-sw1285.png",
+   "kind": "wide"
+  },
+  {
+   "id": "t13n-sw-1045-2817",
+   "at": [
+    1045.33,
+    2816.67
+   ],
+   "why": "after r1 (proposed once sw-976-2833 was vetoed): the wide stitch under the '2' of the C12 label joins the label band to the band below across a paper gap that runs on both sides of the glyph (400 ppi)",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/r1-sw1045.png",
+   "kind": "wide"
   }
  ],
  "pieces_ink": [
@@ -1558,6 +1836,104 @@
    "decision": "ink",
    "why": "Task 8 boundary piece: a dash of the J-833-2637 dashed line lying across the paper gap between two diagonal tracks.",
    "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/work/task-13a/bnd400/top-*.png (bnd400.py), #551"
+  },
+  {
+   "id": "t13n-ink-c1-mid",
+   "at": [
+    465.0,
+    2661.8
+   ],
+   "mm": [
+    56.679,
+    323.34
+   ],
+   "decision": "ink",
+   "why": "+14V / +18V MAX (C1): the 5 px Task 8 piece on the left of the C1 ring between the outer track and the copper inside the ring (the third rung with t13n-sw-466-2631 / -2683)",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g02-c1.png"
+  },
+  {
+   "id": "t13n-ink-c1-top",
+   "at": [
+    465.4,
+    2631.47
+   ],
+   "mm": [
+    56.73,
+    319.657
+   ],
+   "decision": "ink",
+   "why": "+14V / +18V MAX (C1, after r1): the 15 px piece under the vetoed wide stitch t13n-sw-466-2631 became 'copper' by the thick rule and kept the top rung across the C1 ring",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/r1-c1top.png"
+  },
+  {
+   "id": "t13n-ink-c17-bot",
+   "at": [
+    1191.52,
+    2543.62
+   ],
+   "mm": [
+    144.916,
+    309.039
+   ],
+   "decision": "ink",
+   "why": "+14V / GNDPWR (C17, R22 cut by Rev-A): the 42 px Task 8 piece where the vertical track leaves the C17 outline ring at the bottom: the C17.1 land (+14V by the polarity bar: Roland's black tab is the minus side, as at C12 (tab on the GND land C12.2) ) was joined to the long band to the CPU ground (C19.2, C1919.2, Q13.1, Q14.1); cut under the ring line",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g10-c17.png"
+  },
+  {
+   "id": "t13n-ink-x130",
+   "at": [
+    1070.58,
+    2830.28
+   ],
+   "mm": [
+    130.209,
+    343.843
+   ],
+   "decision": "ink",
+   "why": "+15V / GNDPWR: the 43 px Task 8 piece inside a hook-shaped glyph between two horizontal bands; paper between the bands left of the glyph and right of the vertical line",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g16-x130.png"
+  },
+  {
+   "id": "t13n-ink-r87-sw",
+   "at": [
+    2432.5,
+    2275.5
+   ],
+   "mm": [
+    295.64,
+    276.566
+   ],
+   "decision": "ink",
+   "why": "with t13n-sw-2433-2276 (helper A): the 2 px piece beside the vetoed wide stitch stays ink",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/helpers/A/img/p1-now.png"
+  },
+  {
+   "id": "t13n-ink-clk-low",
+   "at": [
+    1253.97,
+    2704.89
+   ],
+   "mm": [
+    152.489,
+    328.628
+   ],
+   "decision": "ink",
+   "why": "with t13n-sj-1253-2704 (helper A): the piece under the vetoed joint stays ink",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/helpers/A/img/p2-now.png"
+  },
+  {
+   "id": "t13n-ink-g11",
+   "at": [
+    804.2,
+    2559.2
+   ],
+   "mm": [
+    97.879,
+    310.904
+   ],
+   "decision": "ink",
+   "why": "with t13n-sw-804-2557: the 5 px piece on the ink line between the tracks stays ink",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g11-link.png"
   }
  ],
  "reviewed": [
@@ -3129,6 +3505,69 @@
    "why": "R23 (copper under ink), q12b-vco-04: the R100.1 copper (HI-FREQ_TRACK) crosses the R99 lead line at y 280.0-280.6, copper on both sides (x 345.3-345.6 and 346.2-346.6).",
    "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after; place found by the opens2 subagent (work/task-12c/opens2/), checked on its pictures",
    "frame_png": "work/pilot2/vco/repairs/r12c-vco-18.png"
+  },
+  {
+   "id": "t13n-cut-q33",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    492.27,
+    298.232
+   ],
+   "r_mm": 0.12,
+   "elements": [
+    "t0979.001"
+   ],
+   "nets": [
+    "+14V",
+    "Net-(D32-A)"
+   ],
+   "what": "cut our 9c stub t0979 (0.4 mm) in the middle: 0.64 mm of axis go, both ends stay",
+   "why": "+14V / D32-A (Q33): the stub runs between the two ink lines of the Q33 flat side from the D32-A track to the Q33.1 land; on the 400 ppi the channel between the lines is white paper (the 300 dpi blur made it copper in the Task 7 mask) -- our fit over paper, cut at its middle (R23 cut, no Roland copper moves)",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-13a-net/look/g07-14v-d32.png)",
+   "frame_png": "work/task-13a-net/look/g07-14v-d32.png"
+  },
+  {
+   "id": "t13n-cut-r70",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    225.335,
+    316.802
+   ],
+   "r_mm": 0.05,
+   "elements": [
+    "t1203.007"
+   ],
+   "nets": [
+    "Net-(R70-Pad2)",
+    "GNDPWR"
+   ],
+   "what": "trim the end of our 9c fit t1203 (1.5 mm wide) by about 0.5 mm of axis; t1523 untouched (gap about 0.4 mm)",
+   "why": "R70-Pad2 / GNDPWR: two scan pieces (Task 7/8 comps; their joint was vetoed by Task 11, t11-cf-717-sj-1852-2607) meet at the '7' of the R70 label; our fit widths 1.5 / 1.27 mm overlapped across the glyph -- trim of our fit (R24), nothing of Roland's copper moves",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-13a-net/look/g09-r70-gnd.png)",
+   "frame_png": "work/task-13a-net/look/g09-r70-gnd.png"
+  },
+  {
+   "id": "t13n-cut-r12",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    94.95,
+    333.25
+   ],
+   "r_mm": 0.2,
+   "nets": [
+    "Net-(U2B--)",
+    "GNDPWR"
+   ],
+   "what": "cut the 0.4 mm neck between the GND land of hole c0780_2726 and the R12.2 land (track t1821 and the top of teardrop td655), about 0.8 mm of axis",
+   "why": "R22 cut by Rev-A: Roland's copper is common here -- the land with hole c0780_2726 (GND: R10.2, R11.2 and the band to R21.1 / R22.1) runs down as a 0.4 mm neck between the 'R' glyphs of the R12 label to the R12.2 land (U2B-: U2.6, R6.2); Rev-A has no such connection; cut at the narrowest place (the neck between the glyphs)",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-13a-net/look/r2-r12.png, g15-big.png)",
+   "frame_png": "work/task-13a-net/look/r2-r12.png"
   }
  ],
  "pad_fix": [
@@ -3209,6 +3648,13 @@
    "not_electrical": true,
    "why": "R25 1A: RV8.3 is not connected (Rev-A); the end-3 ring c3028_2361 stays as a board hole whose copper is GNDPWR (P69 through the wire t13a-J-vr8 and the band t13a-j-vr8-gnd); the trimmer's leg 3 is not soldered. How KiCad shows it: data/build.json pins_not_electrical (builder).",
    "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../look/vr8-bottom.png, vr8-gnd.png"
+  },
+  {
+   "id": "t13n-RV1.2#2",
+   "pin": "RV1.2#2",
+   "drop": true,
+   "why": "GNDPWR / R4-Pad2: RV1.2#2 is the unused alternative wiper pad of the universal trimmer footprint (no hole on the scan); it lay on the copper from RV1.1 to R4.2 (Rev-A Net-(R4-Pad2)); the wiper is RV1.2#1 on the ground inside the VR1 circle, as at RV8 (pf13a-RV8.2#2)",
+   "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g01-mid2.png"
   }
  ],
  "holes_drop": [

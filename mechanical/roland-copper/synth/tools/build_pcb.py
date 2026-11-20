@@ -83,15 +83,15 @@ def inside(bb, win):
     return not (bb[2] < win[0] or bb[0] > win[2] or bb[3] < win[1] or bb[1] > win[3])
 
 
-def zone(board, net, pts, holes=(), priority=1, clearance=CLEAR, min_th=0.1, name=None):
+def zone(board, net, pts, holes=(), priority=1, clearance=CLEAR, min_th=0.1, name=None, layer="B.Cu", drop_islands=False):
     z = pcbnew.ZONE(board)
-    z.SetLayer(pcbnew.B_Cu)
+    z.SetLayer(pcbnew.F_Cu if layer == "F.Cu" else pcbnew.B_Cu)          # Task 6b2-route: F.Cu zones of the power block
     z.SetNet(net)
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     z.SetMinThickness(mm(min_th))
     z.SetLocalClearance(mm(clearance))
     z.SetAssignedPriority(priority)
-    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_NEVER)
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS if drop_islands else pcbnew.ISLAND_REMOVAL_MODE_NEVER)
     if name:
         z.SetZoneName(name)
     ol = z.Outline()
@@ -402,8 +402,10 @@ def build_doc(doc, out):
     rect.SetStart(V(doc["edge"][:2])); rect.SetEnd(V(doc["edge"][2:]))
     rect.SetLayer(pcbnew.Edge_Cuts); rect.SetWidth(mm(0.1))
     board.Add(rect)
+    touches = copper_touches(board, items)    # before Save(): it merges the nets of touching copper
     board.Save(str(out))                      # a new generated file, never a working board
     n["nets"] = len(nets)
+    n["net_touches"] = touches
     return n, items
 
 
@@ -485,6 +487,65 @@ def _lib_footprint(board, f, libs, n):
         pad.SetTeardropsEnabled(False)
         n["pads"] += 1
     return fp
+
+
+TOUCH_CELL = 2_000_000                     # nm, the grid of the bounding-box prefilter
+
+
+def copper_touches(board, items):
+    """Copper of different nets that touches on one layer, found BEFORE board.Save().
+
+    KiCad's Save() / LoadBoard() / kicad-cli drc build the connectivity and give every touching cluster one net
+    (CN_CONNECTIVITY_ALGO propagation; only pads of two nets in one cluster count as a conflict), so DRC never reports
+    these touches as shorts and the saved file carries the wrong net (16.11: 67 tracks of the 13a board, GNDPWR -> +15V
+    41).  Pairs: track / via against track / via / pad of another net, same copper layer, the shapes colliding at
+    clearance 0; pad against pad is left out (pads keep their nets, DRC reports those as shorts).
+    items: build_*()'s [id, start nm, end nm] rows, to name the tracks.  Returns rows
+    {"layer", "a": [kind, name, net], "b": [kind, name, net], "at": [x, y] mm}, sorted."""
+    tid = {(s[0], s[1], e[0], e[1]): i for i, s, e in items}
+    objs = []
+    for t in board.GetTracks():
+        if not t.GetNetname():
+            continue
+        if t.GetClass() == "PCB_VIA":
+            p = t.GetPosition()
+            objs.append(("via", "via@%.4f,%.4f" % (p.x / 1e6, p.y / 1e6), t))
+        else:
+            s, e = t.GetStart(), t.GetEnd()
+            objs.append(("track", tid.get((s.x, s.y, e.x, e.y), "track@%.4f,%.4f" % (s.x / 1e6, s.y / 1e6)), t))
+    for fp in board.GetFootprints():
+        for pd in fp.Pads():
+            if pd.GetNetname():
+                objs.append(("pad", "%s.%s" % (fp.GetReference(), pd.GetNumber()), pd))
+    out = []
+    for lay, lname in ((pcbnew.F_Cu, "F.Cu"), (pcbnew.B_Cu, "B.Cu")):
+        grid = collections.defaultdict(list)
+        rows = []
+        for kind, name, it in objs:
+            if not it.IsOnLayer(lay):
+                continue
+            bb = it.GetBoundingBox()
+            i = len(rows)
+            rows.append((kind, name, it.GetNetname(), it.GetEffectiveShape(lay), bb))
+            for gx in range(bb.GetLeft() // TOUCH_CELL, bb.GetRight() // TOUCH_CELL + 1):
+                for gy in range(bb.GetTop() // TOUCH_CELL, bb.GetBottom() // TOUCH_CELL + 1):
+                    grid[(gx, gy)].append(i)
+        seen = set()
+        for cell in grid.values():
+            for a_ in range(len(cell)):
+                for b_ in range(a_ + 1, len(cell)):
+                    i, j = cell[a_], cell[b_]
+                    if (i, j) in seen:
+                        continue
+                    seen.add((i, j))
+                    A, B = rows[i], rows[j]
+                    if A[2] == B[2] or (A[0] == "pad" and B[0] == "pad") or not A[4].Intersects(B[4]):
+                        continue
+                    loc = pcbnew.VECTOR2I(0, 0)
+                    if A[3].Collide(B[3], 0, None, loc):
+                        a, b = sorted([[A[0], A[1], A[2]], [B[0], B[1], B[2]]])
+                        out.append({"layer": lname, "a": a, "b": b, "at": [round(loc.x / 1e6, 4), round(loc.y / 1e6, 4)]})
+    return sorted(out, key=lambda r: (r["layer"], r["a"], r["b"], r["at"]))
 
 
 _NETS = {}
@@ -660,7 +721,8 @@ def build_board(doc, out):
             n["zones_without_net"] += 1
             continue
         zone(board, ni, zd["outline"], [h for h in zd.get("holes", []) if len(h) >= 3], priority=int(zd["priority"]),
-             clearance=zd.get("clearance_mm", CLEAR), min_th=zd.get("min_th", 0.1), name=zd.get("id"))
+             clearance=zd.get("clearance_mm", CLEAR), min_th=zd.get("min_th", 0.1), name=zd.get("id"),
+             layer=zd.get("layer", "B.Cu"), drop_islands=bool(zd.get("drop_islands")))
         n["zones"] += 1
     poly = doc["edge_poly"]
     for a_, b_ in zip(poly, poly[1:] + poly[:1]):
@@ -669,11 +731,12 @@ def build_board(doc, out):
         s.SetStart(VN(a_)); s.SetEnd(VN(b_))
         s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(mm(0.1))
         board.Add(s)
+    touches = copper_touches(board, items)    # before Save(): it merges the nets of touching copper
     board.Save(str(out))                      # a new generated file, never a working board
     if doc.get("uuid_ns"):
         out.write_text(stable_uuids(out.read_text(), doc, doc["uuid_ns"]))
     n["nets"] = len(doc.get("nets", []))
-    return dict(n), items
+    return {**n, "net_touches": touches}, items
 
 
 def courtyards(board_path, out):

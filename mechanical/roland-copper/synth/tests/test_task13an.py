@@ -1,0 +1,34 @@
+"""Task 13a-net: copper of different nets does not touch (the KiCad net merge, 16.11) -- checks on the built work/*.json."""
+import itertools
+import json
+import pathlib
+
+from sc import repair, winboard as W
+
+SYN = pathlib.Path(__file__).resolve().parents[1]
+# zone-against-pad conflicts that give no track touch and wait elsewhere: +5V pour pz* over C57.1 (13b) and RV2 (D2-B07,
+# the user's answer)
+KNOWN = [{"+5V", "GNDPWR"}, {"-5V", "Net-(R62-Pad1)"}]
+
+
+def test_whole_board_conflicts_only_known():
+    items0, _ = W.load_items()
+    items, _ = repair.apply(items0, repair.for_window(W._j(W.CURATION)))
+    conn = W.connect(items)
+    nets = [set(c["nets"]) for c in conn["conflicts"]]
+    assert all(n in KNOWN for n in nets), nets
+    for c in conn["conflicts"]:                         # and none of them is a touch of two track elements
+        assert not any(m["a"].startswith("e:") and m["b"].startswith("e:") for m in c["meets"]), c["meets"]
+
+
+def test_uuid_window_has_no_cross_comp_overlap():
+    """tests/test_build.py::test_uuids_stable_on_rebuild names the nets of its window by scan comp: two comps whose
+    copper overlaps there are merged by KiCad and the test flakes (t13n-j-testwin made them one piece)."""
+    box = (330.0, 280.0, 340.0, 290.0)
+    td = json.loads((SYN / "work" / "tracks.json").read_text())
+    els = [e for e in td["elements"] if all(box[0] <= p[0] <= box[2] and box[1] <= p[1] <= box[3]
+                                            for p in (e["start"], e["mid"], e["end"]))]
+    polys = [(e, repair.element_poly(e)) for e in els]
+    bad = [(a["id"], b["id"]) for (a, pa), (b, pb) in itertools.combinations(polys, 2)
+           if a["comp"] != b["comp"] and pa.intersects(pb)]
+    assert not bad, bad

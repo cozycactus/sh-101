@@ -465,7 +465,10 @@ def kicad_build_doc(doc_path, board):
         f.unlink()
     _kicad([KICAD_PY, str(SYNTH / "tools" / "build_pcb.py"), "--variant", "orig", "--board-doc", str(doc_path),
             "--out", str(board)], "build_pcb.py --board-doc")
-    return _j(board.with_name(board.stem + ".build.json"))
+    b = _j(board.with_name(board.stem + ".build.json"))
+    from . import netcheck                       # copper of different nets touching: KiCad merges their nets
+    b["net_check"] = netcheck.check(b, _j(doc_path), board.read_text())
+    return b
 
 
 def kicad_drc_parity(board, drc_json):
