@@ -66,7 +66,12 @@ def rot(theta_deg, xy):
 
 
 def lib_xy(pose, pad):
-    return np.asarray(pose["xy"], float) + rot(pose["rot"], pad["xy"])
+    """Board xy of a library pad.  pose["side"] == "B" (Task 13b-rules): KiCad's Flip(TOP_BOTTOM) mirrors y of the
+    footprint before the orientation is applied (checked on KiCad 10.0.7: SolderJumper rot 270 -> pad 1 at -y)."""
+    xy = pad["xy"]
+    if pose.get("side") == "B":
+        xy = [xy[0], -xy[1]]
+    return np.asarray(pose["xy"], float) + rot(pose["rot"], xy)
 
 
 def fit_pose(lib_pts, board_pts):
@@ -136,8 +141,9 @@ def prepare_items(items, cfg):
                 continue
             key = f"{ref}.{a_['pin']}"
             h = pid[a_["hole"]]
-            if key in [N.pin_key(k) for k in h.get("keys", [])]:
-                continue
+            has = key in [N.pin_key(k) for k in h.get("keys", [])]
+            # Task 13b-D: the anchor may name a pad that already carries the key (a predicted pad of a universal
+            # footprint, RV2 "RV2.1#2"): the other pads of that pin are still taken off it (predicted ones left out).
             for p in items["pads"]:
                 if p is not h and key in [N.pin_key(k) for k in p.get("keys", [])]:
                     p["keys"] = [k for k in p["keys"] if N.pin_key(k) != key]
@@ -145,6 +151,8 @@ def prepare_items(items, cfg):
                         p["pin_nets"] = []
                         if str(p.get("status", "")).startswith("predicted"):
                             p["left_out"] = f"predicted pad of {key}: the pin is on {a_['hole']} (build.json anchors)"
+            if has:
+                continue
             h["keys"] = list(h.get("keys", [])) + [key]
             h["pin_nets"] = sorted(set(h.get("pin_nets", [])) | ({p2n[key]} if key in p2n else set()))
             h["anchor_applied"] = key
@@ -452,6 +460,10 @@ def board_doc(items, conn, symbols, cfg, facts, p2n, log=print):
         elif ref in drafts:
             pose = {"xy": drafts[ref]["xy"], "rot": drafts[ref]["rot"]}
             extra["placed_by"] = "power-place.json draft_parts (черновик 13a)"
+            dp = cfg.get("draft_parts", {}).get(ref, {}).get("pose")      # Task 13b-rules: data/build.json decides
+            if dp:                                                           # place, rotation and side (JP1: side B)
+                pose = {"xy": dp["xy"], "rot": dp["rot"], "side": dp.get("side", "F")}
+                extra["placed_by"] = "data/build.json draft_parts pose (13b-rules, R35 A)"
         else:
             raise ValueError(f"{ref}: no place")
         if ov and ov.get("anchors"):
@@ -462,7 +474,7 @@ def board_doc(items, conn, symbols, cfg, facts, p2n, log=print):
                 extra["placed_by"] = "fit to the Roland holes (build.json footprint_override anchors)"
                 extra["fit_dev_mm"] = [round(float(np.hypot(*(lib_xy(pose, {"xy": a_["lib_xy"]}) - pid[a_["hole"]]["xy"]))), 3)
                                        for a_ in an]
-        fps.append(part_fp(ref, lib, pose, board_fpid=(ov or {}).get("board_fpid"), extra=extra))
+        fps.append(part_fp(ref, lib, pose, side=pose.get("side", "F"), board_fpid=(ov or {}).get("board_fpid"), extra=extra))
     # P# wire pads
     wp = {w["ref"]: w for w in var["wire_pads"]["pads"]}
     for ref in sorted(wp, key=lambda r: int(r[1:])):
@@ -506,17 +518,27 @@ def board_doc(items, conn, symbols, cfg, facts, p2n, log=print):
                        "width_mm": e["width_mm"], "net": inet["e:" + e["id"]], "layer": "B.Cu", "comp": e.get("comp"),
                        "chain": e.get("chain")})
     vias = []
+    jv = cfg.get("j_wire_via", {})                  # Task 13b-D (D6): via of a J wire end without a hole
+    via_d, via_drill = float(jv.get("d_mm", W.VIA_D)), float(jv.get("drill_mm", W.VIA_DRILL))
+    detours = cfg.get("j_wire_detours", {})          # Task 13b-D (D5): bend points of a J wire around foreign F.Cu
     for j, jr in zip(items.get("jumpers", []), conn["jumpers"]):
         if not jr.get("joined"):
             stats["jumpers_not_joined"] += 1
             continue
         n_ = inet["%s:%s" % tuple(jr["ends"][0])]
         a, b = np.asarray(j["a"], float), np.asarray(j["b"], float)
-        tracks.append({"id": "J:" + j["id"], "type": "seg", "start": a.tolist(), "mid": ((a + b) / 2).tolist(),
-                       "end": b.tolist(), "width_mm": W.J_WIDTH_MM, "net": n_, "layer": "F.Cu"})
+        pts = [a] + [np.asarray(p, float) for p in detours.get(j["id"], {}).get("via_mm", [])] + [b]
+        for k, (p, q) in enumerate(zip(pts[:-1], pts[1:])):
+            tracks.append({"id": "J:" + j["id"] + (f"~{k}" if k else ""), "type": "seg", "start": p.tolist(),
+                           "mid": ((p + q) / 2).tolist(), "end": q.tolist(), "width_mm": W.J_WIDTH_MM, "net": n_,
+                           "layer": "F.Cu"})
+        if len(pts) > 2:
+            stats["jumpers_detoured"] += 1
         for e_, xy in (("a", a), ("b", b)):
             if e_ in j.get("via_needed", []):
-                vias.append({"xy": xy.tolist(), "d": W.VIA_D, "drill": W.VIA_DRILL, "net": n_, "of": j["id"]})
+                vo = jv.get("override", {}).get(j["id"], {})          # per wire (13b-D, 24.11: J-2178-2364 0.95 / 0.5)
+                vias.append({"xy": xy.tolist(), "d": float(vo.get("d_mm", via_d)),
+                             "drill": float(vo.get("drill_mm", via_drill)), "net": n_, "of": j["id"]})
     zones = []
     for kk, lst in (("t", items.get("tapers", [])), ("z", items.get("zones", []))):
         for z in lst:
@@ -925,7 +947,8 @@ def build(out_dir=OUT, run_drc=True, underlay=True, log=print):
         res["drc"] = {**dr, **summ}
         cy = courtyard_overlaps(board, out_dir / "courtyards.json")
         (out_dir / "courtyard-overlaps.json").write_text(json.dumps(cy, indent=1))
-        pw_refs = set(var["power_6b2"]["refs"]) | set(cfg.get("draft_parts", {}))
+        pw_refs = set(var["power_6b2"]["refs"]) | {r for r, v in cfg.get("draft_parts", {}).items()   # 13b-D: a draft
+                                                    if not v.get("roland_place")}   # part on its Roland place (R162) is Roland
         res["courtyard_overlaps"] = {"pairs": len(cy), "with_power_or_draft": sum(1 for c in cy if set(c["refs"]) & pw_refs),
                                      "kicad_reported": summ["by_type"].get("violations:courtyards_overlap:error", 0)}
         capped = {k.split(":")[1]: v for k, v in summ["by_type"].items() if v >= 199}

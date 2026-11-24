@@ -44,6 +44,8 @@ from shapely.ops import unary_union
 MAX_SHIFT_MM = 2.0
 R23_KINDS = ("cut", "bridge")            # made without a question under R23
 WIDTH_SET = (0.4, 0.5, 0.6, 0.8, 1.0, 1.27, 1.5, 2.0)
+# Task 13b-3e (user 24.11, class "thin track"): bridges only; mirrored in tools/make_orig_sch.CLASS_WIDTHS and the orig .kicad_dru / .kicad_pro
+BRIDGE_CLASS_WIDTHS = (0.25, 0.3)
 KINDS = ("cut", "bridge", "pad_fix", "narrow", "drop", "shift")
 MIN_PIECE_MM = 0.02
 BRIDGE_INTO_MM = 0.15    # a bridge end reaches this far into the copper it joins (KiCad sees the end inside)
@@ -237,7 +239,7 @@ def apply(items, repairs, log=None):
                 u = u / np.hypot(*u)
                 ov = float(r.get("into_mm", BRIDGE_INTO_MM))
                 a, b = a - u * ov, b + u * ov
-            if r["width_mm"] not in WIDTH_SET:
+            if r["width_mm"] not in WIDTH_SET + BRIDGE_CLASS_WIDTHS:
                 raise ValueError(f"repair {r['id']}: width {r['width_mm']} not in the set")
             el.append({"id": f"r.{r['id']}", "type": "seg", "start": a.tolist(), "end": b.tolist(),
                        "mid": ((a + b) / 2).tolist(), "width_mm": float(r["width_mm"]), "comp": r.get("comp"),

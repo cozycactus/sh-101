@@ -26,7 +26,7 @@ other text byte for byte as it was):
 No other part, wire or value changes.
 
 Project files: .kicad_pro (control project, new name; board design settings and net classes from sh101-synth-rb-orig),
-.kicad_dru (copy of sh101-synth-rb-orig), fp-lib-table / sym-lib-table (lib/ + sh101-rb).
+.kicad_dru (copy of sh101-synth-rb-euro, not orig: orig's synth scan rules are not control's), fp-lib-table / sym-lib-table (lib/ + sh101-rb).
 Library files (Task C-3b, synth/lib): sh101-rb.pretty/SW_CK_L202.kicad_mod (written whole) and the symbol SW_DPDT_slide
 appended to sh101-rb.kicad_sym (the symbols already there are not touched; a present block must be byte-equal).
 The C-3 project-local library (sh101-control-orig.kicad_sym, sh101-control-orig.pretty/SW_3PDT_TBD.kicad_mod, a 3PDT
@@ -42,7 +42,7 @@ import sys
 import uuid
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from make_orig_sch import (P_WIRE_LIB, TEXT_DIR, apply, font_effects, line_span, num, parse,  # noqa: E402
+from make_orig_sch import (P_WIRE_LIB, class_dru, TEXT_DIR, apply, font_effects, line_span, num, parse,  # noqa: E402
                            pin_abs_positions, prop, transform)
 
 SYNTH = pathlib.Path(__file__).resolve().parents[1]
@@ -53,6 +53,7 @@ SRC = SRC_DIR / f"{SRC_NAME}.kicad_sch"
 NAME = "sh101-control-orig"
 OUT = REPO / NAME
 RB_ORIG = REPO / "sh101-synth-rb-orig"
+RB_EURO = REPO / "sh101-synth-rb-euro"
 WIRE_PADS = SYNTH / "data" / "control" / "wire_pads.json"
 OUTLINE = SYNTH / "data" / "control" / "outline_mm.json"
 NS = uuid.UUID("c3a1f0d2-7b45-4e8a-9c61-2d0e5b7a3f18")     # uuid5(NS, "control-orig:<id>"): stable ids
@@ -515,7 +516,7 @@ def files():
     return {
         f"{NAME}.kicad_sch": text.encode("utf-8"),
         f"{NAME}.kicad_pro": project_bytes(),
-        f"{NAME}.kicad_dru": (RB_ORIG / "sh101-synth-rb-orig.kicad_dru").read_bytes(),
+        f"{NAME}.kicad_dru": class_dru((RB_EURO / "sh101-synth-rb-euro.kicad_dru").read_bytes()),   # not orig: its synth scan rules are not control's; + the class widths (user 24.11)
         "fp-lib-table": FP_LIB.encode(),
         "sym-lib-table": SYM_LIB.encode(),
     }, renamed

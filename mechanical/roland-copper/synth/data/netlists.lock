@@ -3,8 +3,8 @@
   "rule": "netlist_sha256 = sha256 of canonical_netlist() (tools/make_orig_power.py): JSON of nets {name: sorted REF.PIN} and parts {ref: [value, footprint]}, sort_keys, separators (',', ':'); kicad-cli kicadxml export (the raw .xml carries an export date, so its own hash is not stable)",
   "orig": {
     "schematic": "sh101-synth-rb-orig/sh101-synth-rb-orig.kicad_sch",
-    "schematic_sha256": "87d4c93e08d861af5e48933add55b9987b205a97cba11e08176d2cbe6f13160e",
-    "netlist_sha256": "a4f6861fbaa64e4dff1a94b14562ea580f351033f647ddddc525c8f6bddc08a2",
+    "schematic_sha256": "51856b877aeb7a95943e3b9d9d4a88f909824984d7923980049f20cf078bd39e",
+    "netlist_sha256": "e6361376034409e25ab2af5af31f9888f44ea8c301bd88d98c5c2d5c02e2711e",
     "nets": 301,
     "parts": 482
   },

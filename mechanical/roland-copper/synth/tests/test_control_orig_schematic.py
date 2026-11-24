@@ -104,7 +104,9 @@ def test_project_files():
     gen, _ = mc.files()
     for n, b in gen.items():
         assert (OUT_DIR / n).read_bytes() == b, n            # generator reproduces every file byte for byte
-    assert gen[f"{mc.NAME}.kicad_dru"] == (REPO / "sh101-synth-rb-orig" / "sh101-synth-rb-orig.kicad_dru").read_bytes()
+    # Task 13b-rules: the control board takes the euro .kicad_dru (the synth scan rules / Roland courtyard list are not its own)
+    assert gen[f"{mc.NAME}.kicad_dru"] == mc.class_dru((REPO / "sh101-synth-rb-euro" / "sh101-synth-rb-euro.kicad_dru").read_bytes())   # + the class widths 0.3 / 0.25 (13b-3e)
+    assert b"RB scan gap" not in gen[f"{mc.NAME}.kicad_dru"] and b"RB Roland courtyards" not in gen[f"{mc.NAME}.kicad_dru"]
     for t in ("fp-lib-table", "sym-lib-table"):
         s = gen[t].decode()
         assert "${KIPRJMOD}/../lib/" in s and "${KIPRJMOD}/../mechanical/roland-copper/synth/lib/sh101-rb." in s

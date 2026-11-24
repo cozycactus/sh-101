@@ -135,8 +135,8 @@ def test_built_board_power_group_clean():
     pw = res["drc"]["power"]
     assert pw.get("error", 0) == 0, pw
     assert res["drc"]["parity"] == 0
-    # The only allowed unconnected items of the power group: the draft parts R162 (D2: Rev-A 100k, no place on the Roland
-    # drawing) and JP1 (D6: solder jumper, no pad on the drawing) -- their copper is a 13b question, not this block's
+    # The only allowed unconnected items of the power group: the draft parts R162 and JP1 (before Task 13b; since 13b-D R162
+    # stands on its Roland place -- c4180_2349 and the predicted lower hole -- and JP1 on B on Roland copper, R35 A)
     _need_built("drc-classified.json")
     items = [v for v in json.loads((BUILT / "drc-classified.json").read_text())
              if v["group"] == "power" and v["section"] == "unconnected"]

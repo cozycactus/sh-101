@@ -145,6 +145,35 @@ def test_orig_composition_482():
             want = p2n.get(f"{f['ref']}.{q['num']}")
             if want and not q.get("no_drawing_pad"):
                 assert q["net"] == want or any(want in c["nets"] for c in conn["conflicts"]), (f["ref"], q)
+    # Task 13b-D (D5, D6): J wires with build.json j_wire_detours are written as a polyline a -> bend points -> b (ids
+    # J:<id>, J:<id>~1 ...); J wire vias take build.json j_wire_via, else W.VIA_D / W.VIA_DRILL
+    js = {j["id"]: j for j in items["jumpers"]}
+    for jid, det in cfg.get("j_wire_detours", {}).items():
+        segs = [t for t in doc["tracks"] if t["id"] == "J:" + jid or t["id"].startswith(f"J:{jid}~")]
+        assert len(segs) == len(det["via_mm"]) + 1
+        chain = [segs[0]["start"]] + [s["end"] for s in segs]
+        want = [js[jid]["a"]] + det["via_mm"] + [js[jid]["b"]]
+        assert np.allclose(chain, want) and all(s["layer"] == "F.Cu" and s["width_mm"] == W.J_WIDTH_MM for s in segs)
+    jv = cfg.get("j_wire_via", {})
+    jvias = [v for v in doc["vias"] if ":" not in v["of"]]
+    for v in jvias:                                                            # per-wire override, else the common size
+        o = jv.get("override", {}).get(v["of"], {})
+        want = (o.get("d_mm", jv.get("d_mm", W.VIA_D)), o.get("drill_mm", jv.get("drill_mm", W.VIA_DRILL)))
+        assert (v["d"], v["drill"]) == want, v
+        assert (v["d"] - v["drill"]) / 2 >= 0.2 - 1e-9                          # ring (JLCPCB: >= 0.18 absolute)
+    assert len(jvias) == 59 and set(jv.get("override", {})) <= {v["of"] for v in jvias}
+    # Task 13b-D (RV2, controller 24.11): pads on 1#2 / 2#1 / 3#2 only
+    rv2 = next(f for f in doc["footprints"] if f["ref"] == "RV2")
+    assert sorted((q["num"], q.get("id")) for q in rv2["pads"] if not q.get("drop")) == [
+        ("1", "RV2.1#2"), ("2", "RV2.2#1"), ("3", "RV2.3#2")]
+    # Task 13b-D (R162, controller 24.11): R162 on its Roland place -- pin 1 on hole c4180_2349 (no bare hole there any
+    # more), rot 270, pin 2 the library pad 10.16 mm below, on the schematic net
+    r162 = next(f for f in doc["footprints"] if f["ref"] == "R162")
+    p1, p2 = sorted((q for q in r162["pads"] if not q.get("drop")), key=lambda q: q["num"])
+    assert p1["id"] == "c4180_2349" and p1["net"] == p2n["R162.1"] and r162["rot"] == 270
+    assert p2.get("no_drawing_pad") and p2["net"] == p2n["R162.2"] and np.allclose(p2["xy"], [p1["xy"][0], p1["xy"][1] + 10.16])
+    assert not any(f["ref"] == "Hc4180x2349" for f in doc["footprints"])
+    assert cfg["draft_parts"]["R162"].get("roland_place") is True
 
 
 # ---------------------------------------------------------------- stable UUIDs
@@ -246,3 +275,38 @@ def test_prepare_items_anchor_puts_rv8_wiper_on_roland_hole():
     again = {"pads": [dict(items["pads"][0])]}
     O.prepare_items(again, dict(cfg, _p2n={"RV8.2": "Net-(J2-Pin_6)"}))      # pad_fix already there: nothing to do
     assert again["pads"][0]["keys"] == ["RV8.2"]
+
+
+def test_prepare_items_anchor_on_predicted_pad_drops_other_alternatives():
+    """Task 13b-D: an anchor naming a predicted pad that already carries the pin key (universal footprint, RV2 "RV2.1#2")
+    still takes the other pads of that pin off (predicted ones left out)."""
+    cfg = {"footprint_override": {"RV2": {"anchors": [{"pin": "1", "lib_xy": [0, 0], "hole": "RV2.1#2"}]}}}
+    items = {"pads": [{"id": "RV2.1#1", "keys": ["RV2.1"], "pin_nets": ["N"], "status": "predicted/unmatched"},
+                      {"id": "RV2.1#2", "keys": ["RV2.1"], "pin_nets": ["N"], "status": "predicted/unmatched"},
+                      {"id": "c1_1", "keys": ["R1.1"], "pin_nets": ["M"], "status": "hole/paper"}]}
+    assert O.prepare_items(items, cfg) == 0                                       # nothing added
+    assert [p["id"] for p in items["pads"]] == ["RV2.1#2", "c1_1"]
+    assert [p["id"] for p in items["left_out_pads"]] == ["RV2.1#1"]
+    assert items["pads"][0]["keys"] == ["RV2.1"] and items["pads"][1]["keys"] == ["R1.1"]
+
+
+def test_j_wire_detours_clear_foreign_pads():
+    """Task 13b-D (D5): data/build.json j_wire_detours -- bend points stay within 1 mm of the drawn wire and the bent wire
+    (width W.J_WIDTH_MM, F.Cu) keeps >= 0.2 mm from every drawing pad except its two end pads."""
+    from shapely.geometry import LineString, Point
+    cfg = O.cfg_load()
+    det = cfg.get("j_wire_detours", {})
+    assert "J-1225-2305" in det
+    assert not any("J:J-1225-2305" in (e["a"], e["b"]) for e in cfg["net_touches"]["exceptions"])
+    items, _ = W.load_items()
+    js = {j["id"]: j for j in items["jumpers"]}
+    for jid, d in det.items():
+        j = js[jid]
+        straight = LineString([j["a"], j["b"]])
+        lim = 12.0 if jid.startswith("t13b3") else 1.0        # Task 13b-3 (R43): the new J wires go around foreign copper (route_j.py)
+        assert d.get("why") and all(straight.distance(Point(*p)) <= lim for p in d["via_mm"])
+        body = LineString([j["a"], *d["via_mm"], j["b"]]).buffer(W.J_WIDTH_MM / 2)
+        for p in items["pads"]:
+            if min(math.dist(p["xy"], j["a"]), math.dist(p["xy"], j["b"])) < 0.3:
+                continue                                                          # its own end pads
+            assert body.distance(Point(*p["xy"]).buffer(p["d"] / 2)) >= 0.2, (jid, p["id"])

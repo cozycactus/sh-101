@@ -24,11 +24,73 @@
    "P2": {
     "d_mm": 2.1,
     "drill_mm": 1.5
+   },
+   "P42": {
+    "d_mm": 2.1,
+    "drill_mm": 1.5
+   },
+   "P43": {
+    "d_mm": 2.1,
+    "drill_mm": 1.5
+   },
+   "P85": {
+    "d_mm": 2.1,
+    "drill_mm": 1.5
+   },
+   "P86": {
+    "d_mm": 2.1,
+    "drill_mm": 1.5
    }
   },
-  "why": "R15: площадки шлейфа 2.2 / 1.5 (TE A9AAT); R25 3A (q12c-ribbon1-12-01 -> A): P1 и P2 — 2.1 (поясок 0.3), зазор 0.29 мм при шаге 2.39"
+  "why": "R15: площадки шлейфа 2.2 / 1.5 (TE A9AAT); R25 3A (q12c-ribbon1-12-01 -> A): P1 и P2 — 2.1 (поясок 0.3), зазор 0.29 мм при шаге 2.39; R35 (q13b-ribbon-01..03 -> A, user 23.11; values = ceiling, Task 13b-2b took the largest that passes): P42/P43 and P85/P86 2.1 (pad to pad 0.159 -> 0.259 and 0.107 -> 0.207 mm, ring 0.30); P107 unchanged (its d 1.75 is the ring of the drawing, drill 0.8: R35's premise 'd 2.2 / drill 1.5' was wrong -> second batch of questions q2-p107); P77/P78 stay 2.2 (the copper above them is the tip of their own finger -> joined, t13b2-rb-*); P50/P99 are wire pads d 1.1 / drill 0.8 without errors -> unchanged"
  },
  "footprint_override": {
+  "R162": {
+   "lib": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "board_fpid": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "anchors": [
+    {
+     "pin": "1",
+     "lib_xy": [
+      0.0,
+      0.0
+     ],
+     "hole": "c4180_2349"
+    }
+   ],
+   "why": "Task 13b-D (контролёр 24.11): вывод 1 R162 — отверстие Roland c4180_2349 (было голое Hc4180x2349, Net-(J1-Pin_3) по меди); посадочное место то же (P10.16). Нижнее отверстие Roland в модели не найдено (под подписью и штрихом) — вывод 2 стоит библиотечной площадкой по позе draft_parts.R162; механизм footprint_override диаметр площадки без отверстия рисунка не задаёт"
+  },
+  "RV2": {
+   "lib": "sh101-rb:RV2_Trim_P5.08x5.08mm_Roland",
+   "board_fpid": "sh101-rb:RV2_Trim_P5.08x5.08mm_Roland",
+   "anchors": [
+    {
+     "pin": "1",
+     "lib_xy": [
+      0.0,
+      0.0
+     ],
+     "hole": "RV2.1#2"
+    },
+    {
+     "pin": "2",
+     "lib_xy": [
+      -5.08,
+      2.54
+     ],
+     "hole": "RV2.2#1"
+    },
+    {
+     "pin": "3",
+     "lib_xy": [
+      0.0,
+      5.08
+     ],
+     "hole": "RV2.3#2"
+    }
+   ],
+   "why": "Task 13b-D (контролёр 24.11, вариант B): выводы VR2 по символу Roland — концы 1, 3 у концов планки (прогнозные площадки RV2.1#2, RV2.3#2, 5.08 мм), движок 2 у хвоста стрелки (RV2.2#1, 5.08 мм от ряда 1–3); отверстия под краской символа. Медь Roland связывает движок с выводом 1 (кусок comp 936 с R62.1), как в Rev-A: конфликт −5V / R62-Pad1 (B07) уходит без правки меди. Прочие площадки универсального места (1#1, 2#2, 3#1) не ставятся (left_out); BOM — подстроечник 5.08 × 5.08 мм"
+  },
   "RV8": {
    "lib": "sh101-rb:RV8_Piher_PT-10-V10_Roland",
    "board_fpid": "sh101-rb:RV8_Piher_PT-10-V10_Roland",
@@ -74,24 +136,134 @@
  "net_touches": {
   "note": "Медь разных цепей не должна касаться: KiCad при сохранении, открытии и DRC даёт касающемуся куску одну цепь, и DRC такое касание не показывает (sc.netcheck, 16.11). mode fail — сборка падает и называет каждое касание; report — только пишет (на время разбора меди). exceptions — пары имён (id дорожки, via@x,y, REF.pad) с причиной.",
   "mode": "fail",
-  "exceptions": [
-   {
-    "a": "Hc1232x2326.1",
-    "b": "J:J-1225-2305",
-    "why": "Task 13a-net: тело провода J-1225-2305 (+5V, F.Cu) проходит в 0.75 мм от центра отверстия c1232_2326 (земля дорожки на B.Cu); касается только F.Cu-кольца сквозной площадки. Плата Roland односторонняя, со стороны деталей меди нет, провод касается платы только концами (картинки work/task-13a-net/look/g17-*.png)"
+  "exceptions": []
+ },
+ "j_wire_via": {
+  "d_mm": 1.3,
+  "drill_mm": 0.8,
+  "override": {
+   "J-2178-2364": {
+    "d_mm": 0.95,
+    "drill_mm": 0.5,
+    "why": "кольцо Ø 1.3 в 0.043 мм от дорожки GNDPWR t1010.001; Ø 0.95 — зазор 0.218 мм, поясок 0.225"
+   },
+   "J-2628-2582": {
+    "d_mm": 0.95,
+    "drill_mm": 0.5,
+    "why": "кольцо Ø 1.3 в 0.150 мм от моста t13b3d-b4-J320-up (−5V, 0.8, R40 пользователя 24.11); Ø 0.95 — зазор 0.30 мм, поясок 0.225"
    }
-  ]
+  },
+  "why": "Task 13b-D (D6, контролёр 24.11, вариант A): via на концах проводов J без отверстия Ø 1.3 / сверло 0.8 (поясок 0.25; провод 0.4–0.6 мм); без записи — W.VIA_D / W.VIA_DRILL 0.8 / 0.4"
+ },
+ "j_wire_detours": {
+  "t13b3r-J-e9-C11.1-U2.8": {
+   "via_mm": [
+    [
+     109.45,
+     333.8
+    ],
+    [
+     108.95,
+     333.35
+    ],
+    [
+     100.2,
+     333.5
+    ]
+   ],
+   "why": "Task 13b-3 (R43, 24.11): новый провод J обходит чужую медь F.Cu (чужие выводы и провода J): маршрут растровым A* work/task-13b/ctrl/route_j.py, зазор до чужой меди ≥ 0.2 мм"
+  },
+  "t13b3r-J-e21-C42.2-Hc2809x2608.1": {
+   "via_mm": [
+    [
+     341.39,
+     314.52
+    ]
+   ],
+   "why": "Task 13b-3 (R43, 24.11): новый провод J обходит чужую медь F.Cu (чужие выводы и провода J): маршрут растровым A* work/task-13b/ctrl/route_j.py, зазор до чужой меди ≥ 0.2 мм"
+  },
+  "t13b3r-J-e65-R27.2-U4.3": {
+   "via_mm": [
+    [
+     116.34,
+     306.39
+    ],
+    [
+     114.39,
+     306.44
+    ]
+   ],
+   "why": "Task 13b-3 (R43, 24.11): новый провод J обходит чужую медь F.Cu (чужие выводы и провода J): маршрут растровым A* work/task-13b/ctrl/route_j.py, зазор до чужой меди ≥ 0.2 мм"
+  },
+  "t13b3i-J-Q30.1-U16.8": {
+   "via_mm": [
+    [
+     499.62,
+     279.37
+    ],
+    [
+     502.32,
+     282.27
+    ],
+    [
+     502.52,
+     282.87
+    ],
+    [
+     503.27,
+     283.62
+    ],
+    [
+     504.27,
+     283.62
+    ],
+    [
+     506.27,
+     285.72
+    ],
+    [
+     506.32,
+     286.27
+    ],
+    [
+     508.27,
+     288.17
+    ]
+   ],
+   "why": "Task 13b-3 (R43, 24.11): новый провод J обходит чужую медь F.Cu (чужие выводы и провода J): маршрут растровым A* work/task-13b/ctrl/route_j.py, зазор до чужой меди ≥ 0.2 мм"
+  },
+  "t13b3i-J-c4228-U16.8": {
+   "via_mm": [
+    [
+     515.47,
+     273.99
+    ],
+    [
+     515.37,
+     277.14
+    ],
+    [
+     510.87,
+     281.74
+    ]
+   ],
+   "why": "Task 13b-3 (R43, 24.11): новый провод J обходит чужую медь F.Cu (чужие выводы и провода J): маршрут растровым A* work/task-13b/ctrl/route_j.py, зазор до чужой меди ≥ 0.2 мм"
+  },
+  "J-1225-2305": {
+   "via_mm": [
+    [
+     148.62,
+     282.55
+    ]
+   ],
+   "why": "Task 13b-D (D5): провод J — медь F.Cu; прямая ось J-1225-2305 (+5V) проходила в 0.75 мм от центра кольца c1232_2326 (Ø 1.1, GNDPWR) и заходила на его F.Cu-кольцо (DRC shorting_items + solder_mask_bridge; касание было в net_touches.exceptions с 13a-net). Излом на 0.42 мм в сторону: зазор до кольца 0.304 мм, концы и via те же; исключение снято (сборка d-2: касаний 0)"
+  }
  },
  "drc_exclusions": [
   {
    "ref": "RV8",
    "type": "net_conflict",
-   "why": "R25 1A: «No pad found for pin 3» — у RV8 нет электрической площадки 3 (кольцо вывода 3 — отверстие платы с землёй), RV8.3 в схеме не подключён"
-  },
-  {
-   "ref": "RV8",
-   "type": "footprint_symbol_mismatch",
-   "why": "R25 1A: посадочное место RV8 — sh101-rb:RV8_Piher_PT-10-V10_Roland, в схеме пока sh-101:Potentiometer_Bourns_Universal (поле Footprint схемы поменять в Task 13b — тогда исключение снять)"
+   "why": "R25 1A: «No pad found for pin 3» — у RV8 нет электрической площадки 3 (кольцо вывода 3 — отверстие платы с землёй GNDPWR), RV8.3 в схеме не подключён; площадка 3 в посадочном месте и no-connect в схеме проверены в 13b-rv8 и не снимают запись (parity 1)"
   }
  ],
  "mounting": {
@@ -139,19 +311,64 @@
     "D33.2"
    ],
    "search_mm": 25.0,
-   "why": "D2: R162 (Rev-A, 100k) в orig остаётся; на рисунке Roland места нет — черновое место без меди рядом (новые отверстия: вопрос пользователю в 13b)"
+   "pose": {
+    "xy": [507.831, 285.595],
+    "rot": 270,
+    "side": "F"
+   },
+   "roland_place": true,
+   "why": "Task 13b-D (контролёр 24.11, по проверке 13b-r162): R162 ЕСТЬ на рисунке Roland 052H398-2 (символ и подпись слева от IC16) — деталь Roland на своём месте, не черновая. Запись в draft_parts остаётся только как механизм позы (без placement.json сборка падает «no place»); roland_place: true — для своей проверки courtyard это деталь Roland. Поза: вывод 1 точно на отверстии c4180_2349 (507.831, 285.595), Net-(J1-Pin_3) (якорь footprint_override.R162), rot 270, P10.16 как у соседей R142/R145/R146/R148/R166; вывод 2 — библиотечная площадка Ø 1.6 в (507.831, 295.755), в 0.236 мм от нижнего отверстия по скану (507.645, 295.609) ± 0.1 (отверстие закрыто подписью и штрихом, в модели его нет), на дорожке t0836 Net-(D33-A). Поза со сдвигом на оба отверстия (507.738, 285.522) даёт тот же DRC с мостом, но без моста площадка ложится на кусок N_e_t0855 и сборка падает на касании — выбрана точная"
   },
   "JP1": {
    "near": [
     "R102.1"
    ],
    "search_mm": 12.0,
-   "why": "D6: JP1 (SolderJumper_2_Open) в orig остаётся, разомкнут; на рисунке Roland площадки нет — черновое место SMD на стороне F"
+   "pose": {
+    "xy": [356.8, 280.2],
+    "rot": 270,
+    "side": "B"
+   },
+   "why": "D6: JP1 (SolderJumper_2_Open) в orig остаётся, разомкнут; R35 A (23.11): на стороне пайки B, окно маски на меди Roland (R102.1 / +15V), без новых отверстий; pose — Task 13b-rules (rot 270 на B: площадка 1 = Net-(JP1-A) выше по y)"
   }
  },
  "scan_underlay": {
   "file": "work/task-13a/orig/orig-scan.kicad_pcb",
   "layer": "User.1",
   "mm_per_px": 0.1
- }
+ },
+ "rule_areas": [
+  {
+   "name": "RBgap-01",
+   "layer": "B.Cu",
+   "rect": [
+    91.45,
+    344.9,
+    95.3,
+    347.3
+   ],
+   "nets": [
+    "+15V",
+    "-5V"
+   ],
+   "min_mm": 0.17,
+   "why": "R35 1A (q13b-gap-01 -> A, user 23.11): Roland's paper gap between the +15V rail (t1728.058) and the -5V rail end (t1920.038/.039) is 0.17-0.19 mm on 300 dpi and 400 ppi (checked by eye: Task 13b-1 at (93.1, 346.0) and helper C 13b-2b, work/task-13b/b2/helpers/C/report.md G72/G77); our gap 0.175 / 0.192 mm -> local rule 0.17 mm (.kicad_dru 'RB scan gap 01'); the area encloses both items whole (rule condition enclosedByArea)"
+  },
+  {
+   "name": "RBgap-02",
+   "layer": "B.Cu",
+   "rect": [
+    95.58,
+    308.53,
+    97.8,
+    310.89
+   ],
+   "nets": [
+    "+9V",
+    "Net-(J15-Pin_7)"
+   ],
+   "min_mm": 0.18,
+   "why": "R35 1A (user 23.11), Task 13b-gap place P24: the +9V rail (t1274.000, t1274.001~0) and the J15-Pin_7 rail (t0054.020) run into the line of the D7 diamond; Roland's paper between them, 0.3 mm above the line, is 0.17-0.19 mm on 300 dpi and 0.19-0.20 mm on 400 ppi (0.29-0.53 at 0.45 mm; ink at the DRC point; checked by eye, work/task-13b/gap/img/zoom-E37.png); our gap 0.1883 / 0.1919 mm (e-7 DRC) -> local rule 0.18 mm (.kicad_dru 'RB scan gap 02'); the area encloses the three items whole (rule condition enclosedByArea)"
+  }
+ ]
 }

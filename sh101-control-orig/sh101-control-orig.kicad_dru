@@ -7,7 +7,7 @@
   (constraint clearance (min 0.2mm)))
 
 (rule "RB min track width"
-  (constraint track_width (min 0.3mm)))
+  (constraint track_width (min 0.25mm)))
 
 (rule "RB min annular ring"
   (constraint annular_width (min 0.15mm)))
@@ -15,7 +15,7 @@
 (rule "RB copper to edge"
   (constraint edge_clearance (min 0.3mm)))
 
-# Track and arc widths only from the set 0.4 / 0.5 / 0.6 / 0.8 / 1 / 1.27 / 1.5 / 2 mm (zones and teardrops are not tracks).
+# Track and arc widths only from the set 0.4 / 0.5 / 0.6 / 0.8 / 1 / 1.27 / 1.5 / 2 mm (zones and teardrops are not tracks); plus 0.3 / 0.25 mm for the bridges of the thin-track class (user 24.11, Task 13b-3e).
 (rule "RB track width set"
   (condition "A.Type == 'Track' || A.Type == 'Arc'")
-  (constraint assertion "A.Width == 0.4mm || A.Width == 0.5mm || A.Width == 0.6mm || A.Width == 0.8mm || A.Width == 1mm || A.Width == 1.27mm || A.Width == 1.5mm || A.Width == 2mm"))
+  (constraint assertion "A.Width == 0.4mm || A.Width == 0.5mm || A.Width == 0.6mm || A.Width == 0.8mm || A.Width == 1mm || A.Width == 1.27mm || A.Width == 1.5mm || A.Width == 2mm || A.Width == 0.3mm || A.Width == 0.25mm"))

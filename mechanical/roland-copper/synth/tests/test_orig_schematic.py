@@ -84,7 +84,10 @@ def test_project_files():
     for ext in ("kicad_pro", "kicad_sch", "kicad_dru"):
         assert (ORIG_DIR / f"sh101-synth-rb-orig.{ext}").is_file()
     euro_dir = EURO.parent
-    assert (ORIG_DIR / "sh101-synth-rb-orig.kicad_dru").read_bytes() == (euro_dir / "sh101-synth-rb-euro.kicad_dru").read_bytes()
+    # Task 13b-rules: orig .kicad_dru = euro .kicad_dru + blank line + the two scan rules (RB scan gap, Roland courtyards);
+    # Task 13b-3e (user 24.11): + the class widths 0.3 / 0.25 mm of the thin-track bridges (mo.orig_dru)
+    assert (ORIG_DIR / "sh101-synth-rb-orig.kicad_dru").read_bytes() == mo.orig_dru((euro_dir / "sh101-synth-rb-euro.kicad_dru").read_bytes())
+    assert (ORIG_DIR / "sh101-synth-rb-orig.kicad_pro").read_bytes() == mo.project_bytes()
     for t in ("fp-lib-table", "sym-lib-table"):
         s = (ORIG_DIR / t).read_text()
         assert "${KIPRJMOD}/../lib/" in s and "${KIPRJMOD}/../mechanical/roland-copper/synth/lib/sh101-rb." in s
@@ -92,6 +95,8 @@ def test_project_files():
     b = json.loads((ORIG_DIR / "sh101-synth-rb-orig.kicad_pro").read_text())
     assert b["meta"]["filename"] == "sh101-synth-rb-orig.kicad_pro"
     a["meta"]["filename"] = b["meta"]["filename"]
+    a["board"]["design_settings"]["rules"]["min_track_width"] = min(mo.CLASS_WIDTHS)           # 13b-3e: the class widths 0.3 / 0.25
+    a["board"]["design_settings"]["track_widths"] = b["board"]["design_settings"]["track_widths"]
     assert a == b
 
 
@@ -108,6 +113,8 @@ def test_text_level_edit():
             continue
         if k.head == "lib_symbols":
             keep += [et[s.start:s.end] for s in k.kids]
+        elif k.head == "symbol" and k.prop("Reference") in mo.FOOTPRINT_OVERRIDES:   # the allowed differences (13b-rv8 RV8, 13b-D RV2)
+            keep.append(mo.override_footprint(et[k.start:k.end], k.prop("Reference")))
         else:
             keep.append(et[k.start:k.end])
     kept = set(keep)
@@ -181,7 +188,10 @@ def test_netlist_equal_except_pads(nl, pads):
     add = {r for r in oc if re.fullmatch(r"P\d+|MH\d+", r)}
     assert rm == {f"J{i}" for i in range(1, 16)} | {f"H{i}" for i in range(1, 8)}
     assert add == {f"P{i}" for i in range(1, 112)} | {f"MH{i}" for i in range(1, 8)}
-    assert {r: v for r, v in ec.items() if r not in rm} == {r: v for r, v in oc.items() if r not in add}
+    exp = {r: v for r, v in ec.items() if r not in rm}
+    for r, fp in mo.FOOTPRINT_OVERRIDES.items():            # allowed part differences: Footprint fields of RV8 (13b-rv8), RV2 (13b-D)
+        exp[r] = (exp[r][0], fp)
+    assert exp == {r: v for r, v in oc.items() if r not in add}
     assert "JP1" in oc and "R162" in oc               # D6 / D2: JP1 and Rev-A parts stay
     assert all(oc[f"P{i}"] == ("P_wire", "sh101-rb:P_wire") for i in range(1, 112))
     assert all(oc[f"MH{i}"] == ("MountingHole", "MountingHole:MountingHole_3.2mm_M3") for i in range(1, 8))
@@ -304,3 +314,15 @@ def test_compare_same_differences_as_euro(tmp_path, pads):
     assert set(e["extra_parts"]) - set(o["extra_parts"]) == {f"J{i}" for i in range(1, 16)} | {f"H{i}" for i in range(1, 8)}
     # compare.py itself and the euro result stay as they were
     assert (SMC / "compare.py").read_bytes() and json.loads((SMC / "cmp" / "diff.json").read_text())["summary"] == out["euro"]["summary"]
+
+
+def test_rv8_footprint_field():
+    """13b-rv8: RV8 carries the Piher PT-10 V10 footprint of the board; 13b-D: RV2 the footprint on the pins of the Roland
+    VR2 symbol; no other part's Footprint is overridden."""
+    want = {"RV8": "sh101-rb:RV8_Piher_PT-10-V10_Roland", "RV2": "sh101-rb:RV2_Trim_P5.08x5.08mm_Roland"}
+    assert mo.FOOTPRINT_OVERRIDES == want
+    ot = ORIG.read_text(encoding="utf-8")
+    for ref, fp in want.items():
+        sy = [k for k in mo.parse(ot).kids if k.head == "symbol" and k.prop("Reference") == ref]
+        assert len(sy) == 1 and sy[0].prop("Footprint") == fp
+        assert (SYNTH / "lib" / "sh101-rb.pretty" / (fp.split(":")[1] + ".kicad_mod")).exists()

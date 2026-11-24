@@ -338,6 +338,20 @@ def mounting():
     return {m["id"]: m for m in v}
 
 
+# Footprint field overrides of Rev-A parts (Task 13b-rv8): the board carries the Piher PT-10 V10 on Roland's holes (R25 1A);
+# Task 13b-D: RV2 on the pins of the Roland VR2 symbol (ends at the bar, wiper at the arrow tail).
+FOOTPRINT_OVERRIDES = {"RV8": "sh101-rb:RV8_Piher_PT-10-V10_Roland",
+                       "RV2": "sh101-rb:RV2_Trim_P5.08x5.08mm_Roland"}  # Task 13b-D (controller 24.11): RV2 pins 1#2 / 2#1 / 3#2
+
+
+def override_footprint(block, ref):
+    """Replace the Footprint field value of one symbol block text (exactly one occurrence)."""
+    new = FOOTPRINT_OVERRIDES[ref]
+    out, n = re.subn(r'(\(property "Footprint" )"[^"]*"', lambda m: m.group(1) + f'"{new}"', block, count=1)
+    assert n == 1 and out != block
+    return out
+
+
 def build(text, renamed=None, nc_pins=("J6.109",)):
     """Return the orig schematic text. `renamed`: {Rev-A net name: reva_pin to hang its global label on}."""
     root = parse(text)
@@ -363,6 +377,9 @@ def build(text, renamed=None, nc_pins=("J6.109",)):
                 pin_xy[rp], pin_dir[rp] = pos[n], (int(round(d[0])), int(round(d[1])))
                 blocks.append(p_block(pad, k, pos[n], libs))
             edits.append((*line_span(text, k), "".join(blocks)))
+        elif ref in FOOTPRINT_OVERRIDES:
+            a, b = line_span(text, k)
+            edits.append((a, b, override_footprint(text[a:b], ref)))
         elif re.fullmatch(r"H\d+", ref):
             a, b = line_span(text, k)
             blk = text[a:b]
@@ -461,9 +478,37 @@ SYM_LIB = """(sym_lib_table
 """
 
 
+# Task 13b-3e (R39, user 24.11): bridges of the "thin track" class are 0.3 mm (edge 59: 0.25 mm), outside the euro width set.
+# The orig project only (euro / control are not touched): the width-set assertion and the minimum track width take the two
+# class widths.  Mirrored in sc.repair.BRIDGE_CLASS_WIDTHS.
+CLASS_WIDTHS = (0.25, 0.3)
+
+
+def class_dru(euro_dru: bytes) -> bytes:
+    """euro .kicad_dru with the class widths 0.3 / 0.25 mm for bridges (orig and control orig take it)."""
+    t = euro_dru.decode()
+    a = '(rule "RB min track width"\n  (constraint track_width (min 0.3mm)))'
+    k = "A.Width == 2mm"
+    c = "# Track and arc widths only from the set 0.4 / 0.5 / 0.6 / 0.8 / 1 / 1.27 / 1.5 / 2 mm (zones and teardrops are not tracks)."
+    assert t.count(a) == 1 and t.count(k) == 1 and t.count(c) == 1
+    t = t.replace(a, a.replace("0.3mm", "0.25mm"))
+    t = t.replace(k, k + "".join(f" || A.Width == {w:g}mm" for w in CLASS_WIDTHS[::-1]))
+    t = t.replace(c, c[:-1] + "; plus 0.3 / 0.25 mm for the bridges of the thin-track class (user 24.11, Task 13b-3e).")
+    return t.encode()
+
+
+def orig_dru(euro_dru: bytes) -> bytes:
+    """orig .kicad_dru = class_dru + blank line + the scan rules (data/rb-13b2b-rules.kicad_dru.part)."""
+    part = (SYNTH / "data" / "rb-13b2b-rules.kicad_dru.part").read_bytes()
+    return class_dru(euro_dru) + b"\n" + part
+
+
 def project_bytes():
     pro = json.loads((EURO / f"{EURO_NAME}.kicad_pro").read_text())
     pro["meta"]["filename"] = f"{NAME}.kicad_pro"
+    ds = pro["board"]["design_settings"]
+    ds["rules"]["min_track_width"] = min(CLASS_WIDTHS)
+    ds["track_widths"] = [ds["track_widths"][0]] + sorted(set(ds["track_widths"][1:]) | set(CLASS_WIDTHS))
     return (json.dumps(pro, indent=2, ensure_ascii=False) + "\n").encode()
 
 
@@ -489,7 +534,7 @@ def main():
     files = {
         f"{NAME}.kicad_sch": final.encode("utf-8"),
         f"{NAME}.kicad_pro": project_bytes(),
-        f"{NAME}.kicad_dru": (EURO / f"{EURO_NAME}.kicad_dru").read_bytes(),
+        f"{NAME}.kicad_dru": orig_dru((EURO / f"{EURO_NAME}.kicad_dru").read_bytes()),
         "fp-lib-table": FP_LIB.encode(),
         "sym-lib-table": SYM_LIB.encode(),
     }

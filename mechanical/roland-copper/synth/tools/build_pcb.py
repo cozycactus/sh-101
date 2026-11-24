@@ -615,6 +615,44 @@ def stable_uuids(txt, doc, ns):
     return "".join(out)
 
 
+BUILD_CFG = pathlib.Path(__file__).resolve().parents[1] / "data" / "build.json"
+
+
+def rule_area(board, name, pts, layer="B.Cu"):
+    """Task 13b-2b: a named rule area (KiCad keep-out zone with every keep-out off, no net) -- only a place for the
+    project's .kicad_dru rules "RB scan gap ..." (condition A.enclosedByArea('<name>') && B.enclosedByArea(...))."""
+    z = pcbnew.ZONE(board)
+    z.SetIsRuleArea(True)
+    z.SetDoNotAllowTracks(False)
+    z.SetDoNotAllowVias(False)
+    z.SetDoNotAllowPads(False)
+    z.SetDoNotAllowZoneFills(False)
+    z.SetDoNotAllowFootprints(False)
+    z.SetLayer(pcbnew.F_Cu if layer == "F.Cu" else pcbnew.B_Cu)
+    z.SetZoneName(name)
+    ol = z.Outline()
+    ol.NewOutline()
+    for x, y in pts:
+        ol.Append(mm(x), mm(y))
+    board.Add(z)
+    return z
+
+
+def rule_areas(board, cfg_path=BUILD_CFG):
+    """Task 13b-2b: the rule areas of data/build.json "rule_areas" ([{"name", "rect": [x0, y0, x1, y1] | "outline":
+    [[x, y], ...], "layer"}], Roland mm = board mm for orig) -> board.  Returns how many were added."""
+    p = pathlib.Path(cfg_path)
+    areas = json.loads(p.read_text()).get("rule_areas", []) if p.exists() else []
+    for a in areas:
+        if a.get("outline"):
+            pts = a["outline"]
+        else:
+            x0, y0, x1, y1 = a["rect"]
+            pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+        rule_area(board, a["name"], pts, a.get("layer", "B.Cu"))
+    return len(areas)
+
+
 def build_board(doc, out):
     """Task 13a: the whole board document (sc.origboard.board_doc, Roland mm) -> a NEW board file.
 
@@ -724,6 +762,8 @@ def build_board(doc, out):
              clearance=zd.get("clearance_mm", CLEAR), min_th=zd.get("min_th", 0.1), name=zd.get("id"),
              layer=zd.get("layer", "B.Cu"), drop_islands=bool(zd.get("drop_islands")))
         n["zones"] += 1
+    if doc.get("variant", "orig") == "orig":           # Task 13b-2b: rule areas of data/build.json (no copper, no net)
+        n["rule_areas"] = rule_areas(board)
     poly = doc["edge_poly"]
     for a_, b_ in zip(poly, poly[1:] + poly[:1]):
         s = pcbnew.PCB_SHAPE(board)
