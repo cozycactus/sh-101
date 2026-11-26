@@ -25,7 +25,7 @@ CTRL='sh101-control/sh-101_control_board\.kicad_(pcb|sch)'
 SEG='[^;&|]*'                                              # в пределах одной команды цепочки
 END="[\"']? *(\$|[;&|)])"                                  # имя — последнее в этой команде
 WORD='(^|[ ;&|(])'                                         # начало слова
-G='(^|[^[:alnum:]_-])git( +-C +[^ ]+)*'                    # git с необязательным -C <каталог>
+G="(^|[^[:alnum:]_-])git( +-C +(\"[^\"]*\"|'[^']*'|[^ ]+))*"   # git с необязательным -C <каталог>
 RUN='(^|[;&|(]) *([A-Za-z_][A-Za-z0-9_]*=[^ ]* +)*'        # место запуска команды, с переменными окружения
 INTERP='("?\$[A-Za-z_][A-Za-z0-9_]*"? +|[^ ;&|]*(python[0-9.]*|bash|sh) +)*'   # "$KPY", .venv/bin/python, bash, klock.sh
 SCRIPT='([^ ;&|]*/)?(apply_[[:alnum:]_]+\.(py|sh)|publish_[[:alnum:]_]+\.py)( |$|[;&|)])'
@@ -49,6 +49,16 @@ esac
 
 c=$(jq -r '.tool_input.command // empty' <<<"$in")
 [ -n "$c" ] || exit 0
+# Для правил git (5–7) — команда без текста сообщения коммита: -m "…" / --message=… и тело heredoc
+# после git commit (-F - <<EOF, -m "$(cat <<EOF …)"). Это данные, а не команда. Правила 1–4 читают всё.
+cg=$c
+if has 'git'; then
+  cg=$(perl -0777 -pe '
+    s/^([^\n]*\bgit(?:\s+-C\s+\S+)*\s+commit\b[^\n]*<<-?\s*(["\x27]?)(\w+)\2[^\n]*\n)(?:.*?\n)??[ \t]*\3[ \t]*(?=\n|\z)/$1/mgs;
+    s/(\s-[a-zA-Z]*m|\s--message)(=|\s+)(?:"(?:[^"\\]|\\.)*"|\x27[^\x27]*\x27|\$\x27(?:[^\x27\\]|\\.)*\x27)/$1$2Q/gs;
+  ' <<<"$c") || cg=$c
+fi
+hasg() { grep -Eq -- "$1" <<<"$cg"; }
 
 # 1. Rev-A: запись в файлы корня через оболочку
 if has "(>|${WORD}tee( +-a)?) *[\"']?(\./|$Re/)?$REVA" \
@@ -73,15 +83,15 @@ if has "$RUN$INTERP$SCRIPT" && kicad_open; then
 fi
 
 # 5. git add и commit — только явными путями
-if has "$G +add( +$SEG)? +(-A|--all|-u|--update|\.)( |\$|[;&|)])"; then
+if hasg "$G +add( +$SEG)? +(-A|--all|-u|--update|\.)( |\$|[;&|)\"'])"; then
   decide deny "git add — только явными путями, без -A / --all / -u / . (CLAUDE.md, раздел Git)."
 fi
-if has "$G +commit( +$SEG)? +(-[a-zA-Z]*a[a-zA-Z]*|--all)( |\$|[;&|)])"; then
+if hasg "$G +commit( +$SEG)? +(-[a-zA-Z]*a[a-zA-Z]*|--all)( |\$|[;&|)\"'])"; then
   decide deny "git commit -a захватит все изменённые файлы. Добавьте нужные явными путями (CLAUDE.md, раздел Git)."
 fi
 
 # 6. Новые файлы больше 5 МБ в коммите (уже отслеживаемые платы не трогаем)
-if has "$G +commit"; then
+if hasg "$G +commit"; then
   big=""
   while IFS= read -r -d '' p; do
     [ -f "$R/$p" ] && [ "$(stat -f %z "$R/$p")" -gt 5242880 ] && big="$big $p"
@@ -90,7 +100,7 @@ if has "$G +commit"; then
 fi
 
 # 7. push — только по просьбе пользователя (последним: запреты выше важнее вопроса)
-if has "$G +push"; then
+if hasg "$G +push"; then
   decide ask "git push — только когда пользователь попросил (CLAUDE.md, раздел Git)."
 fi
 
