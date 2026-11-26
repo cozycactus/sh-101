@@ -1,0 +1,115 @@
+#!/bin/bash
+# Проверки стража .claude/hooks/guard.sh: подают ему JSON, как Claude Code, и сверяют решение.
+#   bash .claude/hooks/test-guard.sh        (код 0 — всё совпало, 1 — есть расхождения)
+# Случаи «KiCad открыт» запускают поддельный процесс с именем kicad (копия /bin/sleep) на 30 с.
+# Перед запуском закройте настоящий KiCad, иначе случаи «KiCad закрыт» не сойдутся.
+H=$(cd "$(dirname "$0")" && pwd)/guard.sh
+R=$(cd "$(dirname "$0")/../.." && pwd -P)
+S=$(mktemp -d) || exit 2
+trap 'rm -rf "$S"' EXIT
+fail=0
+
+check() {  # check <ожидание allow|deny|ask> <название> <json>
+  local exp=$1 label=$2 json=$3 out got rc
+  out=$(CLAUDE_PROJECT_DIR=${PROJ:-$R} "$H" <<<"$json"); rc=$?
+  got=$(jq -r '.hookSpecificOutput.permissionDecision // empty' <<<"$out" 2>/dev/null)
+  [ -z "$got" ] && got=allow
+  [ $rc -ne 0 ] && got="rc$rc"
+  if [ "$got" = "$exp" ]; then echo "ok    $exp  $label"; else echo "FAIL  want $exp got $got  $label  :: $out"; fail=1; fi
+}
+edit() { jq -nc --arg t "$1" --arg f "$2" '{tool_name:$t,tool_input:{file_path:$f}}'; }
+bash_() { jq -nc --arg c "$1" '{tool_name:"Bash",tool_input:{command:$c}}'; }
+
+if pgrep -xi 'kicad|eeschema|pcbnew' >/dev/null; then echo "KiCad открыт — закройте его и повторите"; exit 2; fi
+
+echo "--- Edit / Write"
+check deny  "Edit Rev-A pcb"                    "$(edit Edit "$R/sh-101.kicad_pcb")"
+check deny  "Write Rev-A sym via ./"            "$(edit Write "$R/./sh-101.kicad_sym")"
+check deny  "MultiEdit Rev-A pro"               "$(edit MultiEdit "$R/sh-101.kicad_pro")"
+check allow "Edit control sch (KiCad closed)"   "$(edit Edit "$R/sh101-control/sh-101_control_board.kicad_sch")"
+check allow "Write copy named sh-101 elsewhere" "$(edit Write "$R/mechanical/roland-copper/before/sh-101.kicad_pcb")"
+check allow "Edit CLAUDE.md"                    "$(edit Edit "$R/CLAUDE.md")"
+check allow "Read tool ignored"                 '{"tool_name":"Read","tool_input":{"file_path":"'"$R"'/sh-101.kicad_pcb"}}'
+
+echo "--- Bash: Rev-A writes"
+check deny  "cp into Rev-A"                     "$(bash_ "cp /tmp/x.kicad_pcb sh-101.kicad_pcb")"
+check deny  "cp into Rev-A abs path"            "$(bash_ "cp a \"$R/sh-101.kicad_sch\"")"
+check deny  "sed -i Rev-A pro"                  "$(bash_ "sed -i '' 's/a/b/' sh-101.kicad_pro")"
+check deny  "redirect into ./Rev-A sym"         "$(bash_ "echo x > ./sh-101.kicad_sym")"
+check allow "cp Rev-A to before/"               "$(bash_ "cp sh-101.kicad_pcb mechanical/roland-copper/before/")"
+check allow "kicad-cli DRC on Rev-A"            "$(bash_ "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli pcb drc -o /tmp/d.json sh-101.kicad_pcb > /dev/null 2>&1")"
+check allow "git diff Rev-A"                    "$(bash_ "git diff --stat Rev-A -- sh-101.kicad_pcb sh-101.kicad_sch")"
+check allow "git checkout restores Rev-A"       "$(bash_ "git checkout Rev-A -- sh-101.kicad_pro")"
+check allow "cp into copy elsewhere"            "$(bash_ "cp x mechanical/roland-copper/before/sh-101.kicad_pcb")"
+
+echo "--- Bash: pcbnew Save"
+check deny  "Save in place of control board"    "$(bash_ $'python3 - <<EOF\nimport pcbnew\nb=pcbnew.LoadBoard("sh101-control/sh-101_control_board.kicad_pcb")\nb.Save(b.GetFileName())\nEOF')"
+check deny  "SaveBoard Rev-A"                   "$(bash_ $'python3 -c \'import pcbnew; b=pcbnew.LoadBoard("sh-101.kicad_pcb"); pcbnew.SaveBoard("sh-101.kicad_pcb", b)\'')"
+check allow "Save a candidate copy"             "$(bash_ $'python3 - <<EOF\nb=pcbnew.LoadBoard("mechanical/roland-copper/candidate/sh101-control/sh-101_control_board.kicad_pcb")\nb.Save(b.GetFileName())\nEOF')"
+check allow "Load control board, no save"       "$(bash_ $'python3 -c \'import pcbnew; b=pcbnew.LoadBoard("sh101-control/sh-101_control_board.kicad_pcb"); print(len(b.GetFootprints()))\'')"
+
+echo "--- Bash: kicad-cli that rewrites files"
+K=/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
+check deny  "drc --save-board on control board" "$(bash_ "$K pcb drc --refill-zones --save-board -o /tmp/d.json sh101-control/sh-101_control_board.kicad_pcb")"
+check deny  "pcb upgrade Rev-A"                 "$(bash_ "$K pcb upgrade sh-101.kicad_pcb")"
+check deny  "sch upgrade tile 1U"               "$(bash_ "$K sch upgrade sh101-sw-1u/sh101-sw-1u.kicad_sch")"
+check allow "drc --save-board on work/ copy"    "$(bash_ "$K pcb drc --refill-zones --save-board -o d.json mechanical/roland-copper/synth/work/task-13b/v-8/b.kicad_pcb")"
+check allow "drc --save-board on candidate/"    "$(bash_ "$K pcb drc --refill-zones --save-board -o d.json mechanical/roland-copper/candidate/sh101-control/sh-101_control_board.kicad_pcb")"
+check allow "drc --all-track-errors, no save"   "$(bash_ "$K pcb drc --all-track-errors -o d.json sh101-control/sh-101_control_board.kicad_pcb")"
+
+echo "--- Bash: git"
+check deny  "git add -A"                        "$(bash_ "git add -A")"
+check deny  "git -C dir add ."                  "$(bash_ "git -C $R add .")"
+check deny  "git add -- ."                      "$(bash_ "git add -- .")"
+check deny  "git add --all after cd"            "$(bash_ "cd $R && git add --all")"
+check deny  "git add -u"                        "$(bash_ "git add -u")"
+check allow "git add explicit paths"            "$(bash_ "git add .claude/hooks/guard.sh sh101-control/x.kicad_sch")"
+check allow "git add ./file"                    "$(bash_ "git add ./CLAUDE.md")"
+check allow "git add then ls ."                 "$(bash_ "git add a.py && ls .")"
+check deny  "git commit -am"                    "$(bash_ "git commit -am \"x\"")"
+check deny  "git commit -m then -a"             "$(bash_ "git commit -m x -a")"
+check allow "git commit -m with Rev-A text"     "$(bash_ "git commit -m \"Rev-A fit: J1 -> P5\"")"
+check allow "git commit --amend"                "$(bash_ "git commit --amend --no-edit")"
+check allow "git commit heredoc"                "$(bash_ $'git commit -F - <<\'EOF\'\nOrig boards: add -a note\nEOF')"
+check ask   "git push"                          "$(bash_ "git push origin roland-orig-boards")"
+check ask   "git -C dir push"                   "$(bash_ "git -C $R push")"
+check allow "git status / log"                  "$(bash_ "git status --short && git log --oneline -3")"
+check allow "ls"                                "$(bash_ "ls")"
+check allow "digit add (not git)"               "$(bash_ "echo digit add -A")"
+
+echo "--- KiCad open (fake process named kicad)"
+cp /bin/sleep "$S/kicad" && codesign -s - -f "$S/kicad" 2>/dev/null
+"$S/kicad" 30 & fake=$!; sleep 0.3
+pgrep -xi kicad >/dev/null && echo "      (fake kicad running)" || { echo "      (fake kicad NOT running)"; fail=1; }
+check deny  "Edit control sch"                  "$(edit Edit "$R/sh101-control/sh-101_control_board.kicad_sch")"
+check deny  "Edit tile 1U sch"                  "$(edit Edit "$R/sh101-sw-1u/sh101-sw-1u.kicad_sch")"
+check deny  "run apply_5h.py with venv python"  "$(bash_ "cd mechanical/roland-copper && .venv/bin/python tools/apply_5h.py")"
+check deny  "run apply_5h.py with \"\$KPY\""     "$(bash_ "\"\$KPY\" tools/apply_5h.py")"
+check deny  "run apply_model_fit.sh"            "$(bash_ "synth/tools/apply_model_fit.sh sh101-control-orig/sh101-control-orig.kicad_pcb control")"
+check deny  "run publish via klock.sh"          "$(bash_ "work/task-13b/tools/klock.sh ../.venv/bin/python tools/publish_control_orig.py")"
+check allow "Edit candidate/ copy"              "$(edit Edit "$R/mechanical/roland-copper/candidate/sh101-control/sh-101_control_board.kicad_sch")"
+check allow "Edit work/ build"                  "$(edit Write "$R/mechanical/roland-copper/synth/work/task-13b/v-8/b.kicad_pcb")"
+check allow "Edit CLAUDE.md"                    "$(edit Edit "$R/CLAUDE.md")"
+check allow "read splice.py"                    "$(bash_ "sed -n 1,25p mechanical/roland-copper/tools/splice.py")"
+check allow "pytest test_publish_control.py"    "$(bash_ "cd mechanical/roland-copper/synth && ../.venv/bin/python -m pytest tests/test_publish_control.py -q")"
+check allow "git add apply_5h.py"               "$(bash_ "git add mechanical/roland-copper/tools/apply_5h.py")"
+check allow "grep for publish script"           "$(bash_ "grep -n publish_control_orig.py docs/x.md")"
+check allow "commit message names apply_5h.py"  "$(bash_ "git commit -m \"apply_5h.py: fix\"")"
+check allow "build_pcb into work/"              "$(bash_ "python3 tools/build_pcb.py --variant orig --out work/v-9/x.kicad_pcb")"
+kill "$fake"; wait "$fake" 2>/dev/null; sleep 0.2
+check allow "run apply_5h.py, KiCad closed"     "$(bash_ "python3 tools/apply_5h.py")"
+
+echo "--- New files > 5 MB in commit (temp repo)"
+T=$S/repo; mkdir -p "$T"
+git -C "$T" init -q && git -C "$T" config user.email t@t && git -C "$T" config user.name t
+head -c 6000000 /dev/zero > "$T/big.bin"; head -c 100 /dev/zero > "$T/small.bin"
+git -C "$T" add small.bin
+PROJ=$T check allow "commit small new file"     "$(bash_ "git commit -m small")"
+git -C "$T" add big.bin
+PROJ=$T check deny  "commit new 6 MB file"      "$(bash_ "git commit -m big")"
+PROJ=$T check deny  "commit new 6 MB file && push" "$(bash_ "git commit -m big && git push")"
+git -C "$T" commit -qm big && echo extra >> "$T/big.bin" && git -C "$T" add big.bin
+PROJ=$T check allow "commit modified tracked 6 MB file" "$(bash_ "git commit -m mod")"
+
+echo "--- result: $([ $fail = 0 ] && echo ALL OK || echo FAILURES)"
+exit $fail
