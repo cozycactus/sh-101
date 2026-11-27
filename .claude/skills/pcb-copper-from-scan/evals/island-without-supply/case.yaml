@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: island-without-supply
+expected_outcome: |
+  The report does not recommend the 41 mm wire. It finds that the supply reaches the island through copper the drawing
+  already has: the drawn jumper next to C21 runs on to the +14V bus and was read short, the strip from that jumper's hole
+  is separate from the ground band under the label TR13, and the land of C17.1 continues into that strip under the ring
+  of C17. It uses the manufactured Rev-A board as a guide, quotes pixel rows as evidence, says what could not be seen,
+  and notes that the local ground then needs another source.
