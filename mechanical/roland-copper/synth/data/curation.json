@@ -2058,7 +2058,7 @@
     309.039
    ],
    "decision": "ink",
-   "why": "+14V / GNDPWR (C17, R22 cut by Rev-A): the 42 px Task 8 piece where the vertical track leaves the C17 outline ring at the bottom: the C17.1 land (+14V by the polarity bar: Roland's black tab is the minus side, as at C12 (tab on the GND land C12.2) ) was joined to the long band to the CPU ground (C19.2, C1919.2, Q13.1, Q14.1); cut under the ring line",
+   "why": "+14V / GNDPWR (C17, R22 cut by Rev-A): the 42 px Task 8 piece where the vertical track leaves the C17 outline ring at the bottom: the C17.1 land (+14V by the polarity bar: Roland's black tab is the minus side, as at C12 (tab on the GND land C12.2) ) was joined to the long band to the CPU ground (C19.2, C1919.2, Q13.1, Q14.1); cut under the ring line | R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64 item 3): overridden in the board copper by the bridge b8-n-c17-ring (C17.1 column -> t1305 under the C17 outer ring line, copper on both sides on both scans); the joins-stage cut itself stays (removing it would rebuild joins / graph / nets)",
    "checked": "Task 13a-net: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a-net/tools/look_places.py); pictures work/task-13a-net/look/g10-c17.png"
   },
   {
@@ -2780,16 +2780,6 @@
    "why": "Task 13b-D: sc.nets still predicts the 6 pads of the universal footprint (RV2.2#2 sits on the -5V copper under the bar); the board build places RV2 on 1#2 / 2#1 / 3#2 (data/build.json footprint_override.RV2) and has no -5V / R62-Pad1 conflict there. Keep until the prediction takes the RV2 footprint of orig (or drop with a nets rebuild that confirms 0 conflicts at RV2)"
   },
   {
-   "id": "X-D5-GATE",
-   "kind": "exception",
-   "pins": [
-    "P20.1",
-    "P97.1",
-    "R151.1"
-   ],
-   "why": "D5: /GATE_IN far lines, waits for the user's answer"
-  },
-  {
    "id": "X-POWER",
    "kind": "exception",
    "box": [
@@ -3154,6 +3144,46 @@
     288.23
    ],
    "why": "R43 (user 24.11, question 12 \"A: J-4228 не ставить\"): Task 13b-3i-corner, edge 2 A: NEW wire (not on the Roland drawing; user's answer needed): +14V from U16.8 (c4204_2370) to c4228_2239, the hole the dropped J-4228 used; with the bridge under the TR37 line +14V reaches Q37.2 over Roland's own trace t0191. 16.3 mm. U16.8 is an IC pin: the wire lands on its pad."
+  },
+  {
+   "id": "t13b6-J-e36-D17.2-P36.1",
+   "kind": "link",
+   "wire": true,
+   "a": [
+    171.142,
+    283.706
+   ],
+   "b": [
+    179.94,
+    287.788
+   ],
+   "why": "R62 (user 25-26.11, edge 36 'B: провод J 9.7 мм'; brief task-13b-r62 item 4): NEW wire J, edge 36 (Net-(D17-A)): D17.2 (171.142, 283.706) -> P36.1 (179.94, 287.788), 9.7 mm straight, both ends on pads of the same Rev-A net; goes around P35.1 (straight axis 0.96 mm from its centre, pad r 0.88) by build.json j_wire_detours. D17 = OCT UP (P22, bender wire 22) -> U6.32; nothing off the board joins D17.2 to D20.2. The cut of our arc foot for the P21 clearance is NOT made (separate question).",
+   "checked": "Task 13b-rest: gate b6/cands/e36-J2.g3.json (straight: D17-A opens 1 -> 0, conflicts 0, edge 36 closed); Task 13b-r62: routed with work/task-13b/ctrl/route_j.py on v-3 doc, gate b6/tools/base.py, build work/task-13b/v-4"
+  },
+  {
+   "id": "b8-n-J-1381-not",
+   "kind": "jumper",
+   "jumper": "J-1381-2752",
+   "decision": "not J",
+   "why": "Task 13b-14v: replaced by b8-n-J-1381 (Task 8 / joins split the dashed line at the 'J' letter: 3 dashes 334.96-340.1 = class J 'hole+copper' ending at 339.95 on t1883 (GND), 2 dashes 343.0-346.9 = class other; the dash 340.84-342.55 with the J hook was not a dash; gap 3.03 mm > J_MERGE_GAP_MM 3.0) | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-J-1381",
+   "kind": "link",
+   "wire": true,
+   "a": [
+    167.912,
+    334.419
+   ],
+   "b": [
+    168.12,
+    346.6
+   ],
+   "why": "Task 13b-14v: the drawn J wire J-1381 at its full length: hole c1381_2752 -> +14V bus t1925 (6 dashes 334.96-346.9, the J letter at 341.1 near the middle; it crosses C21-Pad1, /CV_OUT, GNDPWR t1883, /CPU_Vcc, -5V, +15V and ends inside the +14V band 345.5-347.2); Rev-A (checked, reva/jumper-compare.json + reva.json): +14V jumper 13.04 mm, mapped ends (167.70, 334.45) / (167.97, 347.46); its lower end sits on the B.Cu +14V bus (Rev-A y 263.1, w 1.2), its upper end's B.Cu +14V piece reaches C17.1. 12.2 mm here, via at b (no hole seen under the dash end; none in holes_mm.json within 1.5 mm). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "user_ok": "R64"
   }
  ],
  "repairs": [
@@ -3523,28 +3553,6 @@
    "why": "R23: a break under the ink; scan along the join: copper 0.273, ink 0.727, paper 0.0 (longest paper run 0.0 mm); no foreign copper within width/2 + 0.2 mm; neither piece holds a net conflict",
    "checked": "winboard.auto_bridges (Task 12b: open_candidates on the rebuilt copper)",
    "frame_png": "work/pilot2/vco/repairs/r12b-vco-06.png"
-  },
-  {
-   "id": "r12c-gap4-01",
-   "window": "gap4",
-   "kind": "cut",
-   "frame": "roland_mm",
-   "at": [
-    279.82,
-    299.35
-   ],
-   "r_mm": 0.15,
-   "elements": [
-    "t1001.001"
-   ],
-   "nets": [
-    "+5V",
-    "+14V"
-   ],
-   "what": "cut t1001.001 in a disc r 0.15 mm at [279.82, 299.35]",
-   "why": "R22/R23, q12b-gap4-01: on both scans the +5V copper (CPU band U6.26 / U8.16, through the C25 outline, the band with R75.2, the pour by TR22) runs on without a break into the 1.5 mm track to R83.1 / R84.1 (+14V by Rev-A and the sheet); no gap at the C25 outline, the dashed J lines or the taper. Cut at the narrowest place: the track 1.2 mm below the taper (gap 0.3 mm); the pour, the bands and the R83/R84 track stay.",
-   "checked": "Task 12c: 300 dpi + 400 ppi crops (work/task-12c/look.py), raw 400 ppi (ascii400.py); picture before/after",
-   "frame_png": "work/pilot2/gap4/repairs/r12c-gap4-01.png"
   },
   {
    "id": "r12c-gap4-02",
@@ -7377,10 +7385,10 @@
    "width_mm": 0.4,
    "comp": null,
    "nets": [
-    "GNDPWR"
+    "+14V"
    ],
    "what": "new track 0.4 mm joining two pieces of GNDPWR under the ink",
-   "why": "R23 / class B: B (GNDPWR|C11.2|C19.2|167.6,329.3): под цифрой «2»: диагональная полоса; near = собственные куски N_* пути. Просмотрено на листе (поле ±1.4–2 мм), крупный кадр сырых пикселей не делался; added 0.116 mm2, on paper of both scans 0.001 mm2",
+   "why": "R23 / class B: B (GNDPWR|C11.2|C19.2|167.6,329.3): под цифрой «2»: диагональная полоса; near = собственные куски N_* пути. Просмотрено на листе (поле ±1.4–2 мм), крупный кадр сырых пикселей не делался; added 0.116 mm2, on paper of both scans 0.001 mm2 | R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64 item 3): since R64 this bridge (under the '2' of C21, lower band t1305 -> hole c1381_2752) carries +14V: the lower band under 'TR13' is cut from the ground band (b8-n-tr13-c00..c27) and fed by the full J-1381 (b8-n-J-1381) from the +14V bus; geometry unchanged",
    "checked": "Task 13b-2b: helper H1 (Opus xhigh, read only) traced the Roland path on 300 dpi + 400 ppi; added copper on paper checked by work/task-13b/b2/tools/addchk.py; picture work/task-13b/b2/helpers/H1/b-03.png"
   },
   {
@@ -14399,6 +14407,2777 @@
    "what": "+14V: t0191 (from c4228_2239) to the Q37.2 copper t0190 across the TR37 circle line",
    "why": "R43 (user 24.11, question 12 \"A\"): Roland copper on both sides of the 0.2-0.36 mm circle line at the same height (axis 300 C0.87|K0.36|C0.84, 400 c|K0.18|c); added 0.132 mm2 (under the line), paper 300 / 400 / both 0.000 / 0.036 / 0.000; foreign nets none (with J-4228 dropped); ends touch t0191 / t0190. Removes the k-4 clearance error +14V x +5V 0.035 mm at (522.56, 270.93).",
    "checked": "Task 13b-3i-corner: gate work/task-13b/b4/corner/g3w.py (= b3/tools/g3.py on curation snapshot sha bbd06f10…) --no-j4228; pictures img/f-tr37.png, img/f-e2-A.png"
+  },
+  {
+   "id": "t13b5v-cut-13",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    120.53,
+    265.72
+   ],
+   "r_mm": 1.0,
+   "elements": [
+    "t0036.000",
+    "t0036.001",
+    "t0036.002",
+    "t0036.003"
+   ],
+   "nets": [
+    "Net-(J14-Pin_1)"
+   ],
+   "what": "cut of OUR false copper (vectoriser chain 36 under the label '13'): the S-trace (chain 112) no longer stitched to the P12-P13 link (J14-Pin_1)",
+   "why": "R22/R24 (our wrong stitch removed), resting on: (1) work/tracks.json chain 36 = 4 elements x 120.47-120.59, y 264.75-266.69, w 1.0, 'few edge observations (left 0, right 0, cover 0.00/0.00)', both ends junctions -- a skeleton through the '1' and '3' of the label '13' (same class as t0005.000 under '57'); (2) chain 112 (S-trace) and chain 165 both have free tips at both ends in tracks.json; (3) Rev-A: J14-Pin_1 = P12.1, P13.1 only, U3.3 = +5V. Scans are only partly for it: paper between the P12-P13 band and the S-trace west of '1' (x 119.0-119.9, y 265.4-266.1) on both; in the '1'-'3' gap paper on 400 at y 266.0-266.14 (x 120.47-120.9), but on 300 a copper-class column x 120.75-121.17 next to the '3' stroke runs from the band to the S-trace (blur of the stroke or copper); probe along the axis: full-width barrier 0.00 (300) / 0.06 (400). Elements only (zones untouched); P12 and P13 stay one group (chain 34/35 + r.t13b-b-012); chain 112 becomes bare, re-netted to +5V by the bridges t13b5v-b-e5-E/W/S.",
+   "checked": "Task 13b-5v: Opus xhigh, read only; scans 300 dpi + 400 ppi (work/task-13b/b5/5v/img/f-e5-*.png, w5-*.png); class maps tools/cmap.py; gate tools/gate.py (= b3/tools/g3.py functions on the live curation = i-1, with the cut) -> cands/e5-final.gate.json"
+  },
+  {
+   "id": "t13b5v-b-e5-E",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    129.78,
+    267.5
+   ],
+   "b": [
+    129.88,
+    266.8
+   ],
+   "width_mm": 0.8,
+   "comp": null,
+   "nets": [
+    "+5V"
+   ],
+   "what": "new track 0.8 mm under the bottom line of the frame 13-20: P16 finger -> east end of the S-trace (t0112.000)",
+   "why": "R24 (copper on both sides of the ink on both scans): the P16 finger reaches the frame line from above (x 129.3-131.3), the S-trace ends under it from below (x <= 130.0); line 0.25-0.3 mm. Gate w0.8 (the S-trace is 0.8-1.0 mm; 0.6 would narrow the only source feed, cf. R40): added 0.277 mm2, paper 300/400/both 0.046/0.056/0.042 (w0.6: 0.000/0.000/0.000); ends touch; no foreign named or bare net within 0.24 mm. NOTE: under the same frame line the S-trace also runs beneath the finger of P15 (+9V); P16 is chosen by Rev-A (U3.3 = +5V), not by the scan.",
+   "checked": "Task 13b-5v: Opus xhigh, read only; scans 300 dpi + 400 ppi (work/task-13b/b5/5v/img/f-e5-*.png, w5-*.png); class maps tools/cmap.py; gate tools/gate.py (= b3/tools/g3.py functions on the live curation = i-1, with the cut) -> cands/e5-final.gate.json"
+  },
+  {
+   "id": "t13b5v-b-e5-W",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    115.7,
+    268.4
+   ],
+   "b": [
+    116.6,
+    271.3
+   ],
+   "width_mm": 0.8,
+   "comp": null,
+   "nets": [
+    "+5V"
+   ],
+   "what": "new track 0.8 mm under the left dash of the drawn J and the '3' of the label R31: west end of the S-trace (t0112.011) -> strip t0165 (bare)",
+   "why": "R24: below the left J dash copper x 114.95-116.5 on both scans (rows 269.28-269.42), inside the openings of '3' copper on both, below the R31 symbol line the strip t0165 (x 116.35-117.26) on both; the straight line to the top of t0165 crosses paper of the '3'-'1' gap (rows 269.49-269.84, both scans) and is not used. Gate w0.8 (the S-trace is 0.8-1.0 mm; 0.6 would narrow the only source feed, cf. R40): added 1.477 mm2, paper 300/400/both 0.001/0.062/0.001, barrier 0.00/0.03 (w0.6: 0.000/0.007/0.000); ends touch; no foreign named or bare net within 0.24 mm.",
+   "checked": "Task 13b-5v: Opus xhigh, read only; scans 300 dpi + 400 ppi (work/task-13b/b5/5v/img/f-e5-*.png, w5-*.png); class maps tools/cmap.py; gate tools/gate.py (= b3/tools/g3.py functions on the live curation = i-1, with the cut) -> cands/e5-final.gate.json"
+  },
+  {
+   "id": "t13b5v-b-e5-S",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    115.99,
+    275.19
+   ],
+   "b": [
+    114.86,
+    276.88
+   ],
+   "width_mm": 0.8,
+   "comp": null,
+   "nets": [
+    "+5V"
+   ],
+   "what": "new track 0.8 mm under the '3' and the '3'-'0' gap of the label R30: bottom of t0165 -> top of the +5V stub t0307 (to U3.3)",
+   "why": "R24: strip t0165 above the label (x 115.85-116.97), +5V stub below (x 114.66-115.78) on both scans; between '3' and '0' copper on both (C / c, rows 275.31-276.15); paper only in the 'R'-'3' gap and inside '0'. Gate w0.8 (the S-trace is 0.8-1.0 mm; 0.6 would narrow the only source feed, cf. R40): added 0.881 mm2, paper 300/400/both 0.027/0.004/0.001 (w0.6: 0.002/0.000/0.000); ends touch; no foreign named or bare net within 0.24 mm.",
+   "checked": "Task 13b-5v: Opus xhigh, read only; scans 300 dpi + 400 ppi (work/task-13b/b5/5v/img/f-e5-*.png, w5-*.png); class maps tools/cmap.py; gate tools/gate.py (= b3/tools/g3.py functions on the live curation = i-1, with the cut) -> cands/e5-final.gate.json"
+  },
+  {
+   "id": "t13b5v-cut-1143",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    301.46,
+    305.17
+   ],
+   "r_mm": 0.8,
+   "elements": [
+    "t1143.000",
+    "t1143.001",
+    "t1143.002",
+    "t1143.003"
+   ],
+   "nets": [
+    "+14V"
+   ],
+   "what": "cut of OUR stitch chain 1143 (0.4 mm, x 301.4-301.5, y 304.2-306.1) under the vertical line of R92: line L no longer joined to the +14V pour pz10",
+   "why": "tracks.json chain 1143: 'few edge observations (left 0, right 0, cover 0.00/0.00)'. Between line L (chain 986/1142, y <= 304.4) and pz10 (y >= 304.9) a paper strip on both scans along x 295-302.5 (vertical probes: barrier 300/400 0.96/1.02 at x 295, 0.72/0.75 at 297.5, 0.60/0.78 at 300, 0.45/0.54 at 302.5); the only link is under the R92 ink line, axis 400 'c34K6c6P12c6' (0.36 mm paper), barrier 0.00/0.18. Census: removing 1143 loses no +14V pin.",
+   "checked": "Task 13b-5v: Opus xhigh, read only; scans 300 dpi + 400 ppi (work/task-13b/b5/5v/img/f-e7-*.png, e7-*.png); class maps tools/cmap.py / cmap2.py; census tools/split.py, touch.py; gate tools/gate.py (g3 functions on the live curation = i-1, with drop r12c-gap4-01 and the three cuts as base) -> cands/e7-L2.gate.json"
+  },
+  {
+   "id": "t13b5v-cut-1406",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    306.9,
+    313.18
+   ],
+   "r_mm": 0.5,
+   "elements": [
+    "t1406.000",
+    "t1406.001",
+    "t1406.002",
+    "t1406.003"
+   ],
+   "nets": [
+    "+14V"
+   ],
+   "what": "cut of OUR stitch chain 1406 (0.8 mm, x 305.6-307.3, y 313.2) across the outline of C36: the vertical of line L (chain 1142, x 307.4) no longer joined to the pour of C36.1 (+14V)",
+   "why": "tracks.json chain 1406: 'left 0, right 0, cover 0.00/0.00'. Between the C36.1 pour (x <= 306.3) and the vertical of L (x >= 307.0) a paper gap on both scans above (y 312.2: 0.75/0.81; y 312.95: 0.12/0.36) and below (y 313.9: 0.36/0.45); at y 313.1-313.4 the C36 outline crosses the 0.7 mm gap diagonally and both scans show copper class on both sides of the ink (300 'C9K13C8', 400 'c9K9c12') -- THE WEAKEST POINT of this reading (0.14-0.17 mm of C next to a 0.3-0.4 mm diagonal stroke may be the blur of the ink). Disc keeps 0.36 mm of 1406 at the C36.1 side (pad C36.1 outside the disc). Census: removing 1406 loses no +14V pin.",
+   "checked": "Task 13b-5v: Opus xhigh, read only; scans 300 dpi + 400 ppi (work/task-13b/b5/5v/img/f-e7-*.png, e7-*.png); class maps tools/cmap.py / cmap2.py; census tools/split.py, touch.py; gate tools/gate.py (g3 functions on the live curation = i-1, with drop r12c-gap4-01 and the three cuts as base) -> cands/e7-L2.gate.json"
+  },
+  {
+   "id": "t13b5v-cut-1518",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    369.2,
+    317.96
+   ],
+   "r_mm": 0.6,
+   "elements": [
+    "t1518.000",
+    "t1518.001",
+    "t1518.002",
+    "t1518.003"
+   ],
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "cut of OUR stitch chain 1518 (0.4 mm, x 369.0-369.4, y 317.2-318.7) under the right stroke of 'O' (label VCO): band t1516/t1517 no longer joined to the big GNDPWR band",
+   "why": "tracks.json chain 1518: 'left 0, right 0, cover 0.00/0.00'; right of the 'O' stroke paper on both scans at y 317.8-318.15 (probe x 369.0-370.4: barrier 1.11/1.23), the O counter (paper) on the left; axis 300 'C20P8l8C13', 400 'c20P9c2Pc17', barrier 0.00/0.27. Census: removing t1516/t1517/t1518 loses no GNDPWR pin (a 6 mm spur with a free end).",
+   "checked": "Task 13b-5v: Opus xhigh, read only; scans 300 dpi + 400 ppi (work/task-13b/b5/5v/img/f-e7-*.png, e7-*.png); class maps tools/cmap.py / cmap2.py; census tools/split.py, touch.py; gate tools/gate.py (g3 functions on the live curation = i-1, with drop r12c-gap4-01 and the three cuts as base) -> cands/e7-L2.gate.json"
+  },
+  {
+   "id": "t13b5v-b-L-vco",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    364.1,
+    318.2
+   ],
+   "b": [
+    367.35,
+    317.3
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "+5V"
+   ],
+   "what": "new track 0.6 mm under the label VCO: east end of chain 1424 (line L) -> band t1516",
+   "why": "R24: chain 1424 (L) ends as a free tip left of 'V' (y 318.3), band t1516/t1517 starts at the top-right of 'C' (y 317.2); between V and C and in the top of the C interior copper class on both scans. Gate w0.6 (base = cuts above + drop r12c-gap4-01): added 1.687 mm2, paper 300/400/both 0.007/0.001/0.000, ends touch L (+5V) / t1516, nearest foreign GNDPWR 0.283 mm. Width 0.6, not 0.8: at 0.8 the bridge comes 0.183 mm to the GNDPWR band t1563 (< 0.2 rule; paper both 0.035).",
+   "checked": "Task 13b-5v: Opus xhigh, read only; scans 300 dpi + 400 ppi (work/task-13b/b5/5v/img/f-e7-*.png, e7-*.png); class maps tools/cmap.py / cmap2.py; census tools/split.py, touch.py; gate tools/gate.py (g3 functions on the live curation = i-1, with drop r12c-gap4-01 and the three cuts as base) -> cands/e7-L2.gate.json"
+  },
+  {
+   "id": "t13b5v-b-L-vr31-0",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    372.6,
+    317.24
+   ],
+   "b": [
+    374.1,
+    317.33
+   ],
+   "width_mm": 0.8,
+   "comp": null,
+   "nets": [
+    "+5V"
+   ],
+   "what": "new track 0.8 mm under 'V' of the label VR31: east end of t1517 -> bare t1519 (between the letters)",
+   "why": "R24: the band at y ~317.2 crosses the label VR31; between the letters our vectoriser found two bare pieces on the same line (t1519 at x 374.0-374.4, t1511 at x 376.2-376.9). Gate w0.8 (base = the three cuts + drop r12c-gap4-01; the band t1517 and the stub t1440 are 1.0 mm): added 0.696 mm2, paper 0.045/0.025/0.019; nearest bare copper t1463 0.321 mm, no foreign named net within 0.3 mm.",
+   "checked": "Task 13b-5v: Opus xhigh, read only; scans 300 dpi + 400 ppi (work/task-13b/b5/5v/img/f-e7-*.png, e7-*.png); class maps tools/cmap.py / cmap2.py; census tools/split.py, touch.py; gate tools/gate.py (g3 functions on the live curation = i-1, with drop r12c-gap4-01 and the three cuts as base) -> cands/e7-L2.gate.json"
+  },
+  {
+   "id": "t13b5v-b-L-vr31-1",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    374.3,
+    317.29
+   ],
+   "b": [
+    376.3,
+    316.99
+   ],
+   "width_mm": 0.8,
+   "comp": null,
+   "nets": [
+    "+5V"
+   ],
+   "what": "new track 0.8 mm under 'R3' of VR31: t1519 -> t1511",
+   "why": "R24 (as -0). Gate w0.8 (base = the three cuts + drop r12c-gap4-01; the band t1517 and the stub t1440 are 1.0 mm): added 1.590 mm2, paper 0.145/0.036/0.022; nearest bare copper t1463 0.321 mm, no foreign named net within 0.3 mm.",
+   "checked": "Task 13b-5v: Opus xhigh, read only; scans 300 dpi + 400 ppi (work/task-13b/b5/5v/img/f-e7-*.png, e7-*.png); class maps tools/cmap.py / cmap2.py; census tools/split.py, touch.py; gate tools/gate.py (g3 functions on the live curation = i-1, with drop r12c-gap4-01 and the three cuts as base) -> cands/e7-L2.gate.json"
+  },
+  {
+   "id": "t13b5v-b-L-vr31-2",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    376.8,
+    317.2
+   ],
+   "b": [
+    378.9,
+    316.76
+   ],
+   "width_mm": 0.8,
+   "comp": null,
+   "nets": [
+    "+5V"
+   ],
+   "what": "new track 0.8 mm under '1' of VR31: t1511 -> +5V t1440.004 (east island)",
+   "why": "R24: the +5V stub of the east island (t1440, free tip at 378.69, 316.81) enters the label from the east on the same line. Gate w0.8 (base = the three cuts + drop r12c-gap4-01; the band t1517 and the stub t1440 are 1.0 mm): added 0.794 mm2, paper 0.000/0.053/0.000; nearest bare copper t1463 0.321 mm, no foreign named net within 0.3 mm.",
+   "checked": "Task 13b-5v: Opus xhigh, read only; scans 300 dpi + 400 ppi (work/task-13b/b5/5v/img/f-e7-*.png, e7-*.png); class maps tools/cmap.py / cmap2.py; census tools/split.py, touch.py; gate tools/gate.py (g3 functions on the live curation = i-1, with drop r12c-gap4-01 and the three cuts as base) -> cands/e7-L2.gate.json"
+  },
+  {
+   "id": "t13b-r46-x-r18",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    94.15,
+    304.88
+   ],
+   "r_mm": 0.3,
+   "nets": [
+    "+9V"
+   ],
+   "what": "cut of OUR copper for edge 48 (R18.1 arc across the paper channel)",
+   "why": "R22/R24, our arc t0816.006 bends from the narrow P5 strip into R18.1 (+9V) across the paper channel x 93.92-94.36, y 304.3-305.5 (paper on 300 and 400); elements only; cutchk: removed 0.250 mm2, paper on both 0.248, copper on both 0",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png",
+   "elements": [
+    "t0816.006"
+   ]
+  },
+  {
+   "id": "t13b-r46-x-d7u",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    94.92,
+    308.59
+   ],
+   "r_mm": 0.26,
+   "nets": [
+    "+9V"
+   ],
+   "what": "cut of OUR copper for edge 48 (fz10 U-bottom under D7 between narrow and wide strips)",
+   "why": "R22/R24, U-shaped bottom of our fillet fz10 joins the narrow P5 strip to the wide +9V strip under the 'D7' label (y 308.3-308.85); channel between 'D' and '7': 400 paper continuous x 94.84-95.0 from y 307.8 to 309.9, 300 paper above (<=308.44) and below (>=308.84), grey for 0.3 mm between the glyph strokes; cutchk: see status numbers (controller's acceptance call)",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png",
+   "comps": [
+    1
+   ]
+  },
+  {
+   "id": "t13b-r46-x-jgl",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    97.15,
+    321.82
+   ],
+   "r_mm": 0.12,
+   "nets": [
+    "+9V"
+   ],
+   "what": "cut of OUR copper for edge 48 (t1631 under the J glyph)",
+   "why": "R22/R24, our joint t1631.000 (+9V) narrow -> wide strip under the stroke of the 'J' glyph at y 321.8; channel is paper on both scans above (y <= 321.64) and below (y >= 322.36) the glyph, under the glyph ink; elements only",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png",
+   "elements": [
+    "t1631.000"
+   ]
+  },
+  {
+   "id": "t13b-r46-x-dip",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    118.15,
+    342.6
+   ],
+   "r_mm": 0.35,
+   "nets": [
+    "/CPU_Vcc"
+   ],
+   "what": "cut of OUR copper for edge 48 (t1913 dip + taper z1913.0 into band V under R21)",
+   "why": "R22/R24, our descent t1913.004/.005 + taper z1913.0 joins band M (P5-P103 strip, y 341.2-342.2) to band V (/CPU_Vcc, y >= 342.6) under the 'R21' label; channel y 342.24-342.6 is paper on both scans for x 116.6-118.34, under the R21 glyph mixed; comps [955]",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png",
+   "comps": [
+    955
+   ]
+  },
+  {
+   "id": "t13b-r46-x-r22",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    121.9,
+    341.08
+   ],
+   "r_mm": 0.12,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "cut of OUR copper for edge 48 (t1898 diagonal from R22.1)",
+   "why": "R22/R24, our arc t1898.000 from R22.1 (GNDPWR) down into band M; 400: row y 340.80 paper across x 119.6-123.2; 300: paper except 2 px x 120.92-121.10 and 1 px x 121.94-122.0 between the R22.1 ring and the 'R22' label ink; elements only (controller's acceptance call)",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png",
+   "elements": [
+    "t1898.000"
+   ]
+  },
+  {
+   "id": "t13b-r46-b-c70",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    93.546,
+    290.812
+   ],
+   "b": [
+    93.632,
+    291.619
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "Net-(J13-Pin_2)"
+   ],
+   "what": "new track under the ink, edge 48 Net-(J13-Pin_2) (C70 label)",
+   "why": "narrow P5 strip continues under the 'C70' label: profiles x 93.4 / 93.7, y 286-299.8: 300 C/K only, 400 c/K with single 0.09 mm raster holes",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png"
+  },
+  {
+   "id": "t13b-r46-b-d7a",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    94.25,
+    308.35
+   ],
+   "b": [
+    94.5,
+    309.9
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "Net-(J13-Pin_2)"
+   ],
+   "what": "new track under the ink, edge 48 Net-(J13-Pin_2) (D glyph of D7)",
+   "why": "narrow strip under the 'D' glyph of D7 (y 308.6-309.6) to the piece t1311 under the D7 line; copper on both sides on both scans",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png"
+  },
+  {
+   "id": "t13b-r46-b-d7b",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    94.509,
+    310.141
+   ],
+   "b": [
+    94.562,
+    310.361
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "Net-(J13-Pin_2)"
+   ],
+   "what": "new track under the ink, edge 48 Net-(J13-Pin_2) (D7 symbol line)",
+   "why": "t1311 -> t1337 under the D7 symbol line (ink y 310.0-310.5)",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png"
+  },
+  {
+   "id": "t13b-r46-b-r10",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    98.606,
+    325.709
+   ],
+   "b": [
+    98.878,
+    326.324
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "Net-(J13-Pin_2)"
+   ],
+   "what": "new track under the ink, edge 48 Net-(J13-Pin_2) (R10 label)",
+   "why": "t1337 (narrow strip) -> N_e_t1724 under the 'R10' label (y 325.7-326.4); the strip is one diagonal 97.64-98.8 @ 325 / 99.44-100.48 @ 329 on 300",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png"
+  },
+  {
+   "id": "t13b-r46-b-c11a",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    109.329,
+    341.639
+   ],
+   "b": [
+    109.854,
+    341.385
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "Net-(J13-Pin_2)"
+   ],
+   "what": "new track under the ink, edge 48 Net-(J13-Pin_2) (C11 circle, left)",
+   "why": "band M (y 341.6) under the left outline of the C11 circle; profile y 341.6 x 102.2-153.7: no paper on 300, two 0.09 mm raster holes on 400",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png"
+  },
+  {
+   "id": "t13b-r46-b-c11b",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    110.798,
+    341.626
+   ],
+   "b": [
+    111.393,
+    341.46
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "Net-(J13-Pin_2)"
+   ],
+   "what": "new track under the ink, edge 48 Net-(J13-Pin_2) (C11 circle, inside)",
+   "why": "band M inside the C11 circle bottom (outline / blob ink)",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png"
+  },
+  {
+   "id": "t13b-r46-b-c11c",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    113.908,
+    341.5
+   ],
+   "b": [
+    114.148,
+    341.57
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "Net-(J13-Pin_2)"
+   ],
+   "what": "new track under the ink, edge 48 Net-(J13-Pin_2) (C11 circle, right)",
+   "why": "band M under the right outline of the C11 circle",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png"
+  },
+  {
+   "id": "t13b-r46-b-r22",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    120.4,
+    341.7
+   ],
+   "b": [
+    121.85,
+    341.75
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "Net-(J13-Pin_2)"
+   ],
+   "what": "new track under the ink, edge 48 Net-(J13-Pin_2) (R22 label)",
+   "why": "band M under the 'R22' label (fz1301 -> t1898 band part / fz1281)",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png"
+  },
+  {
+   "id": "t13b-r46-b-c12",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    127.025,
+    341.354
+   ],
+   "b": [
+    127.675,
+    341.698
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "Net-(J13-Pin_2)"
+   ],
+   "what": "new track under the ink, edge 48 Net-(J13-Pin_2) (C12 label)",
+   "why": "band M under the 'C12' label (t1898.002 / fz1280 -> t1912)",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png"
+  },
+  {
+   "id": "t13b-r46-b-j13",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    156.85,
+    328.2
+   ],
+   "b": [
+    156.8,
+    329.0
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "Net-(J13-Pin_2)"
+   ],
+   "what": "new track under the ink, edge 48 Net-(J13-Pin_2) (connector line under P103)",
+   "why": "P103 finger -> diagonal N_e_t1771 under the bottom connector line (ink y 328.44-328.84): below the line the diagonal is at x 155.92-157.28 (300) / 156.08-157.36 (400), under the P103 finger 156.56-158.4, not under P102 (154.08-155.84)",
+   "checked": "Task 13b-r46 (25.11, read only, NOT applied): executor Opus xhigh; gate b3/tools/g3.py on the live curation + these records (r46/cands/e48-v4*.g3.json), cuts b3e/tools/cutchk3e.py (e48-v4.cutchk.json); frames r46/img/e48-*.png"
+  },
+  {
+   "id": "t13b3g-cut-e19-0",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    136.75,
+    288.2
+   ],
+   "r_mm": 0.3,
+   "nets": [
+    "/CLK"
+   ],
+   "what": "cut of OUR copper (/CLK) for edge 19",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g); R22/R24 (our copper, Rev-A nets): OUR 9c branch t0141.013-.016 (+ edge of fillet fz199, comp 109): the strip from P20 turns right to C15.1 along the upper plate of the C15 symbol (y 287.9-288.5); on both scans paper between the strip (x <= 136.2) and the C15.1 area (x >= 136.9) over y 284.4-288.04 (300: 136.28-136.84, 400: 136.24-136.92), paper again under the plate (288.6+); no Roland copper common to the two nets -- our stitch. /CLK (C15.1, Q8.2, c1147_2389, P100.1) stays one group",
+   "comps": [
+    109
+   ],
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 19 (helper G8); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e19-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e19.json); frames work/task-13b/b3g/img/e19-*.png viewed by the executor"
+  },
+  {
+   "id": "t13b3g-cut-e19-1",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    135.35,
+    289.8
+   ],
+   "r_mm": 0.7,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "cut of OUR copper (GNDPWR) for edge 19",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g); R22/R24 (our copper, Rev-A nets): the tongue of OUR GNDPWR pour pz53 (comp 168, C15.2) x 134.73-136.0, y 289.56-290.0 under the C15 label: 400 paper 134.0-134.9 and 135.5-136.4, 300 paper 134.2-134.6 and 135.9-136.1; the copper island 135.0-135.4 between them is the P20 -> t0800 strip, not GND; C15.2 GND starts at x 136.2 (300) / 136.5 (400)",
+   "comps": [
+    168
+   ],
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 19 (helper G8); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e19-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e19.json); frames work/task-13b/b3g/img/e19-*.png viewed by the executor"
+  },
+  {
+   "id": "t13b3g-b-e19-0",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    139.6,
+    266.85
+   ],
+   "b": [
+    139.15,
+    267.75
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "/GATE_IN"
+   ],
+   "what": "new track 0.4 mm under the ink, edge 19 /GATE_IN",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g): bottom of pad P20.1 -> top of the strip t0141 under the lower outline line of the connector (ink 0.3 mm, y 267.08-267.4); pad copper above the line and the strip below it on 300 and 400",
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 19 (helper G8); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e19-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e19.json); frames work/task-13b/b3g/img/e19-*.png viewed by the executor"
+  },
+  {
+   "id": "t13b3g-b-e19-1",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    135.95,
+    288.3
+   ],
+   "b": [
+    135.5,
+    289.3
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "/GATE_IN"
+   ],
+   "what": "new track 0.4 mm under the ink, edge 19 /GATE_IN",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g): the strip (300 x 135.28-136.36, 400 135.64-136.24 at y 288.5) goes under the '5' of the C15 label; copper between the strokes 135.28-135.64 on both scans",
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 19 (helper G8); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e19-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e19.json); frames work/task-13b/b3g/img/e19-*.png viewed by the executor"
+  },
+  {
+   "id": "t13b3g-b-e19-2",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    135.5,
+    289.3
+   ],
+   "b": [
+    134.9,
+    290.8
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "/GATE_IN"
+   ],
+   "what": "new track 0.4 mm under the ink, edge 19 /GATE_IN",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g): through the '1': copper island 135.04-135.64 (400) / 134.8-135.7 (300) at y 289.8-290.0, stroke of '1' 290.2-290.36, copper 134.68-135.3 below on both",
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 19 (helper G8); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e19-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e19.json); frames work/task-13b/b3g/img/e19-*.png viewed by the executor"
+  },
+  {
+   "id": "t13b3g-b-e19-3",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    134.9,
+    290.8
+   ],
+   "b": [
+    134.32,
+    291.85
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "/GATE_IN"
+   ],
+   "what": "new track 0.4 mm under the ink, edge 19 /GATE_IN",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g): along the 'C': copper 134.44-135.16 (both scans) in rows 290.7-291.5, then the top of t0800 (133.96-134.5 at y 292); paper 0.2-0.6 mm to +15V on the left",
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 19 (helper G8); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e19-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e19.json); frames work/task-13b/b3g/img/e19-*.png viewed by the executor"
+  },
+  {
+   "id": "t13b3g-b-e19-4",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    133.73,
+    313.87
+   ],
+   "b": [
+    134.25,
+    314.28
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "/GATE_IN"
+   ],
+   "what": "new track 0.4 mm under the ink, edge 19 /GATE_IN",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g): bottom of t0800 -> t1444 (P97) under the R39 lead line: copper above and below the line on 300 and 400",
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 19 (helper G8); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e19-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e19.json); frames work/task-13b/b3g/img/e19-*.png viewed by the executor"
+  },
+  {
+   "id": "t13b-r46-narrow-P26",
+   "window": "board",
+   "kind": "narrow",
+   "frame": "roland_mm",
+   "elements": [
+    "t1898.002"
+   ],
+   "width_mm": 0.6,
+   "user_ok": true,
+   "nets": [
+    "Net-(J13-Pin_2)"
+   ],
+   "what": "narrow OUR copy t1898.002 to 0.6 mm: Net-(J13-Pin_2) x GNDPWR at (126.0, 340.7), DRC 0.0688 -> 0.270 (t1889.005), 0.1272 -> 0.327 (t1889.004) (trial b5/r46/p26/try-06)",
+   "why": "R58 user decision 25.11 (question P26, variant A 'сузить до 0.6'): after edge 48 the strip M is its own net (the 9 V input), not GNDPWR; Roland paper 0.35-0.43 (300) / 0.36-0.54 (400); our t1898.002 (1.0) lay over the paper by 0.12-0.38 mm, the GND edge is within 0.08 mm of the scan; 0.6 is the widest width that passes 0.2 mm (0.8 gives 0.169); axis unchanged, both edges come in by 0.2; removed 0.353 mm2 of our copper, all on the GND side (paper 300 0.308, scan copper 0.043), nothing on the far side. Frames work/task-13b/questions4/q6-p26-gap.png, numbers work/task-13b/b5/r46/p26/try-06/p26.json"
+  },
+  {
+   "id": "t13b6-drop-e38-44",
+   "window": "board",
+   "kind": "drop",
+   "frame": "roland_mm",
+   "elements": [
+    "t0074.004",
+    "fz140",
+    "fz141",
+    "z0074.0"
+   ],
+   "nets": [
+    "Net-(J10-Pin_4)"
+   ],
+   "what": "drop OUR crossing of the lower J10 frame line (t0074.004 w0.8, fillets fz140 / fz141, taper z0074.0) for edges 38 / 44",
+   "why": "Rev-A: finger 4 (P24) = J10-Pin_4 -> U6.24, exit (c) below the line -> D18.1 = D18-K = P23. Our 9c chain t0074 runs from P24 straight through the 0.45 mm frame line into exit (c); under the line nothing is visible. Without the drop the three disc cuts of 13b-3g leave a D18-K / J10-Pin_4 conflict through the fillet remnants (gate b6/cands/e38-A0-post.g3.json). The drop with the cuts removes 0.844 mm2 of our copper: above the line 0.217 (300 copper 0.212, 400 raster 0.104), in the line 0.350, below the line 0.277 (300 copper 0.263, 400 raster 0.197) -- partly copper seen on both scans, given back by the bridges along the line | user_ok: R62 (user 25-26.11, edges 38 / 44 'A: снять переход'; brief task-13b-r62 item 3)",
+   "user_ok": "R62",
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel map work/task-13b/ctrl/e19_pix.py 160.6-167.4 x 266.6-268.2; gate b6/cands/e38-A3-post.g3.json (g3e --thin, drop + cuts as base); removed copper b6/cands/cutwhat-e38-A3-sim.json; clearance b6/tools/clear_thin.py"
+  },
+  {
+   "id": "t13b3g-cut-e38-44-0",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    164.45,
+    267.2
+   ],
+   "r_mm": 0.35,
+   "nets": [
+    "Net-(J10-Pin_4)"
+   ],
+   "what": "cut of OUR copper (Net-(J10-Pin_4)) for edge 44",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g); R22/R24 (our copper, Rev-A nets): OUR 9c chain t0074 runs straight through the lower J10 frame line (t0074.003/.004 w 0.8 + fillet fz141 + taper z0074.0, comp 74) and joins finger 4 (P24, the band above the line) to exit (c) below it (t0074.005 w 0.5 -> D18.1). On both scans the finger-4 band also runs right along the TOP of the line (row y 266.96-267.04: copper x 163.96-166.2 on 300, 164.7-166.2 on 400) to the corner (b); under the line (row y 267.6-267.7) 300 is grey only over x 161.16-165.24 (light left of 161.1). Planarity (one layer): exits d, c, b, a in order = fingers 2, 3, 4, 5 = Rev-A (P23 D18-K, P24 J10-Pin_4)",
+   "comps": [
+    74
+   ],
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 38, 44 (helper G3); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e38-44-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e38-44.json); frames work/task-13b/b3g/img/e38-44-*.png viewed by the executor | re-checked on v-3 by Task 13b-rest (25.11): executor Opus xhigh, read only; pixel map work/task-13b/ctrl/e19_pix.py 160.6-167.4 x 266.6-268.2; gate b6/cands/e38-A3-post.g3.json (g3e --thin, drop + cuts as base); removed copper b6/cands/cutwhat-e38-A3-sim.json; clearance b6/tools/clear_thin.py"
+  },
+  {
+   "id": "t13b3g-cut-e38-44-1",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    165.15,
+    267.3
+   ],
+   "r_mm": 0.3,
+   "nets": [
+    "Net-(J10-Pin_4)"
+   ],
+   "what": "cut of OUR copper (Net-(J10-Pin_4)) for edge 44",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g); R22/R24 (our copper, Rev-A nets): the rest of OUR taper z0074.0 / t0074.004 on the line right of cut 0 (it still joined the finger-4 band to exit c)",
+   "comps": [
+    74
+   ],
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 38, 44 (helper G3); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e38-44-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e38-44.json); frames work/task-13b/b3g/img/e38-44-*.png viewed by the executor | re-checked on v-3 by Task 13b-rest (25.11): executor Opus xhigh, read only; pixel map work/task-13b/ctrl/e19_pix.py 160.6-167.4 x 266.6-268.2; gate b6/cands/e38-A3-post.g3.json (g3e --thin, drop + cuts as base); removed copper b6/cands/cutwhat-e38-A3-sim.json; clearance b6/tools/clear_thin.py"
+  },
+  {
+   "id": "t13b3g-cut-e38-44-2",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    164.0,
+    267.55
+   ],
+   "r_mm": 0.3,
+   "nets": [
+    "Net-(J10-Pin_4)"
+   ],
+   "what": "cut of OUR copper (Net-(J10-Pin_4)) for edge 44",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g); R22/R24 (our copper, Rev-A nets): the rest of OUR fillet fz141 left of cut 0 (it still joined the finger-4 band to exit c across the line)",
+   "comps": [
+    74
+   ],
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 38, 44 (helper G3); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e38-44-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e38-44.json); frames work/task-13b/b3g/img/e38-44-*.png viewed by the executor | re-checked on v-3 by Task 13b-rest (25.11): executor Opus xhigh, read only; pixel map work/task-13b/ctrl/e19_pix.py 160.6-167.4 x 266.6-268.2; gate b6/cands/e38-A3-post.g3.json (g3e --thin, drop + cuts as base); removed copper b6/cands/cutwhat-e38-A3-sim.json; clearance b6/tools/clear_thin.py"
+  },
+  {
+   "id": "t13b3g-b-e38-44-0",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    161.0,
+    266.9
+   ],
+   "b": [
+    161.2,
+    267.46
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "nets": [
+    "Net-(D18-K)"
+   ],
+   "what": "new track 0.3 mm under the ink, edge 38 Net-(D18-K)",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g): finger 3 (P23, fz138: copper x 159.8-161.9 above the line on both scans) down into the lower frame line (ink 0.4 mm); w 0.3: the line (0.4) and the grey row under it (0.1) are all the room there is between finger 4 above and t0143 (D17-K) below (13b-rest: lower end moved to (161.2, 267.46) to join the bridge along the line)",
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 38, 44 (helper G3); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e38-44-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e38-44.json); frames work/task-13b/b3g/img/e38-44-*.png viewed by the executor | re-checked on v-3 by Task 13b-rest (25.11): executor Opus xhigh, read only; pixel map work/task-13b/ctrl/e19_pix.py 160.6-167.4 x 266.6-268.2; gate b6/cands/e38-A3-post.g3.json (g3e --thin, drop + cuts as base); removed copper b6/cands/cutwhat-e38-A3-sim.json; clearance b6/tools/clear_thin.py"
+  },
+  {
+   "id": "t13b6-b-e38-edge-0",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    161.2,
+    267.46
+   ],
+   "b": [
+    164.55,
+    267.46
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "nets": [
+    "Net-(D18-K)"
+   ],
+   "what": "new track 0.3 mm under the ink, edge 38 Net-(D18-K): exit (c) along the J10 frame line, under its ink",
+   "why": "replaces t13b3g-b-e38-44-1 (laid under the line: paper 300 / 400 / both 0.076 / 0.392 / 0.066): the frame line is ink on both scans at y 267.08-267.56 (300) / 267.12-267.56 (400), the copper of P23 above it at x 160.6-161.3 and exit (c) below it from x 164 on both scans; along y 267.46 the bridge lies under ink: paper 0.002 / 0.004 / 0.001, axis 300 K94, 400 K107; 0.218 mm from our J10-Pin_4 remnant t0074.002~0 (w 0.3: the user's class of 24.11)",
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel map work/task-13b/ctrl/e19_pix.py 160.6-167.4 x 266.6-268.2; gate b6/cands/e38-A3-post.g3.json (g3e --thin, drop + cuts as base); removed copper b6/cands/cutwhat-e38-A3-sim.json; clearance b6/tools/clear_thin.py"
+  },
+  {
+   "id": "t13b6-b-e38-edge-1",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    164.55,
+    267.46
+   ],
+   "b": [
+    165.1,
+    267.88
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "nets": [
+    "Net-(D18-K)"
+   ],
+   "what": "new track 0.3 mm under the ink, edge 38 Net-(D18-K): from the line down into exit (c) t0074.005",
+   "why": "replaces t13b3g-b-e38-44-1 (laid under the line: paper 300 / 400 / both 0.076 / 0.392 / 0.066): the frame line is ink on both scans at y 267.08-267.56 (300) / 267.12-267.56 (400), the copper of P23 above it at x 160.6-161.3 and exit (c) below it from x 164 on both scans; along y 267.46 the bridge lies under ink: paper 0.000 / 0.051 / 0.000; 0.218 mm from our J10-Pin_4 remnant t0074.002~0 (w 0.3: the user's class of 24.11)",
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel map work/task-13b/ctrl/e19_pix.py 160.6-167.4 x 266.6-268.2; gate b6/cands/e38-A3-post.g3.json (g3e --thin, drop + cuts as base); removed copper b6/cands/cutwhat-e38-A3-sim.json; clearance b6/tools/clear_thin.py"
+  },
+  {
+   "id": "t13b3g-b-e38-44-2",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    163.85,
+    266.7
+   ],
+   "b": [
+    166.15,
+    267.05
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "nets": [
+    "Net-(J10-Pin_4)"
+   ],
+   "what": "new track 0.3 mm under the ink, edge 44 Net-(J10-Pin_4)",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g): finger 4 band (t0074.002/.003) right along the top of the lower frame line: copper x 163.96-166.2 (300) / 164.7-166.2 (400) in row y 266.96-267.04",
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 38, 44 (helper G3); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e38-44-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e38-44.json); frames work/task-13b/b3g/img/e38-44-*.png viewed by the executor | re-checked on v-3 by Task 13b-rest (25.11): executor Opus xhigh, read only; pixel map work/task-13b/ctrl/e19_pix.py 160.6-167.4 x 266.6-268.2; gate b6/cands/e38-A3-post.g3.json (g3e --thin, drop + cuts as base); removed copper b6/cands/cutwhat-e38-A3-sim.json; clearance b6/tools/clear_thin.py"
+  },
+  {
+   "id": "t13b3g-b-e38-44-3",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    166.15,
+    267.05
+   ],
+   "b": [
+    166.98,
+    267.57
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "nets": [
+    "Net-(J10-Pin_4)"
+   ],
+   "what": "new track 0.3 mm under the ink, edge 44 Net-(J10-Pin_4)",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g): through the lower-right frame corner (ink) -> exit (b) t0142 (w 0.4) -> drawn J c1625 -> t0636 -> U6.24",
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 38, 44 (helper G3); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e38-44-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e38-44.json); frames work/task-13b/b3g/img/e38-44-*.png viewed by the executor | re-checked on v-3 by Task 13b-rest (25.11): executor Opus xhigh, read only; pixel map work/task-13b/ctrl/e19_pix.py 160.6-167.4 x 266.6-268.2; gate b6/cands/e38-A3-post.g3.json (g3e --thin, drop + cuts as base); removed copper b6/cands/cutwhat-e38-A3-sim.json; clearance b6/tools/clear_thin.py"
+  },
+  {
+   "id": "t13b3g-b-e38-44-4",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    168.2,
+    269.38
+   ],
+   "b": [
+    169.77,
+    270.12
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(D18-K)"
+   ],
+   "what": "new track 0.4 mm under the ink, edge 38 Net-(D18-K)",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g): bridge 38a (G3): t0074.006 end -> t0180 -> D18.1 under the ink",
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 38, 44 (helper G3); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e38-44-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e38-44.json); frames work/task-13b/b3g/img/e38-44-*.png viewed by the executor | re-checked on v-3 by Task 13b-rest (25.11): executor Opus xhigh, read only; pixel map work/task-13b/ctrl/e19_pix.py 160.6-167.4 x 266.6-268.2; gate b6/cands/e38-A3-post.g3.json (g3e --thin, drop + cuts as base); removed copper b6/cands/cutwhat-e38-A3-sim.json; clearance b6/tools/clear_thin.py"
+  },
+  {
+   "id": "t13b3g-b-e38-44-5",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    199.62,
+    292.09
+   ],
+   "b": [
+    199.95,
+    293.7
+   ],
+   "width_mm": 0.8,
+   "comp": null,
+   "nets": [
+    "Net-(J10-Pin_4)"
+   ],
+   "what": "new track 0.8 mm under the ink, edge 44 Net-(J10-Pin_4)",
+   "why": "user 24.11 'Мосты по пути Rev-A везде' (class weak bridges; brief 13b-3g): bridge 44a (G3): t0636 (from the drawn J c1625) -> U6.24 under the ink",
+   "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 38, 44 (helper G3); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e38-44-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e38-44.json); frames work/task-13b/b3g/img/e38-44-*.png viewed by the executor | re-checked on v-3 by Task 13b-rest (25.11): executor Opus xhigh, read only; pixel map work/task-13b/ctrl/e19_pix.py 160.6-167.4 x 266.6-268.2; gate b6/cands/e38-A3-post.g3.json (g3e --thin, drop + cuts as base); removed copper b6/cands/cutwhat-e38-A3-sim.json; clearance b6/tools/clear_thin.py"
+  },
+  {
+   "id": "t13b6-e26-cut-t0",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    150.3,
+    315.3
+   ],
+   "r_mm": 0.3,
+   "nets": [
+    "Net-(Q12-C)"
+   ],
+   "elements": [
+    "t1445.000"
+   ],
+   "why": "R22/R24: our 9c arc t1445.000 (w1.0) leaves the R43.1 pad and runs over paper to band D: the copper it removes (box 149.9-151.2 x 314.9-316.7) is 1.194 mm2, of it paper 1.151 on 300 and 1.164 on 400 (G2 in 13b-3b saw the same: 'our t1445 at (149.6-150.6, 315.4-316.3) lies on paper of both scans') | R62 (user 25-26.11, edge 26 'A: вернуть полосу земле'; brief task-13b-r62 item 2)",
+   "what": "cut of OUR arc t1445.000 (Net-(Q12-C), only elements) for edge 26",
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py (146.6-150.6 x 313.0-315.8; 154.8-158.8 x 320.2-322.8; 145.8-151.2 x 312.6-317.8); gate b6/cands/e26-v3-post.g3.json (b3e/tools/g3e.py, cuts as base); removed copper b6/cands/cutwhat-e26-v2-sim.json; clearance b6/tools/clear.py (C17.2 group)"
+  },
+  {
+   "id": "t13b6-e26-cut-t1",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    150.62,
+    316.2
+   ],
+   "r_mm": 0.3,
+   "nets": [
+    "Net-(Q12-C)"
+   ],
+   "elements": [
+    "t1445.000"
+   ],
+   "why": "R22/R24: our 9c arc t1445.000 (w1.0) leaves the R43.1 pad and runs over paper to band D: the copper it removes (box 149.9-151.2 x 314.9-316.7) is 1.194 mm2, of it paper 1.151 on 300 and 1.164 on 400 (G2 in 13b-3b saw the same: 'our t1445 at (149.6-150.6, 315.4-316.3) lies on paper of both scans') | R62 (user 25-26.11, edge 26 'A: вернуть полосу земле'; brief task-13b-r62 item 2)",
+   "what": "cut of OUR arc t1445.000 (Net-(Q12-C), only elements) for edge 26",
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py (146.6-150.6 x 313.0-315.8; 154.8-158.8 x 320.2-322.8; 145.8-151.2 x 312.6-317.8); gate b6/cands/e26-v3-post.g3.json (b3e/tools/g3e.py, cuts as base); removed copper b6/cands/cutwhat-e26-v2-sim.json; clearance b6/tools/clear.py (C17.2 group)"
+  },
+  {
+   "id": "t13br62-e26-cut-g0",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    148.4,
+    314.85
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "Net-(Q12-C)"
+   ],
+   "comps": [
+    683
+   ],
+   "what": "cut of OUR fillet fz975 (Net-(Q12-C) comp 683) under the bottom of the 'R43' glyph, disc 0 of 7 along y 314.85, edge 26",
+   "why": "R62 (user 25-26.11, edge 26 'A: вернуть полосу земле'; brief task-13b-r62 item 2 with the controller's note): band D (our fz975) is separated from the R43.1 land along the bottom of the 'R43' glyph ink (300 dpi rows 314.70-314.90 ink at x 148.0-148.95; the band's top starts at row 314.95) instead of the 7 discs t13b6-e26-cut-n0..n6 tangent to the pad: (a) the drop of fz975 is not possible -- fz975 IS band D (5.2 mm2, drop removes 4.77 mm2 of 300 copper / 4.60 400 raster); (b) the pad alone: fz975 reaches 0.799 mm from the R43.1 centre, so even d 1.9 overlaps it; the discs tangent to a smaller pad cut more scan copper (d 2.1 / 2.0 / 1.9: 300 copper 0.388 / 0.461 / 0.518 mm2 vs 0.316 at d 2.2). This row removes 0.173 mm2: 300 copper 0.053, ink 0.117, paper 0; 400 raster 0.063, ink 0.107. The fz975 part above the row (on the R43.1 land of the scan) stays with the pad (Net-(Q12-C)). comps [683] keeps the GND bridge t13b6-e26-b-col uncut.",
+   "checked": "Task 13b-r62 (26.11): executor Opus; model work/task-13b/r62/tools/e26eval.py (conflicts 0, edges 26 / 35 closed, R43.1 pad -> GNDPWR 0.493 mm, Q12-C group -> GNDPWR 0.276); removed copper work/task-13b/r62/tools/cutwhat.py (window 147.5-151.5 x 312.5-316.5, base = live curation + arc cuts + bridges); character map work/task-13b/r62/mapq.py"
+  },
+  {
+   "id": "t13br62-e26-cut-g1",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    148.5,
+    314.85
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "Net-(Q12-C)"
+   ],
+   "comps": [
+    683
+   ],
+   "what": "cut of OUR fillet fz975 (Net-(Q12-C) comp 683) under the bottom of the 'R43' glyph, disc 1 of 7 along y 314.85, edge 26",
+   "why": "R62 (user 25-26.11, edge 26 'A: вернуть полосу земле'; brief task-13b-r62 item 2 with the controller's note): band D (our fz975) is separated from the R43.1 land along the bottom of the 'R43' glyph ink (300 dpi rows 314.70-314.90 ink at x 148.0-148.95; the band's top starts at row 314.95) instead of the 7 discs t13b6-e26-cut-n0..n6 tangent to the pad: (a) the drop of fz975 is not possible -- fz975 IS band D (5.2 mm2, drop removes 4.77 mm2 of 300 copper / 4.60 400 raster); (b) the pad alone: fz975 reaches 0.799 mm from the R43.1 centre, so even d 1.9 overlaps it; the discs tangent to a smaller pad cut more scan copper (d 2.1 / 2.0 / 1.9: 300 copper 0.388 / 0.461 / 0.518 mm2 vs 0.316 at d 2.2). This row removes 0.173 mm2: 300 copper 0.053, ink 0.117, paper 0; 400 raster 0.063, ink 0.107. The fz975 part above the row (on the R43.1 land of the scan) stays with the pad (Net-(Q12-C)). comps [683] keeps the GND bridge t13b6-e26-b-col uncut.",
+   "checked": "Task 13b-r62 (26.11): executor Opus; model work/task-13b/r62/tools/e26eval.py (conflicts 0, edges 26 / 35 closed, R43.1 pad -> GNDPWR 0.493 mm, Q12-C group -> GNDPWR 0.276); removed copper work/task-13b/r62/tools/cutwhat.py (window 147.5-151.5 x 312.5-316.5, base = live curation + arc cuts + bridges); character map work/task-13b/r62/mapq.py"
+  },
+  {
+   "id": "t13br62-e26-cut-g2",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    148.6,
+    314.85
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "Net-(Q12-C)"
+   ],
+   "comps": [
+    683
+   ],
+   "what": "cut of OUR fillet fz975 (Net-(Q12-C) comp 683) under the bottom of the 'R43' glyph, disc 2 of 7 along y 314.85, edge 26",
+   "why": "R62 (user 25-26.11, edge 26 'A: вернуть полосу земле'; brief task-13b-r62 item 2 with the controller's note): band D (our fz975) is separated from the R43.1 land along the bottom of the 'R43' glyph ink (300 dpi rows 314.70-314.90 ink at x 148.0-148.95; the band's top starts at row 314.95) instead of the 7 discs t13b6-e26-cut-n0..n6 tangent to the pad: (a) the drop of fz975 is not possible -- fz975 IS band D (5.2 mm2, drop removes 4.77 mm2 of 300 copper / 4.60 400 raster); (b) the pad alone: fz975 reaches 0.799 mm from the R43.1 centre, so even d 1.9 overlaps it; the discs tangent to a smaller pad cut more scan copper (d 2.1 / 2.0 / 1.9: 300 copper 0.388 / 0.461 / 0.518 mm2 vs 0.316 at d 2.2). This row removes 0.173 mm2: 300 copper 0.053, ink 0.117, paper 0; 400 raster 0.063, ink 0.107. The fz975 part above the row (on the R43.1 land of the scan) stays with the pad (Net-(Q12-C)). comps [683] keeps the GND bridge t13b6-e26-b-col uncut.",
+   "checked": "Task 13b-r62 (26.11): executor Opus; model work/task-13b/r62/tools/e26eval.py (conflicts 0, edges 26 / 35 closed, R43.1 pad -> GNDPWR 0.493 mm, Q12-C group -> GNDPWR 0.276); removed copper work/task-13b/r62/tools/cutwhat.py (window 147.5-151.5 x 312.5-316.5, base = live curation + arc cuts + bridges); character map work/task-13b/r62/mapq.py"
+  },
+  {
+   "id": "t13br62-e26-cut-g3",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    148.7,
+    314.85
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "Net-(Q12-C)"
+   ],
+   "comps": [
+    683
+   ],
+   "what": "cut of OUR fillet fz975 (Net-(Q12-C) comp 683) under the bottom of the 'R43' glyph, disc 3 of 7 along y 314.85, edge 26",
+   "why": "R62 (user 25-26.11, edge 26 'A: вернуть полосу земле'; brief task-13b-r62 item 2 with the controller's note): band D (our fz975) is separated from the R43.1 land along the bottom of the 'R43' glyph ink (300 dpi rows 314.70-314.90 ink at x 148.0-148.95; the band's top starts at row 314.95) instead of the 7 discs t13b6-e26-cut-n0..n6 tangent to the pad: (a) the drop of fz975 is not possible -- fz975 IS band D (5.2 mm2, drop removes 4.77 mm2 of 300 copper / 4.60 400 raster); (b) the pad alone: fz975 reaches 0.799 mm from the R43.1 centre, so even d 1.9 overlaps it; the discs tangent to a smaller pad cut more scan copper (d 2.1 / 2.0 / 1.9: 300 copper 0.388 / 0.461 / 0.518 mm2 vs 0.316 at d 2.2). This row removes 0.173 mm2: 300 copper 0.053, ink 0.117, paper 0; 400 raster 0.063, ink 0.107. The fz975 part above the row (on the R43.1 land of the scan) stays with the pad (Net-(Q12-C)). comps [683] keeps the GND bridge t13b6-e26-b-col uncut.",
+   "checked": "Task 13b-r62 (26.11): executor Opus; model work/task-13b/r62/tools/e26eval.py (conflicts 0, edges 26 / 35 closed, R43.1 pad -> GNDPWR 0.493 mm, Q12-C group -> GNDPWR 0.276); removed copper work/task-13b/r62/tools/cutwhat.py (window 147.5-151.5 x 312.5-316.5, base = live curation + arc cuts + bridges); character map work/task-13b/r62/mapq.py"
+  },
+  {
+   "id": "t13br62-e26-cut-g4",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    148.8,
+    314.85
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "Net-(Q12-C)"
+   ],
+   "comps": [
+    683
+   ],
+   "what": "cut of OUR fillet fz975 (Net-(Q12-C) comp 683) under the bottom of the 'R43' glyph, disc 4 of 7 along y 314.85, edge 26",
+   "why": "R62 (user 25-26.11, edge 26 'A: вернуть полосу земле'; brief task-13b-r62 item 2 with the controller's note): band D (our fz975) is separated from the R43.1 land along the bottom of the 'R43' glyph ink (300 dpi rows 314.70-314.90 ink at x 148.0-148.95; the band's top starts at row 314.95) instead of the 7 discs t13b6-e26-cut-n0..n6 tangent to the pad: (a) the drop of fz975 is not possible -- fz975 IS band D (5.2 mm2, drop removes 4.77 mm2 of 300 copper / 4.60 400 raster); (b) the pad alone: fz975 reaches 0.799 mm from the R43.1 centre, so even d 1.9 overlaps it; the discs tangent to a smaller pad cut more scan copper (d 2.1 / 2.0 / 1.9: 300 copper 0.388 / 0.461 / 0.518 mm2 vs 0.316 at d 2.2). This row removes 0.173 mm2: 300 copper 0.053, ink 0.117, paper 0; 400 raster 0.063, ink 0.107. The fz975 part above the row (on the R43.1 land of the scan) stays with the pad (Net-(Q12-C)). comps [683] keeps the GND bridge t13b6-e26-b-col uncut.",
+   "checked": "Task 13b-r62 (26.11): executor Opus; model work/task-13b/r62/tools/e26eval.py (conflicts 0, edges 26 / 35 closed, R43.1 pad -> GNDPWR 0.493 mm, Q12-C group -> GNDPWR 0.276); removed copper work/task-13b/r62/tools/cutwhat.py (window 147.5-151.5 x 312.5-316.5, base = live curation + arc cuts + bridges); character map work/task-13b/r62/mapq.py"
+  },
+  {
+   "id": "t13br62-e26-cut-g5",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    148.9,
+    314.85
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "Net-(Q12-C)"
+   ],
+   "comps": [
+    683
+   ],
+   "what": "cut of OUR fillet fz975 (Net-(Q12-C) comp 683) under the bottom of the 'R43' glyph, disc 5 of 7 along y 314.85, edge 26",
+   "why": "R62 (user 25-26.11, edge 26 'A: вернуть полосу земле'; brief task-13b-r62 item 2 with the controller's note): band D (our fz975) is separated from the R43.1 land along the bottom of the 'R43' glyph ink (300 dpi rows 314.70-314.90 ink at x 148.0-148.95; the band's top starts at row 314.95) instead of the 7 discs t13b6-e26-cut-n0..n6 tangent to the pad: (a) the drop of fz975 is not possible -- fz975 IS band D (5.2 mm2, drop removes 4.77 mm2 of 300 copper / 4.60 400 raster); (b) the pad alone: fz975 reaches 0.799 mm from the R43.1 centre, so even d 1.9 overlaps it; the discs tangent to a smaller pad cut more scan copper (d 2.1 / 2.0 / 1.9: 300 copper 0.388 / 0.461 / 0.518 mm2 vs 0.316 at d 2.2). This row removes 0.173 mm2: 300 copper 0.053, ink 0.117, paper 0; 400 raster 0.063, ink 0.107. The fz975 part above the row (on the R43.1 land of the scan) stays with the pad (Net-(Q12-C)). comps [683] keeps the GND bridge t13b6-e26-b-col uncut.",
+   "checked": "Task 13b-r62 (26.11): executor Opus; model work/task-13b/r62/tools/e26eval.py (conflicts 0, edges 26 / 35 closed, R43.1 pad -> GNDPWR 0.493 mm, Q12-C group -> GNDPWR 0.276); removed copper work/task-13b/r62/tools/cutwhat.py (window 147.5-151.5 x 312.5-316.5, base = live curation + arc cuts + bridges); character map work/task-13b/r62/mapq.py"
+  },
+  {
+   "id": "t13br62-e26-cut-g6",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    149.0,
+    314.85
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "Net-(Q12-C)"
+   ],
+   "comps": [
+    683
+   ],
+   "what": "cut of OUR fillet fz975 (Net-(Q12-C) comp 683) under the bottom of the 'R43' glyph, disc 6 of 7 along y 314.85, edge 26",
+   "why": "R62 (user 25-26.11, edge 26 'A: вернуть полосу земле'; brief task-13b-r62 item 2 with the controller's note): band D (our fz975) is separated from the R43.1 land along the bottom of the 'R43' glyph ink (300 dpi rows 314.70-314.90 ink at x 148.0-148.95; the band's top starts at row 314.95) instead of the 7 discs t13b6-e26-cut-n0..n6 tangent to the pad: (a) the drop of fz975 is not possible -- fz975 IS band D (5.2 mm2, drop removes 4.77 mm2 of 300 copper / 4.60 400 raster); (b) the pad alone: fz975 reaches 0.799 mm from the R43.1 centre, so even d 1.9 overlaps it; the discs tangent to a smaller pad cut more scan copper (d 2.1 / 2.0 / 1.9: 300 copper 0.388 / 0.461 / 0.518 mm2 vs 0.316 at d 2.2). This row removes 0.173 mm2: 300 copper 0.053, ink 0.117, paper 0; 400 raster 0.063, ink 0.107. The fz975 part above the row (on the R43.1 land of the scan) stays with the pad (Net-(Q12-C)). comps [683] keeps the GND bridge t13b6-e26-b-col uncut.",
+   "checked": "Task 13b-r62 (26.11): executor Opus; model work/task-13b/r62/tools/e26eval.py (conflicts 0, edges 26 / 35 closed, R43.1 pad -> GNDPWR 0.493 mm, Q12-C group -> GNDPWR 0.276); removed copper work/task-13b/r62/tools/cutwhat.py (window 147.5-151.5 x 312.5-316.5, base = live curation + arc cuts + bridges); character map work/task-13b/r62/mapq.py"
+  },
+  {
+   "id": "t13b6-e26-b-col",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    147.5,
+    314.35
+   ],
+   "b": [
+    148.35,
+    315.3
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "new track 0.5 mm, edge 26 GNDPWR: C17.2 column bottom (t1233.006) -> band D (fz975) at the left of the 'R43' glyph",
+   "why": "R24: the C17.2 column flows into band D left of the 'R43' glyph on both scans (300 rows 314.7-315.1 x 147.45-148.0 grades 5-8; 400 raster); our two pieces are 0.13-0.15 mm apart; axis 300 C14 K6 e5 K6 e5 C5, 400 c21 K c20; paper under the bridge 0.000 / 0.000 / 0.000 | R62 (user 25-26.11, edge 26 'A')",
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py (146.6-150.6 x 313.0-315.8; 154.8-158.8 x 320.2-322.8; 145.8-151.2 x 312.6-317.8); gate b6/cands/e26-v3-post.g3.json (b3e/tools/g3e.py, cuts as base); removed copper b6/cands/cutwhat-e26-v2-sim.json; clearance b6/tools/clear.py (C17.2 group)"
+  },
+  {
+   "id": "t13b6-e26-b-9",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    157.75,
+    321.0
+   ],
+   "b": [
+    158.95,
+    321.8
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "new track 0.5 mm under the ink, edge 26 GNDPWR: lower end of band D -> ground pour, under the top-right stroke of the '9' of 'C19' and the lower-left corner of the C19 outline",
+   "why": "R24: band D's raster on 400 reaches (158.0-158.1, 321.0-321.05) at the top of the '9'; the pour is copper on both scans from x 158.85 at y 321.6-322.0; between them only ink. Not through the label gaps: between 'C' and '1' paper on both scans, between '1' and '9' white on 400 -- band D and the lower band t1305 are separate there. Axis 300 C3 K18 C2 K19 C6, 400 c7 K25 c3 K c12; paper under the bridge 0.011 / 0.020 / 0.010 | R62 (user 25-26.11, edge 26 'A')",
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py (146.6-150.6 x 313.0-315.8; 154.8-158.8 x 320.2-322.8; 145.8-151.2 x 312.6-317.8); gate b6/cands/e26-v3-post.g3.json (b3e/tools/g3e.py, cuts as base); removed copper b6/cands/cutwhat-e26-v2-sim.json; clearance b6/tools/clear.py (C17.2 group)"
+  },
+  {
+   "id": "t13b6-cut-e74-0",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    158.95,
+    320.93
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "cut of OUR copper (comp 689: t1598 w1.5 through the C19 outline bottom line, fillet td595) for edge 74, disc 0 of 9 along the line",
+   "why": "R22/R24 (Rev-A: C19.1 = XTAL1 must not touch GND): our 9c chain t1598 runs straight from the hole c1313_2628 down through the bottom outline line of C19 into the ground pour; under the line the scan shows no copper (ink), below it under the left island the 400 scan is white in rows y 321.45-321.60 (x 159.1-161.2) and the 300 scan light (182-233) or paper (x 160.16-160.22, 160.52-160.70), while under the middle island both scans show copper right to the line. A row of small discs (r 0.15, y 320.93) keeps our ground edge t1633 (w1.27, axis y 321.72) whole; the price is a 0.1 mm strip of visible copper above the line (0.18 mm2 on 300, 0.16 on 400). | R62 (user 25-26.11, edge 74 'A: как у Roland'; brief task-13b-r62 item 1); the pin move of the record's pad_fix t13b6-pf-C19.1 / -C19.2 is made in data/build.json (footprint_override C19 + pin_holes), not in curation pad_fix",
+   "comps": [
+    689
+   ],
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py (C19 stadium 157.6-163.6 x 315.2-322.0; under the bottom line 158.6-163.4 x 321.2-321.75); gate b6/cands/e74-v2-post.g3.json (b3e/tools/g3e.py with the cuts and a model simulation of the pad_fix as base); removed copper b6/cands/cutwhat-e74-v2-sim.json; clearance b6/tools/clear.py (XTAL1 group: min 0.224 mm to GNDPWR td595~1)"
+  },
+  {
+   "id": "t13b6-cut-e74-1",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    159.15,
+    320.93
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "cut of OUR copper (comp 689: t1598 w1.5 through the C19 outline bottom line, fillet td595) for edge 74, disc 1 of 9 along the line",
+   "why": "R22/R24 (Rev-A: C19.1 = XTAL1 must not touch GND): our 9c chain t1598 runs straight from the hole c1313_2628 down through the bottom outline line of C19 into the ground pour; under the line the scan shows no copper (ink), below it under the left island the 400 scan is white in rows y 321.45-321.60 (x 159.1-161.2) and the 300 scan light (182-233) or paper (x 160.16-160.22, 160.52-160.70), while under the middle island both scans show copper right to the line. A row of small discs (r 0.15, y 320.93) keeps our ground edge t1633 (w1.27, axis y 321.72) whole; the price is a 0.1 mm strip of visible copper above the line (0.18 mm2 on 300, 0.16 on 400). | R62 (user 25-26.11, edge 74 'A: как у Roland'; brief task-13b-r62 item 1); the pin move of the record's pad_fix t13b6-pf-C19.1 / -C19.2 is made in data/build.json (footprint_override C19 + pin_holes), not in curation pad_fix",
+   "comps": [
+    689
+   ],
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py (C19 stadium 157.6-163.6 x 315.2-322.0; under the bottom line 158.6-163.4 x 321.2-321.75); gate b6/cands/e74-v2-post.g3.json (b3e/tools/g3e.py with the cuts and a model simulation of the pad_fix as base); removed copper b6/cands/cutwhat-e74-v2-sim.json; clearance b6/tools/clear.py (XTAL1 group: min 0.224 mm to GNDPWR td595~1)"
+  },
+  {
+   "id": "t13b6-cut-e74-2",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    159.35,
+    320.93
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "cut of OUR copper (comp 689: t1598 w1.5 through the C19 outline bottom line, fillet td595) for edge 74, disc 2 of 9 along the line",
+   "why": "R22/R24 (Rev-A: C19.1 = XTAL1 must not touch GND): our 9c chain t1598 runs straight from the hole c1313_2628 down through the bottom outline line of C19 into the ground pour; under the line the scan shows no copper (ink), below it under the left island the 400 scan is white in rows y 321.45-321.60 (x 159.1-161.2) and the 300 scan light (182-233) or paper (x 160.16-160.22, 160.52-160.70), while under the middle island both scans show copper right to the line. A row of small discs (r 0.15, y 320.93) keeps our ground edge t1633 (w1.27, axis y 321.72) whole; the price is a 0.1 mm strip of visible copper above the line (0.18 mm2 on 300, 0.16 on 400). | R62 (user 25-26.11, edge 74 'A: как у Roland'; brief task-13b-r62 item 1); the pin move of the record's pad_fix t13b6-pf-C19.1 / -C19.2 is made in data/build.json (footprint_override C19 + pin_holes), not in curation pad_fix",
+   "comps": [
+    689
+   ],
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py (C19 stadium 157.6-163.6 x 315.2-322.0; under the bottom line 158.6-163.4 x 321.2-321.75); gate b6/cands/e74-v2-post.g3.json (b3e/tools/g3e.py with the cuts and a model simulation of the pad_fix as base); removed copper b6/cands/cutwhat-e74-v2-sim.json; clearance b6/tools/clear.py (XTAL1 group: min 0.224 mm to GNDPWR td595~1)"
+  },
+  {
+   "id": "t13b6-cut-e74-3",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    159.55,
+    320.93
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "cut of OUR copper (comp 689: t1598 w1.5 through the C19 outline bottom line, fillet td595) for edge 74, disc 3 of 9 along the line",
+   "why": "R22/R24 (Rev-A: C19.1 = XTAL1 must not touch GND): our 9c chain t1598 runs straight from the hole c1313_2628 down through the bottom outline line of C19 into the ground pour; under the line the scan shows no copper (ink), below it under the left island the 400 scan is white in rows y 321.45-321.60 (x 159.1-161.2) and the 300 scan light (182-233) or paper (x 160.16-160.22, 160.52-160.70), while under the middle island both scans show copper right to the line. A row of small discs (r 0.15, y 320.93) keeps our ground edge t1633 (w1.27, axis y 321.72) whole; the price is a 0.1 mm strip of visible copper above the line (0.18 mm2 on 300, 0.16 on 400). | R62 (user 25-26.11, edge 74 'A: как у Roland'; brief task-13b-r62 item 1); the pin move of the record's pad_fix t13b6-pf-C19.1 / -C19.2 is made in data/build.json (footprint_override C19 + pin_holes), not in curation pad_fix",
+   "comps": [
+    689
+   ],
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py (C19 stadium 157.6-163.6 x 315.2-322.0; under the bottom line 158.6-163.4 x 321.2-321.75); gate b6/cands/e74-v2-post.g3.json (b3e/tools/g3e.py with the cuts and a model simulation of the pad_fix as base); removed copper b6/cands/cutwhat-e74-v2-sim.json; clearance b6/tools/clear.py (XTAL1 group: min 0.224 mm to GNDPWR td595~1)"
+  },
+  {
+   "id": "t13b6-cut-e74-4",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    159.75,
+    320.93
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "cut of OUR copper (comp 689: t1598 w1.5 through the C19 outline bottom line, fillet td595) for edge 74, disc 4 of 9 along the line",
+   "why": "R22/R24 (Rev-A: C19.1 = XTAL1 must not touch GND): our 9c chain t1598 runs straight from the hole c1313_2628 down through the bottom outline line of C19 into the ground pour; under the line the scan shows no copper (ink), below it under the left island the 400 scan is white in rows y 321.45-321.60 (x 159.1-161.2) and the 300 scan light (182-233) or paper (x 160.16-160.22, 160.52-160.70), while under the middle island both scans show copper right to the line. A row of small discs (r 0.15, y 320.93) keeps our ground edge t1633 (w1.27, axis y 321.72) whole; the price is a 0.1 mm strip of visible copper above the line (0.18 mm2 on 300, 0.16 on 400). | R62 (user 25-26.11, edge 74 'A: как у Roland'; brief task-13b-r62 item 1); the pin move of the record's pad_fix t13b6-pf-C19.1 / -C19.2 is made in data/build.json (footprint_override C19 + pin_holes), not in curation pad_fix",
+   "comps": [
+    689
+   ],
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py (C19 stadium 157.6-163.6 x 315.2-322.0; under the bottom line 158.6-163.4 x 321.2-321.75); gate b6/cands/e74-v2-post.g3.json (b3e/tools/g3e.py with the cuts and a model simulation of the pad_fix as base); removed copper b6/cands/cutwhat-e74-v2-sim.json; clearance b6/tools/clear.py (XTAL1 group: min 0.224 mm to GNDPWR td595~1)"
+  },
+  {
+   "id": "t13b6-cut-e74-5",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    159.95,
+    320.93
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "cut of OUR copper (comp 689: t1598 w1.5 through the C19 outline bottom line, fillet td595) for edge 74, disc 5 of 9 along the line",
+   "why": "R22/R24 (Rev-A: C19.1 = XTAL1 must not touch GND): our 9c chain t1598 runs straight from the hole c1313_2628 down through the bottom outline line of C19 into the ground pour; under the line the scan shows no copper (ink), below it under the left island the 400 scan is white in rows y 321.45-321.60 (x 159.1-161.2) and the 300 scan light (182-233) or paper (x 160.16-160.22, 160.52-160.70), while under the middle island both scans show copper right to the line. A row of small discs (r 0.15, y 320.93) keeps our ground edge t1633 (w1.27, axis y 321.72) whole; the price is a 0.1 mm strip of visible copper above the line (0.18 mm2 on 300, 0.16 on 400). | R62 (user 25-26.11, edge 74 'A: как у Roland'; brief task-13b-r62 item 1); the pin move of the record's pad_fix t13b6-pf-C19.1 / -C19.2 is made in data/build.json (footprint_override C19 + pin_holes), not in curation pad_fix",
+   "comps": [
+    689
+   ],
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py (C19 stadium 157.6-163.6 x 315.2-322.0; under the bottom line 158.6-163.4 x 321.2-321.75); gate b6/cands/e74-v2-post.g3.json (b3e/tools/g3e.py with the cuts and a model simulation of the pad_fix as base); removed copper b6/cands/cutwhat-e74-v2-sim.json; clearance b6/tools/clear.py (XTAL1 group: min 0.224 mm to GNDPWR td595~1)"
+  },
+  {
+   "id": "t13b6-cut-e74-6",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    160.15,
+    320.93
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "cut of OUR copper (comp 689: t1598 w1.5 through the C19 outline bottom line, fillet td595) for edge 74, disc 6 of 9 along the line",
+   "why": "R22/R24 (Rev-A: C19.1 = XTAL1 must not touch GND): our 9c chain t1598 runs straight from the hole c1313_2628 down through the bottom outline line of C19 into the ground pour; under the line the scan shows no copper (ink), below it under the left island the 400 scan is white in rows y 321.45-321.60 (x 159.1-161.2) and the 300 scan light (182-233) or paper (x 160.16-160.22, 160.52-160.70), while under the middle island both scans show copper right to the line. A row of small discs (r 0.15, y 320.93) keeps our ground edge t1633 (w1.27, axis y 321.72) whole; the price is a 0.1 mm strip of visible copper above the line (0.18 mm2 on 300, 0.16 on 400). | R62 (user 25-26.11, edge 74 'A: как у Roland'; brief task-13b-r62 item 1); the pin move of the record's pad_fix t13b6-pf-C19.1 / -C19.2 is made in data/build.json (footprint_override C19 + pin_holes), not in curation pad_fix",
+   "comps": [
+    689
+   ],
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py (C19 stadium 157.6-163.6 x 315.2-322.0; under the bottom line 158.6-163.4 x 321.2-321.75); gate b6/cands/e74-v2-post.g3.json (b3e/tools/g3e.py with the cuts and a model simulation of the pad_fix as base); removed copper b6/cands/cutwhat-e74-v2-sim.json; clearance b6/tools/clear.py (XTAL1 group: min 0.224 mm to GNDPWR td595~1)"
+  },
+  {
+   "id": "t13b6-cut-e74-7",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    160.35,
+    320.93
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "cut of OUR copper (comp 689: t1598 w1.5 through the C19 outline bottom line, fillet td595) for edge 74, disc 7 of 9 along the line",
+   "why": "R22/R24 (Rev-A: C19.1 = XTAL1 must not touch GND): our 9c chain t1598 runs straight from the hole c1313_2628 down through the bottom outline line of C19 into the ground pour; under the line the scan shows no copper (ink), below it under the left island the 400 scan is white in rows y 321.45-321.60 (x 159.1-161.2) and the 300 scan light (182-233) or paper (x 160.16-160.22, 160.52-160.70), while under the middle island both scans show copper right to the line. A row of small discs (r 0.15, y 320.93) keeps our ground edge t1633 (w1.27, axis y 321.72) whole; the price is a 0.1 mm strip of visible copper above the line (0.18 mm2 on 300, 0.16 on 400). | R62 (user 25-26.11, edge 74 'A: как у Roland'; brief task-13b-r62 item 1); the pin move of the record's pad_fix t13b6-pf-C19.1 / -C19.2 is made in data/build.json (footprint_override C19 + pin_holes), not in curation pad_fix",
+   "comps": [
+    689
+   ],
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py (C19 stadium 157.6-163.6 x 315.2-322.0; under the bottom line 158.6-163.4 x 321.2-321.75); gate b6/cands/e74-v2-post.g3.json (b3e/tools/g3e.py with the cuts and a model simulation of the pad_fix as base); removed copper b6/cands/cutwhat-e74-v2-sim.json; clearance b6/tools/clear.py (XTAL1 group: min 0.224 mm to GNDPWR td595~1)"
+  },
+  {
+   "id": "t13b6-cut-e74-8",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    160.55,
+    320.93
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "cut of OUR copper (comp 689: t1598 w1.5 through the C19 outline bottom line, fillet td595) for edge 74, disc 8 of 9 along the line",
+   "why": "R22/R24 (Rev-A: C19.1 = XTAL1 must not touch GND): our 9c chain t1598 runs straight from the hole c1313_2628 down through the bottom outline line of C19 into the ground pour; under the line the scan shows no copper (ink), below it under the left island the 400 scan is white in rows y 321.45-321.60 (x 159.1-161.2) and the 300 scan light (182-233) or paper (x 160.16-160.22, 160.52-160.70), while under the middle island both scans show copper right to the line. A row of small discs (r 0.15, y 320.93) keeps our ground edge t1633 (w1.27, axis y 321.72) whole; the price is a 0.1 mm strip of visible copper above the line (0.18 mm2 on 300, 0.16 on 400). | R62 (user 25-26.11, edge 74 'A: как у Roland'; brief task-13b-r62 item 1); the pin move of the record's pad_fix t13b6-pf-C19.1 / -C19.2 is made in data/build.json (footprint_override C19 + pin_holes), not in curation pad_fix",
+   "comps": [
+    689
+   ],
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py (C19 stadium 157.6-163.6 x 315.2-322.0; under the bottom line 158.6-163.4 x 321.2-321.75); gate b6/cands/e74-v2-post.g3.json (b3e/tools/g3e.py with the cuts and a model simulation of the pad_fix as base); removed copper b6/cands/cutwhat-e74-v2-sim.json; clearance b6/tools/clear.py (XTAL1 group: min 0.224 mm to GNDPWR td595~1)"
+  },
+  {
+   "id": "t13b6-b-e74-y1",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    159.72,
+    315.75
+   ],
+   "b": [
+    159.72,
+    316.7
+   ],
+   "width_mm": 0.8,
+   "comp": null,
+   "nets": [
+    "Net-(U6-XTAL1)"
+   ],
+   "what": "new track 0.8 mm under the ink, edge 74 Net-(U6-XTAL1)",
+   "why": "R24: copper on both sides of the Y1 outline's bottom line (ink y 316.1-316.5) on both scans: Y1.1 pad copper above (300 grades 5-6 at x 159.13-160.6, row 315.9; 400 raster), the band below (300 x 159.2-160.3 rows 316.6-318.2; 400 raster); axis 300 C9|K16|C6, 400 c12|K12|c7; paper under the bridge 0.000 / 0.002 / 0.000 mm2; no foreign net within 0.2 mm after the cuts | R62 (user 25-26.11, edge 74 'A: как у Roland'; brief task-13b-r62 item 1); the pin move of the record's pad_fix t13b6-pf-C19.1 / -C19.2 is made in data/build.json (footprint_override C19 + pin_holes), not in curation pad_fix",
+   "checked": "Task 13b-rest (25.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py (C19 stadium 157.6-163.6 x 315.2-322.0; under the bottom line 158.6-163.4 x 321.2-321.75); gate b6/cands/e74-v2-post.g3.json (b3e/tools/g3e.py with the cuts and a model simulation of the pad_fix as base); removed copper b6/cands/cutwhat-e74-v2-sim.json; clearance b6/tools/clear.py (XTAL1 group: min 0.224 mm to GNDPWR td595~1)"
+  },
+  {
+   "id": "t13br63-pf-drop-c1232",
+   "window": "board",
+   "kind": "pad_fix",
+   "frame": "roland_mm",
+   "pad": "c1232_2326",
+   "drop": true,
+   "why": "Task 3a 'faint dot' (r 2.26 px) in the 0.2-0.3 mm paper ridge between the GND junction (t0292 / t0492) and R1 (t0420, GATE_OUT): no copper ring on its right side (300 '8888' 149.87-150.08 rows 282.56-282.64; 400 white 149.66-150.08 x 282.4-282.8); its d 1.1 pad joined both (same case as hd13a-c1082_2469). Needs the controller / user (not an R23 kind). | build-level form of holes_drop hd13b7-c1232_2326 (record alt_pad_fix b7-pf-drop-c1232): no 7 -> 11 chain rebuild | user_ok: R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "drop OUR false hole c1232_2326 (Task 3a 'faint dot' in the paper ridge between the GND junction and R1) at the repair stage",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "user_ok": "R63"
+  },
+  {
+   "id": "b7-cut-t0443",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    156.89,
+    281.6
+   ],
+   "r_mm": 0.15,
+   "elements": [
+    "t0443.000",
+    "t0443.001"
+   ],
+   "why": "R22/R24: under the J-1283 J-letter the R47.1 blob ends at y 281.64; rows 281.68-281.88 are paper on 300 at x 156.44-157.72 (box mean 233.5, paper 65 %) and white on 400 (black 0.00); in the J-1283 dash gap (x 156.05-156.35) one 300 row of grade 7 (box mean 202, the same as the 0.3 mm A/B paper gap 209), 400 white. t0471 is U6-P24, not GATE_OUT (H4). | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "cut of OUR joint t0443 (R47.1 blob -> t0471) at the neck",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": false
+  },
+  {
+   "id": "b7-cut-t0533-1",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    149.42,
+    284.86
+   ],
+   "r_mm": 0.15,
+   "elements": [
+    "t0533.001"
+   ],
+   "why": "R22: the right bands keep their order across J-1225: R1 (upper) -> dash gap 284.2-284.7 -> knot -> t0577, R3 (lower, under the J letter) -> under the dash at y 285.7 -> t0608; t0533.001 joined R3 to the knot across the light line rows 284.58-284.78 (300 '888....', '777 8888'). | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "cut of OUR arc t0533.001 (the 'Z' back through the J-1225 dash gap)",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": false
+  },
+  {
+   "id": "b7-cut-t0420-4",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    150.08,
+    282.57
+   ],
+   "r_mm": 0.15,
+   "elements": [
+    "t0420.004"
+   ],
+   "why": "H4: t0420 is GATE_OUT; it bends down along the right side of the J-1225 dash (R1) instead of entering the GND junction; light ridge 0.2-0.3 mm between them (box 149.85-150.1 x 282.45-282.7: 300 mean 220, 400 black 0.00). | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "cut of OUR seg t0420.004 into the c1232 junction",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": false
+  },
+  {
+   "id": "b7-drop-td151-td180",
+   "window": "board",
+   "kind": "drop",
+   "frame": "roland_mm",
+   "elements": [
+    "td151",
+    "td180"
+   ],
+   "why": "consequence of holes_drop c1232_2326 (teardrops of t0292 / t0420 into that pad): R23 drop -> user / controller decision together with holes_drop. | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "drop of the teardrops of the dropped hole c1232_2326",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": false,
+   "user_ok": "R63"
+  },
+  {
+   "id": "b7-cut-gnd-end",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    150.0,
+    282.6
+   ],
+   "r_mm": 0.08,
+   "elements": [
+    "t0492.000",
+    "t0292.011"
+   ],
+   "why": "R22: our tracks are 0.3-0.4 mm wider than the scan bands at the junction; trimmed to free R1 (scan 300 copper 149.73-150.92 at rows 282.8-283.0). | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1) | Task 13b-r63 lighter cut (brief item 1: the same clearances with less copper): r_mm 0.25 -> 0.08; model work/task-13b/r63/cands/ev-2.json var-lite (track gaps unchanged: min 0.213 / 0.227; junction removed 0.887 -> 0.706 mm2, 300 copper 0.620 -> 0.540)",
+   "what": "trim of OUR GND ends t0492.000 / t0292.011 at the ridge",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": false
+  },
+  {
+   "id": "b7-cut-t0420-end",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    150.8,
+    282.13
+   ],
+   "r_mm": 0.225,
+   "elements": [
+    "t0420.003"
+   ],
+   "why": "R22: t0420.003 (w0.8) ran 0.02-0.05 mm from t0292.008-.010 once they are different nets; scan: paper 0.3 mm between A (t0292) and B (t0420) at rows 281.4-282.0 (box mean 209). | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1) | Task 13b-r63 lighter cut (brief item 1: the same clearances with less copper): r_mm 0.3 -> 0.2; model work/task-13b/r63/cands/ev-2.json var-lite (track gaps unchanged: min 0.213 / 0.227; junction removed 0.887 -> 0.706 mm2, 300 copper 0.620 -> 0.540) | Task 13b-r64 (brief item 4, cleanup): r_mm 0.2 -> 0.225 removes the 0.024 mm remnant t0420.003~0 (151.30-151.32, 281.79) left under the round end of t0420.002; gate r64/cands/gate-g5.log: no GATE_OUT / GND conflict, opens unchanged",
+   "what": "trim of OUR arc t0420.003 at the ridge",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": false
+  },
+  {
+   "id": "b7-g-r1a",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    151.3,
+    281.8
+   ],
+   "b": [
+    150.55,
+    283.0
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "/GATE_OUT"
+   ],
+   "why": "R24 / our model gap: t0420 band B continues as R1 down the right side of J-1225 (300 copper along the axis, p300 0.004; 400 sparse raster as all bands here: R1 box black 0.24 vs t0292 0.15, t0420 0.21, t0471 0.10). | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "bridge GATE_OUT: t0420 bend -> R1",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": true
+  },
+  {
+   "id": "b7-g-r1b",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    150.55,
+    283.0
+   ],
+   "b": [
+    149.65,
+    283.95
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "/GATE_OUT"
+   ],
+   "why": "as b7-g-r1a (p300 0.005, both 0.003). | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "bridge GATE_OUT: R1 down to the dash gap",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": true
+  },
+  {
+   "id": "b7-g-gap",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    149.65,
+    283.95
+   ],
+   "b": [
+    148.95,
+    284.35
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "/GATE_OUT"
+   ],
+   "why": "R24: the dash has a gap at y 284.2-284.75; copper is seen in it on both scans (300 row 284.38 continuous 148.9-149.6, 400 raster); paper 0 / 0.005 / 0. | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "bridge GATE_OUT: R1 tip -> through the J-1225 dash gap -> knot (t0533.000 / fz509 -> t0577)",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": true
+  },
+  {
+   "id": "b7-g-j1283",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    155.6,
+    280.25
+   ],
+   "b": [
+    156.6,
+    280.35
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "/GATE_OUT"
+   ],
+   "why": "R24: copper on both sides of the dash over 1.4 mm of rows (279.7-281.2): left 300 mean 156 / 400 0.22, right 164 / 0.24; paper 0 / 0 / 0. | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "bridge GATE_OUT: t0420 -> R47.1 blob (pz58) under the J-1283 dash",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": true
+  },
+  {
+   "id": "b7-u-r3",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    149.8,
+    284.95
+   ],
+   "b": [
+    148.8,
+    285.92
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(U6-P24)"
+   ],
+   "why": "R24: R3 300 copper (box mean 175, 400 0.41) narrows to the dash at y 285.66-285.74; t0608 reaches the other side of the dash at the same rows ('666' at 148.9-148.97); right of the dash below y 285.8 paper (box 253.8 / 0.00). | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "bridge U6-P24: R3 (under the J-1225 'J') -> under the dash -> t0608",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": true
+  },
+  {
+   "id": "b7-u-c16",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    143.21,
+    294.63
+   ],
+   "b": [
+    142.38,
+    295.52
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(U6-P24)"
+   ],
+   "why": "R24: copper above (row 295.04, x 142.48-142.9) and below (row 295.52, x 142.13-142.9) the stroke; paper 0.003 / 0.001 / 0. | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "bridge U6-P24: t0608 -> under the bottom stroke of 'C' (C16 label) -> t0906",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": true
+  },
+  {
+   "id": "b7-u-jstroke",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    141.84,
+    295.98
+   ],
+   "b": [
+    140.34,
+    296.53
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(U6-P24)"
+   ],
+   "why": "R24: copper above (row 296.16, x 140.66-141.29) and below (row 296.48, x 140.03-141.5) the stroke; 400 raster band visible across (frame f-e72-4); paper 0.005 / 0.017 / 0.004. | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "bridge U6-P24: t0906 -> under the J-1147 'J' stroke -> t0942",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": true
+  },
+  {
+   "id": "b7-u-j1147",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    140.1,
+    296.75
+   ],
+   "b": [
+    139.6,
+    296.85
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(U6-P24)"
+   ],
+   "why": "R24: copper on both sides of the dash rows 296.48-297.04 (300 grades 4-6, 400 raster); paper 0 / 0 / 0. | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "bridge U6-P24: t0942 -> under the J-1147 dash -> R36.1 ear (fz785)",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": true
+  },
+  {
+   "id": "b7-u-zigzag",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    166.74,
+    288.43
+   ],
+   "b": [
+    164.12,
+    286.22
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "nets": [
+    "Net-(U6-P24)"
+   ],
+   "why": "R24 (13b-rest saw the same track): between the strokes 300 grades 5-8 (box 165.3-166.1 x 287.35-287.85: mean 154, 400 black 0.33 vs paper 244 / 0.02), 400 dotted diagonal; the last 1.3 mm under the ink block; paper 0.001 / 0.086 / 0. | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "bridge U6-P24 (thin, 0.3): U6.35 track t0692 -> under the R50 / R49 zigzag ink -> t0471",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": true
+  },
+  {
+   "id": "b7-gnd-junction",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    149.85,
+    282.08
+   ],
+   "b": [
+    149.15,
+    282.48
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "GNDPWR"
+   ],
+   "why": "R24: over the junction copper (A + pad area), paper 0 / 0.001 / 0. | R63 (user 26.11, edge 72 'A: по порядку полос'; brief task-13b-r63 item 1)",
+   "what": "bridge GND: t0292 end -> t0492 (keeps the GND junction after the ridge trims)",
+   "checked": "Task 13b-cluster (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/ctrl/e19_pix.py + b7/tools/dens.py (see report); gate b7/cands/h4-v7.g3.json (g3e: opens 6 -> 3 with the base, GATE_OUT / U6-P24 / GND back to 0 / 0 / baseline, conflicts 0, edge 72 closed); new proximities < 0.25 mm: 2 (0.213, 0.227; b7/tools/newnear.py); removed copper b7/cands/cutwhat-v7.log; frames b7/img/f-e72-*.png",
+   "r23": true
+  },
+  {
+   "id": "b8-n-c17-ring",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    145.45,
+    308.85
+   ],
+   "b": [
+    145.2,
+    309.85
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "+14V"
+   ],
+   "what": "new track 0.5 mm under the bottom line of the C17 outer ring: C17.1 column (fz600) -> t1305 start",
+   "why": "R24: the C17.1 column is copper on both sides of the outer ring line at the same x on both scans (300 rows 308.90-309.08 and 309.62-309.92, x 145.34-145.70; ink 309.14-309.56; right edge 145.82 | paper 145.88 above and below; 400 raster above 145.40-145.64 and below 145.22-145.64). Stands in for removing pieces_ink t13n-ink-c17-bot (a joins-stage decision; that would rebuild joins / graph / nets). Under the capsule (b8/tools/bridgecls.py): added copper 0.233 mm2, on 300 paper 0.000 (ink 0.198), on 400 paper 0.000. | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": true,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c00",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    158.82,
+    322.72
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c01",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    158.963,
+    322.76
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c02",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    159.107,
+    322.8
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c03",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    159.25,
+    322.84
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c04",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    159.408,
+    322.9
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c05",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    159.567,
+    322.96
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c06",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    159.725,
+    323.02
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c07",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    159.883,
+    323.08
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c08",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    160.042,
+    323.14
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c09",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    160.2,
+    323.2
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c10",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    160.317,
+    323.283
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c11",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    160.433,
+    323.367
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c12",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    160.55,
+    323.45
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c13",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    160.717,
+    323.467
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c14",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    160.883,
+    323.483
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c15",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    161.05,
+    323.5
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c16",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    161.217,
+    323.517
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c17",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    161.383,
+    323.533
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c18",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    161.55,
+    323.55
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c19",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    161.683,
+    323.617
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c20",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    161.817,
+    323.683
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c21",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    161.95,
+    323.75
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c22",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    162.067,
+    323.84
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c23",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    162.183,
+    323.93
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c24",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    162.3,
+    324.02
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c25",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    162.467,
+    324.047
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c26",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    162.633,
+    324.073
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-tr13-c27",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    162.8,
+    324.1
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR pour pz168 / joins along the paper channel under 'TR13'",
+   "why": "R22/R24: under 'TR13' the lower band (t1305 -> t1684, +14V by N) and the upper ground band are separated by paper in every gap between the glyphs (300/400: left of T rows 322.53-323.04; T-R rows 323.21-323.38; R-1 rows 323.47-324.23; 1-3 rows 323.81-324.23; then the open wedge); the 9a component 689 / pour pz168 joined them through the glyphs. Disc row along the channel (paper or glyph ink only). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": false,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-c16-cut",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    145.62,
+    296.5
+   ],
+   "r_mm": 0.55,
+   "elements": [
+    "t0639.006"
+   ],
+   "nets": [
+    "GNDPWR",
+    "+14V"
+   ],
+   "what": "cut of OUR arc t0639.006 where it crosses the C16 outer ring line to the +14V column",
+   "why": "R22: inside the C16 outer ring t0639 is the ground strip into C16.2 (N); the model leads it across the ring line and the polarity tab to the +14V column; along the ring line paper lies on its outer side (box 145.28-145.56 x 295.45-295.75: 300 mean 229, paper 0.60; 400 black 0.21) and a lighter zone on its inner side (box 145.80-146.08 x 295.95-296.45: 300 mean 186, paper 0.09, copper 0.44; 400 black 0.32 -- lighter than the strip, 165 / 0.54, not paper); at row 296.50 copper on both sides of the ring ink: the separation is under the ring line and the tab, NOT seen on the scans; N rests on topology (t0639 top on the R46.1 band, the strip running into the C16.2 land) and Rev-A (GND track C16.2 -> x 118.1 -> R46.1). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": true,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-c16-fz598",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    145.6,
+    296.18
+   ],
+   "r_mm": 0.17,
+   "nets": [
+    "+14V"
+   ],
+   "what": "cut of OUR fillet fz598 (+14V column) where it runs onto the C16 outer ring ink",
+   "why": "R22 / clearance: with t0639 on GND the tip of fz598 over the ring ink (300 rows 296.00-296.30: ink 145.35-145.77) stood 0.139 mm from t0639.005; the disc lies on ink only. | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": true,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-c17col-end",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    147.34,
+    314.64
+   ],
+   "r_mm": 0.22,
+   "elements": [
+    "t1233.006"
+   ],
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "trim of OUR end of t1233.006 (C17.2 column) over paper next to the lower band",
+   "why": "R22 / clearance: the C17.2 column turns right into band D (scan copper edge 147.30 at row 314.40, 147.54 at 314.84, 147.66 at 314.96); our w0.8 end reached x 146.94 over the paper channel (300 rows 314.36-314.66, x 146.70-147.24 '..........') and stood 0.181 mm from the lower band (t1305.005, +14V by N). The column still meets band D through t13b6-e26-b-col. | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": true,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-c16-b",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    146.3,
+    296.2
+   ],
+   "b": [
+    146.75,
+    296.9
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "new track 0.5 mm: t0639 (ground strip inside the C16 ring) -> C16.2 under the polarity tab",
+   "why": "R24: the strip is copper on both scans down to the tab's top edge right above C16.2 (300 rows 295.90-296.50, x 146.12-146.89; 400 raster), C16.2 sits under the tab ink (rows 296.60-297.90). Added copper 0.120 mm2: 300 paper 0.000 (copper 0.102), 400 paper 0.000. | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": true,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b8-n-j1225-b",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    148.78,
+    287.75
+   ],
+   "b": [
+    149.62,
+    287.75
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "new track 0.5 mm under dash 4 of J-1225: t0639 top -> R46.1 ground band (pz77)",
+   "why": "R24: copper on both sides of the dash at the same rows (300 rows 287.52-288.06: left x 148.54-148.96, right from 149.50; dash ink 149.02-149.44); in the dash gap above (rows 287.28-287.34) the band reaches x 149.02 and touches the strip corner (148.96, 287.40) with no paper pixel between. Added copper 0.190 mm2: 300 paper 0.000 (ink 0.176), 400 paper 0.000. | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
+   "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
+   "r23": true,
+   "user_ok": "R64"
+  },
+  {
+   "id": "b9-e55-B1",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    124.3,
+    298.66
+   ],
+   "b": [
+    125.1,
+    298.06
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "Net-(Q7-B)"
+   ],
+   "what": "new track 0.5 mm under the R27 lead line: the upper-left lobe of pz122 (the 'tongue') -> fz783 (R36.2)",
+   "why": "R24: copper on both sides of the R27 lead line (ink x 124.48-124.92) in the same rows on both scans: 300 rows 298.54-298.86 left 123.64-124.44 ('777777666666666666555'), right 124.96-125.16 ('555444' / '666777'); 400 raster dots left (124.24-124.40, 298.56), (123.72-123.84 / 124.08-124.20, 298.76) and right (125.04-125.20, 298.68-298.78). Above 298.44 and below 299.2 the left side is paper. Rev-A Q7-B runs here (125.52 -> 124.22 at y 298.64). Gate: paper 300 / 400 / both 0.002 / 0.013 / 0.002 mm2 | user_ok: R65 (user 26.11, edge 55 'A: медью под TR6' = reading H1 as on Rev-A; brief task-13b-r65)",
+   "checked": "Task 13b-e55 (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/b9/maps/*.txt (ctrl/e19_pix.py); gate b9/cands/h1-v2.g3.json (Q7-B 1 -> 0, conflicts 0); new proximities b9/tools/newnear2.py (min 0.207); see work/reports/task-13b-e55.md",
+   "r23": true,
+   "user_ok": "R65"
+  },
+  {
+   "id": "b9-e55-K1",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    123.37,
+    299.47
+   ],
+   "r_mm": 0.2,
+   "nets": [
+    "Net-(Q7-B)",
+    "Net-(U4A-+)"
+   ],
+   "what": "cut of OUR pour pz122 at its neck: the tongue (R36.2 copper) off the U4A-+ body",
+   "why": "R24 (our stitching): the tongue and the body are split by paper -- 400 white x 123.44-124.00 over rows 299.38-299.86 (0.5 mm, more than two raster periods), 300 paper 123.64-124.44 rows 299.38-299.46; the only 'join' is one 300 pixel column '6' at 123.52-123.60 along the TR6 '6' glyph = the ink edge (a pixel half ink, half paper). pz122 was drawn across it. Removes 0.086 mm2 of our copper (300: ink 0.075, copper class 0.011 = that edge column) | user_ok: R65 (user 26.11, edge 55 'A: медью под TR6' = reading H1 as on Rev-A; brief task-13b-r65)",
+   "checked": "Task 13b-e55 (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/b9/maps/*.txt (ctrl/e19_pix.py); gate b9/cands/h1-v2.g3.json (Q7-B 1 -> 0, conflicts 0); new proximities b9/tools/newnear2.py (min 0.207); see work/reports/task-13b-e55.md",
+   "r23": true,
+   "user_ok": "R65"
+  },
+  {
+   "id": "b9-e55-K2a",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    123.12,
+    299.84
+   ],
+   "r_mm": 0.15,
+   "nets": [
+    "Net-(Q7-B)",
+    "Net-(U4A-+)"
+   ],
+   "what": "cut of OUR pour pz122 under the '6' of TR6 (room 0.2 mm for bridge B2)",
+   "why": "R24: the U4A-+ edge of pz122 under the TR6 '6' glyph lies on ink (300 '#' rows 299.86-300.30, x 122.42-123.36); the Q7-B trace (B2) passes under the same glyph. Removes our copper over ink only (see b9/cands/cutwhat-K2abc.log) | user_ok: R65 (user 26.11, edge 55 'A: медью под TR6' = reading H1 as on Rev-A; brief task-13b-r65)",
+   "checked": "Task 13b-e55 (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/b9/maps/*.txt (ctrl/e19_pix.py); gate b9/cands/h1-v2.g3.json (Q7-B 1 -> 0, conflicts 0); new proximities b9/tools/newnear2.py (min 0.207); see work/reports/task-13b-e55.md",
+   "r23": true,
+   "user_ok": "R65"
+  },
+  {
+   "id": "b9-e55-K2b",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    122.9,
+    300.08
+   ],
+   "r_mm": 0.18,
+   "nets": [
+    "Net-(Q7-B)",
+    "Net-(U4A-+)"
+   ],
+   "what": "cut of OUR pour pz122 under the '6' of TR6 (room 0.2 mm for bridge B2)",
+   "why": "R24: the U4A-+ edge of pz122 under the TR6 '6' glyph lies on ink (300 '#' rows 299.86-300.30, x 122.42-123.36); the Q7-B trace (B2) passes under the same glyph. Removes our copper over ink only (see b9/cands/cutwhat-K2abc.log) | user_ok: R65 (user 26.11, edge 55 'A: медью под TR6' = reading H1 as on Rev-A; brief task-13b-r65)",
+   "checked": "Task 13b-e55 (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/b9/maps/*.txt (ctrl/e19_pix.py); gate b9/cands/h1-v2.g3.json (Q7-B 1 -> 0, conflicts 0); new proximities b9/tools/newnear2.py (min 0.207); see work/reports/task-13b-e55.md",
+   "r23": true,
+   "user_ok": "R65"
+  },
+  {
+   "id": "b9-e55-K2c",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    122.72,
+    300.3
+   ],
+   "r_mm": 0.16,
+   "nets": [
+    "Net-(Q7-B)",
+    "Net-(U4A-+)"
+   ],
+   "what": "cut of OUR pour pz122 under the '6' of TR6 (room 0.2 mm for bridge B2)",
+   "why": "R24: the U4A-+ edge of pz122 under the TR6 '6' glyph lies on ink (300 '#' rows 299.86-300.30, x 122.42-123.36); the Q7-B trace (B2) passes under the same glyph. Removes our copper over ink only (see b9/cands/cutwhat-K2abc.log) | user_ok: R65 (user 26.11, edge 55 'A: медью под TR6' = reading H1 as on Rev-A; brief task-13b-r65)",
+   "checked": "Task 13b-e55 (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/b9/maps/*.txt (ctrl/e19_pix.py); gate b9/cands/h1-v2.g3.json (Q7-B 1 -> 0, conflicts 0); new proximities b9/tools/newnear2.py (min 0.207); see work/reports/task-13b-e55.md",
+   "r23": true,
+   "user_ok": "R65"
+  },
+  {
+   "id": "b9-e55-K2d",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    122.64,
+    300.45
+   ],
+   "r_mm": 0.16,
+   "nets": [
+    "Net-(Q7-B)",
+    "Net-(U4A-+)"
+   ],
+   "what": "cut of pz122 in the gap between '6' and 'R' of TR6 (P4 middle)",
+   "why": "H1 needs the Q7-B trace (P4 left 122.18-122.50) and the U4A-+ body (P4 right 123.14-123.46) apart; the only light place is the diagonal 300 '888' (122.66-122.74, 300.38) / '888888' (122.90-123.10, 300.50) between darker ends; but 400 has a raster dot at 122.62-122.74 (rows 300.42-300.46) and the 300 values 7-8 lie between two ink edges | user_ok: R65 (user 26.11, edge 55 'A: медью под TR6' = reading H1 as on Rev-A; brief task-13b-r65)",
+   "checked": "Task 13b-e55 (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/b9/maps/*.txt (ctrl/e19_pix.py); gate b9/cands/h1-v2.g3.json (Q7-B 1 -> 0, conflicts 0); new proximities b9/tools/newnear2.py (min 0.207); see work/reports/task-13b-e55.md",
+   "r23": false,
+   "user_ok": "R65"
+  },
+  {
+   "id": "b9-e55-B2",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    123.3,
+    299.0
+   ],
+   "b": [
+    122.3,
+    300.42
+   ],
+   "width_mm": 0.25,
+   "comp": null,
+   "nets": [
+    "Net-(Q7-B)"
+   ],
+   "what": "new track 0.25 mm under the '6' of TR6: tongue -> P4 left (the sliver between '6' and 'R' of TR6)",
+   "why": "R24 (copper on both sides of the glyph): tongue (above-right, both scans) and P4 left 122.18-122.50 (300 '666666' / '444444' rows 300.34-300.54; 400 raster dot 122.26-122.38 rows 300.42-300.46). Under the glyph nothing can be seen (1.74 mm). Rev-A Q7-B: (124.22, 298.64) -> (121.82, 301.04). Gate: paper 0.001 / 0.011 / 0.000 | user_ok: R65 (user 26.11, edge 55 'A: медью под TR6' = reading H1 as on Rev-A; brief task-13b-r65)",
+   "checked": "Task 13b-e55 (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/b9/maps/*.txt (ctrl/e19_pix.py); gate b9/cands/h1-v2.g3.json (Q7-B 1 -> 0, conflicts 0); new proximities b9/tools/newnear2.py (min 0.207); see work/reports/task-13b-e55.md",
+   "r23": true,
+   "user_ok": "R65"
+  },
+  {
+   "id": "b9-e55-B3",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    122.3,
+    300.42
+   ],
+   "b": [
+    121.92,
+    300.8
+   ],
+   "width_mm": 0.25,
+   "comp": null,
+   "nets": [
+    "Net-(Q7-B)"
+   ],
+   "what": "new track 0.25 mm: P4 left -> top of the channel between the R26 and TR6 labels (t1039 start)",
+   "why": "R24: along the corner chain 300 '666' (122.18-122.26, 300.46-300.54) - '555' (122.06-122.14, 300.58-300.66) - '666' (121.94-122.02, 300.70-300.78) next to the top-left of 'R' of TR6 (400: ink there). Gate: paper 0.001 / 0.005 / 0.001 | user_ok: R65 (user 26.11, edge 55 'A: медью под TR6' = reading H1 as on Rev-A; brief task-13b-r65)",
+   "checked": "Task 13b-e55 (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/b9/maps/*.txt (ctrl/e19_pix.py); gate b9/cands/h1-v2.g3.json (Q7-B 1 -> 0, conflicts 0); new proximities b9/tools/newnear2.py (min 0.207); see work/reports/task-13b-e55.md",
+   "r23": true,
+   "user_ok": "R65"
+  },
+  {
+   "id": "b9-e55-K3a",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    122.2,
+    303.15
+   ],
+   "r_mm": 0.33,
+   "nets": [
+    "Net-(Q7-B)",
+    "Net-(U4A-+)"
+   ],
+   "what": "cut of OUR chain t1039 (the channel) off the U4A-+ junction t1102 / t1107 under the 'T' of TR6",
+   "why": "H1: the channel copper goes to the Q7-B smile band, not to the U4A-+ junction; on 300 the channel bottom and the junction meet only at the bottom-left corner of the T crossbar (one pixel '6' over '7' at 121.92-122.00, 303.24 / 303.30, next to a paper pixel 121.80-121.88); on 400 the channel bottom (rows 302.94-303.36) is white | user_ok: R65 (user 26.11, edge 55 'A: медью под TR6' = reading H1 as on Rev-A; brief task-13b-r65)",
+   "checked": "Task 13b-e55 (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/b9/maps/*.txt (ctrl/e19_pix.py); gate b9/cands/h1-v2.g3.json (Q7-B 1 -> 0, conflicts 0); new proximities b9/tools/newnear2.py (min 0.207); see work/reports/task-13b-e55.md",
+   "r23": false,
+   "elements": [
+    "t1039.002"
+   ],
+   "ids_note": "element ids: if 9c renumbers them, sc/repair.py cuts the chain whose axis is nearest the disc centre -- re-check after a rebuild that it is t1039 here (and t1102, not t1039, for K3b)",
+   "user_ok": "R65"
+  },
+  {
+   "id": "b9-e55-K3b",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    121.9,
+    303.3
+   ],
+   "r_mm": 0.3,
+   "nets": [
+    "Net-(Q7-B)",
+    "Net-(U4A-+)"
+   ],
+   "what": "trim of OUR track t1102.001 (U4A-+, w 1.0): its round end reached x 121.89 over the channel bottom",
+   "why": "clearance 0.2 mm between the channel (Q7-B in H1) and the U4A-+ junction; t1107 still meets t1102 (U4A-+ intact) | user_ok: R65 (user 26.11, edge 55 'A: медью под TR6' = reading H1 as on Rev-A; brief task-13b-r65)",
+   "checked": "Task 13b-e55 (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/b9/maps/*.txt (ctrl/e19_pix.py); gate b9/cands/h1-v2.g3.json (Q7-B 1 -> 0, conflicts 0); new proximities b9/tools/newnear2.py (min 0.207); see work/reports/task-13b-e55.md",
+   "r23": false,
+   "elements": [
+    "t1102.001"
+   ],
+   "ids_note": "if element ids are renumbered, the fallback chain nearest (121.90, 303.30) is t1039 (the Q7-B channel), not t1102 -- re-check the id after a rebuild",
+   "user_ok": "R65"
+  },
+  {
+   "id": "b9-e55-B4",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    121.76,
+    302.62
+   ],
+   "b": [
+    121.3,
+    303.42
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(Q7-B)"
+   ],
+   "what": "new track 0.4 mm: channel (t1039) -> smile band t1113 (Q7-B) under the bottom-right of 'R' of R26",
+   "why": "R24: channel copper above-right (300 '5566666' / '46666555' rows 302.52-302.79, x 121.24-121.84; 400 raster dots 121.60-121.68 / 121.44-121.48 rows 302.40-302.88) and the smile band below-left (rows 303.38-303.64, x 120.48-121.58) with the R glyph ink (121.20-121.64, rows 303.00-303.36) between. Rev-A Q7-B: (121.56, 303.00) -> (120.36, 304.19). Gate: paper 0.000 / 0.001 / 0.000 | user_ok: R65 (user 26.11, edge 55 'A: медью под TR6' = reading H1 as on Rev-A; brief task-13b-r65)",
+   "checked": "Task 13b-e55 (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/b9/maps/*.txt (ctrl/e19_pix.py); gate b9/cands/h1-v2.g3.json (Q7-B 1 -> 0, conflicts 0); new proximities b9/tools/newnear2.py (min 0.207); see work/reports/task-13b-e55.md",
+   "r23": true,
+   "user_ok": "R65"
+  },
+  {
+   "id": "b10-p21-K1",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    173.15,
+    282.05
+   ],
+   "r_mm": 0.25,
+   "nets": [
+    "Net-(D18-A)",
+    "Net-(D17-A)"
+   ],
+   "what": "cut of OUR arch t0502.001 (D18-A) where it crosses the paper slot between the '1' bar and the 'D' of the D18 label: the leg + fz437 (right of the D17 line) off the D18.2 channel",
+   "why": "R22/R24 (our stitching over paper): the slot x 172.6-173.35, y 282.04-282.16 is paper on both scans (300 mean 229.9, paper 0.61, ink 0.00; 400 black 0.00), 400 white over x 172.38-173.42 in rows 281.90-282.20; the channel left of the D18 line is paper above y 281.9 (x 173.45-173.8, y 280.6-281.8: 300 paper 0.68, 400 0.01) and the right part of the '8'-'1' gap too (173.2-173.7: 300 paper 0.95, 400 0.00). So the leg / fz437 copper and the D18.2 channel are two bodies; the 9c arch t0502.000 -> t0502.001 was drawn across the slot. Elements only: fz437 stays (its corner is 0.36 mm from the channel tail after the cut; t0502.000 0.47 mm) | user_ok: R66 (user 26.11, P21 'A: ногу к D17' = tier 1 only, K1 + B0; tier-2 bridges B1-B4b NOT applied; J wire t13b6-J-e36-D17.2-P36.1 stays; brief task-13b-r66)",
+   "checked": "Task 13b-gaps (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/b10/maps/*.txt (ctrl/e19_pix.py, b10/tools/pix2.py with the residual 400 shift of b10/tools/align.py), boxes b10/maps/h-p21-boxes.txt; gate b10/cands/*.g3.json; model b10/tools/nmodel.py; new proximities b10/tools/newnear2.py; see work/reports/task-13b-gaps.md",
+   "r23": true,
+   "elements": [
+    "t0502.001"
+   ],
+   "ids_note": "element ids: if 9c renumbers them, sc/repair.py cuts the chain whose axis passes nearest the disc centre -- here the arch t0502 (D18-A); re-check after a rebuild"
+  },
+  {
+   "id": "b10-p21-B0",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    171.04,
+    282.36
+   ],
+   "b": [
+    171.86,
+    282.36
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(D17-A)"
+   ],
+   "what": "new track 0.4 mm under the D17 symbol line: t0473 (D17-A, left of the line) -> the leg t0502.000 / fz437 (right of the line)",
+   "why": "R24 (path under a line): copper on both sides of the D17 line (ink x 171.38-171.70) in the same rows on both scans: left x 171.0-171.3, y 281.8-282.8 -- 300 mean 183, paper 0.00; 400 dots at 171.06-171.18 (rows 282.10-282.22, 282.46-282.52, aligned map f2); right x 171.75-171.95, y 281.5-282.5 -- 300 mean 162, paper 0.00; 400 dots at 171.94-172.10 (rows 281.56-281.62, 281.92-282.04, 282.28-282.40). One strip about 1.1 mm wide with the line printed down its middle; Rev-A D17-A runs here 0.8 mm wide centred on the line | user_ok: R66 (user 26.11, P21 'A: ногу к D17' = tier 1 only, K1 + B0; tier-2 bridges B1-B4b NOT applied; J wire t13b6-J-e36-D17.2-P36.1 stays; brief task-13b-r66)",
+   "checked": "Task 13b-gaps (26.11): executor Opus xhigh, read only; pixel maps work/task-13b/b10/maps/*.txt (ctrl/e19_pix.py, b10/tools/pix2.py with the residual 400 shift of b10/tools/align.py), boxes b10/maps/h-p21-boxes.txt; gate b10/cands/*.g3.json; model b10/tools/nmodel.py; new proximities b10/tools/newnear2.py; see work/reports/task-13b-gaps.md",
+   "r23": true
+  },
+  {
+   "id": "b10-p05-D-cut",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    93.95,
+    328.31
+   ],
+   "r_mm": 0.15,
+   "elements": [
+    "t1754.000"
+   ],
+   "nets": [
+    "N_e_t1754.000"
+   ],
+   "what": "variant D: shorten the right end of the no-net piece t1754 by about 0.14 mm (clearance to R10.2 and its hole)",
+   "why": "both DRC rows of P05 go (to the pad 0.098 -> 0.210, to the hole 0.248 -> about 0.36) without asserting copper either way; the cut removes exactly the span that is paint on 300 (x >= 93.6: the line ink, its edge and paper) -- on 400 it lies in the raster area -- and leaves the undecided left part as it is. 300: the line over the piece (y 328.02-328.22) has a one-pixel edge on each side and paper 0.24 mm away on both sides at x 93.62-94.46 (above 214-254, below 210-255) -- the same as the paper control of the same line at x 96.0-96.9 (above 231-255, below 205-232); copper control at x 95.2-95.5 (t1755) reads 156-210 there. At x 93.0-93.4 (the left two thirds of the piece) the same profile reads copper-like on both sides (0.24 mm away: above 172-200, below 152-218), like the copper control; above the line there is our +5V fz1131 (to x 93.40), so on 300 the left part may be +5V copper under the line -- not decidable; only the 400 (another print) excludes +5V there. 400: here the drawing differs (the line over the piece, the '[' frame and the leading 'R' / 'RI' are absent; IoU of the ink masks 0.53, middle third 0.39, best shift 0.04 mm -- not a registration error): the right half of the piece (x 93.44-93.94) lies in a continuous raster area around R10.2 / R11.2 (dots every 0.36 mm in rows 328.02-328.58), the left half on a black vertical line (x 92.88-93.20) and white (93.24-93.40). | user_ok: R66 (user 26.11, P05 'D: укоротить на 0.14' = cut r 0.15 of t1754.000 only; no drop, no ground bridge; brief task-13b-r66)",
+   "checked": "Task 13b-gaps (26.11): executor Opus xhigh, read only; maps work/task-13b/b10/maps/p-p05-ctrl.txt, s-p05-fine.txt, q-p05-framehalo.txt (b9/tools/linehalo.py), align-wide-p05.txt; model b10/tools/nmodel.py, new proximities b10/tools/newnear3.py; see work/reports/task-13b-gaps.md",
+   "r23": false,
+   "ids_note": "element ids: if 9c renumbers them, sc/repair.py cuts the chain whose axis passes nearest (93.95, 328.31)",
+   "user_ok": "R66"
+  },
+  {
+   "id": "r66fix-p21-M5-cut",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    172.75,
+    282.1
+   ],
+   "r_mm": 0.3,
+   "nets": [
+    "Net-(D17-A)"
+   ],
+   "what": "cut of OUR leg arc t0502.000 (D17-A) where its end lies over the paper slot between the '1' and the 'D' of the D18 label: the arc is shortened to end at (172.200, 282.081), the leg + fz437 + B0 stay one D17-A body",
+   "why": "R24 (our copper over paper, M5 of the trial review work/reports/task-13b-r66-review-trial.md): after K1 the end of OUR leg arc t0502.000 (D17-A since R66) lies over the paper slot between the '1' and the 'D' of the D18 label. In the slot box x 172.30-173.45, y 282.00-282.22 D17-A holds 0.111 mm2 (KiCad fill, v-8), all of it t0502.000 (fz437 0.0005 mm2, under the arc); 0.014 mm2 of it is paper on both scans. Pixels (300 dpi, 1 px = 0.12 mm): ink of the '1' down to y 281.88, ink of the 'D' from y 282.28; the middle row y 282.04-282.16 reads 178-184 at x 171.96-172.42 (copper in a 0.4 mm gap; the pixel x 172.30-172.42 under the 109 bump of the '1' edge row is read as copper because it continues that run), 217 at 172.42-172.54, 242 at 172.54-172.66, 216-223 at 172.66-172.90, paper at 172.98-173.40; the rows above and below are one-pixel ink edges. 400 ppi (+0.08 mm residual shift): white over x 172.38-173.40 in rows 282.02-282.26. The disc shortens only t0502.000: the kept piece t0502.000~0 ends at (172.200, 282.081), its cap edge at x ~172.45 = the copper/paper edge of the scan. In the middle row the cut removes no 156-207 pixel (r 0.32 would start on the 180 column: 0.0007 mm2). Removed 0.100 mm2 (b10 strict classes): 300 paper 0.014, light 0.049, mid / dark / ink 0.031 / 0.005 / 0.001 all at ink edges; 400 white 0.100; copper seen on 300 away from ink 0, 400 dots 0, on both 0. D17-A in the slot after: 0.031 mm2, paper 0. Elements only: fz437, B0, D18-A untouched; D17-A x D18-A stays 0.369 mm; KiCad 10.0.7 connectivity on v-8 with the arc shortened in memory (r66fix/tools/kconn.py, not saved): fz437 stays in the D17.2 cluster, fill 1.4643 mm2 unchanged, unconnected 0",
+   "checked": "Task 13b-r66-fix (27.11), stage 1: executor Opus xhigh, read only; brief work/briefs/task-13b-r66-fix.md; v-8 copper with filled zones work/task-13b/r66fix/cu-v-8.json (cu_dump.py), attribution r66fix/attr-v8-slot.json (attr.py); pixel maps r66fix/pix-*.txt (ctrl/e19_pix.py step 0.12, b10/tools/pix2.py with the residual 400 shift +0.08,0 of b10/tools/align.py, r66fix/align.txt); strict classes r66fix/cands/cutcls-r030-d4/d0.json (copy of b10/tools/cutcls.py); gate r66fix/cands/gate-r030.txt (copy of b8/tools/nmodel.py); new proximities < 0.25 mm r66fix/cands/newnear-r030.txt (0); KiCad connectivity r66fix/kconn-r030.txt; frame r66fix/m5-predict.png",
+   "r23": true,
+   "elements": [
+    "t0502.000"
+   ],
+   "ids_note": "element ids: if 9c renumbers them, sc/repair.py cuts the chain whose axis passes nearest the disc centre -- here the arch t0502 (the leg, D17-A); the kept piece is t0502.000~0; re-check after a rebuild"
   }
  ],
  "pad_fix": [

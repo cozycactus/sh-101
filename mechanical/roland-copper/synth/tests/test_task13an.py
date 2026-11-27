@@ -8,7 +8,11 @@ from sc import repair, winboard as W
 SYN = pathlib.Path(__file__).resolve().parents[1]
 # zone-against-pad conflicts that give no track touch and wait elsewhere: +5V pour pz* over C57.1 (13b) and RV2 (D2-B07,
 # the user's answer)
-KNOWN = [{"+5V", "GNDPWR"}, {"-5V", "Net-(R62-Pad1)"}]
+KNOWN = [{"+5V", "GNDPWR"}, {"-5V", "Net-(R62-Pad1)"},
+         # Task 13b-r62 (R62, edge 74): the raw model keeps the frozen 9a key C19.2 (GNDPWR) on hole c1313_2628, now joined to
+         # Y1.1 (XTAL1) by the bridge t13b6-b-e74-y1; the build moves C19.1 / C19.2 by build.json footprint_override C19
+         # anchors (C19.1 -> c1313, C19.2 -> c1333) and its net_check (touches 0, mismatches 0) guards the pair there.
+         {"GNDPWR", "Net-(U6-XTAL1)"}]
 
 
 def test_whole_board_conflicts_only_known():

@@ -296,7 +296,9 @@ def test_j_wire_detours_clear_foreign_pads():
     from shapely.geometry import LineString, Point
     cfg = O.cfg_load()
     det = cfg.get("j_wire_detours", {})
-    assert "J-1225-2305" in det
+    # Task 13b-r64 (brief item 4): the bend of J-1225-2305 went round the ring c1232_2326; that hole is dropped (R63,
+    # t13br63-pf-drop-c1232), so the wire is straight again (no foreign F.Cu within 0.6 mm of its axis, v-5 doc).
+    assert "J-1225-2305" not in det
     assert not any("J:J-1225-2305" in (e["a"], e["b"]) for e in cfg["net_touches"]["exceptions"])
     items, _ = W.load_items()
     js = {j["id"]: j for j in items["jumpers"]}
