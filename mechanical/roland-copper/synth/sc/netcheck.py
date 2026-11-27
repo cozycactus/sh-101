@@ -13,6 +13,10 @@ wrong net.  16.11: 67 tracks of the 13a board (GNDPWR -> +15V 41), the flaky tes
 - Second guard (file_mismatches): the nets of the saved file against the document, tracks by their nm ends, vias by
   position.  A mismatch whose nets are not all nets of the touches found means copper_touches() missed a touch: it
   raises in both modes.
+- Task C4-c2 (control orig only, opt-in): "bare_merges": "report" in the net_touches settings lets the second guard
+  pass mismatches whose two nets are both bare (names "N_*": copper without a pin, no schematic net), e.g. a library
+  pad without a net lying on two bare pieces; they are counted in the result ("bare_merges", rows "bare_merge_rows")
+  and logged.  Absent (synth, default): unchanged.
 """
 import json
 import pathlib
@@ -97,6 +101,14 @@ def check(build, doc=None, board_txt=None, cfg=None, log=print):
         nets = {t[s][2] for t in touches for s in ("a", "b")}
         unexplained = [m for m in mis if not {m["doc"], m["board"]} <= nets]
         res["mismatches"] = len(mis)
+        if cfg.get("bare_merges") == "report":       # Task C4-c2: bare <-> bare merges are reported, not raised
+            bare = [m for m in unexplained if m["doc"].startswith("N_") and m["board"].startswith("N_")]
+            unexplained = [m for m in unexplained if m not in bare]
+            res["bare_merges"] = len(bare)
+            res["bare_merge_rows"] = bare
+            if bare:
+                log("net_touches (bare_merges report): %d track / via net(s) of bare copper merged by KiCad: %s" % (
+                    len(bare), ", ".join(sorted({"%s->%s" % (m["doc"], m["board"]) for m in bare}))))
         if unexplained:
             raise NetTouchError("%d track / via net(s) in the saved board differ from the document and no found touch "
                                 "explains them:\n  " % len(unexplained) + "\n  ".join(

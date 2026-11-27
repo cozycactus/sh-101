@@ -79,9 +79,14 @@ def _j(p):
     return json.loads(pathlib.Path(p).read_text())
 
 
-def load_items(work=WORK):
-    """The board copper of the region (Roland mm) and the documents it came from."""
-    td, cd, nd = _j(work / "tracks.json"), _j(work / "copper.json"), _j(work / "nets.json")
+def load_items(work=WORK, paths=None, curation=None):
+    """The board copper of the region (Roland mm) and the documents it came from.  Task C4-d: `paths` {"tracks",
+    "copper", "nets", "graph", "graph_npz"} replaces the files under `work` (control orig: work/control-c4/...);
+    `curation` is the curation file of the hand J wires (default data/curation.json)."""
+    ps = {"tracks": work / "tracks.json", "copper": work / "copper.json", "nets": work / "nets.json",
+          "graph": work / "graph.json", "graph_npz": work / "graph.npz"}
+    ps.update({k: pathlib.Path(v) for k, v in (paths or {}).items()})
+    td, cd, nd = _j(ps["tracks"]), _j(ps["copper"]), _j(ps["nets"])
     for nm_, d in (("tracks", td), ("copper", cd), ("nets", nd)):
         if d.get("frame") != "roland_mm":
             raise ValueError(f"{nm_}: frame must be roland_mm")
@@ -96,10 +101,9 @@ def load_items(work=WORK):
         q = nd["pads"].get(p["id"], {})
         pads.append(dict(p, keys=list(q.get("keys", [])), pin_nets=list(q.get("nets", []))))
     js = [j for j in nd.get("jumpers", []) if j.get("verdict") == "J"]
-    js += hand_wires(_j(CURATION) if CURATION.exists() else {}, pads)
-    return {"elements": els, "tapers": tp, "zones": zs, "pads": pads, "jumpers": js}, \
-        {"tracks": work / "tracks.json", "copper": work / "copper.json", "nets": work / "nets.json",
-         "graph": work / "graph.json", "graph_npz": work / "graph.npz"}
+    cur = pathlib.Path(curation) if curation is not None else CURATION
+    js += hand_wires(_j(cur) if cur.exists() else {}, pads)
+    return {"elements": els, "tapers": tp, "zones": zs, "pads": pads, "jumpers": js}, ps
 
 
 WIRE_HOLE_MM = 0.3            # Task 12c: a hand J wire end within this of a pad centre sits on that hole (no via)
@@ -119,8 +123,11 @@ def hand_wires(cur, pads):
             q = np.asarray(e[k], float)
             if not any(np.hypot(*(q - np.asarray(p["xy"], float))) <= WIRE_HOLE_MM for p in pads):
                 via.append(k)
-        out.append({"id": e["id"], "a": [float(v) for v in e["a"]], "b": [float(v) for v in e["b"]], "verdict": "J",
-                    "why": e.get("why", "hand J wire"), "layer": "F.Cu", "via_needed": via, "hand": True})
+        j = {"id": e["id"], "a": [float(v) for v in e["a"]], "b": [float(v) for v in e["b"]], "verdict": "J",
+             "why": e.get("why", "hand J wire"), "layer": "F.Cu", "via_needed": via, "hand": True}
+        if e.get("width_mm") is not None:          # Task C4-k: a wider J (power jumper); without it J_WIDTH_MM
+            j["width_mm"] = float(e["width_mm"])
+        out.append(j)
     return out
 
 
@@ -152,12 +159,27 @@ def item_geoms(items):
             geos.append(repair.zone_poly(z))
     for p in items["pads"]:
         keys.append(("p", p["id"]))
-        geos.append(Point(*p["xy"]).buffer(float(p["d"]) / 2, quad_segs=16))
+        geos.append(Polygon(p["poly"]) if p.get("poly") else Point(*p["xy"]).buffer(float(p["d"]) / 2, quad_segs=16))
     return keys, geos
 
 
-def connect(items):
-    """Vector connectivity and nets of every copper item -> dict (see the module doc)."""
+def _seed_hits(s, tree, idx):
+    """Task C4-f: the copper items a seed touches: its polygon ("poly", a pad at the library place) or named items
+    ("items": [(kind, id)], e.g. the elements of a bare piece that a plan gives a net)."""
+    if s.get("items") is not None:
+        return [idx[tuple(k)] for k in s["items"] if tuple(k) in idx]
+    return tree.query(Polygon(s["poly"]), predicate="intersects").tolist()
+
+
+def connect(items, seeds=None):
+    """Vector connectivity and nets of every copper item -> dict (see the module doc).
+
+    Task C4-f (control orig panel parts, default None = as before): `seeds` [{"id", "net", "poly" | "items"}] are pins
+    that are not drawing pads (library pads at the library place).  A seed is not copper of the connectivity (it joins
+    nothing); it gives its net to the bare pieces it touches (pieces without a drawing pin) and never changes the net
+    of a piece that has one (that is reported in "seeds": foreign).  A jumper with "pin_ends" {"a"|"b": seed id} is a
+    wire to that pin: that end is not snapped to copper, the wire takes the pin's net (row "net") and seeds the piece
+    at its other end."""
     keys, geos = item_geoms(items)
     idx = {k: i for i, k in enumerate(keys)}
     tree = STRtree(geos)
@@ -172,7 +194,25 @@ def connect(items):
             adj[x].append((y, w))
             adj[y].append((x, w))
     jrows = []
+    sid = {s["id"]: s for s in (seeds or [])}
+    wire_seeds = []                                      # Task C4-f: (item index, seed id, jumper id)
     for j in items.get("jumpers", []):
+        pe = j.get("pin_ends") or {}
+        if pe:                                           # Task C4-f: a wire to a pin at the library place
+            cop = [e for e in ("a", "b") if e not in pe]
+            ends = []
+            for e in cop:
+                pt = Point(*j[e])
+                cand = tree.query(pt.buffer(J_END_MM), predicate="intersects").tolist()
+                cand.sort(key=lambda i: (keys[i][0] != "p", geos[i].distance(pt)))
+                ends.append(cand[0] if cand else None)
+            pin = sid[next(iter(pe.values()))]
+            if not cop or None in ends:
+                jrows.append({"id": j["id"], "joined": False, "net": pin["net"], "pin": pin["id"]})
+                continue
+            wire_seeds.append((ends[0], pin["id"], j["id"]))
+            jrows.append({"id": j["id"], "joined": True, "ends": [keys[ends[0]]], "net": pin["net"], "pin": pin["id"]})
+            continue
         ends = []
         for e in ("a", "b"):
             pt = Point(*j[e])
@@ -198,6 +238,32 @@ def connect(items):
     gnets = collections.defaultdict(set)
     for i, n in pad_net.items():
         gnets[group[i]].add(n)
+    src = pad_net                                       # the pins the nets spread from (drawing pads)
+    seed_rows = []
+    if seeds is not None:                               # Task C4-f: pins at the library place (see the doc)
+        strong = {g: set(ns) for g, ns in gnets.items()}
+        src = dict(pad_net)
+        hits_of = {s["id"]: _seed_hits(s, tree, idx) for s in seeds}
+        for i, s_id, jid in wire_seeds:
+            hits_of.setdefault(s_id, []).append(i)
+        for s in seeds:
+            row = {"id": s["id"], "net": s["net"], "groups": [], "foreign": []}
+            for i in hits_of.get(s["id"], []):
+                g = group[i]
+                if g in strong:
+                    if s["net"] not in strong[g]:
+                        row["foreign"].append({"item": "%s:%s" % keys[i], "nets": sorted(strong[g])})
+                    elif g not in row["groups"]:
+                        row["groups"].append(g)
+                    continue
+                if i in src and src[i] != s["net"]:
+                    row["foreign"].append({"item": "%s:%s" % keys[i], "nets": [src[i]], "seed": True})
+                    continue
+                src[i] = s["net"]
+                gnets[g].add(s["net"])
+                if g not in row["groups"]:
+                    row["groups"].append(g)
+            seed_rows.append(row)
     members = collections.defaultdict(list)
     for i, g in enumerate(group):
         members[g].append(i)
@@ -217,16 +283,16 @@ def connect(items):
             dist = {i: math.inf for i in mem}
             hq = []
             for i in mem:
-                if i in pad_net:
+                if i in src:
                     dist[i] = 0.0
-                    net[i] = pad_net[i]
+                    net[i] = src[i]
                     heapq.heappush(hq, (0.0, i))
             while hq:
                 dd, u = heapq.heappop(hq)
                 if dd > dist[u]:
                     continue
                 for v, w in adj[u]:
-                    if v in pad_net:
+                    if v in src:
                         continue
                     if dd + w < dist[v]:
                         dist[v] = dd + w
@@ -245,10 +311,18 @@ def connect(items):
     for i, g in enumerate(group):
         if keys[i][0] == "p" and i in pad_net:
             by_net[pad_net[i]].add(g)
-    opens = {n: sorted(gs) for n, gs in by_net.items() if len(gs) > 1}
-    return {"keys": keys, "geos": geos, "tree": tree, "idx": idx, "group": group, "net": net, "pad_net": pad_net,
-            "conflicts": conflicts, "opens": opens, "jumpers": jrows,
-            "item_net": {"%s:%s" % k: net[i] for i, k in enumerate(keys)}}
+    if seeds is None:
+        opens = {n: sorted(gs) for n, gs in by_net.items() if len(gs) > 1}
+    else:                                               # Task C4-f: a seed pin counts with its pieces (or alone)
+        for r in seed_rows:
+            by_net[r["net"]] |= set(r["groups"]) if r["groups"] else {"L:" + r["id"]}
+        opens = {n: sorted(gs, key=str) for n, gs in by_net.items() if len(gs) > 1}
+    res = {"keys": keys, "geos": geos, "tree": tree, "idx": idx, "group": group, "net": net, "pad_net": pad_net,
+           "conflicts": conflicts, "opens": opens, "jumpers": jrows,
+           "item_net": {"%s:%s" % k: net[i] for i, k in enumerate(keys)}}
+    if seeds is not None:
+        res["seeds"] = seed_rows
+    return res
 
 
 def locate(conn, xy, net=None, r=0.3):
@@ -393,12 +467,12 @@ def window_doc(name, inner, items, conn, symbols, sheetfile=""):
     for j, jr in zip(items.get("jumpers", []), conn["jumpers"]):
         if not jr.get("joined"):
             continue
-        if not all(keep_pt(J_WIDTH_MM / 2)(j[e]) and keep_pt(VIA_D / 2)(j[e]) for e in ("a", "b")):
+        if not all(keep_pt(float(j.get("width_mm", J_WIDTH_MM)) / 2)(j[e]) and keep_pt(VIA_D / 2)(j[e]) for e in ("a", "b")):
             continue
         n = inet["%s:%s" % tuple(jr["ends"][0])]
         a, b = np.asarray(j["a"], float), np.asarray(j["b"], float)
         tracks.append({"id": j["id"], "type": "seg", "start": a.tolist(), "mid": ((a + b) / 2).tolist(),
-                       "end": b.tolist(), "width_mm": J_WIDTH_MM, "net": n, "layer": "F.Cu"})
+                       "end": b.tolist(), "width_mm": float(j.get("width_mm", J_WIDTH_MM)), "net": n, "layer": "F.Cu"})
         for e, xy in (("a", a), ("b", b)):
             if e in j.get("via_needed", []):
                 vias.append({"xy": xy.tolist(), "d": VIA_D, "drill": VIA_DRILL, "net": n, "of": j["id"]})

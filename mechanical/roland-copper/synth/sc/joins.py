@@ -607,11 +607,16 @@ def region_joins(gray, reg, holes=(), curation=None, splits=None, mask_result=No
         if not la or not lb:
             raise ValueError(f"joins {sp.get('id')!r}: an end has no copper within {MANUAL_TOL_PX} px")
         w = float(sp.get("w_px", 4))
-        pp, _ = band_paper(a, b, w, lab, {la, lb}, paper)
-        joins.append({"kind": "manual", "id": sp.get("id"), "target": "manual", "a_px": a, "b_px": b,
-                      "width_mm": round(w * K, 3), "gap_mm": round(float(np.hypot(*(b - a))) * K, 3),
-                      "paper_px": int(pp), "components": [la, lb], "why": sp.get("why"),
-                      "resolves": sp.get("resolves")})
+        # Task C4-g2: optional "via" (scan px) -- a polyline join along an ink line (copper under an outline arc): only
+        # the two ends need copper; one manual joint per segment, id "<id>#<k>" (without "via": one joint, as before)
+        pts = [a] + [np.asarray(v, float) - origin for v in sp.get("via", [])] + [b]
+        for k, (u, v) in enumerate(zip(pts[:-1], pts[1:])):
+            pp, _ = band_paper(u, v, w, lab, {la, lb}, paper)
+            joins.append({"kind": "manual", "id": sp.get("id") if len(pts) == 2 else f"{sp.get('id')}#{k}",
+                          "target": "manual", "a_px": u, "b_px": v,
+                          "width_mm": round(w * K, 3), "gap_mm": round(float(np.hypot(*(v - u))) * K, 3),
+                          "paper_px": int(pp), "components": [la, lb], "why": sp.get("why"),
+                          "resolves": sp.get("resolves")})
 
     # Task 12b: an automatic joint over a stitch explains the same ink crossing with weaker evidence (skeleton tips):
     # dropped ("superseded"), whether it repeats the stitch or ties other pieces (that is how a wrong joint across

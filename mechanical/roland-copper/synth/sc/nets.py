@@ -69,6 +69,8 @@ def check_lock(canon, lock, key):
 def pin_key(k):
     if k.startswith("wpad-"):
         return f"P{k[5:]}.1"
+    if k.startswith("control-wpad-"):                    # Task C4-a: wire pads of control (data/control/wire_pads.json)
+        return f"P{k[13:]}.1"
     return k.split("#")[0]
 
 

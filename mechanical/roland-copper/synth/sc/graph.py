@@ -1236,7 +1236,9 @@ def _graph_step(joined, origin, pads, review, ink_left, added, params):
 
 
 def run(name="synth", joins_npz=None, joins_json=None, holes_mm=None, placement=None, wire_pads=None, ribbon=None,
-        outline=None, out_dir=None, cache_dir=None, images=True, log=print):
+        outline=None, out_dir=None, cache_dir=None, images=True, log=print, curation=None):
+    """curation (Task C4-c): the curation file whose "pad_fix" / "holes_drop" the pads take (control orig:
+    data/control/curation.json).  None (the default) keeps the old rule: data/curation.json for synth, none else."""
     import json
     import pathlib
     import sys
@@ -1269,8 +1271,12 @@ def run(name="synth", joins_npz=None, joins_json=None, holes_mm=None, placement=
     A, t = similarity_matrix(warp)
     Ai = np.linalg.inv(A)
     mm_to_px = lambda q: (np.asarray(q, float).reshape(-1, 2) - t) @ Ai.T          # noqa: E731
-    cur_p = synth / "data" / "curation.json"
-    cur_d = json.loads(cur_p.read_text()) if name == "synth" and cur_p.exists() else {}
+    if curation is None:
+        cur_p = synth / "data" / "curation.json"
+        cur_d = json.loads(cur_p.read_text()) if name == "synth" and cur_p.exists() else {}
+    else:
+        cur_p = pathlib.Path(curation)
+        cur_d = json.loads(cur_p.read_text())
     pad_fix = cur_d.get("pad_fix", [])
     holes, pins, wires, info = load_pads(holes_mm, placement, wire_pads, ribbon, reg["polygon"], mm_to_px,
                                          pad_fix=pad_fix, holes_drop=cur_d.get("holes_drop", []))
@@ -1422,9 +1428,11 @@ def main(argv=None):
     for k in ("joins-npz", "joins-json", "holes-mm", "placement", "wire-pads", "ribbon", "outline", "out"):
         ap.add_argument(f"--{k}")
     ap.add_argument("--no-images", action="store_true")
+    ap.add_argument("--curation", default=None, help="curation whose pad_fix / holes_drop the pads take (Task C4-c; "
+                                                     "default: data/curation.json for synth, none else)")
     a = ap.parse_args(argv)
     g, doc = run(a.name, a.joins_npz, a.joins_json, a.holes_mm, a.placement, a.wire_pads, a.ribbon, a.outline, a.out,
-                 images=not a.no_images)
+                 images=not a.no_images, curation=a.curation)
     print(json.dumps(doc["stats"], ensure_ascii=False))
 
 

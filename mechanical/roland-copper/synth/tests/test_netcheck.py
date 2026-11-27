@@ -50,6 +50,21 @@ def test_file_mismatches_and_the_second_guard():
     assert r["mismatches"] == 2                                                     # explained by the touch
 
 
+def test_bare_merges_report_is_opt_in():
+    """Task C4-c2: a mismatch of two bare nets (N_*) raises unless net_touches "bare_merges": "report" (control)."""
+    doc = {"tracks": [{"id": "t1", "start": [1, 1], "end": [2, 1], "net": "N_e_t1"}], "vias": []}
+    txt = '\n\t(segment\n\t\t(start 1 1)\n\t\t(end 2 1)\n\t\t(width 0.5)\n\t\t(layer "B.Cu")\n\t\t(net "N_e_t2")\n\t)\n'
+    with pytest.raises(N.NetTouchError, match="no found touch explains"):
+        N.check({"net_touches": []}, doc, txt, cfg={"mode": "report", "exceptions": []})
+    logs = []
+    r = N.check({"net_touches": []}, doc, txt, cfg={"mode": "report", "exceptions": [], "bare_merges": "report"},
+                log=logs.append)
+    assert r["bare_merges"] == 1 and r["bare_merge_rows"][0]["name"] == "t1" and logs
+    named = dict(doc, tracks=[dict(doc["tracks"][0], net="GNDPWR")])           # a named net still raises
+    with pytest.raises(N.NetTouchError):
+        N.check({"net_touches": []}, named, txt, cfg={"mode": "report", "exceptions": [], "bare_merges": "report"})
+
+
 # ---------------------------------------------------------------- KiCad
 def kicad_ready():
     if not pathlib.Path(O.B.KICAD_PY).exists():

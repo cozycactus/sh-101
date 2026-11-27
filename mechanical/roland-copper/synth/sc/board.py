@@ -802,10 +802,17 @@ def main(argv=None):
     ap.add_argument("--box", nargs=4, type=float)
     ap.add_argument("--out")
     ap.add_argument("--no-images", action="store_true")
+    # Task C4-a: another region (control) -- all optional, the defaults are the synth files as before
+    ap.add_argument("--name", dest="region", help="copper: region name in the document (default synth, or box with "
+                                                  "--box); not the window name")
+    for k in ("graph-json", "graph-npz", "tracks-json", "footprints"):
+        ap.add_argument(f"--{k}")
     a = ap.parse_args(argv)
     if a.cmd == "copper":
-        doc = region_copper(box=a.box, name="synth" if a.box is None else "box")
-        p = pathlib.Path(a.out or WORK / "copper.json")
+        doc = region_copper(box=a.box, name=a.region or ("synth" if a.box is None else "box"),
+                            graph_json=a.graph_json, graph_npz=a.graph_npz, tracks_json=a.tracks_json,
+                            footprints=a.footprints)
+        p = pathlib.Path(a.out or WORK / ("copper.json" if a.region in (None, "synth") else f"copper-{a.region}.json"))
         p.write_text(json.dumps(doc))
         print(json.dumps(doc["numbers"]))
     else:

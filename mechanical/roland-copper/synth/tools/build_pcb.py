@@ -473,6 +473,18 @@ def _lib_footprint(board, f, libs, n):
             fp.Remove(pad)
             n["pads_dropped"] += 1
             continue
+        if q.get("npth"):                        # Task C4-w (R54 Q3-A): a library lug as a plain NPTH hole of its drill
+            dr = nm(q["drill"])
+            pad.SetAttribute(pcbnew.PAD_ATTRIB_NPTH)
+            pad.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
+            pad.SetDrillShape(pcbnew.PAD_DRILL_SHAPE_CIRCLE)
+            pad.SetSize(pcbnew.VECTOR2I(dr, dr))
+            pad.SetDrillSize(pcbnew.VECTOR2I(dr, dr))
+            pad.SetLayerSet(pcbnew.PAD.UnplatedHoleMask())
+            pad.SetNumber("")
+            pad.SetTeardropsEnabled(False)
+            n["pads_npth"] = n.get("pads_npth", 0) + 1
+            continue
         if "xy" in q:
             pad.SetPosition(VN(q["xy"]))
         if q.get("shape") == "circle":
@@ -764,6 +776,8 @@ def build_board(doc, out):
         n["zones"] += 1
     if doc.get("variant", "orig") == "orig":           # Task 13b-2b: rule areas of data/build.json (no copper, no net)
         n["rule_areas"] = rule_areas(board)
+    elif doc.get("rule_areas_cfg"):                    # Task C4-c2: control orig -- the profile's build.json "rule_areas"
+        n["rule_areas"] = rule_areas(board, doc["rule_areas_cfg"])
     poly = doc["edge_poly"]
     for a_, b_ in zip(poly, poly[1:] + poly[:1]):
         s = pcbnew.PCB_SHAPE(board)

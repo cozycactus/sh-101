@@ -4,6 +4,10 @@ python -m sc.origboard place-power        draft placement of the 6b-2 power bloc
 python -m sc.origboard build [--no-drc]   board document -> KiCad board (+ scan underlay copy) -> fill -> DRC
                                            (--severity-all --schematic-parity --refill-zones) -> classes, result.json
 python -m sc.origboard pictures           overview and 20 mm pieces (scan / new / overlay)
+python -m sc.origboard build --profile control [--out work/task-C4/build/<name>]
+                                          Task C4-d: the control orig board (052H398-1) by the same builder; inputs,
+                                          rules, schematic, lock key and DRC groups from data/control/build.json
+                                          "profile" (see profile()); the default profile "synth" is Task 13a as before.
 
 Board document (tools/build_pcb.py --board):
   copper      sc.winboard.load_items (9c elements, tapers, Task 10 zones: pours / fillets / teardrops as ordinary zones,
@@ -30,7 +34,7 @@ import subprocess
 import time
 
 import numpy as np
-from shapely.geometry import Point, Polygon, box as shp_box
+from shapely.geometry import LineString, Point, Polygon, box as shp_box
 from shapely.strtree import STRtree
 
 from . import board as B, geom, nets as N, repair, winboard as W
@@ -54,6 +58,219 @@ def _j(p):
 
 def cfg_load(path=BUILD):
     return _j(path)
+
+
+# ---------------------------------------------------------------- board profiles (Task C4-d)
+def _prof_path(v):
+    """A profile path: "repo:<path>" -> repo root, else relative to synth/."""
+    v = str(v)
+    return REPO / v[5:] if v.startswith("repo:") else SYNTH / v
+
+
+def profile(name="synth"):
+    """What the whole-board build reads and writes, per board.  "synth" (the default) is the Task 13a build exactly
+    (module paths, data/build.json, 6b-2 power block); another name reads data/<name>/build.json "profile" (paths
+    relative to synth/, "repo:" -> repo root): copper files, variants.json and its key, placement.json, outline_mm.json,
+    schematic and its netlists.lock key, rules project, output folder, curation of the hand J wires, DRC groups, and
+    parts whose library pads do not sit on the drawing ("off_drawing": placement kind)."""
+    if isinstance(name, dict):
+        return name
+    if name == "synth":
+        return {"name": "synth", "task": "13a", "variant": "orig", "var_key": "orig", "stem": "orig", "build": BUILD,
+                "variants": DATA / "variants.json", "placement": DATA / "placement.json",
+                "outline": DATA / "outline_mm.json", "schematic": SCH, "lock_key": "orig", "rules": B.RULES_PROJECT,
+                "out": OUT, "curation": W.CURATION, "copper": None, "power": True, "off_drawing": {}, "groups": {}}
+    build = DATA / name / "build.json"
+    pr = _j(build)["profile"]
+    pl = _j(_prof_path(pr["placement"]))
+    groups = {}
+    for g, sel in pr.get("groups", {}).items():
+        refs = set(sel.get("refs", []))
+        if sel.get("placement_kind"):
+            refs |= {p["ref"] for p in pl["parts"] if p.get("kind") == sel["placement_kind"]}
+        groups[g] = sorted(refs)
+    off = {}
+    for g, sel in pr.get("off_drawing", {}).items():
+        off[g] = {"refs": sorted({p["ref"] for p in pl["parts"] if p.get("kind") == sel["placement_kind"]}),
+                  "why": sel["why"]}
+    return {"name": name, "task": pr["task"], "variant": pr["variant"], "var_key": pr["var_key"], "stem": pr["stem"],
+            "build": build, "variants": _prof_path(pr["variants"]), "placement": _prof_path(pr["placement"]),
+            "outline": _prof_path(pr["outline"]), "schematic": _prof_path(pr["schematic"]), "lock_key": pr["lock_key"],
+            "rules": _prof_path(pr["rules"]), "out": _prof_path(pr["out"]), "curation": _prof_path(pr["curation"]),
+            "copper": {k: _prof_path(v) for k, v in pr["copper"].items()}, "power": bool(pr.get("power", False)),
+            "off_drawing": off, "groups": groups}
+
+
+def parts_off_drawing(items, off, p2n):
+    """Task C4-d: parts whose library pads do not sit on the drawing (control orig panel parts: slots and lugs, pins
+    1.2-10 mm from the Roland holes).  Their keys come off the drawing pads; a predicted pad left without a key is left
+    out (no Roland hole), a Roland hole stays as a bare hole with the net of its copper.  The library pads then stay
+    where the library puts them, with their schematic nets (board_doc).  Returns counts."""
+    n = collections.Counter()
+    for g, sel in off.items():
+        refs = set(sel["refs"])
+        for p in items["pads"]:
+            ks = p.get("keys", [])
+            keep = [k for k in ks if N.pin_key(k.partition("#")[0]).rsplit(".", 1)[0] not in refs]
+            if len(keep) == len(ks):
+                continue
+            n[f"{g}: keys taken off"] += len(ks) - len(keep)
+            p["keys"] = keep
+            p["pin_nets"] = sorted({p2n[N.pin_key(k)] for k in keep if N.pin_key(k) in p2n}) if keep else []
+            if keep:
+                n[f"{g}: pads keeping other keys"] += 1
+            elif str(p.get("status", "")).startswith("predicted"):
+                p["left_out"] = f"{g}: predicted pad of a part off the drawing ({sel['why']})"
+                n[f"{g}: predicted pads left out"] += 1
+            else:
+                n[f"{g}: Roland holes left bare"] += 1
+    gone = [p for p in items["pads"] if p.get("left_out")]
+    if gone:
+        items["pads"] = [p for p in items["pads"] if not p.get("left_out")]
+        items.setdefault("left_out_pads", []).extend(gone)
+    return dict(n)
+
+
+# ---------------------------------------------------------------- Task C4-f: pins at the library place in the nets
+def lib_pad_poly(pose, q, n=16):
+    """Board outline (Roland mm) of library pad q (tools/build_pcb.py --dump-libs: xy, size, shape 0 circle / 1 rect /
+    2 oval / else as rect, orient) of a footprint at pose: what KiCad will put there."""
+    sx, sy = (float(v) for v in q["size"])
+    if int(q.get("shape", 0)) == 0:
+        loc = [(sx / 2 * math.cos(2 * math.pi * k / (4 * n)), sx / 2 * math.sin(2 * math.pi * k / (4 * n)))
+               for k in range(4 * n)]
+    elif int(q.get("shape", 0)) == 2:                   # oval: a stadium along the long side
+        r, h = min(sx, sy) / 2, (max(sx, sy) - min(sx, sy)) / 2
+        ends = [(-h, 0.0), (h, 0.0)] if sx >= sy else [(0.0, -h), (0.0, h)]
+        g = (LineString(ends) if h > 1e-9 else Point(0.0, 0.0)).buffer(r, quad_segs=n)
+        loc = list(g.exterior.coords)[:-1]
+    else:
+        loc = [(-sx / 2, -sy / 2), (sx / 2, -sy / 2), (sx / 2, sy / 2), (-sx / 2, sy / 2)]
+    c = np.asarray(q["xy"], float)
+    out = []
+    for p in loc:
+        lp = c + rot(float(q.get("orient", 0.0)), p)
+        out.append([float(v) for v in lib_xy(pose, {"xy": lp.tolist()})])
+    return out
+
+
+def off_drawing_seeds(prof, syms, facts, p2n, cfg=None):
+    """Task C4-f: the pins of the parts off the drawing (C4-d `parts_off_drawing`, control orig panel) as connectivity
+    seeds of sc.winboard.connect: library pads (numbered, pth / smd / conn) at the placement.json place, net of the
+    schematic.  Lugs (no number) are no pins."""
+    cfg = cfg or {}
+    pl = {p["ref"]: p for p in _j(prof["placement"])["parts"]}
+    out = []
+    for g, sel in prof["off_drawing"].items():
+        for ref in sel["refs"]:
+            if ref not in pl or ref not in syms:
+                continue
+            lib = cfg.get("footprint_override", {}).get(ref, {}).get("lib") or syms[ref]["footprint"]
+            pose = {"xy": [pl[ref]["x"], pl[ref]["y"]], "rot": pl[ref]["kicad_rot"]}
+            for q in facts[lib]["pads"]:
+                if not q["num"] or q["attr"] not in ("pth", "smd", "conn"):
+                    continue
+                net = p2n.get(f"{ref}.{q['num']}")
+                if not net:
+                    continue
+                out.append({"id": f"{ref}.{q['num']}#{q['i']}", "ref": ref, "num": q["num"], "net": net,
+                            "xy": [float(v) for v in lib_xy(pose, q)], "poly": lib_pad_poly(pose, q)})
+    return out
+
+
+def wire_ends(items, pads_before, seeds):
+    """Task C4-f: the J wire ends against the copper as it is after the repairs and `parts_off_drawing` (sc.winboard
+    hand_wires decides the vias before them).  An end on a seed pin (within WIRE_HOLE_MM of its centre) is a wire to
+    that pin ("pin_ends", no via); a hand wire end gets a via unless it sits on a drawing pad that is still there; a
+    drawing J end that sat on a drawing pad now gone (pad_fix drop, predicted pad left out) gets a via.  Returns rows of
+    what changed (the jumpers are copied)."""
+    rows = []
+    now = items["pads"]
+
+    def on(q, pads, ring=False):
+        """pads under point q: within WIRE_HOLE_MM of the centre (ring: or inside the pad)."""
+        return [p for p in pads if np.hypot(*(q - np.asarray(p["xy"], float))) <=
+                (max(W.WIRE_HOLE_MM, float(p["d"]) / 2) if ring else W.WIRE_HOLE_MM)]
+    js = []
+    for j in items.get("jumpers", []):
+        j = dict(j, via_needed=list(j.get("via_needed", [])))
+        pe = {}
+        for e in ("a", "b"):
+            q = np.asarray(j[e], float)
+            pin = [s for s in seeds if np.hypot(*(q - np.asarray(s["xy"], float))) <= W.WIRE_HOLE_MM]
+            if pin:
+                pe[e] = pin[0]["id"]
+                if e in j["via_needed"]:
+                    j["via_needed"].remove(e)
+                rows.append({"jumper": j["id"], "end": e, "pin": pin[0]["id"], "what": "wire to a library pin, no via"})
+                continue
+            if j.get("hand"):
+                need = not on(q, now)
+            else:
+                need = e in j["via_needed"] or (bool(on(q, pads_before, ring=True)) and not on(q, now, ring=True))
+            if need and e not in j["via_needed"]:
+                j["via_needed"].append(e)
+                rows.append({"jumper": j["id"], "end": e, "what": "via: the drawing pad under the end is gone"})
+            elif not need and e in j["via_needed"]:
+                j["via_needed"].remove(e)
+                rows.append({"jumper": j["id"], "end": e, "what": "no via: on a drawing pad"})
+        if pe:
+            j["pin_ends"] = pe
+        js.append(j)
+    items["jumpers"] = js
+    return rows
+
+
+def net_assign_seeds(items, recs):
+    """Task C4-f: curation "net_assign" [{"comp", "net", ...}] (C4-b plan: a bare piece of an old Roland hole takes the
+    net of the pin led to it) as seeds of sc.winboard.connect on the track elements / zones of that 9a comp: given only
+    where the piece is bare (no drawing pin), never over a net."""
+    out = []
+    for k, r in enumerate(recs):
+        its = [("e", e["id"]) for e in items["elements"] if e.get("comp") == r["comp"]] + \
+              [("z", z["id"]) for z in items.get("zones", []) if z.get("comp") == r["comp"]]
+        out.append({"id": f"net_assign:{k}:comp{r['comp']}", "net": r["net"], "items": its})
+    return out
+
+
+def seeds_report(conn, items, na, wrows):
+    """Task C4-f: what the seeds did (result.json "seeds"): pins that gave a net to bare copper, pins on copper of
+    another net (foreign: a short KiCad will show), pins that touch nothing, the wires to pins, the net_assign records
+    against the nets their pieces got."""
+    rows = conn.get("seeds", [])
+    pins = [r for r in rows if not r["id"].startswith("net_assign:")]
+    inet = conn["item_net"]
+    na_rows = []
+    for k, r in enumerate(na):
+        its = [f"e:{e['id']}" for e in items["elements"] if e.get("comp") == r["comp"]] + \
+              [f"z:{z['id']}" for z in items.get("zones", []) if z.get("comp") == r["comp"]]
+        got = sorted({inet[i] for i in its if i in inet})
+        na_rows.append({"comp": r["comp"], "net": r["net"], "items": len(its), "got": got,
+                        "ok": bool(its) and got == [r["net"]]})
+    jr = [j for j in conn["jumpers"] if j.get("pin")]
+    return {"pins": len(pins), "pins_giving_net": sum(1 for r in pins if r["groups"]),
+            "pins_alone": [r["id"] for r in pins if not r["groups"] and not r["foreign"]],
+            "pins_on_foreign": [{"pin": r["id"], "net": r["net"], "foreign": r["foreign"][:4]} for r in pins if r["foreign"]],
+            "wire_ends": wrows, "wires_to_pins": jr,
+            "net_assign": {"records": len(na), "ok": sum(1 for r in na_rows if r["ok"]),
+                           "not_ok": [r for r in na_rows if not r["ok"]]}}
+
+
+def seed_attrib(conn, doc, prof):
+    """Task C4-f: {("track" | "zone", doc id): group} of the copper whose net came only from the pins of an off-drawing
+    group (its piece has no drawing pin): bare pieces led to a panel pin, plan bridges from a pin, wires to a pin."""
+    g0 = next(iter(prof["off_drawing"]))
+    strong = {conn["group"][i] for i in conn["pad_net"]}
+    att = {}
+    for i, (kind, id_) in enumerate(conn["keys"]):
+        if kind == "p" or conn["group"][i] in strong or str(conn["net"][i]).startswith("N_"):
+            continue
+        att[("track" if kind == "e" else "zone", id_)] = g0
+    pin_wires = {j["id"] for j in conn["jumpers"] if j.get("pin")}
+    for t in doc["tracks"]:
+        if t["id"].startswith("J:") and t["id"][2:].split("~")[0] in pin_wires:
+            att[("track", t["id"])] = g0
+    return att
 
 
 # ---------------------------------------------------------------- geometry of a placed footprint
@@ -114,13 +331,14 @@ def lib_facts(fpids, out_dir=OUT):
     return d
 
 
-def schematic_netlist(out_dir=OUT):
-    """{REF.PIN: net} of the orig schematic (kicad-cli export, the locked netlist)."""
+def schematic_netlist(out_dir=OUT, prof=None):
+    """{REF.PIN: net} of the orig schematic (kicad-cli export, the locked netlist); prof: the board profile (C4-d)."""
+    prof = profile(prof or "synth")
     out_dir.mkdir(parents=True, exist_ok=True)
-    xml = out_dir / "orig-netlist.xml"
-    N.export_netlist(SCH, xml)
+    xml = out_dir / f"{prof['stem']}-netlist.xml"
+    N.export_netlist(prof["schematic"], xml)
     nl = N.read_netlist(xml)
-    sha = N.check_lock(nl, _j(DATA / "netlists.lock"), "orig")
+    sha = N.check_lock(nl, _j(DATA / "netlists.lock"), prof["lock_key"])
     return N.pin_to_net(nl["nets"]), nl, sha
 
 
@@ -157,6 +375,26 @@ def prepare_items(items, cfg):
             h["pin_nets"] = sorted(set(h.get("pin_nets", [])) | ({p2n[key]} if key in p2n else set()))
             h["anchor_applied"] = key
             n += 1
+    # Task C4-w (R54 Q2-A / Q7-A): cfg "pin_holes" {pin: hole id | null} -- the drawing hole of a pin changes in the build
+    # (the chain's 9a keys are frozen): the key leaves every pad that has it (a predicted pad left keyless is left out),
+    # then goes onto that hole; null = no drawing pad (the pin stands at its library place, a new hole).  pin_nets from p2n.
+    ph = {k: v for k, v in cfg.get("pin_holes", {}).items() if not k.startswith("_")}
+    if ph:
+        for p in items["pads"]:
+            ks = [k for k in p.get("keys", []) if N.pin_key(k) not in ph]
+            if len(ks) != len(p.get("keys", [])):
+                p["keys"] = ks
+                p["pin_nets"] = sorted({p2n[N.pin_key(k)] for k in ks if N.pin_key(k) in p2n})
+                if not ks and str(p.get("status", "")).startswith("predicted"):
+                    p["left_out"] = "predicted pad of a pin moved by build.json pin_holes (C4-w)"
+                n += 1
+        for key, hole in ph.items():
+            if hole is None:
+                continue
+            h = pid[hole]
+            h["keys"] = list(h.get("keys", [])) + [key]
+            h["pin_nets"] = sorted(set(h.get("pin_nets", [])) | ({p2n[key]} if key in p2n else set()))
+            h["pin_hole_applied"] = key
     gone = [p for p in items["pads"] if p.get("left_out")]
     if gone:
         items["pads"] = [p for p in items["pads"] if not p.get("left_out")]
@@ -178,6 +416,27 @@ def _pin_of(k):
     return ref, num, (int(occ) if occ else None)
 
 
+def j_wire_end_moves(items, cfg):
+    """Task C4-w (R54 Q3-A, user): cfg "j_wire_end" {jumper id: {"end": "a"|"b", "at": [x, y], "to": [x, y], ...}} -- the end of a
+    J wire (its via) moves along the wire; "at" must be the end as the chain has it (within 1 um).  Returns the rows."""
+    rows = []
+    mv = {k: v for k, v in cfg.get("j_wire_end", {}).items() if not k.startswith("_")}
+    for j in items.get("jumpers", []):
+        o = mv.get(j["id"])
+        if o is None:
+            continue
+        e = o["end"]
+        if float(np.hypot(*(np.asarray(j[e], float) - o["at"]))) > 1e-3:
+            raise ValueError(f"j_wire_end {j['id']}.{e}: the chain has {j[e]}, not {o['at']}")
+        j[e] = [float(v) for v in o["to"]]
+        rows.append({"jumper": j["id"], "end": e, "from": o["at"], "to": j[e],
+                     "moved_mm": round(float(np.hypot(*(np.asarray(o["to"]) - o["at"]))), 4)})
+    missing = sorted(set(mv) - {r["jumper"] for r in rows})
+    if missing:
+        raise ValueError(f"j_wire_end: no such J wire {missing}")
+    return rows
+
+
 def pad_drill_d(pad, cfg, ref=None, num=None):
     """(d, drill) of a drawing pad on the board: ribbon P# R15 (P1/P2 R25 3A), per-pin drill overrides (RV8 1.3), ring
     >= 0.15 mm."""
@@ -189,6 +448,9 @@ def pad_drill_d(pad, cfg, ref=None, num=None):
     pd = cfg.get("pin_drill", {})
     if key in pd or ref in pd:
         drill = float(pd.get(key, pd.get(ref)))
+    ppd = cfg.get("pin_pad_d", {})                   # Task C4-w (R54 Q3-A): a narrower drawing pad of one pin (R184.2 1.6)
+    if key in ppd:
+        d = float(ppd[key]["d_mm"])
     ring = float(cfg["pads"].get("ring_min_mm", 0.15))
     d = max(d, drill + 2 * ring)
     d = math.ceil(round(d / 0.05, 6)) * 0.05
@@ -238,7 +500,7 @@ def place_power(cfg=None, log=print):
             courts.append(courtyard_poly({"xy": [p["x"], p["y"]], "rot": p["kicad_rot"]}, f["courtyard"]))
     items, _ = W.load_items()
     pads = unary_union([Point(*p["xy"]).buffer(p["d"] / 2 + pw["pad_clear_mm"]) for p in items["pads"]])
-    jw = unary_union([LineString([j["a"], j["b"]]).buffer(W.J_WIDTH_MM / 2 + pw["pad_clear_mm"])
+    jw = unary_union([LineString([j["a"], j["b"]]).buffer(float(j.get("width_mm", W.J_WIDTH_MM)) / 2 + pw["pad_clear_mm"])
                       for j in items.get("jumpers", [])])
     mh = next(m for m in var["mounting"] if m["id"] == pw["keepout"]["id"])
     keep = Point(*mh["xy_roland"]).buffer(pw["keepout"]["r_mm"])
@@ -357,10 +619,15 @@ def kicad_net(name):
     return name
 
 
-def board_doc(items, conn, symbols, cfg, facts, p2n, log=print):
-    var = _j(DATA / "variants.json")["variants"]["orig"]
-    placement = {p["ref"]: p for p in _j(DATA / "placement.json")["parts"]}
-    pp = _j(POWER_PLACE) if POWER_PLACE.exists() else {}
+def board_doc(items, conn, symbols, cfg, facts, p2n, log=print, prof=None):
+    prof = profile(prof or "synth")
+    var = _j(prof["variants"])["variants"][prof["var_key"]]
+    pl_doc = _j(prof["placement"])
+    placement = {p["ref"]: p for p in pl_doc["parts"]}
+    for r_, p_ in pl_doc.get("restored", {}).items():          # Task C4-d: control S1 (placement.json "restored")
+        if p_.get("status") == "placed" and r_ not in placement:
+            placement[r_] = p_
+    pp = (_j(POWER_PLACE) if POWER_PLACE.exists() else {}) if prof["power"] else {}
     power = {p["ref"]: p for p in pp.get("parts", [])}
     drafts = {p["ref"]: p for p in pp.get("draft_parts", [])}
     inet = conn["item_net"]
@@ -435,6 +702,16 @@ def board_doc(items, conn, symbols, cfg, facts, p2n, log=print):
                     specs.append({"i": q["i"], "num": num, "net": p2n.get(f"{ref}.{num}"), "xy": xy,
                                   "no_drawing_pad": True})
                     stats["pads_library_place"] += 1
+        # Task C4-w (R54 Q3-A, user): cfg "lug_npth" {ref: [{"xy": [x, y], ...}]} -- the library lug (unnumbered PTH pad) at that
+        # place becomes a plain NPTH hole of its drill (no ring); tools/build_pcb.py _lib_footprint "npth"
+        for lg in cfg.get("lug_npth", {}).get(ref, []):
+            hit = [q for q in f["pads"] if not q["num"] and q["attr"] == "pth"
+                   and float(np.hypot(*(lib_xy(pose, q) - np.asarray(lg["xy"], float)))) <= 0.01]
+            if len(hit) != 1:
+                raise ValueError(f"lug_npth {ref} {lg['xy']}: {len(hit)} library lugs there")
+            specs.append({"i": hit[0]["i"], "num": "", "npth": True, "drill": float(hit[0]["drill"]),
+                          "xy": lib_xy(pose, hit[0]).tolist()})
+            stats["lugs_npth"] = stats.get("lugs_npth", 0) + 1
         rec = {"ref": ref, "value": s["value"] if s else ref, "fields": s["fields"] if s else {},
                "fpid": board_fpid or (s["footprint"] if s else fpid_lib), "lib": fpid_lib,
                "path": "/" + s["uuid"] if s else "", "board_only": s is None, "xy": [float(v) for v in pose["xy"]],
@@ -489,7 +766,7 @@ def board_doc(items, conn, symbols, cfg, facts, p2n, log=print):
         fps.append(part_fp(m["id"], symbols[m["id"]]["footprint"], {"xy": m["xy_roland"], "rot": 0.0}))
     # bare drawing holes (and pins the build says are not electrical): board-only footprints with their copper's net
     from . import power6b2                          # Task 6b2-route: R26 (2A) holes under the block are not drilled
-    undr = power6b2.undrilled(pp)
+    undr = power6b2.undrilled(pp) if prof["power"] else set()
     for p in bare:
         d, drill = float(p["d"]), float(p["drill"])
         why = "hole"
@@ -525,12 +802,14 @@ def board_doc(items, conn, symbols, cfg, facts, p2n, log=print):
         if not jr.get("joined"):
             stats["jumpers_not_joined"] += 1
             continue
-        n_ = inet["%s:%s" % tuple(jr["ends"][0])]
+        n_ = jr["net"] if jr.get("net") else inet["%s:%s" % tuple(jr["ends"][0])]   # C4-f: a wire to a pin: its net
         a, b = np.asarray(j["a"], float), np.asarray(j["b"], float)
         pts = [a] + [np.asarray(p, float) for p in detours.get(j["id"], {}).get("via_mm", [])] + [b]
         for k, (p, q) in enumerate(zip(pts[:-1], pts[1:])):
             tracks.append({"id": "J:" + j["id"] + (f"~{k}" if k else ""), "type": "seg", "start": p.tolist(),
-                           "mid": ((p + q) / 2).tolist(), "end": q.tolist(), "width_mm": W.J_WIDTH_MM, "net": n_,
+                           "mid": ((p + q) / 2).tolist(), "end": q.tolist(),
+                           "width_mm": float(j.get("width_mm", W.J_WIDTH_MM)),   # C4-k: per wire (curation nets link)
+                           "net": n_,
                            "layer": "F.Cu"})
         if len(pts) > 2:
             stats["jumpers_detoured"] += 1
@@ -547,7 +826,7 @@ def board_doc(items, conn, symbols, cfg, facts, p2n, log=print):
                           "holes": z.get("holes", []), "priority": int(z.get("priority", 1)),
                           "clearance_mm": 0 if k == "teardrop" else float(z.get("clearance_mm", 0.2)),
                           "min_th": W.TD_MIN_TH if k == "teardrop" else 0.1, "comp": z.get("comp")})
-    t6, v6, z6 = power6b2.doc_items(pp)               # Task 6b2-route: F.Cu tracks, vias, zones of the block
+    t6, v6, z6 = power6b2.doc_items(pp) if prof["power"] else ([], [], [])   # 6b2-route: F.Cu of the block
     tracks += t6
     vias += v6
     zones += z6
@@ -555,15 +834,17 @@ def board_doc(items, conn, symbols, cfg, facts, p2n, log=print):
         for it in lst:
             if it.get("net"):
                 it["net"] = kicad_net(it["net"])
-    edge = _j(DATA / "outline_mm.json")["edge"]["polygon_mm"]
+    edge = _j(prof["outline"])["edge"]["polygon_mm"]
     if np.allclose(edge[0], edge[-1]):
         edge = edge[:-1]
     nets = sorted(({t["net"] for t in tracks} | {z["net"] for z in zones} |
                    {q.get("net") for f in fps for q in f["pads"]}) - {None})
     libs = dict(LIBDIRS)
-    doc = {"frame": "roland_mm", "task": "13a", "variant": "orig", "uuid_ns": cfg["uuid_namespace"],
-           "sheetfile": "orig.kicad_sch", "libs": libs, "edge_poly": [[float(x), float(y)] for x, y in edge],
+    doc = {"frame": "roland_mm", "task": prof["task"], "variant": prof["variant"], "uuid_ns": cfg["uuid_namespace"],
+           "sheetfile": f"{prof['stem']}.kicad_sch", "libs": libs, "edge_poly": [[float(x), float(y)] for x, y in edge],
            "nets": nets, "footprints": fps, "tracks": tracks, "vias": vias, "zones": zones}
+    if prof.get("name") != "synth" and cfg.get("rule_areas"):   # Task C4-c2: the profile's own rule areas (control)
+        doc["rule_areas_cfg"] = str(prof["build"])
     stats["predicted_pads_left_out"] = len(items.get("left_out_pads", []))
     ctx = {"stats": dict(stats), "mh_replaced": notes, "drawing_pads_unused": unused,
            "left_out_pads": [{"id": p["id"], "why": p["left_out"]} for p in items.get("left_out_pads", [])]}
@@ -571,17 +852,18 @@ def board_doc(items, conn, symbols, cfg, facts, p2n, log=print):
 
 
 # ---------------------------------------------------------------- KiCad run
-def write_project(board, cfg, exclusions=()):
-    """Rules (.kicad_pro / .kicad_dru of sh101-synth-rb-orig), DRC exclusions (data/build.json), fp-lib-table and a
-    byte copy of the schematic next to the generated board."""
-    B.copy_rules(board)
+def write_project(board, cfg, exclusions=(), prof=None):
+    """Rules (.kicad_pro / .kicad_dru of sh101-synth-rb-orig, or of the profile's rules project), DRC exclusions
+    (data/build.json), fp-lib-table and a byte copy of the schematic next to the generated board."""
+    prof = profile(prof or "synth")
+    B.copy_rules(board, project=prof["rules"])
     pro = board.with_suffix(".kicad_pro")
     d = _j(pro)
     d.setdefault("board", {}).setdefault("design_settings", {})["drc_exclusions"] = [list(e) for e in exclusions]
     pro.write_text(json.dumps(d, indent=2) + "\n")
     rows = "".join(f'  (lib (name "{k}")(type "KiCad")(uri "{v}")(options "")(descr ""))\n' for k, v in LIBDIRS.items())
     (board.parent / "fp-lib-table").write_text(f"(fp_lib_table\n  (version 7)\n{rows})\n")
-    shutil.copyfile(SCH, board.with_suffix(".kicad_sch"))
+    shutil.copyfile(prof["schematic"], board.with_suffix(".kicad_sch"))
 
 
 def footprint_uuid(board_txt, ref):
@@ -601,11 +883,166 @@ def exclusions_for(board, cfg):
     nil = "00000000-0000-0000-0000-000000000000"
     out = []
     for e in cfg.get("drc_exclusions", []):
+        if e.get("type") == "unconnected_items":     # Task C4-i: keyed after the fill (unconnected_exclusions)
+            continue
+        if "ref" not in e and "at_nm" in e:          # Task C4-g: a two-footprint marker (pair_exclusions)
+            continue
         u, at = footprint_uuid(txt, e["ref"])
         if u is None:
             continue
         out.append([f"{e['type']}|{at[0]}|{at[1]}|{u}|{nil}", f"{e['ref']}: {e['why']}"])
     return out
+
+
+_XY = re.compile(r"\(xy ([-\d.]+) ([-\d.]+)\)")
+
+
+def _nm(v):
+    return int(round(float(v) * 1e6))
+
+
+def board_item(board_txt, name, uuid_ns, variant="orig"):
+    """Task C4-i: a stable item name of data/build.json -> (uuid, connectivity anchors in nm) on the FILLED board:
+    "zone:<name>" -> the vertices of its filled polygons; "track:<id>" (uuid5 of tools/build_pcb.py stable_uuids) ->
+    its two ends; "pad:<REF>.<num>" -> the pad centre.  None when the board has no such item."""
+    import uuid as _u
+    kind, _, key = name.partition(":")
+    if kind == "zone":
+        for m in re.finditer(r"\n\t\(zone\n(.*?)\n\t\)(?=\n)", board_txt, re.S):
+            blk = m.group(1)
+            if re.search(r'\n\t\t\(name "%s"\)' % re.escape(key), blk):
+                u = re.search(r'\n\t\t\(uuid "([^"]+)"\)', blk).group(1)
+                pts = [(_nm(x), _nm(y)) for f in blk.split("(filled_polygon")[1:] for x, y in _XY.findall(f)]
+                return u, pts
+        return None
+    if kind == "track":
+        u = str(_u.uuid5(_u.UUID(uuid_ns), f"{variant}:track:{key}/1"))
+        i = board_txt.find(f'(uuid "{u}")')
+        if i < 0:
+            return None
+        blk = board_txt[board_txt.rfind("\n\t(", 0, i):i]
+        s = re.search(r"\(start ([-\d.]+) ([-\d.]+)\)", blk)
+        e = re.search(r"\(end ([-\d.]+) ([-\d.]+)\)", blk)
+        return u, [(_nm(s.group(1)), _nm(s.group(2))), (_nm(e.group(1)), _nm(e.group(2)))]
+    if kind == "pad":
+        ref, _, num = key.rpartition(".")
+        for m in re.finditer(r'\n\t\(footprint "[^"]*"\n(.*?)\n\t\)(?=\n)', board_txt, re.S):
+            blk = m.group(1)
+            if not re.search(r'\(property "Reference" "%s"' % re.escape(ref), blk):
+                continue
+            at = re.search(r"\n\t\t\(at ([-\d.]+) ([-\d.]+)(?: ([-\d.]+))?\)", blk)
+            p = re.search(r'\n\t\t\(pad "%s" .*?\n\t\t\t\(at ([-\d.]+) ([-\d.]+).*?\n\t\t\t\(uuid "([^"]+)"\)'
+                          % re.escape(num), blk, re.S)
+            if p is None:
+                return None
+            a = math.radians(float(at.group(3) or 0))          # KiCad RotatePoint, y down
+            dx, dy = float(p.group(1)), float(p.group(2))
+            x = float(at.group(1)) + dx * math.cos(a) + dy * math.sin(a)
+            y = float(at.group(2)) - dx * math.sin(a) + dy * math.cos(a)
+            return p.group(3), [(_nm(x), _nm(y))]
+        return None
+    if kind == "npth":                       # Task C4-t: "npth:<REF>.<k>" -- the k-th NPTH pad (file order) of footprint REF
+        ref, _, k = key.rpartition(".")
+        for m in re.finditer(r'\n\t\(footprint "[^"]*"\n(.*?)\n\t\)(?=\n)', board_txt, re.S):
+            blk = m.group(1)
+            if not re.search(r'\(property "Reference" "%s"' % re.escape(ref), blk):
+                continue
+            at = re.search(r"\n\t\t\(at ([-\d.]+) ([-\d.]+)(?: ([-\d.]+))?\)", blk)
+            ps = list(re.finditer(r'\n\t\t\(pad "[^"]*" np_thru_hole [^\n]*\n\t\t\t\(at ([-\d.]+) ([-\d.]+)[^\n]*\)(.*?)'
+                                  r'\n\t\t\t\(uuid "([^"]+)"\)', blk, re.S))
+            if not k.isdigit() or int(k) >= len(ps):
+                return None
+            p = ps[int(k)]
+            a = math.radians(float(at.group(3) or 0))          # KiCad RotatePoint, y down
+            dx, dy = float(p.group(1)), float(p.group(2))
+            x = float(at.group(1)) + dx * math.cos(a) + dy * math.sin(a)
+            y = float(at.group(2)) - dx * math.sin(a) + dy * math.cos(a)
+            return p.group(4), [(_nm(x), _nm(y))]
+        return None
+    raise ValueError(f"drc_exclusions: unknown item {name!r} (zone: / track: / pad: / npth:)")
+
+
+def unconnected_exclusions(board_txt, cfg, variant="orig"):
+    """Task C4-i (R46): data/build.json "drc_exclusions" of type "unconnected_items" {"a", "b", "net", "why"} -> KiCad
+    10 exclusion keys "unconnected_items|x|y|<uuid a>|<uuid b>" + comment, from the FILLED board (B.kicad_fill; DRC
+    refills the same).  a / b = items[0] / items[1] of the DRC item; x|y = the ratsnest source point: the anchor of a
+    nearest to an anchor of b (a zone: a vertex of its fill; a track: an end; checked on KiCad 10.0.7, task-C4-i.md).
+    -> (exclusions, rows); a row without "key" says why the pair could not be keyed (its unconnected item stays)."""
+    out, rows = [], []
+    for e in cfg.get("drc_exclusions", []):
+        if e.get("type") != "unconnected_items":
+            continue
+        row = {k: e.get(k) for k in ("id", "edge", "net", "a", "b")}
+        ia, ib = (board_item(board_txt, e[k], cfg["uuid_namespace"], variant) for k in ("a", "b"))
+        if not ia or not ib or not ia[1] or not ib[1]:
+            row["missing"] = [e[k] for k, i in (("a", ia), ("b", ib)) if not i or not i[1]]
+            rows.append(row)
+            continue
+        pa = min(((p, q) for p in ia[1] for q in ib[1]), key=lambda t: (t[0][0] - t[1][0]) ** 2 + (t[0][1] - t[1][1]) ** 2)[0]
+        row["key"] = f"unconnected_items|{pa[0]}|{pa[1]}|{ia[0]}|{ib[0]}"
+        row["uuids"] = [ia[0], ib[0]]
+        out.append([row["key"], f"{e.get('id') or e['net']}: {e['why']}"])
+        rows.append(row)
+    return out, rows
+
+
+def unconnected_applied(drc_doc, rows):
+    """Task C4-i: mark every keyed row "applied" when the DRC report has its pair (a, b) as an excluded unconnected
+    item; an unapplied row means the copper / ratsnest changed -- the pair stays counted, rename a / b in build.json."""
+    got = {tuple(it.get("uuid") for it in v.get("items", [])): bool(v.get("excluded"))
+           for v in drc_doc.get("unconnected_items", [])}
+    for r in rows:
+        r["applied"] = bool(r.get("uuids")) and got.get(tuple(r["uuids"]), False)
+    return rows
+
+
+def pair_exclusions(board_txt, cfg, variant="orig"):
+    """Task C4-g (R12): data/build.json "drc_exclusions" of a two-footprint marker {"type" (courtyards_overlap), "a":
+    "fp:<REF>", "b": "fp:<REF>", "at_nm": [x, y], "why"} (Task C4-t: a / b also any board_item name, e.g. "track:<id>",
+    "npth:<REF>.<k>" for a hole_clearance marker; x|y probed the same way, work/task-C4/t/xprobe.py) -> KiCad 10 exclusion keys "<type>|x|y|<uuid a>|<uuid b>" +
+    comment.  a / b = items[0] / items[1] of the DRC item (the footprint earlier on the board first); x|y = KiCad's
+    marker point, the collision location of the two courtyards (SHAPE_POLY_SET::Collide on their triangulations) --
+    not derivable from the board file, so it is probed once and stored (work/task-C4/g/cy_probe.py, cy_bisect.py).
+    -> (exclusions, rows); unapplied after the DRC (pair_applied) = the geometry changed: re-probe."""
+    out, rows = [], []
+    for e in cfg.get("drc_exclusions", []):
+        if "ref" in e or "at_nm" not in e or e.get("type") == "unconnected_items":
+            continue
+        row = {k: e.get(k) for k in ("id", "type", "a", "b", "at_nm")}
+        refs = [e[k].partition(":")[2] for k in ("a", "b")]
+        # Task C4-t: an item may be a track / NPTH pad / pad / zone of board_item ("track:<id>", "npth:<REF>.<k>"), not
+        # only a footprint ("fp:<REF>") -- the hole_clearance exclusions X-C4T-* (Roland copper a few 0.01 mm short)
+        us = [footprint_uuid(board_txt, r)[0] if e[k].startswith("fp:") else
+              (board_item(board_txt, e[k], cfg["uuid_namespace"], variant) or (None,))[0] for k, r in zip(("a", "b"), refs)]
+        if None in us:
+            row["missing"] = [r for r, u in zip(refs, us) if u is None]
+            rows.append(row)
+            continue
+        x, y = (int(v) for v in e["at_nm"])
+        row["key"] = f"{e['type']}|{x}|{y}|{us[0]}|{us[1]}"
+        row["uuids"] = us
+        out.append([row["key"], f"{e.get('id') or ' / '.join(refs)}: {e['why']}"])
+        rows.append(row)
+    return out, rows
+
+
+def pair_applied(drc_doc, rows):
+    """Task C4-g: a keyed pair row is "applied" when the DRC report has a violation of its type with exactly its two
+    footprints (uuid a, uuid b) marked excluded."""
+    got = {(v.get("type"), tuple(it.get("uuid") for it in v.get("items", []))): bool(v.get("excluded"))
+           for v in drc_doc.get("violations", [])}
+    for r in rows:
+        r["applied"] = bool(r.get("uuids")) and got.get((r.get("type"), tuple(r["uuids"])), False)
+    return rows
+
+
+def add_exclusions(board, extra):
+    """Task C4-i: append exclusions to the generated .kicad_pro (write_project wrote the ref-keyed ones)."""
+    pro = pathlib.Path(board).with_suffix(".kicad_pro")
+    d = _j(pro)
+    ds = d.setdefault("board", {}).setdefault("design_settings", {})
+    ds["drc_exclusions"] = list(ds.get("drc_exclusions", [])) + [list(e) for e in extra]
+    pro.write_text(json.dumps(d, indent=2) + "\n")
 
 
 def kicad_build(doc, board, touch_cfg=None):
@@ -642,13 +1079,31 @@ def drc(board, out_json, refill=True, parity=True, save=True):
 _NET = re.compile(r"\[([^\]]*)\]")
 
 
-def classify(drc_doc, doc, cfg):
+def ref_group(v, groups):
+    """Task C4-d: the first profile group (control: "panel", "S1") whose part a DRC item names (net names in [...]
+    left out, so Net-(RV12-Pad2) is no RV12); else "main"."""
+    texts = [_NET.sub("", it.get("description", "")) for it in v.get("items", [])]
+    for g, refs in groups.items():
+        if refs and any(re.search(r"\b(%s)\b" % "|".join(map(re.escape, refs)), t) for t in texts):
+            return g
+    return "main"
+
+
+def classify(drc_doc, doc, cfg, prof=None, attrib=None):
     """DRC items by class: shorts / clearance / edge / holes / other errors, unconnected by net (with places), parity,
-    warnings; items of the 6b-2 power block and the draft parts apart."""
-    power_refs = set(_j(DATA / "variants.json")["variants"]["orig"]["power_6b2"]["refs"]) | set(cfg.get("draft_parts", {}))
-    parea = shp_box(*cfg["power_block"]["area_mm"]).buffer(1.0)
-    from . import power6b2                       # Task 6b2-route: items on nets of the block itself count as power
-    bnets = {kicad_net(n) for n in power6b2.block_nets()} if POWER_PLACE.exists() else set()
+    warnings; items of the 6b-2 power block and the draft parts apart (synth), or of the profile groups (C4-d).
+    attrib (Task C4-f, default None): {("track" | "zone", doc id): group} -- copper whose net came from the pins of a
+    group (seeds: bare pieces led to a panel pin, wires to a pin); an item filed "main" by its refs that names such
+    copper goes to that group instead (row "attributed": true; summary "attributed")."""
+    prof = profile(prof or "synth")
+    if prof["power"]:
+        power_refs = set(_j(DATA / "variants.json")["variants"]["orig"]["power_6b2"]["refs"]) | set(cfg.get("draft_parts", {}))
+        parea = shp_box(*cfg["power_block"]["area_mm"]).buffer(1.0)
+        from . import power6b2                   # Task 6b2-route: items on nets of the block itself count as power
+        bnets = {kicad_net(n) for n in power6b2.block_nets()} if POWER_PLACE.exists() else set()
+        extra = ["power"]
+    else:
+        extra = list(prof["groups"])
 
     def is_power(v):
         for it in v.get("items", []):
@@ -659,16 +1114,24 @@ def classify(drc_doc, doc, cfg):
                 return True
         return False
 
+    def group_of(v, nets, pl):
+        if not prof["power"]:
+            return ref_group(v, prof["groups"])
+        return "power" if is_power(v) or (set(nets) & bnets) or (pl is not None and parea.contains(Point(*pl)) and any(
+            re.search(r"\bof (%s)\b" % "|".join(map(re.escape, power_refs)), d_) for d_ in
+            [it.get("description", "") for it in v.get("items", [])])) else "main"
+
     import uuid as _u
     from shapely.ops import nearest_points
     ns = _u.UUID(doc["uuid_ns"])
+    var = doc.get("variant", "orig")             # tools/build_pcb.py stable_uuids: uuid5(ns, "<variant>:<id>")
     geo_of = {}
     tr = {t["id"]: t for t in doc["tracks"]}
     zn = {z["id"]: z for z in doc["zones"]}
     for t in doc["tracks"]:
-        geo_of[str(_u.uuid5(ns, f"orig:track:{t['id']}/1"))] = ("track", t["id"])
+        geo_of[str(_u.uuid5(ns, f"{var}:track:{t['id']}/1"))] = ("track", t["id"])
     for z in doc["zones"]:
-        geo_of[str(_u.uuid5(ns, f"orig:zone:{z['id']}/1"))] = ("zone", z["id"])
+        geo_of[str(_u.uuid5(ns, f"{var}:zone:{z['id']}/1"))] = ("zone", z["id"])
     padxy = {}
     for f in doc["footprints"]:
         for q in f["pads"]:
@@ -710,23 +1173,28 @@ def classify(drc_doc, doc, cfg):
         for v in drc_doc.get(key, []):
             nets = sorted({m for it in v.get("items", []) for m in _NET.findall(it.get("description", ""))})
             pl = place(v)
-            grp = "power" if is_power(v) or (set(nets) & bnets) or (pl is not None and parea.contains(Point(*pl)) and any(
-                re.search(r"\bof (%s)\b" % "|".join(map(re.escape, power_refs)), d_) for d_ in
-                [it.get("description", "") for it in v.get("items", [])])) else "main"
+            grp = group_of(v, nets, pl)
+            att = None
+            if attrib and grp == "main":             # Task C4-f: copper netted by a group's pins
+                att = next((attrib[geo_of[it.get("uuid")]] for it in v.get("items", [])
+                            if geo_of.get(it.get("uuid")) in attrib), None)
+                grp = att or grp
             rows.append({"section": sec, "type": v["type"], "severity": v.get("severity"),
                          "excluded": bool(v.get("excluded")), "group": grp, "place": pl, "nets": nets,
                          "description": v.get("description"),
                          "items": [it.get("description") for it in v.get("items", [])]})
-    summ = {"errors": 0, "warnings": 0, "unconnected": 0, "parity": 0, "excluded": 0, "by_type": {},
-            "power": collections.Counter()}
+            if att:
+                rows[-1]["attributed"] = True
+    summ = {"errors": 0, "warnings": 0, "unconnected": 0, "parity": 0, "excluded": 0, "by_type": {}}
+    summ.update({g: collections.Counter() for g in extra})
     for r in rows:
         k = f"{r['section']}:{r['type']}:{r['severity']}"
         summ["by_type"][k] = summ["by_type"].get(k, 0) + 1
         if r["excluded"]:
             summ["excluded"] += 1
             continue
-        if r["group"] == "power":
-            summ["power"][r["section"] if r["section"] != "violations" else r["severity"]] += 1
+        if r["group"] != "main":
+            summ[r["group"]][r["section"] if r["section"] != "violations" else r["severity"]] += 1
         if r["section"] == "unconnected":
             summ["unconnected"] += 1
         elif r["section"] == "parity":
@@ -735,7 +1203,12 @@ def classify(drc_doc, doc, cfg):
             summ["errors"] += 1
         else:
             summ["warnings"] += 1
-    summ["power"] = dict(summ["power"])
+    for g in extra:
+        summ[g] = dict(summ[g])
+    if attrib is not None:                           # Task C4-f: what moved out of "main" by attribution
+        att = collections.Counter(f"{r['group']}:{r['section'] if r['section'] != 'violations' else r['severity']}"
+                                  for r in rows if r.get("attributed") and not r["excluded"])
+        summ["attributed"] = dict(att)
     return rows, summ
 
 
@@ -777,10 +1250,11 @@ def courtyard_overlaps(board, out_json):
     return pairs
 
 
-def drc_classes(rows, courtyard_pairs=()):
-    """The DRC list for Task 13b: classes with places (Roland mm) and nets; the power block / draft parts apart."""
+def drc_classes(rows, courtyard_pairs=(), groups=("main", "power")):
+    """The DRC list for Task 13b: classes with places (Roland mm) and nets; the power block / draft parts apart
+    (groups: "main" and the profile groups, C4-d)."""
     act = re.compile(r"actual ([\d.]+) mm")
-    out = {"main": collections.defaultdict(list), "power": collections.defaultdict(list)}
+    out = {g: collections.defaultdict(list) for g in groups}
     for r in rows:
         if r["excluded"]:
             continue
@@ -835,14 +1309,15 @@ def drc_classes(rows, courtyard_pairs=()):
 
 
 # ---------------------------------------------------------------- scan underlay (a separate copy of the board)
-def scan_underlay(board, out_board, mm_per_px=0.1, layer="User.1"):
-    """The page-8 scan resampled into Roland mm (Task 4 warp) as a reference image on `layer` in a COPY of the board."""
+def scan_underlay(board, out_board, mm_per_px=0.1, layer="User.1", outline=None, uuid_ns=None):
+    """The page-8 scan resampled into Roland mm (Task 4 warp) as a reference image on `layer` in a COPY of the board.
+    outline / uuid_ns: the profile's outline_mm.json and build.json namespace (C4-d; default synth)."""
     import base64
     import cv2
     from . import fit, register
     warp = register.Warp.load()
     txt = pathlib.Path(board).read_text()
-    edge = np.asarray(_j(DATA / "outline_mm.json")["edge"]["polygon_mm"], float)
+    edge = np.asarray(_j(outline or DATA / "outline_mm.json")["edge"]["polygon_mm"], float)
     x0, y0 = edge.min(axis=0) - 2
     x1, y1 = edge.max(axis=0) + 2
     w, h = int(math.ceil((x1 - x0) / mm_per_px)), int(math.ceil((y1 - y0) / mm_per_px))
@@ -868,7 +1343,7 @@ def scan_underlay(board, out_board, mm_per_px=0.1, layer="User.1"):
     b64 = base64.b64encode(data).decode()
     lines = "\n\t\t\t".join(f'"{b64[i:i + 76]}"' for i in range(0, len(b64), 76))
     import uuid as _u
-    uid = _u.uuid5(_u.UUID(cfg_load()["uuid_namespace"]), "orig:scan-underlay")
+    uid = _u.uuid5(_u.UUID(uuid_ns or cfg_load()["uuid_namespace"]), "orig:scan-underlay")
     cx, cy = x0 + w * mm_per_px / 2, y0 + h * mm_per_px / 2
     blk = (f'\t(image\n\t\t(at {cx:.6f} {cy:.6f})\n\t\t(layer "{layer}")\n\t\t(scale 1)\n\t\t(locked yes)\n'
            f'\t\t(uuid "{uid}")\n\t\t(data\n\t\t\t{lines}\n\t\t)\n\t)\n')
@@ -881,13 +1356,15 @@ def scan_underlay(board, out_board, mm_per_px=0.1, layer="User.1"):
 
 
 # ---------------------------------------------------------------- the run
-def counts(doc, ctx):
+def counts(doc, ctx, mounting=None):
+    """mounting: the refs of the mounting holes (C4-d: CMH1-CMH18); default MH<n>."""
     k = collections.Counter(f["kind"] for f in doc["footprints"])
     sch = [f for f in doc["footprints"] if f.get("path")]
+    is_mh = (lambda r: re.fullmatch(r"MH\d+", r)) if mounting is None else (lambda r: r in set(mounting))
     return {"footprints": len(doc["footprints"]), "schematic_objects": len(sch),
-            "parts": sum(1 for f in sch if not re.fullmatch(r"(P\d+|MH\d+)", f["ref"])),
+            "parts": sum(1 for f in sch if not (re.fullmatch(r"P\d+", f["ref"]) or is_mh(f["ref"]))),
             "wire_pads_P": sum(1 for f in sch if re.fullmatch(r"P\d+", f["ref"])),
-            "mounting_MH": sum(1 for f in sch if re.fullmatch(r"MH\d+", f["ref"])),
+            "mounting_MH": sum(1 for f in sch if is_mh(f["ref"])),
             "board_only_holes": k.get("hole", 0),
             "J_refs": sorted(f["ref"] for f in doc["footprints"] if re.fullmatch(r"J\d+", f["ref"])),
             "H_refs": sorted(f["ref"] for f in doc["footprints"] if re.fullmatch(r"H[1-7]", f["ref"])),
@@ -898,78 +1375,147 @@ def counts(doc, ctx):
             **ctx["stats"]}
 
 
-def build(out_dir=OUT, run_drc=True, underlay=True, log=print):
+def build(out_dir=None, run_drc=True, underlay=True, log=print, prof="synth"):
+    """prof: the board profile (Task C4-d; "synth" = Task 13a, "control" = data/control/build.json)."""
     t0 = time.time()
-    cfg = cfg_load()
-    out_dir = pathlib.Path(out_dir)
+    prof = profile(prof)
+    synth = prof["name"] == "synth"
+    cfg = cfg_load(prof["build"])
+    out_dir = pathlib.Path(out_dir if out_dir is not None else prof["out"])
     out_dir.mkdir(parents=True, exist_ok=True)
-    items0, docs = W.load_items()
-    cur = _j(W.CURATION)
+    if synth:
+        items0, docs = W.load_items()
+        cur = _j(W.CURATION)
+    else:
+        items0, docs = W.load_items(paths=prof["copper"], curation=prof["curation"])
+        cur = _j(prof["curation"])
     reps = repair.for_window(cur)
     for r_ in reps:
         ok_, why_ = repair.check_limits(r_)
         if not ok_:
             raise ValueError(f"repair {r_['id']}: {why_}")
     items, rep_rows = repair.apply(items0, reps)
-    p2n, nl, nl_sha = schematic_netlist(out_dir)
+    j_end_rows = j_wire_end_moves(items, cfg)             # Task C4-w (R54 Q3-A): none unless build.json "j_wire_end"
+    p2n, nl, nl_sha = schematic_netlist(out_dir, prof)
+    n_off = parts_off_drawing(items, prof["off_drawing"], p2n) if prof["off_drawing"] else None
     n_ne = prepare_items(items, dict(cfg, _p2n=p2n))
-    conn = W.connect(items)
-    syms = W.read_symbols()
-    var = _j(DATA / "variants.json")["variants"]["orig"]
+    syms = W.read_symbols(prof["schematic"])
+    var = _j(prof["variants"])["variants"][prof["var_key"]]
     fpids = {syms[r]["footprint"] for r in var["parts"]} | {syms[m["id"]]["footprint"] for m in var["mounting"]} | \
         {var["wire_pads"]["footprint"]} | {o["lib"] for o in cfg.get("footprint_override", {}).values()} | \
-        {p["lib"] for p in (_j(POWER_PLACE).get("parts", []) if POWER_PLACE.exists() else []) if p.get("lib")}
+        {p["lib"] for p in (_j(POWER_PLACE).get("parts", []) if POWER_PLACE.exists() and prof["power"] else [])
+         if p.get("lib")}
     facts = lib_facts(fpids, out_dir)
-    doc, ctx = board_doc(items, conn, syms, cfg, facts, p2n, log=log)
-    board = out_dir / "orig.kicad_pcb"
-    b = kicad_build(doc, board)
-    write_project(board, cfg, exclusions_for(board, cfg))
-    from . import power6b2                           # Task 6b2-route: HVSSOP-8 pin gap, GENERATED .kicad_dru only
-    power6b2.patch_generated_dru(board.with_suffix(".kicad_dru"))
-    shutil.copyfile(board, out_dir / "orig.built.kicad_pcb")          # as built (before fill), for the tests
-    res = {"task": "13a", "board": B._rel(board), "counts": counts(doc, ctx), "build": {k: v for k, v in b.items()
-                                                                                         if k != "items"},
+    seed_res = None
+    if prof["off_drawing"] and prof.get("seeds", True):   # Task C4-f: library pins net bare copper; wires to pins
+        seeds = off_drawing_seeds(prof, syms, facts, p2n, cfg)
+        wrows = wire_ends(items, items0["pads"], seeds)
+        na = cur.get("net_assign", [])
+        seeds += net_assign_seeds(items, na)
+        conn = W.connect(items, seeds=seeds)
+        seed_res = seeds_report(conn, items, na, wrows)
+    else:
+        conn = W.connect(items)
+    doc, ctx = board_doc(items, conn, syms, cfg, facts, p2n, log=log, prof=prof)
+    stem = prof["stem"]
+    board = out_dir / f"{stem}.kicad_pcb"
+    b = kicad_build(doc, board, touch_cfg=None if synth else cfg.get("net_touches", {"mode": "report", "exceptions": []}))
+    write_project(board, cfg, exclusions_for(board, cfg), prof=prof)
+    if prof["power"]:
+        from . import power6b2                       # Task 6b2-route: HVSSOP-8 pin gap, GENERATED .kicad_dru only
+        power6b2.patch_generated_dru(board.with_suffix(".kicad_dru"))
+    shutil.copyfile(board, out_dir / f"{stem}.built.kicad_pcb")       # as built (before fill), for the tests
+    mounting = None if synth else [m["id"] for m in var["mounting"]]
+    res = {"task": prof["task"], "board": B._rel(board), "counts": counts(doc, ctx, mounting),
+           "build": {k: v for k, v in b.items() if k != "items"},
            "prepare_items": n_ne, "anchors_applied": [p["anchor_applied"] for p in items["pads"] if p.get("anchor_applied")], "repairs_applied": len(rep_rows), "mh_replaced": ctx["mh_replaced"],
            "drawing_pads_unused": ctx["drawing_pads_unused"], "left_out_pads": ctx["left_out_pads"],
            "conflicts": [{"nets": c["nets"], "meets": c["meets"][:6]} for c in conn["conflicts"]],
            "opens": {k: len(v) for k, v in conn["opens"].items()},
            "netlist_sha256": nl_sha}
+    if not synth:                                    # C4-d: the profile and what it checks (not in the synth result)
+        on_board = {f["ref"] for f in doc["footprints"] if f.get("path")}
+        res["profile"] = {"name": prof["name"], "lock_key": prof["lock_key"], "groups": prof["groups"],
+                          "off_drawing": prof["off_drawing"], "parts_off_drawing": n_off,
+                          "schematic_symbols": len(syms), "schematic_not_on_board": sorted(set(syms) - on_board),
+                          "on_board_not_in_schematic": sorted(on_board - set(syms))}
+    if seed_res is not None:
+        res["seeds"] = seed_res
     if underlay:
-        res["underlay"] = scan_underlay(board, out_dir / "orig-scan.kicad_pcb")
+        res["underlay"] = scan_underlay(board, out_dir / f"{stem}-scan.kicad_pcb", outline=prof["outline"],
+                                        uuid_ns=cfg["uuid_namespace"])
         for ext in (".kicad_pro", ".kicad_dru", ".kicad_sch"):
-            shutil.copyfile(board.with_suffix(ext), (out_dir / "orig-scan").with_suffix(ext))
+            shutil.copyfile(board.with_suffix(ext), (out_dir / f"{stem}-scan").with_suffix(ext))
+    extra = ["power"] if prof["power"] else list(prof["groups"])
     if run_drc:
         fl = B.kicad_fill(board)
         res["fill"] = fl
+        ux, urows = unconnected_exclusions(board.read_text(), cfg, doc.get("variant", "orig"))    # Task C4-i (R46)
+        if ux:
+            add_exclusions(board, ux)
+        px, prows = pair_exclusions(board.read_text(), cfg, doc.get("variant", "orig"))       # Task C4-g (R12); C4-t: variant
+        if px:
+            add_exclusions(board, px)
         dr = drc(board, out_dir / "drc.json")
-        rows, summ = classify(_j(out_dir / "drc.json"), doc, cfg)
+        if prows:
+            pair_applied(_j(out_dir / "drc.json"), prows)
+            for r_ in prows:
+                if not r_["applied"]:
+                    log and log(f"WARNING drc_exclusions {r_.get('type')} {r_.get('id')} NOT applied: "
+                                f"{r_.get('missing') or 'no such excluded DRC item (geometry changed? re-probe at_nm)'}")
+        if urows:
+            unconnected_applied(_j(out_dir / "drc.json"), urows)
+            for r_ in urows:
+                if not r_["applied"]:
+                    log and log(f"WARNING drc_exclusions unconnected_items {r_.get('id')} ({r_.get('net')}) NOT applied: "
+                                f"{r_.get('missing') or 'no such excluded DRC item (a / b changed?)'}")
+        rows, summ = classify(_j(out_dir / "drc.json"), doc, cfg, prof=prof,
+                              attrib=seed_attrib(conn, doc, prof) if seed_res is not None else None)
         (out_dir / "drc-classified.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
         res["drc"] = {**dr, **summ}
+        if urows:
+            res["drc"]["unconnected_exclusions"] = urows
+        if prows:
+            res["drc"]["pair_exclusions"] = prows
         cy = courtyard_overlaps(board, out_dir / "courtyards.json")
         (out_dir / "courtyard-overlaps.json").write_text(json.dumps(cy, indent=1))
-        pw_refs = set(var["power_6b2"]["refs"]) | {r for r, v in cfg.get("draft_parts", {}).items()   # 13b-D: a draft
-                                                    if not v.get("roland_place")}   # part on its Roland place (R162) is Roland
-        res["courtyard_overlaps"] = {"pairs": len(cy), "with_power_or_draft": sum(1 for c in cy if set(c["refs"]) & pw_refs),
-                                     "kicad_reported": summ["by_type"].get("violations:courtyards_overlap:error", 0)}
+        if prof["power"]:
+            pw_refs = set(var["power_6b2"]["refs"]) | {r for r, v in cfg.get("draft_parts", {}).items()   # 13b-D: a
+                                                        if not v.get("roland_place")}   # draft part on its Roland place
+            res["courtyard_overlaps"] = {"pairs": len(cy),                               # (R162) is Roland
+                                         "with_power_or_draft": sum(1 for c in cy if set(c["refs"]) & pw_refs),
+                                         "kicad_reported": summ["by_type"].get("violations:courtyards_overlap:error", 0)}
+        else:
+            gsets = {g: set(r) for g, r in prof["groups"].items()}
+            res["courtyard_overlaps"] = {"pairs": len(cy), **{f"with_{g}": sum(1 for c in cy if set(c["refs"]) & s)
+                                                               for g, s in gsets.items()},
+                                         "other_parts_only": sum(1 for c in cy if not set(c["refs"]) & set().union(*gsets.values())),
+                                         "kicad_reported": summ["by_type"].get("violations:courtyards_overlap:error", 0)}
         capped = {k.split(":")[1]: v for k, v in summ["by_type"].items() if v >= 199}
         res["drc"]["kicad_cap_199"] = capped
-        cls = drc_classes(rows, cy)
+        cls = drc_classes(rows, cy, groups=["main"] + extra)
         (out_dir / "drc-13b.json").write_text(json.dumps(cls, indent=1, ensure_ascii=False))
         res["drc"]["classes"] = {g: {k: v["n"] for k, v in d.items()} for g, d in cls.items()}
         res["drc"]["errors_real"] = summ["errors"] - summ["by_type"].get("violations:courtyards_overlap:error", 0) + len(cy)
-    res["inputs"] = {k: {"path": B._rel(v), "sha256": B._sha(v)} for k, v in
-                     {**docs, "curation": W.CURATION, "schematic": SCH, "placement": DATA / "placement.json",
-                      "variants": DATA / "variants.json", "outline": DATA / "outline_mm.json", "build": BUILD,
-                      "power_place": POWER_PLACE, "dru": pathlib.Path(str(B.RULES_PROJECT) + ".kicad_dru"),
-                      "pro": pathlib.Path(str(B.RULES_PROJECT) + ".kicad_pro"),
-                      "build_pcb": SYNTH / "tools" / "build_pcb.py", "origboard": pathlib.Path(__file__)}.items()
-                     if pathlib.Path(v).exists()}
+    if synth:
+        ins = {**docs, "curation": W.CURATION, "schematic": SCH, "placement": DATA / "placement.json",
+               "variants": DATA / "variants.json", "outline": DATA / "outline_mm.json", "build": BUILD,
+               "power_place": POWER_PLACE, "dru": pathlib.Path(str(B.RULES_PROJECT) + ".kicad_dru"),
+               "pro": pathlib.Path(str(B.RULES_PROJECT) + ".kicad_pro"),
+               "build_pcb": SYNTH / "tools" / "build_pcb.py", "origboard": pathlib.Path(__file__)}
+    else:
+        ins = {**docs, "curation": prof["curation"], "schematic": prof["schematic"], "placement": prof["placement"],
+               "variants": prof["variants"], "outline": prof["outline"], "build": prof["build"],
+               "dru": pathlib.Path(str(prof["rules"]) + ".kicad_dru"), "pro": pathlib.Path(str(prof["rules"]) + ".kicad_pro"),
+               "build_pcb": SYNTH / "tools" / "build_pcb.py", "origboard": pathlib.Path(__file__),
+               "winboard": pathlib.Path(W.__file__)}
+    res["inputs"] = {k: {"path": B._rel(v), "sha256": B._sha(v)} for k, v in ins.items() if pathlib.Path(v).exists()}
     res["time_s"] = round(time.time() - t0, 1)
     (out_dir / "result.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=W._js))
     log and log(json.dumps({k: res[k] for k in ("counts",)}, ensure_ascii=False))
     if "drc" in res:
         log and log(json.dumps({k: res["drc"][k] for k in ("errors", "warnings", "unconnected", "parity", "excluded",
-                                                           "power", "time_s")}))
+                                                           *extra, "time_s")}))
     return res, doc, items, conn
 
 
@@ -979,15 +1525,17 @@ def main(argv=None):
     ap.add_argument("cmd", choices=["place-power", "build", "pictures"])
     ap.add_argument("--no-drc", action="store_true")
     ap.add_argument("--no-underlay", action="store_true")
-    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--out", default=None, help="output folder (default: work/task-13a/orig, or the profile's 'out')")
+    ap.add_argument("--profile", default="synth", help="board profile: synth (default) or control "
+                                                       "(data/control/build.json 'profile'), Task C4-d")
     a = ap.parse_args(argv)
     if a.cmd == "place-power":
         place_power()
     elif a.cmd == "build":
-        build(pathlib.Path(a.out), run_drc=not a.no_drc, underlay=not a.no_underlay)
+        build(pathlib.Path(a.out) if a.out else None, run_drc=not a.no_drc, underlay=not a.no_underlay, prof=a.profile)
     else:
         from . import origpics
-        origpics.all_pictures(pathlib.Path(a.out))
+        origpics.all_pictures(pathlib.Path(a.out or OUT))
 
 
 if __name__ == "__main__":
