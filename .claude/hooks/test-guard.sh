@@ -126,5 +126,31 @@ PROJ=$T check deny  "commit new 6 MB file && push" "$(bash_ "git commit -m big &
 git -C "$T" commit -qm big && echo extra >> "$T/big.bin" && git -C "$T" add big.bin
 PROJ=$T check allow "commit modified tracked 6 MB file" "$(bash_ "git commit -m mod")"
 
+echo "--- Agent: explicit model"
+agent_() {  # agent_ <tool> <subagent_type|""> <model|"">
+  jq -nc --arg n "$1" --arg t "$2" --arg m "$3" \
+    '{tool_name:$n,tool_input:({description:"d",prompt:"p"} + (if $t=="" then {} else {subagent_type:$t} end) + (if $m=="" then {} else {model:$m} end))}'
+}
+A=$S/agents; mkdir -p "$A/.claude/agents"
+printf -- '---\nname: withmodel\ndescription: x\nmodel: sonnet\n---\n\nmodel: none in the body\n' > "$A/.claude/agents/withmodel.md"
+printf -- '---\nname: nomodel\ndescription: x\ntools: Read\n---\n\nmodel: opus in the body only\n' > "$A/.claude/agents/nomodel.md"
+printf -- '---\nname: inherits\ndescription: x\nmodel: inherit\n---\n' > "$A/.claude/agents/inherits.md"
+check deny  "general-purpose, no model"         "$(agent_ Agent general-purpose "")"
+check allow "general-purpose, model opus"       "$(agent_ Agent general-purpose opus)"
+check deny  "no type, no model"                 "$(agent_ Agent "" "")"
+check allow "no type, model haiku"              "$(agent_ Agent "" haiku)"
+check allow "fork, no model"                    "$(agent_ Agent fork "")"
+check deny  "Explore, no model"                 "$(agent_ Agent Explore "")"
+check allow "tool named Task, model sonnet"     "$(agent_ Task general-purpose sonnet)"
+check deny  "tool named Task, no model"         "$(agent_ Task general-purpose "")"
+check allow "project agent copper-reviewer"     "$(agent_ Agent copper-reviewer "")"
+check allow "project agent stock-checker"       "$(agent_ Agent stock-checker "")"
+PROJ=$A HOME=$S check allow "definition with model"       "$(agent_ Agent withmodel "")"
+PROJ=$A HOME=$S check deny  "definition without model"    "$(agent_ Agent nomodel "")"
+PROJ=$A HOME=$S check deny  "definition with model: inherit" "$(agent_ Agent inherits "")"
+PROJ=$A HOME=$S check deny  "unknown type, no model"      "$(agent_ Agent no-such-agent "")"
+PROJ=$A HOME=$S check deny  "path-like type, no model"    "$(agent_ Agent ../agents/withmodel "")"
+PROJ=$A HOME=$S check allow "plugin type, model given"    "$(agent_ Agent plugin:reviewer sonnet)"
+
 echo "--- result: $([ $fail = 0 ] && echo ALL OK || echo FAILURES)"
 exit $fail

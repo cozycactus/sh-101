@@ -1,9 +1,10 @@
 #!/bin/bash
 # SH-101: страж перед действием (PreToolUse). Правила CLAUDE.md, которые нельзя забыть.
-# Подключён в .claude/settings.json на Edit|Write|MultiEdit|NotebookEdit|Bash. Проверки: .claude/hooks/test-guard.sh
+# Подключён в .claude/settings.json на Edit|Write|MultiEdit|NotebookEdit|Bash|Agent|Task. Проверки: .claude/hooks/test-guard.sh
 # Запрет или вопрос — JSON на stdout (permissionDecision deny / ask), выход 0; молчание — разрешено.
 # Чего страж не видит: правки Codex и opencode (они пишут мимо инструментов Claude); сохранение изнутри
-# файла .py (видна только сама команда); rm / mv Rev-A как источника; git add и git commit одной командой.
+# файла .py (видна только сама команда); rm / mv Rev-A как источника; git add и git commit одной командой;
+# субагентов, запущенных не инструментом Agent (Workflow, Codex, opencode); уровень effort субагента.
 
 in=$(cat)
 R=$(cd "${CLAUDE_PROJECT_DIR:-$(dirname "$0")/../..}" 2>/dev/null && pwd -P) || exit 0
@@ -43,6 +44,20 @@ case "$tool" in
       decide deny "KiCad открыт: закройте его, прежде чем менять рабочий файл $b (CLAUDE.md, правила работы с KiCad)."
     fi
     exit 0 ;;
+  Agent|Task)
+    # 8. Субагент — только с явной моделью (CLAUDE.md, «Агенты и модели»: модель указывать всегда явно)
+    m=$(jq -r '.tool_input.model // empty' <<<"$in")
+    t=$(jq -r '.tool_input.subagent_type // empty' <<<"$in")
+    [ -n "$m" ] && exit 0
+    [ "$t" = fork ] && exit 0                       # fork всегда идёт на модели родителя, model у него игнорируется
+    if [[ $t =~ ^[A-Za-z0-9_-]+$ ]]; then           # тип, у которого модель задана в его определении
+      for a in "$R/.claude/agents/$t.md" "$HOME/.claude/agents/$t.md"; do
+        [ -f "$a" ] || continue
+        fm=$(awk 'NR==1 && /^---/ {f=1; next} f && /^---/ {exit} f' "$a")
+        grep -Eq '^model:[[:space:]]*[^[:space:]]' <<<"$fm" && ! grep -Eq '^model:[[:space:]]*inherit[[:space:]]*$' <<<"$fm" && exit 0
+      done
+    fi
+    decide deny "Субагент без явной модели: укажите model (haiku / sonnet / opus) и effort по задаче (CLAUDE.md, «Агенты и модели»). Без model проходят только fork и типы с моделью в своём определении (.claude/agents/)." ;;
   Bash) ;;
   *) exit 0 ;;
 esac
