@@ -29,6 +29,11 @@
   - пройти `tools/verify.sh <proj_dir> part1|final` (код 0 — критерии выполнены, 1 — нет, 2 — не удалось проверить);
   - сделать копии в `mechanical/roland-copper/before/`;
   - убедиться, что KiCad закрыт: `pgrep -fl -i 'kicad|eeschema|pcbnew' | grep -v pgrep` ничего не выводит.
+- **Замок KiCad и pytest** — `mechanical/roland-copper/synth/tools/klock.sh <команда>` (из synth: `tools/klock.sh`). Он пропускает по одному запуску за раз между сессиями и субагентами и ждёт до 90 минут.
+  - через замок идут: `kicad-cli` и KiCad Python в любом месте репозитория, `pytest` в `mechanical/roland-copper/synth`, `python -m sc.origboard`;
+  - без замка можно: справку и версию (`--help`, `--version`), KiCad вне репозитория, `pytest` тестов control (`mechanical/roland-copper/tests`);
+  - кто держит замок: `mechanical/roland-copper/synth/work/task-13b/kicad.lock.d/what`; если замок занят, команду запускать в фоне;
+  - страж `.claude/hooks/guard.sh` отклоняет запуск без замка, но не видит запуск изнутри скрипта и `bash -c`.
 - **Инструменты:**
   - KiCad Python (pcbnew): `/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3`;
   - `kicad-cli`: `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`;
