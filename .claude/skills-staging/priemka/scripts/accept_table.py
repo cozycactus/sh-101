@@ -26,7 +26,7 @@ NGSPICE = (Path("/opt/homebrew/opt/ngspice/bin/ngspice"), Path("/usr/local/opt/n
 STEM = {"synth": "orig", "control": "control-orig"}
 DRC_FIELDS = ("errors", "warnings", "unconnected", "parity", "excluded")
 PYTEST_FIELDS = ("passed", "failed", "errors", "skipped", "deselected")
-KLOCK = TASK / "tools/klock.sh"   # the shared KiCad lock of all executors (work/task-13b/kicad.lock.d)
+KLOCK = SYNTH / "tools/klock.sh"   # the shared KiCad lock of all executors (lock folder: work/task-13b/kicad.lock.d)
 LABELS = {
     "reva": "Rev-A",
     "inputs": "inputs",

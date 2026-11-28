@@ -68,7 +68,7 @@ tools: Read, Grep, Glob, Bash, Write
 - Не сохранять плату через `Board.Save()`.
 - Не запускать `apply_model_fit.sh`, публикацию и `RESTORE.sh`.
 - Не писать в git.
-- KiCad Python запускать только через `mechanical/roland-copper/synth/work/task-13b/tools/klock.sh`.
+- KiCad Python запускать только через `mechanical/roland-copper/synth/tools/klock.sh`.
 
 Писать можно только в папку отчёта: сам отчёт, кадры, итог `accept.sh` (`accept/`), свои скрипты (`tools/`) и колоды ngspice (`sim/`).
 

@@ -22,7 +22,7 @@ check() {  # check <ожидание allow|deny|ask> <название> <json>
 edit() { jq -nc --arg t "$1" --arg f "$2" '{tool_name:$t,tool_input:{file_path:$f}}'; }
 bash_() { jq -nc --arg c "$1" '{tool_name:"Bash",tool_input:{command:$c}}'; }
 bashc() { jq -nc --arg d "$1" --arg c "$2" '{tool_name:"Bash",cwd:$d,tool_input:{command:$c}}'; }   # bashc <каталог> <команда>
-KL=mechanical/roland-copper/synth/work/task-13b/tools/klock.sh   # случаи правил 1–8 с KiCad и pytest идут через замок: правило 9 их не решает
+KL=mechanical/roland-copper/synth/tools/klock.sh   # случаи правил 1–8 с KiCad и pytest идут через замок: правило 9 их не решает
 
 if pgrep -xi 'kicad|eeschema|pcbnew' >/dev/null; then echo "KiCad открыт — закройте его и повторите"; exit 2; fi
 
@@ -105,12 +105,12 @@ check deny  "Edit tile 1U sch"                  "$(edit Edit "$R/sh101-sw-1u/sh1
 check deny  "run apply_5h.py with venv python"  "$(bash_ "cd mechanical/roland-copper && .venv/bin/python tools/apply_5h.py")"
 check deny  "run apply_5h.py with \"\$KPY\""     "$(bash_ "\"\$KPY\" tools/apply_5h.py")"
 check deny  "run apply_model_fit.sh"            "$(bash_ "synth/tools/apply_model_fit.sh sh101-control-orig/sh101-control-orig.kicad_pcb control")"
-check deny  "run publish via klock.sh"          "$(bash_ "work/task-13b/tools/klock.sh ../.venv/bin/python tools/publish_control_orig.py")"
+check deny  "run publish via klock.sh"          "$(bash_ "tools/klock.sh ../.venv/bin/python tools/publish_control_orig.py")"
 check allow "Edit candidate/ copy"              "$(edit Edit "$R/mechanical/roland-copper/candidate/sh101-control/sh-101_control_board.kicad_sch")"
 check allow "Edit work/ build"                  "$(edit Write "$R/mechanical/roland-copper/synth/work/task-13b/v-8/b.kicad_pcb")"
 check allow "Edit CLAUDE.md"                    "$(edit Edit "$R/CLAUDE.md")"
 check allow "read splice.py"                    "$(bash_ "sed -n 1,25p mechanical/roland-copper/tools/splice.py")"
-check allow "pytest test_publish_control.py"    "$(bash_ "cd mechanical/roland-copper/synth && work/task-13b/tools/klock.sh ../.venv/bin/python -m pytest tests/test_publish_control.py -q")"
+check allow "pytest test_publish_control.py"    "$(bash_ "cd mechanical/roland-copper/synth && tools/klock.sh ../.venv/bin/python -m pytest tests/test_publish_control.py -q")"
 check allow "git add apply_5h.py"               "$(bash_ "git add mechanical/roland-copper/tools/apply_5h.py")"
 check allow "grep for publish script"           "$(bash_ "grep -n publish_control_orig.py docs/x.md")"
 check allow "commit message names apply_5h.py"  "$(bash_ "git commit -m \"apply_5h.py: fix\"")"
@@ -131,10 +131,10 @@ git -C "$T" commit -qm big && echo extra >> "$T/big.bin" && git -C "$T" add big.
 PROJ=$T check allow "commit modified tracked 6 MB file" "$(bash_ "git commit -m mod")"
 
 echo "--- Bash: klock.sh (temp project with a lock script)"
-KP=$S/kproj; mkdir -p "$KP/mechanical/roland-copper/synth/work/task-13b/tools" "$KP/mechanical/roland-copper/tests" "$S/out" "$S/noklock/mechanical/roland-copper/synth"
+KP=$S/kproj; mkdir -p "$KP/mechanical/roland-copper/synth/tools" "$KP/mechanical/roland-copper/tests" "$S/out" "$S/noklock/mechanical/roland-copper/synth"
 KP=$(cd "$KP" && pwd -P); OUT=$(cd "$S/out" && pwd -P); NK=$(cd "$S/noklock" && pwd -P)
 KS=$KP/mechanical/roland-copper/synth; KC=$KP/mechanical/roland-copper
-L=work/task-13b/tools/klock.sh
+L=tools/klock.sh
 printf '#!/bin/bash\n"$@"\n' > "$KS/$L"; chmod +x "$KS/$L"
 KY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
 PY=../.venv/bin/python
@@ -164,6 +164,7 @@ kd "line continuation before pytest"         "$KS" "$PY \\"$'\n'"  -m pytest -q"
 PROJ=$KP check deny "no cwd in the input: kicad-cli"        "$(bash_ "kicad-cli pcb drc b.kicad_pcb")"
 PROJ=$KP check deny "no cwd in the input: cd synth, pytest" "$(bash_ "cd mechanical/roland-copper/synth && $PY -m pytest -q")"
 ka "pytest through the lock"                 "$KS" "$L $PY -m pytest -q 2>&1 | tail -3"
+ka "old path of the lock (a wrapper) passes"  "$KS" "work/task-13b/tools/klock.sh $PY -m pytest -q"
 ka "cd synth && lock build > log"            "$KP" "cd mechanical/roland-copper/synth && $L $PY -m sc.origboard build --out work/x > work/x.log 2>&1"
 ka "lock and KiCad Python in variables"      "$KS" "KPY=$KY; KLK=$L; \"\$KLK\" \"\$KPY\" work/task-13b/ctrl/islands_dump.py a b"
 ka "bash klock.sh kicad-cli"                 "$KP" "bash $KS/$L $K pcb drc -o d.json x.kicad_pcb"
@@ -185,7 +186,7 @@ ka "python -c imports pytest"                "$KS" "$PY -c \"import pytest; prin
 ka "<< inside quotes is not a heredoc"       "$KS" "python3 -c \"print(1 << n)\""$'\n'"$L $PY -m pytest -q"
 ka "-m \"\$(cat <<EOF)\": odd quote in body"  "$KS" $'git commit -q -m "$(cat <<\'EOF\'\nGuard: one " quote\n\npytest 613 passed\nkicad-cli pcb drc\nEOF\n)"'
 ka "-m \"\$(cat <<EOF)\": quoted && in body"  "$KS" $'git commit -q -m "$(cat <<\'EOF\'\nsay "a && pytest -q" here\npytest -q\nEOF\n)"'
-ka "text of \"\$(cat <<EOF)\" in a variable"  "$KS" $'MSG="$(cat <<\'EOF\'\npytest\nEOF\n)"; work/task-13b/tools/klock.sh ../.venv/bin/python -m pytest -q'
+ka "text of \"\$(cat <<EOF)\" in a variable"  "$KS" $'MSG="$(cat <<\'EOF\'\npytest\nEOF\n)"; tools/klock.sh ../.venv/bin/python -m pytest -q'
 kd "pytest after -m \"\$(cat <<EOF)\""        "$KS" $'git commit -q -m "$(cat <<\'EOF\'\nfix (a) and b) too\npytest -q\nEOF\n)" && pytest -q'
 kd "pytest after quotes nested in \"\$( )\""  "$KS" $'echo "$(printf \'%s\' "x")"; pytest -q'
 ka "pytest of control tests from the root"   "$KP""mechanical/roland-copper/.venv/bin/python -m pytest mechanical/roland-copper/tests -q"

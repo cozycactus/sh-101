@@ -20,7 +20,7 @@ tools: Read, Grep, Glob, Bash, Edit, Write
 - Хвост журнала `.superpowers/sdd/2026-11-15-synth-board-rev-b/progress.md`: решения R и строку «Состояние».
 
 ## Порядок
-Команды — из `mechanical/roland-copper/synth/`. KiCad, `sc.origboard` и pytest — только через `work/task-13b/tools/klock.sh`.
+Команды — из `mechanical/roland-copper/synth/`. KiCad, `sc.origboard` и pytest — только через `tools/klock.sh`.
 
 1. **Бэкап** `data/curation.json` и `data/build.json` (для control — файлы в `data/control/`) в `work/<задача>/ctrl/*-before-<решение>.json`.
 2. **Вносить группами, шлюз после каждой.** Записи — в конец своего раздела, остальной текст файла побайтно прежний. У каждого разреза и `drop` проверь, что идентификаторы разрешились и запись что-то изменила. `user_ok: "<решение>"` ставь только там, где он нужен: `drop`, `narrow`, `pad_fix`, разрез видимой меди, записи `nets`.
@@ -29,7 +29,7 @@ tools: Read, Grep, Glob, Bash, Edit, Write
    - запись требует перезапуска стадий 7–11, а бриф этого не разрешил;
    - при разрешённом перезапуске стадии сдвинулись идентификаторы или цепи вне мест правки — тогда сначала верни бэкап (`work/nets.json` и соседние файлы сохраняй до перезапуска);
    - числа шлюза не сходятся с прогнозом разбора.
-4. **Сборка:** `work/task-13b/tools/klock.sh ../.venv/bin/python -m sc.origboard build --out work/<задача>/<сборка> > work/<задача>/<сборка>.log 2>&1`. Профиль control — как указано в брифе.
+4. **Сборка:** `tools/klock.sh ../.venv/bin/python -m sc.origboard build --out work/<задача>/<сборка> > work/<задача>/<сборка>.log 2>&1`. Профиль control — как указано в брифе.
 5. **Проверки — числа бери из файлов, не из памяти:**
    - `result.json`: ошибки, неразведённые, расхождения со схемой, исключения, конфликты, `net_check`, нетлист = lock; блок `inputs` против PREV отличается только тем, что ты менял;
    - `python3 work/task-13b/ctrl/board_geo_diff.py PREV/orig.kicad_pcb НОВАЯ/orig.kicad_pcb`: вся изменённая медь лежит в окнах брифа; перечисли, что убрано, добавлено и сменило цепь;

@@ -52,7 +52,7 @@ PROJ=$T
 
 echo "--- напоминание после сборки orig"
 check context "sc.origboard build"                  "$(bash_ "cd mechanical/roland-copper/synth && ../.venv/bin/python -m sc.origboard build --out work/task-13b/v-9")" "apply_model_fit.sh <плата>.kicad_pcb synth"
-check context "sc.origboard build via klock, control" "$(bash_ "work/task-13b/tools/klock.sh ../.venv/bin/python -m sc.origboard build --profile control")" "kicad_pcb control"
+check context "sc.origboard build via klock, control" "$(bash_ "tools/klock.sh ../.venv/bin/python -m sc.origboard build --profile control")" "kicad_pcb control"
 check context "\"\$KPY\" -u -m sc.origboard build"   "$(bash_ "\"\$KPY\" -u -m sc.origboard build --no-drc")" "compare_reva_orig.py"
 check context "origboard.build() in heredoc"        "$(bash_ $'../.venv/bin/python - <<EOF\nfrom sc import origboard\norigboard.build(None)\nEOF')"
 check context "build_pcb.py --board"                "$(bash_ "\"\$KPY\" tools/build_pcb.py --board work/doc.json --out work/v-9/orig.kicad_pcb")" "(work/v-9/orig.kicad_pcb)"
@@ -64,9 +64,9 @@ check silent  "grep for the build command"          "$(bash_ "grep -n 'python -m
 check silent  "pytest test_build.py"                "$(bash_ "../.venv/bin/python -m pytest tests/test_build.py -q")"
 
 echo "--- после publish_control_orig.py"
-check silent  "publish, board has models-fit"       "$(bash_ "work/task-13b/tools/klock.sh ../.venv/bin/python tools/publish_control_orig.py --ref work/task-C4/build/w-2")"
+check silent  "publish, board has models-fit"       "$(bash_ "tools/klock.sh ../.venv/bin/python tools/publish_control_orig.py --ref work/task-C4/build/w-2")"
 echo "(no models)" > "$T/sh101-control-orig/sh101-control-orig.kicad_pcb"
-check context "publish, board without models-fit"   "$(bash_ "work/task-13b/tools/klock.sh ../.venv/bin/python tools/publish_control_orig.py --ref work/task-C4/build/w-2")" "3D-модели не подогнаны"
+check context "publish, board without models-fit"   "$(bash_ "tools/klock.sh ../.venv/bin/python tools/publish_control_orig.py --ref work/task-C4/build/w-2")" "3D-модели не подогнаны"
 check silent  "publish --dry-run"                   "$(bash_ "../.venv/bin/python tools/publish_control_orig.py --dry-run")"
 check silent  "publish && apply_model_fit.sh"       "$(bash_ "python3 tools/publish_control_orig.py && tools/apply_model_fit.sh $T/sh101-control-orig/sh101-control-orig.kicad_pcb control")"
 check silent  "grep for publish script"             "$(bash_ "grep -n publish_control_orig.py docs/x.md")"

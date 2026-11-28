@@ -32,7 +32,8 @@ RUN='(^|[;&|(]) *([A-Za-z_][A-Za-z0-9_]*=[^ ]* +)*'        # место запу
 INTERP='("?\$[A-Za-z_][A-Za-z0-9_]*"? +|[^ ;&|]*(python[0-9.]*|bash|sh) +)*'   # "$KPY", .venv/bin/python, bash, klock.sh
 SCRIPT='([^ ;&|]*/)?(apply_[[:alnum:]_]+\.(py|sh)|publish_[[:alnum:]_]+\.py)( |$|[;&|)])'
 SYNTH=mechanical/roland-copper/synth
-KLOCK=work/task-13b/tools/klock.sh                           # замок KiCad / pytest, путь от $SYNTH
+KLOCK=tools/klock.sh                                         # замок KiCad / pytest, путь от $SYNTH
+KLOCKD=work/task-13b/kicad.lock.d                            # папка замка (pid, what), путь от $SYNTH
 
 case "$tool" in
   Edit|Write|MultiEdit|NotebookEdit)
@@ -118,14 +119,14 @@ if hasg "$G +commit"; then
 fi
 
 # 9. KiCad, сборка orig и pytest в synth — только через замок klock.sh: один запуск за раз между сессиями.
-#    Пока файла замка в проекте нет (он лежит в неотслеживаемой work/), правило молчит.
+#    Если файла замка в проекте нет, правило молчит. Старый путь work/task-13b/tools/klock.sh — обёртка, тоже проходит.
 if [ -x "$R/$SYNTH/$KLOCK" ] && grep -Eqi 'kicad|pytest|py\.test|sc\.origboard' <<<"$c"; then
   cwd=$(jq -r '.cwd // empty' <<<"$in")
   [ -n "$cwd" ] && [ -d "$cwd" ] && cwd=$(cd "$cwd" 2>/dev/null && pwd -P)
   k=$(GUARD_CWD=$cwd GUARD_ROOT=$R perl "$(dirname "$0")/guard-klock.pl" <<<"$c" 2>/dev/null)
   if [ -n "$k" ]; then
     busy=""
-    w="$R/$SYNTH/$(dirname "$(dirname "$KLOCK")")/kicad.lock.d/what"
+    w="$R/$SYNTH/$KLOCKD/what"
     [ -f "$w" ] && busy=" Замок сейчас занят ($(head -c 160 "$w" | tr '\n' ' ')): команда будет ждать, запускайте её в фоне."
     decide deny "Запуск без замка: $k. KiCad, сборка orig и pytest в synth идут только через klock.sh, по одному запуску за раз. Поставьте перед этой командой $R/$SYNTH/$KLOCK (из synth: $KLOCK).$busy"
   fi

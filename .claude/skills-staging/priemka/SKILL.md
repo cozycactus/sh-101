@@ -69,7 +69,7 @@ synth: публикации ещё нет (Task 14a). Для control:
 3. **Сводка посадки** (корень): `bash .claude/skills/priemka/scripts/fit_summary.sh mechanical/roland-copper/synth/<путь из run_fit> <прошлый итог опубликованной платы>`. Код 1 — появились новые невходящие выводы или выводы без модели: не публикуй.
 4. **KiCad закрыт:** `pgrep -fl -i 'kicad|eeschema|pcbnew' | grep -v pgrep` ничего не выводит.
 5. **Публикация** (synth), сначала с `--dry-run`, затем без него:
-   `work/task-13b/tools/klock.sh ../.venv/bin/python tools/publish_control_orig.py --ref <сборка, принятая в A>`
+   `tools/klock.sh ../.venv/bin/python tools/publish_control_orig.py --ref <сборка, принятая в A>`
    - Скрипт пересобирает плату в `work/task-C4/build/pub-N/` и сверяет DRC, parity и counts с `--ref`.
    - Он подгоняет 3D сам и кладёт заменённые файлы проекта в `pub-N/before/`.
 6. **После публикации:**
