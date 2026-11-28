@@ -2745,24 +2745,24 @@
    "ref": "C64",
    "roland_ref": "C64",
    "value": "1u 50V",
-   "fpid": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+   "fpid": "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm",
    "side": "F",
-   "status": "moved",
-   "reason": "решение R16: как на нынешней control (справа от RV21 у узла KYBD), смещение RV21 между нынешней control и Roland: (-2.258, +37.043) мм; отверстий Roland на этом месте нет — медь подгоняется (C-4)",
+   "status": "roland",
+   "reason": "R54 (user 25.11.2026, C-4 package part 1) Q2-A: C64 on the Roland place -- C64.1 (+14V) in the Roland hole k3398_1784 (the +14V track t0240, bridge to U18.8), C64.2 (GNDPWR) a new hole 2.5 mm north in the GNDPWR pour pz27 (overlap 0.19 mm2, 0.61 mm to +14V); ESS leads bent 1.5 -> 2.5 mm, footprint P2.50; cancels R16 (was kind moved at (428.24, 212.54))",
    "value_mm": null,
-   "x": 428.2417,
-   "y": 212.5425,
-   "kicad_rot": 270.0,
-   "rot_cw": 90.0,
+   "x": 412.90956,
+   "y": 216.93135,
+   "kicad_rot": 90.0,
+   "rot_cw": 270.0,
    "rot_changed": false,
    "centroid": [
-    428.2417,
-    213.5425
+    412.90956,
+    215.68135
    ],
    "pred_centre": null,
    "pred_dist_mm": null,
    "n_pins": 2,
-   "n_found": 0,
+   "n_found": 1,
    "centre_err_mm": null,
    "rot_err_deg": null,
    "rot_span_mm": null,
@@ -2774,19 +2774,19 @@
    "pins": [
     {
      "num": "1",
-     "x": 428.2417,
-     "y": 212.5425,
-     "hole": null,
-     "kind": "moved",
-     "dev": null,
-     "own_hole": false
+     "x": 412.90956,
+     "y": 216.93135,
+     "hole": "k3398_1784",
+     "kind": "hole",
+     "dev": 0.0,
+     "own_hole": true
     },
     {
      "num": "2",
-     "x": 428.2417,
-     "y": 214.5425,
+     "x": 412.90956,
+     "y": 214.43135,
      "hole": null,
-     "kind": "moved",
+     "kind": "new_hole",
      "dev": null,
      "own_hole": false
     }
@@ -2796,34 +2796,7 @@
     175.5
    ],
    "board_kicad_rot": 270.0,
-   "kind": "moved",
-   "moved": {
-    "anchor": "RV21",
-    "offset_mm": [
-     -2.2583,
-     37.0425
-    ],
-    "anchor_board_actuator": [
-     422.6929,
-     186.702
-    ],
-    "anchor_roland_actuator": [
-     420.4346,
-     223.7445
-    ],
-    "old_roland_place_rc_mm": [
-     415.5,
-     177.9
-    ],
-    "mask_check": {
-     "pin_to_copper_mm": [
-      0.0,
-      1.36
-     ],
-     "body_circle_copper_frac": 0.143,
-     "body_diameter_mm": 5.0
-    }
-   }
+   "kind": "roland"
   },
   {
    "ref": "C162",
@@ -3016,10 +2989,10 @@
    "status": "out",
    "reason": "все выводы нашли отверстие, но поворот 2.51°",
    "value_mm": 0.066,
-   "x": 61.269,
+   "x": 63.809,
    "y": 263.3633,
-   "kicad_rot": 0,
-   "rot_cw": 0,
+   "kicad_rot": 180,
+   "rot_cw": 180,
    "rot_changed": false,
    "centroid": [
     62.539,
@@ -3043,18 +3016,18 @@
    "pins": [
     {
      "num": "1",
-     "x": 61.269,
+     "x": 63.809,
      "y": 263.3633,
-     "hole": "k0503_2167",
+     "hole": "k0523_2168",
      "kind": "hole",
      "dev": 0.066,
      "own_hole": true
     },
     {
      "num": "2",
-     "x": 63.809,
+     "x": 61.269,
      "y": 263.3633,
-     "hole": "k0523_2168",
+     "hole": "k0503_2167",
      "kind": "hole",
      "dev": 0.066,
      "own_hole": true
@@ -3066,7 +3039,8 @@
    ],
    "board_kicad_rot": 0,
    "kind": "generic",
-   "prediction": "tab pair (the board place of D37 is a placeholder)"
+   "prediction": "tab pair (the board place of D37 is a placeholder)",
+   "r54": "R54 (user 25.11.2026, C-4 package part 1) Q7-A: turned 180 deg -- D37.1 (D36-A) on the right hole k0523_2168 (the D36-A track goes under the LED sign into the right pad on both scans), D37.2 (D37-A) on the left k0503_2167; was kicad_rot 0 (pin 1 left)"
   },
   {
    "ref": "D38",
@@ -5625,7 +5599,7 @@
    "status": "other_pins",
    "reason": "движок Bourns PTA3043: корпус 45 × 9 мм против ALPS 38 × 7 мм у Roland, выводы и лапки в других местах; середина хода и ось рычага — на корпусе Roland (правило R48: линия лапок + нарисованный контур); выводы до 5.21 мм от отверстий Roland; ось на общей линии y 223.744 (R16), сдвиг +0.440 мм от рисунка Roland, лапки до 7.29 мм",
    "value_mm": 5.21,
-   "x": 92.0088,
+   "x": 92.0488,
    "y": 245.4945,
    "kicad_rot": 90.0,
    "rot_cw": 270.0,
@@ -5637,7 +5611,7 @@
    "actuator": {
     "kind": "lever",
     "centre": [
-     93.75881057904309,
+     93.79881057904309,
      223.7445024283885
     ],
     "direction": -89.84273149156363,
@@ -5650,7 +5624,7 @@
     1.75
    ],
    "centroid": [
-    93.5088,
+    93.5488,
     226.8516
    ],
    "n_pins": 3,
@@ -5677,7 +5651,7 @@
    "pins": [
     {
      "num": "",
-     "x": 98.0088,
+     "x": 98.0488,
      "y": 241.3445,
      "role": "lug",
      "own_hole": false,
@@ -5685,7 +5659,7 @@
     },
     {
      "num": "",
-     "x": 89.5088,
+     "x": 89.5488,
      "y": 240.1445,
      "role": "lug",
      "own_hole": false,
@@ -5694,7 +5668,7 @@
     },
     {
      "num": "",
-     "x": 89.5088,
+     "x": 89.5488,
      "y": 207.3445,
      "role": "lug",
      "own_hole": false,
@@ -5703,7 +5677,7 @@
     },
     {
      "num": "",
-     "x": 98.0088,
+     "x": 98.0488,
      "y": 206.1445,
      "role": "lug",
      "own_hole": false,
@@ -5711,7 +5685,7 @@
     },
     {
      "num": "1",
-     "x": 92.0088,
+     "x": 92.0488,
      "y": 245.4945,
      "role": "pin",
      "own_hole": false,
@@ -5720,7 +5694,7 @@
     },
     {
      "num": "2",
-     "x": 95.5088,
+     "x": 95.5488,
      "y": 245.4945,
      "role": "pin",
      "own_hole": false,
@@ -5729,14 +5703,23 @@
     },
     {
      "num": "3",
-     "x": 92.0088,
+     "x": 92.0488,
      "y": 201.9945,
      "role": "pin",
      "own_hole": false,
      "dev": 5.2096,
      "roland_target": 2
     }
-   ]
+   ],
+   "c4n_shift": {
+    "dx_mm": 0.04,
+    "axis": "board +x (across the slider axis)",
+    "decision": "R50",
+    "x_before": 92.0088,
+    "why": "R50 (user 25.11, qC4-g-09 «поперечный сдвиг движков»: «сдвинуть все четыре»): courtyard clear of the Roland resistor (work/task-C4/g2/g09-shift.json min_dx)",
+    "task": "C4-n (25.11)",
+    "note": "dev / max_pin_dev_mm / value_mm are of the C-2 pose (before the shift); board_xy is the place on the source board sh101-control and does not move; re-running tools/place_control.py drops this shift (apply work/task-C4/n/shift.py again)"
+   }
   },
   {
    "ref": "RV11",
@@ -6240,7 +6223,7 @@
    "status": "other_pins",
    "reason": "движок Bourns PTA3043: корпус 45 × 9 мм против ALPS 38 × 7 мм у Roland, выводы и лапки в других местах; середина хода и ось рычага — на корпусе Roland (правило R48: линия лапок + нарисованный контур); выводы до 5.27 мм от отверстий Roland; ось на общей линии y 223.744 (R16), сдвиг +0.104 мм от рисунка Roland, лапки до 7.45 мм",
    "value_mm": 5.267,
-   "x": 282.3059,
+   "x": 282.5259,
    "y": 245.4945,
    "kicad_rot": 90.0,
    "rot_cw": 270.0,
@@ -6252,7 +6235,7 @@
    "actuator": {
     "kind": "lever",
     "centre": [
-     284.05594142004423,
+     284.27594142004426,
      223.7445024283885
     ],
     "direction": -90.0177283448666,
@@ -6265,7 +6248,7 @@
     1.75
    ],
    "centroid": [
-    283.8059,
+    284.0259,
     226.8516
    ],
    "n_pins": 3,
@@ -6292,7 +6275,7 @@
    "pins": [
     {
      "num": "",
-     "x": 288.3059,
+     "x": 288.5259,
      "y": 241.3445,
      "role": "lug",
      "own_hole": false,
@@ -6300,7 +6283,7 @@
     },
     {
      "num": "",
-     "x": 279.8059,
+     "x": 280.0259,
      "y": 240.1445,
      "role": "lug",
      "own_hole": false,
@@ -6309,7 +6292,7 @@
     },
     {
      "num": "",
-     "x": 279.8059,
+     "x": 280.0259,
      "y": 207.3445,
      "role": "lug",
      "own_hole": false,
@@ -6318,7 +6301,7 @@
     },
     {
      "num": "",
-     "x": 288.3059,
+     "x": 288.5259,
      "y": 206.1445,
      "role": "lug",
      "own_hole": false,
@@ -6326,7 +6309,7 @@
     },
     {
      "num": "1",
-     "x": 282.3059,
+     "x": 282.5259,
      "y": 245.4945,
      "role": "pin",
      "own_hole": false,
@@ -6335,7 +6318,7 @@
     },
     {
      "num": "2",
-     "x": 285.8059,
+     "x": 286.0259,
      "y": 245.4945,
      "role": "pin",
      "own_hole": false,
@@ -6344,14 +6327,23 @@
     },
     {
      "num": "3",
-     "x": 282.3059,
+     "x": 282.5259,
      "y": 201.9945,
      "role": "pin",
      "own_hole": false,
      "dev": 5.2672,
      "roland_target": 2
     }
-   ]
+   ],
+   "c4n_shift": {
+    "dx_mm": 0.22,
+    "axis": "board +x (across the slider axis)",
+    "decision": "R50",
+    "x_before": 282.3059,
+    "why": "R50 (user 25.11, qC4-g-09 «поперечный сдвиг движков»: «сдвинуть все четыре»): courtyard clear of the Roland resistor (work/task-C4/g2/g09-shift.json min_dx)",
+    "task": "C4-n (25.11)",
+    "note": "dev / max_pin_dev_mm / value_mm are of the C-2 pose (before the shift); board_xy is the place on the source board sh101-control and does not move; re-running tools/place_control.py drops this shift (apply work/task-C4/n/shift.py again)"
+   }
   },
   {
    "ref": "RV16",
@@ -6363,7 +6355,7 @@
    "status": "other_pins",
    "reason": "движок Bourns PTA3043: корпус 45 × 9 мм против ALPS 38 × 7 мм у Roland, выводы и лапки в других местах; середина хода и ось рычага — на корпусе Roland (правило R48: линия лапок + нарисованный контур); выводы до 5.39 мм от отверстий Roland; ось на общей линии y 223.744 (R16), сдвиг -0.180 мм от рисунка Roland, лапки до 7.63 мм",
    "value_mm": 5.387,
-   "x": 326.7043,
+   "x": 326.9243,
    "y": 245.4945,
    "kicad_rot": 90.0,
    "rot_cw": 270.0,
@@ -6375,7 +6367,7 @@
    "actuator": {
     "kind": "lever",
     "centre": [
-     328.4543060118227,
+     328.67430601182275,
      223.7445024283885
     ],
     "direction": -90.4067210639957,
@@ -6388,7 +6380,7 @@
     1.75
    ],
    "centroid": [
-    328.2043,
+    328.4243,
     226.8516
    ],
    "n_pins": 3,
@@ -6415,7 +6407,7 @@
    "pins": [
     {
      "num": "",
-     "x": 332.7043,
+     "x": 332.9243,
      "y": 241.3445,
      "role": "lug",
      "own_hole": false,
@@ -6423,7 +6415,7 @@
     },
     {
      "num": "",
-     "x": 324.2043,
+     "x": 324.4243,
      "y": 240.1445,
      "role": "lug",
      "own_hole": false,
@@ -6432,7 +6424,7 @@
     },
     {
      "num": "",
-     "x": 324.2043,
+     "x": 324.4243,
      "y": 207.3445,
      "role": "lug",
      "own_hole": false,
@@ -6441,7 +6433,7 @@
     },
     {
      "num": "",
-     "x": 332.7043,
+     "x": 332.9243,
      "y": 206.1445,
      "role": "lug",
      "own_hole": false,
@@ -6449,7 +6441,7 @@
     },
     {
      "num": "1",
-     "x": 326.7043,
+     "x": 326.9243,
      "y": 245.4945,
      "role": "pin",
      "own_hole": false,
@@ -6458,7 +6450,7 @@
     },
     {
      "num": "2",
-     "x": 330.2043,
+     "x": 330.4243,
      "y": 245.4945,
      "role": "pin",
      "own_hole": false,
@@ -6467,14 +6459,23 @@
     },
     {
      "num": "3",
-     "x": 326.7043,
+     "x": 326.9243,
      "y": 201.9945,
      "role": "pin",
      "own_hole": false,
      "dev": 5.3871,
      "roland_target": 2
     }
-   ]
+   ],
+   "c4n_shift": {
+    "dx_mm": 0.22,
+    "axis": "board +x (across the slider axis)",
+    "decision": "R50",
+    "x_before": 326.7043,
+    "why": "R50 (user 25.11, qC4-g-09 «поперечный сдвиг движков»: «сдвинуть все четыре»): courtyard clear of the Roland resistor (work/task-C4/g2/g09-shift.json min_dx)",
+    "task": "C4-n (25.11)",
+    "note": "dev / max_pin_dev_mm / value_mm are of the C-2 pose (before the shift); board_xy is the place on the source board sh101-control and does not move; re-running tools/place_control.py drops this shift (apply work/task-C4/n/shift.py again)"
+   }
   },
   {
    "ref": "RV17",
@@ -6486,7 +6487,7 @@
    "status": "other_pins",
    "reason": "движок Bourns PTA3043: корпус 45 × 9 мм против ALPS 38 × 7 мм у Roland, выводы и лапки в других местах; середина хода и ось рычага — на корпусе Roland (правило R48: линия лапок + нарисованный контур); выводы до 5.48 мм от отверстий Roland; ось на общей линии y 223.744 (R16), сдвиг -0.286 мм от рисунка Roland, лапки до 7.80 мм",
    "value_mm": 5.481,
-   "x": 352.1318,
+   "x": 351.9318,
    "y": 245.4945,
    "kicad_rot": 90.0,
    "rot_cw": 270.0,
@@ -6498,7 +6499,7 @@
    "actuator": {
     "kind": "lever",
     "centre": [
-     353.8817980109432,
+     353.6817980109432,
      223.7445024283885
     ],
     "direction": -90.27672354106083,
@@ -6511,7 +6512,7 @@
     1.75
    ],
    "centroid": [
-    353.6318,
+    353.4318,
     226.8516
    ],
    "n_pins": 3,
@@ -6538,7 +6539,7 @@
    "pins": [
     {
      "num": "",
-     "x": 358.1318,
+     "x": 357.9318,
      "y": 241.3445,
      "role": "lug",
      "own_hole": false,
@@ -6546,7 +6547,7 @@
     },
     {
      "num": "",
-     "x": 349.6318,
+     "x": 349.4318,
      "y": 240.1445,
      "role": "lug",
      "own_hole": false,
@@ -6555,7 +6556,7 @@
     },
     {
      "num": "",
-     "x": 349.6318,
+     "x": 349.4318,
      "y": 207.3445,
      "role": "lug",
      "own_hole": false,
@@ -6564,7 +6565,7 @@
     },
     {
      "num": "",
-     "x": 358.1318,
+     "x": 357.9318,
      "y": 206.1445,
      "role": "lug",
      "own_hole": false,
@@ -6572,7 +6573,7 @@
     },
     {
      "num": "1",
-     "x": 352.1318,
+     "x": 351.9318,
      "y": 245.4945,
      "role": "pin",
      "own_hole": false,
@@ -6581,7 +6582,7 @@
     },
     {
      "num": "2",
-     "x": 355.6318,
+     "x": 355.4318,
      "y": 245.4945,
      "role": "pin",
      "own_hole": false,
@@ -6590,14 +6591,24 @@
     },
     {
      "num": "3",
-     "x": 352.1318,
+     "x": 351.9318,
      "y": 201.9945,
      "role": "pin",
      "own_hole": false,
      "dev": 5.4805,
      "roland_target": 2
     }
-   ]
+   ],
+   "c4n_shift": {
+    "dx_mm": -0.2,
+    "axis": "board +x (across the slider axis)",
+    "decision": "R52",
+    "x_before": 352.1318,
+    "why": "R52 (user 25.11, R184 x RV17 / CMH15 x RV24: «малый сдвиг движков»): RV17 west 0.2 mm (body off R184 / R186), RV24 east 0.1 mm (0.517 mm to the ISO 7380 head of CMH15); only the new part moves",
+    "task": "C4-n (25.11)",
+    "note": "dev / max_pin_dev_mm / value_mm are of the C-2 pose (before the shift); board_xy is the place on the source board sh101-control and does not move; re-running tools/place_control.py drops this shift (apply work/task-C4/n/shift.py again)",
+    "applied": "Task C4-p (25.11): applied together with the B.Cu +15V detour around lug 3 (curation c4p-rv17-p15v-detour-*; qC4-n-01 answer A of the orchestrator, R44 class)"
+   }
   },
   {
    "ref": "RV18",
@@ -6609,7 +6620,7 @@
    "status": "other_pins",
    "reason": "движок Bourns PTA3043: корпус 45 × 9 мм против ALPS 38 × 7 мм у Roland, выводы и лапки в других местах; середина хода и ось рычага — на корпусе Roland (правило R48: линия лапок + нарисованный контур); выводы до 5.44 мм от отверстий Roland; ось на общей линии y 223.744 (R16), сдвиг -0.260 мм от рисунка Roland, лапки до 7.71 мм",
    "value_mm": 5.438,
-   "x": 367.2138,
+   "x": 367.4938,
    "y": 245.4945,
    "kicad_rot": 90.0,
    "rot_cw": 270.0,
@@ -6621,7 +6632,7 @@
    "actuator": {
     "kind": "lever",
     "centre": [
-     368.96382930156415,
+     369.2438293015641,
      223.7445024283885
     ],
     "direction": -90.18272530474847,
@@ -6634,7 +6645,7 @@
     1.75
    ],
    "centroid": [
-    368.7138,
+    368.9938,
     226.8516
    ],
    "n_pins": 3,
@@ -6661,7 +6672,7 @@
    "pins": [
     {
      "num": "",
-     "x": 373.2138,
+     "x": 373.4938,
      "y": 241.3445,
      "role": "lug",
      "own_hole": false,
@@ -6669,7 +6680,7 @@
     },
     {
      "num": "",
-     "x": 364.7138,
+     "x": 364.9938,
      "y": 240.1445,
      "role": "lug",
      "own_hole": false,
@@ -6678,7 +6689,7 @@
     },
     {
      "num": "",
-     "x": 364.7138,
+     "x": 364.9938,
      "y": 207.3445,
      "role": "lug",
      "own_hole": false,
@@ -6687,7 +6698,7 @@
     },
     {
      "num": "",
-     "x": 373.2138,
+     "x": 373.4938,
      "y": 206.1445,
      "role": "lug",
      "own_hole": false,
@@ -6695,7 +6706,7 @@
     },
     {
      "num": "1",
-     "x": 367.2138,
+     "x": 367.4938,
      "y": 245.4945,
      "role": "pin",
      "own_hole": false,
@@ -6704,7 +6715,7 @@
     },
     {
      "num": "2",
-     "x": 370.7138,
+     "x": 370.9938,
      "y": 245.4945,
      "role": "pin",
      "own_hole": false,
@@ -6713,14 +6724,23 @@
     },
     {
      "num": "3",
-     "x": 367.2138,
+     "x": 367.4938,
      "y": 201.9945,
      "role": "pin",
      "own_hole": false,
      "dev": 5.4383,
      "roland_target": 2
     }
-   ]
+   ],
+   "c4n_shift": {
+    "dx_mm": 0.28,
+    "axis": "board +x (across the slider axis)",
+    "decision": "R50",
+    "x_before": 367.2138,
+    "why": "R50 (user 25.11, qC4-g-09 «поперечный сдвиг движков»: «сдвинуть все четыре»): courtyard clear of the Roland resistor (work/task-C4/g2/g09-shift.json min_dx)",
+    "task": "C4-n (25.11)",
+    "note": "dev / max_pin_dev_mm / value_mm are of the C-2 pose (before the shift); board_xy is the place on the source board sh101-control and does not move; re-running tools/place_control.py drops this shift (apply work/task-C4/n/shift.py again)"
+   }
   },
   {
    "ref": "RV19",
@@ -7331,7 +7351,7 @@
    "status": "other_pins",
    "reason": "движок Bourns PTA3043: корпус 45 × 9 мм против ALPS 38 × 7 мм у Roland, выводы и лапки в других местах; середина хода и ось рычага — на корпусе Roland (правило R48: линия лапок + нарисованный контур); выводы до 5.60 мм от отверстий Roland; ось на общей линии y 223.744 (R16), сдвиг -0.287 мм от рисунка Roland, лапки до 7.75 мм",
    "value_mm": 5.598,
-   "x": 523.2293,
+   "x": 523.3293,
    "y": 245.4945,
    "kicad_rot": 90.0,
    "rot_cw": 270.0,
@@ -7343,7 +7363,7 @@
    "actuator": {
     "kind": "lever",
     "centre": [
-     524.9792543778107,
+     525.0792543778107,
      223.7445024283885
     ],
     "direction": -90.20372491273075,
@@ -7356,7 +7376,7 @@
     1.75
    ],
    "centroid": [
-    524.7293,
+    524.8293,
     226.8516
    ],
    "n_pins": 3,
@@ -7383,7 +7403,7 @@
    "pins": [
     {
      "num": "",
-     "x": 529.2293,
+     "x": 529.3293,
      "y": 241.3445,
      "role": "lug",
      "own_hole": false,
@@ -7391,7 +7411,7 @@
     },
     {
      "num": "",
-     "x": 520.7293,
+     "x": 520.8293,
      "y": 240.1445,
      "role": "lug",
      "own_hole": false,
@@ -7400,7 +7420,7 @@
     },
     {
      "num": "",
-     "x": 520.7293,
+     "x": 520.8293,
      "y": 207.3445,
      "role": "lug",
      "own_hole": false,
@@ -7409,7 +7429,7 @@
     },
     {
      "num": "",
-     "x": 529.2293,
+     "x": 529.3293,
      "y": 206.1445,
      "role": "lug",
      "own_hole": false,
@@ -7417,7 +7437,7 @@
     },
     {
      "num": "1",
-     "x": 523.2293,
+     "x": 523.3293,
      "y": 245.4945,
      "role": "pin",
      "own_hole": false,
@@ -7426,7 +7446,7 @@
     },
     {
      "num": "2",
-     "x": 526.7293,
+     "x": 526.8293,
      "y": 245.4945,
      "role": "pin",
      "own_hole": false,
@@ -7435,14 +7455,23 @@
     },
     {
      "num": "3",
-     "x": 523.2293,
+     "x": 523.3293,
      "y": 201.9945,
      "role": "pin",
      "own_hole": false,
      "dev": 5.598,
      "roland_target": 2
     }
-   ]
+   ],
+   "c4n_shift": {
+    "dx_mm": 0.1,
+    "axis": "board +x (across the slider axis)",
+    "decision": "R52",
+    "x_before": 523.2293,
+    "why": "R52 (user 25.11, R184 x RV17 / CMH15 x RV24: «малый сдвиг движков»): RV17 west 0.2 mm (body off R184 / R186), RV24 east 0.1 mm (0.517 mm to the ISO 7380 head of CMH15); only the new part moves",
+    "task": "C4-n (25.11)",
+    "note": "dev / max_pin_dev_mm / value_mm are of the C-2 pose (before the shift); board_xy is the place on the source board sh101-control and does not move; re-running tools/place_control.py drops this shift (apply work/task-C4/n/shift.py again)"
+   }
   },
   {
    "ref": "RV25",
@@ -10032,14 +10061,6 @@
    ]
   },
   {
-   "id": "k3398_1784",
-   "kind": "hole",
-   "xy_mm": [
-    412.91,
-    216.931
-   ]
-  },
-  {
    "id": "k3398_1613",
    "kind": "hole",
    "xy_mm": [
@@ -11197,9 +11218,7 @@
   "placed": 73,
   "panel": 23,
   "generic": 49,
-  "moved": [
-   "C64"
-  ],
+  "moved": [],
   "no_twin": {
    "connectors": 6,
    "holes": 7,
@@ -11211,10 +11230,10 @@
   "status": {
    "ok": 38,
    "partial": 6,
-   "moved": 1,
    "other_pins": 25,
    "out": 2,
-   "not_found": 1
+   "not_found": 1,
+   "roland": 1
   },
   "acceptance_E7": {
    "parts_with_visible_pins": 40,

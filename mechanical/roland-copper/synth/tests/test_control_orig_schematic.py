@@ -12,7 +12,13 @@ Acceptance (brief task-C3.md, step 4):
 - compare.py (page 9 vs netlist, through cmp/compare_orig.py): the same differences as the current control, except S1 is
   no longer missing (and P/CMH are listed as extra parts, S1 gets a value line); the merge of poles 2 and 3 is an explicit
   decision of the wrapper (R18), not a difference;
-- text-level edit: every top-level block of control outside J/H symbols is in control-orig byte for byte, in order.
+- text-level edit: every top-level block of control outside J/H symbols is in control-orig byte for byte, in order;
+- Task C4-h, decision R45 (user, 24 Nov 2026; errata of the sheet + Roland copper): RV15.1 on GNDPWR (control: +5V), RV18.1
+  on +5V (control: GNDPWR) -- the power symbols #PWR024 / #PWR030 change places; nothing else of the netlist changes.
+- Task C4-w, decision R54 (user, 25 Nov 2026): Q1-A -- R196 / R197 / S6.3 as on the Roland drawing: J6-Pin_3 = {P85, R190.1,
+  RV19.3, R197.2}, a new automatic net Net-(R196-Pad2) = {R196.2, R197.1, S6.3} (Rev-A: R196.2 / R197.1 on J6-Pin_3, R197.2 /
+  S6.3 on Net-(R197-Pad2)); six wires get new end points, one junction is added. Q2-A -- C64 footprint
+  CP_Radial_D5.0mm_P2.50mm (parity needs the board footprint = the symbol's).
 """
 import collections
 import hashlib
@@ -58,6 +64,13 @@ EXPLAINED_GONE = {
     ("unconnected_wire_endpoint", ("Vertical Wire, length 1.27 mm",)): "old P6 wire, now on S1 pole 2 ON throw (pin 6)",
 }
 EXPLAINED_NEW = {}
+R45_MOVE = {("RV15", "1"): ("+5V", "GNDPWR"), ("RV18", "1"): ("GNDPWR", "+5V")}     # pin: (control net, control-orig net)
+R45_PWR = {"#PWR024": ("power:GNDPWR", "469.9 284.48 0"), "#PWR030": ("sh-101:+5V", "585.47 287.02 180")}
+R54_MOVE = {("R196", "2"): ("Net-(J6-Pin_3)", "Net-(R197-Pad2)"), ("R197", "1"): ("Net-(J6-Pin_3)", "Net-(R197-Pad2)"),
+            ("R197", "2"): ("Net-(R197-Pad2)", "Net-(J6-Pin_3)")}          # pin: (control net, its group in control orig)
+R54_RENAME = {"Net-(R197-Pad2)": "Net-(R196-Pad2)"}    # the S6.3 group's automatic name in control orig (R196.2 joins it)
+R54_NETS = {"Net-(J6-Pin_3)": {"P85.1", "R190.1", "RV19.3", "R197.2"}, "Net-(R196-Pad2)": {"R196.2", "R197.1", "S6.3"}}
+R54_C64 = ("C64", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", "Capacitor_THT:CP_Radial_D5.0mm_P2.50mm")
 
 
 def run(cmd, **kw):
@@ -103,10 +116,19 @@ def test_wire_pads_are_the_51_ribbon_contacts(pads):
 def test_project_files():
     gen, _ = mc.files()
     for n, b in gen.items():
-        assert (OUT_DIR / n).read_bytes() == b, n            # generator reproduces every file byte for byte
-    # Task 13b-rules: the control board takes the euro .kicad_dru (the synth scan rules / Roland courtyard list are not its own)
-    assert gen[f"{mc.NAME}.kicad_dru"] == mc.class_dru((REPO / "sh101-synth-rb-euro" / "sh101-synth-rb-euro.kicad_dru").read_bytes())   # + the class widths 0.3 / 0.25 (13b-3e)
-    assert b"RB scan gap" not in gen[f"{mc.NAME}.kicad_dru"] and b"RB Roland courtyards" not in gen[f"{mc.NAME}.kicad_dru"]
+        have = (OUT_DIR / n).read_bytes()
+        if n == f"{mc.NAME}.kicad_pro":                      # Task C4-s2: the published project carries the board's DRC
+            d = json.loads(have)                             # exclusions (tools/publish_control_orig.py); the rest is the
+            d["board"]["design_settings"]["drc_exclusions"] = []    # generator's byte for byte
+            have = (json.dumps(d, indent=2, ensure_ascii=False) + "\n").encode()
+        assert have == b, n                                  # generator reproduces every file byte for byte
+    # Task 13b-rules: the control board takes the euro .kicad_dru (the synth scan rules are not its own); Task C4-e: + the
+    # Roland courtyard rule with the control list of Roland parts (synth's list is not its own)
+    euro = mc.class_dru((REPO / "sh101-synth-rb-euro" / "sh101-synth-rb-euro.kicad_dru").read_bytes())   # + the class widths 0.3 / 0.25 (13b-3e)
+    part = (b"\n" + mc.CONTROL_RULES_PART.read_bytes()) if mc.CONTROL_RULES_PART.exists() else b""   # Task C4-c2
+    assert gen[f"{mc.NAME}.kicad_dru"] == euro + b"\n" + mc.courtyard_rule().encode() + part
+    assert b"RB scan gap" not in gen[f"{mc.NAME}.kicad_dru"]
+    assert gen[f"{mc.NAME}.kicad_dru"].count(b'(rule "RB Roland courtyards on Roland places"') == 1
     for t in ("fp-lib-table", "sym-lib-table"):
         s = gen[t].decode()
         assert "${KIPRJMOD}/../lib/" in s and "${KIPRJMOD}/../mechanical/roland-copper/synth/lib/sh101-rb." in s
@@ -162,6 +184,12 @@ def test_text_level_edit():
     for k in sr.kids:
         if k.head == "symbol" and re.fullmatch(r"[JH]\d+", k.prop("Reference") or ""):
             continue
+        if k.head == "symbol" and (k.prop("Reference") or "") in R45_PWR:
+            continue                                          # R45: replaced in place (test_r45_power_symbols)
+        if k.head == "symbol" and (k.prop("Reference") or "") == R54_C64[0]:
+            continue                                          # R54 Q2-A: Footprint field (test_r54_c64_footprint)
+        if k.head == "wire" and re.search(r'\(uuid "([^"]+)"\)\n\t\)', st[k.start:k.end])[1] in mc.R54_Q1_WIRES:
+            continue                                          # R54 Q1-A: new end points (test_r54_wires)
         if k.head == "lib_symbols":
             keep += [st[s.start:s.end] for s in k.kids]
         else:
@@ -182,10 +210,86 @@ def test_text_level_edit():
                 added[s.head] += 1
     assert found == keep                                      # all kept, same order, nothing duplicated
     assert added == {"lib:sh101-rb:P_wire": 1, "lib:sh101-rb:SW_DPDT_slide": 1, "P#": 51, "CMH#": 18,
-                     "S#": 2, "global_label": 40, "label": 6, "wire": 2, "no_connect": 2}
+                     "S#": 2, "global_label": 40, "label": 6, "wire": 2 + 6, "no_connect": 2, "#PWR#": 2,
+                     "junction": 1, "C#": 1}                  # R54: 6 wires with new ends, 1 junction, C64
     assert ot[:sr.kids[1].start] == st[:sr.kids[1].start]     # header and tail byte for byte
     assert ot[orr.kids[-2].start:] == st[sr.kids[-2].start:]
     assert not re.search(r'\(reference "[JH]\d+"\)', ot)
+
+
+def test_r45_power_symbols():
+    """R45: #PWR024 (on RV15.1) is now GNDPWR, #PWR030 (on RV18.1) is now +5V; each sits where it was, as the other one
+    was drawn (rotation, fields), with its own uuid and reference; it replaces its old block at the same place."""
+    st, ot = SRC.read_text(encoding="utf-8"), ORIG.read_text(encoding="utf-8")
+    sb = {k.prop("Reference"): k for k in mc.parse(st).kids if k.head == "symbol" and k.prop("Reference") in R45_PWR}
+    ob = {k.prop("Reference"): k for k in mc.parse(ot).kids if k.head == "symbol" and k.prop("Reference") in R45_PWR}
+    assert set(sb) == set(ob) == set(R45_PWR)
+    for ref, (lib_id, at) in R45_PWR.items():
+        a, b = st[sb[ref].start:sb[ref].end], ot[ob[ref].start:ob[ref].end]
+        assert f'(lib_id "{lib_id}")' in b and f"\t\t(at {at})" in b and f'(lib_id "{lib_id}")' not in a
+        assert re.search(r"\t\t\(at ([-\d.]+ [-\d.]+) ", a)[1] == re.search(r"\t\t\(at ([-\d.]+ [-\d.]+) ", b)[1]
+        for pat in (r'\n\t\t\(uuid "[^"]+"\)', r'\(pin "1"\n\t\t\t\(uuid "[^"]+"\)', r'\(reference "[^"]+"\)'):
+            assert re.findall(pat, a) == re.findall(pat, b), (ref, pat)
+
+
+def test_r45_pot_ends(nl):
+    """R45: RV15.1 on GNDPWR, RV18.1 on +5V; the wipers and the other ends stay: RV15.2 J4-Pin_4, RV15.3 Net-(RV15-Pad3)
+    (-> SW5.3), RV18.2 J5-Pin_3, RV18.3 J5-Pin_2; control (Rev-A) keeps the sheet."""
+    (cn, _), (on, _) = nl
+    where = lambda nets: {(r, p): n for n, nodes in nets.items() for r, p, _t in nodes if r in ("RV15", "RV18")}  # noqa: E731
+    c, o = where(cn), where(on)
+    for pin, (before, after) in R45_MOVE.items():
+        assert c[pin] == before and o[pin] == after, (pin, c[pin], o[pin])
+    for pin in (("RV15", "2"), ("RV15", "3"), ("RV18", "2"), ("RV18", "3")):
+        assert c[pin] == o[pin], pin
+    assert o[("RV15", "3")] == "Net-(RV15-Pad3)" and ("SW5", "3") in {(r, p) for r, p, _ in on["Net-(RV15-Pad3)"]}
+    assert (o[("RV15", "2")], o[("RV18", "2")], o[("RV18", "3")]) == ("Net-(J4-Pin_4)", "Net-(J5-Pin_3)", "Net-(J5-Pin_2)")
+
+
+def _wires(text):
+    return {re.search(r'\(uuid "([^"]+)"\)\n\t\)', text[k.start:k.end])[1]:
+            [tuple(map(float, m)) for m in re.findall(r"\(xy ([-\d.]+) ([-\d.]+)\)", text[k.start:k.end])]
+            for k in mc.parse(text).kids if k.head == "wire"}
+
+
+def test_r54_wires():
+    """R54 Q1-A: the six wires at R196 / R197 / S6 have their new end points and their own uuids (nothing else in the block
+    changes); one junction at (681.99, 275.59) (R197.2 + the west and the east bus); none at the crossing (676.91, 264.16)
+    of the S6.3 link and the west bus; the R196.2 / R197.1 junction (681.99, 264.16) stays."""
+    st, ot = SRC.read_text(encoding="utf-8"), ORIG.read_text(encoding="utf-8")
+    sw, ow = _wires(st), _wires(ot)
+    assert set(sw) <= set(ow) and len(ow) == len(sw) + 2 and len(mc.R54_Q1_WIRES) == 6     # + the two S1 wires (C-3b)
+    for u, (old, new) in mc.R54_Q1_WIRES.items():
+        assert sw[u] == list(old) and ow[u] == list(new), u
+    assert {u for u in sw if sw[u] != ow[u]} == set(mc.R54_Q1_WIRES)
+    j = lambda t: {tuple(map(float, re.search(r"\(at ([-\d.]+) ([-\d.]+)\)", t[k.start:k.end]).groups()))  # noqa: E731
+                   for k in mc.parse(t).kids if k.head == "junction"}
+    assert j(ot) - j(st) == {(681.99, 275.59)} and j(st) <= j(ot)
+    assert (681.99, 264.16) in j(ot) and (676.91, 264.16) not in j(ot)
+    ends = [p for w in ow.values() for p in w]
+    assert ends.count((681.99, 275.59)) == 3 and ends.count((681.99, 264.16)) == 3 and (676.91, 264.16) not in ends
+
+
+def test_r54_c64_footprint():
+    """R54 Q2-A: C64 has the footprint CP_Radial_D5.0mm_P2.50mm in control orig (Rev-A: P2.00); only that field changes."""
+    st, ot = SRC.read_text(encoding="utf-8"), ORIG.read_text(encoding="utf-8")
+    blk = lambda t: next(t[k.start:k.end] for k in mc.parse(t).kids    # noqa: E731
+                         if k.head == "symbol" and k.prop("Reference") == R54_C64[0])
+    a, b = blk(st), blk(ot)
+    assert f'(property "Footprint" "{R54_C64[1]}"' in a and f'(property "Footprint" "{R54_C64[2]}"' in b
+    assert a.replace(R54_C64[1], R54_C64[2]) == b
+
+
+def test_r54_nets(nl):
+    """R54 Q1-A: control orig J6-Pin_3 = {P85, R190.1, RV19.3, R197.2}, Net-(R196-Pad2) = {R196.2, R197.1, S6.3}; Rev-A
+    control keeps the sheet (R196.2 / R197.1 on J6-Pin_3 with J6.3, R197.2 / S6.3 on Net-(R197-Pad2))."""
+    (cn, _), (on, _) = nl
+    pins = lambda nets, n: {f"{r}.{p}" for r, p, _t in nets[n]}     # noqa: E731
+    for n, want in R54_NETS.items():
+        assert pins(on, n) == want, n
+    assert "Net-(R197-Pad2)" not in on
+    assert pins(cn, "Net-(J6-Pin_3)") == {"J6.3", "R190.1", "RV19.3", "R196.2", "R197.1"}
+    assert pins(cn, "Net-(R197-Pad2)") == {"R197.2", "S6.3"} and "Net-(R196-Pad2)" not in cn
 
 
 # ---------------------------------------------------------------- netlist
@@ -206,12 +310,25 @@ def test_netlist_equal_except_pads_and_s1(nl, pads):
             continue                                           # P1/P2/P5/P6: now on S1
         mapped[name] = to_orig(nodes, by_pin)
     mapped.update({k: frozenset(v) for k, v in S1_NETS.items()})
-    assert mapped == on                                        # same nets, same pins, same names; + S1
+    for (r, p), (src, dst) in R45_MOVE.items():               # R45: only RV15.1 / RV18.1 move between +5V and GNDPWR
+        node = next(x for x in mapped[src] if x[:2] == (r, p))
+        mapped[src] = mapped[src] - {node}
+        mapped[dst] = mapped[dst] | {node}
+    old = {n: set(v) for n, v in mapped.items()}
+    for (r, p), (src, dst) in R54_MOVE.items():               # R54 Q1-A: only R196.2, R197.1, R197.2 change group
+        node = next(x for x in old[src] if x[:2] == (r, p))
+        mapped[src] = mapped[src] - {node}
+        mapped[dst] = mapped[dst] | {node}
+    for a, b in R54_RENAME.items():                            # the S6.3 group is named after R196.2 now
+        mapped[b] = mapped.pop(a)
+    assert mapped == on                                        # same nets, same pins, same names; + S1; R45; R54
     assert len(on) == len(cn) + 2
     rm = {r for r in cc if re.fullmatch(r"[JH]\d+", r)}
     add = {r for r in oc if re.fullmatch(r"P\d+|CMH\d+|S1", r)}
     assert rm == set(GROUPS) | {f"H{i}" for i in range(1, 8)}
     assert add == {f"P{p['roland_no']}" for p in pads[0]} | {f"CMH{i}" for i in range(1, 19)} | {"S1"}
+    assert cc[R54_C64[0]][1] == R54_C64[1] and oc[R54_C64[0]] == (cc[R54_C64[0]][0], R54_C64[2])      # R54 Q2-A
+    cc = dict(cc, **{R54_C64[0]: oc[R54_C64[0]]})
     assert {r: v for r, v in cc.items() if r not in rm} == {r: v for r, v in oc.items() if r not in add}
     assert all(oc[f"P{p['roland_no']}"] == ("P_wire", "sh101-rb:P_wire") for p in pads[0])
     assert all(oc[f"CMH{i}"] == ("MountingHole", "MountingHole:MountingHole_3.2mm_M3") for i in range(1, 19))
@@ -299,8 +416,12 @@ def test_compare_same_differences_as_control(tmp_path, pads):
         return x
     c, o = tr(out["current"]), out["orig"]
     assert set(c) == set(o)
-    assert c["decisions"] == [] and [d["id"] for d in o["decisions"]] == ["R18"]
+    assert c["decisions"] == [] and [d["id"] for d in o["decisions"]] == ["R18", "R45", "R54-Q1"]
     assert o["decisions"][0]["merge"] == {"S1." + k: "S1." + v for k, v in R18_MERGE.items()}
+    assert {(m["pin"], m["from"], m["to"]) for m in o["decisions"][1]["move"]} == {
+        ("VR15.END_BOTTOM", "+5V", "GND"), ("VR18.END_BOTTOM", "GND", "+5V")}             # R45, as RV15.1 / RV18.1
+    assert [(m["region"], m["pin"], m["from"], m.get("to_with"), m.get("to", "-")) for m in o["decisions"][2]["move"]] == [
+        ("region_C", "R196", "ENV", "S6.ENV", "-"), ("region_B", "R196", "ENV", None, None)]   # R54-Q1: R196.2 off ENV
     for k in c:
         if k not in ("missing_parts", "extra_parts", "values", "decisions"):
             assert c[k] == o[k], k

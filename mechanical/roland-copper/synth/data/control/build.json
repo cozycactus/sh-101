@@ -1,0 +1,911 @@
+{
+ "frame": "roland_mm",
+ "task": "C4-d",
+ "variant": "control-orig",
+ "note": "Настройки сборщика всей платы control orig (052H398-1): sc.origboard build --profile control, tools/build_pcb.py --board. По образцу data/build.json (synth); общий data/build.json не трогается. Выход — work/task-C4/build/control/ (не sh101-control-orig/, пока не принято).",
+ "profile": {
+  "task": "C4-d",
+  "variant": "control-orig",
+  "var_key": "control-orig",
+  "stem": "control-orig",
+  "variants": "data/control/variants.json",
+  "placement": "data/control/placement.json",
+  "outline": "data/control/outline_mm.json",
+  "schematic": "repo:sh101-control-orig/sh101-control-orig.kicad_sch",
+  "lock_key": "control_orig",
+  "rules": "repo:sh101-control-orig/sh101-control-orig",
+  "out": "work/task-C4/build/control",
+  "curation": "data/control/curation.json",
+  "copper": {
+   "tracks": "work/control-c4c/arcs/control-c4c-tracks.json",
+   "copper": "work/control-c4c/copper/copper-control-c4c.json",
+   "nets": "work/control-c4c/nets/nets-control-c4c.json",
+   "graph": "work/control-c4c/graph/graph-control-c4c.json",
+   "graph_npz": "work/control-c4c/graph/graph-control-c4c.npz"
+  },
+  "power": false,
+  "off_drawing": {
+   "panel": {
+    "placement_kind": "panel",
+    "why": "панельная деталь (Bourns PTA3043/PTL30/PTV09, C&K L203/L102, Grayhill): пазы и лапки, выводы в 1.2–10 мм от отверстий Roland; посадка библиотечная, цепь — по схеме, подведение меди — C4-b"
+   }
+  },
+  "groups": {
+   "panel": {
+    "placement_kind": "panel"
+   },
+   "S1": {
+    "refs": [
+     "S1"
+    ]
+   }
+  },
+  "why": "Task C4-d: профиль платы для sc.origboard (пути входов и выхода, ключ netlists.lock, проект правил, группы DRC). Блока питания 6b-2, draft_parts, R162, footprint_override у control нет.",
+  "copper_note": "Task C4-c2 (24.11) freeze: the copper is the C4-c chain work/control-c4c (8 -> 11 on work/task-C4/panel/placement-p1.json, work/task-C4/c/rebuild.sh), snapshot work/control-c4c/freeze (sha256 in data/control/curation.json frozen_chain); the id-bound records of data/control/curation.json name its element ids. Was work/control-c4 (C4-a / C4-d)."
+ },
+ "uuid_namespace": "2dcff712-726c-5962-b85b-97fd5b8096f7",
+ "uuid_rule": "uuid5(uuid_namespace, 'control-orig:<kind>:<id>/<k>') — как у synth, своё пространство имён",
+ "pads": {
+  "position": "drawing",
+  "size": "drawing",
+  "drill": "drawing",
+  "shape": "circle",
+  "ring_min_mm": 0.15,
+  "why": "площадки THT на отверстиях рисунка Roland (Task 11: ключ вывода -> отверстие), размер — кольцо меди рисунка (Task 10), сверло — вывода Rev-A (copper.json); форма круглая, как у Roland; графика, поля, 3D — из библиотеки"
+ },
+ "ribbon": {
+  "d_mm": 2.2,
+  "drill_mm": 1.5,
+  "override": {
+   "P64": {
+    "d_mm": 2.0,
+    "drill_mm": 1.5
+   },
+   "P65": {
+    "d_mm": 2.0,
+    "drill_mm": 1.5
+   },
+   "P87": {
+    "d_mm": 2.0,
+    "drill_mm": 1.5
+   },
+   "P88": {
+    "d_mm": 2.0,
+    "drill_mm": 1.5
+   }
+  },
+  "why": "R15, как у synth: площадки шлейфа 2.2 / 1.5 (размер уже в copper-control.json, sc.board ribbon_of); исключений у control пока нет | Task C4-g2 (audit A RCgap-01 / 02; controller's decision by the precedent q12c-ribbon1-12-01 «A» (synth P1 / P2 Ø 2.1, user) and R35): P64 / P65 and P87 / P88 Ø 2.0 / drill 1.5 (ring 0.25 >= 0.15 mm); pad to pad 0.151 -> ≈ 0.35 mm and 0.176 -> ≈ 0.37 mm at pitch 2.35 / 2.37 mm; the local rules RCgap-01 / 02 are gone (on the scan the Roland rings have ≈ 0.6 mm of paper between them: the narrow gap was our Ø 2.2, not Roland copper)"
+ },
+ "footprint_override": {},
+ "pin_drill": {},
+ "pins_not_electrical": {},
+ "net_touches": {
+  "note": "control: mode report -- the copper is not finished (conflicts are user questions, C4-c / C4-c2); touches go to result.json build.net_check",
+  "mode": "report",
+  "exceptions": [],
+  "bare_merges": "report",
+  "bare_merges_note": "Task C4-c2: KiCad merges two bare nets (N_*) through a library pad without a net -- the lug of panel part RV16 at (324.2, 240.1) lies on two bare pieces of this copper; sc.netcheck reports such bare <-> bare merges (result.json build.net_check bare_merges) instead of raising. The panel plan cut c4b-rv16-cut-lug-1 (R44, merged in C4-g) takes the copper off the lug; then this key can go."
+ },
+ "j_wire_via": {
+  "d_mm": 1.3,
+  "drill_mm": 0.8,
+  "override": {},
+  "why": "как у synth (13b-D, D6): via на концах проводов J без отверстия Ø 1.3 / сверло 0.8; исключений у control пока нет"
+ },
+ "j_wire_detours": {
+  "c4e-s1-p6-jwire": {
+   "via_mm": [
+    [
+     69.8,
+     272.503
+    ]
+   ],
+   "why": "Task C4-e: P6 F.Cu leg under the S1 body -- north on x 69.80 to y 272.503 (between pins 3 and 2), west to via B in the pin channel (copper_plan step 4 variant a)"
+  },
+  "c4k-rv12-j11pin7-jw0": {
+   "via_mm": [
+    [
+     210.137,
+     246.894
+    ],
+    [
+     209.187,
+     247.094
+    ],
+    [
+     204.637,
+     247.044
+    ],
+    [
+     204.287,
+     246.544
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of Net-(J11-Pin_7) at RV12 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4k-rv12-j11pin5-jw1": {
+   "via_mm": [
+    [
+     204.637,
+     247.944
+    ],
+    [
+     210.987,
+     247.944
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of Net-(J11-Pin_5) at RV12 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4k-rv12-u18a-jw2": {
+   "via_mm": [
+    [
+     204.437,
+     201.244
+    ],
+    [
+     205.137,
+     200.594
+    ],
+    [
+     206.137,
+     200.394
+    ],
+    [
+     206.887,
+     200.794
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of Net-(U18A--) at RV12 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4k-rv13-j2pin4-jw1": {
+   "via_mm": [
+    [
+     256.964,
+     246.494
+    ],
+    [
+     256.364,
+     246.944
+    ],
+    [
+     255.314,
+     247.094
+    ],
+    [
+     251.014,
+     247.044
+    ],
+    [
+     250.714,
+     246.644
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of Net-(J2-Pin_4) at RV13 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4k-rv14-j2pin2-jw1": {
+   "via_mm": [
+    [
+     266.769,
+     203.444
+    ],
+    [
+     267.819,
+     203.594
+    ],
+    [
+     268.919,
+     202.694
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of Net-(J2-Pin_2) at RV14 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4k-rv14-j2pin2-jw2": {
+   "via_mm": [
+    [
+     272.069,
+     246.494
+    ],
+    [
+     271.469,
+     246.944
+    ],
+    [
+     270.419,
+     247.094
+    ],
+    [
+     265.769,
+     247.044
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of Net-(J2-Pin_2) at RV14 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4k-rv14-j2pin4-jw3": {
+   "via_mm": [
+    [
+     265.169,
+     242.844
+    ],
+    [
+     267.169,
+     240.944
+    ],
+    [
+     268.169,
+     240.794
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of Net-(J2-Pin_4) at RV14 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4k-rv17-r190pad2-jw0": {
+   "via_mm": [
+    [
+     351.332,
+     200.544
+    ],
+    [
+     352.382,
+     200.394
+    ],
+    [
+     353.232,
+     201.094
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of Net-(R190-Pad2) at RV17 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4k-rv21-q42e-jw0": {
+   "via_mm": [
+    [
+     422.835,
+     246.944
+    ],
+    [
+     421.685,
+     247.094
+    ],
+    [
+     417.435,
+     247.044
+    ],
+    [
+     417.135,
+     246.644
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of Net-(Q42-E) at RV21 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4k-rv23-j6pin8-jw0": {
+   "via_mm": [
+    [
+     514.377,
+     245.194
+    ],
+    [
+     515.027,
+     244.494
+    ],
+    [
+     515.227,
+     243.544
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of Net-(J6-Pin_8) at RV23 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4k-rv10-j1pin4-jw0": {
+   "via_mm": [
+    [
+     90.599,
+     246.994
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of Net-(J1-Pin_4) at RV10 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4k-rv15-p5v-jw0": {
+   "via_mm": [
+    [
+     281.226,
+     247.244
+    ],
+    [
+     280.826,
+     246.794
+    ],
+    [
+     280.726,
+     245.444
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of +5V at RV15 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4k-rv16-r190pad2-jw0": {
+   "via_mm": [
+    [
+     326.174,
+     200.594
+    ],
+    [
+     327.174,
+     200.394
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of Net-(R190-Pad2) at RV16 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4k-rv18-j5pin2-jw0": {
+   "via_mm": [
+    [
+     366.194,
+     246.994
+    ],
+    [
+     367.544,
+     247.094
+    ],
+    [
+     371.644,
+     247.044
+    ],
+    [
+     372.394,
+     246.244
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of Net-(J5-Pin_2) at RV18 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4k-rv18-r190pad2-jw1": {
+   "via_mm": [
+    [
+     368.294,
+     203.394
+    ],
+    [
+     367.194,
+     203.594
+    ],
+    [
+     366.444,
+     203.144
+    ]
+   ],
+   "why": "Task C4-k (R48 / R49): bends of the F.Cu jumper of Net-(R190-Pad2) at RV18 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4t-rv21-j11pin2-jw0": {
+   "via_mm": [
+    [
+     417.935,
+     200.594
+    ],
+    [
+     418.935,
+     200.394
+    ],
+    [
+     419.835,
+     200.894
+    ]
+   ],
+   "why": "Task C4-t: bends of the F.Cu jumper of Net-(J11-Pin_2) at RV21 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4t-s2-j1pin11-jw0": {
+   "via_mm": [
+    [
+     124.071,
+     231.151
+    ]
+   ],
+   "why": "Task C4-t: bends of the F.Cu jumper of Net-(J1-Pin_11) at S2 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4v-rv14-pin3-wire": {
+   "via_mm": [
+    [
+     270.419,
+     201.894
+    ],
+    [
+     269.869,
+     201.194
+    ],
+    [
+     269.019,
+     201.144
+    ]
+   ],
+   "why": "Task C4-v (R44): bends of the F.Cu wire of RV14.3 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4v-rv18-pin3-wire": {
+   "via_mm": [
+    [
+     366.644,
+     241.894
+    ],
+    [
+     366.694,
+     209.294
+    ],
+    [
+     366.594,
+     206.844
+    ],
+    [
+     364.344,
+     202.844
+    ],
+    [
+     364.444,
+     201.794
+    ],
+    [
+     364.994,
+     201.094
+    ],
+    [
+     365.894,
+     201.044
+    ]
+   ],
+   "why": "Task C4-v (R44): bends of the F.Cu wire of RV18.3 around our pads and foreign F.Cu (grid router, clearance 0.2 mm)"
+  },
+  "c4b-s2-pin8-7-wire": {
+   "via_mm": [
+    [
+     126.371,
+     227.4514
+    ]
+   ],
+   "why": "Task C4-b plan (R44): bend points of the F.Cu wire to the pin"
+  },
+  "c4b-s2-pin6-5-wire": {
+   "via_mm": [
+    [
+     127.671,
+     229.9514
+    ],
+    [
+     126.871,
+     230.9514
+    ],
+    [
+     125.771,
+     230.8014
+    ]
+   ],
+   "why": "Task C4-b plan (R44): bend points of the F.Cu wire to the pin"
+  },
+  "c4b-s2-pin7-6-wire": {
+   "via_mm": [
+    [
+     124.421,
+     218.7014
+    ],
+    [
+     123.721,
+     219.1514
+    ],
+    [
+     123.421,
+     219.9514
+    ]
+   ],
+   "why": "Task C4-b plan (R44): bend points of the F.Cu wire to the pin"
+  },
+  "c4b-s2-pin9-8-wire": {
+   "via_mm": [
+    [
+     131.521,
+     224.5514
+    ],
+    [
+     131.421,
+     222.4014
+    ],
+    [
+     130.771,
+     221.6014
+    ]
+   ],
+   "why": "Task C4-b plan (R44): bend points of the F.Cu wire to the pin"
+  },
+  "c4b-rv12-pin2-5-wire": {
+   "via_mm": [
+    [
+     207.8373,
+     240.1445
+    ],
+    [
+     208.8873,
+     240.1945
+    ],
+    [
+     209.6873,
+     240.8445
+    ]
+   ],
+   "why": "Task C4-b plan (R44): bend points of the F.Cu wire to the pin"
+  },
+  "c4b-rv18-pin2-5-wire": {
+   "via_mm": [
+    [
+     370.2938,
+     241.3445
+    ],
+    [
+     371.1438,
+     241.5945
+    ],
+    [
+     371.6438,
+     242.3445
+    ]
+   ],
+   "why": "Task C4-b plan (R44): bend points of the F.Cu wire to the pin"
+  },
+  "c4x-rv9-pin2-wire": {
+   "via_mm": [
+    [
+     67.8449,
+     219.116
+    ],
+    [
+     63.3449,
+     217.366
+    ],
+    [
+     62.0949,
+     217.516
+    ],
+    [
+     59.6949,
+     219.116
+    ],
+    [
+     57.4449,
+     222.466
+    ]
+   ],
+   "why": "Task C4-x: bends of the F.Cu wire (grid router, clearance 0.2 mm)"
+  },
+  "c4x-rv9-pin1-wire": {
+   "via_mm": [
+    [
+     74.9949,
+     226.916
+    ],
+    [
+     74.8949,
+     224.516
+    ],
+    [
+     69.3949,
+     218.916
+    ],
+    [
+     64.0449,
+     216.466
+    ],
+    [
+     61.1449,
+     216.766
+    ]
+   ],
+   "why": "Task C4-x: bends of the F.Cu wire (grid router, clearance 0.2 mm)"
+  },
+  "c4x-q41-pin3-wire": {
+   "via_mm": [
+    [
+     292.4,
+     229.85
+    ],
+    [
+     293.2,
+     230.1
+    ]
+   ],
+   "why": "Task C4-x: bends of the F.Cu wire (grid router, clearance 0.2 mm)"
+  },
+  "c4x-rv16-pin1-wire": {
+   "via_mm": [
+    [
+     306.0,
+     246.45
+    ],
+    [
+     306.7,
+     246.3
+    ],
+    [
+     309.5,
+     243.55
+    ],
+    [
+     311.35,
+     242.45
+    ]
+   ],
+   "why": "Task C4-x: bends of the F.Cu wire (grid router, clearance 0.2 mm)"
+  },
+  "c4x-q11-p14-1-wire": {
+   "via_mm": [
+    [
+     254.8,
+     206.1
+    ],
+    [
+     255.75,
+     206.15
+    ],
+    [
+     257.35,
+     204.55
+    ],
+    [
+     267.2,
+     200.4
+    ],
+    [
+     270.75,
+     200.25
+    ],
+    [
+     329.65,
+     199.5
+    ],
+    [
+     330.45,
+     200.35
+    ],
+    [
+     330.6,
+     201.1
+    ]
+   ],
+   "why": "Task C4-x: bends of the F.Cu wire (grid router, clearance 0.2 mm)"
+  },
+  "c4x-q11-p14-2-wire": {
+   "via_mm": [
+    [
+     325.65,
+     225.05
+    ],
+    [
+     355.55,
+     206.85
+    ],
+    [
+     355.9,
+     206.2
+    ],
+    [
+     356.55,
+     204.95
+    ],
+    [
+     357.3,
+     204.4
+    ],
+    [
+     364.9,
+     200.2
+    ],
+    [
+     369.4,
+     200.3
+    ],
+    [
+     370.55,
+     201.55
+    ],
+    [
+     370.65,
+     202.25
+    ],
+    [
+     370.4,
+     206.9
+    ],
+    [
+     378.6,
+     215.7
+    ]
+   ],
+   "why": "Task C4-x: bends of the F.Cu wire (grid router, clearance 0.2 mm)"
+  },
+  "c4x-rv16-pin3-wire": {
+   "via_mm": [
+    [
+     276.45,
+     227.6
+    ],
+    [
+     276.6,
+     226.8
+    ],
+    [
+     279.6,
+     223.7
+    ],
+    [
+     318.15,
+     206.35
+    ]
+   ],
+   "why": "Task C4-x: bends of the F.Cu wire (grid router, clearance 0.2 mm)"
+  },
+  "c4y-rv22-gap2-wire": {
+   "via_mm": [
+    [
+     492.35,
+     245.3
+    ]
+   ],
+   "why": "Task C4-y (R59): bend of the F.Cu wire (C4-q12 route)"
+  }
+ },
+ "drc_exclusions": [
+  {
+   "id": "X-R12-CMH1-S1",
+   "type": "courtyards_overlap",
+   "a": "fp:CMH1",
+   "b": "fp:S1",
+   "at_nm": [
+    62095882,
+    283993983
+   ],
+   "why": "R12: винт без шайбы со стороны деталей, настоящей панели нет — courtyard L202 (S1, новая деталь R19) и крепёж CMH1 (Roland, Ø 3.2 — оценка) перекрываются на 1.66 мм²; головка ISO 7380 M3 (Ø 5.7) проходит с зазором 0.22 мм (вопрос qC4-s1-02 → решение контролёра C4-e: исключение DRC)",
+   "checked": "Task C4-g (24.11): ключ KiCad 10.0.7 найден пробой (work/task-C4/g/cy_probe.py, cy_bisect.py: 1182 ключа-кандидата — вершины и пересечения courtyard обеих посадок, оба порядка uuid — бисекция до одного); точка = вершина 57 контура courtyard CMH1 (59 вершин), items[0] = CMH1, items[1] = S1"
+  },
+  {
+   "id": "X-R51-R179-RV13",
+   "type": "courtyards_overlap",
+   "a": "fp:R179",
+   "b": "fp:RV13",
+   "at_nm": [
+    258638300,
+    216383000
+   ],
+   "why": "R51 (user 25.11; R52: остальные пары — исключения по парам с числом зазора): 3D — зазор 0.17 мм (основание Bourns PTA3043-2015DP по STEP (9.4 мм; по даташиту 9.0 мм — зазор на 0.2 больше) против R DIN0207 KiCad STEP Ø 2.5 на плате, FreeCAD distToShape; по даташиту 0.37); courtyard 1.48 мм²; тела не касаются, запас < 0.5 мм принят",
+   "checked": "Task C4-n (25.11): 3D FreeCAD work/task-C4/n/fc_n.py on build work/task-C4/build/n-1 (positions as built; work/task-C4/n/fc-n1.jsonl); key KiCad 10 probed on that board (work/task-C4/n/cy_probe_n.py, cy_markers.py: candidate keys = vertices and SEG::Intersect points of both courtyards, both uuid orders, bisection to one, check excluded = true)"
+  },
+  {
+   "id": "X-R51-CMH15-RV23",
+   "type": "courtyards_overlap",
+   "a": "fp:CMH15",
+   "b": "fp:RV23",
+   "at_nm": [
+    514622200,
+    202695178
+   ],
+   "why": "R51 (user 25.11): 3D — зазор 1.02 мм (головка ISO 7380 M3 без шайбы со стороны деталей, купол dk 5.7 k 1.65; цилиндр-оболочка 0.79) до Bourns PTL30-15O0-105A2 (STEP); что стоит в оригинальном корпусе, неизвестно — R12 (как CMH1 / S1); с шайбой Ø 7 — 0.21 мм, со стойкой — пересечение; courtyard 0.62 мм²",
+   "checked": "Task C4-n (25.11): 3D FreeCAD work/task-C4/n/fc_n.py on build work/task-C4/build/n-1 (positions as built; work/task-C4/n/fc-n1.jsonl); key KiCad 10 probed on that board (work/task-C4/n/cy_probe_n.py, cy_markers.py: candidate keys = vertices and SEG::Intersect points of both courtyards, both uuid orders, bisection to one, check excluded = true)"
+  },
+  {
+   "id": "X-R51-RV24-CMH15",
+   "type": "courtyards_overlap",
+   "a": "fp:RV24",
+   "b": "fp:CMH15",
+   "at_nm": [
+    520923241,
+    200999500
+   ],
+   "why": "R52 (user 25.11): RV24 сдвинут на восток +0.10 мм; R51: 3D — зазор 0.517 мм (купол головки ISO 7380 M3 без шайбы со стороны деталей, как CMH1 / R12; цилиндр-оболочка Ø 5.7 × 1.65 — 0.07) до основания PTA3043 (STEP); что стоит в оригинальном корпусе, неизвестно — R12; со стойкой — пересечение; courtyard 0.68 мм²",
+   "checked": "Task C4-n (25.11): 3D FreeCAD work/task-C4/n/fc_n.py on build work/task-C4/build/n-1 (positions as built; work/task-C4/n/fc-n1.jsonl); key KiCad 10 probed on that board (work/task-C4/n/cy_probe_n.py, cy_markers.py: candidate keys = vertices and SEG::Intersect points of both courtyards, both uuid orders, bisection to one, check excluded = true)"
+  },
+  {
+   "id": "X-R51-R184-RV17",
+   "type": "courtyards_overlap",
+   "a": "fp:RV17",
+   "b": "fp:R184",
+   "at_nm": [
+    358282600,
+    240288500
+   ],
+   "why": "R52 (user 25.11: RV17 на запад 0.2 мм; если по STEP пересечение остаётся — исключение-запас) + R51: RV17 сдвинут на -0.20 мм (C4-p, с обходом +15V вокруг лапки 3); 3D — зазор 0.146 мм (основание Bourns PTA3043-2015DP по STEP 9.4 мм; по даташиту 9.0 мм — 0.346) до R184 DIN0207 KiCad STEP Ø 2.5, FreeCAD distToShape на собранной плате; courtyard перекрывается (запас courtyard), тела не касаются",
+   "checked": "Task C4-p (25.11): 3D work/task-C4/n/fc_n.py on the probe board work/task-C4/p/b2 = build p-2 positions (work/task-C4/p/fc-b2.jsonl: R184 0.146, R186 0.464 mm); key KiCad 10 probed on build p-2 (work/task-C4/n/cy_probe_n.py, g/cy_markers.py: 48 candidates, bisection to one, check excluded = true; work/task-C4/p/cy-probe/keys.json)"
+  },
+  {
+   "id": "X-C4T-S2N-t0249.000",
+   "type": "hole_clearance",
+   "a": "track:t0249.000",
+   "b": "npth:S2.0",
+   "at_nm": [
+    123395329,
+    218013339
+   ],
+   "why": "C4-t (orchestrator C-4, 25.11, the replacement of the local rule of the brief; R23: Roland copper not moved): the locating NPTH (drill 1.0, Grayhill 56DP30, R44: holes not moved) and a Roland track 0.024 mm short of the hole clearance 0.25 -- no copper on the hole, far under the drill tolerance; S2 north NPTH (122.688, 218.889): Roland track t0249.000 (0.8 mm, bare piece 134 -- S2-COMMON_2 copper h12 / h14, audit D) at 0.2257 mm of the 0.25 hole clearance (0.024 short)"
+  },
+  {
+   "id": "X-C4T-S2N-t0249.001",
+   "type": "hole_clearance",
+   "a": "track:t0249.001",
+   "b": "npth:S2.0",
+   "at_nm": [
+    123495529,
+    218122292
+   ],
+   "why": "C4-t (orchestrator C-4, 25.11, the replacement of the local rule of the brief; R23: Roland copper not moved): the locating NPTH (drill 1.0, Grayhill 56DP30, R44: holes not moved) and a Roland track 0.037 mm short of the hole clearance 0.25 -- no copper on the hole, far under the drill tolerance; S2 north NPTH (122.688, 218.889): Roland arc t0249.001 (0.8 mm, same piece) at 0.2135 mm of 0.25 (0.037 short)"
+  },
+  {
+   "id": "X-C4T-S3S-t0332.002",
+   "type": "hole_clearance",
+   "a": "track:t0332.002~0",
+   "b": "npth:S3.1",
+   "at_nm": [
+    179094720,
+    226742951
+   ],
+   "why": "C4-t (orchestrator C-4, 25.11, the replacement of the local rule of the brief; R23: Roland copper not moved): the locating NPTH (drill 1.0, Grayhill 56DP30, R44: holes not moved) and a Roland track 0.011 mm short of the hole clearance 0.25 -- no copper on the hole, far under the drill tolerance; S3 south NPTH (179.004, 227.978): Roland track t0332.002~0 (J11-Pin_5, 1.0 mm; the bus left between the plan's cuts at S3.MH2 / S3.10 / S3.6) at 0.2388 mm of 0.25 (0.011 short)"
+  },
+  {
+   "id": "X-R54-C64-RV20",
+   "type": "courtyards_overlap",
+   "a": "fp:C64",
+   "b": "fp:RV20",
+   "at_nm": [
+    410180500,
+    215920527
+   ],
+   "why": "R54 (user 25.11.2026, answers to part 1 of the C-4 question package, work/task-C4/questions-final/QUESTIONS-part1.md; journal R54): variant A Q2-A (as R51): C64 on the Roland place, KiCad courtyard of CP_Radial_D5.0mm (r 2.75) meets RV20's on 0.009 mm2; 3D (FreeCAD, Bourns PTA3043-2015DP STEP, ESS body 4 x 7 mm): 0.775 mm to the RV20 base, 0.825 to RV21 (C4-s1 / C4-prepB; pitch 2.0 and 2.5 the same) -- bodies do not touch; height under the orig panel not checked (R12)",
+   "checked": "Task C4-w part 2: key probed on build work/task-C4/w/s/w2a (work/task-C4/n/cy_probe_n.py, check excluded = true; work/task-C4/w/cy/keys.json)"
+  },
+  {
+   "type": "unconnected_items",
+   "id": "X-C4X-5V-EDGE7",
+   "edge": 7,
+   "net": "+5V",
+   "a": "track:J:c4b-rv18-pin1-4-wire",
+   "b": "track:J:c4x-rv16-pin1-wire~4",
+   "user_ok": "13b / R55",
+   "why": "+5V групп P61 и P77 на control у Roland не связаны; связь через synth v-2 — рёбра 5 и 7 закрыты медью Roland, 13b 25.11 (проводник: медь synth, линия L ≈ 125 мм, + шлейфы 61 и 77); на control — пара KiCad: провод плана RV18.1 (группа P77) и последний отрезок c4x-rv16-pin1-wire (группа P61)",
+   "checked": "Task C4-x: key applied on two builds x-2 / x-3 (result.json drc.unconnected_exclusions)"
+  }
+ ],
+ "mounting": {
+  "source": "data/control/variants.json -> control-orig.mounting (CMH1–CMH18, MountingHole_3.2mm_M3)",
+  "replace_drawing_pad_within_mm": 1.0,
+  "why": "как у synth MH: кольцо крепёжного отверстия на рисунке — площадка без вывода; на плате вместо неё CMH"
+ },
+ "rule_areas": [],
+ "rule_areas_note": "Task C4-c2: control's own local clearance rules (R35 kind): areas here, rules in data/control/rules.kicad_dru.part (appended to sh101-control-orig.kicad_dru by tools/make_control_orig_sch.py control_dru); tools/build_pcb.py writes the areas (doc rule_areas_cfg, sc/origboard.py board_doc). Names RCgap-NN (RBgap is synth's). | Task C4-g2 (audit A): RCgap-01 / 02 removed (ribbon pads P64 / P65 / P87 / P88 Ø 2.0, ribbon.override), RCgap-03 removed (the GNDPWR tail on the Q42 outline is dropped, record c4g2-q42-drop-tail; gap 0.685 mm); no control rule areas left. The removed areas: work/task-C4/g2/before/build.start.json",
+ "drc_exclusions_note": "Task C4-g (R12): запись с a / b = fp:<REF> и at_nm — маркер двух посадок (courtyards_overlap); ключ KiCad 10 «<type>|x|y|uuid a|uuid b», x|y — точка столкновения courtyard по KiCad (SHAPE_POLY_SET::Collide), из файла платы не выводится, поэтому найдена пробой и записана; сборщик (sc.origboard.pair_exclusions) берёт uuid посадок с платы, result.json drc.pair_exclusions[].applied проверяет срабатывание. Не сработало (посадки или courtyard изменились) — пара снова считается, WARNING в логе; пересчитать at_nm пробой. Других пар запись не снимает.",
+ "pin_holes": {
+  "_why": "R54 (user 25.11.2026, answers to part 1 of the C-4 question package, work/task-C4/questions-final/QUESTIONS-part1.md; journal R54): variant A. Task C4-w: the drawing hole of a pin in the build (sc/origboard.py prepare_items); the chain work/control-c4c (9a keys) is not rebuilt -- its next rebuild takes these from work/task-C4/w/p2/placement-p1.json and drops this key",
+  "C64.1": "k3398_1784",
+  "C64.2": null,
+  "D37.1": "k0523_2168",
+  "D37.2": "k0503_2167"
+ },
+ "pin_pad_d": {
+  "R184.2": {
+   "d_mm": 1.6,
+   "user_ok": "R54",
+   "why": "R54 (user 25.11.2026, answers to part 1 of the C-4 question package, work/task-C4/questions-final/QUESTIONS-part1.md; journal R54): variant A Q3-A: R184.2 pad 2.2 -> 1.6 mm (ring 0.4), with RV17 lug 0 NPTH: drill of the lug to this ring 0.26 mm (rule 0.25)"
+  }
+ },
+ "lug_npth": {
+  "RV17": [
+   {
+    "xy": [
+     357.9318,
+     241.3445
+    ],
+    "lug": 0,
+    "user_ok": "R54",
+    "why": "R54 (user 25.11.2026, answers to part 1 of the C-4 question package, work/task-C4/questions-final/QUESTIONS-part1.md; journal R54): variant A Q3-A: RV17 lug 0 a plain NPTH hole 1.7 (no ring; the lug holds mechanically) -- its ring met the R184.2 pad"
+   }
+  ]
+ },
+ "j_wire_end": {
+  "J-2043-1981": {
+   "end": "a",
+   "at": [
+    248.3599,
+    240.7148
+   ],
+   "to": [
+    247.6614,
+    240.6694
+   ],
+   "user_ok": "R54",
+   "why": "R54 (user 25.11.2026, answers to part 1 of the C-4 question package, work/task-C4/questions-final/QUESTIONS-part1.md; journal R54): variant A Q3-A: the via of the drawn wire 0.7 mm west along the wire (ring to the RV13 lug 0 ring 0.267, drill to ring 0.667, to Hk2039x2000 0.629); the wire is 0.7 mm shorter"
+  }
+ }
+}

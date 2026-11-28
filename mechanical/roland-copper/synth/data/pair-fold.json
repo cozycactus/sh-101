@@ -21,7 +21,7 @@
   },
   "control_placement": {
    "path": "mechanical/roland-copper/synth/data/control/placement.json",
-   "sha256": "78f4a654e16f68f2ae9fa1812ca9dccbd5f779e525301d598ce42a51a218be0e"
+   "sha256": "6d8d3ce8a9961868e00846fa38ea93a0cd849039f2f66fa47d9f756d3881d64e"
   },
   "synth_mask": {
    "path": "mechanical/roland-copper/synth/work/mask.npz",
@@ -2170,11 +2170,11 @@
     "source": "estimate"
    }
   },
-  "overlapping_pin_pairs": 155,
+  "overlapping_pin_pairs": 151,
   "worst_overlapping_pair": {
-   "synth": "RV5",
-   "control": "RV16",
-   "dist_mm": 1.961,
+   "synth": "RV6",
+   "control": "RV17",
+   "dist_mm": 1.768,
    "sum_mm": 8.344
   },
   "g_needed_mm": 9.344,

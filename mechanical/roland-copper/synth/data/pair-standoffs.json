@@ -20,7 +20,7 @@
   },
   "control_placement": {
    "path": "mechanical/roland-copper/synth/data/control/placement.json",
-   "sha256": "78f4a654e16f68f2ae9fa1812ca9dccbd5f779e525301d598ce42a51a218be0e"
+   "sha256": "6d8d3ce8a9961868e00846fa38ea93a0cd849039f2f66fa47d9f756d3881d64e"
   },
   "synth_mask": {
    "path": "mechanical/roland-copper/synth/work/mask.npz",
@@ -96,12 +96,12 @@
   414.058,
   533.854
  ],
- "candidates_passing_non_copper_rules": 3718,
+ "candidates_passing_non_copper_rules": 3713,
  "candidates_by_class": {
   "free": 2,
   "copper shift <= 2 mm": 137,
   "pour cut-out": 192,
-  "cuts copper": 3387
+  "cuts copper": 3382
  },
  "classes": {
   "free": "no copper within zone_r on both boards",
@@ -318,7 +318,7 @@
      },
      {
       "ref": "RV15",
-      "dist_mm": 11.281
+      "dist_mm": 11.488
      }
     ],
     "synth": [
@@ -422,11 +422,11 @@
      },
      {
       "ref": "RV18",
-      "dist_mm": 14.214
+      "dist_mm": 14.405
      },
      {
       "ref": "RV16",
-      "dist_mm": 22.615
+      "dist_mm": 22.42
      }
     ],
     "synth": [
@@ -790,7 +790,7 @@
       }
      },
      "part_courtyard_dist_mm": {
-      "control": 10.635,
+      "control": 10.587,
       "synth": 3.886
      }
     },
@@ -1086,7 +1086,7 @@
       }
      },
      "part_courtyard_dist_mm": {
-      "control": 7.816,
+      "control": 7.792,
       "synth": 7.765
      }
     },
@@ -1218,7 +1218,7 @@
       }
      },
      "part_courtyard_dist_mm": {
-      "control": 6.311,
+      "control": 6.165,
       "synth": 9.958
      }
     }

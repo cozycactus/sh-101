@@ -58,7 +58,48 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "unconnected_items|367493800|245494500|e2e64595-39f5-5871-8cf8-0a52b2ca170e|2bcec3db-2096-586b-9f90-fba5dd71b0bb",
+          "X-C4X-5V-EDGE7: +5V групп P61 и P77 на control у Roland не связаны; связь через synth v-2 — рёбра 5 и 7 закрыты медью Roland, 13b 25.11 (проводник: медь synth, линия L ≈ 125 мм, + шлейфы 61 и 77); на control — пара KiCad: провод плана RV18.1 (группа P77) и последний отрезок c4x-rv16-pin1-wire (группа P61)"
+        ],
+        [
+          "courtyards_overlap|62095882|283993983|0e14afe5-c84b-5809-9d79-2d802be834f2|fe923aac-6769-5903-95d3-b5a525ab5a85",
+          "X-R12-CMH1-S1: R12: винт без шайбы со стороны деталей, настоящей панели нет — courtyard L202 (S1, новая деталь R19) и крепёж CMH1 (Roland, Ø 3.2 — оценка) перекрываются на 1.66 мм²; головка ISO 7380 M3 (Ø 5.7) проходит с зазором 0.22 мм (вопрос qC4-s1-02 → решение контролёра C4-e: исключение DRC)"
+        ],
+        [
+          "courtyards_overlap|258638300|216383000|546668f5-5b77-537e-865e-1c32e47824e2|b25f8008-e189-531e-b827-57077038e08d",
+          "X-R51-R179-RV13: R51 (user 25.11; R52: остальные пары — исключения по парам с числом зазора): 3D — зазор 0.17 мм (основание Bourns PTA3043-2015DP по STEP (9.4 мм; по даташиту 9.0 мм — зазор на 0.2 больше) против R DIN0207 KiCad STEP Ø 2.5 на плате, FreeCAD distToShape; по даташиту 0.37); courtyard 1.48 мм²; тела не касаются, запас < 0.5 мм принят"
+        ],
+        [
+          "courtyards_overlap|514622200|202695178|c7b61b61-d29c-5acd-929c-b958c311c18a|fd029a48-e648-5505-8788-a990d74c2028",
+          "X-R51-CMH15-RV23: R51 (user 25.11): 3D — зазор 1.02 мм (головка ISO 7380 M3 без шайбы со стороны деталей, купол dk 5.7 k 1.65; цилиндр-оболочка 0.79) до Bourns PTL30-15O0-105A2 (STEP); что стоит в оригинальном корпусе, неизвестно — R12 (как CMH1 / S1); с шайбой Ø 7 — 0.21 мм, со стойкой — пересечение; courtyard 0.62 мм²"
+        ],
+        [
+          "courtyards_overlap|520923241|200999500|ae37aa8c-45b0-5e72-af8e-2a183c0164d3|c7b61b61-d29c-5acd-929c-b958c311c18a",
+          "X-R51-RV24-CMH15: R52 (user 25.11): RV24 сдвинут на восток +0.10 мм; R51: 3D — зазор 0.517 мм (купол головки ISO 7380 M3 без шайбы со стороны деталей, как CMH1 / R12; цилиндр-оболочка Ø 5.7 × 1.65 — 0.07) до основания PTA3043 (STEP); что стоит в оригинальном корпусе, неизвестно — R12; со стойкой — пересечение; courtyard 0.68 мм²"
+        ],
+        [
+          "courtyards_overlap|358282600|240288500|4b4c04b7-0806-5405-9333-48c9fcd396aa|92ea881a-6e09-5139-8635-e953c4b089fe",
+          "X-R51-R184-RV17: R52 (user 25.11: RV17 на запад 0.2 мм; если по STEP пересечение остаётся — исключение-запас) + R51: RV17 сдвинут на -0.20 мм (C4-p, с обходом +15V вокруг лапки 3); 3D — зазор 0.146 мм (основание Bourns PTA3043-2015DP по STEP 9.4 мм; по даташиту 9.0 мм — 0.346) до R184 DIN0207 KiCad STEP Ø 2.5, FreeCAD distToShape на собранной плате; courtyard перекрывается (запас courtyard), тела не касаются"
+        ],
+        [
+          "hole_clearance|123395329|218013339|8742e4ac-7ee8-56a5-9e53-c3727e19a933|05df85d3-ec00-550d-9c23-4e7a1424de70",
+          "X-C4T-S2N-t0249.000: C4-t (orchestrator C-4, 25.11, the replacement of the local rule of the brief; R23: Roland copper not moved): the locating NPTH (drill 1.0, Grayhill 56DP30, R44: holes not moved) and a Roland track 0.024 mm short of the hole clearance 0.25 -- no copper on the hole, far under the drill tolerance; S2 north NPTH (122.688, 218.889): Roland track t0249.000 (0.8 mm, bare piece 134 -- S2-COMMON_2 copper h12 / h14, audit D) at 0.2257 mm of the 0.25 hole clearance (0.024 short)"
+        ],
+        [
+          "hole_clearance|123495529|218122292|4c5910c4-1601-57e8-a53b-1ea75e3160e9|05df85d3-ec00-550d-9c23-4e7a1424de70",
+          "X-C4T-S2N-t0249.001: C4-t (orchestrator C-4, 25.11, the replacement of the local rule of the brief; R23: Roland copper not moved): the locating NPTH (drill 1.0, Grayhill 56DP30, R44: holes not moved) and a Roland track 0.037 mm short of the hole clearance 0.25 -- no copper on the hole, far under the drill tolerance; S2 north NPTH (122.688, 218.889): Roland arc t0249.001 (0.8 mm, same piece) at 0.2135 mm of 0.25 (0.037 short)"
+        ],
+        [
+          "hole_clearance|179094720|226742951|da85e576-4d8e-584d-9eea-f9393d39edea|ec98d599-52af-53bb-9b4c-eae534d27b08",
+          "X-C4T-S3S-t0332.002: C4-t (orchestrator C-4, 25.11, the replacement of the local rule of the brief; R23: Roland copper not moved): the locating NPTH (drill 1.0, Grayhill 56DP30, R44: holes not moved) and a Roland track 0.011 mm short of the hole clearance 0.25 -- no copper on the hole, far under the drill tolerance; S3 south NPTH (179.004, 227.978): Roland track t0332.002~0 (J11-Pin_5, 1.0 mm; the bus left between the plan's cuts at S3.MH2 / S3.10 / S3.6) at 0.2388 mm of 0.25 (0.011 short)"
+        ],
+        [
+          "courtyards_overlap|410180500|215920527|6d197544-0cb2-55db-82f9-f7b22effa4ff|f9ff82cb-329d-5421-9aa8-4fec3e93a1a6",
+          "X-R54-C64-RV20: R54 (user 25.11.2026, answers to part 1 of the C-4 question package, work/task-C4/questions-final/QUESTIONS-part1.md; journal R54): variant A Q2-A (as R51): C64 on the Roland place, KiCad courtyard of CP_Radial_D5.0mm (r 2.75) meets RV20's on 0.009 mm2; 3D (FreeCAD, Bourns PTA3043-2015DP STEP, ESS body 4 x 7 mm): 0.775 mm to the RV20 base, 0.825 to RV21 (C4-s1 / C4-prepB; pitch 2.0 and 2.5 the same) -- bodies do not touch; height under the orig panel not checked (R12)"
+        ]
+      ],
       "meta": {
         "version": 2
       },

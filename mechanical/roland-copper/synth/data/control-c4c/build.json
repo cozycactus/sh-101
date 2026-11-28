@@ -1,0 +1,96 @@
+{
+ "frame": "roland_mm",
+ "task": "C4-d",
+ "variant": "control-orig",
+ "note": "Task C4-c / C4-c2: after the freeze (24.11) the same as data/control/build.json (copper work/control-c4c, live curation data/control/curation.json) except the default out; kept for work/task-C4/c/build.sh (out by --out).",
+ "profile": {
+  "task": "C4-c",
+  "variant": "control-orig",
+  "var_key": "control-orig",
+  "stem": "control-orig",
+  "variants": "data/control/variants.json",
+  "placement": "data/control/placement.json",
+  "outline": "data/control/outline_mm.json",
+  "schematic": "repo:sh101-control-orig/sh101-control-orig.kicad_sch",
+  "lock_key": "control_orig",
+  "rules": "repo:sh101-control-orig/sh101-control-orig",
+  "out": "work/task-C4/build/c-0",
+  "curation": "data/control/curation.json",
+  "copper": {
+   "tracks": "work/control-c4c/arcs/control-c4c-tracks.json",
+   "copper": "work/control-c4c/copper/copper-control-c4c.json",
+   "nets": "work/control-c4c/nets/nets-control-c4c.json",
+   "graph": "work/control-c4c/graph/graph-control-c4c.json",
+   "graph_npz": "work/control-c4c/graph/graph-control-c4c.npz"
+  },
+  "power": false,
+  "off_drawing": {
+   "panel": {
+    "placement_kind": "panel",
+    "why": "панельная деталь (Bourns PTA3043/PTL30/PTV09, C&K L203/L102, Grayhill): пазы и лапки, выводы в 1.2–10 мм от отверстий Roland; посадка библиотечная, цепь — по схеме, подведение меди — C4-b"
+   }
+  },
+  "groups": {
+   "panel": {
+    "placement_kind": "panel"
+   },
+   "S1": {
+    "refs": [
+     "S1"
+    ]
+   }
+  },
+  "why": "Task C4-d: профиль платы для sc.origboard (пути входов и выхода, ключ netlists.lock, проект правил, группы DRC). Блока питания 6b-2, draft_parts, R162, footprint_override у control нет.",
+  "copper_note": "Task C4-c2 (24.11) freeze: the copper is the C4-c chain work/control-c4c (8 -> 11 on work/task-C4/panel/placement-p1.json, work/task-C4/c/rebuild.sh), snapshot work/control-c4c/freeze (sha256 in data/control/curation.json frozen_chain); the id-bound records of data/control/curation.json name its element ids. Was work/control-c4 (C4-a / C4-d)."
+ },
+ "uuid_namespace": "2dcff712-726c-5962-b85b-97fd5b8096f7",
+ "uuid_rule": "uuid5(uuid_namespace, 'control-orig:<kind>:<id>/<k>') — как у synth, своё пространство имён",
+ "pads": {
+  "position": "drawing",
+  "size": "drawing",
+  "drill": "drawing",
+  "shape": "circle",
+  "ring_min_mm": 0.15,
+  "why": "площадки THT на отверстиях рисунка Roland (Task 11: ключ вывода -> отверстие), размер — кольцо меди рисунка (Task 10), сверло — вывода Rev-A (copper.json); форма круглая, как у Roland; графика, поля, 3D — из библиотеки"
+ },
+ "ribbon": {
+  "d_mm": 2.2,
+  "drill_mm": 1.5,
+  "override": {},
+  "why": "R15, как у synth: площадки шлейфа 2.2 / 1.5 (размер уже в copper-control.json, sc.board ribbon_of); исключений у control пока нет"
+ },
+ "footprint_override": {},
+ "pin_drill": {},
+ "pins_not_electrical": {},
+ "net_touches": {
+  "note": "control: mode report -- the copper is not finished (conflicts are user questions, C4-c / C4-c2); touches go to result.json build.net_check",
+  "mode": "report",
+  "exceptions": [],
+  "bare_merges": "report",
+  "bare_merges_note": "Task C4-c2: KiCad merges two bare nets (N_*) through a library pad without a net -- the lug of panel part RV16 at (324.2, 240.1) lies on two bare pieces of this copper; sc.netcheck reports such bare <-> bare merges (result.json build.net_check bare_merges) instead of raising. The panel plan cut c4b-rv16-cut-lug-1 (R44, merged in C4-g) takes the copper off the lug; then this key can go."
+ },
+ "j_wire_via": {
+  "d_mm": 1.3,
+  "drill_mm": 0.8,
+  "override": {},
+  "why": "как у synth (13b-D, D6): via на концах проводов J без отверстия Ø 1.3 / сверло 0.8; исключений у control пока нет"
+ },
+ "j_wire_detours": {
+  "c4e-s1-p6-jwire": {
+   "via_mm": [
+    [
+     69.8,
+     272.503
+    ]
+   ],
+   "why": "Task C4-e: P6 F.Cu leg under the S1 body -- north on x 69.80 to y 272.503 (between pins 3 and 2), west to via B in the pin channel (copper_plan step 4 variant a)"
+  }
+ },
+ "drc_exclusions": [],
+ "mounting": {
+  "source": "data/control/variants.json -> control-orig.mounting (CMH1–CMH18, MountingHole_3.2mm_M3)",
+  "replace_drawing_pad_within_mm": 1.0,
+  "why": "как у synth MH: кольцо крепёжного отверстия на рисунке — площадка без вывода; на плате вместо неё CMH"
+ },
+ "rule_areas": []
+}

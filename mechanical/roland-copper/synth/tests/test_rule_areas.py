@@ -68,8 +68,9 @@ def test_both_rules_once_in_project_dru():
         assert txt.count(f"A.enclosedByArea('{a['name']}') && B.enclosedByArea('{a['name']}')") == 1, a["name"]
     assert PART_DRU.read_text() in txt                                  # the prepared block, byte for byte
     ctl = SYN.parents[2] / "sh101-control-orig" / "sh101-control-orig.kicad_dru"
-    if ctl.exists():                                                    # the control board gets neither rule
-        assert "RB scan gap" not in ctl.read_text() and "RB Roland courtyards" not in ctl.read_text()
+    if ctl.exists():                       # the control board: no scan-gap rule; its own Roland courtyard list (C4-e)
+        assert "RB scan gap" not in ctl.read_text() and ctl.read_text().count('(rule "RB Roland courtyards') == 1
+        assert ctl.read_text() not in txt and "'P111'" not in ctl.read_text()   # not the synth list
 
 
 def test_roland_courtyard_rule_lists_no_new_part():

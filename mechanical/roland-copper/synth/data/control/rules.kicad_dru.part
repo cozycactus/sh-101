@@ -1,0 +1,6 @@
+# Task C4-c2 (24.11.2026), R35 kind for control orig: local clearance where the gap is under 0.2 mm and the scan shows a
+# real separation (areas RCgap-NN of data/control/build.json "rule_areas", written by tools/build_pcb.py).
+# Task C4-g2 (24.11.2026, audit A): RCgap-01 / 02 (ribbon pads P64 / P65, P87 / P88) and RCgap-03 (GNDPWR / Q42-B at the Q42.2
+# double line) are removed -- the ribbon pads are Ø 2.0 (data/control/build.json ribbon.override), the GNDPWR tail on the
+# outline is dropped (curation c4g2-q42-drop-tail); no control-only rule is left. The removed rules:
+# work/task-C4/g2/before/rules.kicad_dru.part

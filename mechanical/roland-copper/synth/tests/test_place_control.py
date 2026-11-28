@@ -171,6 +171,8 @@ def test_placement_pins_follow_the_kicad_rotation_rule():
     for p in out["parts"]:
         assert p["rot_cw"] == pytest.approx((-p["kicad_rot"]) % 360, abs=1e-6)
         local = np.array([[q["lx"], q["ly"]] for q in fps[p["ref"]]["pads"] if not q.get("npth")])
+        if p["ref"] == "C64" and p.get("kind") == "roland":     # Task C4-w (R54 Q2-A): leads bent 2.0 -> 2.5 mm (P2.50)
+            local = local * 2.5 / 2.0
         P = _rotate(local, p["rot_cw"]) + (p["x"], p["y"])
         got = np.array([[r["x"], r["y"]] for r in p["pins"]])
         assert np.allclose(P, got, atol=2e-3), p["ref"]
@@ -214,7 +216,11 @@ def test_sliders_on_one_line_with_recorded_shifts():
 
 @pytest.mark.skipif(not PLACEMENT.exists(), reason="run tools/place_control.py first")
 def test_c64_is_moved_next_to_rv21_like_on_the_current_board():
+    """R16 (C-2b) as tools/place_control.py places it; Task C4-w (R54 Q2-A, user) cancels R16 in data/control/placement.json
+    (C64 on the Roland place, tests/test_c4w.py) -- checked here on the placer's own output."""
     out = json.loads(PLACEMENT.read_text())
+    if {p["ref"]: p for p in out["parts"]}["C64"].get("kind") == "roland":
+        pytest.skip("R16 cancelled by R54 Q2-A (Task C4-w): C64 on the Roland place")
     P = {p["ref"]: p for p in out["parts"]}
     c, rv = P["C64"], P["RV21"]
     assert c["status"] == "moved" and c["kind"] == "moved"

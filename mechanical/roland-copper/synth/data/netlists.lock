@@ -11,10 +11,10 @@
   "euro": "frozen (Addendum 2, R11): not locked",
   "control_orig": {
     "schematic": "sh101-control-orig/sh101-control-orig.kicad_sch",
-    "schematic_sha256": "b6019d277f015aeac0abe3721277115bf130af36a5b77627afa86f945ca3a00c",
-    "netlist_sha256": "d00b2de189e55daea11144f3f104f94cfb0abef3a20511defd6fb3a70dc95d73",
+    "schematic_sha256": "62e969e80a203771bf0b342199a6749f74f5fd34ee6d1e498317e63fdff4c39e",
+    "netlist_sha256": "64ca3b1f3d19ba2539a6c11f9031740c915464a444fd68177fb7f1a057b8fd8b",
     "nets": 97,
     "parts": 143,
-    "added": "controller, 15.11 (after Task C-3b); same canonical_netlist() as synth orig"
+    "added": "controller, 15.11 (after Task C-3b); same canonical_netlist() as synth orig; Task C4-h 24.11 (R45): RV15.1 -> GNDPWR, RV18.1 -> +5V; Task C4-w 25.11 (R54-Q1): R196 / R197 / S6.3 as on the Roland drawing -- J6-Pin_3 = P85, R190.1, RV19.3, R197.2, Net-(R196-Pad2) = R196.2, R197.1, S6.3; (R54-Q2) C64 footprint CP_Radial_D5.0mm_P2.50mm"
   }
 }

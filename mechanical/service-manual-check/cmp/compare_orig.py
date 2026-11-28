@@ -11,6 +11,13 @@ compare.py is not changed: this wrapper runs its text with
   of the DPDT. For --contacts orig the wrapper feeds compare.py the transcript with that merge done (S1.C3 -> S1.C2,
   S1.P3_LOWER -> S1.P2_LOWER; region_A.json itself is not changed) and lists it in the report under "decisions" -- an
   explicit decision, not a difference. For --contacts current "decisions" is empty (S1 is not on that board).
+- Task C4-h, decision R45 (user, 24 Nov 2026): the sheet has the outer ends of VR15 and VR18 swapped (errata of the sheet,
+  confirmed by the Roland copper); control orig has RV15.1 on GNDPWR and RV18.1 on +5V. For --contacts orig the wrapper
+  moves VR15.END_BOTTOM from +5V to GND (region_B) and VR18.END_BOTTOM from GND to +5V (region_C) in the transcript it
+  feeds compare.py (the region files are not changed) and lists R45 under "decisions". Rev-A control keeps the sheet.
+- Task C4-w, decision R54-Q1 (user, 25 Nov 2026): control orig has R196 / R197 / S6.3 as on the Roland drawing (+14V - R196
+  - [S6.3] - R197 - [P85, VR19, R190]); for --contacts orig the wrapper moves R196 from ENV to the net of S6.ENV (region_C)
+  and takes it out of the ENV net of region_B (no S6 net there), and lists R54-Q1 under "decisions".
 The netlist is built as verify.sh builds it (Task 5h): the control netlist and the 1U tile netlist (sh101-sw-1u) side by
 side, no ribbon between them; the tile's cable connectors are J1_tile / J2_tile (SW-board contacts 26-33 / 49-56).
 
@@ -41,10 +48,29 @@ SCAN = HERE.parent / "scan"
 R18 = {"id": "R18", "what": "S1 POWER is a DPDT (C&K L202011MS02Q, R19): poles 2 and 3 of the sheet (in parallel) are "
                             "pole 2 of the DPDT; the sheet's pole-3 roles are read as pole-2 roles",
        "merge": {"S1.C3": "S1.C2", "S1.P3_LOWER": "S1.P2_LOWER"}}
+R45 = {"id": "R45", "what": "the sheet has the outer ends of VR15 and VR18 swapped (errata, Open Music Labs, "
+                            "errata/Schematic-Errors.pdf: 'VR15 tied to GND, not +5V', 'VR18 tied to +5V, not GND'; Roland "
+                            "copper 052H398-1, task-C4-b.md section 12; user 24 Nov 2026): control orig has RV15.1 on GNDPWR "
+                            "and RV18.1 on +5V; the sheet's VR15 / VR18 lower ends are read on those rails",
+       "move": [{"region": "region_B", "pin": "VR15.END_BOTTOM", "from": "+5V", "to": "GND"},
+                {"region": "region_C", "pin": "VR18.END_BOTTOM", "from": "GND", "to": "+5V"}]}
+# Task C4-w, decision R54-Q1 (user, 25 Nov 2026; question qC4-c-01, work/task-C4/questions-final/QUESTIONS-part1.md Q1-A)
+R54_Q1 = {"id": "R54-Q1", "what": "R196 / R197 / S6.3 as on the Roland drawing 052H398-1 (both scans: R196.2 and the left "
+                                  "hole of R197 are one copper with S6.3, the right hole is on the track to P85; user 25 Nov "
+                                  "2026, R54 Q1-A): control orig has +14V - R196 - [S6.3] - R197 - [P85, VR19, R190], the "
+                                  "sheet +14V - R196 - [P85, VR19, R190] - R197 - [S6.3]; the sheet's R196 lower end is read "
+                                  "on the S6.ENV net (R197 keeps one end on each net, its pins are matched by compare.py)",
+          "move": [{"region": "region_C", "pin": "R196", "from": "ENV", "to_with": "S6.ENV"},
+                   {"region": "region_B", "pin": "R196", "from": "ENV", "to": None,
+                    "why": "region_B repeats the ENV net with R196 and has no S6.ENV net: R196 leaves ENV there too "
+                           "(it is on the S6.ENV net of region_C)"}]}
 
 
-def merged_transcript(path, merge):
-    """The JSON text of a scan region with S1 roles renamed by `merge` (duplicates in a net dropped, order kept)."""
+def merged_transcript(path, merge, moves=()):
+    """The JSON text of a scan region with S1 roles renamed by `merge` (duplicates in a net dropped, order kept) and the
+    members of `moves` (R45) of this region taken from net `from` to net `to` (each found exactly once).  Task C4-w
+    (R54-Q1): a move with "to_with" goes to the one net of this region that holds that member (a two-pin part such as
+    R196 sits in two nets, so only its `from` net must be unique); "to": None takes the member out of net `from`."""
     d = json.loads(pathlib.Path(path).read_text())
     for n in d.get("nets", []):
         pins = []
@@ -53,6 +79,24 @@ def merged_transcript(path, merge):
             if p not in pins:
                 pins.append(p)
         n["pins"] = pins
+    for mv in moves:
+        if mv["region"] != pathlib.Path(path).stem:
+            continue
+        if "to_with" in mv or ("to" in mv and mv["to"] is None):     # Task C4-w (R54-Q1)
+            src = [n for n in d["nets"] if n.get("name") == mv["from"] and mv["pin"] in n["pins"]]
+            dst = [n for n in d["nets"] if "to_with" in mv and mv["to_with"] in n["pins"]]
+            assert len(src) == 1 and src[0]["pins"].count(mv["pin"]) == 1, (path, mv)
+            assert len(dst) == (1 if "to_with" in mv else 0) and not (dst and mv["pin"] in dst[0]["pins"]), (path, mv)
+            src[0]["pins"].remove(mv["pin"])
+            if dst:
+                dst[0]["pins"].append(mv["pin"])
+            continue
+        src = [n for n in d["nets"] if n.get("name") == mv["from"] and mv["pin"] in n["pins"]]
+        dst = [n for n in d["nets"] if n.get("name") == mv["to"]]
+        held = [n for n in d["nets"] if mv["pin"] in n["pins"]]
+        assert len(src) == 1 and len(dst) == 1 and len(held) == 1, (path, mv)
+        src[0]["pins"].remove(mv["pin"])
+        dst[0]["pins"].append(mv["pin"])
     return json.dumps(d)
 
 
@@ -83,19 +127,20 @@ def run(netlist, output, contacts="orig"):
     decisions = []
     if contacts == "orig":
         argv.append(json.dumps(ORIG_CONTACTS))
-        decisions.append(R18)
+        decisions += [R18, R45, R54_Q1]
     argv += ["--swap17", "--netlist", str(netlist)]
     target = (HERE / "diff.json").resolve()
     scan_dir = SCAN.resolve()
     real_open = builtins.open
-    merge = {k: v for d in decisions for k, v in d["merge"].items()}
+    merge = {k: v for d in decisions for k, v in d.get("merge", {}).items()}
+    moves = [m for d in decisions for m in d.get("move", [])]
 
     def redirected(f, mode="r", *a, **kw):
         path = pathlib.Path(f).resolve()
         if "w" in mode and path == target:
             f = output
-        elif "r" in mode and merge and path.parent == scan_dir and path.name.startswith("region_"):
-            return io.StringIO(merged_transcript(path, merge))
+        elif "r" in mode and (merge or moves) and path.parent == scan_dir and path.name.startswith("region_"):
+            return io.StringIO(merged_transcript(path, merge, moves))
         return real_open(f, mode, *a, **kw)
 
     old_argv = sys.argv
