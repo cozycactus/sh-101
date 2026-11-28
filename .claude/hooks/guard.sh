@@ -5,6 +5,7 @@
 # Чего страж не видит: правки Codex и opencode (они пишут мимо инструментов Claude); сохранение изнутри
 # файла .py (видна только сама команда); rm / mv Rev-A как источника; git add и git commit одной командой;
 # субагентов, запущенных не инструментом Agent (Workflow, Codex, opencode); уровень effort субагента.
+# Правило 9 (замок klock.sh) разбирает команду в guard-klock.pl; чего не видит оно — в шапке того файла.
 
 in=$(cat)
 R=$(cd "${CLAUDE_PROJECT_DIR:-$(dirname "$0")/../..}" 2>/dev/null && pwd -P) || exit 0
@@ -30,6 +31,8 @@ G="(^|[^[:alnum:]_-])git( +-C +(\"[^\"]*\"|'[^']*'|[^ ]+))*"   # git с необ
 RUN='(^|[;&|(]) *([A-Za-z_][A-Za-z0-9_]*=[^ ]* +)*'        # место запуска команды, с переменными окружения
 INTERP='("?\$[A-Za-z_][A-Za-z0-9_]*"? +|[^ ;&|]*(python[0-9.]*|bash|sh) +)*'   # "$KPY", .venv/bin/python, bash, klock.sh
 SCRIPT='([^ ;&|]*/)?(apply_[[:alnum:]_]+\.(py|sh)|publish_[[:alnum:]_]+\.py)( |$|[;&|)])'
+SYNTH=mechanical/roland-copper/synth
+KLOCK=work/task-13b/tools/klock.sh                           # замок KiCad / pytest, путь от $SYNTH
 
 case "$tool" in
   Edit|Write|MultiEdit|NotebookEdit)
@@ -112,6 +115,20 @@ if hasg "$G +commit"; then
     [ -f "$R/$p" ] && [ "$(stat -f %z "$R/$p")" -gt 5242880 ] && big="$big $p"
   done < <(git -C "$R" diff --cached --name-only --diff-filter=A -z 2>/dev/null)
   [ -n "$big" ] && decide deny "Новые файлы больше 5 МБ в коммите:$big. Такие файлы не коммитятся (CLAUDE.md, раздел Git)."
+fi
+
+# 9. KiCad, сборка orig и pytest в synth — только через замок klock.sh: один запуск за раз между сессиями.
+#    Пока файла замка в проекте нет (он лежит в неотслеживаемой work/), правило молчит.
+if [ -x "$R/$SYNTH/$KLOCK" ] && grep -Eqi 'kicad|pytest|py\.test|sc\.origboard' <<<"$c"; then
+  cwd=$(jq -r '.cwd // empty' <<<"$in")
+  [ -n "$cwd" ] && [ -d "$cwd" ] && cwd=$(cd "$cwd" 2>/dev/null && pwd -P)
+  k=$(GUARD_CWD=$cwd GUARD_ROOT=$R perl "$(dirname "$0")/guard-klock.pl" <<<"$c" 2>/dev/null)
+  if [ -n "$k" ]; then
+    busy=""
+    w="$R/$SYNTH/$(dirname "$(dirname "$KLOCK")")/kicad.lock.d/what"
+    [ -f "$w" ] && busy=" Замок сейчас занят ($(head -c 160 "$w" | tr '\n' ' ')): команда будет ждать, запускайте её в фоне."
+    decide deny "Запуск без замка: $k. KiCad, сборка orig и pytest в synth идут только через klock.sh, по одному запуску за раз. Поставьте перед этой командой $R/$SYNTH/$KLOCK (из synth: $KLOCK).$busy"
+  fi
 fi
 
 # 7. push — только по просьбе пользователя (последним: запреты выше важнее вопроса)
