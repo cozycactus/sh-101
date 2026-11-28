@@ -1,0 +1,51 @@
+Проверено 28.11.2026 на страницах товаров; только точный MPN; ничего не куплено; цены в валюте страницы (USD). Время чтения: не зафиксировано (в этой сессии нет доступа к системным часам; часы сайтов не использовались).
+
+Пометки: поля статуса на страницах нет; в прочитанном тексте страниц не найдено слов Obsolete, Not Recommended, NRND, End of Life, Discontinued, поэтому статус записан как «не указан (признаков EOL/NRND нет)». Срок поставки указан отдельно. Даты в формате Mouser (ММ/ДД/ГГГГ) переведены в скобках. Ссылки Mouser собраны по виду `ProductDetail/<Mouser #>` по номеру, который показан на открытой странице товара. Страницы с обрезанным текстом читались до блока альтернатив.
+
+| MPN | дистрибьютор | URL страницы товара | склад (с этой страницы) | цена за 1 шт. и за нужное количество | статус | нужно шт. | хватает? | замечания |
+|---|---|---|---|---|---|---|---|---|
+| L203031MS02Q (C&K) | Mouser (611-L203031MS02Q) | https://www.mouser.com/ProductDetail/611-L203031MS02Q | 699 (Can Ship Immediately) | $4.20 за 1 шт.; 4 шт. = $16.80 | не указан (признаков EOL/NRND нет); срок поставки 15 недель для больших партий | 4 | да | Строка о пошлине: «A tariff of 30% may be applied if shipping to the United States.» |
+| L203031MS02Q (C&K) | DigiKey | адрес страницы товара не в брифе; поиск `https://www.digikey.com/en/products/result?keywords=L203031MS02Q` | не прочитано: проверка от ботов | — | — | 4 | не проверено | Страница поиска DigiKey показала «Performing security verification». Остальные страницы DigiKey не открывались. |
+| L203031MS02Q (C&K) | LCSC (C2817219) | https://www.lcsc.com/product-detail/C2817219.html | 0 (Out of Stock) | $3.4779 за 1 шт. (1+, Reference Only); срок не указан | не указан | 4 | нет | Номер C2817314 (L203031MS02QE) — другая позиция, не брался. |
+| 56DP30-01-2-AJN (Grayhill) | Mouser (706-56DP30-01-2-AJN) | https://www.mouser.com/ProductDetail/706-56DP30-01-2-AJN | 39 (Can Ship Immediately); на заказе 96, ожидается 12/11/2026 (11 декабря 2026) | $30.85 за 1 шт.; 2 шт. = $61.70 | не указан (признаков EOL/NRND нет); срок поставки 18 недель для больших партий | 2 | да | PCN на странице: «55/56 Series Rotary Switches». Прямая ссылка из брифа отдала 404; открыт поиск Mouser, он перенаправил на эту страницу. |
+| 56DP30-01-2-AJN (Grayhill) | DigiKey | https://www.digikey.com/en/products/detail/grayhill-inc/56DP30-01-2-AJN/764222 | не прочитано: проверка от ботов | — | — | 2 | не проверено | См. выше. |
+| 56DP30-01-2-AJN (Grayhill) | LCSC (C6822000) | https://www.lcsc.com/product-detail/C6822000.html | 0 (Out of Stock) | $38.987 за 1 шт. (1+, Reference Only); срок не указан | не указан | 2 | нет | — |
+| PTA3043-2015DPA104 (Bourns) | Mouser (652-PTA30432015A104) | https://www.mouser.com/ProductDetail/652-PTA30432015A104 | 561 (Can Ship Immediately) | $1.64 за 1 шт.; 3 шт. = $4.92 | не указан (признаков EOL/NRND нет); срок поставки 12 недель для больших партий | 3 | да | Строка о пошлине: «A tariff of 8% may be applied…». Заказ от 1 шт. |
+| PTA3043-2015DPA104 (Bourns) | DigiKey | https://www.digikey.com/en/products/detail/bourns-inc/PTA3043-2015DPA104/6153411 | не прочитано: проверка от ботов | — | — | 3 | не проверено | См. выше. |
+| PTA3043-2015DPA104 (Bourns) | LCSC (C17394949) | https://www.lcsc.com/product-detail/C17394949.html | 0 (Out of Stock) | $1.7199 за 1 шт. (1+, Reference Only); срок не указан | не указан | 3 | нет | — |
+| PTA3043-2015DPB104 (Bourns) | Mouser (652-PTA30432015B104) | https://www.mouser.com/ProductDetail/652-PTA30432015B104 | 678 (Can Ship Immediately) | $1.64 за 1 шт. (ступень 1); для 10 шт. ступень 10+ $1.37 → $13.70 | не указан (признаков EOL/NRND нет); срок поставки 12 недель для больших партий | 10 | да | Строка о пошлине: «A tariff of 21% may be applied…». |
+| PTA3043-2015DPB104 (Bourns) | DigiKey | https://www.digikey.com/en/products/detail/bourns-inc/PTA3043-2015DPB104/6153413 | не прочитано: проверка от ботов | — | — | 10 | не проверено | См. выше. |
+| PTA3043-2015DPB104 (Bourns) | LCSC (C17639484) | https://www.lcsc.com/product-detail/C17639484.html | 0 (Out of Stock) | $1.7199 за 1 шт. (1+, Reference Only); срок не указан | не указан | 10 | нет | — |
+| PTL30-15O0-105A2 (Bourns) | Mouser (652-PTL30-15O0-105A2) | https://www.mouser.com/ProductDetail/652-PTL30-15O0-105A2 | 155 (Can Ship Immediately) | $2.41 за 1 шт.; 3 шт. = $7.23 | не указан (признаков EOL/NRND нет); срок поставки 14 недель для больших партий | 3 | да | Строка о пошлине: «A tariff of 8% may be applied…». На странице есть PCN «Product Change Notification 2026-10-5» (текст не читался). |
+| PTL30-15O0-105A2 (Bourns) | DigiKey | https://www.digikey.com/en/products/detail/bourns-inc/PTL30-15O0-105A2/7314942 | не прочитано: проверка от ботов | — | — | 3 | не проверено | См. выше. |
+| PTL30-15O0-105A2 (Bourns) | LCSC (C17324714) | https://www.lcsc.com/product-detail/C17324714.html | 0 (Out of Stock) | $2.4842 за 1 шт. (1+, Reference Only); срок не указан | не указан | 3 | нет | — |
+| PTV09A-4025F-B104 (Bourns) | Mouser (652-PTV09A4025FB104) | https://www.mouser.com/ProductDetail/652-PTV09A4025FB104 | 266 (Can Ship Immediately); на заказе 1 000, ожидается 2/18/2027 (18 февраля 2027) | $1.16 за 1 шт.; 1 шт. = $1.16 | не указан (признаков EOL/NRND нет); срок поставки 12 недель для больших партий | 1 | да | Строка о пошлине: «A tariff of 21% may be applied…». В BOM было 326, на странице сейчас 266. |
+| PTV09A-4025F-B104 (Bourns) | DigiKey | https://www.digikey.com/en/products/detail/bourns-inc/PTV09A-4025F-B104/3820577 | не прочитано: проверка от ботов | — | — | 1 | не проверено | См. выше. |
+| PTV09A-4025F-B104 (Bourns) | LCSC (C5830005) | https://www.lcsc.com/product-detail/C5830005.html | 76 (In stock, ships now) | $1.3601 за 1 шт. (1+, Reference Only); 1 шт. = $1.36 | не указан (признаков EOL/NRND нет) | 1 | да | Заказ от 1 шт. |
+| 1300-F (Davies Molding), запасной колпачок | DigiKey | https://www.digikey.com/en/products/detail/davies-molding-llc/1300-F/7908417 | не прочитано: проверка от ботов | — | — | 13 | не проверено | См. выше. |
+| 1300-F (Davies Molding), запасной колпачок | Mouser | поиск `https://www.mouser.com/c/?q=1300-F` | не найдено | — | — | 13 | — | Совпадения по MPN Davies 1300-F в выдаче нет. |
+| 1300-F (Davies Molding), запасной колпачок | LCSC | поиск `https://www.lcsc.com/search?q=1300-F` | не найдено | — | — | 13 | — | Совпадения по MPN в выдаче нет. |
+| 1300-A (Davies Molding), запасной колпачок | DigiKey | https://www.digikey.com/en/products/detail/davies-molding-llc/1300-A/7908412 | не прочитано: проверка от ботов | — | — | 3 | не проверено | См. выше. |
+| 1300-A (Davies Molding), запасной колпачок | Mouser | поиск `https://www.mouser.com/c/?q=1300-A` | не найдено | — | — | 3 | — | Совпадения по MPN в выдаче нет. |
+| 1300-A (Davies Molding), запасной колпачок | LCSC | поиск `https://www.lcsc.com/search?q=1300-A` | не найдено | — | — | 3 | — | Совпадения по MPN в выдаче нет. |
+| TL022CP (TI), основной вариант U18 | Mouser (595-TL022CP) | https://www.mouser.com/ProductDetail/595-TL022CP | 2 269 (Can Ship Immediately) | $0.94 за 1 шт.; 1 шт. = $0.94 | не указан (признаков EOL/NRND нет); срок поставки 26 недель для больших партий | 1 | да | Долгий срок для больших партий. В поиске было 2 391. Две строки PCN на странице (текст не читался). Запасной вариант не нужен. |
+| MFR-25FBF52-47K (Yageo), основной вариант | Mouser (603-MFR-25FBF52-47K) | https://www.mouser.com/ProductDetail/603-MFR-25FBF52-47K | 7 544 (Can Ship Immediately) | $0.10 за 1 шт.; 6 шт. = $0.60 | не указан (признаков EOL/NRND нет); срок поставки 10 недель для больших партий | 6 | да | Строка о пошлине: «A tariff of 30% may be applied…». В поиске было 9 016. Запасной вариант не нужен. |
+| MFR-25FBF52-2M2 (Yageo), основной вариант | Mouser (603-MFR-25FBF52-2M2) | https://www.mouser.com/ProductDetail/603-MFR-25FBF52-2M2 | 10 719 (Can Ship Immediately) | $0.11 за 1 шт.; 1 шт. = $0.11 | не указан (признаков EOL/NRND нет); срок поставки 10 недель для больших партий | 1 | да | Строка о пошлине: «A tariff of 30% may be applied…». В поиске было 11 230. Запасной вариант не нужен. |
+| FG28X7R1H103KNT06 (TDK), основной вариант C60 | Mouser (810-FG28X7R1H103KNT6) | https://www.mouser.com/ProductDetail/810-FG28X7R1H103KNT6 | 13 709 (Can Ship Immediately) | $0.23 за 1 шт.; 1 шт. = $0.23 | не указан (признаков EOL/NRND нет); срок поставки 24 недели для больших партий | 1 | да | Строка о пошлине: «A tariff of 28% may be applied…». Ступень 1 шт. $0.23 относится к строке без кратности; полная упаковка Ammo Pack — кратно 2000. В поиске было 13 833. Запасной вариант не нужен. |
+| K103K15X7RF5TL2 (Vishay), основной вариант C162 | Mouser (594-K103K15X7RF5TL2) | https://www.mouser.com/ProductDetail/594-K103K15X7RF5TL2 | 48 342 (Can Ship Immediately) | $0.26 за 1 шт.; 1 шт. = $0.26 | не указан (признаков EOL/NRND нет); срок поставки 15 недель для больших партий | 1 | да | Строка о пошлине: «A tariff of 35% may be applied…». В поиске было 64 934. Запасной вариант не нужен. |
+
+## Сводка
+
+**Mouser (все строки прочитаны, по блокам A и B):**
+- Есть на складе в нужном количестве: все 11 строк (6 из блока A, 5 из блока B).
+- Блок A, в наличии, без пошлины: L203031MS02Q $16.80 + 56DP30-01-2-AJN $61.70 + PTA3043-2015DPA104 $4.92 + PTA3043-2015DPB104 $13.70 + PTL30-15O0-105A2 $7.23 + PTV09A-4025F-B104 $1.16 = $105.51.
+- Блок B: TL022CP $0.94 + MFR-25FBF52-47K $0.60 + MFR-25FBF52-2M2 $0.11 + FG28X7R1H103KNT06 $0.23 + K103K15X7RF5TL2 $0.26 = $2.14.
+- Есть ли всё на складе (по Mouser): да. Davies 1300-F и 1300-A на Mouser не найдены.
+
+**LCSC (блок A, шесть строк; колпачки Davies не найдены):**
+- В наличии только PTV09A-4025F-B104 (76 шт., $1.36).
+- Нет на складе: L203031MS02Q, 56DP30-01-2-AJN, PTA3043-2015DPA104, PTA3043-2015DPB104, PTL30-15O0-105A2.
+- Есть ли всё на складе (по LCSC): нет (5 строк из 6 нет на складе).
+
+**DigiKey:** не прочитано, DigiKey показывает проверку от ботов (Cloudflare «Performing security verification»). Не проверено: 8 строк (6 из блока A и 2 колпачка Davies). Проверку не проходили, остальные страницы DigiKey не открывались. Пользователю нужно проверить DigiKey вручную.
+- Есть ли всё на складе (по DigiKey): не проверено.

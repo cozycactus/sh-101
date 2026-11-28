@@ -1,0 +1,7 @@
+ERC errors=17 warnings=19
+ERC tile errors=0 warnings=0
+DRC errors=0 shorts=0 unconnected=0 parity=0 excluded=7
+FIT contacts=51 holes=7 max=0.000
+COMPARE split=2 merged=0 missing=['J7', 'J8', 'S1']
+PASS (final)
+exit=0

@@ -1,0 +1,32 @@
+# Archive vs fresh export, 2026-11-28 (control and tile)
+# Fresh export = mechanical/roland-copper/tools/export_fab.sh on a scratch copy (--check-zones --subtract-soldermask --no-x2), the command that built these two archives.
+# Lines with timestamps and the generator header (TF.CreationDate, 'Created by KiCad', DRILL file) are ignored; everything else compared line by line.
+# Power and I/O archives come from a different command (make_board_outputs.py, X2 attributes): see gerber-compare-power-io.txt.
+# A first plain-flag export of power and I/O showed 'DIFFERENT' only because of those flags; it is not a result and was removed from this file.
+
+== control (sh101-control): archive vs fresh export
+files: archive 9, fresh 9
+  identical except timestamp/header lines: sh-101_control_board-B_Cu.gbl
+  identical except timestamp/header lines: sh-101_control_board-B_Mask.gbs
+  identical except timestamp/header lines: sh-101_control_board-B_Silkscreen.gbo
+  identical except timestamp/header lines: sh-101_control_board-Edge_Cuts.gm1
+  identical except timestamp/header lines: sh-101_control_board-F_Cu.gtl
+  identical except timestamp/header lines: sh-101_control_board-F_Mask.gts
+  identical except timestamp/header lines: sh-101_control_board-F_Silkscreen.gto
+  identical except timestamp/header lines: sh-101_control_board-NPTH.drl
+  identical except timestamp/header lines: sh-101_control_board-PTH.drl
+  sha256 of archive file: ad25349da9a59f94
+  RESULT control: MATCH
+== tile (sh101-sw-1u): archive vs fresh export
+files: archive 9, fresh 9
+  identical except timestamp/header lines: sh101-sw-1u-B_Cu.gbl
+  identical except timestamp/header lines: sh101-sw-1u-B_Mask.gbs
+  identical except timestamp/header lines: sh101-sw-1u-B_Silkscreen.gbo
+  identical except timestamp/header lines: sh101-sw-1u-Edge_Cuts.gm1
+  identical except timestamp/header lines: sh101-sw-1u-F_Cu.gtl
+  identical except timestamp/header lines: sh101-sw-1u-F_Mask.gts
+  identical except timestamp/header lines: sh101-sw-1u-F_Silkscreen.gto
+  identical except timestamp/header lines: sh101-sw-1u-NPTH.drl
+  identical except timestamp/header lines: sh101-sw-1u-PTH.drl
+  sha256 of archive file: d9cb211b8872aab6
+  RESULT tile: MATCH

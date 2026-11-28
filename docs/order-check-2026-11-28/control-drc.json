@@ -1,0 +1,4426 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-28T16:52:10",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "key": "pth_inside_courtyard"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "key": "npth_inside_courtyard"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "sh-101_control_board.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.0824 mm",
+                    "pos": {
+                        "x": 357.9862,
+                        "y": 189.89209
+                    },
+                    "uuid": "00fe163f-069a-47e6-9780-04371677b73d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.4118 mm",
+                    "pos": {
+                        "x": 68.16788,
+                        "y": 221.29068
+                    },
+                    "uuid": "05c77e95-12b6-45df-833a-ee304b30af18"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1302 mm",
+                    "pos": {
+                        "x": 75.33985,
+                        "y": 221.4067
+                    },
+                    "uuid": "06d9f459-08ac-48c5-b01f-8ef68e625a9f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2101 mm",
+                    "pos": {
+                        "x": 224.11918,
+                        "y": 172.89929
+                    },
+                    "uuid": "0be49d06-aca5-4285-b957-7f4f94076579"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1843 mm",
+                    "pos": {
+                        "x": 96.24169,
+                        "y": 180.53388
+                    },
+                    "uuid": "0efc8631-3316-4ece-9518-6dd646014c76"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.7295 mm",
+                    "pos": {
+                        "x": 131.40548,
+                        "y": 175.64119
+                    },
+                    "uuid": "0ff84f1a-bde3-4120-834a-1578c97deda6"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1841 mm",
+                    "pos": {
+                        "x": 117.17236,
+                        "y": 184.14239
+                    },
+                    "uuid": "13caa774-c001-4ae0-b1ac-94e25a02cbb6"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2605 mm",
+                    "pos": {
+                        "x": 100.41905,
+                        "y": 212.08976
+                    },
+                    "uuid": "15b96365-c196-4e5e-86a4-85292a809dd9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.7082 mm",
+                    "pos": {
+                        "x": 460.44018,
+                        "y": 183.19055
+                    },
+                    "uuid": "1c337490-4550-4c42-8a6f-2729fe2c5158"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2102 mm",
+                    "pos": {
+                        "x": 535.44262,
+                        "y": 158.15081
+                    },
+                    "uuid": "23731dff-45ea-4f8e-b839-55ee693de6c2"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 1.6369 mm",
+                    "pos": {
+                        "x": 366.31232,
+                        "y": 208.17319
+                    },
+                    "uuid": "3024b1d5-dd3f-481b-89e0-25ec87f077e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 2.6793 mm",
+                    "pos": {
+                        "x": 370.87191,
+                        "y": 190.8811
+                    },
+                    "uuid": "332815dc-0338-4d8f-834b-6d39ac3e8fae"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1749 mm",
+                    "pos": {
+                        "x": 78.45842,
+                        "y": 178.90473
+                    },
+                    "uuid": "3d53b111-78ff-4636-b076-557ec13ccdf0"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.3688 mm",
+                    "pos": {
+                        "x": 382.37117,
+                        "y": 172.30772
+                    },
+                    "uuid": "3f151aa1-8c99-4049-8f18-99e4b5c493e6"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.3297 mm",
+                    "pos": {
+                        "x": 132.68346,
+                        "y": 182.91881
+                    },
+                    "uuid": "426abe75-aa5a-4b2b-9a9a-97e63f6ea1f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1649 mm",
+                    "pos": {
+                        "x": 255.82747,
+                        "y": 191.00434
+                    },
+                    "uuid": "45504c4a-6dcd-4c13-8550-9cbabf5751b7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 2.3324 mm",
+                    "pos": {
+                        "x": 385.11178,
+                        "y": 172.19111
+                    },
+                    "uuid": "484b97d9-29b0-4ede-911d-a2996057f7c9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2473 mm",
+                    "pos": {
+                        "x": 363.69604,
+                        "y": 196.64546
+                    },
+                    "uuid": "4e1618b6-1d21-4286-b82c-d48d422b5a06"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.7039 mm",
+                    "pos": {
+                        "x": 191.751,
+                        "y": 182.68244
+                    },
+                    "uuid": "4eea834b-7cd2-46e3-8b25-ec7985f1bae7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.8851 mm",
+                    "pos": {
+                        "x": 214.02189,
+                        "y": 187.62996
+                    },
+                    "uuid": "53bffed2-c0a9-4054-b1d6-195f2f398c61"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 1.9251 mm",
+                    "pos": {
+                        "x": 470.03811,
+                        "y": 218.06474
+                    },
+                    "uuid": "5865e2b6-160b-4bc3-91a3-bd50ce9537ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2102 mm",
+                    "pos": {
+                        "x": 102.86735,
+                        "y": 213.1376
+                    },
+                    "uuid": "58816a93-f31e-4fa3-909c-31c3c492db72"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.3729 mm",
+                    "pos": {
+                        "x": 132.91577,
+                        "y": 184.31612
+                    },
+                    "uuid": "59cfcfd2-afd4-4b75-b028-101419528282"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2913 mm",
+                    "pos": {
+                        "x": 136.71619,
+                        "y": 168.77072
+                    },
+                    "uuid": "5b1829b7-5c20-4726-ac38-809a80a3ef20"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1164 mm",
+                    "pos": {
+                        "x": 422.18878,
+                        "y": 183.89147
+                    },
+                    "uuid": "5c44058e-92d7-4a3e-9f6c-4cd39649dad2"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.4658 mm",
+                    "pos": {
+                        "x": 92.7801,
+                        "y": 212.73065
+                    },
+                    "uuid": "62a82533-9d23-4652-af99-93ed60f9d08a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2605 mm",
+                    "pos": {
+                        "x": 447.90757,
+                        "y": 177.3109
+                    },
+                    "uuid": "6643e868-c3a0-440a-bfa8-ebf538a0544a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1647 mm",
+                    "pos": {
+                        "x": 80.23788,
+                        "y": 221.34819
+                    },
+                    "uuid": "666bb8d4-e31e-4977-b946-d97895b4fb1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2969 mm",
+                    "pos": {
+                        "x": 472.69599,
+                        "y": 166.82955
+                    },
+                    "uuid": "67d5ef0f-2fe7-4d0d-a3b0-7aaccaad4fff"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1647 mm",
+                    "pos": {
+                        "x": 434.87849,
+                        "y": 216.66949
+                    },
+                    "uuid": "68fae683-d848-4737-8258-f217eb5a7c32"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.6303 mm",
+                    "pos": {
+                        "x": 465.49334,
+                        "y": 212.99972
+                    },
+                    "uuid": "6a0b2c85-b28c-4403-8182-c967d144ee51"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1844 mm",
+                    "pos": {
+                        "x": 124.76979,
+                        "y": 158.17509
+                    },
+                    "uuid": "6aadd4bd-5e0f-4f97-93dc-f9321ae308f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1843 mm",
+                    "pos": {
+                        "x": 77.94089,
+                        "y": 167.95909
+                    },
+                    "uuid": "6b2ed8cf-9407-40e1-ba57-de29b947dbd0"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.3542 mm",
+                    "pos": {
+                        "x": 475.83999,
+                        "y": 173.9324
+                    },
+                    "uuid": "6d8b9f90-1338-4a41-9a75-fb6c26e30c05"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1844 mm",
+                    "pos": {
+                        "x": 352.50589,
+                        "y": 188.72798
+                    },
+                    "uuid": "707827fa-72c6-4c7b-b624-cb30f71eeef0"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.6520 mm",
+                    "pos": {
+                        "x": 464.2683,
+                        "y": 213.8149
+                    },
+                    "uuid": "7373b2bd-db3b-43a9-af99-0d0f410e4c75"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.6197 mm",
+                    "pos": {
+                        "x": 111.63448,
+                        "y": 181.87207
+                    },
+                    "uuid": "75d73d0f-9935-4eff-86ab-fe822dfed940"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2101 mm",
+                    "pos": {
+                        "x": 76.11069,
+                        "y": 202.07707
+                    },
+                    "uuid": "75fbebf5-89aa-4f7b-872c-fe8ab45e7533"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.5532 mm",
+                    "pos": {
+                        "x": 122.73197,
+                        "y": 153.63392
+                    },
+                    "uuid": "788e0573-f7e8-4070-9b91-d4d0f2efb050"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.4701 mm",
+                    "pos": {
+                        "x": 415.60345,
+                        "y": 178.41902
+                    },
+                    "uuid": "78d83e05-efdf-4f08-bc18-e4bdda87a26b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1844 mm",
+                    "pos": {
+                        "x": 359.61882,
+                        "y": 189.95022
+                    },
+                    "uuid": "7c0b66b1-ed51-4004-968a-989e4a104aee"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.9348 mm",
+                    "pos": {
+                        "x": 328.18305,
+                        "y": 200.54841
+                    },
+                    "uuid": "7ca08554-5b2c-4d29-afe8-450c2aa4eb5d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.0824 mm",
+                    "pos": {
+                        "x": 426.07424,
+                        "y": 215.97136
+                    },
+                    "uuid": "7f30c586-530a-453a-98c9-944f69cf8504"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1303 mm",
+                    "pos": {
+                        "x": 108.65553,
+                        "y": 189.67394
+                    },
+                    "uuid": "85f80c6e-a0d7-4703-88f5-bf14b2713f17"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.4294 mm",
+                    "pos": {
+                        "x": 76.00936,
+                        "y": 202.40662
+                    },
+                    "uuid": "8797d927-156c-4c62-bee3-fc72f7d6bc5d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2332 mm",
+                    "pos": {
+                        "x": 382.87199,
+                        "y": 208.46332
+                    },
+                    "uuid": "8a3c3a32-6b58-472d-a948-8a85bd275d1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.7373 mm",
+                    "pos": {
+                        "x": 413.10491,
+                        "y": 165.20286
+                    },
+                    "uuid": "8cfcf092-317a-4521-80fb-84368ffa58df"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.5497 mm",
+                    "pos": {
+                        "x": 112.56828,
+                        "y": 180.59114
+                    },
+                    "uuid": "933bb37a-1c65-4704-8782-be9bd3f41619"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1166 mm",
+                    "pos": {
+                        "x": 308.88482,
+                        "y": 197.28914
+                    },
+                    "uuid": "93f1d5e0-9bfd-4907-8509-87df61891a17"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.4807 mm",
+                    "pos": {
+                        "x": 417.73608,
+                        "y": 215.85541
+                    },
+                    "uuid": "9480d8e2-705f-490b-8880-3e8c3cab6b6d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2916 mm",
+                    "pos": {
+                        "x": 380.94774,
+                        "y": 208.52166
+                    },
+                    "uuid": "96e0c42c-23fe-4e06-b1d0-f91d51fd8fc8"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1843 mm",
+                    "pos": {
+                        "x": 474.7729,
+                        "y": 200.36508
+                    },
+                    "uuid": "976c5111-bdb1-45ab-93f4-02808b25b043"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1166 mm",
+                    "pos": {
+                        "x": 414.9624,
+                        "y": 177.89507
+                    },
+                    "uuid": "97f29629-519c-4298-98da-3cc0ef739b2c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.3688 mm",
+                    "pos": {
+                        "x": 300.67867,
+                        "y": 173.94275
+                    },
+                    "uuid": "9885ae14-2ca9-414f-becf-cbad097b1aac"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1843 mm",
+                    "pos": {
+                        "x": 124.94476,
+                        "y": 158.11686
+                    },
+                    "uuid": "9ba01f9c-3270-443e-910a-f28a35ca6dac"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.5009 mm",
+                    "pos": {
+                        "x": 191.40049,
+                        "y": 183.67222
+                    },
+                    "uuid": "9e505fed-327c-4406-80c0-62fc91203fb1"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2471 mm",
+                    "pos": {
+                        "x": 78.28361,
+                        "y": 178.73007
+                    },
+                    "uuid": "9f5a7f5a-74c6-4007-96f6-262a81d9716e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.8491 mm",
+                    "pos": {
+                        "x": 365.61338,
+                        "y": 207.0088
+                    },
+                    "uuid": "9fe65569-990e-4a94-814c-e216b5a08b29"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.5009 mm",
+                    "pos": {
+                        "x": 307.73441,
+                        "y": 173.47656
+                    },
+                    "uuid": "a047cd42-9535-49af-9a66-51879ac94bca"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 1.8532 mm",
+                    "pos": {
+                        "x": 457.7612,
+                        "y": 178.30009
+                    },
+                    "uuid": "a304f5fd-6c80-4fe0-89a6-44cae0413da4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2911 mm",
+                    "pos": {
+                        "x": 169.17215,
+                        "y": 202.47912
+                    },
+                    "uuid": "a4e13d25-aabd-4af4-9c1c-61db7887ffef"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.3295 mm",
+                    "pos": {
+                        "x": 64.88631,
+                        "y": 157.8293
+                    },
+                    "uuid": "aa7fca65-9576-4bed-a84f-b626b2c614da"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.3909 mm",
+                    "pos": {
+                        "x": 463.48439,
+                        "y": 164.90878
+                    },
+                    "uuid": "b016da7d-2e5d-446c-8509-17d75b9b300c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1749 mm",
+                    "pos": {
+                        "x": 253.96006,
+                        "y": 193.2751
+                    },
+                    "uuid": "b2506d1a-8846-4814-b558-533062b81cd8"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 2.1108 mm",
+                    "pos": {
+                        "x": 420.14911,
+                        "y": 182.14494
+                    },
+                    "uuid": "b3623d56-2de9-4f78-8c64-f08ab6ac1c47"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.5376 mm",
+                    "pos": {
+                        "x": 300.21343,
+                        "y": 172.07969
+                    },
+                    "uuid": "b3773292-ba12-45f3-b891-4e034e45daef"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2102 mm",
+                    "pos": {
+                        "x": 301.02884,
+                        "y": 173.47696
+                    },
+                    "uuid": "b48133f9-4c15-4f1c-be47-05b15eb591d4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.6646 mm",
+                    "pos": {
+                        "x": 103.27868,
+                        "y": 208.3634
+                    },
+                    "uuid": "ba472704-41f5-4511-b8ad-2c7bdda2abde"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.3547 mm",
+                    "pos": {
+                        "x": 306.09392,
+                        "y": 185.29565
+                    },
+                    "uuid": "ba86e211-c4de-4a8c-bbe3-f39c08c2a1e9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2608 mm",
+                    "pos": {
+                        "x": 271.5189,
+                        "y": 181.62973
+                    },
+                    "uuid": "c1fc0611-bbd7-4089-a9fd-c0dc3230c0db"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2332 mm",
+                    "pos": {
+                        "x": 315.75973,
+                        "y": 205.73087
+                    },
+                    "uuid": "c974b9e7-c611-4b64-9ad3-c56aa9399d1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.8184 mm",
+                    "pos": {
+                        "x": 520.59352,
+                        "y": 216.25688
+                    },
+                    "uuid": "ca3c79e5-0760-4c4d-a753-5b58b997de4e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2101 mm",
+                    "pos": {
+                        "x": 76.91428,
+                        "y": 221.29016
+                    },
+                    "uuid": "cc12ab73-d5ee-46d3-a1ab-e9deffe95dc9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.5998 mm",
+                    "pos": {
+                        "x": 225.16813,
+                        "y": 173.83077
+                    },
+                    "uuid": "cf28bf11-48ad-41c9-8c9a-bd9dafe53d56"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1303 mm",
+                    "pos": {
+                        "x": 379.72336,
+                        "y": 208.34706
+                    },
+                    "uuid": "d107e708-b746-4205-9a99-0ff155f301de"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.0824 mm",
+                    "pos": {
+                        "x": 78.54694,
+                        "y": 221.29007
+                    },
+                    "uuid": "d39e5f39-c043-4a28-babb-a95941adb0f3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.4552 mm",
+                    "pos": {
+                        "x": 132.80865,
+                        "y": 169.99361
+                    },
+                    "uuid": "d949d7fb-3e29-4bc0-ac73-28320fe8cf59"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2911 mm",
+                    "pos": {
+                        "x": 460.55186,
+                        "y": 190.64291
+                    },
+                    "uuid": "db79be4f-f35e-42e8-aab8-7cd92a940c5f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.5375 mm",
+                    "pos": {
+                        "x": 100.65538,
+                        "y": 207.43201
+                    },
+                    "uuid": "e0c62d84-48d2-432f-9df5-6569df026418"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1747 mm",
+                    "pos": {
+                        "x": 121.66747,
+                        "y": 176.16576
+                    },
+                    "uuid": "e1098313-9be4-462d-b2c3-17338feb5f02"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.3297 mm",
+                    "pos": {
+                        "x": 214.83745,
+                        "y": 188.79434
+                    },
+                    "uuid": "e2f6ef03-d729-40f7-a3bd-781b71bffde4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1164 mm",
+                    "pos": {
+                        "x": 77.94097,
+                        "y": 167.84265
+                    },
+                    "uuid": "e3d101a0-2adc-4fa3-9d38-9c38eb70634d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.5770 mm",
+                    "pos": {
+                        "x": 309.29325,
+                        "y": 196.88157
+                    },
+                    "uuid": "e69436e7-578e-4eeb-a90b-a2a6447f4bba"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1304 mm",
+                    "pos": {
+                        "x": 96.35835,
+                        "y": 180.47565
+                    },
+                    "uuid": "e746be8d-34a5-4086-a516-89265131b854"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1164 mm",
+                    "pos": {
+                        "x": 274.43599,
+                        "y": 179.18425
+                    },
+                    "uuid": "e87bd248-c02e-42db-8f4f-0b234d852267"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1304 mm",
+                    "pos": {
+                        "x": 123.12543,
+                        "y": 175.81634
+                    },
+                    "uuid": "eb77c473-a614-4c08-99be-6a543c6c1e64"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 2.1733 mm",
+                    "pos": {
+                        "x": 379.54928,
+                        "y": 207.0662
+                    },
+                    "uuid": "ec19186b-b3e5-40cc-a34c-08125c50a98c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 1.3039 mm",
+                    "pos": {
+                        "x": 515.81104,
+                        "y": 217.94559
+                    },
+                    "uuid": "ed1127c8-f672-408f-87c3-95466f48c48b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2606 mm",
+                    "pos": {
+                        "x": 472.87135,
+                        "y": 166.1891
+                    },
+                    "uuid": "f231a4e6-5919-43d7-9001-cc6fdba80c72"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1166 mm",
+                    "pos": {
+                        "x": 65.11939,
+                        "y": 158.06217
+                    },
+                    "uuid": "f770126a-89e9-43dc-a20f-977d8c52d361"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.3499 mm",
+                    "pos": {
+                        "x": 300.97134,
+                        "y": 172.25431
+                    },
+                    "uuid": "fb4aaa87-c476-4579-ac1c-8e63544dbed6"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.5500 mm",
+                    "pos": {
+                        "x": 309.01687,
+                        "y": 174.00048
+                    },
+                    "uuid": "fb714823-ecd9-4f20-834e-3a5a3e1901dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.4123 mm",
+                    "pos": {
+                        "x": 293.47853,
+                        "y": 216.32852
+                    },
+                    "uuid": "fdd88cc9-8760-4dc8-914b-58287644bf43"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.2973 mm",
+                    "pos": {
+                        "x": 474.73196,
+                        "y": 174.16535
+                    },
+                    "uuid": "ff09d959-be1d-4d0d-b27c-20dc0d600bb7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 1.6170 mm",
+                    "pos": {
+                        "x": 90.27264,
+                        "y": 212.96368
+                    },
+                    "uuid": "ff4f03b3-be58-4438-97e6-1889df64ce27"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [GNDPWR] on B.Cu, length 0.9929 mm",
+                    "pos": {
+                        "x": 302.11919,
+                        "y": 199.90951
+                    },
+                    "uuid": "330217e0-c039-491e-844f-40c23d4dcec4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [GNDPWR] on B.Cu, length 0.7569 mm",
+                    "pos": {
+                        "x": 151.7573,
+                        "y": 172.84535
+                    },
+                    "uuid": "81140e3a-f548-4a38-9a4c-82c61eaf8770"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+14V] on B.Cu, length 0.5947 mm",
+                    "pos": {
+                        "x": 319.97093,
+                        "y": 186.22638
+                    },
+                    "uuid": "43ffeb29-f36d-4cc0-9f93-66614749fd0f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(Q41-B)] on B.Cu, length 0.3137 mm",
+                    "pos": {
+                        "x": 265.21875,
+                        "y": 185.76384
+                    },
+                    "uuid": "cd1e319e-1381-44b0-89e9-de05a8f4d17a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on B.Cu, length 0.2101 mm",
+                    "pos": {
+                        "x": 162.48298,
+                        "y": 177.73533
+                    },
+                    "uuid": "32878c7a-31c1-4016-b38f-3b4951305480"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(S2-NC_1)] on B.Cu, length 0.5280 mm",
+                    "pos": {
+                        "x": 111.97669,
+                        "y": 193.39993
+                    },
+                    "uuid": "0426666c-8381-453d-9113-ba36fd34afdf"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(S2-NC_1)] on B.Cu, length 0.4201 mm",
+                    "pos": {
+                        "x": 112.50144,
+                        "y": 193.45812
+                    },
+                    "uuid": "e9f31934-50d9-4cb1-a599-043ce071f7a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(S2-NC_1)] on B.Cu, length 0.5823 mm",
+                    "pos": {
+                        "x": 112.15324,
+                        "y": 190.95461
+                    },
+                    "uuid": "fe7ddc29-6886-42fe-8b37-4b9d6692e0f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(D38-A)] on B.Cu, length 0.8172 mm",
+                    "pos": {
+                        "x": 314.44115,
+                        "y": 171.72952
+                    },
+                    "uuid": "3bfc5fef-9ddc-47b2-b498-8fa7d275f876"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(D38-A)] on B.Cu, length 0.4694 mm",
+                    "pos": {
+                        "x": 314.09106,
+                        "y": 172.07887
+                    },
+                    "uuid": "82284a7d-8ab4-4932-8a5a-a781a814d474"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J2-Pin_4)] on B.Cu, length 0.2473 mm",
+                    "pos": {
+                        "x": 146.904,
+                        "y": 193.39787
+                    },
+                    "uuid": "88df3bbf-4c94-4a51-9e44-6fe23b609d97"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(D36-K)] on B.Cu, length 1.2247 mm",
+                    "pos": {
+                        "x": 219.89485,
+                        "y": 212.19914
+                    },
+                    "uuid": "61978c20-6be0-42f9-9557-8c31050c0b3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(D38-K)] on B.Cu, length 1.0512 mm",
+                    "pos": {
+                        "x": 314.14265,
+                        "y": 182.20943
+                    },
+                    "uuid": "5aa27e33-f5be-4a4a-ad9d-17e27a4adf0a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(S2-COMMON_2)] on B.Cu, length 0.1303 mm",
+                    "pos": {
+                        "x": 375.36849,
+                        "y": 180.69205
+                    },
+                    "uuid": "53a53ffd-4862-4a26-a42a-5bf828bdd1e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J5-Pin_5)] on B.Cu, length 0.5248 mm",
+                    "pos": {
+                        "x": 403.29755,
+                        "y": 182.37882
+                    },
+                    "uuid": "27c176ae-fae3-4225-a20e-d5f75417311a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J1-Pin_3)] on B.Cu, length 0.5859 mm",
+                    "pos": {
+                        "x": 86.19604,
+                        "y": 205.33689
+                    },
+                    "uuid": "6a4a8ba9-9fbc-4275-a33e-e906bec2e7b7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(Q40-B)] on B.Cu, length 0.4548 mm",
+                    "pos": {
+                        "x": 110.83204,
+                        "y": 160.91233
+                    },
+                    "uuid": "24519da2-330b-4a0b-b94b-719cf818bf48"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(Q40-B)] on B.Cu, length 0.7018 mm",
+                    "pos": {
+                        "x": 111.70602,
+                        "y": 161.90205
+                    },
+                    "uuid": "e2afaa1c-7f10-4ec3-9763-d914e2493dc6"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+15V] on B.Cu, length 0.1303 mm",
+                    "pos": {
+                        "x": 384.62077,
+                        "y": 209.2201
+                    },
+                    "uuid": "6ce30af7-6f9c-4604-9e67-df9ef91d5fb4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J2-Pin_1)] on B.Cu, length 0.0824 mm",
+                    "pos": {
+                        "x": 276.34105,
+                        "y": 208.06207
+                    },
+                    "uuid": "5cfb2c86-6f3c-4e60-9525-efc7ca540078"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J2-Pin_1)] on B.Cu, length 0.0824 mm",
+                    "pos": {
+                        "x": 260.65483,
+                        "y": 209.57676
+                    },
+                    "uuid": "6e87f08d-ac77-4411-852f-d4fa07c40ba0"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J2-Pin_1)] on B.Cu, length 0.0824 mm",
+                    "pos": {
+                        "x": 267.36045,
+                        "y": 209.51814
+                    },
+                    "uuid": "d66f5198-7bcc-47ee-8aea-7aaa5d5e6fa5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J11-Pin_7)] on B.Cu, length 0.8765 mm",
+                    "pos": {
+                        "x": 203.5139,
+                        "y": 206.20328
+                    },
+                    "uuid": "15b5c5bc-e83d-42ec-83d7-d11dab02a59d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J11-Pin_7)] on B.Cu, length 0.2101 mm",
+                    "pos": {
+                        "x": 214.59221,
+                        "y": 206.90128
+                    },
+                    "uuid": "2be47727-781b-4ec4-b778-b74fad75074e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(S2-NO_4)] on B.Cu, length 0.1747 mm",
+                    "pos": {
+                        "x": 169.57943,
+                        "y": 203.8182
+                    },
+                    "uuid": "e7969ecf-8e8d-4597-bdf9-d18eb17bf761"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(S2-NC_2)] on B.Cu, length 0.7011 mm",
+                    "pos": {
+                        "x": 135.7169,
+                        "y": 180.88088
+                    },
+                    "uuid": "0b051d5b-9f96-4490-b4bb-0a44d9d15010"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J4-Pin_1)] on B.Cu, length 0.4238 mm",
+                    "pos": {
+                        "x": 318.72922,
+                        "y": 212.1933
+                    },
+                    "uuid": "63f35055-ce48-416c-b13e-18106402dc80"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J4-Pin_4)] on B.Cu, length 0.5525 mm",
+                    "pos": {
+                        "x": 325.95919,
+                        "y": 212.77508
+                    },
+                    "uuid": "120790fd-4724-48ae-8b77-0c3bf2a6ff00"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J4-Pin_5)] on B.Cu, length 1.8590 mm",
+                    "pos": {
+                        "x": 272.26453,
+                        "y": 200.31883
+                    },
+                    "uuid": "7f5d9eb4-80a2-4bad-ab9a-ec955ba81da9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J4-Pin_6)] on B.Cu, length 0.4802 mm",
+                    "pos": {
+                        "x": 330.97376,
+                        "y": 212.83301
+                    },
+                    "uuid": "b8c402b6-2705-4088-85e9-167b9919065b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J4-Pin_6)] on B.Cu, length 3.6740 mm",
+                    "pos": {
+                        "x": 320.77286,
+                        "y": 207.943
+                    },
+                    "uuid": "f338dab3-f13f-4fd4-a506-50e14a43f04c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J11-Pin_1)] on B.Cu, length 0.1303 mm",
+                    "pos": {
+                        "x": 207.35796,
+                        "y": 212.7821
+                    },
+                    "uuid": "c8296fa5-cde9-4ac1-a69e-56a4393c4966"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J11-Pin_4)] on B.Cu, length 0.3398 mm",
+                    "pos": {
+                        "x": 213.48233,
+                        "y": 209.92887
+                    },
+                    "uuid": "204b8399-54c2-48a8-a3c9-22621e6c9371"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J11-Pin_5)] on B.Cu, length 1.1951 mm",
+                    "pos": {
+                        "x": 215.75701,
+                        "y": 208.99719
+                    },
+                    "uuid": "30e83019-0d8e-4e0d-8c7c-26e8c44de283"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J11-Pin_5)] on B.Cu, length 0.0824 mm",
+                    "pos": {
+                        "x": 203.57113,
+                        "y": 207.83348
+                    },
+                    "uuid": "7834ca62-4714-4ee4-9bd1-a592cd8615c7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J1-Pin_7)] on B.Cu, length 0.0824 mm",
+                    "pos": {
+                        "x": 114.46883,
+                        "y": 216.28088
+                    },
+                    "uuid": "23ae9e28-b985-49bc-bf92-d0410aff2f97"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J1-Pin_7)] on B.Cu, length 0.0824 mm",
+                    "pos": {
+                        "x": 106.07367,
+                        "y": 214.1854
+                    },
+                    "uuid": "54dffa06-ffbe-4e90-9be0-c484dd363d62"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J1-Pin_11)] on B.Cu, length 0.2471 mm",
+                    "pos": {
+                        "x": 129.52854,
+                        "y": 192.29268
+                    },
+                    "uuid": "8a383bfb-5c06-4e29-8886-db659935ba26"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J1-Pin_11)] on B.Cu, length 0.9480 mm",
+                    "pos": {
+                        "x": 119.73377,
+                        "y": 190.48839
+                    },
+                    "uuid": "fa546941-930c-45de-b828-39365c6b361a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J1-Pin_12)] on B.Cu, length 0.0824 mm",
+                    "pos": {
+                        "x": 117.9112,
+                        "y": 213.07849
+                    },
+                    "uuid": "a4b71201-bb68-4365-bd07-2023f40a6896"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J6-Pin_1)] on B.Cu, length 0.2404 mm",
+                    "pos": {
+                        "x": 452.61785,
+                        "y": 196.58198
+                    },
+                    "uuid": "031fb6f8-2f6e-4507-8ef6-f499b7a9c344"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J6-Pin_1)] on B.Cu, length 0.1647 mm",
+                    "pos": {
+                        "x": 450.69835,
+                        "y": 189.47906
+                    },
+                    "uuid": "73c105fb-6ee0-4f63-9966-d66fcfccd23a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J6-Pin_4)] on B.Cu, length 0.4240 mm",
+                    "pos": {
+                        "x": 501.17882,
+                        "y": 212.76473
+                    },
+                    "uuid": "c1b5465d-a229-4158-b828-20006ed21092"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J6-Pin_8)] on B.Cu, length 0.3682 mm",
+                    "pos": {
+                        "x": 520.19794,
+                        "y": 197.27665
+                    },
+                    "uuid": "4e3dfc2a-b6d2-4477-9103-0d48516e0746"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J6-Pin_8)] on B.Cu, length 0.7572 mm",
+                    "pos": {
+                        "x": 519.61508,
+                        "y": 196.92735
+                    },
+                    "uuid": "ffbda573-29e6-46ba-887d-cfd84a319df5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J2-Pin_2)] on B.Cu, length 0.8344 mm",
+                    "pos": {
+                        "x": 249.16928,
+                        "y": 207.48146
+                    },
+                    "uuid": "925b478c-6d00-4e5c-a2c7-242b65867754"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J2-Pin_2)] on B.Cu, length 0.1304 mm",
+                    "pos": {
+                        "x": 261.65802,
+                        "y": 191.58621
+                    },
+                    "uuid": "b5a604de-8ddc-4ad9-bd5b-ff6d6a64faeb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J5-Pin_2)] on B.Cu, length 0.2332 mm",
+                    "pos": {
+                        "x": 384.44696,
+                        "y": 207.53168
+                    },
+                    "uuid": "01d42633-a91f-43ab-9b0c-53e1a4d2990f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J5-Pin_2)] on B.Cu, length 0.2401 mm",
+                    "pos": {
+                        "x": 413.53958,
+                        "y": 213.17746
+                    },
+                    "uuid": "6baafc1a-31ed-4dfc-90bd-0ce22950a7e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J5-Pin_3)] on B.Cu, length 0.0824 mm",
+                    "pos": {
+                        "x": 416.28005,
+                        "y": 213.29374
+                    },
+                    "uuid": "89332e59-3441-420f-95c4-5fc8c7eb131b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J5-Pin_3)] on B.Cu, length 0.0824 mm",
+                    "pos": {
+                        "x": 402.63901,
+                        "y": 208.22926
+                    },
+                    "uuid": "e049c99b-939c-4243-b407-07545ab8b9be"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J5-Pin_6)] on B.Cu, length 0.5831 mm",
+                    "pos": {
+                        "x": 428.47006,
+                        "y": 208.22774
+                    },
+                    "uuid": "f9065e08-550f-42cd-bf48-954dd9fc4830"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J5-Pin_7)] on B.Cu, length 1.1079 mm",
+                    "pos": {
+                        "x": 448.83519,
+                        "y": 185.34543
+                    },
+                    "uuid": "92c84cea-780c-4dd7-a9e2-0af0512cf965"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(U18A--)] on B.Cu, length 0.0824 mm",
+                    "pos": {
+                        "x": 210.65581,
+                        "y": 163.70107
+                    },
+                    "uuid": "f55f09ae-8b65-49de-aee4-62aaf22cf3f5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(S2-COMMON_2)] on B.Cu, length 0.3906 mm",
+                    "pos": {
+                        "x": 149.07974,
+                        "y": 165.80069
+                    },
+                    "uuid": "541ca865-f492-4121-bda8-f933464d8318"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(S2-COMMON_2)] on B.Cu, length 0.5248 mm",
+                    "pos": {
+                        "x": 159.16378,
+                        "y": 171.04004
+                    },
+                    "uuid": "82ebad71-3a13-4ebf-9eec-14b4d5a0b886"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+14V] on B.Cu, length 0.1749 mm",
+                    "pos": {
+                        "x": 291.17988,
+                        "y": 165.44296
+                    },
+                    "uuid": "7957b686-48ad-4b87-905f-3865d5748e6a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on B.Cu, length 0.2401 mm",
+                    "pos": {
+                        "x": 249.2896,
+                        "y": 201.89217
+                    },
+                    "uuid": "179c4a7b-8a7a-47ca-8597-451340bce0f0"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on B.Cu, length 0.1165 mm",
+                    "pos": {
+                        "x": 252.67486,
+                        "y": 196.88491
+                    },
+                    "uuid": "cc4b1dfe-3f9a-4ebc-bd67-37a9466f0fc8"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J2-Pin_4)] on B.Cu, length 0.2912 mm",
+                    "pos": {
+                        "x": 250.80348,
+                        "y": 205.15249
+                    },
+                    "uuid": "0acf2b59-0f00-47ed-a027-09292174c813"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on B.Cu, length 0.2404 mm",
+                    "pos": {
+                        "x": 270.04546,
+                        "y": 205.32602
+                    },
+                    "uuid": "06f04ddf-dfe5-4ece-ba60-357bba17ad82"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J2-Pin_4)] on B.Cu, length 0.1843 mm",
+                    "pos": {
+                        "x": 263.80551,
+                        "y": 206.60727
+                    },
+                    "uuid": "ad8c8320-6b96-46e5-ae55-ed069ceb4d1b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J4-Pin_1)] on B.Cu, length 0.0607 mm",
+                    "pos": {
+                        "x": 215.23204,
+                        "y": 205.73681
+                    },
+                    "uuid": "c964cc6a-082b-5915-b0fd-f7cc8d841222"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J2-Pin_4)] on B.Cu, length 0.0067 mm",
+                    "pos": {
+                        "x": 265.85307,
+                        "y": 206.54892
+                    },
+                    "uuid": "da979779-857e-512d-b1cf-a52d6843c993"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J2-Pin_4)] on B.Cu, length 0.2530 mm",
+                    "pos": {
+                        "x": 286.54803,
+                        "y": 209.44699
+                    },
+                    "uuid": "1eb4d061-e1ce-5668-aef4-1c99d4367121"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+14V] on B.Cu, length 0.0768 mm",
+                    "pos": {
+                        "x": 287.04092,
+                        "y": 163.92944
+                    },
+                    "uuid": "fcfdd142-cc52-50ad-b553-3123cc2e33f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J2-Pin_2)] on B.Cu, length 0.2102 mm",
+                    "pos": {
+                        "x": 282.81031,
+                        "y": 212.71941
+                    },
+                    "uuid": "f43fde07-1549-5ba5-9cbb-a039d5e4547b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on B.Cu, length 0.1303 mm",
+                    "pos": {
+                        "x": 290.21532,
+                        "y": 213.12653
+                    },
+                    "uuid": "ad915755-5775-54c4-a2c7-58c5510f1404"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J4-Pin_1)] on B.Cu, length 0.7524 mm",
+                    "pos": {
+                        "x": 202.99062,
+                        "y": 203.93267
+                    },
+                    "uuid": "94f8f525-6f9f-5901-a9eb-60a70ee92625"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J2-Pin_3)] on B.Cu, length 2.0463 mm",
+                    "pos": {
+                        "x": 210.04567,
+                        "y": 204.51447
+                    },
+                    "uuid": "653be9e4-289d-500e-9f35-aef3f2f0866f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J2-Pin_4)] on B.Cu, length 0.1735 mm",
+                    "pos": {
+                        "x": 277.21755,
+                        "y": 205.26738
+                    },
+                    "uuid": "fa5cbc95-7ec9-5fb6-8832-fc2f49530985"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on B.Cu, length 0.2332 mm",
+                    "pos": {
+                        "x": 280.19202,
+                        "y": 204.21921
+                    },
+                    "uuid": "0bac8602-3976-5743-8c0d-5ac96aab5038"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on B.Cu, length 0.2332 mm",
+                    "pos": {
+                        "x": 282.46551,
+                        "y": 205.0924
+                    },
+                    "uuid": "d07bc079-ae07-5524-895d-a1cdd4f747ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(RV15-Pad3)] on B.Cu, length 0.1732 mm",
+                    "pos": {
+                        "x": 291.94712,
+                        "y": 170.4861
+                    },
+                    "uuid": "db7d0af8-e55b-59e7-a4f1-d42fdc6e1a62"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on B.Cu, length 0.1747 mm",
+                    "pos": {
+                        "x": 289.40143,
+                        "y": 209.45861
+                    },
+                    "uuid": "f1ab6c9c-0d35-58f3-8fed-aae47f8822c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(R176-Pad1)] on B.Cu, length 0.4288 mm",
+                    "pos": {
+                        "x": 228.60637,
+                        "y": 176.85809
+                    },
+                    "uuid": "0a96ecf1-4639-537f-a3ba-862b5a6df60a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(RV12-Pad3)] on B.Cu, length 0.1164 mm",
+                    "pos": {
+                        "x": 230.81661,
+                        "y": 185.18366
+                    },
+                    "uuid": "88e4d958-2a36-52c4-93f0-46b98323d04f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(D38-A)] on B.Cu, length 2.5079 mm",
+                    "pos": {
+                        "x": 305.98262,
+                        "y": 177.26107
+                    },
+                    "uuid": "6862944d-0337-5a37-879f-d4fdc352e234"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.3547 mm",
+                    "pos": {
+                        "x": 302.59539,
+                        "y": 185.23764
+                    },
+                    "uuid": "66661eff-6590-5c5d-b19c-3c8a8230cd31"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [GNDPWR] on B.Cu, length 1.8076 mm",
+                    "pos": {
+                        "x": 406.30753,
+                        "y": 215.73964
+                    },
+                    "uuid": "2e36e086-f06b-46e0-9330-022760c8b56b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [GNDPWR] on B.Cu, length 0.6086 mm",
+                    "pos": {
+                        "x": 338.35242,
+                        "y": 165.03262
+                    },
+                    "uuid": "82acb8e2-b11b-4534-927d-226623d3c977"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J5-Pin_2)] on B.Cu, length 0.2102 mm",
+                    "pos": {
+                        "x": 372.79817,
+                        "y": 187.79524
+                    },
+                    "uuid": "31a36b8a-5ed1-44f6-b5f0-5e4a42355f25"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(U18A--)] on B.Cu, length 0.0824 mm",
+                    "pos": {
+                        "x": 397.70661,
+                        "y": 172.19037
+                    },
+                    "uuid": "38ae19fa-dcc8-4d7a-bd7a-5e962b0f9c90"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+15V] on B.Cu, length 1.1457 mm",
+                    "pos": {
+                        "x": 355.36402,
+                        "y": 187.27227
+                    },
+                    "uuid": "d6765093-39b8-43cc-8f7b-c12786d78ba8"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(S2-COMMON_2)] on B.Cu, length 0.2401 mm",
+                    "pos": {
+                        "x": 375.4868,
+                        "y": 178.13029
+                    },
+                    "uuid": "95e04808-6cf3-42e7-870a-c8b805547cfd"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(S2-COMMON_2)] on B.Cu, length 0.1649 mm",
+                    "pos": {
+                        "x": 385.46272,
+                        "y": 170.56089
+                    },
+                    "uuid": "a2acf439-e3fe-4c1b-8aa2-6a021b90734a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [GNDPWR] on B.Cu, length 0.2329 mm",
+                    "pos": {
+                        "x": 367.43139,
+                        "y": 191.28885
+                    },
+                    "uuid": "a95f65c8-4634-40e4-910b-6b622d0d3d87"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on B.Cu, length 0.3547 mm",
+                    "pos": {
+                        "x": 266.78924,
+                        "y": 191.58591
+                    },
+                    "uuid": "325423d3-ec63-4cf9-883d-197d88564c53"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(U18B--)] on B.Cu, length 0.2608 mm",
+                    "pos": {
+                        "x": 368.82792,
+                        "y": 195.65539
+                    },
+                    "uuid": "d157f6bb-e325-492f-9e4b-8d892ae2b5bd"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J2-Pin_4)] on B.Cu, length 0.2503 mm",
+                    "pos": {
+                        "x": 326.08388,
+                        "y": 200.60676
+                    },
+                    "uuid": "65a2be88-756d-54e7-8cec-893f3d4f0011"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J4-Pin_6)] on B.Cu, length 0.2535 mm",
+                    "pos": {
+                        "x": 330.12351,
+                        "y": 210.185
+                    },
+                    "uuid": "a1441db9-66fb-52df-8da0-534490b79e49"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.0104 mm",
+                    "pos": {
+                        "x": 331.79746,
+                        "y": 201.71263
+                    },
+                    "uuid": "5839788b-a1ae-5643-8aac-949b5c9f4e5e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+14V] on B.Cu, length 2.8540 mm",
+                    "pos": {
+                        "x": 322.37458,
+                        "y": 166.66377
+                    },
+                    "uuid": "7b7e9546-1b7a-5e31-9aab-fc4188c7b0ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+14V] on B.Cu, length 0.0763 mm",
+                    "pos": {
+                        "x": 328.13897,
+                        "y": 172.54814
+                    },
+                    "uuid": "bcf03bcb-3043-5717-bc53-4e5686252d3f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.0910 mm",
+                    "pos": {
+                        "x": 361.55656,
+                        "y": 208.22876
+                    },
+                    "uuid": "9548bd1d-4d87-5fcd-b497-05be9e4f83f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 1.4471 mm",
+                    "pos": {
+                        "x": 376.64497,
+                        "y": 206.80065
+                    },
+                    "uuid": "5c171bde-3c76-5c3d-a438-651b64daf02c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 1.6792 mm",
+                    "pos": {
+                        "x": 376.64497,
+                        "y": 208.3123
+                    },
+                    "uuid": "6b729981-6e41-5d97-aaef-295768c47254"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [GNDPWR] on B.Cu, length 0.2500 mm",
+                    "pos": {
+                        "x": 376.64497,
+                        "y": 165.21333
+                    },
+                    "uuid": "dd852b10-fbf0-5f78-9121-8b40b29f40ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J5-Pin_3)] on B.Cu, length 0.0693 mm",
+                    "pos": {
+                        "x": 387.13027,
+                        "y": 205.90132
+                    },
+                    "uuid": "1c63ee7a-96e4-5bb4-8b7f-9a5a1b3b2091"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(U18A--)] on B.Cu, length 0.1086 mm",
+                    "pos": {
+                        "x": 389.4641,
+                        "y": 163.86269
+                    },
+                    "uuid": "f262daba-22ee-539b-8d86-9937e4195ec9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1348 mm",
+                    "pos": {
+                        "x": 325.31823,
+                        "y": 216.49102
+                    },
+                    "uuid": "1bc4315f-6f7d-5b62-90ab-2fe55907791f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [Net-(J4-Pin_7)] on B.Cu, length 0.2712 mm",
+                    "pos": {
+                        "x": 333.36683,
+                        "y": 213.38373
+                    },
+                    "uuid": "8f0157c2-1a24-5076-aff3-3bf6cc596cc4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [<no net>] on B.Cu, length 0.1124 mm",
+                    "pos": {
+                        "x": 335.88532,
+                        "y": 216.66731
+                    },
+                    "uuid": "fbff7a3b-08f9-5e5b-8191-01ec42202d82"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on B.Cu, length 0.3168 mm",
+                    "pos": {
+                        "x": 325.47334,
+                        "y": 204.86935
+                    },
+                    "uuid": "742152ed-e79a-56ec-bced-ac54059e44a2"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [<no net>] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 426.13762,
+                        "y": 165.81249
+                    },
+                    "uuid": "81b977fd-72d1-4c39-ac44-9ae206ce7012"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [<no net>] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 378.97499,
+                        "y": 151.26173
+                    },
+                    "uuid": "b0f34a4f-846b-4407-8243-0279576d1a69"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [Net-(U18B--)] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 362.12035,
+                        "y": 198.64349
+                    },
+                    "uuid": "f97b4089-1f5f-481f-afcd-4265cd1a9f45"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [GNDPWR] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 198.90211,
+                        "y": 171.76453
+                    },
+                    "uuid": "454d7b88-60d2-499e-abc5-1b768de7ead6"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [GNDPWR] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 198.90211,
+                        "y": 171.76453
+                    },
+                    "uuid": "454d7b88-60d2-499e-abc5-1b768de7ead6"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Isolated copper fill",
+            "items": [
+                {
+                    "description": "Zone [<no net>] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 57.87688,
+                        "y": 221.84346
+                    },
+                    "uuid": "7563f98d-bdb6-4682-b468-0677ef3a64ed"
+                }
+            ],
+            "severity": "warning",
+            "type": "isolated_copper"
+        },
+        {
+            "description": "Footprint 'PinSocket_1x08_P2.54mm_Vertical' does not match copy in library 'Connector_PinSocket_2.54mm'",
+            "items": [
+                {
+                    "description": "Footprint J4",
+                    "pos": {
+                        "x": 323.8972,
+                        "y": 215.1398
+                    },
+                    "uuid": "1e4efd39-455c-465c-8f1c-1059c4fb68c8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'PinSocket_1x07_P2.54mm_Vertical' does not match copy in library 'Connector_PinSocket_2.54mm'",
+            "items": [
+                {
+                    "description": "Footprint J11",
+                    "pos": {
+                        "x": 207.1,
+                        "y": 215.3
+                    },
+                    "uuid": "270740aa-dfa7-4445-b22b-cf98909a46a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'PinSocket_1x12_P2.54mm_Vertical' does not match copy in library 'Connector_PinSocket_2.54mm'",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 84.6,
+                        "y": 215.6
+                    },
+                    "uuid": "2d3aaba0-6b01-4708-b7c2-daabd2e6591e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'PinSocket_1x10_P2.54mm_Vertical' does not match copy in library 'Connector_PinSocket_2.54mm'",
+            "items": [
+                {
+                    "description": "Footprint J6",
+                    "pos": {
+                        "x": 505.3322,
+                        "y": 214.5498
+                    },
+                    "uuid": "4b7baa36-45d6-4cf4-9b03-bdbfb36714df"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'PinSocket_1x05_P2.54mm_Vertical' does not match copy in library 'Connector_PinSocket_2.54mm'",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 283.6372,
+                        "y": 214.5398
+                    },
+                    "uuid": "62e5bef9-6fad-40a0-96f8-d7d92e950e78"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'PinSocket_1x09_P2.54mm_Vertical' does not match copy in library 'Connector_PinSocket_2.54mm'",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 419.7722,
+                        "y": 214.4498
+                    },
+                    "uuid": "f48a0555-8080-4610-9fe8-b00c7d2d19da"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint SO1",
+                    "pos": {
+                        "x": 60.1,
+                        "y": 140.6
+                    },
+                    "uuid": "517060df-2518-53ff-ae04-54f09ba026c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint SO2",
+                    "pos": {
+                        "x": 61.1,
+                        "y": 226.1
+                    },
+                    "uuid": "26da795d-3201-5f8b-a796-be00b3410f47"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint SO3",
+                    "pos": {
+                        "x": 222.6,
+                        "y": 140.6
+                    },
+                    "uuid": "fcdd91ed-90e0-5355-afa8-48e70b31d7d1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint SO4",
+                    "pos": {
+                        "x": 237.1,
+                        "y": 226.6
+                    },
+                    "uuid": "191eb8e8-cacc-5790-98b5-e00d751c22a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint SO5",
+                    "pos": {
+                        "x": 379.1,
+                        "y": 140.6
+                    },
+                    "uuid": "4c1574c1-2753-5780-8227-5bf25a3388ab"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint SO6",
+                    "pos": {
+                        "x": 379.1,
+                        "y": 226.6
+                    },
+                    "uuid": "9ec6951c-2369-5675-81d9-29db4d51a52b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint SO7",
+                    "pos": {
+                        "x": 541.6,
+                        "y": 140.6
+                    },
+                    "uuid": "e60028ff-74bb-5294-9650-2440d48f8cf8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MountingHole_3.2mm_M3' does not match copy in library 'MountingHole'",
+            "items": [
+                {
+                    "description": "Footprint SO8",
+                    "pos": {
+                        "x": 541.6,
+                        "y": 226.6
+                    },
+                    "uuid": "2bda2084-8dc3-55b6-92be-39736586f324"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of D35 on F.Silkscreen",
+                    "pos": {
+                        "x": 110.42,
+                        "y": 176.22
+                    },
+                    "uuid": "7cd29be7-5330-4ce1-af5d-4072fc7c551d"
+                },
+                {
+                    "description": "Reference field of D35",
+                    "pos": {
+                        "x": 105.1,
+                        "y": 173.4
+                    },
+                    "uuid": "95c3e260-136d-4625-8ccb-f3b583f66b4f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of RV11 on F.Silkscreen",
+                    "pos": {
+                        "x": 149.671173,
+                        "y": 204.56589
+                    },
+                    "uuid": "507f362c-c01d-4677-9d85-a25a4a12f80f"
+                },
+                {
+                    "description": "Reference field of H2",
+                    "pos": {
+                        "x": 149.2,
+                        "y": 208.85
+                    },
+                    "uuid": "83368d6c-9ec1-4da4-8fe0-02cdff838a15"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of RV11 on F.Silkscreen",
+                    "pos": {
+                        "x": 149.671173,
+                        "y": 209.32199
+                    },
+                    "uuid": "6e95c3c7-8487-41bd-8bb0-0a40d1a52da7"
+                },
+                {
+                    "description": "Reference field of H2",
+                    "pos": {
+                        "x": 149.2,
+                        "y": 208.85
+                    },
+                    "uuid": "83368d6c-9ec1-4da4-8fe0-02cdff838a15"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of R13 on F.Silkscreen",
+                    "pos": {
+                        "x": 85.6,
+                        "y": 202.47
+                    },
+                    "uuid": "45218c45-5b55-4221-b119-e5ba46628361"
+                },
+                {
+                    "description": "Rectangle of R14 on F.Silkscreen",
+                    "pos": {
+                        "x": 88.212,
+                        "y": 202.47
+                    },
+                    "uuid": "608c74ee-86a0-4f2b-babc-174956489c7a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Arc of Q38 on F.Silkscreen",
+                    "pos": {
+                        "x": 77.699333,
+                        "y": 202.591
+                    },
+                    "uuid": "47c64e68-7835-4fe3-b742-f41a690c1020"
+                },
+                {
+                    "description": "Arc of Q39 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.76,
+                        "y": 202.5
+                    },
+                    "uuid": "7caca09d-5a3f-4976-ac92-1624e62f2d8b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Arc of Q38 on F.Silkscreen",
+                    "pos": {
+                        "x": 77.699333,
+                        "y": 202.591
+                    },
+                    "uuid": "1b04ba8b-aa0b-4866-9423-d6c251454b2d"
+                },
+                {
+                    "description": "Arc of Q39 on F.Silkscreen",
+                    "pos": {
+                        "x": 82.76,
+                        "y": 202.5
+                    },
+                    "uuid": "919c02f9-f51b-44bc-a70e-01ce950838f3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of D38 on F.Silkscreen",
+                    "pos": {
+                        "x": 316.18,
+                        "y": 177.68
+                    },
+                    "uuid": "03f80c15-296a-45eb-ab00-b5694d3f888c"
+                },
+                {
+                    "description": "Reference field of D39",
+                    "pos": {
+                        "x": 318.1,
+                        "y": 179.48
+                    },
+                    "uuid": "2e71e487-bd00-46f5-a45e-002416ba187f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of R181 on F.Silkscreen",
+                    "pos": {
+                        "x": 321.57,
+                        "y": 173.97
+                    },
+                    "uuid": "00931379-349b-4f8a-a8c2-49415f83bd62"
+                },
+                {
+                    "description": "Reference field of R181",
+                    "pos": {
+                        "x": 314.7,
+                        "y": 171.5
+                    },
+                    "uuid": "081e3fff-777c-4455-bee2-25c15414d79f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of R182 on F.Silkscreen",
+                    "pos": {
+                        "x": 314.93,
+                        "y": 174.43
+                    },
+                    "uuid": "9fe384a0-c7ca-4bdf-a9c4-5c6a98712ac5"
+                },
+                {
+                    "description": "Reference field of R182",
+                    "pos": {
+                        "x": 314.7,
+                        "y": 174.9
+                    },
+                    "uuid": "c179e01c-3155-4db1-bf71-5604ae58e532"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of D38",
+                    "pos": {
+                        "x": 318.3,
+                        "y": 176.68
+                    },
+                    "uuid": "2ea7b28e-c0e3-4633-ac4f-4af8bdd705db"
+                },
+                {
+                    "description": "Rectangle of R182 on F.Silkscreen",
+                    "pos": {
+                        "x": 314.93,
+                        "y": 174.43
+                    },
+                    "uuid": "9fe384a0-c7ca-4bdf-a9c4-5c6a98712ac5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of R183 on F.Silkscreen",
+                    "pos": {
+                        "x": 323.43,
+                        "y": 195.17
+                    },
+                    "uuid": "1b1a625b-f343-443b-ba5b-f479a1c79724"
+                },
+                {
+                    "description": "Segment of RV16 on F.Silkscreen",
+                    "pos": {
+                        "x": 326.053617,
+                        "y": 171.76589
+                    },
+                    "uuid": "f67e34c0-fae2-48cc-b215-dbae75afad1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of RV17 on F.Silkscreen",
+                    "pos": {
+                        "x": 360.731557,
+                        "y": 202.83809
+                    },
+                    "uuid": "9bfbd8c2-a718-4901-ae9c-404f45a04cb3"
+                },
+                {
+                    "description": "Reference field of R186",
+                    "pos": {
+                        "x": 361.02,
+                        "y": 194.98
+                    },
+                    "uuid": "ca9f573b-2df1-4106-a28a-916e19e5e46f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of RV16",
+                    "pos": {
+                        "x": 324.923617,
+                        "y": 186.70199
+                    },
+                    "uuid": "28e3391e-f822-40da-b81b-3160b130e64f"
+                },
+                {
+                    "description": "Segment of R183 on F.Silkscreen",
+                    "pos": {
+                        "x": 324.8,
+                        "y": 187.86
+                    },
+                    "uuid": "e2af8310-e69c-4d7e-9243-be8d4abf7608"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of R186 on F.Silkscreen",
+                    "pos": {
+                        "x": 361.02,
+                        "y": 198.25
+                    },
+                    "uuid": "5fe859d0-9909-400b-a2dc-a1bf977adec5"
+                },
+                {
+                    "description": "Reference field of R186",
+                    "pos": {
+                        "x": 361.02,
+                        "y": 194.98
+                    },
+                    "uuid": "ca9f573b-2df1-4106-a28a-916e19e5e46f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of R184 on F.Silkscreen",
+                    "pos": {
+                        "x": 360.72,
+                        "y": 210.57
+                    },
+                    "uuid": "a985645c-bd53-424a-8b54-be7068f99787"
+                },
+                {
+                    "description": "Segment of RV17 on F.Silkscreen",
+                    "pos": {
+                        "x": 358.772957,
+                        "y": 209.32199
+                    },
+                    "uuid": "cdbb8b28-0733-4b2c-9551-d13f1182cb8c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of R187 on F.Silkscreen",
+                    "pos": {
+                        "x": 363.63,
+                        "y": 198.17
+                    },
+                    "uuid": "4575575a-ae52-4bd8-a7f0-b9da55145ae0"
+                },
+                {
+                    "description": "Rectangle of R186 on F.Silkscreen",
+                    "pos": {
+                        "x": 361.02,
+                        "y": 198.25
+                    },
+                    "uuid": "5fe859d0-9909-400b-a2dc-a1bf977adec5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of R185 on F.Silkscreen",
+                    "pos": {
+                        "x": 363.33,
+                        "y": 211.93
+                    },
+                    "uuid": "4a58f71a-901b-4d5c-b634-7d986566b469"
+                },
+                {
+                    "description": "Rectangle of R184 on F.Silkscreen",
+                    "pos": {
+                        "x": 360.72,
+                        "y": 210.57
+                    },
+                    "uuid": "a985645c-bd53-424a-8b54-be7068f99787"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of RV17 on F.Silkscreen",
+                    "pos": {
+                        "x": 360.731557,
+                        "y": 209.32199
+                    },
+                    "uuid": "303675e5-3942-461a-a47f-3b21a9907227"
+                },
+                {
+                    "description": "Rectangle of R184 on F.Silkscreen",
+                    "pos": {
+                        "x": 360.72,
+                        "y": 210.57
+                    },
+                    "uuid": "a985645c-bd53-424a-8b54-be7068f99787"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of D39",
+                    "pos": {
+                        "x": 318.1,
+                        "y": 179.48
+                    },
+                    "uuid": "2e71e487-bd00-46f5-a45e-002416ba187f"
+                },
+                {
+                    "description": "Segment of D38 on F.Silkscreen",
+                    "pos": {
+                        "x": 316.78,
+                        "y": 177.68
+                    },
+                    "uuid": "5db69cae-6e80-462a-9bd2-9173d4e88869"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of D39",
+                    "pos": {
+                        "x": 318.1,
+                        "y": 179.48
+                    },
+                    "uuid": "2e71e487-bd00-46f5-a45e-002416ba187f"
+                },
+                {
+                    "description": "Segment of D38 on F.Silkscreen",
+                    "pos": {
+                        "x": 316.9,
+                        "y": 177.68
+                    },
+                    "uuid": "c5cea103-39b3-4a99-aff3-592041e219f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of D39",
+                    "pos": {
+                        "x": 318.1,
+                        "y": 179.48
+                    },
+                    "uuid": "2e71e487-bd00-46f5-a45e-002416ba187f"
+                },
+                {
+                    "description": "Segment of D38 on F.Silkscreen",
+                    "pos": {
+                        "x": 317.02,
+                        "y": 177.68
+                    },
+                    "uuid": "80da33ba-0a96-4a98-9f92-b322ba735847"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of RV20",
+                    "pos": {
+                        "x": 401.940538,
+                        "y": 186.70199
+                    },
+                    "uuid": "0bc84ab3-8db3-4e55-926f-c425c93e9f96"
+                },
+                {
+                    "description": "Rectangle of R192 on F.Silkscreen",
+                    "pos": {
+                        "x": 401.47,
+                        "y": 182.65
+                    },
+                    "uuid": "78432290-b22c-4eaa-9fbf-e90dc9baaa1f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of R180 on F.Silkscreen",
+                    "pos": {
+                        "x": 280.0,
+                        "y": 188.12
+                    },
+                    "uuid": "3665fc09-3df8-4d7e-98e5-271bdd49096e"
+                },
+                {
+                    "description": "Reference field of RV15",
+                    "pos": {
+                        "x": 280.494119,
+                        "y": 186.70199
+                    },
+                    "uuid": "5ce48154-9caf-4b62-a5a2-ee6832f160f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of R180 on F.Silkscreen",
+                    "pos": {
+                        "x": 281.37,
+                        "y": 180.81
+                    },
+                    "uuid": "20b4e1b7-ad4c-47bf-9467-8c9b6b6f3424"
+                },
+                {
+                    "description": "Reference field of RV15",
+                    "pos": {
+                        "x": 280.494119,
+                        "y": 186.70199
+                    },
+                    "uuid": "5ce48154-9caf-4b62-a5a2-ee6832f160f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of R177 on F.Silkscreen",
+                    "pos": {
+                        "x": 245.57,
+                        "y": 178.67
+                    },
+                    "uuid": "51be6f62-98ae-4270-82aa-db851fc64329"
+                },
+                {
+                    "description": "Reference field of R177",
+                    "pos": {
+                        "x": 238.8,
+                        "y": 175.4
+                    },
+                    "uuid": "59165bb2-2790-4b7a-91ac-dddcfa846a04"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of R178 on F.Silkscreen",
+                    "pos": {
+                        "x": 245.67,
+                        "y": 182.37
+                    },
+                    "uuid": "0a8c1999-2f56-4d2a-b436-cfd68b755c70"
+                },
+                {
+                    "description": "Reference field of R178",
+                    "pos": {
+                        "x": 238.2,
+                        "y": 179.5
+                    },
+                    "uuid": "bb6fb616-83bf-421d-911a-737fe46bdaa0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of C63",
+                    "pos": {
+                        "x": 214.85,
+                        "y": 195.9
+                    },
+                    "uuid": "4a02aca6-d181-4d3b-bf47-596effb7a228"
+                },
+                {
+                    "description": "Segment of RV12 on F.Silkscreen",
+                    "pos": {
+                        "x": 214.407039,
+                        "y": 202.83809
+                    },
+                    "uuid": "68e8d370-4e4f-41e3-b5c5-1586e8f45664"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of R14 on F.Silkscreen",
+                    "pos": {
+                        "x": 88.212,
+                        "y": 202.47
+                    },
+                    "uuid": "608c74ee-86a0-4f2b-babc-174956489c7a"
+                },
+                {
+                    "description": "PTH pad [<no net>] of RV10",
+                    "pos": {
+                        "x": 91.591348,
+                        "y": 203.10199
+                    },
+                    "uuid": "75550a1c-24b8-4eba-b4e4-f5787edc5f3e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of Q39",
+                    "pos": {
+                        "x": 85.7,
+                        "y": 204.1
+                    },
+                    "uuid": "929e7a0b-5a29-4ac8-88ab-f9db3e5d1bee"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(J1-Pin_3)] of R13",
+                    "pos": {
+                        "x": 86.97,
+                        "y": 204.28
+                    },
+                    "uuid": "77142265-aa69-4771-82fe-aeb5bc581968"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of RV16",
+                    "pos": {
+                        "x": 324.923617,
+                        "y": 186.70199
+                    },
+                    "uuid": "28e3391e-f822-40da-b81b-3160b130e64f"
+                },
+                {
+                    "description": "PTH pad 2 [+14V] of R183",
+                    "pos": {
+                        "x": 324.8,
+                        "y": 186.82
+                    },
+                    "uuid": "4ee17859-1cba-4e6b-92f3-d998f3039de4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R183",
+                    "pos": {
+                        "x": 325.2,
+                        "y": 200.8
+                    },
+                    "uuid": "bfdf650b-28f7-4c4a-a3a3-8e7e74eac6f1"
+                },
+                {
+                    "description": "PTH pad [<no net>] of RV16",
+                    "pos": {
+                        "x": 326.423617,
+                        "y": 203.10199
+                    },
+                    "uuid": "297fda6b-c6f1-4f49-bb05-cc8e1f3e64fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of R184 on F.Silkscreen",
+                    "pos": {
+                        "x": 360.72,
+                        "y": 210.57
+                    },
+                    "uuid": "a985645c-bd53-424a-8b54-be7068f99787"
+                },
+                {
+                    "description": "PTH pad [<no net>] of RV17",
+                    "pos": {
+                        "x": 360.361557,
+                        "y": 204.30199
+                    },
+                    "uuid": "eb14935c-2ce3-47dd-bcfe-ad68df0b91ce"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R181",
+                    "pos": {
+                        "x": 314.7,
+                        "y": 171.5
+                    },
+                    "uuid": "081e3fff-777c-4455-bee2-25c15414d79f"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(D38-A)] of R181",
+                    "pos": {
+                        "x": 313.22,
+                        "y": 172.6
+                    },
+                    "uuid": "3d65e411-1e0d-4db0-b547-ea32339dd41e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Footprint text of D38 (K)",
+                    "pos": {
+                        "x": 313.22,
+                        "y": 177.0
+                    },
+                    "uuid": "ca937961-5189-431b-90fa-f7245578b3ae"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(D39-A)] of R182",
+                    "pos": {
+                        "x": 313.12,
+                        "y": 175.8
+                    },
+                    "uuid": "334a5315-5883-45c2-8f31-bdbb42179f2c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Footprint text of D39 (K)",
+                    "pos": {
+                        "x": 313.02,
+                        "y": 179.8
+                    },
+                    "uuid": "19082be6-08a8-4522-a548-735bcecd8327"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(D38-K)] of D38",
+                    "pos": {
+                        "x": 313.22,
+                        "y": 178.8
+                    },
+                    "uuid": "f46f0a62-94fe-4dfa-a44a-38d6f01b613c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R182",
+                    "pos": {
+                        "x": 314.7,
+                        "y": 174.9
+                    },
+                    "uuid": "c179e01c-3155-4db1-bf71-5604ae58e532"
+                },
+                {
+                    "description": "PTH pad 1 [Net-(D39-A)] of R182",
+                    "pos": {
+                        "x": 313.12,
+                        "y": 175.8
+                    },
+                    "uuid": "334a5315-5883-45c2-8f31-bdbb42179f2c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Segment of Q42 on F.Silkscreen",
+                    "pos": {
+                        "x": 427.99,
+                        "y": 200.0
+                    },
+                    "uuid": "a674f696-9d30-4843-b595-98478c6de75f"
+                },
+                {
+                    "description": "PTH pad [<no net>] of RV21",
+                    "pos": {
+                        "x": 426.942919,
+                        "y": 204.30199
+                    },
+                    "uuid": "095126b1-95c7-42a2-8168-b00dba632753"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of Q42 on F.Silkscreen",
+                    "pos": {
+                        "x": 429.84,
+                        "y": 201.8
+                    },
+                    "uuid": "e16654e5-7e88-4f60-b99b-0befd50f9a5f"
+                },
+                {
+                    "description": "PTH pad [<no net>] of RV21",
+                    "pos": {
+                        "x": 426.942919,
+                        "y": 204.30199
+                    },
+                    "uuid": "095126b1-95c7-42a2-8168-b00dba632753"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of RV19",
+                    "pos": {
+                        "x": 386.888992,
+                        "y": 186.70199
+                    },
+                    "uuid": "65fa52ff-e36b-4091-82ae-d894a403fbd1"
+                },
+                {
+                    "description": "PTH pad 5 [+5V] of U18",
+                    "pos": {
+                        "x": 385.515,
+                        "y": 187.01
+                    },
+                    "uuid": "0aae5dfc-a9b4-48e1-b7f4-d9231936aa86"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of RV15",
+                    "pos": {
+                        "x": 280.494119,
+                        "y": 186.70199
+                    },
+                    "uuid": "5ce48154-9caf-4b62-a5a2-ee6832f160f2"
+                },
+                {
+                    "description": "PTH pad 2 [Net-(Q41-B)] of R180",
+                    "pos": {
+                        "x": 280.0,
+                        "y": 189.16
+                    },
+                    "uuid": "a70c2a2f-0da7-493f-8a15-15fc79d7aad6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "comment": "",
+            "description": "Courtyards overlap",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint RV17",
+                    "pos": {
+                        "x": 354.361557,
+                        "y": 208.45199
+                    },
+                    "uuid": "194f3c62-6e04-4215-b85b-f78bed5e4445"
+                },
+                {
+                    "description": "Footprint R184",
+                    "pos": {
+                        "x": 362.09,
+                        "y": 212.38
+                    },
+                    "uuid": "c4b2b0f2-3ae4-426d-acd5-9b484a67cc62"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "comment": "",
+            "description": "Courtyards overlap",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint R13",
+                    "pos": {
+                        "x": 86.97,
+                        "y": 204.28
+                    },
+                    "uuid": "5441350c-1c3b-4b1f-a17b-b52e4109eaf3"
+                },
+                {
+                    "description": "Footprint R14",
+                    "pos": {
+                        "x": 89.582,
+                        "y": 204.28
+                    },
+                    "uuid": "72d5d973-e1fe-4a0f-b9c5-24d1ac0a5050"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "comment": "",
+            "description": "Courtyards overlap",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint R187",
+                    "pos": {
+                        "x": 365.0,
+                        "y": 199.98
+                    },
+                    "uuid": "76d57124-6241-4849-a172-938e9bc109c5"
+                },
+                {
+                    "description": "Footprint RV18",
+                    "pos": {
+                        "x": 369.449969,
+                        "y": 208.45199
+                    },
+                    "uuid": "76faca38-71e4-49e8-ad4b-6eaf665cd592"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "comment": "",
+            "description": "Courtyards overlap",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint R187",
+                    "pos": {
+                        "x": 365.0,
+                        "y": 199.98
+                    },
+                    "uuid": "76d57124-6241-4849-a172-938e9bc109c5"
+                },
+                {
+                    "description": "Footprint R186",
+                    "pos": {
+                        "x": 362.39,
+                        "y": 200.06
+                    },
+                    "uuid": "ec57bb25-8a18-4482-8350-59fcf7c2f90b"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "comment": "",
+            "description": "Courtyards overlap",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint R185",
+                    "pos": {
+                        "x": 364.7,
+                        "y": 213.74
+                    },
+                    "uuid": "8bbedf11-2726-4e1d-acb5-f109e5475962"
+                },
+                {
+                    "description": "Footprint R184",
+                    "pos": {
+                        "x": 362.09,
+                        "y": 212.38
+                    },
+                    "uuid": "c4b2b0f2-3ae4-426d-acd5-9b484a67cc62"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "comment": "",
+            "description": "Courtyards overlap",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint Q39",
+                    "pos": {
+                        "x": 82.76,
+                        "y": 205.04
+                    },
+                    "uuid": "a25eba5d-56a4-46d8-a7e4-256447ea8679"
+                },
+                {
+                    "description": "Footprint Q38",
+                    "pos": {
+                        "x": 77.699333,
+                        "y": 200.051
+                    },
+                    "uuid": "abba6718-973a-47f1-8ab0-fd486c8e16eb"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "comment": "",
+            "description": "Courtyards overlap",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Footprint RV16",
+                    "pos": {
+                        "x": 328.923617,
+                        "y": 208.45199
+                    },
+                    "uuid": "cd43ef6a-7264-42f6-bbb6-6775d4e1ae46"
+                },
+                {
+                    "description": "Footprint R183",
+                    "pos": {
+                        "x": 324.8,
+                        "y": 196.98
+                    },
+                    "uuid": "e4ee1cc8-7574-420f-b9d6-5c6b76581d12"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        }
+    ]
+}

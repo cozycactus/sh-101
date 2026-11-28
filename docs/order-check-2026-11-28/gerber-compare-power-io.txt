@@ -1,0 +1,32 @@
+== power (sh101-power): archive vs fresh export with the archive's own command (make_board_outputs.py: --precision 6, X2)
+  identical except timestamp/header lines: sh101-power-B_Cu.gbl
+  identical except timestamp/header lines: sh101-power-B_Mask.gbs
+  identical except timestamp/header lines: sh101-power-B_Silkscreen.gbo
+  identical except timestamp/header lines: sh101-power-Edge_Cuts.gm1
+  identical except timestamp/header lines: sh101-power-F_Cu.gtl
+  identical except timestamp/header lines: sh101-power-F_Mask.gts
+  identical except timestamp/header lines: sh101-power-F_Silkscreen.gto
+  identical except timestamp/header lines: sh101-power-NPTH.drl
+  identical except timestamp/header lines: sh101-power-PTH.drl
+  RESULT power: MATCH
+== io (sh101-io-1u): archive vs fresh export with the archive's own command (make_board_outputs.py: --precision 6, X2)
+  identical except timestamp/header lines: sh101-io-1u-B_Cu.gbl
+  identical except timestamp/header lines: sh101-io-1u-B_Mask.gbs
+  identical except timestamp/header lines: sh101-io-1u-B_Silkscreen.gbo
+  identical except timestamp/header lines: sh101-io-1u-Edge_Cuts.gm1
+  identical except timestamp/header lines: sh101-io-1u-F_Cu.gtl
+  identical except timestamp/header lines: sh101-io-1u-F_Mask.gts
+  identical except timestamp/header lines: sh101-io-1u-F_Silkscreen.gto
+  identical except timestamp/header lines: sh101-io-1u-NPTH.drl
+  identical except timestamp/header lines: sh101-io-1u-PTH.drl
+  RESULT io: MATCH
+
+== second pass: same command plus --check-zones (zones refilled before plotting), compared with the archive
+  RESULT power (refilled zones): MATCH, all 9 files
+  DIFFERS: sh101-io-1u sh101-io-1u-B_Cu.gbl
+  Detail for the one DIFFERS line above (I/O, second pass): the only changed line in B_Cu.gbl is line 12266 of 14458,
+    archive:  X95860066Y-78738015D01*
+    refilled: X95855976Y-78735931D01*
+  i.e. one vertex of the GND pour moved 0.0041 mm in X and 0.0021 mm in Y (fill rounding). G36 regions: 2 in both. The archive is byte-equal
+  (ignoring timestamps) to an export of the board's stored fill, so it matches the board file; no reissue.
+  RESULT io (refilled zones): DIFFERS by that one vertex (0.004 mm), not material
