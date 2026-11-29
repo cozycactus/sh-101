@@ -95,6 +95,9 @@ def test_c4t_records_last_and_write_idempotent(tmp_path):
     bld.write_text((SYN / "data/control/build.json").read_text())
     JM.write(cur, bld)                                  # c4k written again: c4t stay last
     CT.write(cur, bld, [json.loads(p.read_text()) for p in sorted(CT.REC.glob("*.json"))])
+    sys.path.insert(0, str(SYN / "work/task-C4/r72"))
+    import c4r72                                        # Task C4-r72: its records last, the wires it drops dropped
+    c4r72.write_files(cur, bld)
     assert cur.read_text() == (SYN / "data/control/curation.json").read_text()
     assert json.loads(bld.read_text()) == CFG                     # (j_wire_detours key order: jumpers.write puts c4k last)
 

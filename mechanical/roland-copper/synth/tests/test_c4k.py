@@ -124,7 +124,10 @@ def test_write_is_idempotent(tmp_path):
     one = (c.read_text(), b.read_text())
     JM.write(c, b)
     assert (c.read_text(), b.read_text()) == one
-    assert json.loads(one[0]) == CUR and json.loads(one[1]) == CFG     # the live files are this write
+    sys.path.insert(0, str(SYN / "work/task-C4/r72"))
+    import c4r72                                                      # Task C4-r72: its records last, the wires it drops dropped
+    c4r72.write_files(c, b)
+    assert json.loads(c.read_text()) == CUR and json.loads(b.read_text()) == CFG     # the live files are this write
 
 
 def _merge(tmp_path, cur):

@@ -27,9 +27,13 @@ def _live(rows):
 
 def test_records_last():
     rep, nets = CUR["repairs"], CUR["nets"]
+    n72 = sum(1 for r in rep if r["id"].startswith(("r67-", "r67m-", "c4r67-", "c4r72-")))     # C4-r72: r67*-* last of all, after c4z2-*
+    assert n72 and all(r["id"].startswith(("r67-", "r67m-", "c4r67-", "c4r72-")) for r in rep[len(rep) - n72:])
+    rep = rep[:len(rep) - n72]
     assert [r["id"] for r in rep[-len(REP2):]] == REP2                      # C4-z2: c4z2-* last, after c4z-*
     rep = rep[:-len(REP2)]
     assert [r["id"] for r in rep[-len(REP):]] == REP and [r["id"] for r in rep if r["id"].startswith("c4z-")] == REP
+    nets = [r for r in nets if not r["id"].startswith("c4r67-")]          # C4-r72: the RV9 pin stubs come after
     assert nets[-1]["id"] == "c4z-s2-com2-wire" and [r["id"] for r in nets if r["id"].startswith("c4z-")] == ["c4z-s2-com2-wire"]
     for r in rep[-len(REP):]:
         assert r["user_ok"] == "R23 / R24 / R60" and r.get("what") and r.get("why") and r.get("checked") and NET in r["nets"]
@@ -70,6 +74,8 @@ def test_writer_roundtrip(tmp_path):
     c = json.loads((tmp_path / "curation.json").read_text())
     assert c["repairs"] == [r for r in CUR["repairs"] if not r["id"].startswith("c4z-")]
     subprocess.run(py + ["--write", "--into", str(tmp_path)], check=True, capture_output=True, cwd=SYN)
+    subprocess.run([sys.executable, "-I", "-B", str(SYN / "work/task-C4/r72/c4r72.py"), "--write", "--into", str(tmp_path)],
+                   check=True, capture_output=True, cwd=SYN)        # Task C4-r72: its records last
     for f in ("curation.json", "build.json"):
         assert (tmp_path / f).read_text() == (SYN / "data/control" / f).read_text(), f
 

@@ -437,6 +437,18 @@ def j_wire_end_moves(items, cfg):
     return rows
 
 
+def lib_pad_shape(cfg, ref, num):
+    """Task C4-r72 (R73, user 29.11.2026): cfg "lib_pad_shape" {"REF.NUM": {"shape": "circle", "user_ok", "why"}} -- a library pad
+    placed by the library (no drawing pad under it) takes that shape, its size unchanged (tools/build_pcb.py applies "shape").
+    None when the pin has no record (every build without the key is unchanged)."""
+    rec = cfg.get("lib_pad_shape", {}).get(f"{ref}.{num}")
+    if not rec:
+        return None
+    if rec.get("shape") != "circle":
+        raise ValueError(f"lib_pad_shape {ref}.{num}: only 'circle' is supported, got {rec.get('shape')!r}")
+    return "circle"
+
+
 def pad_drill_d(pad, cfg, ref=None, num=None):
     """(d, drill) of a drawing pad on the board: ribbon P# R15 (P1/P2 R25 3A), per-pin drill overrides (RV8 1.3), ring
     >= 0.15 mm."""
@@ -701,6 +713,9 @@ def board_doc(items, conn, symbols, cfg, facts, p2n, log=print, prof=None):
                     xy = lib_xy(pose, q).tolist()
                     specs.append({"i": q["i"], "num": num, "net": p2n.get(f"{ref}.{num}"), "xy": xy,
                                   "no_drawing_pad": True})
+                    if lib_pad_shape(cfg, ref, num):                  # Task C4-r72 (R73): e.g. RV9.1 round
+                        specs[-1]["shape"] = lib_pad_shape(cfg, ref, num)
+                        stats["lib_pads_reshaped"] += 1
                     stats["pads_library_place"] += 1
         # Task C4-w (R54 Q3-A, user): cfg "lug_npth" {ref: [{"xy": [x, y], ...}]} -- the library lug (unnumbered PTH pad) at that
         # place becomes a plain NPTH hole of its drill (no ring); tools/build_pcb.py _lib_footprint "npth"

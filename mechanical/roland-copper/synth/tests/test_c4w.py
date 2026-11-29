@@ -166,7 +166,7 @@ def test_part2_records_and_keys():
     cfg = json.loads((SYN / "data/control/build.json").read_text())
     ids = [r["id"] for r in cur["repairs"]]
     w = [i for i in ids if i.startswith("c4w-")]
-    ids = [i for i in ids if not (i.startswith("c4x-") and not i.startswith("c4x-q1-")) and not i.startswith(("c4y-", "c4z-", "c4z2-"))]   # Task C4-x: its POST group comes after c4w; C4-y / C4-z after it
+    ids = [i for i in ids if not (i.startswith("c4x-") and not i.startswith("c4x-q1-")) and not i.startswith(("c4y-", "c4z-", "c4z2-", "r67-", "r67m-", "c4r67-", "c4r72-"))]   # Task C4-x: its POST group comes after c4w; C4-y / C4-z / C4-r72 after it
     assert w == ["c4w-d37-cut-stitch", "c4w-rv13-tongue-0", "c4w-rv13-tongue-1", "c4w-rv13-tongue-2"] and ids[-4:] == w   # last
     assert all(r["user_ok"] == "R54" for r in cur["repairs"] if r["id"].startswith("c4w-"))
     j = [x for x in cur["joins"] if x["id"] == "c4c-j-D37A-3"]

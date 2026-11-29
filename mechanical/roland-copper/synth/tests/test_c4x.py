@@ -26,6 +26,9 @@ WIRES = {"c4x-rv9-pin1-wire": "+5V", "c4x-rv9-pin2-wire": "Net-(J4-Pin_1)", "c4x
          "c4x-q11-p14-2-wire": "+14V", "c4x-q11-5-u18a-wire": "Net-(U18A--)"}
 
 
+R72_DROP = {"c4x-q11-5-u18a-wire", "c4x-rv9-pin1-wire", "c4x-rv9-pin2-wire"}     # Task C4-r72 (R72): U18A-- -> B.Cu track r67-u18a-bcu; RV9 turned -> pin stubs c4r67-rv9-*
+
+
 def _ids(lst):
     return [r["id"] for r in lst]
 
@@ -34,7 +37,7 @@ def test_records_and_order():
     rep, nets = CUR["repairs"], CUR["nets"]
     x_rep = [r for r in rep if r["id"].startswith("c4x-")]
     x_net = [r for r in nets if r["id"].startswith("c4x-")]
-    assert len(x_rep) == 23 and len(x_net) == 9
+    assert len(x_rep) == 23 and len(x_net) == 9 - len(R72_DROP)
     assert set(PRE) <= set(_ids(x_rep) + _ids(x_net))
     # PRE before the plan (c4b-*), POST last of all (after c4w-*)
     ir = {r["id"]: k for k, r in enumerate(rep)}
@@ -43,13 +46,15 @@ def test_records_and_order():
     for i in ("c4x-q1-bridge-E", "c4x-q1-bridge-L", "c4x-q1-bridge-MOD"):
         assert ir[i] < first_b
     post = [k for i, k in ir.items() if i.startswith("c4x-") and not i.startswith("c4x-q1-")]
-    n_y = sum(1 for r in rep if r["id"].startswith(("c4y-", "c4z-", "c4z2-")))    # Task C4-y / C4-z: c4y-*, c4z-* come after the POST group
+    n_y = sum(1 for r in rep if r["id"].startswith(("c4y-", "c4z-", "c4z2-", "r67-", "r67m-", "c4r67-", "c4r72-")))    # Task C4-y / C4-z / C4-r72: c4y-*, c4z-*, r67*-* come after the POST group
     assert min(post) > last_w and max(post) == len(rep) - 1 - n_y
-    assert all(r["id"].startswith(("c4y-", "c4z-", "c4z2-")) for r in rep[len(rep) - n_y:])
+    assert all(r["id"].startswith(("c4y-", "c4z-", "c4z2-", "r67-", "r67m-", "c4r67-", "c4r72-")) for r in rep[len(rep) - n_y:])
     for r in x_rep + x_net:
         assert r.get("user_ok") and r.get("what") and r.get("why") and r.get("checked") and r.get("c4x", {}).get("find")
         assert r.get("nets")
     for i, n in WIRES.items():
+        if i in R72_DROP:
+            continue
         w = next(r for r in nets if r["id"] == i)
         assert w["wire"] and w["width_mm"] == 0.6 and w["nets"] == [n]
         assert w["user_ok"] == ("R54" if i.startswith("c4x-rv9") else "R55")
@@ -61,7 +66,7 @@ def test_post_file_is_what_the_curation_has():
     ids = _ids(post["repairs"]) + _ids(post["nets"])
     live = {r["id"]: r for r in CUR["repairs"] + CUR["nets"]}
     for r in post["repairs"] + post["nets"]:
-        assert live[r["id"]] == r
+        assert r["id"] in R72_DROP or live[r["id"]] == r
     assert all(i in ids for i in live if i.startswith("c4x-") and not i.startswith("c4x-q1-"))
     pr, pn = c4x.pre_records()
     for r in pr + pn:

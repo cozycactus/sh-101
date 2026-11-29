@@ -31,7 +31,7 @@ def _pts(w):
 
 
 def test_c4v_records():
-    assert set(VW) == {"c4v-rv14-pin3-wire", "c4v-rv17-pin1-wire", "c4v-rv18-pin3-wire", "c4v-rv17-pin2-wire"}
+    assert set(VW) == {"c4v-rv14-pin3-wire", "c4v-rv18-pin3-wire", "c4v-rv17-pin2-wire"}     # Task C4-r72: c4v-rv17-pin1-wire -> B.Cu
     assert set(VB) == {"c4v-rv21-pin2-0", "c4v-r186-bridge-0"}
     pins = {"c4v-rv14-pin3-wire": (267.3688, 201.9945, "Net-(J2-Pin_1)", "RV14"),
             "c4v-rv17-pin1-wire": (351.9318, 245.4945, "GNDPWR", "RV17"),
@@ -47,7 +47,8 @@ def test_c4v_records():
         W = _win(ref)
         assert all(W[0] - 0.5 <= p[0] <= W[2] + 0.5 and W[1] - 0.5 <= p[1] <= W[3] + 0.5 for p in _pts(w))
     assert box(*_win("RV14")).contains(Point(VW["c4v-rv14-pin3-wire"]["a"]))     # via in the window
-    a17 = VW["c4v-rv17-pin1-wire"]
+    a17 = json.loads((SYN / "work/task-C4/r72/ctrl/curation-before-r72.json").read_text())      # Task C4-r72: the wire before R72
+    a17 = next(r for r in a17["nets"] if r["id"] == "c4v-rv17-pin1-wire")
     assert a17["c4v"]["end_outside_window"] and 0 < a17["a"][1] - _win("RV17")[3] <= 0.5
     assert "controller: via centre 0.45 mm outside the window" in a17["what"]
     # R186-Pad2 <-> RV17.2 (audit F item 4): the bridge under the right line of the VR17 box, then an F.Cu wire via -> via
@@ -65,7 +66,7 @@ def test_c4v_records():
 
 
 def test_c4v_last_and_bases_without_it():
-    _xp = lambda i: (i.startswith("c4x-") and not i.startswith("c4x-q1-")) or i.startswith(("c4y-", "c4z-", "c4z2-"))      # noqa: E731   (Task C4-x: POST group after c4w; C4-y / C4-z after it)
+    _xp = lambda i: (i.startswith("c4x-") and not i.startswith("c4x-q1-")) or i.startswith(("c4y-", "c4z-", "c4z2-", "r67-", "r67m-", "c4r67-", "c4r72-"))      # noqa: E731   (Task C4-x: POST group after c4w; C4-y / C4-z / C4-r72 after it)
     ids = [r["id"] for r in CUR["repairs"] if not r["id"].startswith("c4w-") and not _xp(r["id"])]   # Task C4-w: c4w-* last of all
     assert ids[-len(VB):] == list(VB)
     nids = [r["id"] for r in CUR["nets"] if not _xp(r["id"])]
@@ -88,6 +89,9 @@ def test_c4v_write_idempotent(tmp_path):
     bld.write_text((SYN / "data/control/build.json").read_text())
     files = [json.loads((V.REC / f"{pl['id']}.json").read_text()) for pl in V.PLACES]     # in the order c4v.py writes them
     V.write(cur, bld, files)
+    sys.path.insert(0, str(SYN / "work/task-C4/r72"))
+    import c4r72                                        # Task C4-r72: its records last, the wires it drops dropped
+    c4r72.write_files(cur, bld)
     assert json.loads(cur.read_text()) == CUR and json.loads(bld.read_text()) == CFG
     assert not [f for f in files if f.get("not_done")]
 
@@ -116,7 +120,7 @@ def test_build_t3():
     assert not [x for x in un if "Net-(R186-Pad2)" in (x.get("nets") or [])]         # R186-Pad2 <-> RV17.2 joined
     doc = json.loads((BUILD / "control-orig.doc.json").read_text())
     wires = [t for t in doc["tracks"] if t["id"].startswith("J:c4v-")]
-    assert {t["id"][2:].split("~")[0] for t in wires} == set(VW) and all(t["layer"] == "F.Cu" for t in wires)
+    assert {t["id"][2:].split("~")[0] for t in wires} == set(VW) | {"c4v-rv17-pin1-wire"} and all(t["layer"] == "F.Cu" for t in wires)   # t-4: before C4-r72
     assert sum(1 for v in doc["vias"] if str(v.get("of", "")).startswith("c4v-")) == 5
     # the new F.Cu keeps 0.2 mm from F.Cu of other nets (J wires) and from every pad / via of another net
     for t in wires:

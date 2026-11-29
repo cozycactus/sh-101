@@ -1316,30 +1316,6 @@
    "checked": "Task C4-e (24.11): executor Opus high; work/task-C4/s1/plan.py check, frames work/task-C4/s1/*.png"
   },
   {
-   "id": "c4e-s1-9v_on-0",
-   "window": "S1",
-   "kind": "bridge",
-   "frame": "roland_mm",
-   "a": [
-    62.639,
-    272.503
-   ],
-   "b": [
-    59.7815,
-    270.2046
-   ],
-   "width_mm": 1.0,
-   "comp": 398,
-   "into_mm": 0.0,
-   "user_ok": true,
-   "nets": [
-    "/POWER_9V_ON"
-   ],
-   "what": "new S1 copper /POWER_9V_ON segment 0 of 1 (copper_plan steps; S1 pin ['6'])",
-   "why": "R18 / R19 (user 15.11): S1 = C&K L202011MS02Q, its copper redrawn in C-4 by data/control/placement.json restored.S1.copper_plan (approved redraw of the Roland S1 copper; R23 keeps it, progress.md R23)",
-   "checked": "Task C4-e (24.11): executor Opus high; work/task-C4/s1/plan.py check, frames work/task-C4/s1/*.png"
-  },
-  {
    "id": "c4e-p5-ribbon-bridge",
    "window": "S1",
    "kind": "bridge",
@@ -14630,26 +14606,444 @@
      "b": "t0032.000 start (comp 32)"
     }
    }
+  },
+  {
+   "id": "r67-u18a-bcu",
+   "window": "RV19",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    386.75,
+    202.0
+   ],
+   "b": [
+    388.1,
+    206.0
+   ],
+   "width_mm": 0.4,
+   "comp": 92,
+   "into_mm": 0.0,
+   "nets": [
+    "Net-(U18A--)"
+   ],
+   "what": "NEW B.Cu track 0.4 x 4.22 mm on the line of the F.Cu wire c4x-q11-5-u18a-wire: end a on the U18A-- bus t0065.000~0, end b on the stub t0125.000~0 (U18A-- after c4x-q11-5-seam-rv19-lug2); the two vias of the wire go with it",
+   "why": "R67 (only Roland J on F.Cu): the wire is a plain link in free B.Cu space; not Roland copper (audit F: paper 1-2.5 mm on every path past the 'E'; this axis: paper 300 1.02 / 400 1.11 mm2, run 2.25 / 2.25 mm) -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires)",
+   "checked": "C4-r67 q11-q41: tools/clear.py -- smallest clearance 0.600 mm to RV19.3 (J6-Pin_3, library pad d2.0), 0.921 to the RV19 lug pad; no other copper of another net within 1 mm; what_if (drop the wire): RV11.3 splits off -> this track is its only source"
+  },
+  {
+   "id": "r67-c4v-rv17p1-pz21-0",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    351.932,
+    245.494
+   ],
+   "b": [
+    350.9,
+    246.2
+   ],
+   "width_mm": 0.4,
+   "comp": 46,
+   "into_mm": 0.15,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "RV17.1 [GNDPWR] to the ground pour pz21 west of VR17, new B.Cu track (segment 1/3)",
+   "why": "R67 (user 28.11): on the orig boards F.Cu carries only the jumpers Roland drew; R71 (user 28.11): short F.Cu wires at the pins of new panel parts (classes c4b, c4k, c4t) stay as an exception; the +15V bus under RV17.1 is already cut by c4b-rv17-cut-1-4 (detour-90), so the space below / left of the pin is free; free space checked over y 182-293 (records/freespace-e17-18-board-*, freespace-e17p1-t0069is14v-*) -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires)",
+   "checked": "Task C4-r67 c4v (28.11): reader Opus 5.5 xhigh, read only; pixel maps work/task-C4/r67/c4v/maps/m1-m7, what_if work/task-C4/r67/c4v/dumps/whatif-*.txt (pcbnew, pub-11), free space records/freespace-*.json (whole height y 182-293), model forecast records/forecast-*.json (tools/c4vscen.py; no DRC, no pcbnew for new copper)"
+  },
+  {
+   "id": "r67-c4v-rv17p1-pz21-1",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    350.9,
+    246.2
+   ],
+   "b": [
+    348.75,
+    246.2
+   ],
+   "width_mm": 0.4,
+   "comp": 46,
+   "into_mm": 0.15,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "RV17.1 [GNDPWR] to the ground pour pz21 west of VR17, new B.Cu track (segment 2/3)",
+   "why": "R67 (user 28.11): on the orig boards F.Cu carries only the jumpers Roland drew; R71 (user 28.11): short F.Cu wires at the pins of new panel parts (classes c4b, c4k, c4t) stay as an exception; the +15V bus under RV17.1 is already cut by c4b-rv17-cut-1-4 (detour-90), so the space below / left of the pin is free; free space checked over y 182-293 (records/freespace-e17-18-board-*, freespace-e17p1-t0069is14v-*) -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires)",
+   "checked": "Task C4-r67 c4v (28.11): reader Opus 5.5 xhigh, read only; pixel maps work/task-C4/r67/c4v/maps/m1-m7, what_if work/task-C4/r67/c4v/dumps/whatif-*.txt (pcbnew, pub-11), free space records/freespace-*.json (whole height y 182-293), model forecast records/forecast-*.json (tools/c4vscen.py; no DRC, no pcbnew for new copper)"
+  },
+  {
+   "id": "r67-c4v-rv17p1-pz21-2",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    348.75,
+    246.2
+   ],
+   "b": [
+    346.75,
+    244.25
+   ],
+   "width_mm": 0.4,
+   "comp": 46,
+   "into_mm": 0.15,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "RV17.1 [GNDPWR] to the ground pour pz21 west of VR17, new B.Cu track (segment 3/3)",
+   "why": "R67 (user 28.11): on the orig boards F.Cu carries only the jumpers Roland drew; R71 (user 28.11): short F.Cu wires at the pins of new panel parts (classes c4b, c4k, c4t) stay as an exception; the +15V bus under RV17.1 is already cut by c4b-rv17-cut-1-4 (detour-90), so the space below / left of the pin is free; free space checked over y 182-293 (records/freespace-e17-18-board-*, freespace-e17p1-t0069is14v-*) -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires)",
+   "checked": "Task C4-r67 c4v (28.11): reader Opus 5.5 xhigh, read only; pixel maps work/task-C4/r67/c4v/maps/m1-m7, what_if work/task-C4/r67/c4v/dumps/whatif-*.txt (pcbnew, pub-11), free space records/freespace-*.json (whole height y 182-293), model forecast records/forecast-*.json (tools/c4vscen.py; no DRC, no pcbnew for new copper)"
+  },
+  {
+   "id": "r67m-rv22-n-0",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    491.6,
+    244.4
+   ],
+   "b": [
+    492.4,
+    245.12
+   ],
+   "width_mm": 0.3,
+   "comp": 272,
+   "into_mm": 0.15,
+   "nets": [
+    "Net-(J6-Pin_4)"
+   ],
+   "what": "new B.Cu track, part 0 (1.08 mm, 0.3 mm): from inside the pad RV22.2 (library pad of the new PTL30; island of comp 272 / pz135 through c4b-rv22-pin2-4-0) down-right to y 245.12, under the bottom-left corner of RV22.1",
+   "why": "R67 + reading of task C4-r67-misc: Roland's strip P86 -> wiper ran under the label 'VR22' and under the bottom line of the VR22 frame into pz135 (maps/raw-rv22-label.txt, axis-rv22-N.txt); its crossing of the frame line is now taken by RV22.1 (J6-Pin_6, square 2.0) and the LED pad L (no net) of the new PTL30 (R44, parts do not move), 0.5 mm apart. New copper, not Roland's: width 0.3 because 0.4 leaves 0.178 to J6-Pin_3 (t0585.004). -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires)",
+   "checked": "Task C4-r67-misc (28.11.2026, read only, Opus xhigh): model pub-11 (work/task-C4/r67/misc/tools/trk.py: real pad shapes from the pcbnew dump, clearance to every B.Cu item / pad / via of another net), freespace_misc.py (whole height, grid 0.025 / 0.05), pixel maps maps/*.txt; not built, not applied"
+  },
+  {
+   "id": "r67m-rv22-n-1",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    492.4,
+    245.12
+   ],
+   "b": [
+    496.45,
+    245.12
+   ],
+   "width_mm": 0.3,
+   "comp": 317,
+   "into_mm": 0.0,
+   "nets": [
+    "Net-(J6-Pin_4)"
+   ],
+   "what": "new B.Cu track, part 1 (4.05 mm, 0.3 mm) along y 245.12 under RV22.1 and LED pad L to the west end of the bare Roland piece t0604 (comp 317, between the two '2' of 'VR22')",
+   "why": "as part 0; the whole track 0.3 x 5.13 mm: clearance 0.226 to RV22.1 (J6-Pin_6) and to RV22 LED pad L (no net), 0.256 to t0585.004 (J6-Pin_3), 0.282 to t0585.003~0; on paper of scan 300 0.49 mm2 of 1.61 mm2 (ink 0.63), scan 400 far-white 0.38 mm2 -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires); into_mm 0 at the joint with r67m-rv22-n-0 (controller C4-r72 (28.11.2026): the 0.15 mm overreach of the start past the bend (492.4, 245.12) came 0.1975 mm to J6-Pin_3, build r72-3)",
+   "checked": "Task C4-r67-misc (28.11.2026, read only, Opus xhigh): model pub-11 (work/task-C4/r67/misc/tools/trk.py: real pad shapes from the pcbnew dump, clearance to every B.Cu item / pad / via of another net), freespace_misc.py (whole height, grid 0.025 / 0.05), pixel maps maps/*.txt; not built, not applied"
+  },
+  {
+   "id": "r67m-rv22-b-t0604-t0610",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    496.75,
+    245.4
+   ],
+   "b": [
+    497.75,
+    245.95
+   ],
+   "width_mm": 0.5,
+   "comp": 317,
+   "into_mm": 0.15,
+   "nets": [
+    "Net-(J6-Pin_4)"
+   ],
+   "user_ok": "R23 / R24",
+   "what": "bridge 1.14 mm, 0.5 mm wide, under the left end of the bottom stroke of the second '2' of 'VR22': bare t0604 (comp 317) -> top of t0610 (comp 319, P86)",
+   "why": "R24: Roland's own strip -- copper on both sides of the stroke (between the '2's rows 245.22-245.58 x 496.3-496.9, 300: 150-217; below the stroke row 245.94 x 497.16-498.48, 139-196); paper under the bridge 300 0.04 mm2 of 0.77; nearest foreign copper 0.539 (LED pad L, no net). Belongs to the package: alone it only gives the bare t0604 a net; scan 400 between the '2's is white up to 0.84 mm (row 245.22) with single dots in rows 245.34 / 245.46 -- weak, hence the second reader before it is applied -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires); second reader waived: the user approved this bridge under the '2' in R72 question 1 (controller C4-r72 (28.11.2026))",
+   "checked": "Task C4-r67-misc (28.11.2026, read only, Opus xhigh): model pub-11 (work/task-C4/r67/misc/tools/trk.py: real pad shapes from the pcbnew dump, clearance to every B.Cu item / pad / via of another net), freespace_misc.py (whole height, grid 0.025 / 0.05), pixel maps maps/*.txt; not built, not applied"
+  },
+  {
+   "id": "r67m-s1-p6-n-0",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    59.3,
+    271.4
+   ],
+   "b": [
+    59.3,
+    272.95
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "into_mm": 0.15,
+   "nets": [
+    "/POWER_9V_ON"
+   ],
+   "what": "new B.Cu track P6 part 0 of 10 (0.3 mm, whole track 16.26 mm): S1.6 -> west side of S1.5 (x 58.22) -> between S1.5 and S1.4 under the P5 diagonal -> y 277.80 in the gap S1.2 / S1.1 under the P5 bridge -> end of t0640.023 (P6)",
+   "why": "R67 (top layer: Roland's J only); Roland has no path to the new pin 6 (P6 went to the old S1 holes h6 / h7, dropped by R18 / R19); the only one-layer path around P5; 0.3 mm because the passage west of S1.5 is 0.725 mm (pad to pz96). New copper; it runs where the R18 / R19 plan removed the RV9 strip t0772 (c4e-s1-strip-rv9) -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires)",
+   "checked": "Task C4-r67-misc (28.11.2026, read only, Opus xhigh): model pub-11 (work/task-C4/r67/misc/tools/trk.py: real pad shapes from the pcbnew dump, clearance to every B.Cu item / pad / via of another net), freespace_misc.py (whole height, grid 0.025 / 0.05), pixel maps maps/*.txt; not built, not applied"
+  },
+  {
+   "id": "r67m-s1-p6-n-1",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    59.3,
+    272.95
+   ],
+   "b": [
+    58.22,
+    274.03
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "into_mm": 0.0,
+   "nets": [
+    "/POWER_9V_ON"
+   ],
+   "what": "new B.Cu track P6 part 1 of 10 (0.3 mm, whole track 16.26 mm): S1.6 -> west side of S1.5 (x 58.22) -> between S1.5 and S1.4 under the P5 diagonal -> y 277.80 in the gap S1.2 / S1.1 under the P5 bridge -> end of t0640.023 (P6)",
+   "why": "R67 (top layer: Roland's J only); Roland has no path to the new pin 6 (P6 went to the old S1 holes h6 / h7, dropped by R18 / R19); the only one-layer path around P5; 0.3 mm because the passage west of S1.5 is 0.725 mm (pad to pz96). New copper; it runs where the R18 / R19 plan removed the RV9 strip t0772 (c4e-s1-strip-rv9) -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires); into_mm 0 at the joints (controller C4-r72 (28.11.2026): with the 0.15 mm overreach past the bends the KiCad refill pulled the Roland pour pz96 back by 0.054 mm2, probe r72-4; without it pz96 is unchanged, probe trial-d-into0)",
+   "checked": "Task C4-r67-misc (28.11.2026, read only, Opus xhigh): model pub-11 (work/task-C4/r67/misc/tools/trk.py: real pad shapes from the pcbnew dump, clearance to every B.Cu item / pad / via of another net), freespace_misc.py (whole height, grid 0.025 / 0.05), pixel maps maps/*.txt; not built, not applied"
+  },
+  {
+   "id": "r67m-s1-p6-n-2",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    58.22,
+    274.03
+   ],
+   "b": [
+    58.22,
+    275.55
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "into_mm": 0.0,
+   "nets": [
+    "/POWER_9V_ON"
+   ],
+   "what": "new B.Cu track P6 part 2 of 10 (0.3 mm, whole track 16.26 mm): S1.6 -> west side of S1.5 (x 58.22) -> between S1.5 and S1.4 under the P5 diagonal -> y 277.80 in the gap S1.2 / S1.1 under the P5 bridge -> end of t0640.023 (P6)",
+   "why": "R67 (top layer: Roland's J only); Roland has no path to the new pin 6 (P6 went to the old S1 holes h6 / h7, dropped by R18 / R19); the only one-layer path around P5; 0.3 mm because the passage west of S1.5 is 0.725 mm (pad to pz96). New copper; it runs where the R18 / R19 plan removed the RV9 strip t0772 (c4e-s1-strip-rv9) -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires); into_mm 0 at the joints (controller C4-r72 (28.11.2026): with the 0.15 mm overreach past the bends the KiCad refill pulled the Roland pour pz96 back by 0.054 mm2, probe r72-4; without it pz96 is unchanged, probe trial-d-into0)",
+   "checked": "Task C4-r67-misc (28.11.2026, read only, Opus xhigh): model pub-11 (work/task-C4/r67/misc/tools/trk.py: real pad shapes from the pcbnew dump, clearance to every B.Cu item / pad / via of another net), freespace_misc.py (whole height, grid 0.025 / 0.05), pixel maps maps/*.txt; not built, not applied"
+  },
+  {
+   "id": "r67m-s1-p6-n-3",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    58.22,
+    275.55
+   ],
+   "b": [
+    58.85,
+    276.35
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "into_mm": 0.0,
+   "nets": [
+    "/POWER_9V_ON"
+   ],
+   "what": "new B.Cu track P6 part 3 of 10 (0.3 mm, whole track 16.26 mm): S1.6 -> west side of S1.5 (x 58.22) -> between S1.5 and S1.4 under the P5 diagonal -> y 277.80 in the gap S1.2 / S1.1 under the P5 bridge -> end of t0640.023 (P6)",
+   "why": "R67 (top layer: Roland's J only); Roland has no path to the new pin 6 (P6 went to the old S1 holes h6 / h7, dropped by R18 / R19); the only one-layer path around P5; 0.3 mm because the passage west of S1.5 is 0.725 mm (pad to pz96). New copper; it runs where the R18 / R19 plan removed the RV9 strip t0772 (c4e-s1-strip-rv9) -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires); into_mm 0 at the joints (controller C4-r72 (28.11.2026): with the 0.15 mm overreach past the bends the KiCad refill pulled the Roland pour pz96 back by 0.054 mm2, probe r72-4; without it pz96 is unchanged, probe trial-d-into0)",
+   "checked": "Task C4-r67-misc (28.11.2026, read only, Opus xhigh): model pub-11 (work/task-C4/r67/misc/tools/trk.py: real pad shapes from the pcbnew dump, clearance to every B.Cu item / pad / via of another net), freespace_misc.py (whole height, grid 0.025 / 0.05), pixel maps maps/*.txt; not built, not applied"
+  },
+  {
+   "id": "r67m-s1-p6-n-4",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    58.85,
+    276.35
+   ],
+   "b": [
+    59.4,
+    276.55
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "into_mm": 0.0,
+   "nets": [
+    "/POWER_9V_ON"
+   ],
+   "what": "new B.Cu track P6 part 4 of 10 (0.3 mm, whole track 16.26 mm): S1.6 -> west side of S1.5 (x 58.22) -> between S1.5 and S1.4 under the P5 diagonal -> y 277.80 in the gap S1.2 / S1.1 under the P5 bridge -> end of t0640.023 (P6)",
+   "why": "R67 (top layer: Roland's J only); Roland has no path to the new pin 6 (P6 went to the old S1 holes h6 / h7, dropped by R18 / R19); the only one-layer path around P5; 0.3 mm because the passage west of S1.5 is 0.725 mm (pad to pz96). New copper; it runs where the R18 / R19 plan removed the RV9 strip t0772 (c4e-s1-strip-rv9) -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires); into_mm 0 at the joints (controller C4-r72 (28.11.2026): with the 0.15 mm overreach past the bends the KiCad refill pulled the Roland pour pz96 back by 0.054 mm2, probe r72-4; without it pz96 is unchanged, probe trial-d-into0)",
+   "checked": "Task C4-r67-misc (28.11.2026, read only, Opus xhigh): model pub-11 (work/task-C4/r67/misc/tools/trk.py: real pad shapes from the pcbnew dump, clearance to every B.Cu item / pad / via of another net), freespace_misc.py (whole height, grid 0.025 / 0.05), pixel maps maps/*.txt; not built, not applied"
+  },
+  {
+   "id": "r67m-s1-p6-n-5",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    59.4,
+    276.55
+   ],
+   "b": [
+    60.3,
+    276.55
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "into_mm": 0.0,
+   "nets": [
+    "/POWER_9V_ON"
+   ],
+   "what": "new B.Cu track P6 part 5 of 10 (0.3 mm, whole track 16.26 mm): S1.6 -> west side of S1.5 (x 58.22) -> between S1.5 and S1.4 under the P5 diagonal -> y 277.80 in the gap S1.2 / S1.1 under the P5 bridge -> end of t0640.023 (P6)",
+   "why": "R67 (top layer: Roland's J only); Roland has no path to the new pin 6 (P6 went to the old S1 holes h6 / h7, dropped by R18 / R19); the only one-layer path around P5; 0.3 mm because the passage west of S1.5 is 0.725 mm (pad to pz96). New copper; it runs where the R18 / R19 plan removed the RV9 strip t0772 (c4e-s1-strip-rv9) -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires); into_mm 0 at the joints (controller C4-r72 (28.11.2026): with the 0.15 mm overreach past the bends the KiCad refill pulled the Roland pour pz96 back by 0.054 mm2, probe r72-4; without it pz96 is unchanged, probe trial-d-into0)",
+   "checked": "Task C4-r67-misc (28.11.2026, read only, Opus xhigh): model pub-11 (work/task-C4/r67/misc/tools/trk.py: real pad shapes from the pcbnew dump, clearance to every B.Cu item / pad / via of another net), freespace_misc.py (whole height, grid 0.025 / 0.05), pixel maps maps/*.txt; not built, not applied"
+  },
+  {
+   "id": "r67m-s1-p6-n-6",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    60.3,
+    276.55
+   ],
+   "b": [
+    61.9,
+    277.75
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "into_mm": 0.0,
+   "nets": [
+    "/POWER_9V_ON"
+   ],
+   "what": "new B.Cu track P6 part 6 of 10 (0.3 mm, whole track 16.26 mm): S1.6 -> west side of S1.5 (x 58.22) -> between S1.5 and S1.4 under the P5 diagonal -> y 277.80 in the gap S1.2 / S1.1 under the P5 bridge -> end of t0640.023 (P6)",
+   "why": "R67 (top layer: Roland's J only); Roland has no path to the new pin 6 (P6 went to the old S1 holes h6 / h7, dropped by R18 / R19); the only one-layer path around P5; 0.3 mm because the passage west of S1.5 is 0.725 mm (pad to pz96). New copper; it runs where the R18 / R19 plan removed the RV9 strip t0772 (c4e-s1-strip-rv9) -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires); into_mm 0 at the joints (controller C4-r72 (28.11.2026): with the 0.15 mm overreach past the bends the KiCad refill pulled the Roland pour pz96 back by 0.054 mm2, probe r72-4; without it pz96 is unchanged, probe trial-d-into0)",
+   "checked": "Task C4-r67-misc (28.11.2026, read only, Opus xhigh): model pub-11 (work/task-C4/r67/misc/tools/trk.py: real pad shapes from the pcbnew dump, clearance to every B.Cu item / pad / via of another net), freespace_misc.py (whole height, grid 0.025 / 0.05), pixel maps maps/*.txt; not built, not applied"
+  },
+  {
+   "id": "r67m-s1-p6-n-7",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    61.9,
+    277.75
+   ],
+   "b": [
+    62.5,
+    277.8
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "into_mm": 0.0,
+   "nets": [
+    "/POWER_9V_ON"
+   ],
+   "what": "new B.Cu track P6 part 7 of 10 (0.3 mm, whole track 16.26 mm): S1.6 -> west side of S1.5 (x 58.22) -> between S1.5 and S1.4 under the P5 diagonal -> y 277.80 in the gap S1.2 / S1.1 under the P5 bridge -> end of t0640.023 (P6)",
+   "why": "R67 (top layer: Roland's J only); Roland has no path to the new pin 6 (P6 went to the old S1 holes h6 / h7, dropped by R18 / R19); the only one-layer path around P5; 0.3 mm because the passage west of S1.5 is 0.725 mm (pad to pz96). New copper; it runs where the R18 / R19 plan removed the RV9 strip t0772 (c4e-s1-strip-rv9) -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires); into_mm 0 at the joints (controller C4-r72 (28.11.2026): with the 0.15 mm overreach past the bends the KiCad refill pulled the Roland pour pz96 back by 0.054 mm2, probe r72-4; without it pz96 is unchanged, probe trial-d-into0)",
+   "checked": "Task C4-r67-misc (28.11.2026, read only, Opus xhigh): model pub-11 (work/task-C4/r67/misc/tools/trk.py: real pad shapes from the pcbnew dump, clearance to every B.Cu item / pad / via of another net), freespace_misc.py (whole height, grid 0.025 / 0.05), pixel maps maps/*.txt; not built, not applied"
+  },
+  {
+   "id": "r67m-s1-p6-n-8",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    62.5,
+    277.8
+   ],
+   "b": [
+    68.2,
+    277.8
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "into_mm": 0.0,
+   "nets": [
+    "/POWER_9V_ON"
+   ],
+   "what": "new B.Cu track P6 part 8 of 10 (0.3 mm, whole track 16.26 mm): S1.6 -> west side of S1.5 (x 58.22) -> between S1.5 and S1.4 under the P5 diagonal -> y 277.80 in the gap S1.2 / S1.1 under the P5 bridge -> end of t0640.023 (P6)",
+   "why": "R67 (top layer: Roland's J only); Roland has no path to the new pin 6 (P6 went to the old S1 holes h6 / h7, dropped by R18 / R19); the only one-layer path around P5; 0.3 mm because the passage west of S1.5 is 0.725 mm (pad to pz96). New copper; it runs where the R18 / R19 plan removed the RV9 strip t0772 (c4e-s1-strip-rv9) -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires); into_mm 0 at the joints (controller C4-r72 (28.11.2026): with the 0.15 mm overreach past the bends the KiCad refill pulled the Roland pour pz96 back by 0.054 mm2, probe r72-4; without it pz96 is unchanged, probe trial-d-into0)",
+   "checked": "Task C4-r67-misc (28.11.2026, read only, Opus xhigh): model pub-11 (work/task-C4/r67/misc/tools/trk.py: real pad shapes from the pcbnew dump, clearance to every B.Cu item / pad / via of another net), freespace_misc.py (whole height, grid 0.025 / 0.05), pixel maps maps/*.txt; not built, not applied"
+  },
+  {
+   "id": "r67m-s1-p6-n-9",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    68.2,
+    277.8
+   ],
+   "b": [
+    68.9,
+    278.3
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "into_mm": 0.15,
+   "nets": [
+    "/POWER_9V_ON"
+   ],
+   "what": "new B.Cu track P6 part 9 of 10 (0.3 mm, whole track 16.26 mm): S1.6 -> west side of S1.5 (x 58.22) -> between S1.5 and S1.4 under the P5 diagonal -> y 277.80 in the gap S1.2 / S1.1 under the P5 bridge -> end of t0640.023 (P6)",
+   "why": "R67 (top layer: Roland's J only); Roland has no path to the new pin 6 (P6 went to the old S1 holes h6 / h7, dropped by R18 / R19); the only one-layer path around P5; 0.3 mm because the passage west of S1.5 is 0.725 mm (pad to pz96). New copper; it runs where the R18 / R19 plan removed the RV9 strip t0772 (c4e-s1-strip-rv9) -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires)",
+   "checked": "Task C4-r67-misc (28.11.2026, read only, Opus xhigh): model pub-11 (work/task-C4/r67/misc/tools/trk.py: real pad shapes from the pcbnew dump, clearance to every B.Cu item / pad / via of another net), freespace_misc.py (whole height, grid 0.025 / 0.05), pixel maps maps/*.txt; not built, not applied"
+  },
+  {
+   "id": "c4r67-rv9-cut-2",
+   "window": "panel-RV9",
+   "frame": "roland_mm",
+   "kind": "cut",
+   "at": [
+    69.9949,
+    223.716
+   ],
+   "r_mm": 1.17,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "clear GNDPWR copper within pad + 0.2 mm of the turned RV9.2 (pad 1.9 mm); comps [35] (GNDPWR, pz13) only -- controller C4-r72 (28.11.2026)",
+   "why": "R23 question: visible Roland copper; the same kind as the R44 cuts at new-part pins -- R72 (user 28.11.2026, «Повернуть RV9 на 180°»; cuts of the ground band 7.8 mm2 and the D36-A narrowing approved)",
+   "user_ok": "R72",
+   "checked": "Task C4-r67-rv9 (28.11, reader Opus xhigh: tools/rot_rv9.py on pub-11, records/A-turn-180.json); applied by Task C4-r72, built in work/task-C4/build/r72-N",
+   "comps": [
+    35
+   ]
+  },
+  {
+   "id": "c4r67-rv9-cut-1",
+   "window": "panel-RV9",
+   "frame": "roland_mm",
+   "kind": "cut",
+   "at": [
+    69.9949,
+    226.216
+   ],
+   "r_mm": 1.17,
+   "nets": [
+    "GNDPWR",
+    "Net-(D36-A)"
+   ],
+   "what": "clear foreign copper within pad + 0.2 mm of the turned RV9.1 (square pad 1.9 mm: disc over the corners); comps [35] (GNDPWR, pz13) only -- controller C4-r72 (28.11.2026); r 1.5635 -> 1.17 for the round pad RV9.1 -- R73 (user 29.11.2026, «Круглая площадка»: RV9.1 round, the D36-A strip not narrowed)",
+   "why": "R23 question: visible Roland copper of two nets; D36-A is narrowed, not cut through (strip 0.6 mm) -- R72 (user 28.11.2026, «Повернуть RV9 на 180°»; cuts of the ground band 7.8 mm2 and the D36-A narrowing approved)",
+   "user_ok": "R72",
+   "checked": "Task C4-r67-rv9 (28.11, reader Opus xhigh: tools/rot_rv9.py on pub-11, records/A-turn-180.json); applied by Task C4-r72, built in work/task-C4/build/r72-N",
+   "comps": [
+    35
+   ]
   }
  ],
  "nets": [
-  {
-   "id": "c4e-s1-p6-jwire",
-   "kind": "link",
-   "wire": true,
-   "frame": "roland_mm",
-   "a": [
-    69.8,
-    278.38
-   ],
-   "b": [
-    62.639,
-    272.503
-   ],
-   "what": "P6 /POWER_9V_ON on F.Cu under the S1 body: via A on t0724 -> north -> west -> via B in the pin channel (copper_plan step 4, variant (a) 'Roland-style jumper on the component side')",
-   "why": "R18 / R19 (user 15.11): S1 = C&K L202011MS02Q, its copper redrawn in C-4 by data/control/placement.json restored.S1.copper_plan (approved redraw of the Roland S1 copper; R23 keeps it, progress.md R23); P6 (pin 6, top-left) has to cross P5 and P1",
-   "checked": "Task C4-e (24.11): executor Opus high; work/task-C4/s1/plan.py check, frames work/task-C4/s1/*.png"
-  },
   {
    "id": "c4x-q1-jwire-3398-1613",
    "kind": "link",
@@ -14719,28 +15113,6 @@
     "Net-(D35-A)"
    ],
    "what": "RV10.3 [Net-(D35-A)]: F.Cu wire from a via on own copper to the THT pin (no B.Cu route inside the window)",
-   "why": "R44 (user 24.11): «подгоняй под bom с новыми деталями для control board» — the Roland copper at the pins and lugs of a panel part is adapted to the new part (new holes / pads at the library place, local redraw as S1 copper_plan); nets are not changed, copper outside the part window is not touched",
-   "checked": "Task C4-b (24.11): executor Opus xhigh; work/task-C4/panel/plan.py (grid router, clearance 0.2 mm, sc.repair.apply dry run)",
-   "net_assign_comp": null
-  },
-  {
-   "id": "c4b-rv9-pin3-4-wire",
-   "kind": "link",
-   "wire": true,
-   "frame": "roland_mm",
-   "a": [
-    60.4949,
-    220.0621
-   ],
-   "b": [
-    55.9949,
-    226.216
-   ],
-   "user_ok": "R44",
-   "nets": [
-    "GNDPWR"
-   ],
-   "what": "RV9.3 [GNDPWR]: F.Cu wire from a via on own copper to the THT pin (no B.Cu route inside the window)",
    "why": "R44 (user 24.11): «подгоняй под bom с новыми деталями для control board» — the Roland copper at the pins and lugs of a panel part is adapted to the new part (new holes / pads at the library place, local redraw as S1 copper_plan); nets are not changed, copper outside the part window is not touched",
    "checked": "Task C4-b (24.11): executor Opus xhigh; work/task-C4/panel/plan.py (grid router, clearance 0.2 mm, sc.repair.apply dry run)",
    "net_assign_comp": null
@@ -15928,35 +16300,6 @@
    }
   },
   {
-   "id": "c4v-rv17-pin1-wire",
-   "kind": "link",
-   "wire": true,
-   "frame": "roland_mm",
-   "a": [
-    351.882,
-    248.444
-   ],
-   "b": [
-    351.9318,
-    245.4945
-   ],
-   "nets": [
-    "GNDPWR"
-   ],
-   "user_ok": "R44",
-   "width_mm": 0.6,
-   "what": "RV17.1 [GNDPWR]: F.Cu wire from a via on own copper to the THT pin, 0.6 mm, 2.95 mm (Q11 item 11); controller: via centre 0.45 mm outside the window (the via on the main ground just outside the RV17 window, precedent RV12 c4k-rv12-j11pin5-jw1 1.15 mm, C4-k / C4-p)",
-   "why": "R44 (user 24.11, «подгоняй под bom с новыми деталями для control board»): the pin of the new panel part is joined to its own-net copper inside the part window by an F.Cu wire (the plan's own class of wire, c4b-*-wire); the planner did not lay it (Q11 of the question package: 'controller / R44') -- Task C4-v lays it",
-   "checked": "Task C4-v (25.11): executor Opus xhigh; work/task-C4/v/c4v.py (c4t.TBoard model on the router base with the c4k / c4t records applied, grid router 0.05 mm, clearance 0.2 + 0.03 mm, NPTH 0.25 + 0.03 mm), trial build + KiCad DRC",
-   "c4v": {
-    "q11": 11,
-    "length_mm": 2.95,
-    "gap_mm": 2.2,
-    "end": "via",
-    "end_outside_window": true
-   }
-  },
-  {
    "id": "c4v-rv18-pin3-wire",
    "kind": "link",
    "wire": true,
@@ -16012,110 +16355,6 @@
     "gap_mm": 0.635,
     "end": "via",
     "end_outside_window": false
-   }
-  },
-  {
-   "id": "c4x-rv9-pin2-wire",
-   "kind": "link",
-   "wire": true,
-   "frame": "roland_mm",
-   "a": [
-    73.7449,
-    225.016
-   ],
-   "b": [
-    55.9949,
-    223.716
-   ],
-   "nets": [
-    "Net-(J4-Pin_1)"
-   ],
-   "user_ok": "R54",
-   "width_mm": 0.6,
-   "what": "RV9.2 [Net-(J4-Pin_1)]: F.Cu wire from a via on the end pad of the TUNE line (pz20, after the Q5 bridges and the RV10.3 detour) to the THT pin, 0.6 mm, 23.27 mm (north round the GNDPWR wire c4b-rv9-pin3-4-wire and the RV9 lug)",
-   "why": "R54 Q5-A (user 25.11): TUNE (RV9) on F.Cu wires to its copper (at Roland it hung on panel wires)",
-   "checked": "Task C4-x (25.11): executor Opus xhigh; work/task-C4/x/wires.py on x-0 (pb grid router 0.05 mm, clearance 0.2 + 0.03 to F.Cu copper of other nets, true pad shapes, holes / NPTH 0.25 + 0.03, board edge 0.33; vias 1.3 / 0.8 on own B.Cu copper); wires routed together, each later one avoiding the earlier ones; built in work/task-C4/build/x-N",
-   "c4x": {
-    "find": {
-     "a": "pz20 (comp 44, bare N_e_t0050.000~1; J4-Pin_1 after the bridges)",
-     "b": "RV9.2 pin (55.9949, 223.716)"
-    },
-    "length_mm": 23.265,
-    "straight_pad_edge_mm": 16.7,
-    "via_mm": [
-     [
-      67.8449,
-      219.116
-     ],
-     [
-      63.3449,
-      217.366
-     ],
-     [
-      62.0949,
-      217.516
-     ],
-     [
-      59.6949,
-      219.116
-     ],
-     [
-      57.4449,
-      222.466
-     ]
-    ]
-   }
-  },
-  {
-   "id": "c4x-rv9-pin1-wire",
-   "kind": "link",
-   "wire": true,
-   "frame": "roland_mm",
-   "a": [
-    74.9949,
-    229.316
-   ],
-   "b": [
-    55.9949,
-    221.216
-   ],
-   "nets": [
-    "+5V"
-   ],
-   "user_ok": "R54",
-   "width_mm": 0.6,
-   "what": "RV9.1 [+5V]: F.Cu wire from a via on pz102 (+5V west group -> P61) to the THT pin, 0.6 mm, 28.26 mm (north round the GNDPWR wire, the lug and the RV9.2 wire)",
-   "why": "R54 Q5-A (user 25.11)",
-   "checked": "Task C4-x (25.11): executor Opus xhigh; work/task-C4/x/wires.py on x-0 (pb grid router 0.05 mm, clearance 0.2 + 0.03 to F.Cu copper of other nets, true pad shapes, holes / NPTH 0.25 + 0.03, board edge 0.33; vias 1.3 / 0.8 on own B.Cu copper); wires routed together, each later one avoiding the earlier ones; built in work/task-C4/build/x-N",
-   "c4x": {
-    "find": {
-     "a": "pz102 (comp 204, +5V)",
-     "b": "RV9.1 pin (55.9949, 221.216)"
-    },
-    "length_mm": 28.257,
-    "straight_pad_edge_mm": 17.95,
-    "via_mm": [
-     [
-      74.9949,
-      226.916
-     ],
-     [
-      74.8949,
-      224.516
-     ],
-     [
-      69.3949,
-      218.916
-     ],
-     [
-      64.0449,
-      216.466
-     ],
-     [
-      61.1449,
-      216.766
-     ]
-    ]
    }
   },
   {
@@ -16395,72 +16634,6 @@
    }
   },
   {
-   "id": "c4x-q11-5-u18a-wire",
-   "kind": "link",
-   "wire": true,
-   "frame": "roland_mm",
-   "a": [
-    386.75,
-    202.0
-   ],
-   "b": [
-    388.1,
-    206.0
-   ],
-   "nets": [
-    "Net-(U18A--)"
-   ],
-   "user_ok": "R55",
-   "width_mm": 0.6,
-   "what": "U18A-- (Q11 item 5): F.Cu wire in the RV19 window from a via on the U18A-- bus side (t0065, RV11.3) to a via on the stub t0125.000~0 (U18A-- after the seam c4x-q11-5-seam-rv19-lug2), 0.6 mm, 4.22 mm (the paper under the 'E' is not crossed on B.Cu)",
-   "why": "R55 (user 25.11.2026, part 2 of the C-4 package: Q4-A, Q11-A): the wire J on F.Cu by Rev-A where the Roland drawing gives no path; 13b: lay it when the straight distance between the same islands is not longer than before -- Q11-A item 5 (4.9 mm between the islands without the stub)",
-   "checked": "Task C4-x (25.11): executor Opus xhigh; work/task-C4/x/wires.py on x-0 (pb grid router 0.05 mm, clearance 0.2 + 0.03 to F.Cu copper of other nets, true pad shapes, holes / NPTH 0.25 + 0.03, board edge 0.33; vias 1.3 / 0.8 on own B.Cu copper); wires routed together, each later one avoiding the earlier ones; built in work/task-C4/build/x-N",
-   "c4x": {
-    "find": {
-     "a": "t0065.000~0 (U18A--, RV11.3 side)",
-     "b": "t0125.000~0 (stub)"
-    },
-    "via_mm": [],
-    "length_mm": 4.22,
-    "straight_mm": 4.91
-   }
-  },
-  {
-   "id": "c4y-rv22-gap2-wire",
-   "kind": "link",
-   "wire": true,
-   "frame": "roland_mm",
-   "a": [
-    497.7,
-    245.8
-   ],
-   "b": [
-    491.0731,
-    243.7445
-   ],
-   "nets": [
-    "Net-(J6-Pin_4)"
-   ],
-   "user_ok": "R59",
-   "width_mm": 0.6,
-   "what": "R59 gap 2 (P86 / t0610 -> wiper RV22.2): F.Cu wire J 0.6 mm, 7.39 mm, from a via 1.3 / 0.8 on t0610 (497.70, 245.80) by the bend (492.35, 245.30) to the pin RV22.2 (no via); all in the RV22 window",
-   "why": "R59 (user 25.11.2026, gap 2 option A; C4-q12 route gap2-via-pin, work/task-C4/q12/routes.json): the Roland copper probably ran under the label 'VR22' (13b), not restorable by a bridge because of the PTL30 lugs",
-   "checked": "Task C4-y (25.11): executor Opus xhigh; on x-5: work/task-C4/y/bcheck_y.py (capsule incl. into 0.15 to every other B.Cu piece >= 0.2, holes >= 0.25), y/vprof.py (cross profiles 300 / 400), y/jprobe.py (axis), frames work/task-C4/y/frames/; built in work/task-C4/build/y-N; C4-q12 trial-a2 (2 / 5 / 0) re-checked on the C4-y base",
-   "c4y": {
-    "find": {
-     "a": "t0610 (comp 319, P86)",
-     "b": "RV22.2 pin (491.0731, 243.7445)"
-    },
-    "via_mm": [
-     [
-      492.35,
-      245.3
-     ]
-    ],
-    "length_mm": 7.39
-   }
-  },
-  {
    "id": "c4z-s2-com2-wire",
    "kind": "link",
    "wire": true,
@@ -16489,6 +16662,50 @@
     "via_mm": [],
     "length_mm": 8.61
    }
+  },
+  {
+   "id": "c4r67-rv9-pin2-stub",
+   "kind": "link",
+   "wire": true,
+   "frame": "roland_mm",
+   "a": [
+    75.1,
+    225.4
+   ],
+   "b": [
+    69.9949,
+    223.716
+   ],
+   "nets": [
+    "Net-(J4-Pin_1)"
+   ],
+   "width_mm": 0.6,
+   "what": "RV9.2 [Net-(J4-Pin_1)]: F.Cu wire 5.38 mm from a via in the centre of Roland's land pz20 (end of the TUNE line; Roland's hole there is under the tab outline ink) to the turned THT pin",
+   "why": "R67 + C4-r67-rv9: Roland's wiper terminal sat in pz20; the turned PTV09A pin is 5.4 mm short of it -- R72 (user 28.11.2026, «Повернуть RV9 на 180°»; cuts of the ground band 7.8 mm2 and the D36-A narrowing approved)",
+   "user_ok": "R72",
+   "checked": "Task C4-r67-rv9 (28.11, reader Opus xhigh: tools/rot_rv9.py on pub-11, records/A-turn-180.json); applied by Task C4-r72, built in work/task-C4/build/r72-N"
+  },
+  {
+   "id": "c4r67-rv9-pin1-stub",
+   "kind": "link",
+   "wire": true,
+   "frame": "roland_mm",
+   "a": [
+    74.3,
+    230.5
+   ],
+   "b": [
+    69.9949,
+    226.216
+   ],
+   "nets": [
+    "+5V"
+   ],
+   "width_mm": 0.6,
+   "what": "RV9.1 [+5V]: F.Cu wire 6.07 mm from a via in the centre of Roland's land pz102 (west end of the +5V strip t0394; Roland's hole under the crossing of the two tab outline lines) to the turned THT pin",
+   "why": "R67 + C4-r67-rv9: Roland's +5V terminal sat in pz102; the turned PTV09A pin is 6.1 mm short of it -- R72 (user 28.11.2026, «Повернуть RV9 на 180°»; cuts of the ground band 7.8 mm2 and the D36-A narrowing approved)",
+   "user_ok": "R72",
+   "checked": "Task C4-r67-rv9 (28.11, reader Opus xhigh: tools/rot_rv9.py on pub-11, records/A-turn-180.json); applied by Task C4-r72, built in work/task-C4/build/r72-N"
   }
  ],
  "joins": [
@@ -18557,6 +18774,12 @@
    "net": "Net-(J11-Pin_2)",
    "why": "S7.4 pad lands on comp 15, the piece of its own old Roland hole k3908_1907 (bare in the build)",
    "ref": "S7"
+  },
+  {
+   "comp": 317,
+   "net": "Net-(J6-Pin_4)",
+   "why": "the bare t0604 (Roland strip between the two '2' of 'VR22') is reached by the bridge from t0610 and the new track from RV22.2 -- R72 (user 28.11.2026, «Да, все четыре»: new B.Cu tracks instead of the four F.Cu wires)",
+   "ref": "RV22"
   }
  ]
 }

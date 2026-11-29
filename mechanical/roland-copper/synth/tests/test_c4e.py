@@ -58,13 +58,12 @@ def test_apply_drops_all_named_and_the_p6_wire_joins(items):
     drop = [r for r in REPS if r["kind"] == "drop"]
     assert all(row[r["id"]]["changed"] == len(r["elements"]) for r in drop)
     assert not {p["id"] for p in new["pads"]} & {r["pad"] for r in REPS if r["kind"] == "pad_fix"}
-    conn = W.connect(new)
-    j = [x for x in conn["jumpers"] if x["id"] == "c4e-s1-p6-jwire"]
-    assert j and j[0]["joined"]
-    hw = [x for x in new["jumpers"] if x["id"] == "c4e-s1-p6-jwire"][0]
-    assert hw["via_needed"] == ["a", "b"]
-    det = O.cfg_load(O.profile("control")["build"])["j_wire_detours"]["c4e-s1-p6-jwire"]["via_mm"]
-    assert len(det) == 1
+    # Task C4-r72 (R72): the P6 F.Cu wire c4e-s1-p6-jwire, its bend and the bridge c4e-s1-9v_on-0 gave way to the B.Cu track
+    # r67m-s1-p6-n-0..9 (0.3 mm, into_mm 0 at the joints) -- the track is laid, the wire is gone
+    assert not [x for x in new["jumpers"] if x["id"] == "c4e-s1-p6-jwire"]
+    assert "c4e-s1-p6-jwire" not in O.cfg_load(O.profile("control")["build"])["j_wire_detours"]
+    trk = [e for e in new["elements"] if str(e.get("repair", "")).startswith("r67m-s1-p6-n-")]
+    assert len(trk) == 10 and all(e["width_mm"] == 0.3 for e in trk)
 
 
 def test_control_courtyard_rule_lists_roland_parts_only():

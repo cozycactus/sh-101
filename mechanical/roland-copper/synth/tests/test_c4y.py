@@ -44,11 +44,17 @@ def _live(rows):
 def test_records_last_and_labels():
     rep, nets = CUR["repairs"], CUR["nets"]
     y = [r for r in rep if r["id"].startswith("c4y-")]
-    rep_ = [r for r in rep if not r["id"].startswith(("c4z-", "c4z2-"))]     # C4-z / C4-z2: c4z-*, c4z2-* come after c4y-*
-    nets_ = [r for r in nets if not r["id"].startswith(("c4z-", "c4z2-"))]
-    assert all(r["id"].startswith(("c4z-", "c4z2-")) for r in rep[len(rep_):]) and all(r["id"].startswith(("c4z-", "c4z2-")) for r in nets[len(nets_):])
+    later = ("c4z-", "c4z2-", "r67-", "r67m-", "c4r67-", "c4r72-")                                # C4-z / C4-z2 / C4-r72: c4z-*, c4z2-*, r67*-* come after c4y-*
+    rep_ = [r for r in rep if not r["id"].startswith(later)]
+    nets_ = [r for r in nets if not r["id"].startswith(later)]
+    assert all(r["id"].startswith(later) for r in rep[len(rep_):]) and all(r["id"].startswith(later) for r in nets[len(nets_):])
     assert [r["id"] for r in rep_[-len(y):]] == [r["id"] for r in y] and len(y) == 16          # after the c4x POST group
-    assert [r["id"] for r in nets if r["id"].startswith("c4y-")] == ["c4y-rv22-gap2-wire"] and nets_[-1]["id"] == "c4y-rv22-gap2-wire"
+    # Task C4-r72 (R72): the R59 wire c4y-rv22-gap2-wire went to the B.Cu track r67m-rv22-* -- its record is checked on the copy before R72
+    assert not [r for r in nets if r["id"].startswith("c4y-")] and "c4y-rv22-gap2-wire" not in CFG["j_wire_detours"]
+    pre = json.loads((SYN / "work/task-C4/r72/ctrl/curation-before-r72.json").read_text())
+    cfg_pre = json.loads((SYN / "work/task-C4/r72/ctrl/build-before-r72.json").read_text())
+    nets_ = [r for r in pre["nets"] if not r["id"].startswith(later)]
+    assert [r["id"] for r in pre["nets"] if r["id"].startswith("c4y-")] == ["c4y-rv22-gap2-wire"] and nets_[-1]["id"] == "c4y-rv22-gap2-wire"
     for r in y:
         assert r.get("what") and r.get("why") and r.get("checked") and r.get("user_ok")
         if r["kind"] == "bridge":
@@ -62,7 +68,7 @@ def test_records_last_and_labels():
     w = nets_[-1]
     assert w["wire"] and w["width_mm"] == 0.6 and w["user_ok"] == "R59" and w["nets"] == ["Net-(J6-Pin_4)"]
     assert w["a"] == [497.7, 245.8] and w["b"] == [491.0731, 243.7445]
-    assert CFG["j_wire_detours"]["c4y-rv22-gap2-wire"]["via_mm"] == [[492.35, 245.3]]
+    assert cfg_pre["j_wire_detours"]["c4y-rv22-gap2-wire"]["via_mm"] == [[492.35, 245.3]]
     assert not [e for e in CFG["drc_exclusions"] if str(e.get("id", "")).startswith("X-C4Y")]
 
 
@@ -77,6 +83,8 @@ def test_writer_roundtrip(tmp_path):
     assert c["repairs"] == [r for r in CUR["repairs"] if not r["id"].startswith("c4y-")]
     assert c["nets"] == [r for r in CUR["nets"] if not r["id"].startswith("c4y-")]
     subprocess.run(py + ["--write", "--into", str(tmp_path)], check=True, capture_output=True, cwd=SYN)
+    subprocess.run([sys.executable, "-I", "-B", str(SYN / "work/task-C4/r72/c4r72.py"), "--write", "--into", str(tmp_path)],
+                   check=True, capture_output=True, cwd=SYN)        # Task C4-r72: its records last
     for f in ("curation.json", "build.json"):
         assert (tmp_path / f).read_text() == (SYN / "data/control" / f).read_text(), f
 

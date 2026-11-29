@@ -5505,8 +5505,8 @@
    "value_mm": 10.17,
    "x": 62.9949,
    "y": 223.716,
-   "kicad_rot": 270.0,
-   "rot_cw": 90.0,
+   "kicad_rot": 90.0,
+   "rot_cw": 270.0,
    "board_xy": [
     65.065,
     185.509
@@ -5525,7 +5525,7 @@
     0.0
    ],
    "centroid": [
-    58.7949,
+    67.1949,
     223.716
    ],
    "n_pins": 3,
@@ -5547,7 +5547,7 @@
     {
      "num": "",
      "x": 62.9949,
-     "y": 219.316,
+     "y": 228.116,
      "role": "lug",
      "own_hole": false,
      "dev": null
@@ -5555,15 +5555,15 @@
     {
      "num": "",
      "x": 62.9949,
-     "y": 228.116,
+     "y": 219.316,
      "role": "lug",
      "own_hole": false,
      "dev": null
     },
     {
      "num": "1",
-     "x": 55.9949,
-     "y": 221.216,
+     "x": 69.9949,
+     "y": 226.216,
      "role": "pin",
      "own_hole": false,
      "dev": 10.17,
@@ -5571,7 +5571,7 @@
     },
     {
      "num": "2",
-     "x": 55.9949,
+     "x": 69.9949,
      "y": 223.716,
      "role": "pin",
      "own_hole": false,
@@ -5580,14 +5580,15 @@
     },
     {
      "num": "3",
-     "x": 55.9949,
-     "y": 226.216,
+     "x": 69.9949,
+     "y": 221.216,
      "role": "pin",
      "own_hole": false,
      "dev": 7.6076,
      "roland_target": 2
     }
-   ]
+   ],
+   "r72": "R72 (user 28.11.2026, «Повернуть RV9 на 180°»): turned 180 deg about the shaft -- the pin row on the east side as Roland's VR9 terminals (pins 1 / 2 / 3 at (69.99, 226.22) / (69.99, 223.72) / (69.99, 221.22), lugs swapped); was kicad_rot 270; board_kicad_rot (source board) unchanged; dev / max_pin_dev_mm / value_mm are of the C-2 pose; record work/task-C4/r67/rv9/records/A-turn-180.json, Task C4-r72"
   },
   {
    "ref": "RV10",

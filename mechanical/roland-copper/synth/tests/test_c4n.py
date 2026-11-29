@@ -26,10 +26,13 @@ def test_shift_table_is_the_decision():
 
 
 def _r54(d):
-    """Task C4-w (R54 Q2-A / Q7-A): the placement edits of work/task-C4/w/p2_inputs.py (D37 180 deg, C64 Roland place)."""
+    """Task C4-w (R54 Q2-A / Q7-A): the placement edits of work/task-C4/w/p2_inputs.py (D37 180 deg, C64 Roland place); Task C4-r72
+    (R72): + RV9 turned 180 deg about its shaft (work/task-C4/r72/c4r72.py edit_placement)."""
     sys.path.insert(0, str(SYN / "work/task-C4/w"))
     import p2_inputs as P2
-    return P2.edit_placement(d)
+    sys.path.insert(0, str(SYN / "work/task-C4/r72"))
+    import c4r72
+    return c4r72.edit_placement(P2.edit_placement(d))
 
 
 @pytest.mark.skipif(not BEFORE.exists(), reason="no copy of placement.json before C4-n")

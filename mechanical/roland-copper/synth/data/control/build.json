@@ -93,15 +93,6 @@
   "why": "как у synth (13b-D, D6): via на концах проводов J без отверстия Ø 1.3 / сверло 0.8; исключений у control пока нет"
  },
  "j_wire_detours": {
-  "c4e-s1-p6-jwire": {
-   "via_mm": [
-    [
-     69.8,
-     272.503
-    ]
-   ],
-   "why": "Task C4-e: P6 F.Cu leg under the S1 body -- north on x 69.80 to y 272.503 (between pins 3 and 2), west to via B in the pin channel (copper_plan step 4 variant a)"
-  },
   "c4k-rv12-j11pin7-jw0": {
    "via_mm": [
     [
@@ -539,56 +530,6 @@
    ],
    "why": "Task C4-b plan (R44): bend points of the F.Cu wire to the pin"
   },
-  "c4x-rv9-pin2-wire": {
-   "via_mm": [
-    [
-     67.8449,
-     219.116
-    ],
-    [
-     63.3449,
-     217.366
-    ],
-    [
-     62.0949,
-     217.516
-    ],
-    [
-     59.6949,
-     219.116
-    ],
-    [
-     57.4449,
-     222.466
-    ]
-   ],
-   "why": "Task C4-x: bends of the F.Cu wire (grid router, clearance 0.2 mm)"
-  },
-  "c4x-rv9-pin1-wire": {
-   "via_mm": [
-    [
-     74.9949,
-     226.916
-    ],
-    [
-     74.8949,
-     224.516
-    ],
-    [
-     69.3949,
-     218.916
-    ],
-    [
-     64.0449,
-     216.466
-    ],
-    [
-     61.1449,
-     216.766
-    ]
-   ],
-   "why": "Task C4-x: bends of the F.Cu wire (grid router, clearance 0.2 mm)"
-  },
   "c4x-q41-pin3-wire": {
    "via_mm": [
     [
@@ -729,15 +670,6 @@
     ]
    ],
    "why": "Task C4-x: bends of the F.Cu wire (grid router, clearance 0.2 mm)"
-  },
-  "c4y-rv22-gap2-wire": {
-   "via_mm": [
-    [
-     492.35,
-     245.3
-    ]
-   ],
-   "why": "Task C4-y (R59): bend of the F.Cu wire (C4-q12 route)"
   }
  },
  "drc_exclusions": [
@@ -906,6 +838,13 @@
    ],
    "user_ok": "R54",
    "why": "R54 (user 25.11.2026, answers to part 1 of the C-4 question package, work/task-C4/questions-final/QUESTIONS-part1.md; journal R54): variant A Q3-A: the via of the drawn wire 0.7 mm west along the wire (ring to the RV13 lug 0 ring 0.267, drill to ring 0.667, to Hk2039x2000 0.629); the wire is 0.7 mm shorter"
+  }
+ },
+ "lib_pad_shape": {
+  "RV9.1": {
+   "shape": "circle",
+   "user_ok": "R73",
+   "why": "R73 (user 29.11.2026, «Круглая площадка»: RV9.1 round, the D36-A strip not narrowed); the library PTV09A pin 1 is square 1.9: its corner of the turned RV9 stands 0.127 mm from D36-A (t0006.032), round 1.9 -- 0.458 mm (work/task-C4/r72/tools/rv9_d36.py); Task C4-r72"
   }
  }
 }
