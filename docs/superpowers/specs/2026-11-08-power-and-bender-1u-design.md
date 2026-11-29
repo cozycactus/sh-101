@@ -161,7 +161,7 @@
 
 ## Детали
 
-Только Mouser, DigiKey или LCSC; наличие со страницы товара (`mechanical/power/sim/psu-candidates.md`). Исключение по решению пользователя (9 ноября): провод 26 AWG Remington 26UL1007STRBLA через DigiKey Marketplace, сторонний продавец.
+Только Mouser, DigiKey или LCSC; наличие со страницы товара (`mechanical/power/sim/psu-candidates.md`). Исключения по решению пользователя: провод 26 AWG Remington 26UL1007STRBLA через DigiKey Marketplace, сторонний продавец (9 ноября); винты M3 × 16 или шурупы 3 × 16 крепления платы питания ко дну из любого магазина крепежа (29 ноября).
 
 | Что | Деталь | Статус |
 |---|---|---|
