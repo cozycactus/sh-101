@@ -19,7 +19,7 @@ Prices read on the product pages in the browser on **2026-11-07**. Nothing added
 | 7 | Texsrol teak oil, 1 L (exterior oil, see note) | 1 | 136 ILS | 136 ILS | Shults | 2026-11-07 |
 | 8 | Rubber bumper, round black, 12.7 mm, adhesive, Essentra ASPR-8-062 | 4 | 0.10 USD | 0.40 USD | Mouser 144-ASPR-8-062, 20,400 in stock | 2026-11-07 |
 | 9 | Aluminium flat bar, 6063 or 6061, cut to 528.3 mm, workshop-machined: 1 x 20 x 8 mm + 2 x 12 x 8 mm (M3 tapped on the 3U axes only; M4 thread 4 mm, drill 5 mm, at both ends) | 3 bars | **не проверено** | **не проверено** | No readable price for either size. Tapping is a workshop quote. See Concerns | 2026-11-07 |
-| 10 | M4 flat washer, stainless A2, ISO 7089 (DIN 125-A): ID 4.3, OD 9, 0.8 mm (user decision 29 Nov 2026), for the bar-end screws; part not chosen yet | 8 | **не проверено** | **не проверено** | Mouser or DigiKey, stock **не проверено** (not browsed) | 2026-11-07 |
+| 10 | M4 flat washer, stainless A2, ISO 7089 (DIN 125-A): ID 4.3, OD 9, 0.8 mm (user decision 29 Nov 2026), for the bar-end screws | 8 | **не проверено** | **не проверено** | Any fastener shop (exception, user decision 29 Nov 2026): no such washer in stock at Mouser or LCSC, DigiKey not readable (lookup 29 Nov 2026) | 2026-11-29 |
 
 Rows 2, 3, 8 and 10 are DigiKey or Mouser parts. Row 5 is an Israeli shop: no Mouser/DigiKey/LCSC source was found for these screws. Row 4 is outside Mouser/DigiKey/LCSC by the user's decision (any fastener shop).
 

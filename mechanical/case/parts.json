@@ -111,11 +111,11 @@
       "unit_price": null,
       "ext_price": null,
       "currency": "USD",
-      "distributor": "Mouser or DigiKey",
+      "distributor": "any fastener shop",
       "distributor_pn": null,
       "stock": "не проверено",
       "price_status": "не проверено",
-      "note": "Not browsed (ruling M6). Size chosen by the user 29 Nov 2026: ISO 7089, ID 4.3, OD 9 (edge margin 1.1 mm at the 5.6 mm hole-to-edge distance). Choose a Mouser/DigiKey/LCSC part and read price/stock before ordering."
+      "note": "Size chosen by the user 29 Nov 2026: ISO 7089 (DIN 125-A) A2, ID 4.3, OD 9, 0.8 mm (edge margin 1.1 mm at the 5.6 mm hole-to-edge distance). No such part in stock at Mouser or LCSC, DigiKey not readable (lookup 29 Nov 2026); bought at any fastener shop, exception to the three-shop rule by the user 29 Nov 2026. Closest Mouser part RAF M0405-SS (4.3/8/0.32) rejected: OD equals the pan head."
     }
   },
   "glue": {
