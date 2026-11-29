@@ -2870,21 +2870,6 @@
    "checked": "Task 13a: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13a/check.py); picture work/task-13a/check/../jsheets/all-04.png; helper B b2-p74down.png"
   },
   {
-   "id": "t13b-J-15v-r26",
-   "kind": "link",
-   "wire": true,
-   "a": [
-    370.4,
-    286.4
-   ],
-   "b": [
-    374.4,
-    283.6
-   ],
-   "why": "R26 1A (q13a-15v-01 -> A, user 16.11): wire ~4.9 mm on the part side from the end of the +15V strip of U13.16 / C40.1 / R101.1 under the VR8 arrow tip to the end of the +15V track of P74, over the J4-Pin_4 strip; two new holes at the ends (Roland copper not moved); via clearance to J4-Pin_4 >= 0.69 mm",
-   "checked": "Task 13b-1: 300 dpi + 400 ppi crops (work/task-12c/look.py, work/task-13b/tools/sheets.py); picture work/task-13b/look/r26-15v.png"
-  },
-  {
    "id": "t13b-J-c0891",
    "kind": "link",
    "wire": true,
@@ -3041,124 +3026,11 @@
    "checked": "Task 13b-3g (24.11): executor Opus xhigh; variant A of work/task-13b/b3/status.json edge 24, 25 (helper G4); gate work/task-13b/b3e/tools/g3e.py on the live curation (e-5) + this place's cuts (b3g/cands/e24-25-g3.g3.json); cuts / drops by b3e/tools/cutchk3e.py (b3g/cands/cutchk-e24-25.json); frames work/task-13b/b3g/img/e24-25-*.png viewed by the executor"
   },
   {
-   "id": "t13b3r-J-e9-C11.1-U2.8",
-   "kind": "link",
-   "wire": true,
-   "a": [
-    112.4895,
-    337.3511
-   ],
-   "b": [
-    91.001,
-    342.6931
-   ],
-   "why": "R43 (user 24.11, question 11 'Поставить все шесть'): NEW wire J, edge 9 (+9V): C11.1 -> U2.8, 22.1 mm; both ends are holes of the same Rev-A net; Roland path not found (3b, corner report 13b-3i for 1 and 8)"
-  },
-  {
-   "id": "t13b3r-J-e21-C42.2-Hc2809x2608.1",
-   "kind": "link",
-   "wire": true,
-   "a": [
-    350.772,
-    303.4225
-   ],
-   "b": [
-    341.3385,
-    316.9903
-   ],
-   "why": "R43 (user 24.11, question 11 'Поставить все шесть'): NEW wire J, edge 21 (GNDPWR): C42.2 -> Hc2809x2608.1, 16.5 mm; both ends are holes of the same Rev-A net; Roland path not found (3b, corner report 13b-3i for 1 and 8)"
-  },
-  {
-   "id": "t13b3r-J-e27-R22.1-D13.2",
-   "kind": "link",
-   "wire": true,
-   "a": [
-    121.0797,
-    339.8707
-   ],
-   "b": [
-    126.4019,
-    332.8341
-   ],
-   "why": "R43 (user 24.11, question 11 'Поставить все шесть'): NEW wire J, edge 27 (GNDPWR): R22.1 -> D13.2, 8.8 mm; both ends are holes of the same Rev-A net; Roland path not found (3b, corner report 13b-3i for 1 and 8)"
-  },
-  {
-   "id": "t13b3r-J-e65-R27.2-U4.3",
-   "kind": "link",
-   "wire": true,
-   "a": [
-    124.6242,
-    300.741
-   ],
-   "b": [
-    108.1357,
-    312.7006
-   ],
-   "why": "R43 (user 24.11, question 11 'Поставить все шесть'): NEW wire J, edge 65 (Net-(U4A-+)): R27.2 -> U4.3, 20.4 mm; both ends are holes of the same Rev-A net; Roland path not found (3b, corner report 13b-3i for 1 and 8)"
-  },
-  {
-   "id": "t13b3i-J-Q30.1-U16.8",
-   "kind": "link",
-   "wire": true,
-   "a": [
-    490.6695,
-    272.2248
-   ],
-   "b": [
-    510.82,
-    288.23
-   ],
-   "why": "R43 (user 24.11, question 11 \"Поставить все шесть\"): NEW wire: +14V U16.8 -> Q30.1 (c4038_2239), 25.7 mm; works with either edge-2 variant (U16.8 then holds 1-2 wire ends)."
-  },
-  {
-   "id": "t13b3i-J-C56.1-R146.2",
-   "kind": "link",
-   "wire": true,
-   "a": [
-    477.86,
-    282.03
-   ],
-   "b": [
-    487.7544,
-    282.6283
-   ],
-   "why": "R43 (user 24.11, question 11 \"Поставить все шесть\"): NEW wire (3b A): +5V C56.1 (c3933_2320) -> R146.2 (c4014_2324), 9.9 mm; both ends are part leads; works with either edge-2 variant."
-  },
-  {
    "id": "t13b3i-J-4228-off",
    "kind": "jumper",
    "jumper": "J-4228-2239",
    "decision": "not J",
    "why": "R43 (user 24.11, question 12 \"A: J-4228 не ставить\"): Task 13b-3i-corner: J-4228-2239 IS a drawn Roland wire (dashes + letter J, ~9.9 mm, right end hole c4228_2239, left end hole under the J letter at ~(503.80, 272.10)); it is left out not as a misread but by R22: through it and the Roland trace t0191 the collector of TR37 (Q37.2, +14V on the sheet and in Rev-A) sits on the ring with R163.2 / R146.2 (+5V). 'not J' is the mechanism name only; acts at the rebuild of work/nets.json (13b-D / controller)."
-  },
-  {
-   "id": "t13b3i-J-c4228-U16.8",
-   "kind": "link",
-   "wire": true,
-   "a": [
-    513.7439,
-    272.2416
-   ],
-   "b": [
-    510.82,
-    288.23
-   ],
-   "why": "R43 (user 24.11, question 12 \"A: J-4228 не ставить\"): Task 13b-3i-corner, edge 2 A: NEW wire (not on the Roland drawing; user's answer needed): +14V from U16.8 (c4204_2370) to c4228_2239, the hole the dropped J-4228 used; with the bridge under the TR37 line +14V reaches Q37.2 over Roland's own trace t0191. 16.3 mm. U16.8 is an IC pin: the wire lands on its pad."
-  },
-  {
-   "id": "t13b6-J-e36-D17.2-P36.1",
-   "kind": "link",
-   "wire": true,
-   "a": [
-    171.142,
-    283.706
-   ],
-   "b": [
-    179.94,
-    287.788
-   ],
-   "why": "R62 (user 25-26.11, edge 36 'B: провод J 9.7 мм'; brief task-13b-r62 item 4): NEW wire J, edge 36 (Net-(D17-A)): D17.2 (171.142, 283.706) -> P36.1 (179.94, 287.788), 9.7 mm straight, both ends on pads of the same Rev-A net; goes around P35.1 (straight axis 0.96 mm from its centre, pad r 0.88) by build.json j_wire_detours. D17 = OCT UP (P22, bender wire 22) -> U6.32; nothing off the board joins D17.2 to D20.2. The cut of our arc foot for the P21 clearance is NOT made (separate question).",
-   "checked": "Task 13b-rest: gate b6/cands/e36-J2.g3.json (straight: D17-A opens 1 -> 0, conflicts 0, edge 36 closed); Task 13b-r62: routed with work/task-13b/ctrl/route_j.py on v-3 doc, gate b6/tools/base.py, build work/task-13b/v-4"
   },
   {
    "id": "b8-n-J-1381-not",
@@ -3184,6 +3056,38 @@
    "why": "Task 13b-14v: the drawn J wire J-1381 at its full length: hole c1381_2752 -> +14V bus t1925 (6 dashes 334.96-346.9, the J letter at 341.1 near the middle; it crosses C21-Pad1, /CV_OUT, GNDPWR t1883, /CPU_Vcc, -5V, +15V and ends inside the +14V band 345.5-347.2); Rev-A (checked, reva/jumper-compare.json + reva.json): +14V jumper 13.04 mm, mapped ends (167.70, 334.45) / (167.97, 347.46); its lower end sits on the B.Cu +14V bus (Rev-A y 263.1, w 1.2), its upper end's B.Cu +14V piece reaches C17.1. 12.2 mm here, via at b (no hole seen under the dash end; none in holes_mm.json within 1.5 mm). | user_ok: R64 (user 26.11, edge 3 'A: как на Rev-A'; brief task-13b-r64)",
    "checked": "Task 13b-14v (26.11): executor Opus xhigh, read only; pixel maps b8/maps/*.txt (ctrl/e19_pix.py); model forecast b8/tools/nmodel.py; see work/reports/task-13b-14v.md",
    "user_ok": "R64"
+  },
+  {
+   "id": "r67l-e9-J1",
+   "kind": "link",
+   "wire": true,
+   "a": [
+    105.28,
+    337.6
+   ],
+   "b": [
+    95.1,
+    337.6
+   ],
+   "why": "drawn Roland jumper J1 (restoration, R67 allows it on F.Cu): 5 dashes on y 337.42-337.78, 300: x 95.06-96.74, 97.40-99.14, 99.68-101.60, 102.26-103.64, 104.06-105.32; 400: 95.12-96.74, 97.34-99.08, 99.62-101.48, 102.08-103.52, 103.76-105.26; its own letter J (stem x 96.8-97.3, y 338.0-339.5) under the left part, the second line J2 (t13b3-J-e29-0, y 340.0) has its own J at y 340.8-341.8. Right end on +9V t1489 (w 1.5, C11.1), left end on the region of the hole c0767 and the strip t1876. Holes not visible (dash ink); white spots just above both dash tips (94.82-95.06 x 337.30-337.42 and 105.02-105.14 x 337.10-337.34, both scans) are probably the holes under the tips -> ~10.1 mm. Rev-A has a +9V jumper of 10.24 mm at (104.63, 337.47) -> (95.39, 337.45). Missed by the pipeline; 13b-3b G7 found it but could not record it (conflict +9V / U2B-). | R69 (user 28.11 'Да, внести все': package e9: drawn Roland jumper J1 restored, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "r67-left (Opus xhigh, read only): maps work/task-13b/r67/left/maps/e9-*.txt",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67u16-J-4228",
+   "kind": "link",
+   "wire": true,
+   "a": [
+    513.7439,
+    272.2416
+   ],
+   "b": [
+    503.85,
+    272.1
+   ],
+   "why": "R67 (top layer = Roland J only): the drawn Roland jumper J-4228-2239 (dashes + letter J, 9.9 mm, as on Rev-A where it is a +14V F.Cu jumper 10.5 mm, reva/jumper-compare.json) restored with its real left end = the white hole spot right of the J letter (300 / 400 centroid 503.84 / 503.92, 272.01 / 272.19, Task 13b-3i holes.json; now 300 raw 255 at (503.9, 272.0)), inside the solid triangle of copper under the J (300 rows 271.06-273.10 copper x 501.2-506.2, 400 raster). Not the pipeline end (504.215, 272.809) on the first dash: that via would sit on the paper band above '6' (y 273.1-273.46) and come 0.176 mm from the +5V teardrop td131. The R43 'not J' record t13b3i-J-4228-off STAYS (it keeps the pipeline's own J-4228 off; this link replaces it, as b8-n-J-1381 did for J-1381). The +14V/+5V merge that R43 avoided came from our joins under the 'R163' label (r67u16-cut-*), not from the jumper. | R69 (user 28.11 'Да, внести все': package u16: drawn Roland jumper J-4228 restored, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-u16 (28.11, Opus 5.5 xhigh, read only): pixel maps work/task-13b/r67/u16/maps/*.txt (300 raw values tools/rawpix.py, ctrl/e19_pix.py; 400 b/w K/.); geometry work/task-13b/r67/u16/tools/geo.py on v-10 (sc.repair.apply in memory), plans/plan-N-arcA*.out.json; pcbnew what_if maps/whatif-*.txt; sheet img/q-t13b3i-J-c4228-U16.8.png",
+   "user_ok": "R69"
   }
  ],
  "repairs": [
@@ -14216,7 +14120,7 @@
    "width_mm": 0.4,
    "comp": null,
    "nets": [
-    "+5V"
+    "+14V"
    ],
    "what": "+5V: joins the two limbs of the copper ring around the 'R163' label (t0200 left, t0198 right with the J-4228 end) across the top of the letter 'J'",
    "why": "k-4 DRC unconnected +5V at (503.43, 271.245): t0198.000 and t0200.000 overlap geometrically but no end lies inside the other track, so KiCad keeps them apart (the model joins them). On both scans copper is continuous over the top of the 'J' (mask: 503.0-504.2 x 271.1-271.6); axis 300 C|C6K3C2e4C3|C, 400 c|c9K3c6|c (ink of the J top only, no paper); added 0.016 mm2, paper 300 / 400 / both 0.000 / 0.000 / 0.000; no foreign net within 0.2 mm; ends touch +5V. The first try (503.10,271.26)-(503.54,270.95) w0.6 put 0.069 mm2 on paper -> rejected.",
@@ -17178,6 +17082,1429 @@
     "t0502.000"
    ],
    "ids_note": "element ids: if 9c renumbers them, sc/repair.py cuts the chain whose axis passes nearest the disc centre -- here the arch t0502 (the leg, D17-A); the kept piece is t0502.000~0; re-check after a rebuild"
+  },
+  {
+   "id": "r67e27-c1-R-stem",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    138.07,
+    330.31
+   ],
+   "r_mm": 0.5,
+   "elements": [
+    "t1794.001",
+    "t1794.002"
+   ],
+   "nets": [
+    "+9V"
+   ],
+   "what": "cut of OUR +9V join t1794.001 + .002 (w 1.0) that crosses the paper channel between the +9V strip (R41.2 / R40.1, pz186) and the copper field under the 'R41' label (fz1104) at the stem of the 'R'; t1794.000 on the +9V strip stays",
+   "why": "R24 (our join over paper): the channel between the +9V strip and the field is paper on both scans above and below the 'R' stem, on one straight diagonal: cross-sections m3 (2 mm, normal to the channel): centre (137.30, 329.40) 300 '...' 0.36 mm / 400 blank 1.3 mm; (137.55, 329.75) 0.60 / 0.96; (137.80, 330.10) 0.48 / 0.96; (138.05, 330.45) 300 light 7-8-6-6 next to the stem / 400 blank 0.48; (138.30, 330.80) under the stem and the R's middle bar on both scans (about 0.5 mm along the channel, not visible); (138.55, 331.15) 300 light '888' / 400 blank 0.96; (138.80, 331.50) 0.48 / 0.72; (139.00, 331.85) 0.72 / 1.56; (139.10, 332.15) 0.72 / 1.32. Edges line up across the stem: the +9V strip's right edge runs at 45 deg from (137.42, 329.88) to (138.62, 331.08), the field's left edge from (138.14, 329.88) to (138.98, 331.08). Box means (m2): paper wedge 300 244 / 400 black 0.00, column below 247 / 0.00, +9V copper 144 / 0.36-0.49. Below the R41 lead line the same channel already separates +9V from pz223 in the model (rows 333.12-334.86, x 138.86-139.46 paper on both). Removes 0.602 mm2 of our copper not covered by other copper (cutclass m5 / cutsearch m6): paper on both 0.192, ink ~0.21, copper on both 0.135 = the field's own lower-left corner (path copper, not a neighbour's), given back by r67e27-b3. what_if --drop t1794.001 + .002 on v-10: no island splits (no +9V pad hangs on fz1104). Rev-A: no +9V copper there; its GNDPWR B.Cu track runs through the field (138.48, 329.02) -> (140.38, 330.89) -> (140.11, 333.19). | R69 (user 28.11 'Да, внести все': package e27, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e27 (28.11): Opus xhigh, read only; maps work/task-13b/r67/e27/maps/m1, m2, m3, m5, m6; what_if dumps/whatif-drop-t1794.txt; gate records/cands-final.g3.json",
+   "frame_png": "work/task-13b/r67/e27/img/q-t13b3r-J-e27-R22.1-D13.2.png",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67e27-b1-P95-line",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    138.3,
+    328.32
+   ],
+   "b": [
+    138.3,
+    328.82
+   ],
+   "width_mm": 1.0,
+   "comp": null,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "new track 1.0 mm under the lower line of the connector box: P95 strip (fz1138) -> the field under 'R41' (fz1104)",
+   "why": "R23 / R24 class B (break under the ink): the P95 strip and the field show on both sides of the box line in the same columns: above (300 rows 328.20-328.32) copper x 137.18-139.34, paper 136.70-137.06 left and 139.46-139.82 right; 400 dots 137.30-139.10, blank 136.10-137.18 and 139.22-139.82; below (329.04) copper 137.42-140.06, paper 137.06-137.30 left and 140.18-140.78 right; 400 dots 137.42-139.82, blank 136.58-137.30 and 139.94-140.78. Ink rows 328.44-328.80 (0.36-0.48 mm). Left edges match within 0.24 mm (the diagonal channel); right edges do not (the channel to /CV_OUT jogs under the line), so the bridge sits in the shared columns x 137.8-138.8. Every other finger strip of this row already crosses the same line in the model (+9V t1743 at x 134.8-136.4, /CV_OUT t1744 at 140.9-141.8, /GATE_IN bridge t13b3-b-e20-0 at 143.1-143.5); P95 is the only one stopped. g3: axis 300 C9|C2K15|KC7, 400 c9|c8K9|c8, paper on axis 0.00 / 0.00, added 0.496 mm2, on paper 0 / 0 / 0, ends ok. Rev-A: GNDPWR B.Cu (138.48, 328.22) -> (138.48, 329.02). The Task 11 veto pieces_ink t11-cf-44-piece-1150-2705 at (139.86, 328.63) (cf-44, decided by nets, on the jog) is 1.06 mm to the right and stays ink. | R69 (user 28.11 'Да, внести все': package e27, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e27 (28.11): Opus xhigh, read only; map work/task-13b/r67/e27/maps/m1-gap-*.txt; gate records/cands-final.g3.json",
+   "frame_png": "work/task-13b/r67/e27/img/q-t13b3r-J-e27-R22.1-D13.2.png"
+  },
+  {
+   "id": "r67e27-b2-R41-lead",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    140.1,
+    332.33
+   ],
+   "b": [
+    140.1,
+    332.72
+   ],
+   "width_mm": 0.8,
+   "comp": null,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "new track 0.8 mm under the lead line of R41: the field under 'R41' (fz1104) -> ground pour pz223",
+   "why": "R23 / R24 class B: copper on both sides of the R41 lead line (ink rows 332.40-332.76, 0.36-0.48 mm) in the same columns with the same left edge: above (300 rows 332.16-332.28) copper x 139.46-140.78, paper 138.86-139.46 left; 400 dots 139.58-140.78, blank 138.86-139.46; below (333.00-333.12) copper 139.46-141.26, paper 138.86-139.46 (300) and blank 138.86-139.46 (400). The paper column left of the strip continues at the same x above and below the line. g3: axis 300 C9|C2e4K7|KC7, 400 c9|c8K5|Kc7, paper 0.00 / 0.00, added 0.324 mm2, on paper 0 / 0 / 0, ends ok. Rev-A: GNDPWR B.Cu (140.11, 333.19) -> (140.31, 333.39) -> (140.31, 336.99). | R69 (user 28.11 'Да, внести все': package e27, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e27 (28.11): Opus xhigh, read only; map work/task-13b/r67/e27/maps/m1-gap-*.txt; gate records/cands-final.g3.json",
+   "frame_png": "work/task-13b/r67/e27/img/q-t13b3r-J-e27-R22.1-D13.2.png"
+  },
+  {
+   "id": "r67e27-b3-R41-corner",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    138.55,
+    329.85
+   ],
+   "b": [
+    138.33,
+    329.85
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "new track 0.4 mm inside the field's lower-left corner (x 138.0-138.6, y 329.65-330.05): gives back the field copper the cut r67e27-c1 takes with t1794.002",
+   "why": "R24 (restoring the path's own copper, as c4y-j3-restore-edge on control): copper on both scans in the corner (300 rows 329.70-329.94 x 138.02-138.5 values 5-6; 400 dots), not covered by fz1104 (its outline turns at (138.27, 329.68) - (138.53, 330.22)). Gives back 0.106 of the 0.135 mm2; adds 0.017 mm2 on paper of both scans (the round tip at x 138.0-138.1); gap to the +9V side after the cut 0.248 mm (corner.py). g3: axis 300 C9|C7|C6l3, 400 c6K3|c7|c8P, paper on axis 0.00 / 0.00, ends ok. Optional: without it the field loses 0.135 mm2 of its edge. | R69 (user 28.11 'Да, внести все': package e27, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e27 (28.11): Opus xhigh, read only; tools/corner.py; gate records/cands-final.g3.json",
+   "frame_png": "work/task-13b/r67/e27/img/q-t13b3r-J-e27-R22.1-D13.2.png",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67e21-b-vr31-neck",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    376.2,
+    311.85
+   ],
+   "b": [
+    377.1,
+    311.85
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "new track 0.4 mm: our pour pz111 (ground of C42 / RV7, its tip left of the VR31 wiper shaft) -> bare sliver t1325 (right of the shaft), just below the end of the shaft",
+   "why": "R24 (our gap in visible copper): map m1 (374.5-379.3 x 309.0-316.6): row 311.88 values 6 7 8 7 6 5 5 7 8 7 6 5 6 7 from x 376.06 to 377.74, no paper; 400 dots at 376.30/376.42/376.66/376.90/377.02/377.26/377.38/377.62 in rows 311.88-312.00. The shaft ink ends at row 311.76. | R69 (user 28.11 'Да, внести все': package e21, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e21 (Opus xhigh, read only): work/task-13b/r67/e21/maps/m1-*.txt, img/w-vr31sym.png"
+  },
+  {
+   "id": "r67e21-b-vr31-arrow",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    377.2,
+    311.9
+   ],
+   "b": [
+    377.2,
+    314.4
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "new track 0.6 mm under the arrowhead and bar of the VR31 trimmer symbol: ground strip above the symbol -> bare band t1463",
+   "why": "R24 (bridge under ink): map m1: ink of the arrowhead / bar y 312.60-314.04 over x 376.06-377.50; copper above it x 376.06-377.74 (rows 312.24-312.48) and below it x 375.94-377.50 (rows 314.16-314.52), same columns; paper on both flanks of the symbol (300 '...' x 375.70-376.06 and 377.86-378.22 in rows 312.96-313.92, 400 white 0.36-0.72 mm) keeps -5V (hole land at 374.37, 313.17) and +15V (hole land at 379.29, 313.17) off the strip. Rev-A: GNDPWR B.Cu track at mapped x 376.05-376.35 from y 311.1 to 315.5 (reva_window.py). Axis at x 377.2 (centre of the columns common to both sides, 376.9-377.5), clear of the light spot at x 376.66-377.02, y 312.0-312.24 above the arrowhead. Length under ink 1.44 mm, nothing visible inside the ink on either scan. | R69 (user 28.11 'Да, внести все': package e21, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e21 (Opus xhigh, read only): maps m1, img/w-vr31sym.png, tools/reva_window.py"
+  },
+  {
+   "id": "r67e21-b-vr7-label",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    366.85,
+    315.9
+   ],
+   "b": [
+    368.6,
+    315.85
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "GNDPWR"
+   ],
+   "what": "new track 0.5 mm under 'R' of the label VR7: tip of our upper arm of the VCO ground band (B) -> west end of bare band t1463",
+   "why": "R24 (strip under a label): map m2 (362.5-370.3 x 313.0-318.0): rows 315.64-316.24 have copper (values 4-8, no paper) in every gap between the glyphs from x 363.6 to 370.3: left of V, V-R gap 366.94-367.18 ('676'), inside R 367.78-368.14 ('5774', '6875'), R-7 gap 368.62-369.34 ('6766775'), right of 7. Above the band: paper rows 314.20-314.44 (x 366.3-370.3) separate it from -5V; below: paper rows 316.36-316.84 (x 367.7-373) separate it from the +5V band. Rev-A: GNDPWR B.Cu track at mapped y 315.67-316.41 from x 365.5 to 372.05. | R69 (user 28.11 'Да, внести все': package e21, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e21 (Opus xhigh, read only): maps m2, m3, img/w-vr7label.png"
+  },
+  {
+   "id": "t13b-r67c56-cut-0",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    481.12,
+    279.45
+   ],
+   "r_mm": 0.2,
+   "nets": [
+    "+5V",
+    "GNDPWR"
+   ],
+   "what": "disc 1 of 8 along the paper line between the C57.1 land (GNDPWR) and the +5V strip: trims fz401, td168, t0381.000 inside it (no elements: zones too); pads_ok: the disc overlaps the circle of the C57.1 pad (pads are never cut) -- first use of pads_ok in curation",
+   "why": "R24 (cut of our own wrong join, no question): the strip under 'R144' (t0381.*, upper part fillet fz401) is +5V of R146.2 (reading N, Task 13b-r67-c56); our model joins it to the GNDPWR pad C57.1 through the fillet fz401 (lobe across the C57 lead line), the teardrop td168 and the arc t0381.000 - all across paper: right of the C57 lead a paper channel 0.5-1.0 mm wide on both scans (box 482.15-482.55 x 279.85-280.15: 300 mean 246, paper 0.94; 400 black 0.00), left of the lead paper rows 279.20-279.56 (box 480.90-481.30 x 279.25-279.55: mean 249, paper 0.95; 400 black 0.00). Discs along that paper line; pads are not cut. Residual: over copper on both scans 0.045 mm2 -- 0.037 the edge columns of the C57 lead line (x 481.46-481.50 and 481.86-481.92; the same values stand where paper is beyond the line), 0.006 the strip's own lower-left edge (482.36-482.44, 279.63-279.76), 0.004 the edge of the C57.1 land (482.50-482.60, 280.47-280.60). By the skill a cut of our join goes without a question only if it removes no visible copper: hence asked as part of option A. | R69 (user 28.11 'Да, внести все': package c56, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "pads_ok": true,
+   "user_ok": "R69"
+  },
+  {
+   "id": "t13b-r67c56-cut-1",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    481.42,
+    279.46
+   ],
+   "r_mm": 0.2,
+   "nets": [
+    "+5V",
+    "GNDPWR"
+   ],
+   "what": "disc 2 of 8 along the paper line between the C57.1 land (GNDPWR) and the +5V strip: trims fz401, td168, t0381.000 inside it (no elements: zones too); pads_ok: the disc overlaps the circle of the C57.1 pad (pads are never cut) -- first use of pads_ok in curation",
+   "why": "R24 (cut of our own wrong join, no question): the strip under 'R144' (t0381.*, upper part fillet fz401) is +5V of R146.2 (reading N, Task 13b-r67-c56); our model joins it to the GNDPWR pad C57.1 through the fillet fz401 (lobe across the C57 lead line), the teardrop td168 and the arc t0381.000 - all across paper: right of the C57 lead a paper channel 0.5-1.0 mm wide on both scans (box 482.15-482.55 x 279.85-280.15: 300 mean 246, paper 0.94; 400 black 0.00), left of the lead paper rows 279.20-279.56 (box 480.90-481.30 x 279.25-279.55: mean 249, paper 0.95; 400 black 0.00). Discs along that paper line; pads are not cut. Residual: over copper on both scans 0.045 mm2 -- 0.037 the edge columns of the C57 lead line (x 481.46-481.50 and 481.86-481.92; the same values stand where paper is beyond the line), 0.006 the strip's own lower-left edge (482.36-482.44, 279.63-279.76), 0.004 the edge of the C57.1 land (482.50-482.60, 280.47-280.60). By the skill a cut of our join goes without a question only if it removes no visible copper: hence asked as part of option A. | R69 (user 28.11 'Да, внести все': package c56, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "pads_ok": true,
+   "user_ok": "R69"
+  },
+  {
+   "id": "t13b-r67c56-cut-2",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    481.72,
+    279.48
+   ],
+   "r_mm": 0.2,
+   "nets": [
+    "+5V",
+    "GNDPWR"
+   ],
+   "what": "disc 3 of 8 along the paper line between the C57.1 land (GNDPWR) and the +5V strip: trims fz401, td168, t0381.000 inside it (no elements: zones too)",
+   "why": "R24 (cut of our own wrong join, no question): the strip under 'R144' (t0381.*, upper part fillet fz401) is +5V of R146.2 (reading N, Task 13b-r67-c56); our model joins it to the GNDPWR pad C57.1 through the fillet fz401 (lobe across the C57 lead line), the teardrop td168 and the arc t0381.000 - all across paper: right of the C57 lead a paper channel 0.5-1.0 mm wide on both scans (box 482.15-482.55 x 279.85-280.15: 300 mean 246, paper 0.94; 400 black 0.00), left of the lead paper rows 279.20-279.56 (box 480.90-481.30 x 279.25-279.55: mean 249, paper 0.95; 400 black 0.00). Discs along that paper line; pads are not cut. Residual: over copper on both scans 0.045 mm2 -- 0.037 the edge columns of the C57 lead line (x 481.46-481.50 and 481.86-481.92; the same values stand where paper is beyond the line), 0.006 the strip's own lower-left edge (482.36-482.44, 279.63-279.76), 0.004 the edge of the C57.1 land (482.50-482.60, 280.47-280.60). By the skill a cut of our join goes without a question only if it removes no visible copper: hence asked as part of option A. | R69 (user 28.11 'Да, внести все': package c56, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "t13b-r67c56-cut-3",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    482.04,
+    279.58
+   ],
+   "r_mm": 0.2,
+   "nets": [
+    "+5V",
+    "GNDPWR"
+   ],
+   "what": "disc 4 of 8 along the paper line between the C57.1 land (GNDPWR) and the +5V strip: trims fz401, td168, t0381.000 inside it (no elements: zones too)",
+   "why": "R24 (cut of our own wrong join, no question): the strip under 'R144' (t0381.*, upper part fillet fz401) is +5V of R146.2 (reading N, Task 13b-r67-c56); our model joins it to the GNDPWR pad C57.1 through the fillet fz401 (lobe across the C57 lead line), the teardrop td168 and the arc t0381.000 - all across paper: right of the C57 lead a paper channel 0.5-1.0 mm wide on both scans (box 482.15-482.55 x 279.85-280.15: 300 mean 246, paper 0.94; 400 black 0.00), left of the lead paper rows 279.20-279.56 (box 480.90-481.30 x 279.25-279.55: mean 249, paper 0.95; 400 black 0.00). Discs along that paper line; pads are not cut. Residual: over copper on both scans 0.045 mm2 -- 0.037 the edge columns of the C57 lead line (x 481.46-481.50 and 481.86-481.92; the same values stand where paper is beyond the line), 0.006 the strip's own lower-left edge (482.36-482.44, 279.63-279.76), 0.004 the edge of the C57.1 land (482.50-482.60, 280.47-280.60). By the skill a cut of our join goes without a question only if it removes no visible copper: hence asked as part of option A. | R69 (user 28.11 'Да, внести все': package c56, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "t13b-r67c56-cut-4",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    482.28,
+    279.84
+   ],
+   "r_mm": 0.22,
+   "nets": [
+    "+5V",
+    "GNDPWR"
+   ],
+   "what": "disc 5 of 8 along the paper line between the C57.1 land (GNDPWR) and the +5V strip: trims fz401, td168, t0381.000 inside it (no elements: zones too)",
+   "why": "R24 (cut of our own wrong join, no question): the strip under 'R144' (t0381.*, upper part fillet fz401) is +5V of R146.2 (reading N, Task 13b-r67-c56); our model joins it to the GNDPWR pad C57.1 through the fillet fz401 (lobe across the C57 lead line), the teardrop td168 and the arc t0381.000 - all across paper: right of the C57 lead a paper channel 0.5-1.0 mm wide on both scans (box 482.15-482.55 x 279.85-280.15: 300 mean 246, paper 0.94; 400 black 0.00), left of the lead paper rows 279.20-279.56 (box 480.90-481.30 x 279.25-279.55: mean 249, paper 0.95; 400 black 0.00). Discs along that paper line; pads are not cut. Residual: over copper on both scans 0.045 mm2 -- 0.037 the edge columns of the C57 lead line (x 481.46-481.50 and 481.86-481.92; the same values stand where paper is beyond the line), 0.006 the strip's own lower-left edge (482.36-482.44, 279.63-279.76), 0.004 the edge of the C57.1 land (482.50-482.60, 280.47-280.60). By the skill a cut of our join goes without a question only if it removes no visible copper: hence asked as part of option A. | R69 (user 28.11 'Да, внести все': package c56, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "t13b-r67c56-cut-5",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    482.5,
+    280.12
+   ],
+   "r_mm": 0.22,
+   "nets": [
+    "+5V",
+    "GNDPWR"
+   ],
+   "what": "disc 6 of 8 along the paper line between the C57.1 land (GNDPWR) and the +5V strip: trims fz401, td168, t0381.000 inside it (no elements: zones too)",
+   "why": "R24 (cut of our own wrong join, no question): the strip under 'R144' (t0381.*, upper part fillet fz401) is +5V of R146.2 (reading N, Task 13b-r67-c56); our model joins it to the GNDPWR pad C57.1 through the fillet fz401 (lobe across the C57 lead line), the teardrop td168 and the arc t0381.000 - all across paper: right of the C57 lead a paper channel 0.5-1.0 mm wide on both scans (box 482.15-482.55 x 279.85-280.15: 300 mean 246, paper 0.94; 400 black 0.00), left of the lead paper rows 279.20-279.56 (box 480.90-481.30 x 279.25-279.55: mean 249, paper 0.95; 400 black 0.00). Discs along that paper line; pads are not cut. Residual: over copper on both scans 0.045 mm2 -- 0.037 the edge columns of the C57 lead line (x 481.46-481.50 and 481.86-481.92; the same values stand where paper is beyond the line), 0.006 the strip's own lower-left edge (482.36-482.44, 279.63-279.76), 0.004 the edge of the C57.1 land (482.50-482.60, 280.47-280.60). By the skill a cut of our join goes without a question only if it removes no visible copper: hence asked as part of option A. | R69 (user 28.11 'Да, внести все': package c56, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "t13b-r67c56-cut-6",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    482.7,
+    280.41
+   ],
+   "r_mm": 0.22,
+   "nets": [
+    "+5V",
+    "GNDPWR"
+   ],
+   "what": "disc 7 of 8 along the paper line between the C57.1 land (GNDPWR) and the +5V strip: trims fz401, td168, t0381.000 inside it (no elements: zones too)",
+   "why": "R24 (cut of our own wrong join, no question): the strip under 'R144' (t0381.*, upper part fillet fz401) is +5V of R146.2 (reading N, Task 13b-r67-c56); our model joins it to the GNDPWR pad C57.1 through the fillet fz401 (lobe across the C57 lead line), the teardrop td168 and the arc t0381.000 - all across paper: right of the C57 lead a paper channel 0.5-1.0 mm wide on both scans (box 482.15-482.55 x 279.85-280.15: 300 mean 246, paper 0.94; 400 black 0.00), left of the lead paper rows 279.20-279.56 (box 480.90-481.30 x 279.25-279.55: mean 249, paper 0.95; 400 black 0.00). Discs along that paper line; pads are not cut. Residual: over copper on both scans 0.045 mm2 -- 0.037 the edge columns of the C57 lead line (x 481.46-481.50 and 481.86-481.92; the same values stand where paper is beyond the line), 0.006 the strip's own lower-left edge (482.36-482.44, 279.63-279.76), 0.004 the edge of the C57.1 land (482.50-482.60, 280.47-280.60). By the skill a cut of our join goes without a question only if it removes no visible copper: hence asked as part of option A. | R69 (user 28.11 'Да, внести все': package c56, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "t13b-r67c56-cut-7",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    482.9,
+    280.7
+   ],
+   "r_mm": 0.22,
+   "nets": [
+    "+5V",
+    "GNDPWR"
+   ],
+   "what": "disc 8 of 8 along the paper line between the C57.1 land (GNDPWR) and the +5V strip: trims fz401, td168, t0381.000 inside it (no elements: zones too)",
+   "why": "R24 (cut of our own wrong join, no question): the strip under 'R144' (t0381.*, upper part fillet fz401) is +5V of R146.2 (reading N, Task 13b-r67-c56); our model joins it to the GNDPWR pad C57.1 through the fillet fz401 (lobe across the C57 lead line), the teardrop td168 and the arc t0381.000 - all across paper: right of the C57 lead a paper channel 0.5-1.0 mm wide on both scans (box 482.15-482.55 x 279.85-280.15: 300 mean 246, paper 0.94; 400 black 0.00), left of the lead paper rows 279.20-279.56 (box 480.90-481.30 x 279.25-279.55: mean 249, paper 0.95; 400 black 0.00). Discs along that paper line; pads are not cut. Residual: over copper on both scans 0.045 mm2 -- 0.037 the edge columns of the C57 lead line (x 481.46-481.50 and 481.86-481.92; the same values stand where paper is beyond the line), 0.006 the strip's own lower-left edge (482.36-482.44, 279.63-279.76), 0.004 the edge of the C57.1 land (482.50-482.60, 280.47-280.60). By the skill a cut of our join goes without a question only if it removes no visible copper: hence asked as part of option A. | R69 (user 28.11 'Да, внести все': package c56, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "t13b-r67c56-b-strip-restore",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    482.88,
+    279.72
+   ],
+   "b": [
+    483.55,
+    280.5
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "+5V"
+   ],
+   "what": "new track 0.6 mm along the visible +5V strip x 482.88-483.55: keeps the strip whole where the cuts trim our arc t0381.000 (a 0.8 mm track loses r + 0.4 mm of axis)",
+   "why": "R24 companion of the cuts t13b-r67c56-cut-*: without it the strip pinches to 0.28 mm at (483.2, 280.1) between fz401~0 and the rest of t0381.000 and falls apart at an erosion of 0.08 mm (pinch.py); the track lies on the strip's own visible copper (300 / 400 copper along its axis, map m1 rows 279.56-280.40, m2 rows 279.48-280.56), not on paper, and keeps 0.218 mm from the GNDPWR side; added copper on paper 0 / 0 (restore_try.py; w 0.8 would put 0.012 / 0.054 mm2 on paper). | R69 (user 28.11 'Да, внести все': package c56, variant A of its sheet; R67: F.Cu only for Roland's J)"
+  },
+  {
+   "id": "t13b-r67c56-b-c57lead",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    481.2,
+    278.9
+   ],
+   "b": [
+    481.9,
+    278.9
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+5V"
+   ],
+   "what": "new track 0.4 mm joining pz4 (+5V) and the strip under the lower lead line of C57",
+   "why": "R24 (bridge under ink, no question): pz4 (+5V) and the strip (fz401 upper part) meet under the lower lead line of the C57 symbol (ink x 481.52-481.76): copper on both sides in the same rows y 278.80-279.02 on both scans (box left 480.90-481.30: 300 mean 170, copper 1.00, 400 black 0.48; box right 481.95-482.35: mean 186, copper 0.71, paper 0.00, 400 black 0.34). Rev-A routes +5V R143.2 -> R146.2 along this strip. Paper under the bridge: 0 / 0 (forecast). | R69 (user 28.11 'Да, внести все': package c56, variant A of its sheet; R67: F.Cu only for Roland's J)"
+  },
+  {
+   "id": "t13b-r67c56-b-r144-4",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    484.81,
+    281.545
+   ],
+   "b": [
+    486.45,
+    282.15
+   ],
+   "width_mm": 0.5,
+   "comp": null,
+   "nets": [
+    "+5V"
+   ],
+   "what": "new track 0.5 mm joining the strip (t0381.002 end) and pz57 (R146.2) under the lower '4' of 'R144'",
+   "why": "R24 (bridge under ink, no question): the strip right of the R144 lead (t0381.002 end) and the R146.2 pour pz57 meet under the lower '4' of the label 'R144': copper on both sides of the glyph in rows y 281.6-282.45 on both scans (box left 485.00-485.30 x 281.60-281.90: 300 mean 168, 400 black 0.29; box right 486.85-487.20 x 281.75-282.15: mean 173, 400 black 0.39); the paper wedge above the glyph closes at its top-right corner (300 (486.56, 281.36) 169 -> (486.80, 281.48) 182 -> (486.80, 281.60) 157; 400 dots at y 281.48, x 486.68-486.80). Rev-A: (485.45, 281.55) -> (486.00, 282.12) -> (486.88, 282.15). Paper under the bridge: 0 / 0.004 mm2. | R69 (user 28.11 'Да, внести все': package c56, variant A of its sheet; R67: F.Cu only for Roland's J)"
+  },
+  {
+   "id": "r67-e65-K1",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    120.15,
+    305.78
+   ],
+   "r_mm": 0.22,
+   "comps": [
+    621
+   ],
+   "nets": [
+    "+15V"
+   ],
+   "what": "trim of the tip of the +15V fillet fz894 (comp 621; a fillet = scan copper by the pipeline mask, sc/board.py) under the R24 lead line / long last tooth; t1195 and the +15V copper below y 306.24 stay",
+   "why": "needed for 0.2 mm from bridge U2b (0.222 after; with r 0.18 only 0.192); also clears the old t1107.002 x fz894 0.196. Removes 0.066 mm2 of +15V copper of the scan mask: classifier 300 copper 0.044 / ink 0.021 / paper 0, 400 raster 0.064 / paper 0.0004 / ink 0.0016 (cands/cutwhat-K1.log). Reading of the maps (not a proof): these are the half-ink pixels of the line's lower edge over a paper channel (400 line rows 305.67-305.85, white row 305.94 at x 120.03-120.39; 300 row 305.85 '44', rows 305.97-306.10 at x 120.38-120.74 '8..'). r23 false: it removes copper the pipeline read from the scan -> question (as K2d of R65) | strength of the edge reading: medium | R69 (user 28.11 'Да, внести все': package e65, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e65 (28.11): executor Opus 5.5 xhigh, read only; pixel maps work/task-13b/r67/e65/maps/*.txt (ctrl/e19_pix.py, own bw400.py native dumps); gate r67/e65/cands/n-v1.g3.json (with the wire link dropped: U4A-+ 1 -> 0, conflicts 0); new proximities r67/e65/cands/n-v1.near.txt (min 0.222); see work/reports/task-13b-r67-e65.md",
+   "r23": false,
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67-e65-U2a",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    114.95,
+    305.64
+   ],
+   "b": [
+    119.4,
+    305.63
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "nets": [
+    "Net-(U4A-+)"
+   ],
+   "what": "new thin track 0.3 mm under the R24 lead line and zigzag axis: top of t1187 -> towards the end of t1107",
+   "why": "R24 (bridge under ink), hidden 5.2 mm: the U4A-+ finger t1107 (from the R27.2 / R37.2 body) ends at the R24 lead line from above at x 120.0-121.2 (300 rows 305.04-305.52 copper 5-6 up to the line, map a), and the thin strip t1187 (to U4.3 via U3, U4) ends at the same line from below at x 114.9-115.3 (300 row 305.85 '556', 400 dots at 114.91-115.27 right under the line, maps b, e-native-U2-left). Neither piece has another exit: above the line at x 114.45-115.44 paper (300 row 305.24 '.........', 400 white), below the line at x 115.4-119.3 paper (300 rows 306.00-306.48 '.'), the finger is bounded by paper left and right. Along x 115.0-120.0 nothing is visible: the line (300 '#' rows 305.52-305.76, 0.36 mm; 400 3 rows) and the zigzag cover the axis; the 300 first pixel beyond the edges is 165 above / 185 below vs 200 over paper (map g); 400 edge dots below the line at 115.6-116.3 (4 of 11 columns) -- a weak hint, not counted. The hidden track must be <= ~0.36 mm and centred under the line. Rev-A U4A-+ runs here: (120.14, 305.72) -> (115.33, 305.75), 0.4 mm | strength: weak-medium: both ends proven, 5.2 mm rest on topology (two dead ends of one Rev-A net on one ink line) and the Rev-A route | R69 (user 28.11 'Да, внести все': package e65, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e65 (28.11): executor Opus 5.5 xhigh, read only; pixel maps work/task-13b/r67/e65/maps/*.txt (ctrl/e19_pix.py, own bw400.py native dumps); gate r67/e65/cands/n-v1.g3.json (with the wire link dropped: U4A-+ 1 -> 0, conflicts 0); new proximities r67/e65/cands/n-v1.near.txt (min 0.222); see work/reports/task-13b-r67-e65.md",
+   "r23": true,
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67-e65-U2b",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    119.4,
+    305.63
+   ],
+   "b": [
+    120.12,
+    305.45
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "nets": [
+    "Net-(U4A-+)"
+   ],
+   "what": "new thin track 0.3 mm: end of the zigzag axis -> into the end of t1107 (U4A-+ finger)",
+   "why": "R24 (bridge under ink), hidden 5.2 mm: the U4A-+ finger t1107 (from the R27.2 / R37.2 body) ends at the R24 lead line from above at x 120.0-121.2 (300 rows 305.04-305.52 copper 5-6 up to the line, map a), and the thin strip t1187 (to U4.3 via U3, U4) ends at the same line from below at x 114.9-115.3 (300 row 305.85 '556', 400 dots at 114.91-115.27 right under the line, maps b, e-native-U2-left). Neither piece has another exit: above the line at x 114.45-115.44 paper (300 row 305.24 '.........', 400 white), below the line at x 115.4-119.3 paper (300 rows 306.00-306.48 '.'), the finger is bounded by paper left and right. Along x 115.0-120.0 nothing is visible: the line (300 '#' rows 305.52-305.76, 0.36 mm; 400 3 rows) and the zigzag cover the axis; the 300 first pixel beyond the edges is 165 above / 185 below vs 200 over paper (map g); 400 edge dots below the line at 115.6-116.3 (4 of 11 columns) -- a weak hint, not counted. The hidden track must be <= ~0.36 mm and centred under the line. Rev-A U4A-+ runs here: (120.14, 305.72) -> (115.33, 305.75), 0.4 mm | strength: weak-medium (see U2a) | R69 (user 28.11 'Да, внести все': package e65, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e65 (28.11): executor Opus 5.5 xhigh, read only; pixel maps work/task-13b/r67/e65/maps/*.txt (ctrl/e19_pix.py, own bw400.py native dumps); gate r67/e65/cands/n-v1.g3.json (with the wire link dropped: U4A-+ 1 -> 0, conflicts 0); new proximities r67/e65/cands/n-v1.near.txt (min 0.222); see work/reports/task-13b-r67-e65.md",
+   "r23": true,
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67-e65-U3a",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    114.1,
+    306.55
+   ],
+   "b": [
+    113.68,
+    307.08
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "nets": [
+    "Net-(U4A-+)"
+   ],
+   "what": "new thin track 0.3 mm under the IC4 top line: bottom of t1187 -> junction of the top line and the right arc of the notch",
+   "why": "R24, hidden ~2.3 mm (U3a-d): t1187 ends at the top line from above at x 113.95-114.8 (300 row 306.58 '76556667', 400 dots 114.0-114.46 at 306.61-306.70); t1267 ends under the notch's bottom-right turn (400 top dot 112.87-112.96 at 308.52; 300 rows 308.48-308.60 '76567' at 112.5-113.0). The straight line between the ends runs under the arc stroke (300 '###' 113.36-113.72 at 307.16-307.76; 400 4-6 px). Right of the arc paper (300 rows 307.28-308.12 at 113.84-114.3 '.'), inside the notch paper. One extra dark spot right of the arc where the top line meets it (300 113.83 '5' at 307.19, 400 'KK' 113.86-113.95 at 307.16). Same pattern accepted for U4A-- at the left edge of the notch (t13b3-b-e66-0). Rev-A: (114.70, 306.16) -> (113.80, 307.05) -> (113.10, 307.85) | strength: medium-weak: both ends proven and aligned with the arc, 2.3 mm under ink | R69 (user 28.11 'Да, внести все': package e65, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e65 (28.11): executor Opus 5.5 xhigh, read only; pixel maps work/task-13b/r67/e65/maps/*.txt (ctrl/e19_pix.py, own bw400.py native dumps); gate r67/e65/cands/n-v1.g3.json (with the wire link dropped: U4A-+ 1 -> 0, conflicts 0); new proximities r67/e65/cands/n-v1.near.txt (min 0.222); see work/reports/task-13b-r67-e65.md",
+   "r23": true,
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67-e65-U3b",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    113.68,
+    307.08
+   ],
+   "b": [
+    113.45,
+    307.55
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "nets": [
+    "Net-(U4A-+)"
+   ],
+   "what": "new thin track 0.3 mm under the right arc of the IC4 notch",
+   "why": "see U3a | strength: medium-weak | R69 (user 28.11 'Да, внести все': package e65, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e65 (28.11): executor Opus 5.5 xhigh, read only; pixel maps work/task-13b/r67/e65/maps/*.txt (ctrl/e19_pix.py, own bw400.py native dumps); gate r67/e65/cands/n-v1.g3.json (with the wire link dropped: U4A-+ 1 -> 0, conflicts 0); new proximities r67/e65/cands/n-v1.near.txt (min 0.222); see work/reports/task-13b-r67-e65.md",
+   "r23": true,
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67-e65-U3c",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    113.45,
+    307.55
+   ],
+   "b": [
+    113.18,
+    307.98
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "nets": [
+    "Net-(U4A-+)"
+   ],
+   "what": "new thin track 0.3 mm under the right arc of the IC4 notch",
+   "why": "see U3a | strength: medium-weak | R69 (user 28.11 'Да, внести все': package e65, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e65 (28.11): executor Opus 5.5 xhigh, read only; pixel maps work/task-13b/r67/e65/maps/*.txt (ctrl/e19_pix.py, own bw400.py native dumps); gate r67/e65/cands/n-v1.g3.json (with the wire link dropped: U4A-+ 1 -> 0, conflicts 0); new proximities r67/e65/cands/n-v1.near.txt (min 0.222); see work/reports/task-13b-r67-e65.md",
+   "r23": true,
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67-e65-U3d",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    113.18,
+    307.98
+   ],
+   "b": [
+    112.76,
+    308.47
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "nets": [
+    "Net-(U4A-+)"
+   ],
+   "what": "new thin track 0.3 mm under the bottom-right turn of the notch into the top of t1267",
+   "why": "see U3a | strength: medium-weak | R69 (user 28.11 'Да, внести все': package e65, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e65 (28.11): executor Opus 5.5 xhigh, read only; pixel maps work/task-13b/r67/e65/maps/*.txt (ctrl/e19_pix.py, own bw400.py native dumps); gate r67/e65/cands/n-v1.g3.json (with the wire link dropped: U4A-+ 1 -> 0, conflicts 0); new proximities r67/e65/cands/n-v1.near.txt (min 0.222); see work/reports/task-13b-r67-e65.md",
+   "r23": true,
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67-e65-U4",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    112.27,
+    309.85
+   ],
+   "b": [
+    111.95,
+    310.72
+   ],
+   "width_mm": 0.3,
+   "comp": null,
+   "nets": [
+    "Net-(U4A-+)"
+   ],
+   "what": "new thin track 0.3 mm under the top stroke of the '0' of 022: bottom of t1267 -> copper inside the '0' (t1330, U4A-+)",
+   "why": "R24, copper on both sides of the stroke in the same columns: above 300 rows 309.98-310.22 '86556' / '8776657' / '765' at 111.76-112.5, 400 dots 112.18-112.27 at 310.25; stroke rows 310.34-310.46; inside the '0' 300 row 310.585 '4554' at 111.88-112.25, 400 dots 111.82-111.91 at 310.62 (maps f-U4-zero*). As 13b-e55 link U4 | strength: confirmed by the map (both scans) | R69 (user 28.11 'Да, внести все': package e65, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-e65 (28.11): executor Opus 5.5 xhigh, read only; pixel maps work/task-13b/r67/e65/maps/*.txt (ctrl/e19_pix.py, own bw400.py native dumps); gate r67/e65/cands/n-v1.g3.json (with the wire link dropped: U4A-+ 1 -> 0, conflicts 0); new proximities r67/e65/cands/n-v1.near.txt (min 0.222); see work/reports/task-13b-r67-e65.md",
+   "r23": true,
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67mid-e36-B1",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    172.42,
+    281.12
+   ],
+   "b": [
+    173.62,
+    280.14
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(D17-A)"
+   ],
+   "what": "bridge 0.4 under the '8' of the D18 label: the D17-A body right of the D17 line (fz437, the '8'-'1' gap) -> the piece under the base of the D18 arrow",
+   "why": "R24 candidate (path under a label), weakest link: nothing visible under the '8' (about 1.0 mm). Ends: '8'-'1' gap left part x 171.84-173.04, rows 281.26-281.50 reads 180-223 (raw 300) against 243-255 in the right part of the same gap, 400 dots at 172.14 and 172.74-172.80 (row 281.32-281.38); base piece x 173.44-173.80, y 280.06-280.45: raw 300 plateau 166-171 at x 173.64 for three rows under the D18 triangle (the D19 triangle base goes ink -> 177 -> 253 in two rows), 400 two isolated raster dots (173.58-173.70, 280.06-280.18) and (173.76, 280.24-280.36). The '8' holes do not decide: left hole peak 108-122, right hole peak 162-179 bilinear / 197 raw, 400 white 0.06-0.18 mm wide. The channel right of the '8' (x 173.56-173.80, y 280.54-281.26) is paper on both scans (239-255; 400 white), so the path cannot go round the '8' on the right; the strip along the right of the D17 line above 281.3 is white on 400 (b10 L4 refuted). | R69 (user 28.11 'Да, внести все': package e36 / D17-A; supersedes R62 'B: провод J' and R66 for this arc, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-mid (28.11, Opus xhigh, read only): maps work/task-13b/r67/mid/maps/ (r-*.txt raw 300 + 400, f-*.txt bilinear 300, e-kc-edges.txt), bridge check maps/check-n-v2.txt + where-paper-n-v2.txt (tools/check_n.py, where_paper.py on v-10 doc), KiCad connectivity maps/kconn-n-v2.txt (tools/kconn_n.py, v-10 in memory, wire removed); model gate maps/gate-n-v2.txt (tools/nmodel.py, newnear2.py on the live curation); earlier reading task-13b-gaps (b10)",
+   "r23": true,
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67mid-e36-B2",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    173.62,
+    280.14
+   ],
+   "b": [
+    174.4,
+    280.04
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(D17-A)"
+   ],
+   "what": "bridge 0.4 under the lower part of the D18 arrow and the D18 line: base piece -> t0388 (unnamed island between the D18 and D19 arrows)",
+   "why": "R24 candidate (path under a symbol line): copper on both sides - base piece (above) and t0388 x 174.74-175.82, y 279.29-280.05 (raw 300 131-213, 400 raster dots in rows 279.38-279.98); ink between 0.4 mm (line, row 280.18) to 0.95 mm (triangle base). The one row of 152-192 right of the line at y 280.16 (174.26-174.62) is an edge pixel and is not counted. 300 paper under the capsule 0.008 mm2 at its lower edge (174.36-174.60, 280.20-280.26), 400 0. | R69 (user 28.11 'Да, внести все': package e36 / D17-A; supersedes R62 'B: провод J' and R66 for this arc, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-mid (28.11, Opus xhigh, read only): maps work/task-13b/r67/mid/maps/ (r-*.txt raw 300 + 400, f-*.txt bilinear 300, e-kc-edges.txt), bridge check maps/check-n-v2.txt + where-paper-n-v2.txt (tools/check_n.py, where_paper.py on v-10 doc), KiCad connectivity maps/kconn-n-v2.txt (tools/kconn_n.py, v-10 in memory, wire removed); model gate maps/gate-n-v2.txt (tools/nmodel.py, newnear2.py on the live curation); earlier reading task-13b-gaps (b10)",
+   "r23": true,
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67mid-e36-B3",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    175.4,
+    279.62
+   ],
+   "b": [
+    177.42,
+    279.62
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(D17-A)"
+   ],
+   "what": "bridge 0.4 under the D19 arrow (triangle base, about 1.2 mm of solid ink): t0388 -> t0382 (unnamed island between the D19 arrow and the '0' of D20)",
+   "why": "R24 candidate (strip under a symbol, same rows on both sides): top edges of the strip (bilinear 300, threshold 210) t0388 279.29-279.35 at x 174.86-175.70, t0382 279.29-279.38 at x 177.14-177.62; bottom of t0382 280.01-280.13 (paper below), bottom of t0388 hidden by the '9' glyph (lighter spots 205-210 at 279.80-279.98). Both islands are closed by paper above (rows 278.84-279.20, 240-255) and below (t0388: 174.38-174.62 x 280.28-280.52 reads 232-251; under the D19 base 175.84-176.08 x 280.08-280.32 reads 224-253, 400 white; t0382: rows 280.24-280.36 reads 236-255). Nothing visible under the triangle; the row 279.96 under its base (146-177, then paper 224-253) is one edge pixel. 400 'paper' under the capsule counted with a 0.15 mm radius (0.049 mm2) lies inside t0388 / t0382 (sparse raster), 0 with a 0.25 mm radius. | R69 (user 28.11 'Да, внести все': package e36 / D17-A; supersedes R62 'B: провод J' and R66 for this arc, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-mid (28.11, Opus xhigh, read only): maps work/task-13b/r67/mid/maps/ (r-*.txt raw 300 + 400, f-*.txt bilinear 300, e-kc-edges.txt), bridge check maps/check-n-v2.txt + where-paper-n-v2.txt (tools/check_n.py, where_paper.py on v-10 doc), KiCad connectivity maps/kconn-n-v2.txt (tools/kconn_n.py, v-10 in memory, wire removed); model gate maps/gate-n-v2.txt (tools/nmodel.py, newnear2.py on the live curation); earlier reading task-13b-gaps (b10)",
+   "r23": true,
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67mid-e36-B4a",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    177.42,
+    279.72
+   ],
+   "b": [
+    178.2,
+    279.82
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(D17-A)"
+   ],
+   "what": "bridge 0.4 under the left stroke of the '0' of the D20 label: t0382 -> copper in the left half of the hole of the '0'",
+   "why": "R24 candidate: the hole of the '0' reads (bilinear 300) 186-202 over x 178.16-178.46 in every row 279.58-279.94 and 226-251 over x 178.58-178.76; from the right stroke the profile goes 70 -> 217 -> 245 in 0.18 mm, from the left stroke 82 -> 178 then a plateau 186-202 for 0.3 mm (light copper between strokes, 156-207). 400: two dots one sample from the ring's inner edge (178.40-178.52, 279.88-280.00) and (178.22-178.34, 279.82) - weak (a lone dot also sits under the D19 base at (176.86-176.92, 280.08) where 300 reads paper); the right half white. b10 (q-p21, 26.11) read the hole as one box: mean 214, paper 0.38 - these are the two halves. t0382 (rows 279.29-280.13) meets the left stroke in the same rows. | R69 (user 28.11 'Да, внести все': package e36 / D17-A; supersedes R62 'B: провод J' and R66 for this arc, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-mid (28.11, Opus xhigh, read only): maps work/task-13b/r67/mid/maps/ (r-*.txt raw 300 + 400, f-*.txt bilinear 300, e-kc-edges.txt), bridge check maps/check-n-v2.txt + where-paper-n-v2.txt (tools/check_n.py, where_paper.py on v-10 doc), KiCad connectivity maps/kconn-n-v2.txt (tools/kconn_n.py, v-10 in memory, wire removed); model gate maps/gate-n-v2.txt (tools/nmodel.py, newnear2.py on the live curation); earlier reading task-13b-gaps (b10)",
+   "r23": true,
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67mid-e36-B4b",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    178.2,
+    279.82
+   ],
+   "b": [
+    178.78,
+    280.55
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(D17-A)"
+   ],
+   "what": "bridge 0.4 from the copper in the hole of the '0' under the lower stroke of the '0' to the top of the D20.2 strip (t0421.000)",
+   "why": "R24 candidate: under the lower stroke (about 0.25-0.35 mm), copper diagonally on both sides - hole lower-left (x <= 178.5, y <= 279.95) and the strip top x 178.58-179.54, y 280.45-280.85 (raw 300 172-211, 400 dots 178.76-179.30 in rows 280.42-280.72); left of x 178.5 below the '0' is paper (178.22-178.46 x 280.60-280.72: 220-255). Paper under the capsule 0 (300) / 0 (400). | R69 (user 28.11 'Да, внести все': package e36 / D17-A; supersedes R62 'B: провод J' and R66 for this arc, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-mid (28.11, Opus xhigh, read only): maps work/task-13b/r67/mid/maps/ (r-*.txt raw 300 + 400, f-*.txt bilinear 300, e-kc-edges.txt), bridge check maps/check-n-v2.txt + where-paper-n-v2.txt (tools/check_n.py, where_paper.py on v-10 doc), KiCad connectivity maps/kconn-n-v2.txt (tools/kconn_n.py, v-10 in memory, wire removed); model gate maps/gate-n-v2.txt (tools/nmodel.py, newnear2.py on the live curation); earlier reading task-13b-gaps (b10)",
+   "r23": true,
+   "user_ok": "R69"
+  },
+  {
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+15V"
+   ],
+   "id": "r67v15-A1",
+   "a": [
+    370.45,
+    286.4
+   ],
+   "b": [
+    370.74,
+    287.35
+   ],
+   "what": "+15V: end of the U13.16 / C40.1 / R101.1 strip (t0515.008 cap) -> under the VR8 arrow head and neck (part 1 of 2)",
+   "why": "R67 (top layer only Roland J) / R24 bridge in a gap under ink: the strip runs into the arrow head (rows 285.96-286.69) and leaves it on no visible side (paper left of the neck x 369.35-370.15 at y 287.2, 300 median 252, 400 0%; paper right of the neck x 371.3-371.6, rows 286.69-287.42, 223-255); the neck is ink 0.7 mm wide, the 0.4 mm bridge lies inside it (300 100% ink, 400 100% black). UNDER INK, NOT VISIBLE; rests on elimination and on the +15V net of U13.16 on Rev-A. Applies only together with dropping t13b-J-15v-r26 | R69 (user 28.11 'Да, внести все': package v15 / +15V at VR8; supersedes R26 1A, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-v15 (Opus xhigh, read only): maps work/task-13b/r67/v15/maps/raw-*.txt, boxstat-*.txt; sheet work/task-13b/r67/v15/img/q-t13b-J-15v-r26.png",
+   "user_ok": "R69"
+  },
+  {
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+15V"
+   ],
+   "id": "r67v15-A2",
+   "a": [
+    370.74,
+    287.35
+   ],
+   "b": [
+    371.2,
+    288.02
+   ],
+   "what": "+15V: under the neck and the T-bar of the VR8 arrow -> top of t0669 (part 2 of 2)",
+   "why": "as r67v15-A1; ends on t0669, which shows below the T-bar from the second row down (rows 288.15-288.76: 300 median 197 against 254 for paper in the same gap; 400 27% raster dots against 0%). Under the T-bar itself nothing is visible; the RV8.1 land (J4-Pin_4) also reaches the T-bar at x >= 372.3 and is separated from t0669 by paper at rows 288.15+ (x 371.6-372.7, 245-255) | R69 (user 28.11 'Да, внести все': package v15 / +15V at VR8; supersedes R26 1A, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-v15 (Opus xhigh, read only): maps work/task-13b/r67/v15/maps/raw-*.txt, boxstat-*.txt; sheet work/task-13b/r67/v15/img/q-t13b-J-15v-r26.png",
+   "user_ok": "R69"
+  },
+  {
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+15V"
+   ],
+   "id": "r67v15-B1",
+   "a": [
+    371.894,
+    288.768
+   ],
+   "b": [
+    372.25,
+    289.12
+   ],
+   "what": "+15V: bottom end of t0669 -> under the bottom outline line of VR8 (part 1 of 3)",
+   "why": "R24 bridge under ink: t0669 meets the line from above at x 371.3-372.2 (row 288.76: 186-211); t0720 leaves it from below at x >= 372.57 (row 289.48: 151-208; 400 raster dots); below the line at x 371.3-372.45 paper (row 289.48: 234-255), so the copper turns right under the 0.36 mm line; Rev-A +15V runs the same way (371.80, 288.91) -> (372.2, 289.24) -> (372.6, 289.64) -> (373.6, 289.66). UNDER INK, NOT VISIBLE (about 0.6 mm) | R69 (user 28.11 'Да, внести все': package v15 / +15V at VR8; supersedes R26 1A, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-v15 (Opus xhigh, read only): maps work/task-13b/r67/v15/maps/raw-*.txt, boxstat-*.txt; sheet work/task-13b/r67/v15/img/q-t13b-J-15v-r26.png",
+   "user_ok": "R69"
+  },
+  {
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+15V"
+   ],
+   "id": "r67v15-B2",
+   "a": [
+    372.25,
+    289.12
+   ],
+   "b": [
+    372.95,
+    289.22
+   ],
+   "what": "+15V: along under the bottom outline line of VR8 (part 2 of 3)",
+   "why": "as r67v15-B1; 300 100% ink under the bridge, 400 100% black | R69 (user 28.11 'Да, внести все': package v15 / +15V at VR8; supersedes R26 1A, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-v15 (Opus xhigh, read only): maps work/task-13b/r67/v15/maps/raw-*.txt, boxstat-*.txt; sheet work/task-13b/r67/v15/img/q-t13b-J-15v-r26.png",
+   "user_ok": "R69"
+  },
+  {
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+15V"
+   ],
+   "id": "r67v15-B3",
+   "a": [
+    372.95,
+    289.22
+   ],
+   "b": [
+    373.396,
+    289.58
+   ],
+   "what": "+15V: out from under the line into t0720 (part 3 of 3; t0720 is +15V, comp 377 with t0627)",
+   "why": "as r67v15-B1; ends on t0720.000 start | R69 (user 28.11 'Да, внести все': package v15 / +15V at VR8; supersedes R26 1A, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-v15 (Opus xhigh, read only): maps work/task-13b/r67/v15/maps/raw-*.txt, boxstat-*.txt; sheet work/task-13b/r67/v15/img/q-t13b-J-15v-r26.png",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-B1",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    92.4,
+    342.3
+   ],
+   "b": [
+    93.2,
+    342.25
+   ],
+   "width_mm": 0.6,
+   "comp": null,
+   "nets": [
+    "+9V"
+   ],
+   "what": "new track 0.6 mm under the right line of the IC2 outline: U2.8 land (fz1304) -> bottom of the strip t1876 (93.12, 342.21)",
+   "why": "R24 (bridge under ink): copper on both sides of the outline line (ink x 92.66-92.96) in the same rows. 300: rows 341.96-342.56 left x 90.2-92.48 copper (U2.8 land, values 130-200), right x 93.08-93.56 copper (strip, 130-200); the strip ends at y 342.6 exactly at the U2.8 level. 400: rows 341.96-342.68 black continuous x 92.36-93.20. U2.7 (-5V) does NOT reach the line: paper x 92.24-92.48 rows 339.44-340.88 (300). Rev-A: +9V (93.60, 341.85) -> (92.78, 342.69) -> U2.8 on B.Cu at the same place. Maps maps/e9-u28-outline.txt | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K1",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    92.9,
+    338.4
+   ],
+   "r_mm": 0.25,
+   "elements": [
+    "t1875.002",
+    "t1875.003"
+   ],
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "cut of OUR chain t1875 (U2.6 -> top of the strip) where it crosses the IC2 outline line and the slit right of it",
+   "why": "R24 (our join): right of the outline a paper slit at x 93.2 (300 values 220-250) runs over rows 337.24-338.92 (with the hole c0767 above it); 3b-G7 saw the same slit on both scans. The strip right of the slit (x 93.32-94.0) does not touch the line there, so U2.6 cannot reach the strip at y 338.1-338.4. pcbnew what_if (maps/whatif.log run 3): t1875 is the only link {U2.6, R6.2} <-> {R12.2, c0767} -> U2B- needs B2. | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K1b",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    93.36,
+    338.56
+   ],
+   "r_mm": 0.2,
+   "elements": [
+    "t1875.003"
+   ],
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "rest of OUR arc t1875.003 between the slit and the strip (left as a stub after K1)",
+   "why": "R24 (our join): right of the outline a paper slit at x 93.2 (300 values 220-250) runs over rows 337.24-338.92 (with the hole c0767 above it); 3b-G7 saw the same slit on both scans. The strip right of the slit (x 93.32-94.0) does not touch the line there, so U2.6 cannot reach the strip at y 338.1-338.4. pcbnew what_if (maps/whatif.log run 3): t1875 is the only link {U2.6, R6.2} <-> {R12.2, c0767} -> U2B- needs B2. | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K4",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    92.62,
+    338.1
+   ],
+   "r_mm": 0.14,
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "trim of OUR teardrop td673 (U2.6) tip under the outline line, 0.18 -> >= 0.2 mm to the hole pad c0767 (+9V in N); no elements filter, so it also takes ~0.05 mm of the U2.6 land edge",
+   "why": "QUESTION (R23): disc classes 300 ink 0.53 / copper 0.47 (the U2.6 land edge left of the line, x 92.48-92.6), 400 black 0.60. Clearance only. | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K2-00",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    92.92,
+    336.84
+   ],
+   "r_mm": 0.11,
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "cut band (12 discs r 0.11 on y 336.84, x 92.92-93.91) in OUR pour fz1254: copper above the hole c0767 (U2B-) off the hole's land (+9V); clearance 0.2 to the pad ring (d 1.1, pads are never cut)",
+   "why": "QUESTION (R23): 300 light row 337.18-337.24 (values 180-230) between the copper above the hole (x 93.0-93.62, rows 336.46-337.06) and the hole (white 93.14-93.62 x 337.24-337.9); 400 white x 93.26-94.10 rows 336.46-337.18. The band removes the lower ~0.25 mm of copper above the hole that the 300 scan shows (the model's pad ring d 1.1 is larger than the scan's land on top). | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K2-01",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    93.01,
+    336.84
+   ],
+   "r_mm": 0.11,
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "cut band (12 discs r 0.11 on y 336.84, x 92.92-93.91) in OUR pour fz1254: copper above the hole c0767 (U2B-) off the hole's land (+9V); clearance 0.2 to the pad ring (d 1.1, pads are never cut)",
+   "why": "QUESTION (R23): 300 light row 337.18-337.24 (values 180-230) between the copper above the hole (x 93.0-93.62, rows 336.46-337.06) and the hole (white 93.14-93.62 x 337.24-337.9); 400 white x 93.26-94.10 rows 336.46-337.18. The band removes the lower ~0.25 mm of copper above the hole that the 300 scan shows (the model's pad ring d 1.1 is larger than the scan's land on top). | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K2-02",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    93.1,
+    336.84
+   ],
+   "r_mm": 0.11,
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "cut band (12 discs r 0.11 on y 336.84, x 92.92-93.91) in OUR pour fz1254: copper above the hole c0767 (U2B-) off the hole's land (+9V); clearance 0.2 to the pad ring (d 1.1, pads are never cut)",
+   "why": "QUESTION (R23): 300 light row 337.18-337.24 (values 180-230) between the copper above the hole (x 93.0-93.62, rows 336.46-337.06) and the hole (white 93.14-93.62 x 337.24-337.9); 400 white x 93.26-94.10 rows 336.46-337.18. The band removes the lower ~0.25 mm of copper above the hole that the 300 scan shows (the model's pad ring d 1.1 is larger than the scan's land on top). | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K2-03",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    93.19,
+    336.84
+   ],
+   "r_mm": 0.11,
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "cut band (12 discs r 0.11 on y 336.84, x 92.92-93.91) in OUR pour fz1254: copper above the hole c0767 (U2B-) off the hole's land (+9V); clearance 0.2 to the pad ring (d 1.1, pads are never cut)",
+   "why": "QUESTION (R23): 300 light row 337.18-337.24 (values 180-230) between the copper above the hole (x 93.0-93.62, rows 336.46-337.06) and the hole (white 93.14-93.62 x 337.24-337.9); 400 white x 93.26-94.10 rows 336.46-337.18. The band removes the lower ~0.25 mm of copper above the hole that the 300 scan shows (the model's pad ring d 1.1 is larger than the scan's land on top). | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K2-04",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    93.28,
+    336.84
+   ],
+   "r_mm": 0.11,
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "cut band (12 discs r 0.11 on y 336.84, x 92.92-93.91) in OUR pour fz1254: copper above the hole c0767 (U2B-) off the hole's land (+9V); clearance 0.2 to the pad ring (d 1.1, pads are never cut)",
+   "why": "QUESTION (R23): 300 light row 337.18-337.24 (values 180-230) between the copper above the hole (x 93.0-93.62, rows 336.46-337.06) and the hole (white 93.14-93.62 x 337.24-337.9); 400 white x 93.26-94.10 rows 336.46-337.18. The band removes the lower ~0.25 mm of copper above the hole that the 300 scan shows (the model's pad ring d 1.1 is larger than the scan's land on top). | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K2-05",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    93.37,
+    336.84
+   ],
+   "r_mm": 0.11,
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "cut band (12 discs r 0.11 on y 336.84, x 92.92-93.91) in OUR pour fz1254: copper above the hole c0767 (U2B-) off the hole's land (+9V); clearance 0.2 to the pad ring (d 1.1, pads are never cut)",
+   "why": "QUESTION (R23): 300 light row 337.18-337.24 (values 180-230) between the copper above the hole (x 93.0-93.62, rows 336.46-337.06) and the hole (white 93.14-93.62 x 337.24-337.9); 400 white x 93.26-94.10 rows 336.46-337.18. The band removes the lower ~0.25 mm of copper above the hole that the 300 scan shows (the model's pad ring d 1.1 is larger than the scan's land on top). | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K2-06",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    93.46,
+    336.84
+   ],
+   "r_mm": 0.11,
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "cut band (12 discs r 0.11 on y 336.84, x 92.92-93.91) in OUR pour fz1254: copper above the hole c0767 (U2B-) off the hole's land (+9V); clearance 0.2 to the pad ring (d 1.1, pads are never cut)",
+   "why": "QUESTION (R23): 300 light row 337.18-337.24 (values 180-230) between the copper above the hole (x 93.0-93.62, rows 336.46-337.06) and the hole (white 93.14-93.62 x 337.24-337.9); 400 white x 93.26-94.10 rows 336.46-337.18. The band removes the lower ~0.25 mm of copper above the hole that the 300 scan shows (the model's pad ring d 1.1 is larger than the scan's land on top). | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K2-07",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    93.55,
+    336.84
+   ],
+   "r_mm": 0.11,
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "cut band (12 discs r 0.11 on y 336.84, x 92.92-93.91) in OUR pour fz1254: copper above the hole c0767 (U2B-) off the hole's land (+9V); clearance 0.2 to the pad ring (d 1.1, pads are never cut)",
+   "why": "QUESTION (R23): 300 light row 337.18-337.24 (values 180-230) between the copper above the hole (x 93.0-93.62, rows 336.46-337.06) and the hole (white 93.14-93.62 x 337.24-337.9); 400 white x 93.26-94.10 rows 336.46-337.18. The band removes the lower ~0.25 mm of copper above the hole that the 300 scan shows (the model's pad ring d 1.1 is larger than the scan's land on top). | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K2-08",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    93.64,
+    336.84
+   ],
+   "r_mm": 0.11,
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "cut band (12 discs r 0.11 on y 336.84, x 92.92-93.91) in OUR pour fz1254: copper above the hole c0767 (U2B-) off the hole's land (+9V); clearance 0.2 to the pad ring (d 1.1, pads are never cut)",
+   "why": "QUESTION (R23): 300 light row 337.18-337.24 (values 180-230) between the copper above the hole (x 93.0-93.62, rows 336.46-337.06) and the hole (white 93.14-93.62 x 337.24-337.9); 400 white x 93.26-94.10 rows 336.46-337.18. The band removes the lower ~0.25 mm of copper above the hole that the 300 scan shows (the model's pad ring d 1.1 is larger than the scan's land on top). | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K2-09",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    93.73,
+    336.84
+   ],
+   "r_mm": 0.11,
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "cut band (12 discs r 0.11 on y 336.84, x 92.92-93.91) in OUR pour fz1254: copper above the hole c0767 (U2B-) off the hole's land (+9V); clearance 0.2 to the pad ring (d 1.1, pads are never cut)",
+   "why": "QUESTION (R23): 300 light row 337.18-337.24 (values 180-230) between the copper above the hole (x 93.0-93.62, rows 336.46-337.06) and the hole (white 93.14-93.62 x 337.24-337.9); 400 white x 93.26-94.10 rows 336.46-337.18. The band removes the lower ~0.25 mm of copper above the hole that the 300 scan shows (the model's pad ring d 1.1 is larger than the scan's land on top). | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K2-10",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    93.82,
+    336.84
+   ],
+   "r_mm": 0.11,
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "cut band (12 discs r 0.11 on y 336.84, x 92.92-93.91) in OUR pour fz1254: copper above the hole c0767 (U2B-) off the hole's land (+9V); clearance 0.2 to the pad ring (d 1.1, pads are never cut)",
+   "why": "QUESTION (R23): 300 light row 337.18-337.24 (values 180-230) between the copper above the hole (x 93.0-93.62, rows 336.46-337.06) and the hole (white 93.14-93.62 x 337.24-337.9); 400 white x 93.26-94.10 rows 336.46-337.18. The band removes the lower ~0.25 mm of copper above the hole that the 300 scan shows (the model's pad ring d 1.1 is larger than the scan's land on top). | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K2-11",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    93.91,
+    336.84
+   ],
+   "r_mm": 0.11,
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "cut band (12 discs r 0.11 on y 336.84, x 92.92-93.91) in OUR pour fz1254: copper above the hole c0767 (U2B-) off the hole's land (+9V); clearance 0.2 to the pad ring (d 1.1, pads are never cut)",
+   "why": "QUESTION (R23): 300 light row 337.18-337.24 (values 180-230) between the copper above the hole (x 93.0-93.62, rows 336.46-337.06) and the hole (white 93.14-93.62 x 337.24-337.9); 400 white x 93.26-94.10 rows 336.46-337.18. The band removes the lower ~0.25 mm of copper above the hole that the 300 scan shows (the model's pad ring d 1.1 is larger than the scan's land on top). | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-K3",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    94.87,
+    336.05
+   ],
+   "r_mm": 0.3,
+   "nets": [
+    "Net-(U2B--)",
+    "+9V"
+   ],
+   "what": "cut of OUR pour fz1254 at the neck x 94.62-95.13, y 335.75-336.35: R12.2 off the region above the J1 left end",
+   "why": "QUESTION (R23): the neck is copper on 300 only and thin: 1-2 pixels (x 94.70-94.94, rows 335.74-336.34, values 130-210) between paper on both sides; 400 white there (rows 335.76-336.24, x 94.76-95.00). Roland tracks here are 0.5-1.5 mm wide. Without this cut R12.2 (U2B-) and the drawn +9V jumper J1 are one piece. | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-B2",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    93.3,
+    336.42
+   ],
+   "b": [
+    94.75,
+    335.4
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(U2B--)"
+   ],
+   "what": "new track 0.5 mm: copper above the hole c0767 (U2B-, crosses the outline to U2.6) -> R12.2 copper below the R12 lead bar",
+   "why": "QUESTION (R23): the 400 scan shows a copper band here (raster dots x 93.0-94.4 rows 335.52-336.36, reaching the outline at rows 336.0-337.0); the 300 scan shows paper in rows 335.98-336.34 (x 93.08-94.58, values 230-250) and an ink bar x 93.44-94.88 y 334.92-335.40 that the 400 print does not have -> the two scans are different printings at this spot. Rev-A runs U2B- here: (94.69, 335.06) -> (92.14, 337.61), crossing the outline at y ~336.95. Clearance to GND fz1286 0.37 mm. | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67l-e9-B3",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    92.4,
+    336.5
+   ],
+   "b": [
+    93.2,
+    336.45
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "Net-(U2B--)"
+   ],
+   "what": "new track 0.4 mm under the right line of the IC2 outline: top of the U2.6 land (fz1255) -> copper above the hole c0767 (U2B- side after K1/K2)",
+   "why": "under ink, medium-weak; its height y 336.45 is set by the clearance to the pad c0767, not by the best evidence. 300 rows 336.28-336.64: left of the outline one copper pixel (x 92.36-92.48, 150-190) plus the ink-edge pixel 92.60; right x 93.02-93.26 (140-190); 400 row 336.40 a single dot at 92.48 and black 92.72-93.32. Solid copper on both sides of the line is at rows 336.76-337.12 (where the K2 band now lies). Rev-A crosses the line with U2B- at y ~336.95. Replaces OUR join t1875 (K1). | R69 (user 28.11 'Да, внести все': package e9 (atomic package), variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67u16-cut-R1-gap",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    501.85,
+    273.97
+   ],
+   "r_mm": 0.25,
+   "elements": [
+    "t0244.000",
+    "t0244.001",
+    "t0244.002"
+   ],
+   "nets": [
+    "+5V"
+   ],
+   "what": "cut of OUR chain t0244 (w 0.4) where it crosses the paper gap between the 'R' and the '1' of the R163 label; upper stub (triangle side, becomes +14V with J-4228) and lower stub (R163.2 strip, +5V) stay",
+   "why": "R24 (our join over paper): R|1 gap centre column x 502.02 reads 212-255 at rows 273.48-274.32 (300), 400 white rows 273.70-274.30 (0.72 mm, >= 0.3); the same paper line runs through every glyph gap of 'R163' (left of R x 499.7-500.5 rows 273.36-273.84 >= 226; 1|6 x 502.66 220-245 over the whole glyph height; above '16' rows 273.12-273.24 x 502.7-504.5 >= 234; 6|3 rows 273.48-273.72 221-250) on both scans = the triangle under the J (+14V on Rev-A) and the strip under the label (R163.2 -> R146.2, +5V on Rev-A) are two conductors. Removes 0.223 mm2: 300 ink 0.077 / edge 0.020 / 130-207 0.059 (one-pixel edges of the R leg and the 1) / 208-230 0.050 / paper 0.018; 400 white 0.131. Neighbour copper removed: none (only t0244). | R69 (user 28.11 'Да, внести все': package u16 / c4228, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-u16 (28.11, Opus 5.5 xhigh, read only): pixel maps work/task-13b/r67/u16/maps/*.txt (300 raw values tools/rawpix.py, ctrl/e19_pix.py; 400 b/w K/.); geometry work/task-13b/r67/u16/tools/geo.py on v-10 (sc.repair.apply in memory), plans/plan-N-arcA*.out.json; pcbnew what_if maps/whatif-*.txt; sheet img/q-t13b3i-J-c4228-U16.8.png",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67u16-cut-3-glyph",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    504.85,
+    273.72
+   ],
+   "r_mm": 0.3,
+   "nets": [
+    "+5V"
+   ],
+   "what": "cut of OUR chain t0253.001 (R163.2 -> over the '3' -> t0275) and of the tip of OUR teardrop td131 inside the '3' of the R163 label; t0253.000 + rest of td131 stay with R163.2 (+5V), t0253.002 stays with the copper right of the '3' (+14V); no elements key on purpose: td131 must be clipped too (with elements the zone is not cut)",
+   "why": "R24 (our join over ink and paper): inside the upper bowl of the '3' 300 reads 225-245 at x 504.72 rows 273.84-274.08, 400 white rows 273.70-274.42 (x 504.74-505.22); the 6|3 gap is paper rows 273.48-273.72 (221-250 / 400 white 273.58-273.82); right of the 3's spine x 505.68-506.04 paper rows 274.08-275.16 (>= 225; 400 white 1.1 mm). Removes 0.373 mm2: 300 ink 0.182 / edge 0.031 / 130-207 0.126 (rows 273.72 and 273.96 just under / beside the 3's strokes, one-pixel edges; bowl centre is paper) / 208-230 0.014 / paper 0.023; 400 K 0.175, white 0.202. The light copper of the 6|3 gap below y 273.84 (179-208, part of the +5V land of R163.2) is outside the disc (x <= 504.55). | R69 (user 28.11 'Да, внести все': package u16 / c4228, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-u16 (28.11, Opus 5.5 xhigh, read only): pixel maps work/task-13b/r67/u16/maps/*.txt (300 raw values tools/rawpix.py, ctrl/e19_pix.py; 400 b/w K/.); geometry work/task-13b/r67/u16/tools/geo.py on v-10 (sc.repair.apply in memory), plans/plan-N-arcA*.out.json; pcbnew what_if maps/whatif-*.txt; sheet img/q-t13b3i-J-c4228-U16.8.png",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67u16-cut-lead",
+   "window": "board",
+   "kind": "cut",
+   "frame": "roland_mm",
+   "at": [
+    505.75,
+    275.27
+   ],
+   "r_mm": 0.35,
+   "elements": [
+    "t0274.002"
+   ],
+   "nets": [
+    "+5V"
+   ],
+   "what": "cut of OUR chain t0274.002 laid along the R163 lead line between the end of the R163.2 strip (x ~505.0) and the stub t0275 (x 506.4)",
+   "why": "R24: at x 505.2-506.4 the strip ends; above the lead line paper (rows 275.04-275.16: 219-255), below it paper (rows 275.64-275.76: 200-255), 400 white row 275.14 x 505.1-506.78; the 0.24-0.36 mm line has one-pixel edges only (275.28: 136-195, 275.52: 110-142). Removes 0.400 mm2: 300 ink 0.127 / edge 0.025 / 130-207 0.126 (the line's edge rows) / 208-230 0.014 / paper 0.111; 400 white 0.218. | R69 (user 28.11 'Да, внести все': package u16 / c4228, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-u16 (28.11, Opus 5.5 xhigh, read only): pixel maps work/task-13b/r67/u16/maps/*.txt (300 raw values tools/rawpix.py, ctrl/e19_pix.py; 400 b/w K/.); geometry work/task-13b/r67/u16/tools/geo.py on v-10 (sc.repair.apply in memory), plans/plan-N-arcA*.out.json; pcbnew what_if maps/whatif-*.txt; sheet img/q-t13b3i-J-c4228-U16.8.png",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67u16-b-dash",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    505.0,
+    272.35
+   ],
+   "b": [
+    505.35,
+    273.45
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+14V"
+   ],
+   "what": "+14V: the triangle under the J (fz257 / t0198.001) to the copper right of the '3' (t0253.002 -> stub t0275) under the first dashes of J-4228",
+   "why": "R24 (bridge under ink, copper on both sides in the same columns): above the dash x 504.66-505.26 rows 272.0-272.6 300 145-208, 400 dots row 272.36-272.60; below the dash rows 273.20-273.32 300 175-224, 400 K at 505.02 / 505.38. Added 0.328 mm2: 300 ink 0.218 / 130-207 0.096 / 208-230 0.014 / paper 0.000; 400 white 0.134. Touches fz257, t0198.001, t0253.002~0. Rev-A +14V runs here ((504.46,272.03) -> (506.31,273.88) -> x 506.7 down). | R69 (user 28.11 'Да, внести все': package u16 / c4228, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-u16 (28.11, Opus 5.5 xhigh, read only): pixel maps work/task-13b/r67/u16/maps/*.txt (300 raw values tools/rawpix.py, ctrl/e19_pix.py; 400 b/w K/.); geometry work/task-13b/r67/u16/tools/geo.py on v-10 (sc.repair.apply in memory), plans/plan-N-arcA*.out.json; pcbnew what_if maps/whatif-*.txt; sheet img/q-t13b3i-J-c4228-U16.8.png",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67u16-b-T",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    506.797,
+    279.1
+   ],
+   "b": [
+    506.8,
+    281.05
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+14V"
+   ],
+   "what": "+14V: end of the Roland stub t0275 (506.80, 279.19) under the letter 'T' of 'TR31' to the copper below the T's stem (our no-net piece t0431)",
+   "why": "R24 (bridge under a glyph, copper at both ends in the same columns): above the T (row 279.40, x 506.56-507.16: 206 158 175 192 192) and below its stem (rows 280.96-281.32, x 506.56-507.04: 147-213) on 300; left of the stem one column of 140-178 at x 506.68 rows 279.88-280.84; 400: dots above (t0275) and below. Under ink 1.6 mm (bar + stem). Added 0.607 mm2: 300 ink 0.363 / 130-207 0.195 / paper 0.029; 400 white 0.275. Rev-A +14V runs here (x 506.6-506.8). | R69 (user 28.11 'Да, внести все': package u16 / c4228, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-u16 (28.11, Opus 5.5 xhigh, read only): pixel maps work/task-13b/r67/u16/maps/*.txt (300 raw values tools/rawpix.py, ctrl/e19_pix.py; 400 b/w K/.); geometry work/task-13b/r67/u16/tools/geo.py on v-10 (sc.repair.apply in memory), plans/plan-N-arcA*.out.json; pcbnew what_if maps/whatif-*.txt; sheet img/q-t13b3i-J-c4228-U16.8.png",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67u16-b-tr31-arc-0",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    506.8,
+    281.05
+   ],
+   "b": [
+    506.72,
+    281.95
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+14V"
+   ],
+   "what": "+14V: under the TR31 outline arc (hidden link), 4 segments",
+   "why": "R69 (user 28.11 'Да, внести все', sheet q-t13b3i-J-c4228-U16.8 variant A; link 7 assumed, not visible): from t0431 under the 'T' of TR31 to the top of +14V t0573 (506.10, 285.04) along the TR31 outline arc, 3.84 mm. NOT visible on either scan: beside the 0.24-0.36 mm line only one-pixel edges (right 128-209, left 116-212, the same as the line over paper elsewhere, e.g. R163 lead line), beyond them paper (300 x 507.04-507.64 >= 228 rows 281.68-284.44; 400 white 3.9 mm). A Roland strip could be here only if <= 0.4 mm wide and exactly under the line. Rests on: the Roland stub t0275 is otherwise a dead end heading here; Rev-A +14V runs x 506.6-506.8 from y 275 to 284 and on to U16.8; TR37 collector must have +14V. Added 1.41 mm2: 300 ink 1.05 / 130-207 0.29 / paper 0.000; 400 white 0.36. | R69 (user 28.11 'Да, внести все': package u16 / c4228, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-u16 (28.11, Opus 5.5 xhigh, read only): pixel maps work/task-13b/r67/u16/maps/*.txt (300 raw values tools/rawpix.py, ctrl/e19_pix.py; 400 b/w K/.); geometry work/task-13b/r67/u16/tools/geo.py on v-10 (sc.repair.apply in memory), plans/plan-N-arcA*.out.json; pcbnew what_if maps/whatif-*.txt; sheet img/q-t13b3i-J-c4228-U16.8.png",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67u16-b-tr31-arc-1",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    506.72,
+    281.95
+   ],
+   "b": [
+    506.8,
+    283.05
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+14V"
+   ],
+   "what": "+14V: under the TR31 outline arc (hidden link), 4 segments",
+   "why": "R69 (user 28.11 'Да, внести все', sheet q-t13b3i-J-c4228-U16.8 variant A; link 7 assumed, not visible): from t0431 under the 'T' of TR31 to the top of +14V t0573 (506.10, 285.04) along the TR31 outline arc, 3.84 mm. NOT visible on either scan: beside the 0.24-0.36 mm line only one-pixel edges (right 128-209, left 116-212, the same as the line over paper elsewhere, e.g. R163 lead line), beyond them paper (300 x 507.04-507.64 >= 228 rows 281.68-284.44; 400 white 3.9 mm). A Roland strip could be here only if <= 0.4 mm wide and exactly under the line. Rests on: the Roland stub t0275 is otherwise a dead end heading here; Rev-A +14V runs x 506.6-506.8 from y 275 to 284 and on to U16.8; TR37 collector must have +14V. Added 1.41 mm2: 300 ink 1.05 / 130-207 0.29 / paper 0.000; 400 white 0.36. | R69 (user 28.11 'Да, внести все': package u16 / c4228, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-u16 (28.11, Opus 5.5 xhigh, read only): pixel maps work/task-13b/r67/u16/maps/*.txt (300 raw values tools/rawpix.py, ctrl/e19_pix.py; 400 b/w K/.); geometry work/task-13b/r67/u16/tools/geo.py on v-10 (sc.repair.apply in memory), plans/plan-N-arcA*.out.json; pcbnew what_if maps/whatif-*.txt; sheet img/q-t13b3i-J-c4228-U16.8.png",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67u16-b-tr31-arc-2",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    506.8,
+    283.05
+   ],
+   "b": [
+    506.5,
+    283.95
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+14V"
+   ],
+   "what": "+14V: under the TR31 outline arc (hidden link), 4 segments",
+   "why": "R69 (user 28.11 'Да, внести все', sheet q-t13b3i-J-c4228-U16.8 variant A; link 7 assumed, not visible): from t0431 under the 'T' of TR31 to the top of +14V t0573 (506.10, 285.04) along the TR31 outline arc, 3.84 mm. NOT visible on either scan: beside the 0.24-0.36 mm line only one-pixel edges (right 128-209, left 116-212, the same as the line over paper elsewhere, e.g. R163 lead line), beyond them paper (300 x 507.04-507.64 >= 228 rows 281.68-284.44; 400 white 3.9 mm). A Roland strip could be here only if <= 0.4 mm wide and exactly under the line. Rests on: the Roland stub t0275 is otherwise a dead end heading here; Rev-A +14V runs x 506.6-506.8 from y 275 to 284 and on to U16.8; TR37 collector must have +14V. Added 1.41 mm2: 300 ink 1.05 / 130-207 0.29 / paper 0.000; 400 white 0.36. | R69 (user 28.11 'Да, внести все': package u16 / c4228, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-u16 (28.11, Opus 5.5 xhigh, read only): pixel maps work/task-13b/r67/u16/maps/*.txt (300 raw values tools/rawpix.py, ctrl/e19_pix.py; 400 b/w K/.); geometry work/task-13b/r67/u16/tools/geo.py on v-10 (sc.repair.apply in memory), plans/plan-N-arcA*.out.json; pcbnew what_if maps/whatif-*.txt; sheet img/q-t13b3i-J-c4228-U16.8.png",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67u16-b-tr31-arc-3",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    506.5,
+    283.95
+   ],
+   "b": [
+    506.12,
+    284.75
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+14V"
+   ],
+   "what": "+14V: under the TR31 outline arc (hidden link), 4 segments",
+   "why": "R69 (user 28.11 'Да, внести все', sheet q-t13b3i-J-c4228-U16.8 variant A; link 7 assumed, not visible): from t0431 under the 'T' of TR31 to the top of +14V t0573 (506.10, 285.04) along the TR31 outline arc, 3.84 mm. NOT visible on either scan: beside the 0.24-0.36 mm line only one-pixel edges (right 128-209, left 116-212, the same as the line over paper elsewhere, e.g. R163 lead line), beyond them paper (300 x 507.04-507.64 >= 228 rows 281.68-284.44; 400 white 3.9 mm). A Roland strip could be here only if <= 0.4 mm wide and exactly under the line. Rests on: the Roland stub t0275 is otherwise a dead end heading here; Rev-A +14V runs x 506.6-506.8 from y 275 to 284 and on to U16.8; TR37 collector must have +14V. Added 1.41 mm2: 300 ink 1.05 / 130-207 0.29 / paper 0.000; 400 white 0.36. | R69 (user 28.11 'Да, внести все': package u16 / c4228, variant A of its sheet; R67: F.Cu only for Roland's J)",
+   "checked": "Task 13b-r67-u16 (28.11, Opus 5.5 xhigh, read only): pixel maps work/task-13b/r67/u16/maps/*.txt (300 raw values tools/rawpix.py, ctrl/e19_pix.py; 400 b/w K/.); geometry work/task-13b/r67/u16/tools/geo.py on v-10 (sc.repair.apply in memory), plans/plan-N-arcA*.out.json; pcbnew what_if maps/whatif-*.txt; sheet img/q-t13b3i-J-c4228-U16.8.png",
+   "user_ok": "R69"
+  },
+  {
+   "id": "r67u16-tr30-0",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    492.45,
+    272.45
+   ],
+   "b": [
+    494.3,
+    274.62
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+14V"
+   ],
+   "what": "+14V: new B.Cu bridge (R68) from the tongue of the TR30 island (t0214, Q30.1 + R145.2) to the +14V triangle under the J of J-4228 itself (segment 0 of 3)",
+   "why": "R68 (user 28.11, 'вроде так надо' on the 'после' panel of sheet q-t13b3i-J-Q30.1-U16.8, variant B): the TR30 island has no Roland path (paper on all sides on both scans), the F.Cu wire t13b3i-J-Q30.1-U16.8 is replaced by new bottom copper. Led to the triangle itself (t0200.002), not only to the Roland piece left of 'R' (that piece hangs on our t0243 over paper). Points 492.45,272.45 -> 494.30,274.62 -> 499.60,274.55 -> 501.35,273.30, w 0.4, 10.3 mm. New copper on paper (300 paper 2.0 mm2, 400 white 2.6 mm2 of 3.06 mm2 added); smallest clearance 0.357 mm to Net-(J1-Pin_3) (t0086 U bottom) at (497.72, 274.38). | R68 + R69 (user 28.11: u16 / TR30 bottom-layer bridge, led to the +14V triangle)",
+   "checked": "Task 13b-r67-u16 (28.11, Opus 5.5 xhigh, read only): pixel maps work/task-13b/r67/u16/maps/*.txt (300 raw values tools/rawpix.py, ctrl/e19_pix.py; 400 b/w K/.); geometry work/task-13b/r67/u16/tools/geo.py on v-10 (sc.repair.apply in memory), plans/plan-N-arcA*.out.json; pcbnew what_if maps/whatif-*.txt; sheet img/q-t13b3i-J-c4228-U16.8.png",
+   "user_ok": "R68+R69"
+  },
+  {
+   "id": "r67u16-tr30-1",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    494.3,
+    274.62
+   ],
+   "b": [
+    499.6,
+    274.55
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+14V"
+   ],
+   "what": "+14V: new B.Cu bridge (R68) from the tongue of the TR30 island (t0214, Q30.1 + R145.2) to the +14V triangle under the J of J-4228 itself (segment 1 of 3)",
+   "why": "R68 (user 28.11, 'вроде так надо' on the 'после' panel of sheet q-t13b3i-J-Q30.1-U16.8, variant B): the TR30 island has no Roland path (paper on all sides on both scans), the F.Cu wire t13b3i-J-Q30.1-U16.8 is replaced by new bottom copper. Led to the triangle itself (t0200.002), not only to the Roland piece left of 'R' (that piece hangs on our t0243 over paper). Points 492.45,272.45 -> 494.30,274.62 -> 499.60,274.55 -> 501.35,273.30, w 0.4, 10.3 mm. New copper on paper (300 paper 2.0 mm2, 400 white 2.6 mm2 of 3.06 mm2 added); smallest clearance 0.357 mm to Net-(J1-Pin_3) (t0086 U bottom) at (497.72, 274.38). | R68 + R69 (user 28.11: u16 / TR30 bottom-layer bridge, led to the +14V triangle)",
+   "checked": "Task 13b-r67-u16 (28.11, Opus 5.5 xhigh, read only): pixel maps work/task-13b/r67/u16/maps/*.txt (300 raw values tools/rawpix.py, ctrl/e19_pix.py; 400 b/w K/.); geometry work/task-13b/r67/u16/tools/geo.py on v-10 (sc.repair.apply in memory), plans/plan-N-arcA*.out.json; pcbnew what_if maps/whatif-*.txt; sheet img/q-t13b3i-J-c4228-U16.8.png",
+   "user_ok": "R68+R69"
+  },
+  {
+   "id": "r67u16-tr30-2",
+   "window": "board",
+   "kind": "bridge",
+   "frame": "roland_mm",
+   "a": [
+    499.6,
+    274.55
+   ],
+   "b": [
+    501.35,
+    273.3
+   ],
+   "width_mm": 0.4,
+   "comp": null,
+   "nets": [
+    "+14V"
+   ],
+   "what": "+14V: new B.Cu bridge (R68) from the tongue of the TR30 island (t0214, Q30.1 + R145.2) to the +14V triangle under the J of J-4228 itself (segment 2 of 3)",
+   "why": "R68 (user 28.11, 'вроде так надо' on the 'после' panel of sheet q-t13b3i-J-Q30.1-U16.8, variant B): the TR30 island has no Roland path (paper on all sides on both scans), the F.Cu wire t13b3i-J-Q30.1-U16.8 is replaced by new bottom copper. Led to the triangle itself (t0200.002), not only to the Roland piece left of 'R' (that piece hangs on our t0243 over paper). Points 492.45,272.45 -> 494.30,274.62 -> 499.60,274.55 -> 501.35,273.30, w 0.4, 10.3 mm. New copper on paper (300 paper 2.0 mm2, 400 white 2.6 mm2 of 3.06 mm2 added); smallest clearance 0.357 mm to Net-(J1-Pin_3) (t0086 U bottom) at (497.72, 274.38). | R68 + R69 (user 28.11: u16 / TR30 bottom-layer bridge, led to the +14V triangle)",
+   "checked": "Task 13b-r67-u16 (28.11, Opus 5.5 xhigh, read only): pixel maps work/task-13b/r67/u16/maps/*.txt (300 raw values tools/rawpix.py, ctrl/e19_pix.py; 400 b/w K/.); geometry work/task-13b/r67/u16/tools/geo.py on v-10 (sc.repair.apply in memory), plans/plan-N-arcA*.out.json; pcbnew what_if maps/whatif-*.txt; sheet img/q-t13b3i-J-c4228-U16.8.png",
+   "user_ok": "R68+R69"
   }
  ],
  "pad_fix": [

@@ -161,7 +161,8 @@ def test_orig_composition_482():
         want = (o.get("d_mm", jv.get("d_mm", W.VIA_D)), o.get("drill_mm", jv.get("drill_mm", W.VIA_DRILL)))
         assert (v["d"], v["drill"]) == want, v
         assert (v["d"] - v["drill"]) / 2 >= 0.2 - 1e-9                          # ring (JLCPCB: >= 0.18 absolute)
-    assert len(jvias) == 59 and set(jv.get("override", {})) <= {v["of"] for v in jvias}
+    # Task 13b-r69-b (R69): 59 -> 60 = -2 (wire t13b-J-15v-r26 dropped) +2 (drawn J1, r67l-e9-J1) +1 (J-4228, r67u16-J-4228)
+    assert len(jvias) == 60 and set(jv.get("override", {})) <= {v["of"] for v in jvias}
     # Task 13b-D (RV2, controller 24.11): pads on 1#2 / 2#1 / 3#2 only
     rv2 = next(f for f in doc["footprints"] if f["ref"] == "RV2")
     assert sorted((q["num"], q.get("id")) for q in rv2["pads"] if not q.get("drop")) == [
