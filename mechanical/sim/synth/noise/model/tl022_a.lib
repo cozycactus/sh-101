@@ -1,0 +1,6 @@
+* Isolated channel A of U12, using the shared TI TL022C macromodel.
+* XML pin order: 1 OUTA, 2 -INA, 3 +INA, 4 VEE, 8 VCC.
+* Requires common/models/tl022.lib. For the full U12 use TL022_DUAL once.
+.subckt TL022_A_BEH outa ina_n ina_p vee vcc
+XA ina_p ina_n vcc vee outa TL022C
+.ends TL022_A_BEH

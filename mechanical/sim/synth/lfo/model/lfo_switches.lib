@@ -1,0 +1,32 @@
+* Fixed contact states. Ports follow XML electrical pin numbers.
+* S2 mounting holes MH1/MH2 have no electrical contacts.
+.subckt S2_TRIANGLE_BEH p1 p2 p3 p4 p5 p6 p7 p8 p9 p10
+R1 p1 p5 1m
+R2 p10 p9 1m
+.ends S2_TRIANGLE_BEH
+
+.subckt S2_SQUARE_BEH p1 p2 p3 p4 p5 p6 p7 p8 p9 p10
+R2 p10 p8 1m
+.ends S2_SQUARE_BEH
+
+.subckt S2_RANDOM_BEH p1 p2 p3 p4 p5 p6 p7 p8 p9 p10
+R1 p1 p3 1m
+R2 p10 p7 1m
+.ends S2_RANDOM_BEH
+
+.subckt S2_NOISE_BEH p1 p2 p3 p4 p5 p6 p7 p8 p9 p10
+R1 p1 p2 1m
+R2 p10 p6 1m
+.ends S2_NOISE_BEH
+
+.subckt SW4_LFO_BEH p1 p2 p3 p4
+R1 p3 p1 1m
+.ends SW4_LFO_BEH
+
+.subckt SW4_MAN_BEH p1 p2 p3 p4
+R1 p3 p2 1m
+.ends SW4_MAN_BEH
+
+.subckt SW4_ENV_BEH p1 p2 p3 p4
+R1 p3 p4 1m
+.ends SW4_ENV_BEH

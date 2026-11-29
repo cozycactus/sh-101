@@ -1,0 +1,15 @@
+* Selected Q23 stand-in for its reverse-biased emitter-base junction.
+* XML pin order: 1 emitter, 2 collector, 3 base.
+* Requires common/models/discrete.lib for the generic forward BJT.
+.subckt 2SC945_NOISE_BEH e c b
+* At BV the R84 feed from +14 V gives about 5.5 uA.
+* NA is sample sigma; linear interpolation gives sqrt(2/3)*NA RMS.
+Vav e avalanche DC 0 AC 0 TRNOISE(245u 5u 0 0 0 0 0)
+Xjunction e c b avalanche 2SC945_AVALANCHE
+.ends 2SC945_NOISE_BEH
+
+.subckt 2SC945_AVALANCHE e c b avalanche
+Qforward c b e Q2SC945
+Dav b avalanche DQ23_AV
+.model DQ23_AV D(IS=1e-18 BV=8.5 IBV=5.5u)
+.ends 2SC945_AVALANCHE

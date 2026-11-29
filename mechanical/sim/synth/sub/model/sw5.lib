@@ -1,0 +1,7 @@
+* XML order: 1 = -1 oct, 2 = -2 oct square, 3 = common, 4 = diode summer.
+* Set sel to the closed throw's physical pin (1, 2 or 4).
+.subckt SP3T_BEH OCT1 OCT2 COM DIODE_OR params: sel=1
+R1 OCT1 COM {sel == 1 ? 1m : 1e12}
+R2 OCT2 COM {sel == 2 ? 1m : 1e12}
+R4 DIODE_OR COM {sel == 4 ? 1m : 1e12}
+.ends SP3T_BEH

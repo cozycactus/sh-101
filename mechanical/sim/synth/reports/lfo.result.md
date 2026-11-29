@@ -1,0 +1,7 @@
+Симуляция LFO по XML выполнена. **Скрипт возвращает код 1**: на точном медленном упоре RV10 модель TL022 останавливается. За 65 с фронтов `/CLK` нет, в том числе при половинном шаге расчёта.
+
+- При отходе от упора на 0,1–0,2% сопротивления дорожки получено **0,083–0,122 Гц**. На условной середине логарифмического хода (10% дорожки) — **3,154 Гц**, на быстром упоре — **33,055 Гц** при паспортных 30 Гц.
+- При генерации `/CLK` даёт **4,804 / 0,0169 В** против **4,80 / 0 В** в стенде ENV. Треугольник, меандр, инверсия T1 и сброс через P24 подтверждены. При обрыве R32.1 в копии данных LFO продолжает работать, а фронты `/CLK` исчезают.
+- **RV10 — RATE.** RV12 и SW4 управляют PWM. RANDOM проходит через ЦАП и удерживается на C29. Аналоговый шум с P60 идёт в отдельное положение NOISE переключателя S2.
+
+[Отчёт](/Users/ruslanmigirov/cozycactus/sh-101/mechanical/sim/synth/reports/lfo.md) · [Скрипт](/Users/ruslanmigirov/cozycactus/sh-101/mechanical/sim/synth/lfo/run_lfo.py) · [CSV](/Users/ruslanmigirov/cozycactus/sh-101/mechanical/sim/synth/lfo/results/lfo.csv) · [Осциллограммы](/Users/ruslanmigirov/cozycactus/sh-101/mechanical/sim/synth/lfo/plots/lfo.png) · [Подключение моделей](/Users/ruslanmigirov/cozycactus/sh-101/mechanical/sim/synth/lfo/README.md)

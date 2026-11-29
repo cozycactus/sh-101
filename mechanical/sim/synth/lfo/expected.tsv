@@ -1,0 +1,105 @@
+# Board	Ref	XML value	Pin=XML net (one field per pin)
+synth	U3	TL022	1=Net-(J14-Pin_2)	2=Net-(Q4-E)	3=+5V	4=-5V	5=Net-(U3B-+)	6=Net-(U3B--)	7=Net-(J15-Pin_9)	8=+15V
+synth	C9	100n	1=Net-(J14-Pin_2)	2=Net-(Q4-E)
+synth	C10	1u 50v	1=GNDPWR	2=-5V
+synth	C15	10n	1=/CLK	2=GNDPWR
+synth	D9	1N4148	1=Net-(D9-K)	2=Net-(D9-A)
+synth	D10	1N4148	1=Net-(D10-K)	2=Net-(D10-A)
+synth	Q4	2SC1815	1=Net-(Q4-E)	2=Net-(D9-K)	3=Net-(Q4-B)
+synth	Q5	2SC1815	1=GNDPWR	2=Net-(Q5-C)	3=Net-(Q5-B)
+synth	Q6	2SC1815	1=GNDPWR	2=Net-(Q5-C)	3=Net-(Q6-B)
+synth	Q7	2SC1815	1=GNDPWR	2=Net-(D10-A)	3=Net-(Q7-B)
+synth	Q8	2SC1815	1=GNDPWR	2=/CLK	3=Net-(Q8-B)
+synth	R15	120k	1=Net-(J15-Pin_8)	2=Net-(Q4-E)
+synth	R16	15k	1=Net-(J15-Pin_9)	2=Net-(D9-A)
+synth	R17	47k	1=Net-(Q4-B)	2=Net-(D10-K)
+synth	R24	82k	1=+15V	2=Net-(D10-A)
+synth	R25	33k	1=GNDPWR	2=Net-(Q5-B)
+synth	R26	220k	1=Net-(D10-A)	2=Net-(Q6-B)
+synth	R28	220k	1=Net-(Q5-B)	2=Net-(J15-Pin_9)
+synth	R29	10k	1=Net-(Q5-C)	2=Net-(U3B--)
+synth	R30	10k	1=Net-(U3B-+)	2=Net-(J14-Pin_2)
+synth	R31	47k	1=Net-(Q5-C)	2=Net-(J15-Pin_11)
+synth	R32	220k	1=Net-(J15-Pin_9)	2=Net-(Q8-B)
+synth	R33	100k	1=+9V	2=/CLK
+synth	R34	33k	1=Net-(Q8-B)	2=GNDPWR
+synth	R35	47k	1=Net-(Q5-C)	2=+15V
+synth	R36	100k	1=Net-(U6-P24)	2=Net-(Q7-B)
+synth	U4	TL022	1=Net-(D7-A)	2=Net-(U4A--)	3=Net-(U4A-+)	4=-5V	5=Net-(D13-K)	6=Net-(J14-Pin_6)	7=Net-(J14-Pin_6)	8=+15V
+synth	R18	10k	1=+9V	2=Net-(U4A--)
+synth	R27	56k	1=Net-(Q5-C)	2=Net-(U4A-+)
+synth	R37	120k	1=Net-(R37-Pad1)	2=Net-(U4A-+)
+synth	R38	12k	1=GNDPWR	2=Net-(R37-Pad1)
+synth	D7	1N4148	1=Net-(D7-K)	2=Net-(D7-A)
+synth	D13	1N4148	1=Net-(D13-K)	2=GNDPWR
+synth	D14	1N4148	1=+9V	2=Net-(D13-K)
+synth	R39	1k	1=/CV_IN	2=Net-(D13-K)
+synth	Q11	2SC1815	1=GNDPWR	2=/CPU_T1	3=Net-(Q11-B)
+synth	R45	100k	1=/CLK_IN	2=Net-(Q11-B)
+synth	R46	33k	1=GNDPWR	2=Net-(Q11-B)
+synth	R134	100k	1=/CPU_T1	2=+5V
+synth	U10	~	1=Net-(U10-0Y)	2=Net-(U10-2Y)	3=Net-(U10-Y-COM)	4=unconnected-(U10-3Y-Pad4)	5=Net-(U10-1Y)	6=GNDPWR	7=-5V	8=GNDPWR	9=Net-(U10-B)	10=Net-(U10-A)	11=GNDPWR	12=GNDPWR	13=GNDPWR	14=GNDPWR	15=GNDPWR	16=Net-(U10-Vdd)
+synth	U11	TL062	1=Net-(J11-Pin_7)	2=Net-(U11A--)	3=Net-(U10-2Y)	4=-5V	5=Net-(U10-1Y)	6=Net-(U11B--)	7=Net-(U11B--)	8=+14V
+synth	R72	220	1=Net-(U10-Y-COM)	2=Net-(C65-Pad2)
+synth	R74	15k	1=+14V	2=Net-(U10-Vdd)
+synth	R75	3k3	1=Net-(U10-Vdd)	2=+5V
+synth	R81	100k	1=Net-(U11A--)	2=GNDPWR
+synth	R82	100k	1=Net-(J11-Pin_7)	2=Net-(U11A--)
+synth	C27	1u 50v	1=Net-(U10-Vdd)	2=GNDPWR
+synth	C28	15n	1=GNDPWR	2=Net-(U10-1Y)
+synth	C29	15n	1=GNDPWR	2=Net-(U10-2Y)
+synth	C30	15n	1=GNDPWR	2=Net-(U10-0Y)
+synth	P4	P_wire	1=Net-(D7-K)
+synth	P8	P_wire	1=Net-(J15-Pin_8)
+synth	P9	P_wire	1=Net-(J15-Pin_9)
+synth	P10	P_wire	1=Net-(J14-Pin_2)
+synth	P11	P_wire	1=Net-(J15-Pin_11)
+synth	P47	P_wire	1=Net-(J11-Pin_6)
+synth	P48	P_wire	1=Net-(J11-Pin_7)
+synth	P59	P_wire	1=Net-(J5-Pin_3)
+synth	P60	P_wire	1=Net-(J5-Pin_4)
+synth	P82	P_wire	1=/CPU_T1
+synth	P85	P_wire	1=Net-(J1-Pin_3)
+synth	P98	P_wire	1=/CV_IN
+synth	P100	P_wire	1=/CLK
+synth	P101	P_wire	1=/CLK_IN
+control	RV10	100kA	1=Net-(R168-Pad1)	2=Net-(J1-Pin_8)	3=Net-(D35-A)
+control	R168	220	1=Net-(R168-Pad1)	2=+5V
+control	S2	2P4T	1=Net-(J1-Pin_11)	2=Net-(S2-NC_1)	3=Net-(S2-NC_1)	4=unconnected-(S2-NO_2-Pad4)	5=Net-(S2-NC_1)	6=Net-(S2-NC_2)	7=Net-(S2-NO_4)	8=Net-(J1-Pin_11)	9=Net-(S2-NO_6)	10=Net-(S2-COMMON_2)	MH1=unconnected-(S2-PadMH1)	MH2=unconnected-(S2-PadMH2)
+control	R169	47k	1=+5V	2=Net-(S2-NC_1)
+control	R170	47k	1=Net-(J1-Pin_10)	2=Net-(S2-NO_6)
+control	R175	33k	1=Net-(J11-Pin_7)	2=Net-(S2-NO_4)
+control	R188	47k	1=Net-(S2-COMMON_2)	2=+5V
+control	C60	10n	1=Net-(S2-NC_2)	2=GNDPWR
+control	C61	10u 16V BP	1=Net-(C61-Pad1)	2=Net-(J2-Pin_4)
+control	R172	1k	1=Net-(C61-Pad1)	2=Net-(S2-NC_2)
+control	R173	100k	1=+5V	2=Net-(C61-Pad1)
+control	R174	2M2	1=GNDPWR	2=Net-(C61-Pad1)
+control	D35	D	1=Net-(D35-K)	2=Net-(D35-A)
+control	R171	120k	1=Net-(D35-K)	2=Net-(Q40-B)
+control	D36	LED	1=Net-(D36-K)	2=Net-(D36-A)
+control	D37	LED	1=Net-(D36-A)	2=Net-(D37-A)
+control	Q38	2SC1815	1=Net-(D36-A)	2=Net-(D37-A)	3=Net-(Q38-B)
+control	Q39	2SA1015	1=Net-(Q39-E)	2=Net-(D37-A)	3=Net-(Q39-B)
+control	Q40	2SC1815	1=Net-(D36-K)	2=Net-(D36-A)	3=Net-(Q40-B)
+control	R13	47k	1=Net-(J1-Pin_3)	2=Net-(Q39-B)
+control	R14	270	1=Net-(J1-Pin_3)	2=Net-(Q39-E)
+control	R167	220k	1=Net-(Q39-B)	2=GNDPWR
+control	R198	120k	1=Net-(Q38-B)	2=Net-(J1-Pin_4)
+control	SW4	SP3T	1=Net-(R176-Pad1)	2=Net-(R178-Pad2)	3=Net-(RV12-Pad3)	4=Net-(R190-Pad2)
+control	RV12	100kB	1=+5V	2=Net-(J2-Pin_3)	3=Net-(RV12-Pad3)
+control	R176	82k	1=Net-(R176-Pad1)	2=Net-(J1-Pin_10)
+control	R177	150k	1=+14V	2=Net-(R176-Pad1)
+control	R178	120k	1=+14V	2=Net-(R178-Pad2)
+control	R190	18k	1=Net-(J6-Pin_3)	2=Net-(R190-Pad2)
+control	P4	P_wire	1=Net-(J1-Pin_4)
+control	P8	P_wire	1=Net-(J1-Pin_8)
+control	P9	P_wire	1=Net-(D35-A)
+control	P10	P_wire	1=Net-(J1-Pin_10)
+control	P11	P_wire	1=Net-(J1-Pin_11)
+control	P47	P_wire	1=Net-(D36-K)
+control	P48	P_wire	1=Net-(J11-Pin_7)
+control	P59	P_wire	1=Net-(J2-Pin_3)
+control	P60	P_wire	1=Net-(J2-Pin_4)
+control	P82	P_wire	1=Net-(J5-Pin_9)
+control	P85	P_wire	1=Net-(J6-Pin_3)

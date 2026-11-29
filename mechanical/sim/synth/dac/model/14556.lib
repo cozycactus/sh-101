@@ -1,0 +1,18 @@
+* HD14556B, pins 1..16. Both enables and all decoded outputs active low.
+* A is the least significant address on each side.
+.subckt HD14556B_BEH ea aa ba q0a q1a q2a q3a vss q3b q2b q1b q0b bb ab eb vdd
+Xa ea aa ba q0a q1a q2a q3a vdd vss DEC14556
+Xb eb ab bb q0b q1b q2b q3b vdd vss DEC14556
+.ends HD14556B_BEH
+
+.subckt DEC14556 e a b q0 q1 q2 q3 vdd vss
+* Smooth the transition around half supply without changing logic levels.
+.func logic14556(x) {max(0,min(1,0.5+x/0.1))}
+Be en 0 V=1-logic14556(V(e,vss)-0.5*V(vdd,vss))
+Ba a_bit 0 V=logic14556(V(a,vss)-0.5*V(vdd,vss))
+Bb b_bit 0 V=logic14556(V(b,vss)-0.5*V(vdd,vss))
+Bq0 q0 vss V=V(vdd,vss)*(1-V(en)*(1-V(a_bit))*(1-V(b_bit)))
+Bq1 q1 vss V=V(vdd,vss)*(1-V(en)*V(a_bit)*(1-V(b_bit)))
+Bq2 q2 vss V=V(vdd,vss)*(1-V(en)*(1-V(a_bit))*V(b_bit))
+Bq3 q3 vss V=V(vdd,vss)*(1-V(en)*V(a_bit)*V(b_bit))
+.ends DEC14556

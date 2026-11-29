@@ -1,0 +1,27 @@
+* Dual positive-edge D flip-flop. Physical XML pins 1..14, CD4013B pinout.
+.subckt 4013_BEH QA NQA CLKA RA DA SA VSS SB DB RB CLKB NQB QB VDD
+* Q/Qbar connect back to the caller's XML nets, including toggle feedback.
+* The ideal 50% input threshold and rail-scaled outputs follow VDD/VSS.
+* No input clamps, supply current, drive limits or characterized timing.
+Bda norm_da 0 V=V(DA,VSS)/max(V(VDD,VSS),1m)
+Bca norm_ca 0 V=V(CLKA,VSS)/max(V(VDD,VSS),1m)
+Bsa norm_sa 0 V=V(SA,VSS)/max(V(VDD,VSS),1m)
+Bra norm_ra 0 V=V(RA,VSS)/max(V(VDD,VSS),1m)
+Bdb norm_db 0 V=V(DB,VSS)/max(V(VDD,VSS),1m)
+Bcb norm_cb 0 V=V(CLKB,VSS)/max(V(VDD,VSS),1m)
+Bsb norm_sb 0 V=V(SB,VSS)/max(V(VDD,VSS),1m)
+Brb norm_rb 0 V=V(RB,VSS)/max(V(VDD,VSS),1m)
+Ainputs [norm_da norm_ca norm_sa norm_ra norm_db norm_cb norm_sb norm_rb]
++ [d_a clk_a s_a r_a d_b clk_b s_b r_b] 4013_adc
+Afirst d_a clk_a s_a r_a q_a nq_a 4013_dff
+Asecond d_b clk_b s_b r_b q_b nq_b 4013_dff
+Aoutputs [q_a nq_a q_b nq_b] [unit_qa unit_nqa unit_qb unit_nqb] 4013_dac
+Bqa QA VSS V=V(unit_qa)*V(VDD,VSS)
+Bnqa NQA VSS V=V(unit_nqa)*V(VDD,VSS)
+Bqb QB VSS V=V(unit_qb)*V(VDD,VSS)
+Bnqb NQB VSS V=V(unit_nqb)*V(VDD,VSS)
+.model 4013_adc adc_bridge(in_low=0.5 in_high=0.5 rise_delay=1n fall_delay=1n)
+.model 4013_dff d_dff(clk_delay=100n set_delay=100n reset_delay=100n
++ rise_delay=10n fall_delay=10n ic=0)
+.model 4013_dac dac_bridge(out_low=0 out_high=1 out_undef=0.5 t_rise=20n t_fall=20n)
+.ends 4013_BEH

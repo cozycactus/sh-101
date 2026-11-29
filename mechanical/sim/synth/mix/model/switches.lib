@@ -1,0 +1,19 @@
+* Static contacts. POS is the numbered position, 1 = fully CCW on Grayhill.
+* Electrical ports follow XML pin numbers. Unplated MH1/MH2 are mechanical.
+.subckt ROTARY_2P4T_BEH p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 params: POS=1 RON=1m ROFF=1e12
+R12 p1 p2 {ternary_fcn(POS==4,RON,ROFF)}
+R13 p1 p3 {ternary_fcn(POS==3,RON,ROFF)}
+R14 p1 p4 {ternary_fcn(POS==2,RON,ROFF)}
+R15 p1 p5 {ternary_fcn(POS==1,RON,ROFF)}
+R106 p10 p6 {ternary_fcn(POS==4,RON,ROFF)}
+R107 p10 p7 {ternary_fcn(POS==3,RON,ROFF)}
+R108 p10 p8 {ternary_fcn(POS==2,RON,ROFF)}
+R109 p10 p9 {ternary_fcn(POS==1,RON,ROFF)}
+.ends ROTARY_2P4T_BEH
+
+* SW4: POS=1 LFO, 2 MAN, 3 ENV. SW5: POS=1, 2, 3 from top to bottom.
+.subckt SLIDE_SP3T_BEH p1 p2 p3 p4 params: POS=2 RON=1m ROFF=1e12
+R31 p3 p1 {ternary_fcn(POS==1,RON,ROFF)}
+R32 p3 p2 {ternary_fcn(POS==2,RON,ROFF)}
+R34 p3 p4 {ternary_fcn(POS==3,RON,ROFF)}
+.ends SLIDE_SP3T_BEH

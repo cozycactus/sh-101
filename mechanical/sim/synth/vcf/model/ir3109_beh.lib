@@ -1,0 +1,22 @@
+* IR3109 behavioral model. Physical pins 1-16, in XML order.
+* 1 REF, 8 GND, 9 CV, 16 VDD; triples are IN, CAP, OUT.
+* The external RC network sets the four poles and closes the resonance loop.
+.subckt IR3109_BEH ref in1 cap1 out1 in2 cap2 out2 gnd cv in3 cap3 out3 in4 cap4 out4 vdd
++ params: iref=1u imax=1m
+* Generic matched-BJT exponential control. v(ibias) represents amperes.
+* iref is an uncalibrated model normalization at CV=REF, not a Roland datum.
+* CV input loading is represented only by a numerical DC path.
+Rcontrol cv ref 1G
+Bbias ibias gnd V={min(imax,iref*exp(min(40,v(ref,cv)/(8.617333262e-5*(temper+273.15)))))}
+Xota1 in1 cap1 out1 ref gnd vdd ibias IR3109_OTA_BEH
+Xota2 in2 cap2 out2 ref gnd vdd ibias IR3109_OTA_BEH
+Xota3 in3 cap3 out3 ref gnd vdd ibias IR3109_OTA_BEH
+Xota4 in4 cap4 out4 ref gnd vdd ibias IR3109_OTA_BEH
+.ends IR3109_BEH
+
+.subckt IR3109_OTA_BEH in cap out ref gnd vdd ibias
+* Inverting OTA: gm = I/(2*VT) at zero differential input.
+* Unity buffer: external 68k feedback closes each integrator.
+Bota cap ref I={v(ibias,gnd)*tanh(v(in,ref)/(2*8.617333262e-5*(temper+273.15)))}
+Bbuffer out gnd V={min(max(v(cap,gnd),0.2),max(0.2,v(vdd,gnd)-0.8))}
+.ends IR3109_OTA_BEH

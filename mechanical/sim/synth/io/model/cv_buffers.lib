@@ -1,0 +1,7 @@
+* Single-channel adapter. Ports are in ascending XML pin order: 4, 5, 6, 7, 8.
+* Include common/models/tl022.lib.
+
+* U4B uses the locally available TI TL022C implementation.
+.subckt TL022_B_ADAPTER vee in_p in_n out vcc
+XB in_p in_n vcc vee out TL022C
+.ends TL022_B_ADAPTER

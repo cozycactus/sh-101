@@ -1,0 +1,5 @@
+* TH1 surrogate for a fixed-temperature sensitivity test, XML pins 1, 2.
+* rth is adjustable because the XML contains only "Thermistor".
+.subckt SDT1000_BEH p1 p2 params: rth=1k
+Rth p1 p2 {rth}
+.ends SDT1000_BEH

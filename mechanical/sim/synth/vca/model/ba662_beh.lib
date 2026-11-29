@@ -1,0 +1,14 @@
+* BA662A functional proxy. Physical pin order 1..9 (XML U15).
+* 1 Iabc, 2 IN-, 3 IN+, 4 REF, 5 GND, 6 OTA OUT, 7 BUFFER IN,
+* 8 BUFFER OUT, 9 VCC. Connect 6 and 7 externally as in the schematic.
+* Ideal differential pair: Iout = Iabc * tanh(Vdiff/(2*VT)).
+* Default VT is for 27 C. No measured BA662A scale, offset or bandwidth.
+.subckt BA662_BEH iabc in_n in_p ref gnd ota_out buf_in buf_out vcc params: vt=25.865m
+Vsense iabc bias 0
+Dbias bias gnd DBA662_BEH
+Bota gnd ota_out I={max(i(Vsense),0)*tanh(v(in_p,in_n)/(2*vt))}
+Dlo gnd ota_out DBA662_BEH
+Dhi ota_out vcc DBA662_BEH
+Bbuf buf_out ref V={min(max(v(buf_in,ref),v(gnd,ref)),v(vcc,ref))}
+.model DBA662_BEH D(IS=1e-14)
+.ends BA662_BEH

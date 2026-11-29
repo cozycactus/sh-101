@@ -1,0 +1,31 @@
+* Open Music Labs BA662 Clone, schematic dated 1.2.14.
+* Physical order: 1 IABC, 2 IN-, 3 IN+, 4 BIAS, 5 V-, 6 OTA OUT,
+* 7 BUFFER IN, 8 BUFFER OUT, 9 V+. Q8B has three open terminals.
+* Generic small-signal silicon BJT cards; not PMP4201/PMP5201.
+.subckt BA662_CLONE iabc in_n in_p bias_pin vminus ota_out buf_in buf_out vcc
+Vsense iabc ctrl 0
+Q1A tail ctrl vminus BA662_GENERIC_NPN
+Q1B ctrl ctrl vminus BA662_GENERIC_NPN
+Q2A left_col in_n tail BA662_GENERIC_NPN
+Q2B right_col in_p tail BA662_GENERIC_NPN
+Q3A left_col upper_left vcc BA662_GENERIC_PNP
+Q3B upper_left upper_left vcc BA662_GENERIC_PNP
+Q4A right_col upper_right vcc BA662_GENERIC_PNP
+Q4B upper_right upper_right vcc BA662_GENERIC_PNP
+Q5A sink_drive left_col upper_left BA662_GENERIC_PNP
+Q5B ota_out right_col upper_right BA662_GENERIC_PNP
+Q6A sink_drive lower_mirror vminus BA662_GENERIC_NPN
+Q6B lower_mirror lower_mirror vminus BA662_GENERIC_NPN
+Q7A vcc buf_in buf_drive BA662_GENERIC_NPN
+Q7B ota_out sink_drive lower_mirror BA662_GENERIC_NPN
+Q8A vminus buf_drive buf_out BA662_GENERIC_PNP
+Q9A buf_drive buf_bias vminus BA662_GENERIC_NPN
+Q9B buf_bias buf_bias vminus BA662_GENERIC_NPN
+R1 bias_pin buf_bias 47k
+R2 vcc buf_out 10k
+.ends BA662_CLONE
+
+.model BA662_GENERIC_NPN NPN(IS=1e-14 BF=150 BR=4 VAF=80 IKF=50m
++ RB=50 RC=1 RE=0.5 CJE=8p CJC=3p TF=0.4n TR=30n)
+.model BA662_GENERIC_PNP PNP(IS=1e-14 BF=120 BR=4 VAF=60 IKF=50m
++ RB=50 RC=1 RE=0.5 CJE=10p CJC=4p TF=0.6n TR=40n)

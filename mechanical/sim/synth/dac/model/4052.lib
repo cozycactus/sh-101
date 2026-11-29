@@ -1,0 +1,25 @@
+* 4052B, pins 1..16. Two bidirectional 4:1 analog banks.
+* Ideal decoding, fixed Ron/Roff, no charge injection or signal clamping.
+.subckt 4052B_BEH y0 y2 ycom y3 y1 inh vee vss b a x3 x0 xcom x1 x2 vdd
+Bena en 0 V=1-u(V(inh,vss)-0.5*V(vdd,vss))
+* Continuous decode through the threshold avoids a zero-width feedback
+* discontinuity when the bit levels and VDD come from the same regulator.
+Baddr_a a_bit 0 V=max(0,min(1,0.5+(V(a,vss)-0.5*V(vdd,vss))/0.1))
+Baddr_b b_bit 0 V=max(0,min(1,0.5+(V(b,vss)-0.5*V(vdd,vss))/0.1))
+Bc0 c0 0 V=V(en)*(1-V(a_bit))*(1-V(b_bit))
+Bc1 c1 0 V=V(en)*V(a_bit)*(1-V(b_bit))
+Bc2 c2 0 V=V(en)*(1-V(a_bit))*V(b_bit)
+Bc3 c3 0 V=V(en)*V(a_bit)*V(b_bit)
+Xy0 ycom y0 c0 DAC4052_SW
+Xy1 ycom y1 c1 DAC4052_SW
+Xy2 ycom y2 c2 DAC4052_SW
+Xy3 ycom y3 c3 DAC4052_SW
+Xx0 xcom x0 c0 DAC4052_SW
+Xx1 xcom x1 c1 DAC4052_SW
+Xx2 xcom x2 c2 DAC4052_SW
+Xx3 xcom x3 c3 DAC4052_SW
+.ends 4052B_BEH
+
+.subckt DAC4052_SW p n ctrl
+Bsw p n I=V(p,n)*(1e-12+(1/125-1e-12)*V(ctrl))
+.ends DAC4052_SW

@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="748" viewBox="0 0 1220 748"><svg width="610" height="374" viewBox="0 0 610 374" role="img" x="0" y="0">
+<title>Усиление при GATE и ENV</title>
+<rect width="610" height="374" fill="#fff" />
+<defs><clipPath id="axes0"><rect x="102" y="62" width="478" height="212" /></clipPath></defs>
+<g font-family="system-ui, sans-serif" fill="#202d3b">
+<text x="102.00" y="34.00" font-size="22" text-anchor="start" font-weight="600">Усиление при GATE и ENV</text>
+<line x1="102.00" y1="62.00" x2="102.00" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="102.00" y="295.00" font-size="13" text-anchor="middle">-0,5</text>
+<line x1="197.60" y1="62.00" x2="197.60" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="197.60" y="295.00" font-size="13" text-anchor="middle">2,1</text>
+<line x1="293.20" y1="62.00" x2="293.20" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="293.20" y="295.00" font-size="13" text-anchor="middle">4,7</text>
+<line x1="388.80" y1="62.00" x2="388.80" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="388.80" y="295.00" font-size="13" text-anchor="middle">7,3</text>
+<line x1="484.40" y1="62.00" x2="484.40" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="484.40" y="295.00" font-size="13" text-anchor="middle">9,9</text>
+<line x1="580.00" y1="62.00" x2="580.00" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="580.00" y="295.00" font-size="13" text-anchor="middle">12,5</text>
+<line x1="102.00" y1="274.00" x2="580.00" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="278.00" font-size="13" text-anchor="end">-25</text>
+<line x1="102.00" y1="231.60" x2="580.00" y2="231.60" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="235.60" font-size="13" text-anchor="end">80</text>
+<line x1="102.00" y1="189.20" x2="580.00" y2="189.20" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="193.20" font-size="13" text-anchor="end">185</text>
+<line x1="102.00" y1="146.80" x2="580.00" y2="146.80" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="150.80" font-size="13" text-anchor="end">290</text>
+<line x1="102.00" y1="104.40" x2="580.00" y2="104.40" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="108.40" font-size="13" text-anchor="end">395</text>
+<line x1="102.00" y1="62.00" x2="580.00" y2="62.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="66.00" font-size="13" text-anchor="end">500</text>
+<line x1="102.00" y1="62.00" x2="102.00" y2="274.00" stroke="#8d9aaa" stroke-width="1" />
+<line x1="102.00" y1="274.00" x2="580.00" y2="274.00" stroke="#8d9aaa" stroke-width="1" />
+<text x="341.00" y="322.00" font-size="15" text-anchor="middle">Напряжение источника, В</text>
+<text x="25.00" y="168.00" font-size="15" text-anchor="middle" transform="rotate(-90 25 168.0)">Усиление, В/В</text>
+<path d="M304.23,263.90 L322.62,259.40 L341.00,248.48 L377.77,225.88 L414.54,203.29 L451.31,180.88 L488.08,158.68" fill="none" stroke="#1565c0" stroke-width="1.7" clip-path="url(#axes0)" />
+<line x1="102.0" y1="343.0" x2="122.0" y2="343.0" stroke="#1565c0" stroke-width="2" />
+<text x="129.00" y="347.00" font-size="13" text-anchor="start">ENV (P85)</text>
+<path d="M120.38,263.90 M561.62,78.81" fill="none" stroke="#bf4416" stroke-width="1.7" clip-path="url(#axes0)" />
+<circle cx="120.38" cy="263.90" r="2.8" fill="#bf4416" clip-path="url(#axes0)" />
+<circle cx="561.62" cy="78.81" r="2.8" fill="#bf4416" clip-path="url(#axes0)" />
+<line x1="341.0" y1="343.0" x2="361.0" y2="343.0" stroke="#bf4416" stroke-width="2" />
+<text x="368.00" y="347.00" font-size="13" text-anchor="start">GATE (P83)</text>
+</g>
+</svg><svg width="610" height="374" viewBox="0 0 610 374" role="img" x="610" y="0">
+<title>Малосигнальная АЧХ</title>
+<rect width="610" height="374" fill="#fff" />
+<defs><clipPath id="axes1"><rect x="102" y="62" width="478" height="212" /></clipPath></defs>
+<g font-family="system-ui, sans-serif" fill="#202d3b">
+<text x="102.00" y="34.00" font-size="22" text-anchor="start" font-weight="600">Малосигнальная АЧХ</text>
+<line x1="141.95" y1="62.00" x2="141.95" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="141.95" y="295.00" font-size="13" text-anchor="middle">10</text>
+<line x1="274.65" y1="62.00" x2="274.65" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="274.65" y="295.00" font-size="13" text-anchor="middle">100</text>
+<line x1="407.35" y1="62.00" x2="407.35" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="407.35" y="295.00" font-size="13" text-anchor="middle">1000</text>
+<line x1="540.05" y1="62.00" x2="540.05" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="540.05" y="295.00" font-size="13" text-anchor="middle">1e+04</text>
+<line x1="102.00" y1="274.00" x2="580.00" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="278.00" font-size="13" text-anchor="end">-12</text>
+<line x1="102.00" y1="231.60" x2="580.00" y2="231.60" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="235.60" font-size="13" text-anchor="end">-9,5</text>
+<line x1="102.00" y1="189.20" x2="580.00" y2="189.20" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="193.20" font-size="13" text-anchor="end">-7</text>
+<line x1="102.00" y1="146.80" x2="580.00" y2="146.80" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="150.80" font-size="13" text-anchor="end">-4,5</text>
+<line x1="102.00" y1="104.40" x2="580.00" y2="104.40" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="108.40" font-size="13" text-anchor="end">-2</text>
+<line x1="102.00" y1="62.00" x2="580.00" y2="62.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="66.00" font-size="13" text-anchor="end">0,5</text>
+<line x1="102.00" y1="62.00" x2="102.00" y2="274.00" stroke="#8d9aaa" stroke-width="1" />
+<line x1="102.00" y1="274.00" x2="580.00" y2="274.00" stroke="#8d9aaa" stroke-width="1" />
+<text x="341.00" y="322.00" font-size="15" text-anchor="middle">Частота, Гц</text>
+<text x="25.00" y="168.00" font-size="15" text-anchor="middle" transform="rotate(-90 25 168.0)">Относительно 1 кГц, дБ</text>
+<path d="M102.00,251.98 L141.95,166.61 L181.89,108.33 L205.26,89.72 L234.70,77.98 L274.65,72.41 L314.60,70.96 L367.40,70.54 L407.35,70.48 L447.30,70.47 L500.11,70.47 L540.05,70.50 L580.00,70.63" fill="none" stroke="#1565c0" stroke-width="1.7" clip-path="url(#axes1)" />
+<line x1="102.0" y1="343.0" x2="122.0" y2="343.0" stroke="#1565c0" stroke-width="2" />
+<text x="129.00" y="347.00" font-size="13" text-anchor="start">GATE ON</text>
+</g>
+</svg><svg width="610" height="374" viewBox="0 0 610 374" role="img" x="0" y="374">
+<title>Компрессия при увеличении входа</title>
+<rect width="610" height="374" fill="#fff" />
+<defs><clipPath id="axes2"><rect x="102" y="62" width="478" height="212" /></clipPath></defs>
+<g font-family="system-ui, sans-serif" fill="#202d3b">
+<text x="102.00" y="34.00" font-size="22" text-anchor="start" font-weight="600">Компрессия при увеличении входа</text>
+<line x1="102.00" y1="62.00" x2="102.00" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="102.00" y="295.00" font-size="13" text-anchor="middle">1</text>
+<line x1="341.00" y1="62.00" x2="341.00" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="341.00" y="295.00" font-size="13" text-anchor="middle">10</text>
+<line x1="580.00" y1="62.00" x2="580.00" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="580.00" y="295.00" font-size="13" text-anchor="middle">100</text>
+<line x1="102.00" y1="274.00" x2="580.00" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="278.00" font-size="13" text-anchor="end">-15,16</text>
+<line x1="102.00" y1="231.60" x2="580.00" y2="231.60" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="235.60" font-size="13" text-anchor="end">-12,13</text>
+<line x1="102.00" y1="189.20" x2="580.00" y2="189.20" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="193.20" font-size="13" text-anchor="end">-9,098</text>
+<line x1="102.00" y1="146.80" x2="580.00" y2="146.80" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="150.80" font-size="13" text-anchor="end">-6,065</text>
+<line x1="102.00" y1="104.40" x2="580.00" y2="104.40" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="108.40" font-size="13" text-anchor="end">-3,033</text>
+<line x1="102.00" y1="62.00" x2="580.00" y2="62.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="66.00" font-size="13" text-anchor="end">0</text>
+<line x1="102.00" y1="62.00" x2="102.00" y2="274.00" stroke="#8d9aaa" stroke-width="1" />
+<line x1="102.00" y1="274.00" x2="580.00" y2="274.00" stroke="#8d9aaa" stroke-width="1" />
+<text x="341.00" y="322.00" font-size="15" text-anchor="middle">Входная амплитуда, мВ пик</text>
+<text x="25.00" y="168.00" font-size="15" text-anchor="middle" transform="rotate(-90 25 168.0)">Относительно 1 мВ, дБ</text>
+<path d="M102.00,62.00 L173.95,62.03 L269.05,62.24 L341.00,63.86 L412.95,94.74 L508.05,191.53 L580.00,274.00" fill="none" stroke="#1565c0" stroke-width="1.7" clip-path="url(#axes2)" />
+<line x1="102.0" y1="343.0" x2="122.0" y2="343.0" stroke="#1565c0" stroke-width="2" />
+<text x="129.00" y="347.00" font-size="13" text-anchor="start">GATE ON, 1 кГц</text>
+</g>
+</svg><svg width="610" height="374" viewBox="0 0 610 374" role="img" x="610" y="374">
+<title>Выход при перегрузке</title>
+<rect width="610" height="374" fill="#fff" />
+<defs><clipPath id="axes3"><rect x="102" y="62" width="478" height="212" /></clipPath></defs>
+<g font-family="system-ui, sans-serif" fill="#202d3b">
+<text x="102.00" y="34.00" font-size="22" text-anchor="start" font-weight="600">Выход при перегрузке</text>
+<line x1="102.00" y1="62.00" x2="102.00" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="102.00" y="295.00" font-size="13" text-anchor="middle">0</text>
+<line x1="197.60" y1="62.00" x2="197.60" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="197.60" y="295.00" font-size="13" text-anchor="middle">0,1984</text>
+<line x1="293.20" y1="62.00" x2="293.20" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="293.20" y="295.00" font-size="13" text-anchor="middle">0,3969</text>
+<line x1="388.80" y1="62.00" x2="388.80" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="388.80" y="295.00" font-size="13" text-anchor="middle">0,5953</text>
+<line x1="484.40" y1="62.00" x2="484.40" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="484.40" y="295.00" font-size="13" text-anchor="middle">0,7937</text>
+<line x1="580.00" y1="62.00" x2="580.00" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="580.00" y="295.00" font-size="13" text-anchor="middle">0,9922</text>
+<line x1="102.00" y1="274.00" x2="580.00" y2="274.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="278.00" font-size="13" text-anchor="end">-6,139</text>
+<line x1="102.00" y1="231.60" x2="580.00" y2="231.60" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="235.60" font-size="13" text-anchor="end">-3,614</text>
+<line x1="102.00" y1="189.20" x2="580.00" y2="189.20" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="193.20" font-size="13" text-anchor="end">-1,089</text>
+<line x1="102.00" y1="146.80" x2="580.00" y2="146.80" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="150.80" font-size="13" text-anchor="end">1,436</text>
+<line x1="102.00" y1="104.40" x2="580.00" y2="104.40" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="108.40" font-size="13" text-anchor="end">3,961</text>
+<line x1="102.00" y1="62.00" x2="580.00" y2="62.00" stroke="#e1e7ee" stroke-width="1" />
+<text x="92.00" y="66.00" font-size="13" text-anchor="end">6,485</text>
+<line x1="102.00" y1="62.00" x2="102.00" y2="274.00" stroke="#8d9aaa" stroke-width="1" />
+<line x1="102.00" y1="274.00" x2="580.00" y2="274.00" stroke="#8d9aaa" stroke-width="1" />
+<text x="341.00" y="322.00" font-size="15" text-anchor="middle">Время, мс</text>
+<text x="25.00" y="168.00" font-size="15" text-anchor="middle" transform="rotate(-90 25 168.0)">Выход без DC, В</text>
+<path d="M102.00,170.80 L105.76,170.43 L109.53,170.05 L113.29,169.68 L117.06,169.30 L120.82,168.94 L124.58,168.57 L128.35,168.22 L132.11,167.87 L135.87,167.52 L139.64,167.19 L143.40,166.86 L147.17,166.55 L150.93,166.24 L154.69,165.95 L158.46,165.66 L162.22,165.39 L165.98,165.14 L169.75,164.89 L173.51,164.67 L177.28,164.45 L181.04,164.26 L184.80,164.07 L188.57,163.91 L192.33,163.76 L196.09,163.63 L199.86,163.52 L203.62,163.42 L207.39,163.34 L211.15,163.28 L214.91,163.24 L218.68,163.22 L222.44,163.22 L226.20,163.23 L229.97,163.26 L233.73,163.31 L237.50,163.38 L241.26,163.47 L245.02,163.58 L248.79,163.70 L252.55,163.84 L256.31,164.00 L260.08,164.17 L263.84,164.37 L267.61,164.57 L271.37,164.79 L275.13,165.03 L278.90,165.28 L282.66,165.54 L286.43,165.82 L290.19,166.11 L293.95,166.41 L297.72,166.72 L301.48,167.05 L305.24,167.38 L309.01,167.72 L312.77,168.06 L316.54,168.42 L320.30,168.78 L324.06,169.14 L327.83,169.51 L331.59,169.89 L335.35,170.26 L339.12,170.64 L342.88,171.02 L346.65,171.39 L350.41,171.77 L354.17,172.14 L357.94,172.52 L361.70,172.88 L365.46,173.25 L369.23,173.60 L372.99,173.95 L376.76,174.30 L380.52,174.63 L384.28,174.96 L388.05,175.27 L391.81,175.58 L395.57,175.87 L399.34,176.16 L403.10,176.43 L406.87,176.68 L410.63,176.93 L414.39,177.15 L418.16,177.37 L421.92,177.57 L425.69,177.75 L429.45,177.91 L433.21,178.06 L436.98,178.19 L440.74,178.31 L444.50,178.40 L448.27,178.48 L452.03,178.54 L455.80,178.58 L459.56,178.60 L463.32,178.61 L467.09,178.59 L470.85,178.56 L474.61,178.51 L478.38,178.44 L482.14,178.35 L485.91,178.24 L489.67,178.12 L493.43,177.98 L497.20,177.82 L500.96,177.65 L504.72,177.46 L508.49,177.25 L512.25,177.03 L516.02,176.79 L519.78,176.54 L523.54,176.28 L527.31,176.00 L531.07,175.71 L534.83,175.41 L538.60,175.10 L542.36,174.77 L546.13,174.44 L549.89,174.10 L553.65,173.76 L557.42,173.40 L561.18,173.04 L564.94,172.68 L568.71,172.31 L572.47,171.93 L576.24,171.56 L580.00,171.18" fill="none" stroke="#1565c0" stroke-width="1.7" clip-path="url(#axes3)" />
+<line x1="102.0" y1="343.0" x2="122.0" y2="343.0" stroke="#1565c0" stroke-width="2" />
+<text x="129.00" y="347.00" font-size="13" text-anchor="start">1 мВ пик</text>
+<path d="M102.00,189.84 L105.76,152.33 L109.53,116.03 L113.29,81.45 L117.06,64.82 L120.82,62.35 L124.58,62.23 L128.35,62.16 L132.11,62.14 L135.87,62.11 L139.64,62.09 L143.40,62.07 L147.17,62.06 L150.93,62.04 L154.69,62.04 L158.46,62.03 L162.22,62.03 L165.98,62.02 L169.75,62.02 L173.51,62.01 L177.28,62.02 L181.04,62.01 L184.80,62.01 L188.57,62.00 L192.33,62.01 L196.09,62.00 L199.86,62.01 L203.62,62.00 L207.39,62.01 L211.15,62.00 L214.91,62.01 L218.68,62.00 L222.44,62.01 L226.20,62.00 L229.97,62.01 L233.73,62.00 L237.50,62.01 L241.26,62.00 L245.02,62.01 L248.79,62.00 L252.55,62.01 L256.31,62.01 L260.08,62.01 L263.84,62.01 L267.61,62.02 L271.37,62.01 L275.13,62.02 L278.90,62.02 L282.66,62.03 L286.43,62.03 L290.19,62.04 L293.95,62.05 L297.72,62.07 L301.48,62.08 L305.24,62.10 L309.01,62.13 L312.77,62.18 L316.54,62.24 L320.30,62.35 L324.06,62.59 L327.83,71.91 L331.59,99.80 L335.35,135.92 L339.12,173.16 L342.88,210.81 L346.65,248.13 L350.41,269.18 L354.17,273.60 L357.94,273.77 L361.70,273.83 L365.46,273.88 L369.23,273.91 L372.99,273.93 L376.76,273.94 L380.52,273.96 L384.28,273.96 L388.05,273.97 L391.81,273.97 L395.57,273.98 L399.34,273.98 L403.10,273.99 L406.87,273.98 L410.63,273.99 L414.39,273.99 L418.16,274.00 L421.92,273.99 L425.69,274.00 L429.45,273.99 L433.21,274.00 L436.98,273.99 L440.74,274.00 L444.50,273.99 L448.27,274.00 L452.03,273.99 L455.80,274.00 L459.56,273.99 L463.32,274.00 L467.09,273.99 L470.85,274.00 L474.61,273.99 L478.38,274.00 L482.14,273.99 L485.91,274.00 L489.67,273.99 L493.43,274.00 L497.20,273.99 L500.96,274.00 L504.72,273.99 L508.49,273.99 L512.25,273.99 L516.02,273.99 L519.78,273.98 L523.54,273.99 L527.31,273.98 L531.07,273.98 L534.83,273.97 L538.60,273.97 L542.36,273.96 L546.13,273.95 L549.89,273.93 L553.65,273.92 L557.42,273.89 L561.18,273.86 L564.94,273.79 L568.71,273.69 L572.47,273.36 L576.24,259.68 L580.00,227.46" fill="none" stroke="#bf4416" stroke-width="1.7" clip-path="url(#axes3)" />
+<line x1="341.0" y1="343.0" x2="361.0" y2="343.0" stroke="#bf4416" stroke-width="2" />
+<text x="368.00" y="347.00" font-size="13" text-anchor="start">100 мВ пик</text>
+</g>
+</svg></svg>

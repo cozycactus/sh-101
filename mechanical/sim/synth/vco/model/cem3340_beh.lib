@@ -1,0 +1,56 @@
+* CEM3340 behavioral stand-in, not a transistor-level or manufacturer model.
+* Physical pins 1...16, in KiCad XML order:
+* 1/2 tempco (reserved), 3 V-, 4 pulse, 5 PWM, 6 hard sync,
+* 7 HF track (reserved), 8 saw, 9 soft sync, 10 triangle, 11 Cf,
+* 12 GND, 13 linear FM, 14 precision multiplier, 15 exponential CV, 16 V+.
+*
+* Assumed scaling and bias near the SH-101 operating point are exposed here.
+* I_CENTER is a coarse common-mode current (range + key + mod offset).
+* I_OCT is per octave at R_SCALE. POSITIVE input current increases pitch.
+* The 2.5 V timing swing follows the comparator label in Service Notes p. 3.
+* Cf must be supplied externally. With no sync, f = |I|/(2*Cf*V_SPAN).
+.subckt CEM3340_BEH tc1 tc2 vn pulse pwm hard hf saw soft tri cf gnd lfm width cv vp
++ params: I_OCT=10u R_SCALE=1800 I_CENTER=95u I_NOM=2.5u I_LIN_REF=10u
++ V_SPAN=2.5 V_WIDTH=2 V_EDGE=0.005 TRI_RATIO=0.333333333 SAW_RATIO=0.666666667
++ PULSE_DROP=1.5 R_OUT=100 R_LEAK=1e12 V_HARD=1 V_SOFT=1 R_RESET=50
++ V_CMP=0.001 R_DIR=1k C_DIR=50p
+
+* Virtual-ground current summing at pins 13 and 15. The pin-14 shunt current
+* scales the exponential gain. The real temperature and HF correction are omitted.
+Vcv cv gnd 0
+Vlin lfm gnd 0
+Vscale width gnd {V_WIDTH}
+Rtemp1 tc1 vn {R_LEAK}
+Rtemp2 tc2 vn {R_LEAK}
+Rhf hf gnd {R_LEAK}
+Rpwm pwm gnd {R_LEAK}
+Rhard hard gnd {R_LEAK}
+Rsoft soft gnd {R_LEAK}
+Rcf cf gnd {R_LEAK}
+
+* Regenerative Schmitt timing comparator and bidirectional current integrator on the board Cf.
+* The transient starts at the low threshold. Hard sync holds Cf low above V_HARD.
+* Soft sync shifts the upper threshold briefly and reverses a rising ramp
+* with no discontinuity in Cf. Polarity and trigger rules are stand-in assumptions.
+Bhs hs gnd V=(1+tanh((V(hard,gnd)-V_HARD)/V_EDGE))/2
+Bss ss gnd V=(1+tanh((V(soft,gnd)-V_SOFT)/V_EDGE))/2
+Bdrv drv gnd V=tanh((V(cf,gnd)-V_SPAN/2+V(dir,gnd)*V_SPAN/2
++ +2*V_SPAN*(V(ss,gnd)-V(hs,gnd)))/V_CMP)
+Rdir drv dir {R_DIR}
+Cdir dir gnd {C_DIR}
+Bint gnd cf I=(time>0 && V(vp,gnd)>1 && V(vn,gnd)<-1) ?
++ -V(dir,gnd)*(1-V(hs,gnd))*I_NOM*max(0,I(Vlin)/I_LIN_REF)*
++ exp(0.69314718056*max(-20,min(20,(I(Vcv)-I_CENTER)*max(0,-I(Vscale))
++ *R_SCALE/(I_OCT*V_WIDTH)))) : 0
+Breset cf gnd I=V(hs,gnd)*V(cf,gnd)/R_RESET
+
+* Keep the saw continuous at the upper turn and reset at the lower turn.
+Bfrac frac gnd V=max(0,min(1,V(cf,gnd)/V_SPAN))
+Btri tdrv gnd V=V(vp,gnd)*TRI_RATIO*V(frac,gnd)
+Bsaw sdrv gnd V=V(vp,gnd)*SAW_RATIO*(1+max(-1,min(1,V(dir,gnd)))*(1-V(frac,gnd)))/2
+Bpulse pdrv gnd V=max(0,V(vp,gnd)-PULSE_DROP)*
++ (1+tanh((V(pwm,gnd)-V(tdrv,gnd))/V_EDGE))/2
+Rtri tdrv tri {R_OUT}
+Rsaw sdrv saw {R_OUT}
+Rpulse pdrv pulse {R_OUT}
+.ends CEM3340_BEH

@@ -1,0 +1,33 @@
+* S1 fixed ON. XML pin order 1..6; contacts 1 and 4 are open in this position.
+.subckt S1_ON_BEH p1 p2 p3 p4 p5 p6
+Vcpu p2 p3 0
+Vinput p5 p6 0
+.ends S1_ON_BEH
+
+* F201 ideal closed PTC, XML pin order 1..2. Does not model heating or trip.
+.subckt F201_CLOSED_BEH p1 p2
+Vpass p1 p2 0
+.ends F201_CLOSED_BEH
+
+* TPS26600 only as an ideal closed pass path and return, XML pin order 1..17.
+* 1/2, 15/16 and 8/17 are paired on the PCB. Use one path per pair.
+.subckt TPS26600_BEH p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17
+Vpass p1 p15 0
+Vreturn p8 p9 0
+.ends TPS26600_BEH
+
+* SMAJ24CA generic bidirectional TVS, XML pin order 1..2.
+* Illustrative avalanche knee above every adapter test voltage.
+.subckt SMAJ24CA_BEH p1 p2
+D1 p1 common TVS_GENERIC
+D2 p2 common TVS_GENERIC
+.model TVS_GENERIC D(IS=1n N=1.5 BV=28 IBV=1m RS=0.2)
+.ends SMAJ24CA_BEH
+
+* Test fixture replacing LT3471 U201 and LDOs U202/U203 as one block.
+* These are functional fixture ports, since no single IC has this pinout.
+* The linear 0..8 V enable ramp gives a defined cold start; no converter dynamics.
+.subckt REVB_RAILS_BEH vin gnd pos neg params: vpos=18 vneg=-18
+Bpos pos gnd V={vpos}*max(0,min(1,V(vin,gnd)/8))
+Bneg neg gnd V={vneg}*max(0,min(1,V(vin,gnd)/8))
+.ends REVB_RAILS_BEH

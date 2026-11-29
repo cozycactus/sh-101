@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="564" viewBox="0 0 960 564" role="img">
+<title>Высота VCO на декаде частот</title>
+<rect width="960" height="564" fill="#fff"/>
+<defs><clipPath id="axes"><rect x="102" y="62" width="828" height="402"/></clipPath></defs>
+<g font-family="system-ui, sans-serif" fill="#202d3b">
+<text x="102.00" y="34.00" font-size="22" text-anchor="start" font-weight="600">Высота VCO на декаде частот</text>
+<line x1="102.00" y1="62.00" x2="102.00" y2="464.00" stroke="#e1e7ee" stroke-width="1"/>
+<text x="102.00" y="485.00" font-size="13" text-anchor="middle" >1,417</text>
+<line x1="267.60" y1="62.00" x2="267.60" y2="464.00" stroke="#e1e7ee" stroke-width="1"/>
+<text x="267.60" y="485.00" font-size="13" text-anchor="middle" >2,081</text>
+<line x1="433.20" y1="62.00" x2="433.20" y2="464.00" stroke="#e1e7ee" stroke-width="1"/>
+<text x="433.20" y="485.00" font-size="13" text-anchor="middle" >2,745</text>
+<line x1="598.80" y1="62.00" x2="598.80" y2="464.00" stroke="#e1e7ee" stroke-width="1"/>
+<text x="598.80" y="485.00" font-size="13" text-anchor="middle" >3,41</text>
+<line x1="764.40" y1="62.00" x2="764.40" y2="464.00" stroke="#e1e7ee" stroke-width="1"/>
+<text x="764.40" y="485.00" font-size="13" text-anchor="middle" >4,074</text>
+<line x1="930.00" y1="62.00" x2="930.00" y2="464.00" stroke="#e1e7ee" stroke-width="1"/>
+<text x="930.00" y="485.00" font-size="13" text-anchor="middle" >4,739</text>
+<line x1="102.00" y1="464.00" x2="930.00" y2="464.00" stroke="#e1e7ee" stroke-width="1"/>
+<text x="92.00" y="468.00" font-size="13" text-anchor="end" >175,4</text>
+<line x1="102.00" y1="363.50" x2="930.00" y2="363.50" stroke="#e1e7ee" stroke-width="1"/>
+<text x="92.00" y="367.50" font-size="13" text-anchor="end" >312,1</text>
+<line x1="102.00" y1="263.00" x2="930.00" y2="263.00" stroke="#e1e7ee" stroke-width="1"/>
+<text x="92.00" y="267.00" font-size="13" text-anchor="end" >555,3</text>
+<line x1="102.00" y1="162.50" x2="930.00" y2="162.50" stroke="#e1e7ee" stroke-width="1"/>
+<text x="92.00" y="166.50" font-size="13" text-anchor="end" >988,1</text>
+<line x1="102.00" y1="62.00" x2="930.00" y2="62.00" stroke="#e1e7ee" stroke-width="1"/>
+<text x="92.00" y="66.00" font-size="13" text-anchor="end" >1758</text>
+<line x1="102.00" y1="62.00" x2="102.00" y2="464.00" stroke="#8d9aaa" stroke-width="1"/>
+<line x1="102.00" y1="464.00" x2="930.00" y2="464.00" stroke="#8d9aaa" stroke-width="1"/>
+<text x="516.00" y="512.00" font-size="15" text-anchor="middle" >KCV, В</text>
+<text x="25.00" y="263.00" font-size="15" text-anchor="middle" transform="rotate(-90 25 263.0)">Частота, Гц</text>
+<path d="M102.00,464.00 L205.50,413.83 L309.00,363.63 L412.50,313.42 L516.00,263.24 L619.50,212.94 L723.00,162.73 L826.50,112.43 L930.00,62.00" fill="none" stroke="#1565c0" stroke-width="1.7" clip-path="url(#axes)"/>
+<line x1="102.0" y1="533.0" x2="122.0" y2="533.0" stroke="#1565c0" stroke-width="2"/>
+<text x="129.00" y="537.00" font-size="13" text-anchor="start" >ngspice</text>
+<path d="M102.00,463.99 L205.50,413.79 L309.00,363.60 L412.50,313.40 L516.00,263.20 L619.50,213.01 L723.00,162.81 L826.50,112.61 L930.00,62.41" fill="none" stroke="#bf4416" stroke-width="1.7" clip-path="url(#axes)"/>
+<line x1="309.0" y1="533.0" x2="329.0" y2="533.0" stroke="#bf4416" stroke-width="2"/>
+<text x="336.00" y="537.00" font-size="13" text-anchor="start" >442 Гц · 2^(KCV − 2.75)</text>
+</g>
+</svg>

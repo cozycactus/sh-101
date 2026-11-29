@@ -1,0 +1,15 @@
+* Generic, non-vendor approximation for TL062 and M5218L.
+* One dominant pole, finite slew and gain, simple output limit and resistance.
+.subckt GENERIC_OPAMP inp inn out vcc vee
+Bgm 0 int I=398u*tanh((V(inp)-V(inn))/0.159)
+Rdom int 0 10Meg
+Cdom int 0 796p
+Blimit drv 0 V=max(V(vee)+0.5,min(V(vcc)-0.5,V(int)))
+Rout drv out 50
+.ends GENERIC_OPAMP
+
+* Physical pin order 1 through 8, as in the SH-101 XML symbols.
+.subckt GENERIC_OPAMP_DUAL outa ina_n ina_p vee inb_p inb_n outb vcc
+XA ina_p ina_n outa vcc vee GENERIC_OPAMP
+XB inb_p inb_n outb vcc vee GENERIC_OPAMP
+.ends GENERIC_OPAMP_DUAL

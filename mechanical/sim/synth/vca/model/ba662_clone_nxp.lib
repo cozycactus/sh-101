@@ -1,0 +1,29 @@
+* Open Music Labs BA662 Clone, schematic dated 1.2.14.
+* Physical order: 1 IABC, 2 IN-, 3 IN+, 4 BIAS, 5 V-, 6 OTA OUT,
+* 7 BUFFER IN, 8 BUFFER OUT, 9 V+. Q8B has three open terminals.
+* Nexperia subcircuits (C B E), included verbatim from local vendor files.
+.include "../../refs/ba662-clone/download/PMP4201Y.txt"
+.include "../../refs/ba662-clone/download/PMP5201Y.txt"
+
+.subckt BA662_CLONE_NXP iabc in_n in_p bias_pin vminus ota_out buf_in buf_out vcc
+Vsense iabc ctrl 0
+XQ1A tail ctrl vminus PMP4201Y
+XQ1B ctrl ctrl vminus PMP4201Y
+XQ2A left_col in_n tail PMP4201Y
+XQ2B right_col in_p tail PMP4201Y
+XQ3A left_col upper_left vcc PMP5201Y
+XQ3B upper_left upper_left vcc PMP5201Y
+XQ4A right_col upper_right vcc PMP5201Y
+XQ4B upper_right upper_right vcc PMP5201Y
+XQ5A sink_drive left_col upper_left PMP5201Y
+XQ5B ota_out right_col upper_right PMP5201Y
+XQ6A sink_drive lower_mirror vminus PMP4201Y
+XQ6B lower_mirror lower_mirror vminus PMP4201Y
+XQ7A vcc buf_in buf_drive PMP4201Y
+XQ7B ota_out sink_drive lower_mirror PMP4201Y
+XQ8A vminus buf_drive buf_out PMP5201Y
+XQ9A buf_drive buf_bias vminus PMP4201Y
+XQ9B buf_bias buf_bias vminus PMP4201Y
+R1 bias_pin buf_bias 47k
+R2 vcc buf_out 10k
+.ends BA662_CLONE_NXP

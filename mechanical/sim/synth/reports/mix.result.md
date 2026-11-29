@@ -1,0 +1,5 @@
+**Узел `mix` проверен в ngspice.** Прогон завершился с кодом 0 за 7,3 с. Со всеми уровнями на максимуме передача к U14.2 составила **−62,04 дБ** для импульса, **−58,83 дБ** для пилы, **−63,67 дБ** для SUB и **−48,91 дБ** для шума. Все 16 комбинаций упоров сошлись с расчётом.
+При синхронных пиках на U14.2 получено **4,9967–5,0515 В** без клиппинга в смоделированной входной обвязке. S2 и S3 проверены во всех положениях, а SW4 — в режимах LFO, MAN и ENV. Подмена R109 в копии XML снизила передачу шума почти на 20 дБ, и проверка её обнаружила.
+Запас внутри IR3109 и скважность импульса CEM3340 остаются за границами стенда. В отчёте зафиксированы различия с листом Roland для RV15.1 и RV8.
+[Отчёт](/Users/ruslanmigirov/cozycactus/sh-101/mechanical/sim/synth/reports/mix.md) · [Скрипт](/Users/ruslanmigirov/cozycactus/sh-101/mechanical/sim/synth/mix/run_mix.py) · [CSV](/Users/ruslanmigirov/cozycactus/sh-101/mechanical/sim/synth/mix/results/mix.csv) · [Осциллограмма](/Users/ruslanmigirov/cozycactus/sh-101/mechanical/sim/synth/mix/plots/mix.png) · [Подсхемы](/Users/ruslanmigirov/cozycactus/sh-101/mechanical/sim/synth/mix/README.md#подключение-в-общую-цепочку)
+

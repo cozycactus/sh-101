@@ -1,0 +1,51 @@
+* Electrical terminals in ascending XML pin order. S2/S3 MH1/MH2 are mechanical.
+* Rotary POS=1..4 runs from fully CCW to fully CW. Slide POS is the printed order.
+* Contacts use fixed positions during a transient. Closed 1 mOhm, open 1 TOhm.
+.model MOD_CONTACT SW(Ron=1m Roff=1T Vt=0.5 Vh=0)
+
+.subckt S2_BEH p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 params: POS=1
+VSEL1 sel1 0 {POS==1}
+VSEL2 sel2 0 {POS==2}
+VSEL3 sel3 0 {POS==3}
+VSEL4 sel4 0 {POS==4}
+S15 p1 p5 sel1 0 MOD_CONTACT
+S109 p10 p9 sel1 0 MOD_CONTACT
+S14 p1 p4 sel2 0 MOD_CONTACT
+S108 p10 p8 sel2 0 MOD_CONTACT
+S13 p1 p3 sel3 0 MOD_CONTACT
+S107 p10 p7 sel3 0 MOD_CONTACT
+S12 p1 p2 sel4 0 MOD_CONTACT
+S106 p10 p6 sel4 0 MOD_CONTACT
+.ends S2_BEH
+
+.subckt S3_BEH p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 params: POS=1
+XCONTACTS p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 S2_BEH POS={POS}
+.ends S3_BEH
+
+.subckt S7_BEH p2 p3 p4 p6 p7 p8 params: POS=1
+* 1 GATE+TRIG, 2 GATE, 3 LFO
+VSEL1 sel1 0 {POS==1}
+VSEL3 sel3 0 {POS==3}
+S32 p3 p2 sel1 0 MOD_CONTACT
+S76 p7 p6 sel1 0 MOD_CONTACT
+S34 p3 p4 sel3 0 MOD_CONTACT
+S78 p7 p8 sel3 0 MOD_CONTACT
+.ends S7_BEH
+
+.subckt S6_BEH p1 p2 p3 params: POS=1
+* 1 ENV, 2 GATE
+VSEL1 sel1 0 {POS==1}
+VSEL2 sel2 0 {POS==2}
+S23 p2 p3 sel1 0 MOD_CONTACT
+S21 p2 p1 sel2 0 MOD_CONTACT
+.ends S6_BEH
+
+.subckt SW4_BEH p1 p2 p3 p4 params: POS=1
+* 1 LFO, 2 MAN, 3 ENV
+VSEL1 sel1 0 {POS==1}
+VSEL2 sel2 0 {POS==2}
+VSEL3 sel3 0 {POS==3}
+S31 p3 p1 sel1 0 MOD_CONTACT
+S32 p3 p2 sel2 0 MOD_CONTACT
+S34 p3 p4 sel3 0 MOD_CONTACT
+.ends SW4_BEH

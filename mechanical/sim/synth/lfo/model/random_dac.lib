@@ -1,0 +1,19 @@
+* Generic CD4052 switch matrix. Physical pins in XML order 1..16.
+* No charge injection, supply current, signal clamps or voltage-dependent Ron.
+.subckt CD4052_LFO_BEH y0 y2 ycom y3 y1 inh vee vss b a x3 x0 xcom x1 x2 vdd
+.param ron=150 roff=1e12
+* +5 V logic comes from CPU; use midpoint between package ground and VDD.
+B0 ctl0 vss V={V(inh,vss)<V(vdd,vss)/2 && V(a,vss)<V(vdd,vss)/2 && V(b,vss)<V(vdd,vss)/2}
+B1 ctl1 vss V={V(inh,vss)<V(vdd,vss)/2 && V(a,vss)>V(vdd,vss)/2 && V(b,vss)<V(vdd,vss)/2}
+B2 ctl2 vss V={V(inh,vss)<V(vdd,vss)/2 && V(a,vss)<V(vdd,vss)/2 && V(b,vss)>V(vdd,vss)/2}
+B3 ctl3 vss V={V(inh,vss)<V(vdd,vss)/2 && V(a,vss)>V(vdd,vss)/2 && V(b,vss)>V(vdd,vss)/2}
+Sx0 xcom x0 ctl0 vss selector
+Sx1 xcom x1 ctl1 vss selector
+Sx2 xcom x2 ctl2 vss selector
+Sx3 xcom x3 ctl3 vss selector
+Sy0 ycom y0 ctl0 vss selector
+Sy1 ycom y1 ctl1 vss selector
+Sy2 ycom y2 ctl2 vss selector
+Sy3 ycom y3 ctl3 vss selector
+.model selector SW(Ron={ron} Roff={roff} Vt=0.5)
+.ends CD4052_LFO_BEH

@@ -1,0 +1,5 @@
+* The caller also includes common/models/tl022.lib (local TI TL022C model).
+* Physical pin order from the control XML, including both sections and supplies.
+.subckt TL022_BEH outa ina_n ina_p vee inb_p inb_n outb vcc
+XU outa ina_n ina_p vee inb_p inb_n outb vcc TL022_DUAL
+.ends TL022_BEH

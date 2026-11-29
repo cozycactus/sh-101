@@ -1,0 +1,10 @@
+* Load common/models/tl022.lib alongside this binding.
+* Pin order matches XML for U3, U4, U5, U12 and U18.
+.subckt TL022_BEH p1 p2 p3 p4 p5 p6 p7 p8
+XTI p1 p2 p3 p4 p5 p6 p7 p8 TL022_DUAL
+.ends TL022_BEH
+
+* Physical pins 4–8 for the B section when the A section is outside the bench.
+.subckt TL022_SECTION_BEH p4 p5 p6 p7 p8
+XTI p5 p6 p8 p4 p7 TL022C
+.ends TL022_SECTION_BEH

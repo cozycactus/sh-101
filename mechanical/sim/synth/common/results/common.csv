@@ -1,0 +1,9 @@
+check,measured,unit,expected
+synth_count,482,деталей,482
+control_count,143,деталей,143
+pad_pairs,51,пар,51
+joined_nets,48,цепей,48
+env_600ms,8.410568461,В,8.411 ± 0.005
+p7_peak,6.989569432,В,6.99 ± 0.01
+clk_open,4.803924857,В,4.804 ± 0.02
+negative_r148_env_600ms,8.744741487,В,вне 8.411 ± 0.005

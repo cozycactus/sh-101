@@ -1,0 +1,15 @@
+* HD14050B, pins 1..16. Non-inverting rail-to-rail buffers.
+* A finite series resistance permits tied outputs on U7.
+.subckt 4050_BEH vdd y1 a1 y2 a2 y3 a3 vss a4 y4 a5 y5 nc13 a6 y6 nc16
+X1 a1 y1 vdd vss BUF4050
+X2 a2 y2 vdd vss BUF4050
+X3 a3 y3 vdd vss BUF4050
+X4 a4 y4 vdd vss BUF4050
+X5 a5 y5 vdd vss BUF4050
+X6 a6 y6 vdd vss BUF4050
+.ends 4050_BEH
+
+.subckt BUF4050 a y vdd vss
+Bdrive drive vss V=V(vdd,vss)*u(V(a,vss)-0.5*V(vdd,vss))
+Rout drive y 1
+.ends BUF4050
