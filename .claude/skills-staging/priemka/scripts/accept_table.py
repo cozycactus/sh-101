@@ -487,7 +487,48 @@ class Acceptance:
         self.islands_doc = target
         return row(int(bool(mixed)), " / ".join([note, *details]), unconnected=unconnected, mixed=mixed)
 
+    def spice_control(self):
+        """Control has no Rev-A board: the netlist of the build against the copper islands of its board
+        (tools/compare_control_orig.py: DC operating points through the real parts, plus the mutation run)."""
+        tool = SYNTH / "tools/compare_control_orig.py"
+        if not tool.exists():
+            return row(2, "нет tools/compare_control_orig.py")
+        if self.islands_doc is None:
+            return row(2, "нет свежих островов")
+        if not any(os.access(path, os.X_OK) for path in NGSPICE):
+            return row(2, "локальный ngspice отсутствует")
+        root = self.out / "spice"
+        root.mkdir()
+        tag = self.build.name
+        python = SYNTH.parent / ".venv/bin/python"
+        cmd = [python if python.exists() else sys.executable, tool,
+               "--netlist", self.build / "control-orig-netlist.xml", "--islands", self.islands_doc,
+               "--doc", self.build / "control-orig.doc.json", "--tag", tag, "--out", root, "--mutations"]
+        code = self.run(cmd, "spice.log", accepted=(0, 1, 2))
+        result_path = root / f"results-compare-control-{tag}.json"
+        if code == 2 or not result_path.exists():
+            lines = (self.out / "spice.log").read_text(encoding="utf-8", errors="replace").strip().splitlines()
+            return row(2, "сравнение не выполнено / " + (lines[-1] if lines else "см. spice.log"))
+        result = read_json(result_path)
+        count = result["mismatch_count"]
+        note = (f"control: нетлист против островов меди / выводов {result['compared_pads']}, "
+                f"состояний {len(result['states'])}, расхождений {count}")
+        if count:
+            pads = list(dict.fromkeys(item["pad"] for item in result["voltage_mismatches"]))
+            note += " / " + ", ".join(pads[:6]) + (" …" if len(pads) > 6 else "")
+        mutations_path = root / f"mutations-control-{tag}.json"
+        mutations = read_json(mutations_path) if mutations_path.exists() else {}
+        if code == 0 and mutations.get("splits") and mutations.get("merges"):
+            note += " / мутации: " + ", ".join(
+                f"{name} {mutations[key]['detected']} из {mutations[key]['total']}"
+                for key, name in (("splits", "разрывы"), ("merges", "слияния")))
+        return row(int(code == 1 or count > 0), note, mismatches=count,
+                   mutations={key: {k: v for k, v in mutations[key].items() if not isinstance(v, list)}
+                              for key in ("splits", "merges") if key in mutations})
+
     def spice(self):
+        if self.profile == "control":
+            return self.spice_control()
         if self.profile != "synth":
             return row(2, "только synth")
         tag = self.build.name

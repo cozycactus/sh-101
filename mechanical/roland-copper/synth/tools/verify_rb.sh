@@ -114,7 +114,8 @@ if [ "$HAVE" = 1 ]; then
 import json, pathlib, sys
 out, with_pytest = pathlib.Path(sys.argv[1]), bool(sys.argv[2])
 # rows of accept.sh that say nothing about this board in this run (not failures of the board):
-#   control "spice": the comparison with Rev-A exists for synth only; control "pytest": the suite is one, run with synth;
+#   control "pytest": the suite is one, run with synth (control "spice" counts since 29.11.2026: accept.sh compares the
+#   netlist with the copper islands, tools/compare_control_orig.py);
 #   "pytest" without --pytest: not asked for
 for prof in ("synth", "control"):
     p = out / f"accept-{prof}" / "summary.json"
@@ -124,8 +125,6 @@ for prof in ("synth", "control"):
     doc = json.loads(p.read_text())
     rows = doc["checks"]
     skip = {"pytest"} if (prof == "control" or not with_pytest) else set()
-    if prof == "control":
-        skip.add("spice")
     bad = {k: v for k, v in rows.items() if k not in skip and v["status"] in (1, 2)}
     st = max([v["status"] for v in bad.values()], default=0)
     d, f = rows.get("build_drc", {}), rows.get("full_drc", {})
