@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "filename": "sh101-env.kicad_pro",
+    "version": 1
+  },
+  "schematic": {
+    "drawing": {
+      "intersheets_ref_show": false
+    },
+    "ngspice": {
+      "workbook_filename": "sh101-env.wbk"
+    }
+  },
+  "sheets": [
+    [
+      "a50ea526-bd2a-5b35-bfc2-87114d1aff9b",
+      ""
+    ]
+  ]
+}

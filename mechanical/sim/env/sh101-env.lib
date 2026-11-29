@@ -1,0 +1,69 @@
+* SH-101 envelope models from mechanical/sim/make_deck.py
+* 2SC1815, 2SA1015, 1N4148: community / generic models.  TL022: the Texas Instruments macromodel TL022C
+.model Q2SC1815 NPN(IS=1E-14 BF=200 VAF=100 IKF=0.3 ISE=1E-13
++ NE=1.5 BR=4 NR=1 VAR=100 IKR=0.1 ISC=1E-13 NC=1.5 RB=10
++ IRB=1E-4 RBM=1 RE=0.1 RC=1 CJE=2.5E-11 VJE=0.75 MJE=0.33
++ CJC=3.5E-12 VJC=0.75 MJC=0.33 FC=0.5 TF=4E-10 XTF=2 VTF=2
++ ITF=0.3 PTF=0 TR=1E-7 XTB=1.5 EG=1.11 XTI=3)
+.model Q2SA1015 PNP(IS=1E-14 BF=180 VAF=100 IKF=0.3 ISE=1E-13
++ NE=1.5 BR=4 NR=1 VAR=100 IKR=0.1 ISC=1E-13 NC=1.5 RB=10
++ IRB=1E-4 RBM=1 RE=0.1 RC=1 CJE=3.0E-11 VJE=0.75 MJE=0.33
++ CJC=4.0E-12 VJC=0.75 MJC=0.33 FC=0.5 TF=5E-10 XTF=2 VTF=2
++ ITF=0.3 PTF=0 TR=1E-7 XTB=1.5 EG=1.11 XTI=3)
+.model D1N4148 D(IS=2.52E-9 N=1.752 RS=0.568 CJO=4P M=0.4 TT=20N)
+.subckt TL022 inp inn out vcc vee
+B1 0 x I = 398u*tanh((V(inp)-V(inn))/0.159)
+R1 x 0 10Meg
+C1 x 0 796p
+B2 out 0 V = max(V(vee)+0.5, min(V(vcc)-0.5, V(x)))
+Rout out 0 1Meg
+.ends TL022
+* TL022C OPERATIONAL AMPLIFIER "MACROMODEL" SUBCIRCUIT
+* CREATED USING PARTS RELEASE 4.01 ON 09/14/89 AT 10:48
+* (REV N/A)      SUPPLY VOLTAGE: +/-15V
+* CONNECTIONS:   NON-INVERTING INPUT
+*                | INVERTING INPUT
+*                | | POSITIVE POWER SUPPLY
+*                | | | NEGATIVE POWER SUPPLY
+*                | | | | OUTPUT
+*                | | | | |
+.SUBCKT TL022C   1 2 3 4 5
+*
+  C1   11 12 3.498E-12
+  C2    6  7 15.00E-12
+  DC    5 53 DX
+  DE   54  5 DX
+  DLP  90 91 DX
+  DLN  92 90 DX
+  DP    4  3 DX
+  EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+  FB    7 99 POLY(5) VB VC VE VLP VLN 0 1.697E6 -2E6 2E6 2E6 -2E6
+  GA    6  0 11 12 47.13E-6
+  GCM   0  6 10 99 6.657E-9
+  IEE   3 10 DC 7.700E-6
+  HLIM 90  0 VLIM 1K
+  Q1   11  2 13 QX
+  Q2   12  1 14 QX
+  R2    6  9 100.0E3
+  RC1   4 11 21.22E3
+  RC2   4 12 21.22E3
+  RE1  13 10 13.95E3
+  RE2  14 10 13.95E3
+  REE  10 99 25.97E6
+  RO1   8  5 125
+  RO2   7 99 125
+  RP    3  4 245.1E3
+  VB    9  0 DC 0
+  VC    3 53 DC 2.600
+  VE   54  4 DC 2.600
+  VLIM  7  8 DC 0
+  VLP  91  0 DC 6
+  VLN   0 92 DC 6
+.MODEL DX D(IS=800.0E-18)
+.MODEL QX PNP(IS=800.0E-18 BF=37.50)
+.ENDS
+* One eight-pin SPICE instance for the two amplifier units and shared supplies.
+.subckt TL022_DUAL outa ina_n ina_p vee inb_p inb_n outb vcc
+XA ina_p ina_n vcc vee outa TL022C
+XB inb_p inb_n vcc vee outb TL022C
+.ends TL022_DUAL
