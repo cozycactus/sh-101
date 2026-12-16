@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 COMMON_DIR = Path(__file__).resolve().parents[1]
 EXPORT_DIR = COMMON_DIR.parents[2] / "roland-copper/synth/work"
-SYNTH_XML = EXPORT_DIR / "task-13b/v-12/orig-netlist.xml"
+SYNTH_XML = EXPORT_DIR / "task-13b/v-15/orig-netlist.xml"
 CONTROL_XML = EXPORT_DIR / "task-C4/build/pub-12/control-orig-netlist.xml"
 SHARED_NETS = ("GNDPWR", "+5V", "-5V", "+9V", "+14V", "+15V")
 BOARDS = ("synth", "control")

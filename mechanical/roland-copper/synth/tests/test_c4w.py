@@ -33,7 +33,7 @@ def test_lock_block_control_orig():
     assert c["schematic_sha256"] == hashlib.sha256(SCH.read_bytes()).hexdigest()
     assert c["netlist_sha256"] == NETLIST_SHA and (c["nets"], c["parts"]) == (97, 143)
     assert "Task C4-w" in c["added"] and "R54-Q1" in c["added"] and "P2.50mm" in c["added"]
-    assert LOCK["orig"]["netlist_sha256"] == "e6361376034409e25ab2af5af31f9888f44ea8c301bd88d98c5c2d5c02e2711e"   # synth untouched
+    assert LOCK["orig"]["netlist_sha256"] == "ea952f1edd145eed660af84eb3129724475688cc58bce4ea37de575f8ebaefe9"   # synth: R204 / R211 for raw + 20.3 V, 16 Dec 2026
 
 
 def test_generator_r54_records():

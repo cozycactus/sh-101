@@ -11866,7 +11866,7 @@
 		)
 		(uuid "3644497f-6a42-5fce-9b43-bdd12d77cc96")
 	)
-	(text "LT3471 1.2 MHz: boost +20.1 V and Cuk -12.0 V, RC 4R7/10u, LDO TPS7A4901 +17.49 V and TPS7A3001 -10.0 V"
+	(text "LT3471 1.2 MHz: boost +23.1 V and Cuk -12.0 V, RC 4R7/10u, LDO TPS7A4901 +20.28 V and TPS7A3001 -10.0 V"
 		(exclude_from_sim no)
 		(at 15.24 288.29 0)
 		(effects
@@ -11899,7 +11899,7 @@
 		)
 		(uuid "6cc36eb1-373e-5b42-9e1e-ba2e3f1502b9")
 	)
-	(text "3 boost +20.1 V"
+	(text "3 boost +23.1 V"
 		(exclude_from_sim no)
 		(at 15.24 388.62 0)
 		(effects
@@ -11921,7 +11921,7 @@
 		)
 		(uuid "0ee27dc1-747e-5962-b096-3579c76cd596")
 	)
-	(text "5 LDO raw + 17.49 V"
+	(text "5 LDO raw + 20.28 V"
 		(exclude_from_sim no)
 		(at 15.24 464.82 0)
 		(effects
@@ -109737,7 +109737,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "15k"
+		(property "Value" "13k"
 			(at 63.5 412.75 0)
 			(effects
 				(font
@@ -109773,7 +109773,7 @@
 				(hide yes)
 			)
 		)
-		(property "Spec" "15k 1% 0805"
+		(property "Spec" "13k 1% 0805"
 			(at 60.96 411.48 0)
 			(effects
 				(font
@@ -111332,7 +111332,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Task 6b-2 power corner: LDO raw + 17.45 V"
+		(property "Description" "Task 6b-2 power corner: LDO raw + 20.28 V"
 			(at 49.53 480.06 0)
 			(effects
 				(font
@@ -111743,7 +111743,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Task 6b-2 power corner: LDO+ R1 (0.1 %: raw + window 17.0-18.0 V worst case)"
+		(property "Description" "Task 6b-2 power corner: LDO+ R1 (0.1 %: >= 1 V across U202 in the worst case)"
 			(at 66.04 476.25 0)
 			(effects
 				(font
@@ -111812,7 +111812,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k9"
+		(property "Value" "9k31"
 			(at 68.58 487.68 0)
 			(effects
 				(font
@@ -111848,7 +111848,7 @@
 				(hide yes)
 			)
 		)
-		(property "Spec" "10k9 0.1% 0805 (25 ppm)"
+		(property "Spec" "9k31 0.1% 0805 (25 ppm)"
 			(at 66.04 486.41 0)
 			(effects
 				(font
@@ -111857,7 +111857,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "RT0805BRD079K31L"
 			(at 66.04 486.41 0)
 			(effects
 				(font
@@ -111866,7 +111866,7 @@
 				(hide yes)
 			)
 		)
-		(property "Supplier" "not checked"
+		(property "Supplier" "LCSC C865720"
 			(at 66.04 486.41 0)
 			(effects
 				(font
@@ -111944,7 +111944,7 @@
 				(hide yes)
 			)
 		)
-		(property "Spec" "10nF 0805"
+		(property "Spec" "10nF 50v X7R 0805"
 			(at 74.93 476.25 0)
 			(effects
 				(font
@@ -112040,7 +112040,7 @@
 				(hide yes)
 			)
 		)
-		(property "Spec" "10uF 25v X7R 1206"
+		(property "Spec" "10uF 50v X7R 1206"
 			(at 83.82 476.25 0)
 			(effects
 				(font

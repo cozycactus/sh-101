@@ -252,10 +252,12 @@ def test_design_numbers():
     c = mp.calc()
     d = mp.design()
     lo, hi = c["v_raw_plus_range"]                                  # LDO +-2.5 %, 0.1 % divider, FB current: worst case
-    assert 17.0 <= lo and hi <= 18.0                                # power README: 17.0-18.0 V window for raw +
+    assert 19.7 <= lo and hi <= 20.9                                # user 16.12.2026: raw + 20.3 V, as in the original
+    assert lo - 15.0 > 4.5                                          # U1 (M5218) over +15 V: 3 V guaranteed at 10 kOhm
+    assert c["v_boost_range"][1] < 24.5                             # a shorted U202 puts the boost on C1 (25 V)
     assert -10.5 <= c["v_raw_minus_range"][0] and c["v_raw_minus_range"][1] <= -9.5     # 1 % divider: -10.44 ... -9.57
-    assert abs(c["v_boost"] - 20.13) < 0.01 and abs(c["v_neg"] + 12.0) < 0.01
-    assert c["ldo_plus_headroom_v"] > 1.0 and c["ldo_minus_headroom_v"] > 0.9      # dropout 0.26 / 0.22 V at 100 mA
+    assert abs(c["v_boost"] - 23.08) < 0.01 and abs(c["v_neg"] + 12.0) < 0.01
+    assert c["ldo_plus_headroom_v"] > 1.0 and c["ldo_minus_headroom_v"] > 0.9      # U202: datasheet accuracy needs >= 1 V
     assert c["ldo_plus_loss_w"] < 0.25 and c["ldo_minus_loss_w"] < 0.1
     for v in ("4.5", "6", "7.2", "9", "10", "13"):
         p = c["points"][v]

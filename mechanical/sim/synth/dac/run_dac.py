@@ -69,7 +69,7 @@ SUPPLY_SIGNALS = ("D4.K", "+15V", "+14V", "+5V", "-5V", "CPU VCC")
 # Ideal upstream boundaries in the power node's Rev-B ldo fixture.
 UPSTREAM_SUPPLIES = (
     ("+9V", 10.5, "adapter"),
-    ("/+18V MAXIMUM", 17.49234, "positive_ldo"),
+    ("/+18V MAXIMUM", 20.27737, "positive_ldo"),
     ("/-18V MAXIMUM", -10.0, "negative_ldo"),
 )
 

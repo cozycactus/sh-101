@@ -5,8 +5,8 @@
 Decision D1 (mechanical/service-manual-check/synth/decisions.md, user 15.11: "DC-DC на 9 В"): the raw rails of the sheet,
 /+18V MAXIMUM (C1.1, Q3.2, U1.8) and /-18V MAXIMUM (C8.2, U2.4), come from a DC-DC fed by the native +9V (6 cells or a 9 V
 adapter, ~6-10 V, after S1 POWER) instead of the blocking oscillator T1, TR1, TR2, D1-D3, D5, R1, R8, R9, C5, C6.
-Choice (data/power-orig.json, candidate A): LT3471 (one 1.2 MHz clock) -- ch1 boost to +20.1 V, ch2 Cuk inverter to -12.0 V --
-then RC filter and low-noise LDOs TPS7A4901 (+17.45 V) and TPS7A3001 (-10.0 V). Input: series Schottky (reverse polarity),
+Choice (data/power-orig.json, candidate A): LT3471 (one 1.2 MHz clock) -- ch1 boost to +23.1 V, ch2 Cuk inverter to -12.0 V --
+then RC filter and low-noise LDOs TPS7A4901 (+20.28 V) and TPS7A3001 (-10.0 V). Input: series Schottky (reverse polarity),
 PTC, TVS, LC filter so the 1.2 MHz input ripple stays off +9V.
 
 Text-level edit (CLAUDE.md): `add_power(stage1)` only inserts blocks into the schematic made by make_orig_sch.py (stage 1 =
@@ -361,7 +361,7 @@ def draw(libs):
     left = lambda x, y: ((x - 2.54, y - 1.27, "right"), (x - 2.54, y + 1.27, "right"))   # fields left of a vertical part
     D.text("POWER (Task 6b-2, decision D1): DC-DC from the native +9V (6-13 V) instead of T1/TR1/TR2 (sheet block at right)",
            15.24, 285.75, 1.27, bold=True)
-    D.text("LT3471 1.2 MHz: boost +20.1 V and Cuk -12.0 V, RC 4R7/10u, LDO TPS7A4901 +17.49 V and TPS7A3001 -10.0 V",
+    D.text("LT3471 1.2 MHz: boost +23.1 V and Cuk -12.0 V, RC 4R7/10u, LDO TPS7A4901 +20.28 V and TPS7A3001 -10.0 V",
            15.24, 288.29)
 
     # 1 input: +9V -> F201 PTC -> DC_9VF (TVS D206, C220) -> U204 TPS26600 eFuse (OVP 14.2 V, UVLO 5.0 V, 1 A, reverse
@@ -455,7 +455,7 @@ def draw(libs):
 
     # 3 boost: DC_VIN -> L201 -> SW1 -> D202 -> DC_BST (C205, divider R203/R204 with C206) -> label
     y = 396.24
-    D.text("3 boost +20.1 V", 15.24, 388.62)
+    D.text("3 boost +23.1 V", 15.24, 388.62)
     D.wire((22.86, y), (25.4, y))
     D.label("DC_VIN", 22.86, y, "L")
     l1 = D.part("L201", 29.21, y, 90, {"1": "DC_VIN", "2": "DC_SW1"})
@@ -519,7 +519,7 @@ def draw(libs):
 
     # 5/6 LDOs: DC_BST/DC_NEG -> RC (R208/C211, R209/C215) -> LDO -> raw rail (C out, divider + CFF, clamp Schottky)
     for (title, y, src, r_rc, c_in, uref, c_nr, r1, r2, c_ff, c_out, dcl, rail, label, dk) in (
-            ("5 LDO raw + 17.49 V", 472.44, "DC_BST", "R208", "C211", "U202", "C212", "R210", "R211", "C214", "C213",
+            ("5 LDO raw + 20.28 V", 472.44, "DC_BST", "R208", "C211", "U202", "C212", "R210", "R211", "C214", "C213",
              "D204", PLUS, "+18V MAXIMUM", 270),
             ("6 LDO raw - -10.0 V", 510.54, "DC_NEG", "R209", "C215", "U203", "C216", "R212", "R213", "C218", "C217",
              "D205", MINUS, "-18V MAXIMUM", 90)):

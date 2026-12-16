@@ -23,10 +23,10 @@
         "Q3.2",
         "U1.8"
       ],
-      "target_v": 17.5,
+      "target_v": 20.3,
       "window_v": [
-        17.0,
-        18.0
+        19.7,
+        20.9
       ],
       "load_ma_typ": 30,
       "load_ma_design": 60,
@@ -48,14 +48,14 @@
       "net": "+9V",
       "source": "native input through S1 POWER (P94/P103, P5/P6 as in Rev-A); not regulated, unchanged"
     },
-    "headroom_u1": "M5218 guarantees output swing only 3 V below supply at +-15 V (power README step 5): raw + window 17.0-18.0 V, lower bound found on the bench"
+    "headroom_u1": "M5218 guarantees output swing only 3 V below supply at +-15 V (power README step 5): at 2 kOhm 5 V. Raw + 20.28 V (19.72-20.84 worst case; user 16 Dec 2026, variant V of docs/power-voltage-check-2026-12-16.md, section 5) leaves 5.4 V over +15 V (4.9 V worst case), as in the original (+20...+22 V measured). The old window 17.0-18.0 V came only from the Rev-A label; U1 is checked on the bench"
   },
   "candidates": [
     {
       "id": "A",
       "kind": "IC",
       "status": "recommended",
-      "what": "ADI LT3471EDD#PBF dual 1.3 A 1.2 MHz boost/inverter (one clock, both channels): ch1 boost +20.1 V, ch2 Cuk inverter -12.0 V; input eFuse TPS26600 (OVP 13.7-15.0 V, UVLO ~5 V, 1 A, reverse polarity), then RC + LDO TI TPS7A4901 (+17.49 V) and TI TPS7A3001 (-10.0 V)",
+      "what": "ADI LT3471EDD#PBF dual 1.3 A 1.2 MHz boost/inverter (one clock, both channels): ch1 boost +23.1 V, ch2 Cuk inverter -12.0 V; input eFuse TPS26600 (OVP 13.7-15.0 V, UVLO ~5 V, 1 A, reverse polarity), then RC + LDO TI TPS7A4901 (+20.28 V) and TI TPS7A3001 (-10.0 V)",
       "vin_v": [
         2.4,
         16.0
@@ -67,7 +67,7 @@
         1.2,
         1.4
       ],
-      "ripple": "DC1280A demo (LT3471, 4.5-10 V in, +12 V/300 mA and -12 V/200 mA): boost 40 mV, inverter 10 mV, efficiency 84 % / 74 % (demo manual p.1). Estimate here (tools/make_orig_power.py calc, 6 V in, design loads): 11.4 mVpp boost and 9.1 mVpp Cuk at 1.2 MHz, 80 / 64 uVpp after the 4R7/10u RC (43 dB), then LDO PSRR (> 52 dB 10 Hz-400 kHz per TPS7A49 datasheet; at 1.2 MHz not given numerically)",
+      "ripple": "DC1280A demo (LT3471, 4.5-10 V in, +12 V/300 mA and -12 V/200 mA): boost 40 mV, inverter 10 mV, efficiency 84 % / 74 % (demo manual p.1). Estimate here (tools/make_orig_power.py calc, 6 V in, design loads): 11.9 mVpp boost and 9.4 mVpp Cuk at 1.2 MHz, 84 / 66 uVpp after the 4R7/10u RC (43 dB), then LDO PSRR (> 52 dB 10 Hz-400 kHz per TPS7A49 datasheet; at 1.2 MHz not given numerically)",
       "size": "DFN-10 3 x 3 x 0.75 mm + 4 inductors 4 x 4 x 1.8 mm + 2 HVSSOP-8 LDOs; tallest part C201 6.3 x 7.7 mm",
       "stock": [
         {
@@ -228,7 +228,7 @@
         1.013
       ],
       "r_top": 287000,
-      "r_bot": 15000,
+      "r_bot": 13000,
       "c_pl_f": 1e-11,
       "r_tol": 0.01,
       "ifb_max_a": 1e-07
@@ -245,7 +245,7 @@
       "vfb_v": 1.185,
       "acc": 0.025,
       "r1": 150000,
-      "r2": 10900,
+      "r2": 9310,
       "c_nr_f": 1e-08,
       "c_ff_f": 1e-08,
       "dropout_v_100ma": 0.26,
@@ -351,7 +351,7 @@
       "fp": "Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm",
       "mpn": "TPS7A4901DGNR",
       "supplier": "LCSC C16430",
-      "role": "LDO raw + 17.45 V"
+      "role": "LDO raw + 20.28 V"
     },
     "U203": {
       "value": "TPS7A3001",
@@ -556,7 +556,7 @@
       "mpn": "",
       "supplier": "not checked",
       "role": "LDO+ output (>= 2.2 uF)",
-      "spec": "10uF 25v X7R 1206"
+      "spec": "10uF 50v X7R 1206"
     },
     "C214": {
       "value": "10n",
@@ -565,7 +565,7 @@
       "mpn": "",
       "supplier": "not checked",
       "role": "LDO+ feed-forward",
-      "spec": "10nF 0805"
+      "spec": "10nF 50v X7R 0805"
     },
     "C215": {
       "value": "10u",
@@ -631,13 +631,13 @@
       "spec": "287k 1% 0805"
     },
     "R204": {
-      "value": "15k",
+      "value": "13k",
       "lib": "Device:R",
       "fp": "Resistor_SMD:R_0805_2012Metric",
       "mpn": "",
       "supplier": "not checked",
       "role": "boost divider bottom",
-      "spec": "15k 1% 0805"
+      "spec": "13k 1% 0805"
     },
     "R205": {
       "value": "180k",
@@ -690,17 +690,17 @@
       "fp": "Resistor_SMD:R_0805_2012Metric",
       "mpn": "",
       "supplier": "not checked",
-      "role": "LDO+ R1 (0.1 %: raw + window 17.0-18.0 V worst case)",
+      "role": "LDO+ R1 (0.1 %: >= 1 V across U202 in the worst case)",
       "spec": "150k 0.1% 0805 (25 ppm)"
     },
     "R211": {
-      "value": "10k9",
+      "value": "9k31",
       "lib": "Device:R",
       "fp": "Resistor_SMD:R_0805_2012Metric",
-      "mpn": "",
-      "supplier": "not checked",
+      "mpn": "RT0805BRD079K31L",
+      "supplier": "LCSC C865720",
       "role": "LDO+ R2 (0.1 %)",
-      "spec": "10k9 0.1% 0805 (25 ppm)"
+      "spec": "9k31 0.1% 0805 (25 ppm)"
     },
     "R212": {
       "value": "75k",
