@@ -74,7 +74,7 @@ def _render(name: str, params: dict):
         env["VIN"] = float(params.get("vin", 12.0))
         env["R_FUSE_M"] = json.loads((ROOT / "parts.json").read_text())["37202000411"]["cold_r_ohm"]
         ip, im = float(params.get("ip", 0)), float(params.get("im", 0))
-        env["RLP"] = 17.5 / (ip / 1000) if ip > 0 else 1e12
+        env["RLP"] = 18.4 / (ip / 1000) if ip > 0 else 1e12
         env["RLM"] = 10.0 / (im / 1000) if im > 0 else 1e12
         for rail, failure in (("P", "u_pos"), ("M", "u_neg"), ("9", "u_9")):
             env["SHORT_" + rail] = int(params.get("short") == failure)

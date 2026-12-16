@@ -701,7 +701,7 @@ def build_power():
     s.gnd(142, 76)
 
     # ---- Raw + --------------------------------------------------------------------
-    s.head(158, 22, "RAW + (+17.5 V)", "LC filter, LM317 trimmed through RV_RAW1, PTC, TVS and reverse Schottky")
+    s.head(158, 22, "RAW + (+18.4 V)", "LC filter, LM317 trimmed through RV_RAW1, PTC, TVS and reverse Schottky")
     s.wire((133, 36), (161, 36))
     s.dot(150, 36)
     s.wire((150, 36), (150, 32))

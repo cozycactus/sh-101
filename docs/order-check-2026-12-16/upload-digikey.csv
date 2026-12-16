@@ -17,7 +17,7 @@ Quantity,Manufacturer Part Number,DigiKey Part Number,Manufacturer,Customer Refe
 3,C0805C104K5RACTU,399-C0805C104K5RACTUCT-ND,KEMET,питание C_9IN1
 1,EEU-FC1V101,P10294-ND,Panasonic,питание C_IN1
 1,C1608X7R1H103K080AA,445-1311-1-ND,TDK,питание C_NR1
-4,1N5819-TP,1N5819-TPCT-ND,MCC,питание D_REV1
+5,1N5819-TP,1N5819-TPCT-ND,MCC,питание D_REV1
 1,SMAJ11A,SMAJ11ALFCT-ND,Littelfuse,питание D_TVS9
 7,61300211121,732-5315-ND,Würth Elektronik,питание J_9V1
 1,61300311121,732-5316-ND,Würth Elektronik,питание J_RAW1
@@ -26,7 +26,6 @@ Quantity,Manufacturer Part Number,DigiKey Part Number,Manufacturer,Customer Refe
 1,3362P-1-201LF,3362P-201LF-ND,Bourns,питание RV_RAW1
 2,MFR-25FBF52-240R,13-MFR-25FBF52-240R-ND,Yageo,питание R_9TOP1
 1,MFR-25FBF52-1K4,1.40KXBK-ND,Yageo,питание R_PRE1
-1,MFR-25FBF52-3K01,3.01KXBK-ND,Yageo,питание R_RAWFIX1
 2,MFR-25FBF52-10K,10.0KXBK-ND,Yageo,питание R_TPSBOT1
 1,MFR-25FBF52-75K,75.0KXBK-ND,Yageo,питание R_TPSTOP1
 2,LM317T,497-1575-5-ND,STMicroelectronics,питание U_9

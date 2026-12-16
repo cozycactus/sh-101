@@ -2661,7 +2661,7 @@
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "35b723c3-99ce-5297-a3f6-c5cd71572590")
 	)
-	(text "RAW + (+17.5 V)"
+	(text "RAW + (+18.4 V)"
 		(exclude_from_sim no)
 		(at 200.66 38.1 0)
 		(effects (font (size 2.54 2.54) (bold yes)) (justify left bottom))
@@ -3479,7 +3479,7 @@
 		(uuid "0fc7a2be-40e5-574c-8ab1-82fc3a484044")
 		(property "Reference" "R_RAWFIX1" (at 272.415 80.01 0)
 			(effects (font (size 1.27 1.27))))
-		(property "Value" "3.01k" (at 269.875 82.55 0)
+		(property "Value" "3.24k" (at 269.875 82.55 0)
 			(effects (font (size 1.27 1.27))))
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal" (at 264.16 81.28 0)
 			(effects (font (size 1.27 1.27)) (hide yes)))

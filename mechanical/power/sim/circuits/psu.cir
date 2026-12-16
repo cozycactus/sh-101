@@ -33,7 +33,7 @@ Lm vmraw lm {{L_RAW_M}}
 Rlm_dcr lm m_lc {{R_LC_M}}
 Clcm 0 m_lc {{C_LC_M}}
 
-* LM317 raw+: divider feedback includes the fixed 3.01k and real 200R trim.
+* LM317 raw+: divider feedback includes the fixed 3.24k and real 200R trim.
 * Fault instrumentation disconnects BOTH regulator power terminals, then
 * closes a separate measured input-output wire. No regulator source follows Vin.
 * External feedback dividers remain connected to the failed output rail.

@@ -22,7 +22,7 @@ def values():
 @pytest.mark.parametrize("i_ma", [5, 45, 60])
 def test_rails_regulate(vin, i_ma):
     r = sim.run("psu", dict(vin=vin, ip=i_ma, im=15))
-    assert r["vp"] == pytest.approx(17.5, abs=0.5), r
+    assert r["vp"] == pytest.approx(18.4, abs=0.5), r
     assert r["vm"] == pytest.approx(-10.0, abs=0.5), r
     assert r["v9"] == pytest.approx(9.06, abs=0.3), r
 

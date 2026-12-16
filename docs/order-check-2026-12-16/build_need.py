@@ -53,6 +53,7 @@ add("ASPR-8-062", "Essentra", 4, "корпус, ножки", "Mouser")
 # synth Rev-A, чего нет в прежних заказах
 add("1N4148TR", "onsemi", 28, "synth D6,D7,D9–D34", "DigiKey")
 add("1N4007RLG", "onsemi", 1, "synth D8", "—")
+add("1N5819-TP", "MCC", 1, "synth, на ножках C39: защита CEM3340", "DigiKey")     # решение 16.12.2026
 add("FG28X7R1H103KNT06", "TDK", 8, "synth C2,C3,C15,C37,C38,C42–C44", "Mouser")
 add("K103K15X7RF5TL2", "Vishay", 1, "synth C31", "Mouser")
 add("FG28X7R1H104KNT06", "TDK", 2, "synth C9 и развязка CPU", "—")
