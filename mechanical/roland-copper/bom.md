@@ -475,7 +475,7 @@ C60 — 10 нФ с шагом 5 мм, C162 — 10 нФ с шагом 2,5 мм (�
 | Кабели | Сигнал 3 | Обжимной контакт Mini-PV | 8 | [47457-000LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/47457-000LF/1756062) | Amphenol FCI | DigiKey | 609-47457-000LFCT-ND | 16073 | 0.74 / 1 | mechanical/power/parts.json; panels/parts_1u.json (Mouser 9,636, DigiKey 16,073, read 2026-11-08), gold socket crimp contact, 22-26 AWG, for the Mini-PV housings; DigiKey product page read in browser 2026-11-09: 16,073 in stock, $0.74 at qty 1 (cut tape 609-47457-000LFCT-ND; tape and reel 609-47457-000LFTR-ND) |
 | Кабели | Сигнал 4 / from | Корпус Mini-PV | 1 | [65039-035LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-035LF/1002656) | Amphenol FCI | DigiKey | 609-2341-ND | 13398 | 0.8 / 1 | mechanical/power/parts.json; Amphenol/FCI drawing 65039 (farnell.com/cad/1844755.pdf) sheet 2 pin-style table: 2 positions, DIM K 4.93; DigiKey page 609-2341-ND read in browser 2026-11-09; No 1-position housing exists: the pin-style table starts at 2 positions. Use this 2-position housing. |
 | Кабели | Сигнал 4 / to | Корпус Mini-PV | 1 | [65039-035LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-035LF/1002656) | Amphenol FCI | DigiKey | 609-2341-ND | 13398 | 0.8 / 1 | mechanical/power/parts.json; Amphenol/FCI drawing 65039 (farnell.com/cad/1844755.pdf) sheet 2 pin-style table: 2 positions, DIM K 4.93; DigiKey page 609-2341-ND read in browser 2026-11-09; No 1-position housing exists: the pin-style table starts at 2 positions. Use this 2-position housing. |
-| Кабели | Сигнал 4 | Обжимной контакт Mini-PV | 2 | [47457-000LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/47457-000LF/1756062) | Amphenol FCI | DigiKey | 609-47457-000LFCT-ND | 16073 | 0.74 / 1 | mechanical/power/parts.json; panels/parts_1u.json (Mouser 9,636, DigiKey 16,073, read 2026-11-08), gold socket crimp contact, 22-26 AWG, for the Mini-PV housings; DigiKey product page read in browser 2026-11-09: 16,073 in stock, $0.74 at qty 1 (cut tape 609-47457-000LFCT-ND; tape and reel 609-47457-000LFTR-ND) |
+| Кабели | Сигнал 4 | Обжимной контакт Mini-PV | 4 | [47457-000LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/47457-000LF/1756062) | Amphenol FCI | DigiKey | 609-47457-000LFCT-ND | 16073 | 0.74 / 1 | mechanical/power/parts.json; panels/parts_1u.json (Mouser 9,636, DigiKey 16,073, read 2026-11-08), gold socket crimp contact, 22-26 AWG, for the Mini-PV housings; DigiKey product page read in browser 2026-11-09: 16,073 in stock, $0.74 at qty 1 (cut tape 609-47457-000LFCT-ND; tape and reel 609-47457-000LFTR-ND) |
 | Кабели | Сигнал 5 / from | Корпус Mini-PV | 1 | [65039-027LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-027LF/1002648) | Amphenol FCI | DigiKey | 609-2333-ND | 1228 | 1.5 / 1 | mechanical/power/parts.json; Amphenol/FCI drawing 65039 (farnell.com/cad/1844755.pdf) sheet 2 pin-style table: 10 positions, DIM K 25.25; DigiKey page 609-2333-ND read in browser 2026-11-09 |
 | Кабели | Сигнал 5 / to | Корпус Mini-PV | 1 | [65039-027LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/65039-027LF/1002648) | Amphenol FCI | DigiKey | 609-2333-ND | 1228 | 1.5 / 1 | mechanical/power/parts.json; Amphenol/FCI drawing 65039 (farnell.com/cad/1844755.pdf) sheet 2 pin-style table: 10 positions, DIM K 25.25; DigiKey page 609-2333-ND read in browser 2026-11-09 |
 | Кабели | Сигнал 5 | Обжимной контакт Mini-PV | 20 | [47457-000LF](https://www.digikey.com/en/products/detail/amphenol-cs-fci/47457-000LF/1756062) | Amphenol FCI | DigiKey | 609-47457-000LFCT-ND | 16073 | 0.74 / 1 | mechanical/power/parts.json; panels/parts_1u.json (Mouser 9,636, DigiKey 16,073, read 2026-11-08), gold socket crimp contact, 22-26 AWG, for the Mini-PV housings; DigiKey product page read in browser 2026-11-09: 16,073 in stock, $0.74 at qty 1 (cut tape 609-47457-000LFCT-ND; tape and reel 609-47457-000LFTR-ND) |
@@ -509,7 +509,7 @@ C60 — 10 нФ с шагом 5 мм, C162 — 10 нФ с шагом 2,5 мм (�
 | Материал | Всего без запаса |
 |---|---:|
 | 26UL1007STRBLA | 1 шт. |
-| 47457-000LF | 63 шт. |
+| 47457-000LF | 65 шт. |
 | 65039-027LF | 2 шт. |
 | 65039-029LF | 2 шт. |
 | 65039-032LF | 2 шт. |
@@ -521,18 +521,20 @@ C60 — 10 нФ с шагом 5 мм, C162 — 10 нФ с шагом 2,5 мм (�
 
 | Кабель | Жилы × длина | Метры |
 |---|---|---:|
-| Сигнал 1 | 4 × 375 мм | 1.5 |
-| Сигнал 2 | 5 × 325 мм | 1.625 |
+| Сигнал 1 | 4 × 150 мм | 0.6 |
+| Сигнал 2 | 5 × 150 мм | 0.75 |
 | Сигнал 3 | 4 × 175 мм | 0.7 |
-| Сигнал 4 | 1 × 175 мм | 0.175 |
-| Сигнал 5 | 10 × 400 мм | 4 |
+| Сигнал 4 | 2 × 425 мм | 0.85 |
+| Сигнал 5 | 10 × 200 мм | 2 |
 | +9 В | 1 × 250 мм | 0.25 |
 | Сырые шины | 3 × 325 мм | 0.975 |
-| Питание ОУ | 2 × 200 мм | 0.4 |
-| POWER | 2 × 200 мм | 0.4 |
+| Питание ОУ | 2 × 350 мм | 0.7 |
+| POWER | 2 × 325 мм | 0.65 |
 | Адаптер | 2 × 175 мм | 0.35 |
 
-Всего 10,375 м без запаса; две короткие паяные перемычки J15 — из той же катушки, по месту. Сырые шины свить тройкой, питание ОУ парой. Катушка 30,5 м покрывает расход и запас.
+Всего 7,825 м без запаса; две короткие паяные перемычки J15 — из той же катушки, по месту. Сырые шины свить тройкой, питание ОУ, POWER и звук (Сигнал 4) парами. Катушка 30,5 м покрывает расход и запас.
+
+Кабели плитки CABLE-A и CABLE-B теперь по 250 мм, а не около 70 мм, как в разделах выше: плитка с 16 декабря 2026 стоит правее панели I/O. Нужно 16 отрезков, всего 4 м; при основном плоском проводе 3801/08 — два отрезка по 250 мм. Вместе с кабелями этого раздела 11,825 м.
 
 1,5k и 47k: LCSC, минимум заказа 50 шт., корпус 6,5 мм в footprint 6,3 мм. 10u 50YXM10MEFR5X11 и 2,2u EEU-FC1H2R2: выводы 2,0 мм на площадках 2,5 мм, развести вручную.
 

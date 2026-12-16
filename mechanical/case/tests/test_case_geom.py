@@ -334,13 +334,13 @@ def test_m3_m4_wall_errors():
         cg.build(P(m4_drill_len=12.0, m3_end_untapped=0))
     # mid bar (20x8): 5.4 mm between axes, passes even with a 12 mm drill (tile panel only: its columns
     # are far from the ends)
-    c = cg.build(P(m4_drill_len=12.0, panels_1u=((106.68, 7.5, 134.5),)))
+    c = cg.build(P(m4_drill_len=12.0, panels_1u=((279.4, 7.5, 134.5),)))
     assert cg.check(c) == []
-    # with the I/O panel the home-tapped column 518.04 on the 1U-bottom bar (10.26 mm from the end, 0.6 mm
+    # with the I/O panel the home-tapped column 10.18 on the 1U-bottom bar (10.18 mm from the left end, 0.6 mm
     # off the M4 axis) is the only casualty of a 12 mm drill; the mid bar is still fine
     with pytest.raises(cg.CaseError) as e:
         cg.build(P(m4_drill_len=12.0))
-    assert "bar 1U-bottom" in str(e.value) and "x=518.04" in str(e.value)
+    assert "bar 1U-bottom" in str(e.value) and "x=10.18" in str(e.value)
     assert "bar mid" not in str(e.value) and "bar 3U-top" not in str(e.value)
     # the check() path sees it too
     c = cg.build(P())
@@ -349,9 +349,9 @@ def test_m3_m4_wall_errors():
 
 
 def test_1u_columns():
-    """1U-row panel holes, derived independently: the SW tile (spec 2026-11-08-panel-1u-and-tile) at 21HP
-    with holes 7.5 / 134.5 -> 114.30, 241.30; the I/O 55HP panel (panels/sh101-panel-io/panel.json
-    RAIL holes) after the 28HP tile slot -> 259.10, 388.57, 518.04. Bar x = hole position relative to the
+    """1U-row panel holes, derived independently: the I/O 55HP panel (panels/sh101-panel-io/panel.json
+    RAIL holes) at the left edge of the 3U panel -> 10.18, 139.65, 269.12; the SW tile (spec
+    2026-11-08-panel-1u-and-tile) after the 55HP slot, with holes 7.5 / 134.5 -> 287.02, 414.02. Bar x = hole position relative to the
     bar's left end (3U first hole - 7.62)."""
     root = HERE.parents[2]
     d = json.loads((root / "panels/sh101-panel-3u/panel.json").read_text())
@@ -360,10 +360,14 @@ def test_1u_columns():
     bar_left = first - 7.62                               # bar's left end in KiCad x
     io = json.loads((root / "panels/sh101-panel-io/panel.json").read_text())
     io_x = sorted({h[0] for h in io["holes"] if h[3].startswith("RAIL")})
-    io_edge = 21 * 5.08 + 28 * 5.08                       # tile at 21HP, then its 28HP slot
-    want = sorted([edge + 106.68 + h - bar_left for h in (7.5, 134.5)] +
-                  [edge + io_edge + h - bar_left for h in io_x])
-    assert want == pytest.approx([114.30, 241.30, 259.10, 388.57, 518.04], abs=0.005)
+    tile_edge = 55 * 5.08                                 # the I/O panel's 55HP slot, then the tile
+    want = sorted([edge + h - bar_left for h in io_x] +
+                  [edge + tile_edge + h - bar_left for h in (7.5, 134.5)])
+    assert want == pytest.approx([10.18, 139.65, 269.12, 287.02, 414.02], abs=0.005)
+    # the order other tools rely on: [0] I/O, [1] tile; the panels do not overlap, the tile ends inside 104HP
+    assert [p[0] for p in cg.Params().panels_1u] == pytest.approx([0.0, 279.4])
+    assert list(cg.Params().panels_1u[0][1:]) == pytest.approx(io_x)
+    assert io["outline"][2] < tile_edge and tile_edge + 141.90 < 104 * 5.08
     assert io["outline"][2] == pytest.approx(279.06)      # the I/O panel's own width
     c = cg.build(P())
     grid = bar(c, "mid")["m3_cols_x"]
@@ -378,11 +382,11 @@ def test_1u_columns():
     assert all(b["m3_cols_x"] == grid for b in c.bars)
     # the 1U holes stay home-tapped (M17): not in the tapped columns, axes not tapped
     assert bar(c, "1U-bottom")["m3_tap_axes"] == [] and bar(c, "mid")["m3_untapped_axes"] == [39.05]
-    # worst wall to the M4 end bore of the new right column (518.04, 10.26 mm from the end) is 1.40 mm
+    # worst wall to the M4 end bore of the left column (10.18 mm from the left end) is 1.32 mm
     import math
     b1 = bar(c, "1U-bottom")
-    wall = math.hypot(b1["len"] - 518.04 - 6.0, 5.4 - b1["m4_s"]) - 1.25 - 1.65
-    assert wall == pytest.approx(1.40, abs=0.01) and wall >= 1.0
+    wall = math.hypot(b1["m3_axis_cols_x"][0][0] - 6.0, 5.4 - b1["m4_s"]) - 1.25 - 1.65
+    assert wall == pytest.approx(1.32, abs=0.01) and wall >= 1.0
 
 
 def test_1u_columns_checked():

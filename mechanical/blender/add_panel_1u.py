@@ -1,6 +1,6 @@
 """Add the 1U button-tile row to the SH-101 Blender panel assembly (plan 2026-11-08, Task 6).
 
-Run it on mechanical/blender/SH-101-panel-assembly.blend; it adds the 1U tile, its 21HP panel, the
+Run it on mechanical/blender/SH-101-panel-assembly.blend; it adds the 1U tile, its 28HP panel, the
 four 7 mm standoffs and their screws, the two Würth right-angle synth headers and the two Mini-PV
 cables to scene '07 | Front panel 3U', then saves a NEW file (ruling S2; the input is not touched):
 
@@ -10,9 +10,10 @@ cables to scene '07 | Front panel 3U', then saves a NEW file (ruling S2; the inp
 1. kicad-cli exports GLB meshes of the 1U panel (panels/sh101-panel-1u) and of the tile board
    (sh101-sw-1u) into --work (default: a temporary directory).  The KiCad files are only read.
 2. Coordinates follow add_panel.py and the 1U spec:
-   - the tile frame (panel.json / tile PCB) is placed at scene x = x_tile - 256.56, y = 44.285 - y_tile
-     (s = 134.025 - y_tile; 21HP: panel left edge = 3U left + 106.68 mm; J2.1 tile x 132.47 is
-     x_control 177.00 = synth J8.1, so the J2/J8 cable is vertical);
+   - the tile frame (panel.json / tile PCB) is placed at scene x = x_tile - 83.84, y = 44.285 - y_tile
+     (s = 134.025 - y_tile; 55HP: panel left edge = 3U left + 279.40 mm, params.panels_1u[1] of
+     mechanical/case/out/geometry.json; J2.1 tile x 132.47 is x_control 349.72, 172.72 mm to the right of
+     synth J8.1, because the I/O panel took the left end of the row on 16 Dec 2026);
    - the 1U panel rear face lies in the 3U panel plane (z = 23.65 mm), face 25.25 mm;
    - the tile PCB front is 7.0 mm behind that face (16.65 mm), back 15.05 mm;
    - synth PCB coordinates map to scene with x = x_synth - 272.99, y = y_synth - 188.73 (synth board
@@ -20,18 +21,20 @@ cables to scene '07 | Front panel 3U', then saves a NEW file (ruling S2; the inp
    The two old vertical J7/J8 headers of the synth are left in scenes 01-06; scene 07 gets a filtered
    copy of the SynthBoard collection without them, and the new Würth 61300811021 right-angle headers.
 3. Cables: two 1x8 Mini-PV leads, housing 20.17 x 2.55 x 13.85 mm, plugged on the straight tile
-   headers (61300811121) and on the right-angle synth headers; eight 0.8 mm wires per cable, cubic
-   Bezier from the rear end of the tile housing to the rear end of the synth housing, parallel,
-   wire k to pin k.
+   headers (61300811121) and on the right-angle synth headers; eight 0.8 mm wires per cable. Each wire
+   leaves the tile housing backward, runs sideways 29.65 mm behind the panel rear in its own lane between the
+   1U boards (s <= 34.45) and the synth housings (s >= 64.5), then rises to the synth housing, wire k to pin k.
+   The drawn length is the basis of the cut length in mechanical/power/tools/cable_geometry.py (TILE_DRAWN).
 4. Checks (SystemExit and exit code 1 on a failure):
-   - panel/board placement (21HP, panel plane, 7.0 mm PCB setback, s extents);
+   - panel/board placement (55HP, panel plane, 7.0 mm PCB setback, s extents);
    - every cable end within 0.05 mm of its connector-derived point;
-   - J2 <-> J8 and J1 <-> J7, pins in order, no crossing;
+   - J2 <-> J8 and J1 <-> J7, pins in order, all wires with the same sideways offset, no two wires touching;
    - no tile object except the panel (which rests on the bars) intersects a rail;
-   - cable surface >= 1.0 mm from the control board.
+   - cable surface >= 1.0 mm from the control board;
+   - the cut length of cable_geometry.tile_cables() is at least 30 mm longer than the drawn wire.
 5. Renders mechanical/blender/SH-101-panel-1u.png (front 3/4 of the 1U panel) and
-   SH-101-panel-1u-cable-section.png (the cable corridor with the 1U and 3U panels and the control
-   board hidden).  Saves mechanical/blender/SH-101-panel-1u-assembly.blend (large, not committed).
+   SH-101-panel-1u-cable-section.png (the two cables from the rear, with both panels, the control and
+   synth boards and the rails hidden).  Saves mechanical/blender/SH-101-panel-1u-assembly.blend (large, not committed).
 """
 import json
 import math
@@ -44,6 +47,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / "mechanical" / "power" / "tools"))
 
 import bmesh
 import bpy
@@ -51,8 +55,10 @@ import numpy as np
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
+import cable_geometry as cg
 import standoffs
 
+CASE = json.loads((ROOT / "mechanical" / "case" / "out" / "geometry.json").read_text())
 PANEL3 = json.loads((ROOT / "panels" / "sh101-panel-3u" / "panel.json").read_text())
 PANEL1 = json.loads((ROOT / "panels" / "sh101-panel-1u" / "panel.json").read_text())
 PARTS1 = json.loads((ROOT / "panels" / "parts_1u.json").read_text())
@@ -74,10 +80,11 @@ BOARD_T = 1.6                             # control board thickness
 PANEL_Z = CONTROL_Z + BOARD_T + 10.0      # 23.65: panel rear face (3U panel underside, add_panel.py)
 FACE_Z = PANEL_Z + 1.6                    # 25.25: 1U panel face
 PANEL3_LEFT = PANEL3["outline"][0]        # 36.9 (control frame)
-PANEL1_LEFT = PANEL3_LEFT + 106.68        # 143.58 (control frame): 21HP offset
+TILE_EDGE = CASE["params"]["panels_1u"][1][0]   # 279.40: 55HP, the tile follows the I/O panel
+PANEL1_LEFT = PANEL3_LEFT + TILE_EDGE     # 316.30 (control frame)
 TILE_X0 = PANEL1["outline"][0]            # 99.05: tile/panel frame origin
-TILE_DX = PANEL1_LEFT - TILE_X0           # 44.53: tile x -> control x
-TILE_ROOT_X = (TILE_DX - X0) * MM         # -0.25656 m: tile x 0 in the scene
+TILE_DX = PANEL1_LEFT - TILE_X0           # 217.25: tile x -> control x
+TILE_ROOT_X = (TILE_DX - X0) * MM         # -0.08384 m: tile x 0 in the scene
 S0 = 134.025                              # s = S0 - y_tile
 TILE_ROOT_Y = (YS0 + S0) * MM             # 0.044285 m: tile y 0 in the scene
 PCB_FRONT = PANEL_Z - 7.0                 # 16.65: tile PCB front (component side, toward the panel)
@@ -102,7 +109,11 @@ HOUSING_D = PARTS1["65039-029LF"]["height"]        # 13.85, along the mating axi
 TILE_BODY_H = PARTS1["61300811121"]["body_h"]      # 2.54
 WIRE_D = 0.8
 WIRE_R = WIRE_D / 2
-CABLE_BEND = 10.0                                  # mm: Bezier handle length at each housing
+CABLE_R = 3.0                                      # mm: corner radius of the sideways run
+CABLE_RUN_Z = PANEL_Z - 29.65                       # -6.0: depth of the sideways run
+CABLE_LANE_S = {"J2": 37.5, "J1": 45.5}             # s of wire 1 of each cable in the sideways run
+CABLE_LANE_PITCH = 0.9
+CABLE_DX = TILE_EDGE + 33.42 - 140.10               # 172.72: tile J2.1 right of synth J8.1
 SYNTH_HOUSING_Z = SYNTH_TOP_Z + HOUSING_T / 2       # bottom on the synth board (1.225)
 TILE_MODEL_TOP = PCB_BACK + 1.51                    # the tile GLB's PCB core top (solder mask at 1.56)
 TILE_HOUSING_FRONT = PCB_BACK - TILE_BODY_H         # 12.51, against the straight-header body
@@ -505,26 +516,30 @@ def hardware(tile_col, hw_col):
             mesh_obj(f"07 | 1U {ref} pin {k + 1}", pin, gold, hw_col)
 
 
-def cable_curve(name, p0, p1, mat, col):
-    """One cubic Bezier wire; p0 -> p1 with its tangent along -z at p0 and -y at p1 (both in metres)."""
+def cable_curve(name, p0, p1, lane_y, mat, col):
+    """One wire p0 -> p1 (metres): backward out of the tile housing, up to its lane, left along the lane at
+    CABLE_RUN_Z, up into the synth housing. Cubic Bezier quarter turns of radius CABLE_R at both corners."""
     cu = bpy.data.curves.new(name, "CURVE")
     cu.dimensions = "3D"
     cu.resolution_u = 32
     cu.bevel_depth = WIRE_R * MM
     cu.bevel_resolution = 4
     sp = cu.splines.new("BEZIER")
-    sp.bezier_points.add(1)
-    h0 = p0 + Vector((0, 0, -CABLE_BEND * MM))
-    h1 = p1 + Vector((0, CABLE_BEND * MM, 0))
-    b0, b1 = sp.bezier_points
-    b0.co = p0
-    b0.handle_left_type = b0.handle_right_type = "FREE"
-    b0.handle_right = h0
-    b0.handle_left = p0 - (h0 - p0)
-    b1.co = p1
-    b1.handle_left_type = b1.handle_right_type = "FREE"
-    b1.handle_left = h1
-    b1.handle_right = p1 + (p1 - h1)
+    sp.bezier_points.add(5)
+    r, z, q = CABLE_R * MM, CABLE_RUN_Z * MM, 0.5523 * CABLE_R * MM
+    up, left, back = Vector((0, 1, 0)), Vector((-1, 0, 0)), Vector((0, 0, -1))
+    # point, incoming direction and handle, outgoing direction and handle
+    knots = [(p0, back, q, back, 0.5523 * (p0.z - z)),
+             (Vector((p0.x, lane_y - r, z)), up, 0.5523 * (lane_y - r - p0.y), up, q),
+             (Vector((p0.x - r, lane_y, z)), left, q, left, q),
+             (Vector((p1.x + r, lane_y, z)), left, q, left, q),
+             (Vector((p1.x, lane_y + r, z)), up, q, up, 0.5 * (p1.y - lane_y - r)),
+             (p1, up, 0.5 * (p1.y - lane_y - r), up, q)]
+    for b, (co, d0, l0, d1, l1) in zip(sp.bezier_points, knots):
+        b.co = co
+        b.handle_left_type = b.handle_right_type = "FREE"
+        b.handle_left = co - d0 * l0
+        b.handle_right = co + d1 * l1
     cu.materials.append(mat)
     o = bpy.data.objects.new(name, cu)
     col.objects.link(o)
@@ -545,7 +560,7 @@ def cable_geometry():
             x1 = (sx - X0 + SYNTH_DX + k * PIN_PITCH) * MM
             p0 = Vector((x0, TILE_Y * MM, TILE_HOUSING_EXIT * MM))
             p1 = Vector((x1, (sy - SYNTH_Y_OFF + SYNTH_HOUSING_EXIT) * MM, SYNTH_HOUSING_Z * MM))
-            wires.append((p0, p1))
+            wires.append((p0, p1, (YS0 + CABLE_LANE_S[tile_ref] + k * CABLE_LANE_PITCH) * MM))
         tile_c = Vector(((tx + (PINS - 1) * PIN_PITCH / 2 - X0 + TILE_DX) * MM, TILE_Y * MM,
                          ((TILE_HOUSING_FRONT + TILE_HOUSING_EXIT) / 2) * MM))
         synth_c = Vector(((sx + (PINS - 1) * PIN_PITCH / 2 - X0 + SYNTH_DX) * MM,
@@ -568,9 +583,9 @@ def cables(cable_col):
         created.append(mesh_obj(f"07 | 1U {spec['synth']} Mini-PV housing (synth end)", box(
             s.x - HOUSING_W * MM / 2, s.x + HOUSING_W * MM / 2, s.y - HOUSING_D * MM / 2, s.y + HOUSING_D * MM / 2,
             s.z - HOUSING_T * MM / 2, s.z + HOUSING_T * MM / 2), plastic, cable_col))
-        for k, (p0, p1) in enumerate(spec["wires"]):
+        for k, (p0, p1, lane_y) in enumerate(spec["wires"]):
             mat = material(f"1U | wire {k + 1}", WIRE_COLOURS[k], rough=0.45)
-            o = cable_curve(f"07 | 1U {spec['tile']}-{spec['synth']} wire {k + 1}", p0, p1, mat, cable_col)
+            o = cable_curve(f"07 | 1U {spec['tile']}-{spec['synth']} wire {k + 1}", p0, p1, lane_y, mat, cable_col)
             created.append(o)
     print(f"cables: 4 housings, {sum(len(s['wires']) for s in cable_geometry())} Bezier wires", flush=True)
     return created
@@ -593,13 +608,13 @@ def check_placement(tile_objs, panel_objs):
     x3 = (PANEL3["outline"][0] - X0) * MM
     x1 = TILE_ROOT_X + PANEL1["outline"][0] * MM
     d = (x1 - x3) / MM
-    rows.append(("panel left edge = 3U left + 106.68", f"{d:.3f}", "106.680"))
-    if abs(d - 106.68) > 0.001:
-        bad.append(f"1U panel left edge offset {d:.3f} != 106.68")
+    rows.append(("panel left edge = 3U left + 55HP", f"{d:.3f}", "279.400"))
+    if abs(d - 55 * 5.08) > 0.001:
+        bad.append(f"1U panel left edge offset {d:.3f} != 279.40")
     jx = TILE_PADS["J2"][0] + TILE_DX
-    rows.append(("J2.1 tile x 132.47 -> x_control", f"{jx:.3f}", "177.000"))
-    if abs(jx - 177.0) > 0.001:
-        bad.append(f"J2.1 x_control {jx:.3f} != 177.00")
+    rows.append(("J2.1 tile x 132.47 -> x_control", f"{jx:.3f}", "349.720"))
+    if abs(jx - 349.72) > 0.001:
+        bad.append(f"J2.1 x_control {jx:.3f} != 349.72")
     rows.append(("J2.1 from panel left (spec 33.42)", f"{TILE_PADS['J2'][0] - TILE_X0:.3f}", "33.420"))
     s_top = S0 - PANEL1["outline"][1]
     s_bot = S0 - PANEL1["outline"][3]
@@ -667,12 +682,12 @@ def check_cable_ends():
     rows, bad = [], []
     for spec in specs:
         max_err = 0.0
-        for k, (p0, p1) in enumerate(spec["wires"]):
+        for k, (p0, p1, _) in enumerate(spec["wires"]):
             o = bpy.data.objects.get(f"07 | 1U {spec['tile']}-{spec['synth']} wire {k + 1}")
             if o is None or o.type != "CURVE":
                 bad.append(f"{spec['label']} wire {k + 1}: missing")
                 continue
-            b0, b1 = o.data.splines[0].bezier_points
+            b0, *_, b1 = o.data.splines[0].bezier_points
             e0 = (Vector(b0.co) - p0).length / MM
             e1 = (Vector(b1.co) - p1).length / MM
             max_err = max(max_err, e0, e1)
@@ -698,22 +713,64 @@ def check_cable_ends():
     return specs
 
 
+def centre_line(obj, n=48):
+    """Points (mm) along a wire's Bezier centre line."""
+    pts = []
+    bp = obj.data.splines[0].bezier_points
+    for a, b in zip(bp, bp[1:]):
+        for i in range(n):
+            t = i / n
+            pts.append((a.co * (1 - t) ** 3 + a.handle_right * 3 * t * (1 - t) ** 2
+                        + b.handle_left * 3 * t * t * (1 - t) + b.co * t ** 3) / MM)
+    return pts + [bp[-1].co / MM]
+
+
+def check_wires(specs):
+    """Drawn lengths, and the closest approach of any two of the 16 wires."""
+    lines = [(f"{s['tile']}-{s['synth']} wire {k + 1}",
+              centre_line(bpy.data.objects[f"07 | 1U {s['tile']}-{s['synth']} wire {k + 1}"]))
+             for s in specs for k in range(PINS)]
+    cut = {c["from_ref"]: c for c in cg.tile_cables()}
+    for s in specs:
+        ls = [sum((b - a).length for a, b in zip(p, p[1:])) for n, p in lines if n.startswith(s["tile"] + "-")]
+        c = cut[s["tile"]]
+        print(f"cable {s['label']} ({c['name']}): drawn wire {min(ls):.1f} .. {max(ls):.1f} mm between the housing "
+              f"rear ends, cut length {c['length_mm']} mm")
+        if c["length_mm"] < max(ls) + 30 or abs(max(ls) - cg.TILE_DRAWN[c["name"]]) > 0.5:
+            raise SystemExit(f"{c['name']}: drawn {max(ls):.1f} mm does not match cable_geometry.TILE_DRAWN or the "
+                             f"cut length {c['length_mm']} mm")
+    fine = {}
+    for n, p in lines:                                   # 0.5 mm steps along the long straight too
+        q = [a.lerp(b, i / m) for a, b in zip(p, p[1:]) for m in [max(1, math.ceil((b - a).length / 0.5))]
+             for i in range(m)] + [p[-1]]
+        fine[n] = np.array([tuple(v) for v in q])
+    best = (1e9, "")
+    names = list(fine)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            d = min(float(np.sqrt(((fine[b] - v) ** 2).sum(1)).min()) for v in fine[a])
+            best = min(best, (d - WIRE_D, f"{a} / {b}"))
+    print(f"closest two wires: {best[0]:.3f} mm surface to surface ({best[1]}), required >= 0")
+    if best[0] < 0:
+        raise SystemExit(f"wires touch: {best[1]} {best[0]:.3f} mm")
+
+
 def check_crossing(specs):
     rows, bad = [], []
     for spec in specs:
-        xs0 = [p0.x / MM for p0, _ in spec["wires"]]
-        xs1 = [p1.x / MM for _, p1 in spec["wires"]]
-        dx = max(abs(a - b) for a, b in zip(xs0, xs1))
+        xs0 = [w[0].x / MM for w in spec["wires"]]
+        xs1 = [w[1].x / MM for w in spec["wires"]]
+        dx = max(abs(a - b - CABLE_DX) for a, b in zip(xs0, xs1))
         mono = all(xs0[i + 1] > xs0[i] for i in range(PINS - 1)) and all(xs1[i + 1] > xs1[i] for i in range(PINS - 1))
         rows.append((spec["label"], f"{xs0[0]:.3f}..{xs0[-1]:.3f}", f"{xs1[0]:.3f}..{xs1[-1]:.3f}",
                      f"{dx:.4f}", "yes" if mono else "NO"))
         if dx > 0.05 or not mono:
-            bad.append(f"{spec['label']}: pin order / verticality failed (max dx {dx:.4f}, monotonic {mono})")
+            bad.append(f"{spec['label']}: pin order / sideways offset failed (max dx {dx:.4f}, monotonic {mono})")
     # ranges must not interleave (J2/J8 on the left, J1/J7 on the right)
     a, b = specs[0]["wires"], specs[1]["wires"]
-    if max(p0.x for p0, _ in a) >= min(p0.x for p0, _ in b):
+    if max(w[0].x for w in a) >= min(w[0].x for w in b):
         bad.append("cable x ranges overlap: J2/J8 and J1/J7 are crossed")
-    print("pin order (x in scene mm; dx = |tile - synth|):")
+    print(f"pin order (x in scene mm; dx = |tile - synth - {CABLE_DX:.2f}|):")
     table(("cable", "tile pin x", "synth pin x", "max dx", "pin order"), rows)
     if bad:
         raise SystemExit("cable crossing checks failed:\n  " + "\n  ".join(bad))
@@ -898,26 +955,26 @@ def setup_render(scene, rig_col, samples, percent):
     cam = add_camera(scene, rig_col, "07 | 1U front 3/4 camera", centre + Vector((0.115, -0.075, 0.30)),
                      centre + Vector((0.0, 0.0, -0.006)), 55, up=(0, 1, 0))
     scene.camera = cam
-    # the shared studio softboxes light the 1U panel too; the cable corridor gets its own light, off for the front render
-    cable_light = add_light(scene, rig_col, "07 | 1U cable light", (-0.100, -0.130, 0.060),
-                            (-0.090, -0.040, 0.000), 2.0, 0.50, (1.0, 0.96, 0.90))
+    # the shared studio softboxes light the 1U panel too; the cables get their own light, off for the front render
+    cable_light = add_light(scene, rig_col, "07 | 1U cable light", (0.100, 0.150, -0.450),
+                            (0.002, -0.040, 0.000), 18.0, 0.50, (1.0, 0.96, 0.90))
     cable_light.hide_render = True
-    # oblique section through the cable corridor: a side view turned 13 deg so the eight parallel wires separate
-    cable_cam = add_camera(scene, rig_col, "07 | 1U cable camera", (-0.200, -0.080, 0.010),
-                           (0.000, -0.040, 0.003), 50, ortho=0.095, up=(0, 0, 1))
+    # both cables from the rear and slightly below: the tile is on the left, the synth headers on the right
+    cable_cam = add_camera(scene, rig_col, "07 | 1U cable camera", (0.008, -0.200, -0.400),
+                           (0.008, -0.048, 0.000), 50, ortho=0.300, up=(0, 1, 0))
     return cam, cable_cam, cable_light
 
 
 def render(scene, cam, cable_cam, cable_light):
     scene.camera = cam
     render_to(scene, OUT_PNG)
-    # cable view: hide both panels, the control board, the bars and the synth board; keep the tile board rear, the
-    # housings and the right-angle headers, so the whole cable run reads in one section
+    # cable view: hide both panels, the control board, the bars, the synth board and the studio backdrop (it stands
+    # behind the panels); keep the tile board rear, the housings and the right-angle headers
     lc = scene.view_layers[0].layer_collection.children
     hide = (SCENE + " | Front panel (KiCad GLB, caps and knobs)",
             SCENE + " | ControlBoard (working board, KiCad GLB)",
             SCENE + " | Standoffs, screws, rails (illustrative)",
-            COLL_PANEL, COLL_SYNTH)
+            COLL_PANEL, COLL_SYNTH, "Spacers", "Studio | softboxes and backdrop")
     for n in hide:
         if n in lc:
             lc[n].exclude = True
@@ -994,12 +1051,13 @@ def main():
     check_caps(panel_objs)
     specs = check_cable_ends()
     check_crossing(specs)
+    check_wires(specs)
     check_bars(tile_objs, panel_objs)
     check_control_clearance(cable_objs)
     check_headers()
 
     cam, cable_cam, cable_light = setup_render(scene, cols[COLL_RIG], opt["samples"], opt["percent"])
-    scene["description"] = ("1U button tile (21HP) on the 3U panel assembly: tile PCB 7 mm behind the panel, "
+    scene["description"] = ("1U button tile (28HP, left edge at 55HP) on the 3U panel assembly: tile PCB 7 mm behind the panel, "
                             "panel JLCPCB aluminium 1.6 mm; Würth 61300811021 right-angle synth headers, "
                             "two Mini-PV cables (8 x 0.8 mm) from the straight tile headers to J7/J8. "
                             "Standoffs, screws, headers and cables are illustrative.")

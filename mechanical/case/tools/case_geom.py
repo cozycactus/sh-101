@@ -77,11 +77,14 @@ class Params:
     m4_edge_min: float = 5.0
     m3_first_hole: float = 7.62      # first panel column from the bar's left end
     m3_end_min: float = 2.5          # last M3 column to the bar end
-    # 1U-row panels, each (left edge from the 3U panel's left edge, M3 hole offsets from that edge):
-    #  - SW tile 28HP (spec 2026-11-08-panel-1u-and-tile-design.md): edge 21HP = 106.68, holes 7.5, 134.5
-    #  - I/O 55HP (spec 2026-11-08-power-and-bender-1u-design.md, panels/sh101-panel-io/panel.json): edge
-    #    248.92 = 106.68 + 28HP, holes 10.06, 139.53, 269.00 (279.06 mm panel)
-    panels_1u: tuple = ((106.68, 7.5, 134.5), (248.92, 10.06, 139.53, 269.0))
+    # 1U-row panels from left to right, each (left edge from the 3U panel's left edge, M3 hole offsets from
+    # that edge). Order fixed: [0] is the I/O panel, [1] the SW tile (cable_geometry.py and the Blender scripts
+    # read the edges from geometry.json by this index). User decision 16 Dec 2026: I/O moved from 49HP to 0.
+    #  - I/O 55HP (spec 2026-11-08-power-and-bender-1u-design.md, panels/sh101-panel-io/panel.json): edge 0,
+    #    holes 10.06, 139.53, 269.00 (279.06 mm panel)
+    #  - SW tile 28HP (spec 2026-11-08-panel-1u-and-tile-design.md): edge 55HP = 279.40, holes 7.5, 134.5
+    #  The last 21HP (from 421.64) stay open.
+    panels_1u: tuple = ((0.0, 10.06, 139.53, 269.0), (279.4, 7.5, 134.5))
     m3_hole_wall_min: float = 2.0    # min metal between M3 holes, and between an M3 hole and a bar edge
     m3_axes: tuple = ((5.4,), (39.05, 49.875), (172.375,))
     # rows (s from the lower edge of the 1U row)
@@ -588,11 +591,11 @@ def write_geometry(c: Case, path=OUT_JSON):
             "m3_axis_cols_x": "per bar, parallel to m3_axes: the M3 columns (x from the bar's left end) "
                               "of each axis. 3U axes = the 3U grid; 1U axes (s < row_1u) = the M3 holes of "
                               "the 1U-row panels (params panels_1u: left edge from the 3U panel edge + hole "
-                              "offsets; bar x = 0.12 + edge + offset). SW tile 28HP (spec "
-                              "2026-11-08-panel-1u-and-tile-design.md): edge 106.68, holes 7.5, 134.5 -> "
-                              "114.30, 241.30. I/O 55HP (spec 2026-11-08-power-and-bender-1u-design.md, "
-                              "panels/sh101-panel-io/panel.json): edge 248.92, holes 10.06, 139.53, 269.00 "
-                              "-> 259.10, 388.57, 518.04. All tapped at home",
+                              "offsets; bar x = 0.12 + edge + offset). I/O 55HP (spec "
+                              "2026-11-08-power-and-bender-1u-design.md, panels/sh101-panel-io/panel.json): "
+                              "edge 0, holes 10.06, 139.53, 269.00 -> 10.18, 139.65, 269.12. SW tile 28HP "
+                              "(spec 2026-11-08-panel-1u-and-tile-design.md): edge 279.40, holes 7.5, 134.5 "
+                              "-> 287.02, 414.02. All tapped at home",
             "rail_axis_offset": "not used: Amendment 2, all rails are aluminium bars",
             "bars": "plan Global Constraints table; M4 on the bar section centre line",
             "m4_end_thread": "ruling M16: M4 tapped 4 mm full (m4_thread_len), tap drill 5 mm deep "

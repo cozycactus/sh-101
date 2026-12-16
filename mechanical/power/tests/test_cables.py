@@ -19,7 +19,8 @@ SIGNALS = {
     'Сигнал 1': ('J14', 'J_J14', [('1','1','Net-(J14-Pin_1)','VCO_MOD_IN'), ('4','4','+5V','5V'), ('6','6','Net-(J14-Pin_6)','CV_PORT'), ('8','8','/GATE_IN','GATE_TAP')]),
     'Сигнал 2': ('J10', 'J_J10', [('1','1','+14V','14V'), ('2','2','Net-(D17-K)','OCT_COM'), ('3','3','Net-(D18-K)','OCT_COM'), ('4','4','Net-(J10-Pin_4)','PORTA_OFF'), ('5','5','Net-(J10-Pin_5)','OCT_COM')]),
     'Сигнал 3': ('J4', 'J_J4', [('70','1','Net-(J3-Pin_2)','VCF_BEND'), ('71','2','Net-(J3-Pin_3)','5V'), ('72','3','Net-(J4-Pin_3)','VCO_MOD'), ('73','4','Net-(J4-Pin_4)','CV_FOLLOW')]),
-    'Сигнал 4': ('J6', 'J_J6', [('111','111','/VCA_OUT','VCA_OUT')]),
+    # 110: земля витой пары звука, только со стороны synth; на плате 1U контакт никуда не подключён.
+    'Сигнал 4': ('J6', 'J_J6', [('110','110','GNDPWR',None), ('111','111','/VCA_OUT','VCA_OUT')]),
     'Сигнал 5': ('J13', 'J_J13', list(zip(map(str,range(3,13)), map(str,range(3,13)), ['Net-(J13-Pin_3)','/CLK_IN','/CLK','/GATE_OUT','/CV_IN','/GATE_IN','/CV_OUT','GNDPWR','+9V','-5V'], ['HOLD','CLK_IN','CLK','GATE_OUT','CV_IN','GATE_IN','CV_OUT','GND','9V','M5V'])))
 }
 
@@ -42,7 +43,8 @@ def test_signal_table(cables,nets):
         assert c['pairs'] == [[a,b] for a,b,_,_ in rows]
         for a,b,na,nb in rows:
             assert nets['rev-a'][(fr,a)] == na
-            assert nets['io'][(to,b)].lstrip('/') == nb
+            if nb is None: assert (to,b) not in nets['io']
+            else: assert nets['io'][(to,b)].lstrip('/') == nb
 
 
 def test_power_table(cables,nets):
@@ -160,7 +162,7 @@ def independent_world(board,xy):
     if board=='rev-a':
         across=x-8.8; along=g['params']['panel_3u'][0]+y-145.86; depth=23.7
     else:
-        across=x+194.92; along=g['params']['panel_1u'][1]-y+52.4; depth=15.1
+        across=x-54.0; along=g['params']['panel_1u'][1]-y+52.4; depth=13.5
     theta=math.radians(g['params']['tilt_deg'])
     return (across,along*math.cos(theta)+depth*math.sin(theta),
             g['dimensions_mm']['y0_panel_plane_at_s0']+along*math.sin(theta)-depth*math.cos(theta))
@@ -182,9 +184,11 @@ def test_lengths_and_housings(cables,pcb_texts):
                 points.append(independent_world(board,xy))
             paths.append(points)
         route=max(paths,key=lambda p:math.dist(*p))
+        # Витые пары и тройка: 5 % провода уходит на скрутку.
+        twist=1.05 if c['name'] in ('Сигнал 4','Сырые шины','Питание ОУ','POWER') else 1
         for a,b in zip(c['route_mm'],route): assert a==pytest.approx(b,abs=.001)
         assert c['length_mm']==max(150 if c['name'].startswith('Сигнал') else 0,
-                                  25*math.ceil((math.dist(*route)+30)/25))
+                                  25*math.ceil((math.dist(*route)*twist+30)/25))
         for side in ('from','to'):
             if c[side+'_housing']:
                 pads,_=connector(pcb_texts[c[side+'_board']],c[side+'_ref'])
@@ -194,12 +198,30 @@ def test_lengths_and_housings(cables,pcb_texts):
 def test_signal1_hand_computed(cables,pcb_texts):
     assert connector(pcb_texts['rev-a'],'J14')[0]['1']==pytest.approx((93.02,178.6))
     assert connector(pcb_texts['io'],'J_J14')[0]['1']==pytest.approx((209,80.6))
-    a=(84.22,82.9195,64.9312); b=(403.92,18.1792,50.5196)
+    a=(84.22,82.9195,64.9312); b=(155.00,17.6320,52.0231)
     assert independent_world('rev-a',(93.02,178.6))==pytest.approx(a,abs=.0001)
     assert independent_world('io',(209,80.6))==pytest.approx(b,abs=.0001)
-    assert math.dist(a,b)==pytest.approx(326.5,abs=.01)
-    assert 25*math.ceil((326.5+30)/25)==375
-    assert cables[0]['length_mm']==375
+    assert math.dist(a,b)==pytest.approx(97.15,abs=.01)
+    assert 25*math.ceil((97.15+30)/25)==150
+    assert cables[0]['length_mm']==150
+
+
+def test_audio_pair_and_tile_cables(cables,pcb_texts):
+    # Звук VCA идёт через весь корпус: synth J6.111 (400.80) -> J_J6.111 (60.50).
+    audio=next(c for c in cables if c['name']=='Сигнал 4')
+    assert audio['length_mm']==425
+    assert connector(pcb_texts['io'],'J_J6')[0]['111'][0]-54.0==pytest.approx(60.50,abs=.01)
+    # Кабели плитки: J1.k -> J7.(48+k), J2.k -> J8.k; край плитки 279.40, J2.1 на 33.42 от него, J8.1 на 140.10.
+    import cable_geometry as cg
+    by={c['name']:c for c in cg.tile_cables()}
+    assert by['CABLE-A']['pairs']==[[str(k),str(48+k)] for k in range(1,9)]
+    assert by['CABLE-B']['pairs']==[[str(k),str(k)] for k in range(1,9)]
+    tile,synth=cg.route(by['CABLE-B'])
+    assert tile[0]==pytest.approx(279.40+33.42,abs=.01) and synth[0]==pytest.approx(140.10,abs=.01)
+    assert tile[0]-synth[0]==pytest.approx(172.72,abs=.01)
+    assert [by[n]['length_mm'] for n in ('CABLE-A','CABLE-B')]==[250,250]
+    # Обход платы I/O длиннее прямой между контактами, поэтому длина берётся с трассы, нарисованной в сцене.
+    assert all(math.dist(*cg.route(c))<cg.TILE_DRAWN[n]<=c['length_mm']-30 for n,c in by.items())
 
 
 def test_bom_preserves_baseline_and_covers_schematics(tmp_path, monkeypatch):
@@ -251,11 +273,11 @@ def test_bom_cable_counts_and_required_mechanics():
         if r['board']=='Кабели': totals[r['mpn']]+=r['qty']
     assert {k:v for k,v in totals.items() if k!='26UL1007STRBLA'} == {
         '65039-029LF':2,'65039-032LF':2,'65039-033LF':2,
-        '65039-035LF':9,'65039-027LF':2,'65039-034LF':1,'47457-000LF':63}
+        '65039-035LF':9,'65039-027LF':2,'65039-034LF':1,'47457-000LF':65}
     assert totals['26UL1007STRBLA']==1
     wire=next(r for r in rows if r['mpn']=='26UL1007STRBLA')
     assert wire['maker']=='Remington Industries' and wire['distributor']=='DigiKey Marketplace'
-    assert sum(len(c['pairs'])*c['length_mm']/1000 for c in json.loads((ROOT/'mechanical/power/cables.json').read_text()))==pytest.approx(10.375)
+    assert sum(len(c['pairs'])*c['length_mm']/1000 for c in json.loads((ROOT/'mechanical/power/cables.json').read_text()))==pytest.approx(7.825)
     mechanics={r['mpn']:r for r in rows if r['board']=='Механика 1U'}
     assert mechanics['OEJL-50-4-7']['qty']==2
     assert mechanics['OEJL-50-4-7']['stock']==1266

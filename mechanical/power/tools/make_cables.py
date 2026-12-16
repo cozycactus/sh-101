@@ -18,7 +18,8 @@ def build():
     add('Сигнал 1','rev-a','J14','io','J_J14',same([1,4,6,8]),'65039-029LF','65039-029LF')
     add('Сигнал 2','rev-a','J10','io','J_J10',same(range(1,6)),'65039-032LF','65039-032LF')
     add('Сигнал 3','rev-a','J4','io','J_J4',[[str(i+69),str(i)] for i in range(1,5)],'65039-033LF','65039-033LF')
-    add('Сигнал 4','rev-a','J6','io','J_J6',same([111]),'65039-035LF','65039-035LF')
+    # 111 audio, 110 GND of the twisted pair: synth J6.110 is GNDPWR, J_J6.110 has no net, so the ground is one-sided.
+    add('Сигнал 4','rev-a','J6','io','J_J6',same([110,111]),'65039-035LF','65039-035LF')
     add('Сигнал 5','rev-a','J13','io','J_J13',same(range(3,13)),'65039-027LF','65039-027LF')
     add('+9 В','power','J_9V1','rev-a','J13',[['1','2']],'65039-035LF','65039-035LF')
     add('Сырые шины','power','J_RAW1','rev-a','C1/C8',[['1','C1.1'],['2','C8.2'],['3','C1.2']],'65039-034LF',None)

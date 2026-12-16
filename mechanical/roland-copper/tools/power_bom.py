@@ -8,6 +8,7 @@ import sys
 PROJECT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(PROJECT/'mechanical/power/tools'))
 import netlist
+from cable_geometry import tile_cables
 
 COLS=['board','refs','value','qty','mpn','maker','distributor','distributor_pn','stock','price','price_qty','url','source']
 
@@ -95,8 +96,14 @@ def markdown(data):
             '| Кабель | Жилы × длина | Метры |','|---|---|---:|']
     for c in cables:
         lines.append(f"| {c['name']} | {len(c['pairs'])} × {c['length_mm']} мм | {len(c['pairs'])*c['length_mm']/1000:g} |")
-    lines+=['','Всего 10,375 м без запаса; две короткие паяные перемычки J15 — из той же катушки, по месту. '
-            'Сырые шины свить тройкой, питание ОУ парой. Катушка 30,5 м покрывает расход и запас.','',
+    total=sum(len(c['pairs'])*c['length_mm'] for c in cables)/1000
+    tile=tile_cables();tile_m=sum(len(c['pairs'])*c['length_mm'] for c in tile)/1000
+    num=lambda v:f'{v:g}'.replace('.',',')
+    lines+=['',f'Всего {num(total)} м без запаса; две короткие паяные перемычки J15 — из той же катушки, по месту. '
+            'Сырые шины свить тройкой, питание ОУ, POWER и звук (Сигнал 4) парами. Катушка 30,5 м покрывает расход и запас.','',
+            f'Кабели плитки CABLE-A и CABLE-B теперь по {tile[0]["length_mm"]} мм, а не около 70 мм, как в разделах выше: '
+            f'плитка с 16 декабря 2026 стоит правее панели I/O. Нужно 16 отрезков, всего {num(tile_m)} м; при основном плоском '
+            f'проводе 3801/08 — два отрезка по {tile[0]["length_mm"]} мм. Вместе с кабелями этого раздела {num(total+tile_m)} м.','',
             '1,5k и 47k: LCSC, минимум заказа 50 шт., корпус 6,5 мм в footprint 6,3 мм. '
             '10u 50YXM10MEFR5X11 и 2,2u EEU-FC1H2R2: выводы 2,0 мм на площадках 2,5 мм, развести вручную.','']
     alt=json.loads((PROJECT/'mechanical/power/parts.json').read_text())['26AWG_WIRE']['alt']

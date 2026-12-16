@@ -32,7 +32,7 @@ The tile uses:
 
 The case (`mechanical/case/`) already assumes this panel: `panel_1u` 2.4–42.05 mm inside the 44.45 mm row (39.65 mm), with the rail axes at s = 5.4 and 39.05. Its 1U row depth of 35 mm is still an assumption.
 
-**Position in the 104HP row: 21HP.** The tile panel's left edge is 106.68 mm from the 3U panel's left edge (control-frame x 143.58). J2 pin 1 is 33.42 mm from the tile panel's left edge, directly under synth J8.1 at control-frame x 177.00, so the cable to J8 hangs vertically.
+**Position in the 104HP row: 55HP**, right after the I/O panel (user decision, 16 December 2026; it was 21HP). The tile panel's left edge is 279.40 mm from the 3U panel's left edge (control-frame x 316.30). J2 pin 1 is 33.42 mm from the tile panel's left edge, 172.72 mm to the right of synth J8.1 (control-frame x 177.00), so both cables run sideways behind the panels.
 
 ## Layout
 
@@ -55,19 +55,19 @@ Front view (F side towards the panel), left to right: SW14 LOAD, SW13 PLAY, SW12
 
 ## Cables: tile J1 to synth J7, tile J2 to synth J8
 
-There are two separate cables, wired straight through: pin k to pin k. Each is 1×8 with a 2.54 mm pitch, crimped by hand: Amphenol Mini-PV housing 65039-029LF and gold-plated contacts 47457-000LF on 26 AWG wire (see `panels/parts_1u.json` and the spec). Wire length is about 70 mm per conductor, 1.2 m in total for both cables with cutting allowance: cut 16 pieces of 70 mm, not one 16-way ribbon. Synth Rev-A gets Würth 61300811021 right-angle headers in its existing J7 and J8 holes, inserted from the B side (the side facing the control board, joints on F), pins pointing down towards the 1U row. Rev-A itself is not changed.
+There are two separate cables, wired straight through: pin k to pin k. Each is 1×8 with a 2.54 mm pitch, crimped by hand: Amphenol Mini-PV housing 65039-029LF and gold-plated contacts 47457-000LF on 26 AWG wire (see `panels/parts_1u.json` and the spec). Cut **16 pieces of 250 mm** (4 m in total), not one 16-way ribbon. The wires run sideways through the gap between the top edge of the I/O board and the synth headers; drawn that way in `mechanical/blender/add_panel_1u.py`, the longest wire is 212 mm between the housings (picture: `mechanical/blender/SH-101-panel-1u-cable-section.png`, seen from the rear). Synth Rev-A gets Würth 61300811021 right-angle headers in its existing J7 and J8 holes, inserted from the B side (the side facing the control board, joints on F), pins pointing down towards the 1U row. Rev-A itself is not changed.
 
 Crimping (the tool is not in the BOM):
 
-1. Cut 16 pieces of 26 AWG wire, about 70 mm each (1.2 m total). With the main 3M 3801/08 ribbon the pitch is 1.27 mm: split the 8 conductors and re-space them to 2.54 mm before crimping. The Alpha Wire 3049 VI005 alternate is single wire, so no splitting is needed.
+1. Cut 16 pieces of 26 AWG wire, 250 mm each (4 m total). With the main 3M 3801/08 ribbon the pitch is 1.27 mm: split the 8 conductors and re-space them to 2.54 mm before crimping. The Alpha Wire 3049 VI005 alternate is single wire, so no splitting is needed.
 2. Strip 1.5–2 mm at each end. Crimp a Mini-PV contact 47457-000LF (gold, 40 µin; the Würth headers are gold too, and J8 carries low-level switch lines, so tin 47217-000LF is only a fallback) with a Mini-PV hand tool (Amphenol/FCI "Basics handtool PV"; any 26–22 AWG Mini-PV / 2.54 mm crimper with the correct nest will do). Check the crimp by pulling gently on the wire.
 3. Insert each contact into the housing 65039-029LF until the latch clicks. Pull-test every wire. Fit one housing on a loose 61300811021 against a flat board before crimping the batch (see the spec, "Риски").
-4. Mark wire 1 at both ends with tape or a marker before the contacts go in, and see "Plugging in" below. Pin 1 is on the left in the front view at both ends, so the ribbon runs flat with no twist. The order is straight through, J1.k = J7.(48 + k) and J2.k = J8.k; the full order is in the table below.
+4. Mark wire 1 at both ends with tape or a marker before the contacts go in, and see "Plugging in" below. Pin 1 is on the left in the front view at both ends, so the wires need no crossing: with the sideways run, wire 1 keeps to the lower side and wire 8 to the upper side. The order is straight through, J1.k = J7.(48 + k) and J2.k = J8.k; the full order is in the table below.
 
 Both ends have pin 1 on the left in the front view:
 
 - On the synth, J7.49 is at control-frame x 238.52 and J8.1 at x 177.00 (`x_control = x_synth + 28.1`).
-- On the tile, J1 pin 1 sits 61.5 mm right of J2 pin 1, the same spacing as J7.49 to J8.1, so the two cables hang parallel (J1.1 is at control-frame x 238.50, 0.02 mm off J7.49).
+- On the tile, J1 pin 1 sits 61.5 mm right of J2 pin 1, the same spacing as J7.49 to J8.1, so the two cables run parallel, both shifted 172.72 mm to the left on the way up (J1.1 is at control-frame x 411.22, J7.49 at 238.52).
 
 ## Plugging in: the housing is not keyed to these headers
 
