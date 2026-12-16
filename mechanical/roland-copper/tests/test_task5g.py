@@ -47,6 +47,8 @@ sys.path.insert(0, str(ROOT))
 import apply_5h  # noqa: E402
 import make_footprints as mf  # noqa: E402
 from splice import blocks_by_ref  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import r45_control  # noqa: E402
 
 # Changed after Task 5g (R39: these tests take later tasks' changes out of the comparison).  Task 5h: J7, J8, J20 and
 # their schematic labels / note deleted (whole blocks: the base is compared with them taken out by tools/apply_5h);
@@ -360,7 +362,7 @@ def blank(block):
 
 
 def test_schematic_changes_only_the_s2_s3_fields(old_sch):
-    o_text, n_text = old_sch, (PROJ / SCH).read_text()
+    o_text, n_text = old_sch, r45_control.undo_sch((PROJ / SCH).read_text())
     old, new = sym_blocks(o_text), sym_blocks(n_text)
     for ref in REFS:
         assert blank(old[ref]) == blank(new[ref]), ref
@@ -394,7 +396,7 @@ def test_schematic_netlist_unchanged(old_sch, tmp_path):
     """COMPARE (verify.sh) reads the schematic netlist: the same pins on the same nets keep it unchanged."""
     before = netlist_pins(old_sch, tmp_path / "old")
     after = netlist_pins((PROJ / SCH).read_text(), tmp_path / "new")
-    assert after == before and len(after) > 250
+    assert after == r45_control.with_r45(before) and len(after) > 250
 
 
 # ------------------------------------------------------------------------------- 5. gate map

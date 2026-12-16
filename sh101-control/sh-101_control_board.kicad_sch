@@ -147155,8 +147155,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GNDPWR")
-		(at 585.47 287.02 0)
+		(lib_id "sh-101:+5V")
+		(at 585.47 287.02 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -147167,7 +147167,7 @@
 		(fields_autoplaced yes)
 		(uuid "1e229af0-2c69-4c61-9d9c-3b2c749406ee")
 		(property "Reference" "#PWR030"
-			(at 585.47 292.1 0)
+			(at 585.47 283.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -147177,9 +147177,8 @@
 				)
 			)
 		)
-		(property "Value" "GNDPWR"
-			(at 585.343 290.83 0)
-			(hide yes)
+		(property "Value" "+5V"
+			(at 585.47 292.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -147189,7 +147188,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 585.47 288.29 0)
+			(at 585.47 287.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -147200,7 +147199,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 585.47 288.29 0)
+			(at 585.47 287.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -147210,7 +147209,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
 			(at 585.47 287.02 0)
 			(hide yes)
 			(show_name no)
@@ -150958,8 +150957,8 @@
 		)
 	)
 	(symbol
-		(lib_id "sh-101:+5V")
-		(at 469.9 284.48 180)
+		(lib_id "power:GNDPWR")
+		(at 469.9 284.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -150970,7 +150969,7 @@
 		(fields_autoplaced yes)
 		(uuid "7a1593eb-4f74-42c3-8015-26306b1db9bd")
 		(property "Reference" "#PWR024"
-			(at 469.9 280.67 0)
+			(at 469.9 289.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -150980,8 +150979,9 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
-			(at 469.9 289.56 0)
+		(property "Value" "GNDPWR"
+			(at 469.773 288.29 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -150991,7 +150991,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 469.9 284.48 0)
+			(at 469.9 285.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -151002,7 +151002,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 469.9 284.48 0)
+			(at 469.9 285.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -151012,7 +151012,7 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
 			(at 469.9 284.48 0)
 			(hide yes)
 			(show_name no)

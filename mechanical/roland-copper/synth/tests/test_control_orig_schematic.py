@@ -13,8 +13,9 @@ Acceptance (brief task-C3.md, step 4):
   no longer missing (and P/CMH are listed as extra parts, S1 gets a value line); the merge of poles 2 and 3 is an explicit
   decision of the wrapper (R18), not a difference;
 - text-level edit: every top-level block of control outside J/H symbols is in control-orig byte for byte, in order;
-- Task C4-h, decision R45 (user, 24 Nov 2026; errata of the sheet + Roland copper): RV15.1 on GNDPWR (control: +5V), RV18.1
-  on +5V (control: GNDPWR) -- the power symbols #PWR024 / #PWR030 change places; nothing else of the netlist changes.
+- Task C4-h, decision R45 (user, 24 Nov 2026; errata of the sheet + Roland copper): RV15.1 on GNDPWR, RV18.1 on +5V -- the
+  power symbols #PWR024 / #PWR030 changed places.  The Eurorack control has the same correction since 16 Dec 2026 (user), so
+  control and control-orig agree here; the generator still corrects a source that has the sheet's wiring (test_r45_*).
 - Task C4-w, decision R54 (user, 25 Nov 2026): Q1-A -- R196 / R197 / S6.3 as on the Roland drawing: J6-Pin_3 = {P85, R190.1,
   RV19.3, R197.2}, a new automatic net Net-(R196-Pad2) = {R196.2, R197.1, S6.3} (Rev-A: R196.2 / R197.1 on J6-Pin_3, R197.2 /
   S6.3 on Net-(R197-Pad2)); six wires get new end points, one junction is added. Q2-A -- C64 footprint
@@ -64,7 +65,8 @@ EXPLAINED_GONE = {
     ("unconnected_wire_endpoint", ("Vertical Wire, length 1.27 mm",)): "old P6 wire, now on S1 pole 2 ON throw (pin 6)",
 }
 EXPLAINED_NEW = {}
-R45_MOVE = {("RV15", "1"): ("+5V", "GNDPWR"), ("RV18", "1"): ("GNDPWR", "+5V")}     # pin: (control net, control-orig net)
+R45_NETS = {("RV15", "1"): "GNDPWR", ("RV18", "1"): "+5V"}                          # in control and in control orig
+SHEET_REV = "2a59255"                                   # last commit with the sheet's wiring (+5V / GNDPWR) in sh101-control
 R45_PWR = {"#PWR024": ("power:GNDPWR", "469.9 284.48 0"), "#PWR030": ("sh-101:+5V", "585.47 287.02 180")}
 R54_MOVE = {("R196", "2"): ("Net-(J6-Pin_3)", "Net-(R197-Pad2)"), ("R197", "1"): ("Net-(J6-Pin_3)", "Net-(R197-Pad2)"),
             ("R197", "2"): ("Net-(R197-Pad2)", "Net-(J6-Pin_3)")}          # pin: (control net, its group in control orig)
@@ -184,8 +186,6 @@ def test_text_level_edit():
     for k in sr.kids:
         if k.head == "symbol" and re.fullmatch(r"[JH]\d+", k.prop("Reference") or ""):
             continue
-        if k.head == "symbol" and (k.prop("Reference") or "") in R45_PWR:
-            continue                                          # R45: replaced in place (test_r45_power_symbols)
         if k.head == "symbol" and (k.prop("Reference") or "") == R54_C64[0]:
             continue                                          # R54 Q2-A: Footprint field (test_r54_c64_footprint)
         if k.head == "wire" and re.search(r'\(uuid "([^"]+)"\)\n\t\)', st[k.start:k.end])[1] in mc.R54_Q1_WIRES:
@@ -210,7 +210,7 @@ def test_text_level_edit():
                 added[s.head] += 1
     assert found == keep                                      # all kept, same order, nothing duplicated
     assert added == {"lib:sh101-rb:P_wire": 1, "lib:sh101-rb:SW_DPDT_slide": 1, "P#": 51, "CMH#": 18,
-                     "S#": 2, "global_label": 40, "label": 6, "wire": 2 + 6, "no_connect": 2, "#PWR#": 2,
+                     "S#": 2, "global_label": 40, "label": 6, "wire": 2 + 6, "no_connect": 2,
                      "junction": 1, "C#": 1}                  # R54: 6 wires with new ends, 1 junction, C64
     assert ot[:sr.kids[1].start] == st[:sr.kids[1].start]     # header and tail byte for byte
     assert ot[orr.kids[-2].start:] == st[sr.kids[-2].start:]
@@ -219,8 +219,11 @@ def test_text_level_edit():
 
 def test_r45_power_symbols():
     """R45: #PWR024 (on RV15.1) is now GNDPWR, #PWR030 (on RV18.1) is now +5V; each sits where it was, as the other one
-    was drawn (rotation, fields), with its own uuid and reference; it replaces its old block at the same place."""
-    st, ot = SRC.read_text(encoding="utf-8"), ORIG.read_text(encoding="utf-8")
+    was drawn (rotation, fields), with its own uuid and reference; it replaces its old block at the same place.  Control
+    (since 16 Dec 2026) and control orig carry the same two blocks."""
+    st = subprocess.run(["git", "show", f"{SHEET_REV}:{SRC.relative_to(REPO)}"], cwd=REPO, check=True,
+                        capture_output=True).stdout.decode("utf-8")
+    ot, now = ORIG.read_text(encoding="utf-8"), SRC.read_text(encoding="utf-8")
     sb = {k.prop("Reference"): k for k in mc.parse(st).kids if k.head == "symbol" and k.prop("Reference") in R45_PWR}
     ob = {k.prop("Reference"): k for k in mc.parse(ot).kids if k.head == "symbol" and k.prop("Reference") in R45_PWR}
     assert set(sb) == set(ob) == set(R45_PWR)
@@ -230,16 +233,34 @@ def test_r45_power_symbols():
         assert re.search(r"\t\t\(at ([-\d.]+ [-\d.]+) ", a)[1] == re.search(r"\t\t\(at ([-\d.]+ [-\d.]+) ", b)[1]
         for pat in (r'\n\t\t\(uuid "[^"]+"\)', r'\(pin "1"\n\t\t\t\(uuid "[^"]+"\)', r'\(reference "[^"]+"\)'):
             assert re.findall(pat, a) == re.findall(pat, b), (ref, pat)
+        assert now.count(b) == 1, ref
+
+
+def test_r45_generator_takes_either_source():
+    """The generator gives the same schematic from the corrected control and from the one with the sheet's wiring; a
+    source with only one of the two symbols corrected is refused."""
+    now = SRC.read_text(encoding="utf-8")
+    old = subprocess.run(["git", "show", f"{SHEET_REV}:{SRC.relative_to(REPO)}"], cwd=REPO, check=True,
+                         capture_output=True).stdout.decode("utf-8")
+    want = ORIG.read_text(encoding="utf-8")
+    assert old != now and mc.build(now)[0] == mc.build(old)[0] == want
+    root = mc.parse(now)
+    assert mc.r45_edits(now, root) == [] and len(mc.r45_edits(old, mc.parse(old))) == 2
+    k = next(k for k in root.kids if k.head == "symbol" and k.prop("Reference") == "#PWR024")
+    o = next(k for k in mc.parse(old).kids if k.head == "symbol" and k.prop("Reference") == "#PWR024")
+    half = now[:k.start] + old[o.start:o.end] + now[k.end:]
+    with pytest.raises(AssertionError, match="only one"):
+        mc.r45_edits(half, mc.parse(half))
 
 
 def test_r45_pot_ends(nl):
     """R45: RV15.1 on GNDPWR, RV18.1 on +5V; the wipers and the other ends stay: RV15.2 J4-Pin_4, RV15.3 Net-(RV15-Pad3)
-    (-> SW5.3), RV18.2 J5-Pin_3, RV18.3 J5-Pin_2; control (Rev-A) keeps the sheet."""
+    (-> SW5.3), RV18.2 J5-Pin_3, RV18.3 J5-Pin_2; the same in control (since 16 Dec 2026)."""
     (cn, _), (on, _) = nl
     where = lambda nets: {(r, p): n for n, nodes in nets.items() for r, p, _t in nodes if r in ("RV15", "RV18")}  # noqa: E731
     c, o = where(cn), where(on)
-    for pin, (before, after) in R45_MOVE.items():
-        assert c[pin] == before and o[pin] == after, (pin, c[pin], o[pin])
+    for pin, net in R45_NETS.items():
+        assert c[pin] == o[pin] == net, (pin, c[pin], o[pin])
     for pin in (("RV15", "2"), ("RV15", "3"), ("RV18", "2"), ("RV18", "3")):
         assert c[pin] == o[pin], pin
     assert o[("RV15", "3")] == "Net-(RV15-Pad3)" and ("SW5", "3") in {(r, p) for r, p, _ in on["Net-(RV15-Pad3)"]}
@@ -310,10 +331,6 @@ def test_netlist_equal_except_pads_and_s1(nl, pads):
             continue                                           # P1/P2/P5/P6: now on S1
         mapped[name] = to_orig(nodes, by_pin)
     mapped.update({k: frozenset(v) for k, v in S1_NETS.items()})
-    for (r, p), (src, dst) in R45_MOVE.items():               # R45: only RV15.1 / RV18.1 move between +5V and GNDPWR
-        node = next(x for x in mapped[src] if x[:2] == (r, p))
-        mapped[src] = mapped[src] - {node}
-        mapped[dst] = mapped[dst] | {node}
     old = {n: set(v) for n, v in mapped.items()}
     for (r, p), (src, dst) in R54_MOVE.items():               # R54 Q1-A: only R196.2, R197.1, R197.2 change group
         node = next(x for x in old[src] if x[:2] == (r, p))
@@ -321,7 +338,7 @@ def test_netlist_equal_except_pads_and_s1(nl, pads):
         mapped[dst] = mapped[dst] | {node}
     for a, b in R54_RENAME.items():                            # the S6.3 group is named after R196.2 now
         mapped[b] = mapped.pop(a)
-    assert mapped == on                                        # same nets, same pins, same names; + S1; R45; R54
+    assert mapped == on                                        # same nets, same pins, same names; + S1; R54
     assert len(on) == len(cn) + 2
     rm = {r for r in cc if re.fullmatch(r"[JH]\d+", r)}
     add = {r for r in oc if re.fullmatch(r"P\d+|CMH\d+|S1", r)}
@@ -416,7 +433,7 @@ def test_compare_same_differences_as_control(tmp_path, pads):
         return x
     c, o = tr(out["current"]), out["orig"]
     assert set(c) == set(o)
-    assert c["decisions"] == [] and [d["id"] for d in o["decisions"]] == ["R18", "R45", "R54-Q1"]
+    assert [d["id"] for d in c["decisions"]] == ["R45"] and [d["id"] for d in o["decisions"]] == ["R18", "R45", "R54-Q1"]
     assert o["decisions"][0]["merge"] == {"S1." + k: "S1." + v for k, v in R18_MERGE.items()}
     assert {(m["pin"], m["from"], m["to"]) for m in o["decisions"][1]["move"]} == {
         ("VR15.END_BOTTOM", "+5V", "GND"), ("VR18.END_BOTTOM", "GND", "+5V")}             # R45, as RV15.1 / RV18.1

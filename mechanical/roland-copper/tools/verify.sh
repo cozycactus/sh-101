@@ -8,8 +8,9 @@
 # final: part1 + DRC errors=0 and unconnected=0
 # The SW-board tile project (Task 5a) is the sibling folder sh101-sw-1u of <proj_dir> (override: SW1U=<dir>).
 # COMPARE runs on one netlist of both projects, side by side (Task 5h: no ribbon between them any more; the tile's
-# J1 / J2 are its cables to synth J7 / J8 and are left out).  Declared differences: S1 (wired out) and J7 / J8 (the SW-board
-# contacts P26-P33 / P49-P56 are on the synth board now, user decision 2026-11-07).
+# J1 / J2 are its cables to synth J7 / J8 and are left out).  Declared differences: S1 (wired out), J7 / J8 (the SW-board
+# contacts P26-P33 / P49-P56 are on the synth board now, user decision 2026-11-07) and R45 (the sheet has the lower ends of
+# VR15 / VR18 swapped; RV15.1 = GNDPWR, RV18.1 = +5V, user decision 2026-12-16): compare_orig.py reads the sheet with it.
 # The project is never saved: kicad-cli writes only into a temp dir.
 set -u
 INIT=0
@@ -112,7 +113,7 @@ PY
 [ "$(cat "$T/fit.map")" = "c9e7b8a81b18ae93" ] || { echo "FAIL: FIT pin map changed"; fail=1; }
 
 # --- COMPARE (scratch copy, committed cmp/*.json untouched) ---
-mkdir -p "$T/cmp" && cp "$SMC/cmp/compare.py" "$T/cmp/" && ln -s "$SMC/scan" "$T/scan" || { echo "ERROR: cannot set up compare scratch dir" >&2; exit 2; }
+mkdir -p "$T/cmp" || { echo "ERROR: cannot set up compare scratch dir" >&2; exit 2; }
 run "kicad-cli sch export netlist" "$T/net.log" "$CLI" sch export netlist --format kicadxml -o "$T/net.xml" "$SCH"
 need "$T/net.xml" "kicad-cli sch export netlist"
 run "kicad-cli sch export netlist (tile)" "$T/nett.log" "$CLI" sch export netlist --format kicadxml -o "$T/nett.xml" "$TILE_SCH"
@@ -120,10 +121,9 @@ need "$T/nett.xml" "kicad-cli sch export netlist (tile)"
 run "netlist conversion" "$T/nl.log" python3 "$HERE/verify_summary.py" netlist "$T/net.xml" "$T/ctl.json"
 run "netlist conversion (tile)" "$T/nlt.log" python3 "$HERE/verify_summary.py" netlist "$T/nett.xml" "$T/tile.json"
 run "netlist union (control + tile)" "$T/mg.log" python3 "$HERE/verify_summary.py" union "$T/ctl.json" "$T/tile.json" "$T/cmp/control.json"
-cd "$T/cmp" || { echo "ERROR: cannot cd $T/cmp" >&2; exit 2; }
-run "compare.py" "$T/cmp.out" python3 compare.py --swap17 .
-cd "$HERE" || exit 2
-LINE=$(tail -1 "$T/cmp.out")
+run "compare.py (R45)" "$T/cmp.out" python3 "$SMC/cmp/compare_orig.py" --contacts current --netlist-in "$T/cmp/control.json" \
+  --output "$T/cmp/diff.json"
+LINE=$(grep "^scan groups " "$T/cmp.out")
 run "COMPARE summary" "$T/cmp.sum" python3 - "$LINE" <<'PY'
 import re, sys
 l = sys.argv[1]

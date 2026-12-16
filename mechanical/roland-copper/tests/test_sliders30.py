@@ -31,6 +31,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 from rc.axes import SLIDER_SHIFT, axis_line_err, kicad_rotate, slider_axis  # noqa: E402
 from splice import blocks_by_ref  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import r45_control  # noqa: E402
 
 PROJ = pathlib.Path(os.environ.get("T5D_PROJ", REPO / "sh101-control"))
 BASE_REV = "573bb85"              # last commit before Task 5d (plan amendment); its board is the 5d starting point
@@ -386,6 +388,10 @@ def test_pads_keep_their_nets(pcb_blocks):
     ob = blocks_by_ref(base(PCB), set(REFS))
     for ref in REFS:
         before = {n: net for n, _, _, net, _ in pads(ob[ref], "\t\t") if n}
+        if (ref, "1") in r45_control.NETS:                                # R45, 16 December 2026
+            was, now = r45_control.NETS[ref, "1"]
+            assert before["1"] == was, ref
+            before["1"] = now
         after = pads(pcb_blocks[ref], "\t\t")
         assert {n: net for n, _, _, net, _ in after if n} == before, ref
         assert all(net is None for n, _, _, net, _ in after if not n), ref
@@ -403,7 +409,7 @@ LATER_SYMBOLS = ("RV9", "S6", "S7", "SW4", "SW5", "C63", "C64", "C61", "S2", "S3
 @needs_base
 def test_schematic_changes_only_rv_fields():
     import apply_5h                             # Task 5h: J7 / J8 / J20, labels, note - taken out of the base as well
-    o_text, n_text = apply_5h.remove_sch(base(SCH))[0], (PROJ / SCH).read_text()
+    o_text, n_text = apply_5h.remove_sch(base(SCH))[0], r45_control.undo_sch((PROJ / SCH).read_text())
     old, new = sym_blocks(o_text), sym_blocks(n_text)
     for ref in LATER_SYMBOLS:
         o_text, n_text = o_text.replace(old[ref], f"<{ref}>"), n_text.replace(new[ref], f"<{ref}>")

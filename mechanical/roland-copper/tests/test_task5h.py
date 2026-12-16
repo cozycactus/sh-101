@@ -40,6 +40,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT))
 from rc.axes import LEVEL_REF, SLIDER_SHIFT, axis_line_err, kicad_rotate, level_shift, slider_axis, slider_level  # noqa: E402
 from splice import blocks_by_ref, iter_blocks  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import r45_control  # noqa: E402
 
 PROJ = pathlib.Path(os.environ.get("T5H_PROJ", REPO / "sh101-control"))
 TILE = REPO / "sh101-sw-1u"
@@ -159,7 +161,7 @@ def test_schematic_is_the_base_minus_whole_blocks(sch):
         assert footprint_field(old, ref) == f"sh-101:{PTA_FP}"
         assert footprint_field(sch, ref) == f"sh-101:{LUG_FP}", ref
         want = footprint_field(want, ref, f"sh-101:{LUG_FP}")
-    assert sch == want
+    assert r45_control.undo_sch(sch) == want                    # R45, 16 December 2026: two power symbols
 
 
 def netlist(sch_text, proj, tmp):
@@ -189,7 +191,7 @@ def test_schematic_netlist_loses_only_the_three_connectors(sch, tmp_path):
     after = pin_nets(netlist(sch, PROJ, tmp_path / "new"))
     gone = {k: v for k, v in before.items() if k[0] in REMOVED}
     assert len(gone) == 32 and all(v.startswith("/SWB_") for v in gone.values())
-    assert after == {k: v for k, v in before.items() if k[0] not in REMOVED}
+    assert after == r45_control.with_r45({k: v for k, v in before.items() if k[0] not in REMOVED})
     assert not any(v.startswith("/SWB_") for v in after.values())
 
 
@@ -253,7 +255,9 @@ def test_union_joins_the_boards_without_a_ribbon():
 @needs_kicad
 def test_compare_shows_only_the_declared_differences(sch, tmp_path):
     """verify.sh's COMPARE on this schematic and the tile: split 2 (S3, as before), merged 0, missing S1 (wired
-    out) and J7 / J8 (the contacts P49-P56 / P26-P33 are on the synth now, Task 5h)."""
+    out) and J7 / J8 (the contacts P49-P56 / P26-P33 are on the synth now, Task 5h).  Since 16 Dec 2026 the sheet is read
+    with decision R45 (the lower ends of VR15 / VR18 are swapped on it): without it the plain compare.py shows exactly
+    two more differences, RV15.1 and RV18.1."""
     from verify_summary import netlist as to_json, union
     ctl = netlist(sch, PROJ, tmp_path / "ctl")
     tile = tmp_path / "tile.xml"
@@ -266,11 +270,18 @@ def test_compare_shows_only_the_declared_differences(sch, tmp_path):
     to_json(ctl, tmp_path / "ctl.json")
     to_json(tile, tmp_path / "tile.json")
     union(tmp_path / "ctl.json", tmp_path / "tile.json", cmp / "control.json")
-    args = re.search(r'compare\.py (.*) \.\n', (ROOT / "tools" / "verify.sh").read_text()).group(1)
-    assert "J8." not in args                                           # no contact swap into J8 any more
-    r = subprocess.run([sys.executable, "compare.py", "--swap17", "."], cwd=cmp, capture_output=True, text=True,
+    plain = subprocess.run([sys.executable, "compare.py", "--swap17", "."], cwd=cmp, capture_output=True, text=True,
+                           check=True).stdout
+    assert re.search(r"split 4 +merged 0 +unmatched 0 ", plain), plain
+    more = [s["kicad"] for s in json.loads((cmp / "diff.json").read_text())["split"] if "S3." not in json.dumps(s)]
+    odd = sorted(m for k in more for net, m in k.items() if len(m) == 1)
+    assert odd == [["VR15.END_BOTTOM"], ["VR18.END_BOTTOM"]], more
+    assert ('compare_orig.py" --contacts current --netlist-in "$T/cmp/control.json"'
+            in (ROOT / "tools" / "verify.sh").read_text())
+    r = subprocess.run([sys.executable, str(SMC / "cmp" / "compare_orig.py"), "--contacts", "current", "--netlist-in",
+                        str(cmp / "control.json"), "--output", str(cmp / "diff.json")], capture_output=True, text=True,
                        check=True)
-    line = r.stdout.strip().splitlines()[-1]
+    line = next(x for x in r.stdout.splitlines() if x.startswith("scan groups "))
     assert re.search(r"split 2 +merged 0 +unmatched 0 ", line), line
     missing = re.findall(r"'([^']*)'", re.search(r"missing parts (\[.*?\])", line).group(1))
     assert [n for n in missing if re.fullmatch(r"[A-Z]+[0-9]+", n)] == ["J7", "J8", "S1"]

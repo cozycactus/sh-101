@@ -10,16 +10,17 @@ compare.py is not changed: this wrapper runs its text with
   the sheet. Poles 2 and 3 of the sheet are in parallel (commons -> P5, lower throws -> P6), so they become the one pole 2
   of the DPDT. For --contacts orig the wrapper feeds compare.py the transcript with that merge done (S1.C3 -> S1.C2,
   S1.P3_LOWER -> S1.P2_LOWER; region_A.json itself is not changed) and lists it in the report under "decisions" -- an
-  explicit decision, not a difference. For --contacts current "decisions" is empty (S1 is not on that board).
+  explicit decision, not a difference. Not for --contacts current (S1 is not on that board).
 - Task C4-h, decision R45 (user, 24 Nov 2026): the sheet has the outer ends of VR15 and VR18 swapped (errata of the sheet,
-  confirmed by the Roland copper); control orig has RV15.1 on GNDPWR and RV18.1 on +5V. For --contacts orig the wrapper
-  moves VR15.END_BOTTOM from +5V to GND (region_B) and VR18.END_BOTTOM from GND to +5V (region_C) in the transcript it
-  feeds compare.py (the region files are not changed) and lists R45 under "decisions". Rev-A control keeps the sheet.
+  confirmed by the Roland copper); control orig has RV15.1 on GNDPWR and RV18.1 on +5V. The wrapper moves VR15.END_BOTTOM from +5V to GND (region_B) and VR18.END_BOTTOM from GND to +5V (region_C) in the transcript it
+  feeds compare.py (the region files are not changed) and lists R45 under "decisions". Since 16 Dec 2026 (user) the
+  Eurorack control (sh101-control) has the same correction: R45 applies to --contacts current too.
 - Task C4-w, decision R54-Q1 (user, 25 Nov 2026): control orig has R196 / R197 / S6.3 as on the Roland drawing (+14V - R196
   - [S6.3] - R197 - [P85, VR19, R190]); for --contacts orig the wrapper moves R196 from ENV to the net of S6.ENV (region_C)
   and takes it out of the ENV net of region_B (no S6 net there), and lists R54-Q1 under "decisions".
 The netlist is built as verify.sh builds it (Task 5h): the control netlist and the 1U tile netlist (sh101-sw-1u) side by
 side, no ribbon between them; the tile's cable connectors are J1_tile / J2_tile (SW-board contacts 26-33 / 49-56).
+verify.sh compares the Eurorack control through this wrapper as well (--netlist-in: a netlist it has already made).
 
     python compare_orig.py                                  # control orig -> cmp/control-orig.json, cmp/diff-orig.json
     python compare_orig.py --contacts current --sch ../../../sh101-control/sh-101_control_board.kicad_sch \
@@ -50,8 +51,8 @@ R18 = {"id": "R18", "what": "S1 POWER is a DPDT (C&K L202011MS02Q, R19): poles 2
        "merge": {"S1.C3": "S1.C2", "S1.P3_LOWER": "S1.P2_LOWER"}}
 R45 = {"id": "R45", "what": "the sheet has the outer ends of VR15 and VR18 swapped (errata, Open Music Labs, "
                             "errata/Schematic-Errors.pdf: 'VR15 tied to GND, not +5V', 'VR18 tied to +5V, not GND'; Roland "
-                            "copper 052H398-1, task-C4-b.md section 12; user 24 Nov 2026): control orig has RV15.1 on GNDPWR "
-                            "and RV18.1 on +5V; the sheet's VR15 / VR18 lower ends are read on those rails",
+                            "copper 052H398-1, task-C4-b.md section 12; user 24 Nov 2026, Eurorack control 16 Dec 2026): "
+                            "both control boards have RV15.1 on GNDPWR and RV18.1 on +5V; the sheet's VR15 / VR18 lower ends are read on those rails",
        "move": [{"region": "region_B", "pin": "VR15.END_BOTTOM", "from": "+5V", "to": "GND"},
                 {"region": "region_C", "pin": "VR18.END_BOTTOM", "from": "GND", "to": "+5V"}]}
 # Task C4-w, decision R54-Q1 (user, 25 Nov 2026; question qC4-c-01, work/task-C4/questions-final/QUESTIONS-part1.md Q1-A)
@@ -124,10 +125,10 @@ def build_netlist(sch, out):
 def run(netlist, output, contacts="orig"):
     """Run compare.py on `netlist`; its report goes to `output` (plus "decisions"). Returns (report, printed summary line)."""
     argv = ["compare.py"]
-    decisions = []
+    decisions = [R45]
     if contacts == "orig":
         argv.append(json.dumps(ORIG_CONTACTS))
-        decisions += [R18, R45, R54_Q1]
+        decisions = [R18, R45, R54_Q1]
     argv += ["--swap17", "--netlist", str(netlist)]
     target = (HERE / "diff.json").resolve()
     scan_dir = SCAN.resolve()
@@ -162,10 +163,14 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sch", type=pathlib.Path, default=ORIG_SCH)
     ap.add_argument("--contacts", choices=("orig", "current"), default="orig")
+    ap.add_argument("--netlist-in", type=pathlib.Path, help="compare this netlist json (control + tile), export nothing")
     ap.add_argument("--netlist-out", type=pathlib.Path, default=HERE / "control-orig.json")
     ap.add_argument("--output", type=pathlib.Path, default=HERE / "diff-orig.json")
     a = ap.parse_args()
-    build_netlist(a.sch, a.netlist_out)
+    if a.netlist_in:
+        a.netlist_out = a.netlist_in
+    else:
+        build_netlist(a.sch, a.netlist_out)
     rep, line = run(a.netlist_out, a.output, a.contacts)
     print(line)
     print(f"compare.py {hashlib.sha256(COMPARE.read_bytes()).hexdigest()}")

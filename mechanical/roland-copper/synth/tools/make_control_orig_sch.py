@@ -24,7 +24,8 @@ other text byte for byte as it was):
   data/control/outline_mm.json `mounting_holes`, diameter 3.2 mm estimate) in two rows below the sheet drawing;
 - lib_symbols gets sh101-rb:P_wire (as Task 6b) and sh101-rb:SW_DPDT_slide;
 - Task C4-h, decision R45: RV15.1 on GNDPWR (sheet: +5V), RV18.1 on +5V (sheet: GNDPWR) -- the errata of the sheet and the
-  Roland copper; the power symbols #PWR024 / #PWR030 on those two pins change places (see R45 below).
+  Roland copper; the power symbols #PWR024 / #PWR030 on those two pins change places (see R45 below; the source has the
+  same correction since 16 Dec 2026).
 - Task C4-w, decision R54 (user, 25 Nov 2026): Q1-A -- R196 / R197 / S6.3 as on the Roland drawing (+14V - R196 - [S6.3] -
   R197 - [P85, RV19, R190]; six wires at R196 / R197 / S6 get new end points, one junction); Q2-A -- C64 footprint
   CP_Radial_D5.0mm_P2.50mm (see R54 below).
@@ -403,7 +404,9 @@ def cmh_positions(n):
 # GND"), confirmed by the Roland copper of 052H398-1 (work/reports/task-C4-b.md section 12). In the control schematic each of
 # the two pins reaches its own power symbol and nothing else: RV15.1 -> #PWR024 (+5V), RV18.1 -> #PWR030 (GNDPWR). The two
 # blocks change places: each becomes the other one's text moved onto its own point (lib_id, rotation, fields as drawn on the
-# sheet), keeping its own uuid, pin uuid and reference. Wires are not touched. Rev-A control (sh101-control/) keeps the error.
+# sheet), keeping its own uuid, pin uuid and reference. Wires are not touched. The Eurorack control
+# (sh101-control/) kept the error until 16 Dec 2026 (user); it is corrected with the same r45_block, so on that source R45
+# finds nothing to do and the schematic made here stays byte for byte the same.
 R45 = {"#PWR024": ("RV15", "1", "sh-101:+5V", "#PWR030"), "#PWR030": ("RV18", "1", "power:GNDPWR", "#PWR024")}
 
 
@@ -427,8 +430,9 @@ def r45_block(own, other):
 
 
 def r45_edits(text, root):
-    """Edits of decision R45: the power symbols on RV15.1 and RV18.1 change places (see R45; the netlist test checks
-    that only RV15.1 and RV18.1 move between +5V and GNDPWR)."""
+    """Edits of decision R45: the power symbols on RV15.1 and RV18.1 change places (see R45).  Since 16 Dec 2026 the
+    source (sh101-control) carries the same correction, made with r45_block: then there is nothing to edit.  A source
+    with only one of the two symbols changed is an error."""
     blocks = {}
     for k in root.kids:
         if k.head == "symbol" and (k.prop("Reference") or "") in R45:
@@ -436,6 +440,10 @@ def r45_edits(text, root):
             assert ref not in blocks, ref
             blocks[ref] = (k, line_span(text, k))
     assert set(blocks) == set(R45), blocks
+    done = [f'(lib_id "{R45[other][2]}")' in text[slice(*blocks[ref][1])] for ref, (_, _, _, other) in R45.items()]
+    assert len(set(done)) == 1, "R45: only one of the two power symbols is corrected in the source"
+    if all(done):
+        return []
     edits = []
     for ref, (_pot, _pin, lib_id, other) in R45.items():
         k, (a, b) = blocks[ref]

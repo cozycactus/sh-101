@@ -14,6 +14,15 @@ python3 compare.py --swap17
 
 **Обновление 7 ноября 2026 (Task 5h):** J7 и J8 ушли с control board: кабели плитки 1U идут прямо к synth J7/J8. Контакты P49–P56 (J7) и P26–P33 (J8) в `compare.py` объявлены вынесенными, как S1, и выводятся как отсутствующие детали J7, J8. Схема плитки (SW8–SW14, D40–D46) сверяется по-прежнему: `verify.sh` кладёт netlist плитки рядом с netlist control, без ленты между ними. До Task 5h команда была `compare.py '{"26":"J8.1",…,"33":"J8.8"}' --swap17`.
 
+**Обновление 16 декабря 2026 (R45):** на control board исправлена ошибка листа: нижний конец VR15 теперь на земле, VR18 на +5 В. `compare.py` об этом не знает и покажет два лишних расхождения. Текущую схему сверять так (этот же вызов делает `verify.sh`):
+
+```bash
+# из корня репозитория; внутри kicad-cli, поэтому через замок
+mechanical/roland-copper/synth/tools/klock.sh python3 mechanical/service-manual-check/cmp/compare_orig.py \
+  --contacts current --sch sh101-control/sh-101_control_board.kicad_sch \
+  --netlist-out /tmp/ctl.json --output /tmp/diff-current.json
+```
+
 ## Результат
 
 Все 102 группы соединений скана найдены в схеме, лишних соединений в схеме нет. Все 53 номинала, напечатанных на листе (резисторы, потенциометры, C60, C61, C162, IC17), совпадают.

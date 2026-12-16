@@ -43,6 +43,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT))
 import make_footprints as mf  # noqa: E402
 from splice import blocks_by_ref  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import r45_control  # noqa: E402
 
 PROJ = pathlib.Path(os.environ.get("T5F_PROJ", REPO / "sh101-control"))
 BASE_REV = "d92154f"              # Task 5e working PCB: the last board before Task 5f
@@ -239,7 +241,7 @@ def test_five_blocks_change_only_model_descr_and_mpn(board, old_board):
 
 
 def test_schematic_changes_only_the_mpn_of_the_five(old_sch):
-    o_text, n_text = old_sch, (PROJ / SCH).read_text()
+    o_text, n_text = old_sch, r45_control.undo_sch((PROJ / SCH).read_text())
     old, new = sym_blocks(o_text), sym_blocks(n_text)
     blank = lambda t: re.sub(r'(\n\t\t\(property "MPN" )"[^"]*"', r'\1""', t)  # noqa: E731
     for ref in REFS:
@@ -388,7 +390,7 @@ def test_schematic_netlist_unchanged(old_sch, tmp_path):
     """COMPARE (verify.sh) reads the schematic netlist only: the same pins on the same nets keep it unchanged."""
     before = netlist_pins(old_sch, tmp_path / "old")
     after = netlist_pins((PROJ / SCH).read_text(), tmp_path / "new")
-    assert after == before and len(after) > 250
+    assert after == r45_control.with_r45(before) and len(after) > 250
 
 
 def test_gate_keeps_the_task5_s6_map():
