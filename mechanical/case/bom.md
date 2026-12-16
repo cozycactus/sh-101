@@ -13,7 +13,7 @@ Prices read on the product pages in the browser on **2026-11-07**. Nothing added
 | 1 | Birch plywood 12 mm, 1.22 x 2.44 m (Shults) | 1 sheet | 187 ILS | 187 ILS | Shults, Ra'anana. Cut-to-size offered, fee not shown on page | 2026-11-07 |
 | 2 | DC jack 5.5/2.1 mm, panel mount, CLIFF FC681473 (supplied with nut) | 1 | 2.72 USD | 2.72 USD | DigiKey 4654-FC681473-ND, 199 in stock | 2026-11-07 |
 | 3 | M4 x 16 stainless pan head seal screw, APM RM4X16MM 2701 (bar end, all bars; 6 + 2 spare) | 8 | 1.03 USD | 8.24 USD | Mouser 608-RM4X16MM2701, 52 in stock | 2026-11-07 |
-| 4 | M3 x 6 black ISO 7380-1 button head hex socket screw (panel to bars, both panels; 3U panel: 10 used + 2 spare) | 12 | **не проверено** | **не проверено** | Any fastener shop: user decision of 8 Nov 2026, outside Mouser/DigiKey/LCSC. Not browsed. The 1U panel needs 4 more of the same screw (in the 1U BOM): buy 16 together. Replaces the stainless APM RM3X6MM 2701 | 2026-11-08 |
+| 4 | M3 x 6 black ISO 7380-1 button head hex socket screw (panel to bars, both panels; 3U panel: 10 used + 2 spare) | 12 | **не проверено** | **не проверено** | Any fastener shop: user decision of 8 Nov 2026, outside Mouser/DigiKey/LCSC. Not browsed. The 1U row needs 14 more of the same screw (tile panel 4, I/O panel 6, blank panel 4): see the note below. Replaces the stainless APM RM3X6MM 2701 | 2026-11-08 |
 | 5 | Torx wood screw 4 x 35 mm (Shults), pack of 200 | 1 pack | 31 ILS | 31 ILS | Shults, Ra'anana. Head type "star", countersunk not stated | 2026-11-07 |
 | 6 | Wood glue Elmer's, 473 ml (PVA type, not confirmed on page) | 1 | **не проверено** | **не проверено** | Shults. Range seen 20-48 ILS, 473 ml price not confirmed | 2026-11-07 |
 | 7 | Texsrol teak oil, 1 L (exterior oil, see note) | 1 | 136 ILS | 136 ILS | Shults | 2026-11-07 |
@@ -48,7 +48,7 @@ Excludes row 4 (black M3 screws, price not read), row 6 (glue, not read), row 9 
 
 ## Not yet in the BOM
 
-- M3 screws for the 1U row: 4 black ISO 7380 M3 x 6 are counted in the 1U panel BOM; buy them together with row 4 (16 in all).
+- M3 screws for the 1U row, all black ISO 7380 M3 x 6: tile panel 4 (in the 1U panel BOM), I/O panel 6 (in the power BOM), blank 21HP panel 4 (added 16 Dec 2026, counted only here and in `docs/order-list-2026-12-16.md`). Buy them together with row 4; the total for all panels is in section 7 of that list.
 - Power-board standoffs and screws (power spec; the floor has 4 pilot holes dia 2.5).
 - Foot height (the Essentra ASPR-8-062 datasheet was not read).
 - Glue price (the 473 ml price was not read from the page).

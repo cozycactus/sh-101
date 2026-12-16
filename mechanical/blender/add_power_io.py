@@ -19,7 +19,8 @@ I/O F plane is 13.5 mm behind z=23.65 (15.1 mm from the face), as in
 cable_geometry.world; the jack mounting face then touches the panel rear.
 
 The I/O panel stands at the left end of the 1U row and the button tile follows it
-at 55HP (user decision 16 Dec 2026); both edges come from params.panels_1u of
+at 55HP (user decision 16 Dec 2026); the 21HP blank panel closes the right end
+of the row and is added here. All edges come from params.panels_1u of
 mechanical/case/out/geometry.json. The two tile cables of scene 07 pass between
 the I/O board and the synth: their distance to the I/O parts is checked (>= 2 mm).
 
@@ -63,6 +64,7 @@ PM=json.loads((ROOT/'sh101-io-1u/panel_map.json').read_text())
 CABLES=json.loads((ROOT/'mechanical/power/cables.json').read_text())
 T=math.radians(G['params']['tilt_deg']); C,S=math.cos(T),math.sin(T)
 IO_EDGE=G['params']['panels_1u'][0][0]   # left edge of the I/O panel from the 3U panel's left edge
+BLANK_EDGE=G['params']['panels_1u'][2][0]   # and of the blank 21HP panel at the right end
 Y0=G['dimensions_mm']['y0_panel_plane_at_s0']
 W=Matrix(((1,0,0,-264.19*MM),(0,C,S,(-S*Y0-89.74)*MM),
           (0,-S,C,(23.65-C*Y0)*MM),(0,0,0,1)))
@@ -146,7 +148,7 @@ def jack(ref,placement,col,plastic,nickel,contact):
     for o in (body,thread,nut,tip):o.matrix_world=placement
 
 
-def front_parts(scene,col,panelmatrix):
+def front_parts(scene,col,panelmatrix,blankmatrix):
     """Jacks, screws and LEDs that the KiCad GLBs lack or draw wrong. Counts are asserted."""
     plastic=mat('09 | jack black nylon',(.012,.012,.013));contact=mat('09 | jack contact',(.75,.72,.65),1)
     nickel=mat('09 | jack nickel nut',(.72,.7,.66),1);nickel.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.25
@@ -156,12 +158,13 @@ def front_parts(scene,col,panelmatrix):
     # Black ISO 7380 M3 heads: the same mesh as on the 3U panel.
     head=bpy.data.objects['07 | M3 pan head RAIL2'];box=[head.matrix_world@Vector(v) for v in head.bound_box]
     mid=Vector(((min(v.x for v in box)+max(v.x for v in box))/2,(min(v.y for v in box)+max(v.y for v in box))/2,0))
-    holes=json.loads((ROOT/'panels/sh101-panel-io/panel.json').read_text())['holes']
-    for x,y,_,name in holes:
+    holes=[(matrix,*h) for panel,matrix in (('io',panelmatrix),('blank',blankmatrix))
+           for h in json.loads((ROOT/f'panels/sh101-panel-{panel}/panel.json').read_text())['holes']]
+    for matrix,x,y,_,name in holes:
         o=head.copy();col.objects.link(o);o.name='09 | M3 button head '+name
-        at=panelmatrix@Vector((x*MM,-y*MM,0));o.matrix_world=Matrix.Translation(Vector((at.x-mid.x,at.y-mid.y,0)))@head.matrix_world
+        at=matrix@Vector((x*MM,-y*MM,0));o.matrix_world=Matrix.Translation(Vector((at.x-mid.x,at.y-mid.y,0)))@head.matrix_world
     leds=[o for o in scene.objects if o.type=='MESH' and o.data.name.startswith('LED_Rectangular')]
-    if (len(jacks),len(holes),len(leds))!=(8,7,2):raise RuntimeError(f'jacks, screws, LEDs: {len(jacks)}, {len(holes)}, {len(leds)}')
+    if (len(jacks),len(holes),len(leds))!=(8,7+4,2):raise RuntimeError(f'jacks, screws, LEDs: {len(jacks)}, {len(holes)}, {len(leds)}')
     for o in leds:
         m=o.matrix_world.copy();m.translation.z-=5.2*MM;o.matrix_world=m
     lit=mat('09 | PLP2-125 dome, lit',(.75,.02,.01));b=lit.node_tree.nodes['Principled BSDF']
@@ -173,7 +176,7 @@ def front_parts(scene,col,panelmatrix):
         # In the 3U hardware collection, which the rear view leaves out together with the panel.
         lathe(f'09 | {o["ref"]} light pipe dome',dome,lit,head.users_collection[0],48).matrix_world=Matrix.Translation(
             Vector((o['cx']-36.9-264.19,204.87-o['cy'],25.24))*MM)
-    # Dull black mask on all three panels, so that the softboxes do not turn it grey.
+    # Dull black mask on all the panels, so that the softboxes do not turn it grey.
     for o in scene.objects:
         if o.type!='MESH' or '_soldermask' not in o.data.name or 'panel-' not in o.data.name:continue
         for m in o.data.materials:
@@ -254,8 +257,10 @@ def main():
     colors=[mat('09 | wire '+str(i),c) for i,c in enumerate([(0.65,.06,.03),(.03,.17,.55),(.1,.38,.07),(.5,.23,.02),(.33,.06,.4)])]
     for board in ['power','io']:
         export_import(ROOT/cg.BOARDS[board],work/f'{board}.glb',col,board_matrix(board))
-    panelmatrix=Matrix.Translation(Vector((IO_EDGE-264.19,G['params']['panel_1u'][1]-89.74,23.65))*MM)
+    panelmatrix,blankmatrix=(Matrix.Translation(Vector((edge-264.19,G['params']['panel_1u'][1]-89.74,23.65))*MM)
+                             for edge in (IO_EDGE,BLANK_EDGE))
     panel_objects=export_import(ROOT/'panels/sh101-panel-io/sh101-panel-io.kicad_pcb',work/'panel-io.glb',col,panelmatrix)
+    panel_objects|=export_import(ROOT/'panels/sh101-panel-blank/sh101-panel-blank.kicad_pcb',work/'panel-blank.glb',col,blankmatrix)
     # Same look as the other panels: black mask, white silk, bare aluminium core.
     panel_look={'soldermask':mat('09 | panel black mask',(.012,.012,.014)),'silk':mat('09 | panel white silk',(.85,.85,.85)),
                 'pcb':mat('09 | panel aluminium',(.8,.81,.82),.9)}
@@ -291,7 +296,7 @@ def main():
     # panel_map's standoff x, y are already panel coordinates; the board offset does not apply.
     stpos=panelmatrix@Vector((st['x']*MM,-st['y']*MM,-6.75*MM))
     cylinder('09 | M3 standoff 13 mm + washer 0.5 mm',stpos,2.5,13.5,silver,col)
-    front_parts(scene,col,panelmatrix)
+    front_parts(scene,col,panelmatrix,blankmatrix)
     # Floor supports: x/y follow actual power board hole positions.
     for x,y in [(66,66),(174,66),(66,134),(174,134)]:
         p=point(cg.world('power',[x,y]));normal=W.to_3x3()@Vector((0,0,1))

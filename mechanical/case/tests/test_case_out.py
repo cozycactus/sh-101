@@ -213,11 +213,11 @@ def test_bars_drawing(mode, tmp_path):
     texts = [e["text"] for e in ents if e["type"] == "TEXT"]
     # NOT MACHINED labelled construction lines for the two 1U axes, with the planned home columns
     assert sum(t.startswith("NOT MACHINED: tap at home after the 1U panel spec") for t in texts) == 2
-    assert sum("planned x = 10.18, 139.65, 269.12, 287.02, 414.02" in t for t in texts) == 2
+    assert sum("planned x = 10.18, 139.65, 269.12, 287.02, 414.02, 431.82, 518.04" in t for t in texts) == 2
     # the planned home-tapped holes are crosses on a _HOME layer (no circles: nothing to drill)
     for name in ("BAR_1U_BOTTOM", "BAR_MID"):
         home = [e for e in ents if e["type"] == "LINE" and e["layer"] == name + "_HOME"]
-        assert len(home) == 10                        # 5 crosses x 2 lines
+        assert len(home) == 14                        # 7 crosses x 2 lines
         assert not [e for e in circles if e["layer"] == name + "_HOME"]
     assert not [e for e in ents if e["layer"] == "BAR_3U_TOP_HOME"]
     assert any("thread >= 5 mm full from the TOP face, drill 8 mm deep" in t for t in texts)

@@ -45,7 +45,7 @@ The electronic parts for both versions come from **Mouser, DigiKey or LCSC**.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/panels-4u.jpg" alt="3U front panel above the 1U row with the I/O panel on the left and the button tile next to it"></td>
+    <td width="50%"><img src="docs/images/panels-4u.jpg" alt="3U front panel above the 1U row with the I/O panel, the button tile and a blank panel"></td>
     <td width="50%"><img src="docs/images/panel-3u-boards.jpg" alt="3U front panel with knobs and slider caps, control and synth boards behind it"></td>
   </tr>
   <tr>
@@ -97,7 +97,7 @@ Only the Rev-A synth board has been fabricated so far.
   The check lives in [`mechanical/service-manual-check/`](mechanical/service-manual-check).
 - **Front panels.** 1.6 mm aluminium-core PCBs with black mask and white legend, generated from the board files. Slider
   caps are 3D-printed. The slide pots have 30 mm travel, as on the original.
-- **1U row**, from the left: the I/O panel, the button tile, then 21HP left open.
+- **1U row**, from the left: the I/O panel, the button tile and a 21HP blank panel.
   - Button tile with the sequencer and arpeggio keys: LOAD, PLAY, DOWN, U&D, UP, HOLD and KEY TRANSP, each with its
     LED.
   - 55HP I/O panel with POWER, VOLUME, OUT, PORTAMENTO (OFF / ON / AUTO), VCF IN, CV IN, GATE IN, EXT CLK IN, HOLD,

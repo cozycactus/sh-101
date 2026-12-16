@@ -351,8 +351,9 @@ def test_m3_m4_wall_errors():
 def test_1u_columns():
     """1U-row panel holes, derived independently: the I/O 55HP panel (panels/sh101-panel-io/panel.json
     RAIL holes) at the left edge of the 3U panel -> 10.18, 139.65, 269.12; the SW tile (spec
-    2026-11-08-panel-1u-and-tile) after the 55HP slot, with holes 7.5 / 134.5 -> 287.02, 414.02. Bar x = hole position relative to the
-    bar's left end (3U first hole - 7.62)."""
+    2026-11-08-panel-1u-and-tile) after the 55HP slot, with holes 7.5 / 134.5 -> 287.02, 414.02; the blank 21HP panel
+    (panels/sh101-panel-blank/panel.json) in the last slot -> 431.82, 518.04. Bar x = hole position relative to
+    the bar's left end (3U first hole - 7.62)."""
     root = HERE.parents[2]
     d = json.loads((root / "panels/sh101-panel-3u/panel.json").read_text())
     first = min(h["x"] for h in d["rail_holes"])
@@ -361,13 +362,19 @@ def test_1u_columns():
     io = json.loads((root / "panels/sh101-panel-io/panel.json").read_text())
     io_x = sorted({h[0] for h in io["holes"] if h[3].startswith("RAIL")})
     tile_edge = 55 * 5.08                                 # the I/O panel's 55HP slot, then the tile
+    blank = json.loads((root / "panels/sh101-panel-blank/panel.json").read_text())
+    blank_x = sorted({h[0] for h in blank["holes"]})
+    blank_edge = (55 + 28) * 5.08                         # after the I/O and tile slots
     want = sorted([edge + h - bar_left for h in io_x] +
-                  [edge + tile_edge + h - bar_left for h in (7.5, 134.5)])
-    assert want == pytest.approx([10.18, 139.65, 269.12, 287.02, 414.02], abs=0.005)
-    # the order other tools rely on: [0] I/O, [1] tile; the panels do not overlap, the tile ends inside 104HP
-    assert [p[0] for p in cg.Params().panels_1u] == pytest.approx([0.0, 279.4])
+                  [edge + tile_edge + h - bar_left for h in (7.5, 134.5)] +
+                  [edge + blank_edge + h - bar_left for h in blank_x])
+    assert want == pytest.approx([10.18, 139.65, 269.12, 287.02, 414.02, 431.82, 518.04], abs=0.005)
+    # the order other tools rely on: [0] I/O, [1] tile, [2] blank; no overlap, the blank ends inside 104HP
+    assert [p[0] for p in cg.Params().panels_1u] == pytest.approx([0.0, 279.4, 421.64])
+    assert list(cg.Params().panels_1u[2][1:]) == pytest.approx(blank_x)
+    assert tile_edge + 141.90 < blank_edge and blank_edge + blank["outline"][2] < 104 * 5.08
     assert list(cg.Params().panels_1u[0][1:]) == pytest.approx(io_x)
-    assert io["outline"][2] < tile_edge and tile_edge + 141.90 < 104 * 5.08
+    assert io["outline"][2] < tile_edge
     assert io["outline"][2] == pytest.approx(279.06)      # the I/O panel's own width
     c = cg.build(P())
     grid = bar(c, "mid")["m3_cols_x"]
@@ -387,6 +394,9 @@ def test_1u_columns():
     b1 = bar(c, "1U-bottom")
     wall = math.hypot(b1["m3_axis_cols_x"][0][0] - 6.0, 5.4 - b1["m4_s"]) - 1.25 - 1.65
     assert wall == pytest.approx(1.32, abs=0.01) and wall >= 1.0
+    # and of the right column (518.04, 10.26 mm from the right end) 1.40 mm
+    right = math.hypot(b1["len"] - b1["m3_axis_cols_x"][0][-1] - 6.0, 5.4 - b1["m4_s"]) - 1.25 - 1.65
+    assert right == pytest.approx(1.40, abs=0.01) and right >= 1.0
 
 
 def test_1u_columns_checked():

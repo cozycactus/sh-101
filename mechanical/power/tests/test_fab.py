@@ -6,7 +6,7 @@ import pytest
 from test_power_pcb import parse_sexpr
 
 ROOT = Path(__file__).resolve().parents[3]
-PROJECTS = ['sh101-power', 'sh101-io-1u', 'panels/sh101-panel-io']
+PROJECTS = ['sh101-power', 'sh101-io-1u', 'panels/sh101-panel-io', 'panels/sh101-panel-blank']
 LAYERS = {'F_Cu':'gtl','B_Cu':'gbl','F_Mask':'gts','B_Mask':'gbs',
           'F_Silkscreen':'gto','B_Silkscreen':'gbo','Edge_Cuts':'gm1'}
 

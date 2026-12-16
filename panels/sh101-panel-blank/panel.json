@@ -1,0 +1,37 @@
+{
+  "generated_by": "panels/tools/make_panel_blank.py",
+  "board": null,
+  "outline": [
+    0.0,
+    0.0,
+    106.34,
+    39.65
+  ],
+  "holes": [
+    [
+      10.06,
+      3.0,
+      3.2,
+      "RAIL1"
+    ],
+    [
+      96.28,
+      3.0,
+      3.2,
+      "RAIL2"
+    ],
+    [
+      10.06,
+      36.65,
+      3.2,
+      "RAIL3"
+    ],
+    [
+      96.28,
+      36.65,
+      3.2,
+      "RAIL4"
+    ]
+  ],
+  "openings": []
+}

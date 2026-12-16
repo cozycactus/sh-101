@@ -1,0 +1,25 @@
+(version 1)
+
+# JLCPCB, aluminium 1.6 mm, 1 layer (panels/fab.md; jlcpcb.com/capabilities/pcb-capabilities read 2026-11-07).
+# Edge.Cuts slot width >= 1.6 mm and the 0.8 mm router radius are checked by panels/tools/check_panel.py.
+
+(rule "JLCPCB aluminium: minimum drill 1.0 mm (order form; capabilities page 0.65)"
+  (constraint hole_size (min 1.0mm)))
+
+(rule "JLCPCB: drilled holes up to 6.3 mm (larger ones are routed: draw them on Edge.Cuts)"
+  (condition "A.Type == 'Pad'")
+  (constraint hole_size (max 6.3mm)))
+
+(rule "JLCPCB: pad hole to hole 0.45 mm"
+  (constraint hole_to_hole (min 0.45mm)))
+
+(rule "JLCPCB legend: minimum line width 0.15 mm"
+  (layer "F.SilkS")
+  (constraint text_thickness (min 0.15mm)))
+
+(rule "JLCPCB legend: minimum text height 1.0 mm"
+  (layer "F.SilkS")
+  (constraint text_height (min 1.0mm)))
+
+(rule "JLCPCB aluminium: trace to board outline 0.4 mm"
+  (constraint edge_clearance (min 0.4mm)))
