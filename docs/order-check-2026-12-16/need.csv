@@ -1,0 +1,120 @@
+mpn,maker,need,spare,bom_shop,where
+PTA3043-2015DPA104,Bourns,3,0,Mouser,"control RV10,RV11,RV20 (3)"
+PTA3043-2015DPB104,Bourns,10,0,Mouser,"control RV12,RV13,RV14,RV15,RV16,RV17,RV18,RV19,RV21,RV24 (10)"
+PTL30-15O0-105A2,Bourns,3,0,DigiKey,"control RV22,RV23,RV25 (3)"
+PTV09A-4025F-B104,Bourns,1,0,DigiKey,control RV9 (1)
+56DP30-01-2-AJN,Grayhill,2,0,DigiKey,"control S2,S3 (2)"
+L203031MS02Q,C&K,4,0,Mouser,"control SW4,SW5 (2); control S7 (1); I/O S_PORT1 (1)"
+L102021MS02Q,C&K,2,0,DigiKey,control S6 (1); I/O S_POWER1 (1)
+2SC1815(RANGE:200-400),JSCJ,5,0,LCSC,"control Q38,Q40,Q41 (3); I/O Q_TR5 (1); I/O Q_TR7 (1)"
+2SA1015(RANGE:200-400),JSCJ,4,0,LCSC,"control Q39,Q42 (2); I/O Q_TR4 (1); I/O Q_TR8 (1)"
+CD4013BE,Texas Instruments,1,0,DigiKey,control U17 (1)
+TL022CP,Texas Instruments,1,0,Mouser,control U18 (1)
+1N4148TR,onsemi,36,0,DigiKey,"control D35,D38,D39 (3); I/O D1 (1); I/O D2 (1); I/O D3 (1); I/O D4 (1); I/O D5 (1); synth D6,D7,D9–D34 (28)"
+WP113IDT,Kingbright,9,0,Mouser,"control D36,D37,D40,D41,D42,D43,D44,D45,D46 (9)"
+MFR-25FBF52-220R,Yageo,1,0,DigiKey,control R168 (1)
+MFR-25FBF52-270R,Yageo,1,0,DigiKey,control R14 (1)
+MFR-25FBF52-1K,Yageo,2,0,DigiKey,control R172 (1); I/O R28 (1)
+MFR-25FBF52-3K3,Yageo,1,0,DigiKey,control R197 (1)
+MFR-25FBF52-18K,Yageo,1,0,DigiKey,control R190 (1)
+MFR-25FBF52-33K,Yageo,4,0,DigiKey,"control R175,R180,R192,R195 (4)"
+MFR-25FBF52-47K,Yageo,6,0,Mouser,"control R13,R169,R170,R181,R182,R188 (6)"
+MFR-25FBF52-68K,Yageo,1,0,DigiKey,control R183 (1)
+MFR-25FBF52-82K,Yageo,1,0,DigiKey,control R176 (1)
+MFR-25FBF52-100K,Yageo,12,0,DigiKey,"control R173,R185,R189,R191 (4); I/O R14 (1); I/O R19 (1); I/O R23 (1); I/O R30 (1); I/O R_MODFB1 (1); I/O R_MODP1 (1); I/O R_VCFG1 (1); I/O R_VCFIN1 (1)"
+MFR-25FBF52-120K,Yageo,4,0,DigiKey,"control R171,R178,R196,R198 (4)"
+MFR-25FBF52-150K,Yageo,3,0,DigiKey,"control R177,R193 (2); I/O R_MODIN1 (1)"
+MFR-25FBF52-200K,Yageo,1,0,DigiKey,control R186 (1)
+MFR-25FBF52-220K,Yageo,6,0,DigiKey,"control R167,R179,R184 (3); I/O R16 (1); I/O R24 (1); I/O R36 (1)"
+MFR-25FBF52-680K,Yageo,1,0,DigiKey,control R187 (1)
+MFR-25FBF52-2M2,Yageo,1,0,Mouser,control R174 (1)
+FG28X7R1H103KNT06,TDK,9,0,Mouser,"control C60 (1); synth C2,C3,C15,C37,C38,C42–C44 (8)"
+K103K15X7RF5TL2,Vishay,2,0,Mouser,control C162 (1); synth C31 (1)
+ECE-A1HN100U,Panasonic,1,0,Mouser,control C61 (1)
+EEA-GA1H2R2,Panasonic,1,0,Mouser,control C63 (1)
+ESS105M050AB2AA,KEMET,1,0,Mouser,control C64 (1)
+PLP2-125,Bivar,2,0,DigiKey,"control LP1,LP2 (2)"
+970100321,Würth Elektronik,8,0,DigiKey,"control SO1,SO2,SO3,SO4,SO5,SO6,SO7,SO8 (8)"
+B3F-4050,Aratas (Omron),7,0,DigiKey,"плитка SW8,SW9,SW10,SW11,SW12,SW13,SW14 (7)"
+B32-1310,Aratas (Omron),7,0,Mouser,"плитка CAP-SW8,CAP-SW9,CAP-SW10,CAP-SW11,CAP-SW12,CAP-SW13,CAP-SW14 (7)"
+970070321,Würth Elektronik,4,0,Mouser,"плитка H1,H2,H3,H4 (4)"
+61300811121,Würth Elektronik,3,0,DigiKey,"плитка J1,J2 (2); I/O J_J14 (1)"
+61300811021,Würth Elektronik,2,0,DigiKey,"плитка J7,J8 (2)"
+65039-029LF,Amphenol CS (FCI),6,0,DigiKey,"плитка HOUSING-J1,HOUSING-J2,HOUSING-J7,HOUSING-J8 (4); Кабели Сигнал 1 / from (1); Кабели Сигнал 1 / to (1)"
+47457-000LF,Amphenol CS (FCI),95,4,Mouser,"плитка CABLE-A,CABLE-B (32); Кабели Сигнал 1 (8); Кабели Сигнал 2 (10); Кабели Сигнал 3 (8); Кабели Сигнал 4 (2); Кабели Сигнал 5 (20); Кабели +9 В (2); Кабели Сырые шины (3); Кабели Питание ОУ (4); Кабели POWER (4); Кабели Адаптер (2)"
+RM3X4MM 2701,APM Hexseal,4,0,DigiKey,"плитка SCREW-H1,SCREW-H2,SCREW-H3,SCREW-H4 (4)"
+C3225X7R1H106K250AC,TDK,5,0,Mouser,питание C_9 (1); питание C_12S1 (1); питание C_LCM1 (1); питание C_LCP1 (1); питание C_TPSO1 (1)
+C0805C104K5RACTU,KEMET,3,0,DigiKey,питание C_9IN1 (1); I/O C_U1M1 (1); I/O C_U1P1 (1)
+EEU-FC1V101,Panasonic,1,0,DigiKey,питание C_IN1 (1)
+C1608X7R1H103K080AA,TDK,1,0,DigiKey,питание C_NR1 (1)
+1N5819-TP,MCC,4,0,DigiKey,питание D_REV1 (1); питание D_S9 (1); питание D_SM1 (1); питание D_SP1 (1)
+SMAJ11A,Littelfuse,1,0,DigiKey,питание D_TVS9 (1)
+SMAJ13A,Littelfuse,1,0,LCSC,питание D_TVSM1 (1)
+SMAJ18A,Littelfuse,1,0,LCSC,питание D_TVSP1 (1)
+MF-R005-2,Bourns,2,0,LCSC,питание F_9 (1); питание F_RAWM1 (1)
+MF-R050,Bourns,1,0,LCSC,питание F_IN1 (1)
+37202000411,Littelfuse,2,0,Mouser,питание F_M1 (1); питание F_M2 (1)
+MF-R010,Bourns,1,0,LCSC,питание F_RAWP1 (1)
+61300211121,Würth Elektronik,7,0,DigiKey,питание J_9V1 (1); питание J_12V1 (1); питание J_OP1 (1); питание J_POWER1 (1); I/O J_J6 (1); I/O J_OP1 (1); I/O J_POWER1 (1)
+61300311121,Würth Elektronik,1,0,DigiKey,питание J_RAW1 (1)
+RLB0914-101KL,Bourns,2,0,DigiKey,питание L_M1 (1); питание L_P1 (1)
+MEE1S1212SC,Murata,2,0,DigiKey,питание M1 (1); питание M2 (1)
+3362P-1-201LF,Bourns,1,0,DigiKey,питание RV_RAW1 (1)
+MFR0W4F1501A50,UNI-ROYAL,1,0,LCSC,питание R_9BOT1 (1)
+MFR-25FBF52-240R,Yageo,2,0,DigiKey,питание R_9TOP1 (1); питание R_RAWTOP1 (1)
+MFR-25FBF52-1K4,Yageo,1,0,DigiKey,питание R_PRE1 (1)
+MFR-25FBF52-3K01,Yageo,1,0,DigiKey,питание R_RAWFIX1 (1)
+MFR-25FBF52-10K,Yageo,2,0,DigiKey,питание R_TPSBOT1 (1); I/O R37 (1)
+MFR-25FBF52-75K,Yageo,1,0,DigiKey,питание R_TPSTOP1 (1)
+LM317T,STMicroelectronics,2,0,DigiKey,питание U_9 (1); питание U_RAWP1 (1)
+TPS7A3001DGNR,Texas Instruments,1,0,LCSC,питание U_RAWM1 (1)
+MKS2C036801E00JSSD,WIMA,1,0,Mouser,I/O C10 (1)
+RCE5C1H472J1M1H03A,Murata,1,0,DigiKey,I/O C11 (1)
+K102J15C0GF53H5,Vishay,1,0,DigiKey,I/O C12 (1)
+50YXM10MEFR5X11,Rubycon,2,0,DigiKey,I/O C13 (1); I/O C_15 (1)
+EEU-FC1V470,Panasonic,1,0,DigiKey,I/O C14 (1)
+RDER71H334K1M1H03A,Murata,1,0,DigiKey,I/O C_15IN1 (1)
+EEU-FC1H2R2,Panasonic,1,0,DigiKey,I/O C_AUD1 (1)
+FC681375V,CLIFF,8,0,DigiKey,I/O J_CLKIN1 (1); I/O J_CVIN1 (1); I/O J_CVOUT1 (1); I/O J_GATEIN1 (1); I/O J_GATEOUT1 (1); I/O J_HOLD1 (1); I/O J_OUT1 (1); I/O J_VCFIN1 (1)
+61300411121,Würth Elektronik,1,0,DigiKey,I/O J_J4 (1)
+61300511121,Würth Elektronik,1,0,DigiKey,I/O J_J10 (1)
+61301011121,Würth Elektronik,1,0,DigiKey,I/O J_J13 (1)
+2SK208-GR,Toshiba,1,0,Mouser,I/O Q_TR1 (1)
+MFR0W4F4702A50,UNI-ROYAL,4,0,LCSC,I/O R15 (1); I/O R35 (1); I/O R_VCFFB1 (1); I/O R_VCFREF1 (1)
+MFR-25FBF52-1M,Yageo,1,0,DigiKey,I/O R17 (1)
+MFR-25FBF52-22K,Yageo,1,0,DigiKey,I/O R18 (1)
+MFR-25FBF52-2K2,Yageo,1,0,DigiKey,I/O R29 (1)
+PTV09A-4025F-A105,Bourns,1,0,DigiKey,I/O RV_PORT1 (1)
+PTV09A-4030F-A104,Bourns,1,0,DigiKey,I/O RV_VOL1 (1)
+TL074CN,Texas Instruments,1,0,LCSC,I/O U1 (1)
+UA78L15ACLP,Texas Instruments,1,0,DigiKey,I/O U_P15 (1)
+65039-032LF,Amphenol FCI,2,0,DigiKey,Кабели Сигнал 2 / from (1); Кабели Сигнал 2 / to (1)
+65039-033LF,Amphenol FCI,2,0,DigiKey,Кабели Сигнал 3 / from (1); Кабели Сигнал 3 / to (1)
+65039-035LF,Amphenol FCI,9,0,DigiKey,Кабели Сигнал 4 / from (1); Кабели Сигнал 4 / to (1); Кабели +9 В / from (1); Кабели +9 В / to (1); Кабели Питание ОУ / from (1); Кабели Питание ОУ / to (1); Кабели POWER / from (1); Кабели POWER / to (1); Кабели Адаптер / to (1)
+65039-027LF,Amphenol FCI,2,0,DigiKey,Кабели Сигнал 5 / from (1); Кабели Сигнал 5 / to (1)
+65039-034LF,Amphenol FCI,1,0,LCSC,Кабели Сырые шины / from (1)
+26UL1007STRBLA,Remington Industries,1,0,DigiKey Marketplace,Кабели Все жгуты и перемычки J15 (1)
+GST18A12-P1J,Mean Well,1,0,DigiKey,Внешнее питание Адаптер (1)
+398001-01,Qualtek,1,0,DigiKey,Внешнее питание Сетевой шнур (1)
+OEJL-50-4-7,Kilo International,3,0,DigiKey,"Механика 1U RV_VOL1, RV_PORT1 (2); панель 3U, ручка RV9 (1)"
+970130321,Wurth,1,0,DigiKey,Механика 1U H1 (1)
+MFW030A,Essentra,15,6,DigiKey,"Механика 1U H1, сторона платы (1); шайбы H1–H7 (14)"
+RM3X6MM 2701,APM Hexseal,23,3,Mouser,"Механика 1U H1, сторона платы (1); винты H1–H7, SO1–SO8 (22)"
+905-6MM,Bivar,4,0,Mouser,Механика питания H1–H4 (4)
+AL-04-18-9-C,Advanced Cable Ties,100,0,DigiKey,Монтаж C1/C8 (100)
+PPTC051LFBN-RC,Sullins,1,0,DigiKey,control J2 (1)
+PPTC071LFBN-RC,Sullins,1,0,DigiKey,control J11 (1)
+PPTC081LFBN-RC,Sullins,1,0,DigiKey,control J4 (1)
+PPTC091LFBN-RC,Sullins,1,0,DigiKey,control J5 (1)
+PPTC101LFBN-RC,Sullins,1,0,DigiKey,control J6 (1)
+PPTC121LFBN-RC,Sullins,1,0,DigiKey,control J1 (1)
+970120321,Würth Elektronik,7,0,DigiKey,стойки synth–control H1–H7 (7)
+OEJL-50-4-6,Kilo International,2,0,DigiKey,"панель 3U, ручки S2,S3 (2)"
+FC681473,CLIFF,1,0,DigiKey,"корпус, гнездо адаптера (1)"
+RM4X16MM 2701,APM Hexseal,6,2,Mouser,"корпус, концы шин (6)"
+ASPR-8-062,Essentra,4,0,Mouser,"корпус, ножки (4)"
+1N4007RLG,onsemi,1,0,—,synth D8 (1)
+FG28X7R1H104KNT06,TDK,2,0,—,synth C9 и развязка CPU (2)
+CD4556BE,Texas Instruments,1,0,—,synth U8 (HD14556B) (1)
+FG18C0G1H270JNT00,TDK,2,0,—,"synth C19,C1919 (2)"
+1-2199298-2,TE Connectivity,7,0,—,synth панельки DIP-8 (по желанию) (7)

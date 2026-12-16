@@ -74,7 +74,7 @@ The electronic parts for both versions come from **Mouser, DigiKey or LCSC**.
 | 1U button tile (LOAD … KEY TRANSP, 7 LEDs) | [`sh101-sw-1u/`](sh101-sw-1u) | 🟡 Gerbers checked, not ordered yet |
 | 1U I/O board: jacks, VOLUME, PORTAMENTO, power switch | [`sh101-io-1u/`](sh101-io-1u) | 🟡 Gerbers checked, not ordered yet |
 | Power board (12 V adapter, isolated DC-DC + linear regulators) | [`sh101-power/`](sh101-power) | 🟡 Gerbers checked, not ordered yet |
-| Front panels 3U and 1U (2 mm aluminium PCB) | [`panels/`](panels) | 🟡 Gerbers ready |
+| Front panels 3U and 1U (1.6 mm aluminium PCB) | [`panels/`](panels) | 🟡 Gerbers ready |
 | Slanted birch-plywood case | [`mechanical/case/`](mechanical/case) | 🟡 Cutting plan and parts list ready |
 | Roland-size control board 052H398-1 | [`sh101-control-orig/`](sh101-control-orig) | 🟣 In progress. **Do not order:** fit in a real SH-101 is unchecked |
 | Roland-size synth board 052H398-2 | [`sh101-synth-rb-orig/`](sh101-synth-rb-orig) | 🟣 In progress. Schematic is in git; the board file is not published yet |
@@ -95,7 +95,7 @@ Only the Rev-A synth board has been fabricated so far.
 
 - **Schematic.** The control schematic matches the service-manual sheet, except S1, J7 and J8, which move off the board.
   The check lives in [`mechanical/service-manual-check/`](mechanical/service-manual-check).
-- **Front panels.** 2 mm aluminium-core PCBs with black mask and white legend, generated from the board files. Slider
+- **Front panels.** 1.6 mm aluminium-core PCBs with black mask and white legend, generated from the board files. Slider
   caps are 3D-printed. The slide pots have 30 mm travel, as on the original.
 - **1U row.**
   - Button tile with the sequencer and arpeggio keys: LOAD, PLAY, DOWN, U&D, UP, HOLD and KEY TRANSP, each with its

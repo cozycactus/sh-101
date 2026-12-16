@@ -1,0 +1,23 @@
+bom_mpn,what_is_in_box,take,left_after_synth,left_after_all,where
+2SC1815(RANGE:200-400),2SC1815GR,5,20,15,"control Q38,Q40,Q41 (3); I/O Q_TR5 (1); I/O Q_TR7 (1)"
+2SA1015(RANGE:200-400),2SA1015GR,4,5,1,"control Q39,Q42 (2); I/O Q_TR4 (1); I/O Q_TR8 (1)"
+CD4013BE,MC14013B,1,5,4,control U17 (1)
+TL022CP,TL022CP,1,5,4,control U18 (1)
+MFR-25FBF52-220R,220 Ом 5 %,1,7,6,control R168 (1)
+MFR-25FBF52-270R,270 Ом 5 %,1,8,7,control R14 (1)
+MFR-25FBF52-1K,1 кОм 5 %,2,19,17,control R172 (1); I/O R28 (1)
+MFR-25FBF52-3K3,"3,3 кОм 5 %",1,8,7,control R197 (1)
+MFR-25FBF52-18K,18 кОм 5 %,1,25,24,control R190 (1)
+MFR-25FBF52-33K,33 кОм 5 %,4,33,29,"control R175,R180,R192,R195 (4)"
+MFR-25FBF52-47K,47 кОм 5 %,8,16,8,"control R13,R169,R170,R181,R182,R188 (6); I/O R15,R35,R_VCFFB1,R_VCFREF1 (4)"
+MFR-25FBF52-68K,68 кОм 5 %,1,15,14,control R183 (1)
+MFR-25FBF52-82K,82 кОм 5 %,1,8,7,control R176 (1)
+MFR-25FBF52-100K,100 кОм 5 %,8,27,19,"control R173,R185,R189,R191 (4); I/O R14 (1); I/O R19 (1); I/O R23 (1); I/O R30 (1); I/O R_MODFB1 (1); I/O R_MODP1 (1); I/O R_VCFG1 (1); I/O R_VCFIN1 (1)"
+MFR-25FBF52-120K,120 кОм 5 %,4,23,19,"control R171,R178,R196,R198 (4)"
+MFR-25FBF52-150K,150 кОм 5 %,2,22,20,"control R177,R193 (2); I/O R_MODIN1 (1)"
+MFR-25FBF52-200K,200 кОм 5 %,1,25,24,control R186 (1)
+MFR-25FBF52-220K,220 кОм 5 %,6,19,13,"control R167,R179,R184 (3); I/O R16 (1); I/O R24 (1); I/O R36 (1)"
+MFR-25FBF52-680K,680 кОм 5 %,1,9,8,control R187 (1)
+MFR-25FBF52-2M2,"2,2 МОм 5 %",1,25,24,control R174 (1)
+MFR-25FBF52-1M,1 МОм 5 %,1,21,20,I/O R17 (1)
+MFR-25FBF52-22K,22 кОм 5 %,1,21,20,I/O R18 (1)
