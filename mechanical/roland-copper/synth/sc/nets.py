@@ -41,12 +41,37 @@ PARAMS = {
 
 # ---- netlist -----------------------------------------------------------------------------------------------------
 
-def read_netlist(xml_path):
-    """{"nets": {name: sorted REF.PIN}, "parts": {ref: [value, footprint]}} (tools/make_orig_power.canonical_netlist)."""
+def off_board_refs(root):
+    """Refs of a kicadxml export whose symbol is (on_board no): fitted by hand, no footprint and no copper."""
+    return {c.get("ref") for c in root.find("components")
+            if any(p.get("name") == "exclude_from_board" for p in c.findall("property"))}
+
+
+def off_board_pins(xml_path):
+    """{ref: {pin: net}} of the symbols with (on_board no): data/netlists.lock keeps it next to the board netlist."""
     import xml.etree.ElementTree as ET
     root = ET.parse(xml_path).getroot()
-    nets = {n.get("name"): sorted(f"{x.get('ref')}.{x.get('pin')}" for x in n) for n in root.find("nets")}
-    parts = {c.get("ref"): [c.findtext("value"), c.findtext("footprint")] for c in root.find("components")}
+    out = {r: {} for r in sorted(off_board_refs(root))}
+    for n in root.find("nets"):
+        for x in n:
+            if x.get("ref") in out:
+                out[x.get("ref")][x.get("pin")] = n.get("name")
+    return {r: dict(sorted(p.items())) for r, p in out.items()}
+
+
+def read_netlist(xml_path):
+    """{"nets": {name: sorted REF.PIN}, "parts": {ref: [value, footprint]}} of the board: symbols with (on_board no) are
+    left out with their pins (tools/make_orig_power.canonical_netlist is this function)."""
+    import xml.etree.ElementTree as ET
+    root = ET.parse(xml_path).getroot()
+    off = off_board_refs(root)
+    nets = {n.get("name"): sorted(f"{x.get('ref')}.{x.get('pin')}" for x in n if x.get("ref") not in off)
+            for n in root.find("nets")}
+    only_off = sorted(k for k, pins in nets.items() if not pins)
+    if only_off:
+        raise ValueError(f"nets with off-board parts only: {only_off}")
+    parts = {c.get("ref"): [c.findtext("value"), c.findtext("footprint")] for c in root.find("components")
+             if c.get("ref") not in off}
     return {"nets": dict(sorted(nets.items())), "parts": dict(sorted(parts.items()))}
 
 

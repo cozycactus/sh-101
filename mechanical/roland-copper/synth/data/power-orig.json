@@ -792,6 +792,18 @@
       "spec": "0.1uF 50V X7R 0805"
     }
   },
+  "off_board": {
+    "_note": "fitted by hand on the legs of another part: in the schematic and the BOM, (on_board no), no footprint, no copper",
+    "D207": {
+      "value": "1N5819",
+      "lib": "Device:D_Schottky",
+      "fp": "",
+      "mpn": "1N5819-TP",
+      "supplier": "DigiKey 1N5819-TPCT-ND",
+      "role": "-5V never above GND: protects U13 (CEM3340)",
+      "spec": "40 V 1 A Schottky, DO-41; on the legs of C39, solder side, sleeved; K (band) to C39.1 GNDPWR, A to C39.2 -5V"
+    }
+  },
   "board_estimate": {
     "where": "T1 corner of synth orig, roland_mm: freed holes of T1, TR1, TR2, D1-D3, D5, R1, R9, C5, C6 at x 55-92, y 295-322 (placement.json unused_holes); C4, D8, C1, RV1 stay",
     "area_mm": "about 32 x 25 mm needed for 52 SMD parts on F (one side); T1 footprint alone ~14 x 15 mm",

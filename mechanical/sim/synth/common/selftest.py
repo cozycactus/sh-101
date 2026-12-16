@@ -42,7 +42,7 @@ def require(condition, message):
 def check_xml_pair(board):
     counts = (len(board.parts(board="synth")), len(board.parts(board="control")),
               len(board.pad_joins), len(set(board.pad_joins.values())))
-    require(counts == (482, 143, 51, 48), f"unexpected part or pad counts: {counts}")
+    require(counts == (483, 143, 51, 48), f"unexpected part or pad counts: {counts}")
     require(tuple(ENV_TABLE) == ENV_REFS and tuple(POTS_TABLE) == POTS,
             "unexpected ENV part list")
     board.expect(ENV_TABLE, "synth")
@@ -132,7 +132,7 @@ def negative_control():
 def write_results(counts, voltage, p7, clock, damaged, env, trig):
     RESULTS.mkdir(exist_ok=True)
     rows = [
-        ("synth_count", counts[0], "деталей", "482"),
+        ("synth_count", counts[0], "деталей", "483"),
         ("control_count", counts[1], "деталей", "143"),
         ("pad_pairs", counts[2], "пар", "51"),
         ("joined_nets", counts[3], "цепей", "48"),

@@ -1,12 +1,18 @@
 {
   "task": "6b-2 (plan Task 6b step 3: Task 11 starts only with this file)",
-  "rule": "netlist_sha256 = sha256 of canonical_netlist() (tools/make_orig_power.py): JSON of nets {name: sorted REF.PIN} and parts {ref: [value, footprint]}, sort_keys, separators (',', ':'); kicad-cli kicadxml export (the raw .xml carries an export date, so its own hash is not stable)",
+  "rule": "netlist_sha256 = sha256 of canonical_netlist() (tools/make_orig_power.py): JSON of nets {name: sorted REF.PIN} and parts {ref: [value, footprint]}, sort_keys, separators (',', ':'); kicad-cli kicadxml export (the raw .xml carries an export date, so its own hash is not stable); symbols with (on_board no) are left out",
   "orig": {
     "schematic": "sh101-synth-rb-orig/sh101-synth-rb-orig.kicad_sch",
-    "schematic_sha256": "ffd26a2eb9af84ed2776e923523e1e5a429d26e50dadffbf2375dc123d7b0a78",
+    "schematic_sha256": "31e1fcae7045d0730dbfb10775894a76175047527800524ce1972f27be426b3b",
     "netlist_sha256": "ea952f1edd145eed660af84eb3129724475688cc58bce4ea37de575f8ebaefe9",
     "nets": 301,
-    "parts": 482
+    "parts": 482,
+    "off_board": {
+      "D207": {
+        "1": "GNDPWR",
+        "2": "-5V"
+      }
+    }
   },
   "euro": "frozen (Addendum 2, R11): not locked",
   "control_orig": {

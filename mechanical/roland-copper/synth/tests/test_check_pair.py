@@ -56,6 +56,15 @@ def test_pin_named_bus_is_an_expected_schematic_conductor():
     ]
 
 
+def test_parts_off_the_board_have_no_copper(tmp_path):
+    """D207 on the legs of C39, (on_board no): not a pin of the copper, so not an open; every other pin stays."""
+    xml = tmp_path / "n.xml"
+    xml.write_text('<export><components><comp ref="C39"/><comp ref="D207"><property name="exclude_from_board"/></comp>'
+                   '</components><nets><net name="GNDPWR"><node ref="C39" pin="1"/><node ref="D207" pin="1"/></net>'
+                   '<net name="-5V"><node ref="C39" pin="2"/><node ref="D207" pin="2"/></net></nets></export>')
+    assert pair.read_netlist(xml) == {("C39", "1"): "GNDPWR", ("C39", "2"): "-5V"}
+
+
 @pytest.mark.parametrize("coupled", [False, True])
 def test_unconnected_pins_are_separate_even_with_a_shared_name(coupled):
     a, b = ("U1", "1"), ("U1", "2")

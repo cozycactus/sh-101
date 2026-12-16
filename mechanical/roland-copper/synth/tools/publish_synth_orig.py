@@ -16,7 +16,7 @@ Run it under klock.sh (the lock is not re-entrant; KiCad must be closed while th
             make_models.py; idempotent; only (model ...) entries change).  Exit code != 0 -> nothing is published.
 2. verify:  - the build is current: every input recorded in result.json still has its sha256;
             - the project schematic = data/netlists.lock "orig", the build's schematic copy = the project schematic,
-              the build netlist = the lock;
+              the build netlist = the lock, with the pins of the parts that are not on the board (D207);
             - every pad of a schematic footprint is on its netlist net;
             - every position-keyed DRC exclusion of the build was applied;
             - the fitted board without its (model ...) blocks = the built board without them;
@@ -32,7 +32,8 @@ Run it under klock.sh (the lock is not re-entrant; KiCad must be closed while th
             (orig.kicad_pro, orig.kicad_dru); the record lists them under "not_published".
             fp-lib-table / sym-lib-table / .kicad_prl / the schematic are never written.
    record:  work/task-14/publish/pub-N/publish.json and work/task-13b/publish-synth.json (the last publication).
-            A second run changes nothing (idempotent).
+            Also written when only the schematic changed and the board is the same.  A second run changes nothing
+            (idempotent).
 """
 import argparse
 import hashlib
@@ -155,6 +156,24 @@ def pad_net_mismatches(board_txt, p2n):
 
 
 # ---------------------------------------------------------------- verify
+def netlist_problems(xml, lock):
+    """The raw netlist export of the build against the lock: the board netlist and the parts that are not on the board."""
+    from sc import nets as N
+    out = []
+    have = N.canonical_sha(N.read_netlist(xml))
+    if have != lock["netlist_sha256"]:
+        out.append(f"{pathlib.Path(xml).name}: board netlist {have[:12]} != lock {lock['netlist_sha256'][:12]}")
+    off = N.off_board_pins(xml)
+    if off != lock.get("off_board", {}):
+        out.append(f"{pathlib.Path(xml).name}: parts off the board {off} != lock {lock.get('off_board', {})}")
+    return out
+
+
+def is_recorded(facts, recorded):
+    """The last publication already says the same: build, --prev baseline, schematic, board, DRC."""
+    return all(k in recorded and recorded[k] == v for k, v in json.loads(json.dumps(facts)).items())
+
+
 def stale_inputs(res):
     """Inputs of result.json whose file no longer has the recorded sha256 (the build is not of the current data)."""
     out = []
@@ -185,6 +204,7 @@ def verify(build_dir, ref_dir=None, project=PROJECT, known_pad_gaps=KNOWN_PAD_GA
         probs.append("the build's schematic copy is not the project schematic")
     if res.get("netlist_sha256") != lock["netlist_sha256"]:
         probs.append(f"build netlist {str(res.get('netlist_sha256'))[:12]} != lock {lock['netlist_sha256'][:12]}")
+    probs += netlist_problems(build_dir / f"{STEM}-netlist.xml", lock)
     d = res.get("drc")
     if not d:
         probs.append("the build has no DRC")
@@ -279,6 +299,7 @@ def main(argv=None):
     if probs:
         print("NOT published:\n  " + "\n  ".join(probs))
         return 1
+    recorded = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}        # before anything is replaced
     out = next_out()
     B.kicad_closed()
     done = install(src, before_dir=out / "before", dry=a.dry_run)
@@ -286,7 +307,8 @@ def main(argv=None):
         print(f"{'would write' if a.dry_run else 'wrote'} {n}: {why} ({(old or '-')[:12]} -> {new[:12]})")
     if not done:
         print("project already = the build: nothing to write")
-    if a.dry_run or not done:
+    # a schematic-only change (D207, 16 Dec 2026) gives the same board from a new build: the record must follow the build
+    if a.dry_run or (not done and is_recorded(facts, recorded)):
         return 0
     rec = {"task": "14a-publish", "time": time.strftime("%Y-%m-%d %H:%M:%S"), **facts,
            "written": [{"file": n, "why": w, "old_sha256": o, "new_sha256": s} for n, w, o, s in done],

@@ -5,6 +5,8 @@
   /-18V MAXIMUM (and only by new pins); all other Rev-A nets are checked unchanged by test_orig_schematic.py;
 - ERC: nothing new (orig with the block = euro minus J6.109, as in 6b);
 - compare_orig.py: full result = stage-1 result + only items made of new parts (the +9V merge C01 gains D201.2);
+- off-board part D207 (1N5819 on the legs of C39, user 16 Dec 2026): in the schematic and the BOM, (on_board no), outside the
+  locked board netlist and outside every list of placed parts;
 - design numbers (calc) inside the limits of the brief; data/netlists.lock matches the file;
 - after audit 6c: input protection by the eFuse U204 (OVP below 16 V = LT3471 VIN abs. max, above the 13 V operating input),
   divider tolerances in the raw-rail ranges, Cuk peak with both inductor ripples, no skipping 6-13 V, variants.json = schematic.
@@ -28,11 +30,12 @@ import make_orig_sch as mo  # noqa: E402
 KICAD_CLI = mo.KICAD_CLI
 SMC = REPO / "mechanical" / "service-manual-check" / "synth"
 VPY = SYNTH.parent / ".venv" / "bin" / "python"
-TOUCHED = {"+9V", "GNDPWR", "/+18V MAXIMUM", "/-18V MAXIMUM"}
+TOUCHED = {"+9V", "GNDPWR", "/+18V MAXIMUM", "/-18V MAXIMUM", "-5V"}                # -5V: only the off-board D207
 NEW_ON_TOUCHED = {
     "/+18V MAXIMUM": {"U202.1", "C213.1", "C214.1", "R210.1", "D204.1"},
     "/-18V MAXIMUM": {"U203.1", "C217.1", "C218.1", "R212.1", "D205.2"},
     "+9V": {"F201.1"},
+    "-5V": {"D207.2"},
 }
 REVA_ON_RAILS = {"/+18V MAXIMUM": {"C1.1", "Q3.2", "U1.8"}, "/-18V MAXIMUM": {"C8.2", "U2.4"}}
 
@@ -59,7 +62,7 @@ def nets(xml):
 
 
 def is_new(rp):
-    return rp.split(".")[0] in mp.REFS
+    return rp.split(".")[0] in mp.REFS + mp.OFF
 
 
 # ---------------------------------------------------------------- files, text
@@ -156,6 +159,67 @@ def test_block_nets(nets):
         assert comps[r] == (parts[r]["value"], parts[r]["fp"]), r
 
 
+def test_off_board_diode(nets, xml):
+    """D207: K on GND, A on -5V, the same two nets as the legs of C39 it is soldered to; not on the board, not in the board
+    netlist; every other symbol of the sheet stays on the board."""
+    n, comps = nets
+    assert mp.OFF == ["D207"] and not set(mp.OFF) & set(mp.REFS)
+    where = {p: name for name, ps in n.items() for p in ps}
+    assert (where["D207.1"], where["D207.2"]) == ("GNDPWR", "-5V") == (where["C39.1"], where["C39.2"])
+    assert comps["D207"][0] == "1N5819" and not comps["D207"][1]
+    sch = mp.ORIG.read_text(encoding="utf-8")
+    assert sch.count("(on_board no)") == 1
+    blk = next(k for k in mo.parse(sch).kids if k.head == "symbol" and k.prop("Reference") == "D207")
+    assert blk.find("on_board").atoms == ["no"] and blk.find("in_bom").atoms == ["yes"]
+    canon = mp.canonical_netlist(xml)
+    assert "D207" not in canon["parts"] and set(canon["parts"]) == set(comps) - set(mp.OFF)
+    assert not [p for ps in canon["nets"].values() for p in ps if p.startswith("D207.")]
+    assert set(canon["nets"]) == set(n)
+    from sc import winboard as W
+    assert set(W.read_symbols()) == set(canon["parts"])
+    assert json.loads(mp.LOCK.read_text())["orig"]["off_board"] == {"D207": {"1": "GNDPWR", "2": "-5V"}}
+
+
+def without_part(src, dst, ref):
+    """An export of the same schematic without one part (as an export made before the part was drawn)."""
+    root = ET.parse(src).getroot()
+    comps = root.find("components")
+    comps.remove(next(c for c in comps if c.get("ref") == ref))
+    for n in root.find("nets"):
+        for x in [x for x in n if x.get("ref") == ref]:
+            n.remove(x)
+    ET.ElementTree(root).write(dst)
+    return dst
+
+
+def test_old_export_is_refused(xml, tmp_path, monkeypatch):
+    """An export without D207 has the same board netlist: the lock writer and the publisher must still refuse it."""
+    import publish_synth_orig as P
+    lock = json.loads(mp.LOCK.read_text())["orig"]
+    old = without_part(xml, tmp_path / "old.xml", "D207")
+    assert mp.canonical_netlist(old) == mp.canonical_netlist(xml)
+    live = mp.LOCK.read_bytes()
+    monkeypatch.setattr(mp, "LOCK", tmp_path / "netlists.lock")                 # never the project file
+    mp.LOCK.write_bytes(live)
+    mp.write_lock(xml)
+    assert mp.LOCK.read_bytes() == live                                         # a good export: the same lock again
+    with pytest.raises(ValueError, match="parts off the board"):
+        mp.write_lock(old)
+    assert mp.LOCK.read_bytes() == live
+    assert P.netlist_problems(xml, lock) == []
+    assert len(P.netlist_problems(old, lock)) == 1
+
+
+def test_accidental_off_board_flag_is_caught(xml, tmp_path):
+    """C39 set to (on_board no) by accident: the board netlist and the list of off-board parts both differ from the lock."""
+    import publish_synth_orig as P
+    root = ET.parse(xml).getroot()
+    c39 = next(c for c in root.find("components") if c.get("ref") == "C39")
+    ET.SubElement(c39, "property", {"name": "exclude_from_board"})
+    ET.ElementTree(root).write(tmp_path / "c39.xml")
+    assert len(P.netlist_problems(tmp_path / "c39.xml", json.loads(mp.LOCK.read_text())["orig"])) == 2
+
+
 def test_lt3471_and_ldo_pinout(nets):
     """Pin functions against the datasheets (LT3471 Rev C p.2, TPS7A49/TPS7A30 DGN): feedback topologies and enables."""
     n, _ = nets
@@ -190,7 +254,7 @@ def test_erc_nothing_new(tmp_path):
     run([KICAD_CLI, "sch", "erc", "--format", "json", "--severity-all", "-o", out, mp.ORIG])
     items = [(v["type"], [i["description"] for i in v["items"]]) for s in json.loads(out.read_text())["sheets"]
              for v in s["violations"]]
-    pat = re.compile(r"\b(" + "|".join(mp.REFS) + r")\b|DC_|#PWR02\d\d|#FLG02")
+    pat = re.compile(r"\b(" + "|".join(mp.REFS + mp.OFF) + r")\b|DC_|#PWR02\d\d|#FLG02")
     assert not [i for i in items if any(pat.search(d) for d in i[1])]
     assert len(items) == 38                                         # = 6b orig (euro 39 minus J6.109)
 
@@ -222,7 +286,7 @@ def test_compare_delta(xml):
     j = tmp_path / "test-orig.json"
     run([VPY, SYNTH.parent / "tools" / "verify_summary.py", "netlist", xml, j])
     nl = json.loads(j.read_text())
-    s1 = {"parts": {r: p for r, p in nl["parts"].items() if r not in mp.REFS},
+    s1 = {"parts": {r: p for r, p in nl["parts"].items() if r not in mp.REFS + mp.OFF},
           "nets": {k: [p for p in ps if not is_new(p)] for k, ps in nl["nets"].items()}}
     s1["nets"] = {k: v for k, v in s1["nets"].items() if v}
     (tmp_path / "test-s1.json").write_text(json.dumps(s1, indent=1))
@@ -232,8 +296,8 @@ def test_compare_delta(xml):
             env={"PYTHONHASHSEED": "0", "PATH": "/usr/bin:/bin"})
         out[name] = json.loads((tmp_path / f"test-diff-{name}.json").read_text())
     f, s = out["full"], out["s1"]
-    assert set(f["extra_parts"]) - set(s["extra_parts"]) == set(mp.REFS)
-    assert f["summary"]["kicad_parts"] - s["summary"]["kicad_parts"] == len(mp.REFS)
+    assert set(f["extra_parts"]) - set(s["extra_parts"]) == set(mp.REFS + mp.OFF)
+    assert f["summary"]["kicad_parts"] - s["summary"]["kicad_parts"] == len(mp.REFS + mp.OFF)
     for k in ("groups", "split", "unmatched_scan", "missing_parts", "values", "unresolved_assignments",
               "endpoint_collisions", "unclear", "marked_resistor_tolerances"):
         assert f[k] == s[k], k
@@ -285,6 +349,7 @@ def test_variants_match_schematic(nets):
     """data/variants.json orig = parts of the schematic (Rev-A incl. R162/JP1 + power block) + 111 P + 7 MH (audit 6c)."""
     _, comps = nets
     v = json.loads(mp.VARIANTS.read_text())["variants"]["orig"]
+    comps = {r for r in comps if r not in mp.OFF}                       # D207 is not a part of the board
     parts = {r for r in comps if not re.fullmatch(r"P\d+|MH\d+", r)}
     assert set(v["parts"]) == parts and v["n_parts"] == len(parts) == 312 + len(mp.REFS)
     assert v["counts"]["objects_schematic"] == len(comps) == len(parts) + 111 + 7

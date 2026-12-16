@@ -24,7 +24,8 @@ class NetlistTests(unittest.TestCase):
         cls.board = Board.load()
 
     def test_live_joins_and_local_names(self):
-        self.assertEqual(len(self.board.parts(board="synth")), 482)
+        self.assertEqual(len(self.board.parts(board="synth")), 483)          # 482 on the board + D207 on the legs of C39
+        self.assertEqual(dict(self.board.part("D207", "synth").pins), {"1": "GNDPWR", "2": "-5V"})
         self.assertEqual(len(self.board.parts(board="control")), 143)
         self.assertEqual(len(self.board.pad_joins), 51)
         self.assertEqual(self.board.net_of("P86", 1, "control"), "/ENV_A_WIPER")

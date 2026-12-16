@@ -13,7 +13,9 @@ Text-level edit (CLAUDE.md): `add_power(stage1)` only inserts blocks into the sc
 `mo.build(euro, renamed)`); every other byte stays. `strip_power(final)` removes exactly these insertions (the tests check
 `add_power(strip_power(f)) == f` and `strip_power(f) == stage 1`). Inserted: 7 lib_symbols, 45 parts (U201-U203, L201-L204,
 D201-D206, F201, C201-C218, R201-R213), power symbols #PWR0201.., #FLG0201, wires, junctions, local labels DC_*, no-connect
-flags on NC/DNC, short texts. Drawing area: left of the scanned POWER SUPPLY block, x 14-98, y 284-508 mm of the sheet.
+flags on NC/DNC, short texts. Last in the block: the parts of power-orig.json "off_board" (D207 on the legs of C39,
+user 16 Dec 2026), drawn with (on_board no): in the schematic and the BOM, not on the board and not in the locked netlist
+(canonical_netlist). Drawing area: left of the scanned POWER SUPPLY block, x 14-98, y 284-508 mm of the sheet.
 UUIDs: uuid5(NS, "orig-power:<key>"), deterministic. Without --write the script only prints what it would do.
 """
 import argparse
@@ -26,6 +28,7 @@ import uuid
 
 SYNTH = pathlib.Path(__file__).resolve().parents[1]
 REPO = SYNTH.parents[2]
+sys.path.insert(0, str(SYNTH))
 sys.path.insert(0, str(SYNTH / "tools"))
 import make_orig_sch as mo  # noqa: E402
 
@@ -63,6 +66,11 @@ def design():
 
 
 # ----------------------------------------------------------------------------------------------- calculations
+
+
+def off_board():
+    """Parts of power-orig.json "off_board": in the schematic and the BOM, not on the board."""
+    return {k: v for k, v in design()["off_board"].items() if not k.startswith("_")}
 
 
 def _range(vref_lo, vref_hi, r_top, r_bot, tol, ifb, sign=1):
@@ -243,7 +251,7 @@ class Drawing:
         self.expect = {}                                  # (ref, pin) -> net group
         self.npwr = 200
         self.label_names = set()
-        self.parts = design()["parts"]
+        self.parts = {**design()["parts"], **off_board()}
 
     # -- parts
     def part(self, ref, x, y, rot, nets, fld=None):
@@ -265,7 +273,7 @@ class Drawing:
                 fld = ((x, y - 2.54, None), (x, y + 2.54, None))
         (rx, ry, rj), (vx, vy, vj) = fld
         s = (f"\t(symbol\n\t\t(lib_id \"{p['lib']}\")\n\t\t(at {num(x)} {num(y)} {rot})\n\t\t(unit 1)\n"
-             "\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n"
+             f"\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board {'no' if ref in off_board() else 'yes'})\n\t\t(dnp no)\n"
              f"\t\t(uuid \"{uid(ref)}\")\n")
         s += field("Reference", ref, rx, ry, fa, rj)
         s += field("Value", p["value"], vx, vy, fa, vj)
@@ -283,7 +291,7 @@ class Drawing:
         return self.pins[ref]
 
     def power(self, kind, x, y, rot=0):
-        """GNDPWR / +9V / PWR_FLAG symbol with its pin at (x, y)."""
+        """GNDPWR / +9V / -5V / PWR_FLAG symbol with its pin at (x, y)."""
         self.npwr += 1
         if kind == "flag":
             ref, lib, val, desc = f"#FLG0{self.npwr}", "power:PWR_FLAG", "PWR_FLAG", \
@@ -293,6 +301,10 @@ class Drawing:
             ref, lib, val, desc = f"#PWR0{self.npwr}", "power:GNDPWR", "GNDPWR", \
                 'Power symbol creates a global label with name \\"GNDPWR\\" , global ground'
             rf, vf, ds = (x, y + 5.08, True), (x, y + 3.81, True), ""
+        elif kind == "n5":                                # the symbol of the Rev-A sheet, already in lib_symbols
+            ref, lib, val, desc = f"#PWR0{self.npwr}", "power:-5V", "-5V", \
+                'Power symbol creates a global label with name \\"-5V\\"'
+            rf, vf, ds = (x, y + 3.81, True), (x, y - 3.81, False), ""
         else:
             ref, lib, val, desc = f"#PWR0{self.npwr}", "power:+9V", "+9V", \
                 'Power symbol creates a global label with name \\"+9V\\"'
@@ -563,6 +575,13 @@ def draw(libs):
         for x in (66.04, 74.93, 83.82, 92.71):
             D.junction(x, y)
         D.label(label, 100.33, y, "R")
+
+    # 7 off board (always last: the uuids and #PWR numbers above are running counters)
+    d7 = D.part("D207", 111.76, 523.24, 90, {"1": G, "2": "-5V"})                # A top (-5V), K bottom (GND), as D205
+    D.power("n5", *d7["2"])
+    D.power("gnd", *d7["1"])
+    D.text("7 D207 protects U13 (CEM3340): on the legs of C39,", 104.14, 533.4)
+    D.text("   solder side, by hand; not a part of the PCB", 104.14, 535.94)
     return D
 
 
@@ -631,7 +650,8 @@ def expected():
     return D.expect, D.label_names
 
 
-REFS = sorted(design()["parts"], key=lambda r: (r[0], int(r[1:])))
+REFS = sorted(design()["parts"], key=lambda r: (r[0], int(r[1:])))         # on the board
+OFF = sorted(off_board())                                                   # by hand on the legs of another part
 
 
 def net_name(group, labelled):
@@ -649,12 +669,16 @@ LOCK = SYNTH / "data" / "netlists.lock"
 
 
 def canonical_netlist(xml_path):
-    """Netlist without the export date/tool: {"nets": {name: sorted "REF.PIN"}, "parts": {ref: [value, footprint]}}."""
-    import xml.etree.ElementTree as ET
-    root = ET.parse(xml_path).getroot()
-    nets = {n.get("name"): sorted(f"{x.get('ref')}.{x.get('pin')}" for x in n) for n in root.find("nets")}
-    parts = {c.get("ref"): [c.findtext("value"), c.findtext("footprint")] for c in root.find("components")}
-    return {"nets": dict(sorted(nets.items())), "parts": dict(sorted(parts.items()))}
+    """Netlist of the board without the export date/tool: {"nets": {name: sorted "REF.PIN"}, "parts": {ref: [value,
+    footprint]}}; symbols with (on_board no) are left out (sc.nets.read_netlist, the same rule for the copper tools)."""
+    from sc import nets as N
+    return N.read_netlist(xml_path)
+
+
+def off_board_pins(xml_path):
+    """{ref: {pin: net}} of the symbols with (on_board no), recorded in the lock next to the board netlist."""
+    from sc import nets as N
+    return N.off_board_pins(xml_path)
 
 
 def canonical_sha(canon):
@@ -664,14 +688,18 @@ def canonical_sha(canon):
 def write_lock(xml_path):
     """Update only the "orig" entry of data/netlists.lock (other entries, e.g. control_orig, are kept as they are)."""
     canon = canonical_netlist(xml_path)
+    off, want = off_board_pins(xml_path), {r: {p: g for (x, p), g in expected()[0].items() if x == r} for r in OFF}
+    if off != want:                                                            # an old export, or a part set off by accident
+        raise ValueError(f"{xml_path}: parts off the board {off}, the design has {want}")
     lock = json.loads(LOCK.read_text()) if LOCK.exists() else {}
     lock.setdefault("task", "6b-2 (plan Task 6b step 3: Task 11 starts only with this file)")
     lock["rule"] = ("netlist_sha256 = sha256 of canonical_netlist() (tools/make_orig_power.py): JSON of nets {name: sorted"
                     " REF.PIN} and parts {ref: [value, footprint]}, sort_keys, separators (',', ':'); kicad-cli kicadxml export"
-                    " (the raw .xml carries an export date, so its own hash is not stable)")
+                    " (the raw .xml carries an export date, so its own hash is not stable); symbols with (on_board no) are left out")
     lock["orig"] = {"schematic": "sh101-synth-rb-orig/sh101-synth-rb-orig.kicad_sch",
                     "schematic_sha256": hashlib.sha256(ORIG.read_bytes()).hexdigest(),
-                    "netlist_sha256": canonical_sha(canon), "nets": len(canon["nets"]), "parts": len(canon["parts"])}
+                    "netlist_sha256": canonical_sha(canon), "nets": len(canon["nets"]), "parts": len(canon["parts"]),
+                    "off_board": off_board_pins(xml_path)}
     lock.setdefault("euro", "frozen (Addendum 2, R11): not locked")
     lock.setdefault("control_orig", "to be added by Task C-3/C-5 (sh101-control-orig/); not part of this lock yet")
     LOCK.write_text(json.dumps(lock, indent=2, ensure_ascii=False) + "\n")
@@ -728,7 +756,8 @@ def main():
     base = stage1()                                  # 6b generator output (euro -> P pads), then the power block
     new = add_power(base)
     same = new == ORIG.read_text(encoding="utf-8")
-    print(f"stage 1 from euro; power block adds {len(new) - len(base)} bytes; {len(REFS)} parts; file up to date: {same}")
+    print(f"stage 1 from euro; power block adds {len(new) - len(base)} bytes; {len(REFS)} parts + {len(OFF)} off board; "
+          f"file up to date: {same}")
     c = calc()
     print(json.dumps({k: v for k, v in c.items() if k != "points"}, indent=1))
     for k, v in c["points"].items():

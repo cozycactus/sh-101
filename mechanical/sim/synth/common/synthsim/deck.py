@@ -10,7 +10,7 @@ from .netlist import BOARDS, COMMON_DIR
 MODELS_DIR = COMMON_DIR / "models"
 BJT_MODELS = {value: f"Q{value}" for value in ("2SC1815", "2SA1015", "2SC945")}
 DIODE_MODELS = {
-    **{value: f"D{value}" for value in ("1N4148", "1N4007", "1SZ46A", "SS14", "LED")},
+    **{value: f"D{value}" for value in ("1N4148", "1N4007", "1SZ46A", "SS14", "1N5819", "LED")},
     "D": "DGENERIC",
 }
 OPAMP_MODELS = {

@@ -340,13 +340,14 @@ def locate(conn, xy, net=None, r=0.3):
 
 # ---------------------------------------------------------------- schematic
 def read_symbols(sch=SCH):
-    """{ref: {"value", "footprint", "uuid" (lowest unit), "units": [...]}} of the top-level symbols (not #power)."""
+    """{ref: {"value", "footprint", "uuid" (lowest unit), "units": [...]}} of the top-level symbols on the board (not
+    #power, not (on_board no): those are fitted by hand and have no footprint)."""
     txt = pathlib.Path(sch).read_text()
     out = {}
     for m in re.finditer(r"\n\t\(symbol\n(.*?)\n\t\)(?=\n)", txt, re.S):
         blk = m.group(1)
         ref = re.search(r'\n\t\t\(property "Reference" "([^"]*)"', blk)
-        if not ref or ref.group(1).startswith("#"):
+        if not ref or ref.group(1).startswith("#") or "\n\t\t(on_board no)" in blk:
             continue
         r = ref.group(1)
         unit = int(re.search(r"\n\t\t\(unit (\d+)\)", blk).group(1))

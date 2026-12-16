@@ -15,6 +15,7 @@ from shapely.errors import ShapelyError
 SYNTH = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SYNTH))
 from sc import fold, register  # noqa: E402
+from sc.nets import off_board_refs  # noqa: E402
 
 BOARDS = ("synth", "control")
 GROUPS = tuple((r["first"], r["last"]) for r in fold.RIBBONS)
@@ -33,11 +34,14 @@ def read_json(path):
 
 
 def read_netlist(path):
-    nets = ET.parse(path).getroot().find("nets")
+    """{(ref, pin): net} of the board: parts with (on_board no), as D207 on the legs of C39, have no copper."""
+    root = ET.parse(path).getroot()
+    nets = root.find("nets")
     if nets is None:
         raise ValueError(f"{path}: missing <nets>")
+    off = off_board_refs(root) if root.find("components") is not None else set()
     return {(node.attrib["ref"], node.attrib["pin"]): net.attrib["name"]
-            for net in nets for node in net.findall("node")}
+            for net in nets for node in net.findall("node") if node.attrib["ref"] not in off}
 
 
 def attempt(function, *args):

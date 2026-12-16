@@ -456,6 +456,10 @@
    "value": "SMAJ24CA",
    "fp": "Diode_SMD:D_SMA"
   },
+  "D207": {
+   "value": "1N5819",
+   "fp": ""
+  },
   "F201": {
    "value": "PTC 0.75A",
    "fp": "Fuse:Fuse_1812_4532Metric"
@@ -1814,7 +1818,7 @@
   },
   "RV2": {
    "value": "1k  RVS0707V101-3-104 thermet(blue) 100ppm",
-   "fp": "sh-101:Potentiometer_Bourns_Universal"
+   "fp": "sh101-rb:RV2_Trim_P5.08x5.08mm_Roland"
   },
   "RV3": {
    "value": "2k  RVS0707V101-3-104 thermet(blue) 100ppm",
@@ -1838,7 +1842,7 @@
   },
   "RV8": {
    "value": "47k RVF8P01 CARBON 25%",
-   "fp": "sh-101:Potentiometer_Bourns_Universal"
+   "fp": "sh101-rb:RV8_Piher_PT-10-V10_Roland"
   },
   "TH1": {
    "value": "Thermistor",
@@ -2048,6 +2052,7 @@
    "C10.2",
    "C24.2",
    "C39.2",
+   "D207.2",
    "P93.1",
    "R12.1",
    "R97.2",
@@ -2287,6 +2292,7 @@
    "D204.2",
    "D205.1",
    "D206.1",
+   "D207.1",
    "D4.2",
    "D8.2",
    "P110.1",

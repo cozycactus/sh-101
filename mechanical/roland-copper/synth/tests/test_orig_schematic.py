@@ -74,7 +74,7 @@ def pads():
 @pytest.fixture(scope="module")
 def nl(tmp_path_factory):
     d = tmp_path_factory.mktemp("nl")
-    return netlist(EURO, d / "euro.xml"), netlist(ORIG, d / "orig.xml", drop=set(mp.REFS))
+    return netlist(EURO, d / "euro.xml"), netlist(ORIG, d / "orig.xml", drop=set(mp.REFS + mp.OFF))
 
 
 # ---------------------------------------------------------------- project files
@@ -282,8 +282,8 @@ def test_compare_same_differences_as_euro(tmp_path, pads):
         run([VPY, SYNTH.parent / "tools" / "verify_summary.py", "netlist", x, j])
         if v == "orig":                         # stage 1: without the 6b-2 power block (its own check: test_orig_power.py)
             nl = json.loads(j.read_text())
-            nl["parts"] = {r: p for r, p in nl["parts"].items() if r not in mp.REFS}
-            nl["nets"] = {n: [p for p in ps if p.split(".")[0] not in mp.REFS] for n, ps in nl["nets"].items()}
+            nl["parts"] = {r: p for r, p in nl["parts"].items() if r not in mp.REFS + mp.OFF}
+            nl["nets"] = {n: [p for p in ps if p.split(".")[0] not in mp.REFS + mp.OFF] for n, ps in nl["nets"].items()}
             nl["nets"] = {n: ps for n, ps in nl["nets"].items() if ps}
             j.write_text(json.dumps(nl, indent=1))
         script = SMC / ("compare.py" if v == "euro" else "compare_orig.py")

@@ -37,6 +37,16 @@ def test_known_pad_gap_only_as_missing_no_connect_pad():
     assert rows[0]["netlist"] == "+5V" and not str(rows[0]["netlist"]).startswith("unconnected-(")
 
 
+def test_record_follows_the_build_and_the_baseline():
+    """Pure: the same facts are recorded once; another build, schematic or --prev baseline needs a new record."""
+    facts = {"build": "v-2", "prev": "v-1", "schematic_sha256": "a", "drc": {"errors": 2}}
+    rec = {"time": "t", **json.loads(json.dumps(facts))}
+    assert P.is_recorded(facts, rec)
+    for k, v in (("build", "v-3"), ("prev", "v-0"), ("schematic_sha256", "b"), ("drc", {"errors": 3})):
+        assert not P.is_recorded({**facts, k: v}, rec), k
+    assert not P.is_recorded(facts, {})
+
+
 @published
 def test_board_is_fit_of_the_build():
     built = (BUILT / f"{P.STEM}.kicad_pcb").read_bytes()
@@ -60,3 +70,5 @@ def test_published_build_verifies_and_rules_files_are_the_generators():
 @published
 def test_publish_idempotent():
     assert P.plan(BUILT) == []
+    _, facts = P.verify(BUILT, SYNTH / MAN["ref"] if MAN["ref"] else None, check_stale=False)
+    assert P.is_recorded(facts, MAN)
