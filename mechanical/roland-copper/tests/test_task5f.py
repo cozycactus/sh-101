@@ -42,6 +42,7 @@ REPO = ROOT.parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT))
 import make_footprints as mf  # noqa: E402
+from lock_footprints import lock_all  # noqa: E402
 from splice import blocks_by_ref  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import r45_control  # noqa: E402
@@ -226,6 +227,7 @@ def test_board_identical_outside_the_5f_blocks(old_board):
 
 
 def test_five_blocks_change_only_model_descr_and_mpn(board, old_board):
+    old_board = lock_all(old_board)[0]                                 # 4466c2c, 9 Nov 2026: all footprints locked
     ob, nb = blocks_by_ref(old_board, set(REFS)), blocks_by_ref(board, set(REFS))
 
     def bare(b):
@@ -350,6 +352,7 @@ def test_c61_lies_on_its_old_holes_and_clears_its_neighbours(board, old_board):
 def test_c63_c64_low_profile_parts_on_the_same_footprint(board, old_board):
     """Ruling C1: same footprint and pads, 50 V >= 2 x the rail on the cap's nets, MPN + assembly note, 4 x 7 model."""
     syms = sym_blocks((PROJ / SCH).read_text())
+    old_board = lock_all(old_board)[0]                                 # 4466c2c, 9 Nov 2026: all footprints locked
     nb, ob = blocks_by_ref(board, set(CAPS)), blocks_by_ref(old_board, set(CAPS))
     for ref, (mpn, value, rail, rating) in CAPS.items():
         s, f = syms[ref], nb[ref]

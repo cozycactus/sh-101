@@ -268,7 +268,8 @@ def test_position_1_through_the_pad_nets(board):
     blk = blocks_by_ref(board, set(REFS))
     for ref in REFS:
         b = blk[ref]
-        assert b.startswith(f'\n\t(footprint "sh-101:{NAME}"\n\t\t(layer "F.Cu")'), ref     # not flipped
+        # locked since 4466c2c (9 Nov 2026, all footprints); not flipped
+        assert b.startswith(f'\n\t(footprint "sh-101:{NAME}"\n\t\t(locked yes)\n\t\t(layer "F.Cu")'), ref
         for (r, term), net in NETS.items():
             if r == ref:
                 p = pad_at(b, term)
