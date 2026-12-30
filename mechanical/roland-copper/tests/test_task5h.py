@@ -39,6 +39,7 @@ REPO = ROOT.parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT))
 from rc.axes import LEVEL_REF, SLIDER_SHIFT, axis_line_err, kicad_rotate, level_shift, slider_axis, slider_level  # noqa: E402
+from lock_footprints import lock_all  # noqa: E402
 from splice import blocks_by_ref, iter_blocks  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import r45_control  # noqa: E402
@@ -349,7 +350,8 @@ def travel(block):
 @needs_base
 def test_all_mid_travel_points_at_rv24s_height_on_their_axes(pcb):
     blocks = blocks_by_ref(pcb, set(SLIDERS))
-    old24 = blocks_by_ref(git_base(f"sh101-control/{PCB}"), {LEVEL_REF})[LEVEL_REF]
+    old = lock_all(git_base(f"sh101-control/{PCB}"))[0]                 # 4466c2c, 9 Nov 2026: all footprints locked
+    old24 = blocks_by_ref(old, {LEVEL_REF})[LEVEL_REF]
     assert blocks[LEVEL_REF] == old24                                   # RV24 stays where it is
     level = travel(old24)[2][1]
     ys = []
@@ -461,7 +463,7 @@ def test_lug_variant_footprint():
 
 @needs_base
 def test_tight_spots_resolved_smaller_lugs_first_then_the_minimal_resistor_move(pcb):
-    old = git_base(f"sh101-control/{PCB}")
+    old = lock_all(git_base(f"sh101-control/{PCB}"))[0]                 # 4466c2c, 9 Nov 2026: all footprints locked
     nb = blocks_by_ref(pcb, set(SLIDERS) | set(TIGHT.values()) | {"R184", "R190"})
     ob = blocks_by_ref(old, {MOVED_R, "R14"})
     # the variant goes to exactly the sliders whose 2.5 mm lug land would be closer than 0.4 to a resistor pad
