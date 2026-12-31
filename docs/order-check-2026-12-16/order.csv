@@ -1,18 +1,18 @@
 shop,mpn,maker,need,order,pn,stock,read,price,price_from,total,backup,where
-DigiKey,PTL30-15O0-105A2,Bourns,3,3,,1118,2026-11-07,2.56,Mouser,7.68,"Mouser 155 шт., $2.56","control RV22,RV23,RV25 (3)"
-DigiKey,PTV09A-4025F-B104,Bourns,1,1,,1700,2026-11-07,1.16,Mouser,1.16,"LCSC 60 шт., $1.3601",control RV9 (1)
-DigiKey,56DP30-01-2-AJN,Grayhill,2,2,,217,2026-11-07,30.85,Mouser,61.7,"Mouser 134 шт., $30.85","control S2,S3 (2)"
-DigiKey,L102021MS02Q,C&K,2,2,CKN11171-ND,1157,2026-11-09,4.16,,8.32,"Mouser 216 шт., $6.41",control S6 (1); I/O S_POWER1 (1)
+DigiKey,PTL30-15O0-105A2,Bourns,3,3,,1118,2026-11-07,2.56,Mouser,7.68,"Mouser 155 шт., $2.56 (16.12)","control RV22,RV23,RV25 (3)"
+DigiKey,PTV09A-4025F-B104,Bourns,1,1,,1700,2026-11-07,1.16,Mouser,1.16,"LCSC 53 шт., $1.3601 (31.12)",control RV9 (1)
+DigiKey,56DP30-01-2-AJN,Grayhill,2,2,,217,2026-11-07,30.85,Mouser,61.7,"Mouser 134 шт., $30.85 (16.12)","control S2,S3 (2)"
+DigiKey,L102021MS02Q,C&K,2,2,CKN11171-ND,1157,2026-11-09,4.16,,8.32,"Mouser 216 шт., $6.41 (16.12)",control S6 (1); I/O S_POWER1 (1)
 DigiKey,1N4148TR,onsemi,36,50,1N4148FSCT-ND,817319,2026-11-09,0.1,,5.0,,"control D35,D38,D39 (3); I/O D1 (1); I/O D2 (1); I/O D3 (1); I/O D4 (1); I/O D5 (1); synth D6,D7,D9–D34 (28)"
-DigiKey,MFR-25FBF52-100K,Yageo,4,4,100KXBK-ND,2231,2026-11-09,0.1,,0.4,"Mouser 23601 шт., $0.051","I/O R_MODFB1,R_MODP1,R_VCFG1,R_VCFIN1"
-DigiKey,MFR-25FBF52-150K,Yageo,1,1,150KXBK-ND,7050,2026-11-09,0.1,,0.1,"Mouser 12368 шт., $0.10",I/O R_MODIN1
-DigiKey,PLP2-125,Bivar,2,2,,197398,2026-11-07,0.69,Mouser,1.38,"Mouser 49791 шт., $0.69","control LP1,LP2 (2)"
-DigiKey,970100321,Würth Elektronik,8,8,,25860,2026-11-07,,,,,"control SO1,SO2,SO3,SO4,SO5,SO6,SO7,SO8 (8)"
-DigiKey,B3F-4050,Aratas (Omron),7,7,,19604,2026-11-08,0.52,Mouser,3.64,"Mouser 16470 шт., $0.52","плитка SW8,SW9,SW10,SW11,SW12,SW13,SW14 (7)"
-DigiKey,B32-1310,Aratas (Omron),7,7,,11874,2026-11-08,0.37,Mouser,2.59,,"плитка CAP-SW8,CAP-SW9,CAP-SW10,CAP-SW11,CAP-SW12,CAP-SW13,CAP-SW14 (7)"
-DigiKey,61300811121,Würth Elektronik,3,3,732-5321-ND,37141,2026-11-09,0.38,,1.14,,"плитка J1,J2 (2); I/O J_J14 (1)"
-DigiKey,61300811021,Würth Elektronik,2,2,,2052,2026-11-08,,,,,"плитка J7,J8 (2)"
-DigiKey,65039-029LF,Amphenol CS (FCI),6,6,609-2335-ND,13505,2026-11-09,0.5,,3.0,,"плитка HOUSING-J1,HOUSING-J2,HOUSING-J7,HOUSING-J8 (4); Кабели Сигнал 1 / from (1); Кабели Сигнал 1 / to (1)"
+DigiKey,MFR-25FBF52-100K,Yageo,4,4,100KXBK-ND,2231,2026-11-09,0.1,,0.4,"Mouser 23601 шт., $0.051 (16.12)","I/O R_MODFB1,R_MODP1,R_VCFG1,R_VCFIN1"
+DigiKey,MFR-25FBF52-150K,Yageo,1,1,150KXBK-ND,7050,2026-11-09,0.1,,0.1,"Mouser 12368 шт., $0.10 (16.12)",I/O R_MODIN1
+DigiKey,PLP2-125,Bivar,2,2,,197398,2026-11-07,0.69,Mouser,1.38,"Mouser 49791 шт., $0.69 (16.12)","control LP1,LP2 (2)"
+DigiKey,970100321,Würth Elektronik,8,8,,25860,2026-11-07,0.29,Mouser,2.32,"Mouser 16820 шт., $0.29 (31.12)","control SO1,SO2,SO3,SO4,SO5,SO6,SO7,SO8 (8)"
+DigiKey,B3F-4050,Aratas (Omron),7,7,,19604,2026-11-08,0.52,Mouser,3.64,"Mouser 16470 шт., $0.52 (16.12)","плитка SW8,SW9,SW10,SW11,SW12,SW13,SW14 (7)"
+DigiKey,B32-1310,Aratas (Omron),7,7,,11874,2026-11-08,0.38,Mouser,2.66,,"плитка CAP-SW8,CAP-SW9,CAP-SW10,CAP-SW11,CAP-SW12,CAP-SW13,CAP-SW14 (7)"
+DigiKey,61300811121,Würth Elektronik,3,3,732-5321-ND,37141,2026-11-09,0.38,,1.14,"Mouser 22524 шт., $0.39 (31.12)","плитка J1,J2 (2); I/O J_J14 (1)"
+DigiKey,61300811021,Würth Elektronik,2,2,,2052,2026-11-08,0.75,Mouser,1.5,"Mouser 3053 шт., $0.75 (31.12)","плитка J7,J8 (2)"
+DigiKey,65039-029LF,Amphenol CS (FCI),6,6,609-2335-ND,13505,2026-11-09,0.5,,3.0,"Mouser 8137 шт., $0.50 (31.12)","плитка HOUSING-J1,HOUSING-J2,HOUSING-J7,HOUSING-J8 (4); Кабели Сигнал 1 / from (1); Кабели Сигнал 1 / to (1)"
 DigiKey,RM3X4MM 2701,APM Hexseal,4,4,,34868,2026-11-08,,,,,"плитка SCREW-H1,SCREW-H2,SCREW-H3,SCREW-H4 (4)"
 DigiKey,C0805C104K5RACTU,KEMET,3,3,399-C0805C104K5RACTUCT-ND,7076881,2026-11-09,0.18,,0.54,,питание C_9IN1 (1); I/O C_U1M1 (1); I/O C_U1P1 (1)
 DigiKey,EEU-FC1V101,Panasonic,1,1,P10294-ND,29643,2026-11-09,0.6,,0.6,,питание C_IN1 (1)
@@ -25,9 +25,9 @@ DigiKey,RLB0914-101KL,Bourns,2,2,RLB0914-101KL-ND,6680,2026-11-09,0.38,,0.76,,п
 DigiKey,MEE1S1212SC,Murata,2,2,811-2761-ND,568,2026-11-09,5.63,,11.26,,питание M1 (1); питание M2 (1)
 DigiKey,3362P-1-201LF,Bourns,1,1,3362P-201LF-ND,1177,2026-11-09,1.37,,1.37,,питание RV_RAW1 (1)
 DigiKey,MFR-25FBF52-240R,Yageo,2,2,13-MFR-25FBF52-240R-ND,336,2026-11-09,0.11,,0.22,,питание R_9TOP1 (1); питание R_RAWTOP1 (1)
-DigiKey,MFR-25FBF52-1K4,Yageo,1,1,1.40KXBK-ND,1345,2026-11-09,0.11,,0.11,"Mouser 7206 шт., $0.11",питание R_PRE1 (1)
-DigiKey,MFR-25FBF52-10K,Yageo,2,2,10.0KXBK-ND,30149,2026-11-09,0.1,,0.2,"Mouser 55592 шт., $0.10",питание R_TPSBOT1 (1); I/O R37 (1)
-DigiKey,MFR-25FBF52-75K,Yageo,1,1,75.0KXBK-ND,10590,2026-11-09,0.1,,0.1,"Mouser 7528 шт., $0.10",питание R_TPSTOP1 (1)
+DigiKey,MFR-25FBF52-1K4,Yageo,1,1,1.40KXBK-ND,1345,2026-11-09,0.11,,0.11,"Mouser 7206 шт., $0.11 (16.12)",питание R_PRE1 (1)
+DigiKey,MFR-25FBF52-10K,Yageo,2,2,10.0KXBK-ND,30149,2026-11-09,0.1,,0.2,"Mouser 55592 шт., $0.10 (16.12)",питание R_TPSBOT1 (1); I/O R37 (1)
+DigiKey,MFR-25FBF52-75K,Yageo,1,1,75.0KXBK-ND,10590,2026-11-09,0.1,,0.1,"Mouser 7528 шт., $0.10 (16.12)",питание R_TPSTOP1 (1)
 DigiKey,LM317T,STMicroelectronics,2,2,497-1575-5-ND,103657,2026-11-09,1.07,,2.14,,питание U_9 (1); питание U_RAWP1 (1)
 DigiKey,RCE5C1H472J1M1H03A,Murata,1,1,490-7387-1-ND,2026,2026-11-09,0.81,,0.81,,I/O C11 (1)
 DigiKey,K102J15C0GF53H5,Vishay,1,1,K102J15C0GF53H5-ND,17241,2026-11-09,0.54,,0.54,,I/O C12 (1)
@@ -40,8 +40,8 @@ DigiKey,61300411121,Würth Elektronik,1,1,732-5317-ND,121776,2026-11-09,0.18,,0.
 DigiKey,61300511121,Würth Elektronik,1,1,732-5318-ND,43741,2026-11-09,0.25,,0.25,,I/O J_J10 (1)
 DigiKey,61301011121,Würth Elektronik,1,1,732-2670-ND,4940,2026-11-09,0.9,,0.9,,I/O J_J13 (1)
 DigiKey,MFR-25FBF52-2K2,Yageo,1,1,MFR-25FBF52-2K2-ND,11500,2026-11-09,0.1,,0.1,,I/O R29 (1)
-DigiKey,PTV09A-4025F-A105,Bourns,1,1,118-PTV09A-4025F-A105-ND,1091,2026-11-09,1.2,,1.2,"Mouser 675 шт., $1.17",I/O RV_PORT1 (1)
-DigiKey,PTV09A-4030F-A104,Bourns,1,1,PTV09A-4030F-A104-ND,176,2026-11-09,1.17,,1.17,"Mouser 196 шт., $0.94",I/O RV_VOL1 (1)
+DigiKey,PTV09A-4025F-A105,Bourns,1,1,118-PTV09A-4025F-A105-ND,1091,2026-11-09,1.2,,1.2,"Mouser 675 шт., $1.17 (16.12)",I/O RV_PORT1 (1)
+DigiKey,PTV09A-4030F-A104,Bourns,1,1,PTV09A-4030F-A104-ND,176,2026-11-09,1.17,,1.17,"Mouser 196 шт., $0.94 (16.12)",I/O RV_VOL1 (1)
 DigiKey,UA78L15ACLP,Texas Instruments,1,1,296-11133-ND,1731,2026-11-09,1.92,,1.92,,I/O U_P15 (1)
 DigiKey,65039-032LF,Amphenol FCI,2,2,609-2338-ND,11442,2026-11-09,1.11,,2.22,,Кабели Сигнал 2 / from (1); Кабели Сигнал 2 / to (1)
 DigiKey,65039-033LF,Amphenol FCI,2,2,609-2339-ND,14172,2026-11-09,0.89,,1.78,,Кабели Сигнал 3 / from (1); Кабели Сигнал 3 / to (1)
@@ -62,39 +62,39 @@ DigiKey,PPTC121LFBN-RC,Sullins,1,1,,18455,2026-11-08,0.75,,0.75,,control J1 (1)
 DigiKey,970120321,Würth Elektronik,7,7,732-10553-ND,1119,2026-11-07,0.45,,3.15,,стойки synth–control H1–H7 (7)
 DigiKey,OEJL-50-4-6,Kilo International,2,2,226-4084-ND,825,2026-11-07,11.26,OEJL-50-4-7,22.52,,"панель 3U, ручки S2,S3 (2)"
 DigiKey,FC681473,CLIFF,1,1,4654-FC681473-ND,199,2026-11-07,2.72,,2.72,,"корпус, гнездо адаптера (1)"
-DigiKey,1N4007RLG,onsemi,1,1,,,,,,,,synth D8 (1)
-DigiKey,FG28X7R1H104KNT06,TDK,2,2,,,,,,,,synth C9 и развязка CPU (2)
+DigiKey,1N4007RLG,onsemi,1,1,,,,0.0549,LCSC,0.05,"LCSC 85550 шт., $0.0549 (21.12)",synth D8 (1)
+DigiKey,FG28X7R1H104KNT06,TDK,2,2,,,,0.1152,LCSC,0.23,"LCSC 5290 шт., $0.1152 (21.12)",synth C9 и развязка CPU (2)
 DigiKey,CD4556BE,Texas Instruments,1,1,,,,,,,,synth U8 (HD14556B) (1)
 DigiKey,FG18C0G1H270JNT00,TDK,2,2,,,,,,,,"synth C19,C1919 (2)"
-DigiKey,1-2199298-2,TE Connectivity,7,7,,,,,,,,synth панельки DIP-8 (по желанию) (7)
+DigiKey,1-2199298-2,TE Connectivity,7,7,,,,0.2591,LCSC,1.81,"LCSC 2060 шт., $0.2591 (21.12)",synth панельки DIP-8 (по желанию) (7)
 Mouser,PTA3043-2015DPA104,Bourns,3,3,652-PTA30432015A104,555,2026-12-16,1.64,,4.92,,"control RV10,RV11,RV20 (3)"
 Mouser,PTA3043-2015DPB104,Bourns,10,10,652-PTA30432015B104,511,2026-12-16,1.37,,13.7,,"control RV12,RV13,RV14,RV15,RV16,RV17,RV18,RV19,RV21,RV24 (10)"
 Mouser,L203031MS02Q,C&K,4,4,611-L203031MS02Q,696,2026-12-16,4.16,,16.64,,"control SW4,SW5 (2); control S7 (1); I/O S_PORT1 (1)"
 Mouser,WP113IDT,Kingbright,9,9,604-WP113IDT,4215,2026-12-16,0.25,,2.25,,"control D36,D37 (2); плитка D40,D41,D42,D43,D44,D45,D46 (7)"
 Mouser,MFR-25FBF52-47K,Yageo,2,2,603-MFR-25FBF52-47K,5130,2026-12-16,0.1,,0.2,,"I/O R_VCFFB1,R_VCFREF1 (вместо UNI-ROYAL MFR0W4F4702A50)"
-Mouser,FG28X7R1H103KNT06,TDK,9,9,810-FG28X7R1H103KNT6,13709,2026-11-28,0.23,,2.07,,"control C60 (1); synth C2,C3,C15,C37,C38,C42–C44 (8)"
-Mouser,K103K15X7RF5TL2,Vishay,2,2,594-K103K15X7RF5TL2,48342,2026-11-28,0.26,,0.52,,control C162 (1); synth C31 (1)
-Mouser,ECE-A1HN100U,Panasonic,1,1,,11532,2026-11-07,,,,,control C61 (1)
-Mouser,EEA-GA1H2R2,Panasonic,1,1,,8744,2026-11-07,,,,,control C63 (1)
-Mouser,ESS105M050AB2AA,KEMET,1,1,,25616,2026-11-07,,,,,control C64 (1)
-Mouser,970070321,Würth Elektronik,4,4,,12922,2026-11-08,,,,,"плитка H1,H2,H3,H4 (4)"
-Mouser,47457-000LF,Amphenol CS (FCI),97,110,,9636,2026-11-08,0.74,DigiKey,81.4,,"плитка CABLE-A,CABLE-B (32); Кабели Сигнал 1 (8); Кабели Сигнал 2 (10); Кабели Сигнал 3 (8); Кабели Сигнал 4 (4); Кабели Сигнал 5 (20); Кабели +9 В (2); Кабели Сырые шины (3); Кабели Питание ОУ (4); Кабели POWER (4); Кабели Адаптер (2)"
-Mouser,C3225X7R1H106K250AC,TDK,5,5,810-C3225X7R1H106250,118325,2026-11-09,1.02,,5.1,,питание C_9 (1); питание C_12S1 (1); питание C_LCM1 (1); питание C_LCP1 (1); питание C_TPSO1 (1)
-Mouser,37202000411,Littelfuse,2,2,576-37202000411,4685,2026-11-09,1.28,,2.56,,питание F_M1 (1); питание F_M2 (1)
+Mouser,FG28X7R1H103KNT06,TDK,9,9,810-FG28X7R1H103KNT6,13092,2026-12-31,0.23,,2.07,,"control C60 (1); synth C2,C3,C15,C37,C38,C42–C44 (8)"
+Mouser,K103K15X7RF5TL2,Vishay,2,2,594-K103K15X7RF5TL2,47952,2026-12-31,0.26,,0.52,"LCSC 7185 шт., $0.0967 (21.12)",control C162 (1); synth C31 (1)
+Mouser,ECE-A1HN100U,Panasonic,1,1,667-ECE-A1HN100U,18823,2026-12-31,0.59,,0.59,"LCSC 66 шт., $0.7443 (21.12)",control C61 (1)
+Mouser,EEA-GA1H2R2,Panasonic,1,1,667-EEA-GA1H2R2,7178,2026-12-31,0.29,,0.29,"LCSC 80 шт., $0.1757 (21.12)",control C63 (1)
+Mouser,ESS105M050AB2AA,KEMET,1,1,80-ESS105M050AB2AA,38992,2026-12-31,0.2,,0.2,,control C64 (1)
+Mouser,970070321,Würth Elektronik,4,4,710-970070321,11781,2026-12-31,0.42,,1.68,,"плитка H1,H2,H3,H4 (4)"
+Mouser,47457-000LF,Amphenol CS (FCI),97,110,649-47457-000LF,9636,2026-12-31,0.537,,59.07,,"плитка CABLE-A,CABLE-B (32); Кабели Сигнал 1 (8); Кабели Сигнал 2 (10); Кабели Сигнал 3 (8); Кабели Сигнал 4 (4); Кабели Сигнал 5 (20); Кабели +9 В (2); Кабели Сырые шины (3); Кабели Питание ОУ (4); Кабели POWER (4); Кабели Адаптер (2)"
+Mouser,C3225X7R1H106K250AC,TDK,5,5,810-C3225X7R1H106250,0,2026-12-31,1.02,,5.1,,питание C_9 (1); питание C_12S1 (1); питание C_LCM1 (1); питание C_LCP1 (1); питание C_TPSO1 (1)
+Mouser,37202000411,Littelfuse,2,2,576-37202000411,8041,2026-12-31,1.28,,2.56,"LCSC 71 шт., $1.266 (21.12)",питание F_M1 (1); питание F_M2 (1)
 Mouser,MFR-25FRF52-3K24,Yageo,1,1,603-MFR-25FRF52-3K24,6928,2026-12-16,0.1,,0.1,,питание R_RAWFIX1 (1)
-Mouser,MKS2C036801E00JSSD,WIMA,1,1,505-MKS20.68/63/5,15191,2026-11-09,0.87,,0.87,,I/O C10 (1)
-Mouser,2SK208-GR,Toshiba,1,1,"2SK208-GR(TE85L,F)",11340,2026-11-09,0.66,,0.66,,I/O Q_TR1 (1)
-Mouser,MFW030A,Essentra,15,21,144-MFW030A,62083,2026-11-07,0.061,,1.28,,"Механика 1U H1, сторона платы (1); шайбы H1–H7 (14)"
-Mouser,RM3X6MM 2701,APM Hexseal,23,26,608-RM3X6MM2701,19951,2026-11-09,0.404,,10.5,,"Механика 1U H1, сторона платы (1); винты H1–H7, SO1–SO8 (22)"
-Mouser,905-6MM,Bivar,4,4,749-905-6MM,1440,2026-11-09,0.1,,0.4,,Механика питания H1–H4 (4)
-Mouser,RM4X16MM 2701,APM Hexseal,6,8,608-RM4X16MM2701,52,2026-11-07,1.03,,8.24,,"корпус, концы шин (6)"
-Mouser,ASPR-8-062,Essentra,4,4,144-ASPR-8-062,20400,2026-11-07,0.1,,0.4,,"корпус, ножки (4)"
-LCSC,SMAJ13A,Littelfuse,1,5,C148214,5165,2026-12-16,0.1364,,0.68,,питание D_TVSM1 (1)
-LCSC,SMAJ18A,Littelfuse,1,5,C148219,9940,2026-12-16,0.1163,,0.58,,питание D_TVSP1 (1)
-LCSC,MF-R005-2,Bourns,2,2,C913267,51,2026-12-16,1.0235,,2.05,,питание F_9 (1); питание F_RAWM1 (1)
-LCSC,MF-R050,Bourns,1,5,C208476,3030,2026-12-16,0.155,,0.78,,питание F_IN1 (1)
-LCSC,MF-R010,Bourns,1,5,C89660,3825,2026-12-16,0.1481,,0.74,,питание F_RAWP1 (1)
-LCSC,MFR0W4F1501A50,UNI-ROYAL,1,50,C58620,1150,2026-12-16,0.0125,,0.62,,питание R_9BOT1 (1)
-LCSC,TPS7A3001DGNR,Texas Instruments,1,1,C33835,11147,2026-12-16,2.5837,,2.58,,питание U_RAWM1 (1)
-LCSC,TL074CN,Texas Instruments,1,1,C133542,1660,2026-12-16,0.6635,,0.66,,I/O U1 (1)
-LCSC,65039-034LF,Amphenol FCI,1,1,C168664,137,2026-12-16,1.3035,,1.3,,Кабели Сырые шины / from (1)
+Mouser,MKS2C036801E00JSSD,WIMA,1,1,505-MKS20.68/63/5,14906,2026-12-31,0.87,,0.87,,I/O C10 (1)
+Mouser,2SK208-GR,Toshiba,1,1,757-2SK208-GRTE85LF,10955,2026-12-31,0.66,,0.66,,I/O Q_TR1 (1)
+Mouser,MFW030A,Essentra,15,21,144-MFW030A,42864,2026-12-31,0.072,,1.51,,"Механика 1U H1, сторона платы (1); шайбы H1–H7 (14)"
+Mouser,RM3X6MM 2701,APM Hexseal,23,26,608-RM3X6MM2701,16432,2026-12-31,0.431,,11.21,,"Механика 1U H1, сторона платы (1); винты H1–H7, SO1–SO8 (22)"
+Mouser,905-6MM,Bivar,4,4,749-905-6MM,11090,2026-12-31,0.1,,0.4,,Механика питания H1–H4 (4)
+Mouser,RM4X16MM 2701,APM Hexseal,6,8,608-RM4X16MM2701,71,2026-12-31,0.99,,7.92,,"корпус, концы шин (6)"
+Mouser,ASPR-8-062,Essentra,4,4,144-ASPR-8-062,45664,2026-12-31,0.1,,0.4,,"корпус, ножки (4)"
+LCSC,SMAJ13A,Littelfuse,1,5,C148214,3375,2026-12-31,0.1364,,0.68,,питание D_TVSM1 (1)
+LCSC,SMAJ18A,Littelfuse,1,5,C148219,8170,2026-12-31,0.1062,,0.53,,питание D_TVSP1 (1)
+LCSC,MF-R005-2,Bourns,2,2,C913267,11,2026-12-31,1.0235,,2.05,,питание F_9 (1); питание F_RAWM1 (1)
+LCSC,MF-R050,Bourns,1,5,C208476,185,2026-12-31,0.155,,0.78,,питание F_IN1 (1)
+LCSC,MF-R010,Bourns,1,5,C89660,3220,2026-12-31,0.1481,,0.74,,питание F_RAWP1 (1)
+LCSC,MFR0W4F1501A50,UNI-ROYAL,1,50,C58620,550,2026-12-31,0.0125,,0.62,,питание R_9BOT1 (1)
+LCSC,TPS7A3001DGNR,Texas Instruments,1,1,C33835,15631,2026-12-31,2.8199,,2.82,,питание U_RAWM1 (1)
+LCSC,TL074CN,Texas Instruments,1,1,C133542,1373,2026-12-31,0.7585,,0.76,,I/O U1 (1)
+LCSC,65039-034LF,Amphenol FCI,1,1,C168664,73,2026-12-31,1.3035,,1.3,,Кабели Сырые шины / from (1)
