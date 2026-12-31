@@ -14,11 +14,13 @@ need = {r["mpn"]: r for r in rd(HERE / "need.csv")}
 for r in need.values():
     r["need"], r["spare"] = int(r["need"]), int(r["spare"])
 today = {"Mouser": {}, "LCSC": {}}
-for f, s in (("mouser-a.csv", "Mouser"), ("mouser-b.csv", "Mouser"), ("lcsc.csv", "LCSC")):
+for f, s, day in (("mouser-a.csv", "Mouser", "2026-12-16"), ("mouser-b.csv", "Mouser", "2026-12-16"), ("lcsc.csv", "LCSC", "2026-12-16"),
+                  ("../order-check-2026-12-21/lcsc.csv", "LCSC", "2026-12-21"),
+                  ("../order-check-2026-12-31/mouser.csv", "Mouser", "2026-12-31"), ("../order-check-2026-12-31/lcsc.csv", "LCSC", "2026-12-31")):      # позднее чтение заменяет раннее
     if (HERE / f).exists():
         for r in rd(HERE / f):
             if r["stock"].isdigit():
-                today[s][r["mpn"]] = r
+                today[s][r["mpn"]] = {**r, "read": day}
 num = lambda s: int(s.replace(" ", "").replace(",", "")) if s and s.replace(" ", "").replace(",", "").isdigit() else None
 old = defaultdict(dict)                       # (mpn)[shop] = (stock, date, price, pn)
 fix = lambda m: {"RM3X6MM-2701": "RM3X6MM 2701", "RM3X4MM-2701": "RM3X4MM 2701"}.get(m, m)
@@ -68,14 +70,16 @@ del need["MFR0W4F4702A50"]
 need["WP113IDT"]["where"] = "control D36,D37 (2); плитка D40,D41,D42,D43,D44,D45,D46 (7)"
 
 ORDER_QTY = {"47457-000LF": 110, "1N4148TR": 50, "AL-04-18-9-C": 100}
-SHOP = {"B32-1310": "DigiKey", "MFW030A": "Mouser"}
+SHOP = {"B32-1310": "DigiKey", "MFW030A": "Mouser", "C3225X7R1H106KT000E": "LCSC"}
+# Утверждённые номера заказа вместо номера BOM (пользователь, 31 декабря 2026): та же деталь TDK
+SUBST = {"C3225X7R1H106K250AC": "C3225X7R1H106KT000E"}
 UPLOAD_MPN = {"2SK208-GR": "2SK208-GR(TE85L,F)"}
 NEW = {"1N4007RLG", "FG28X7R1H104KNT06", "CD4556BE", "FG18C0G1H270JNT00", "1-2199298-2"}
 
 
 def backup(m, shop, qty):
-    """Другой магазин, где сегодня прочитано достаточное наличие."""
-    out = [f"{s} {int(today[s][m]['stock'])} шт., ${today[s][m]['unit_price_usd']}" for s in today
+    """Другой магазин, где 16, 21 или 31 декабря прочитано достаточное наличие."""
+    out = [f"{s} {int(today[s][m]['stock'])} шт., ${today[s][m]['unit_price_usd']} ({today[s][m]['read'][8:]}.12)" for s in today
            if s != shop and m in today[s] and int(today[s][m]["stock"]) >= qty]
     return "; ".join(out)
 
@@ -84,6 +88,7 @@ rows, box = [], []
 for m, r in need.items():
     q = r["need"]
     where = r["where"]
+    m = SUBST.get(m, m)
     if m in BOX:
         buy, why = BUY_ANYWAY.get(m, (0, ""))
         name, left = BOX[m]
@@ -98,7 +103,7 @@ for m, r in need.items():
     t = today.get(shop, {}).get(m)
     est = ""
     if t:
-        stock, date, price, pn = int(t["stock"]), "2026-12-16", float(t["unit_price_usd"] or 0) or None, t.get("mouser_pn") or t.get("lcsc_pn")
+        stock, date, price, pn = int(t["stock"]), t["read"], float(t["unit_price_usd"] or 0) or None, t.get("mouser_pn") or t.get("lcsc_pn")
     else:
         stock, date, price, pn = old[m].get(shop, (None, "", None, ""))
         est = ""
@@ -132,6 +137,6 @@ for s in ("DigiKey", "Mouser", "LCSC"):
     priced = [r for r in rs if r["total"]]
     print(s, len(rs), "строк; с ценой", len(priced), "на $%.2f" % sum(r["total"] for r in priced),
           "; без цены:", [r["mpn"] for r in rs if not r["total"]])
-    print("   прочитано сегодня:", sum(r["read"] == "2026-12-16" for r in rs), "; не хватает:",
+    print("   прочитано сегодня:", sum(r["read"] >= "2026-12-16" for r in rs), "; не хватает:",
           [(r["mpn"], r["stock"], r["order"]) for r in rs if r["stock"] is not None and r["stock"] < r["order"]])
 print("из коробки", len(box), "строк")
