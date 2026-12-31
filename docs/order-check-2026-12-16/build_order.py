@@ -70,7 +70,9 @@ del need["MFR0W4F4702A50"]
 need["WP113IDT"]["where"] = "control D36,D37 (2); плитка D40,D41,D42,D43,D44,D45,D46 (7)"
 
 ORDER_QTY = {"47457-000LF": 110, "1N4148TR": 50, "AL-04-18-9-C": 100}
-SHOP = {"B32-1310": "DigiKey", "MFW030A": "Mouser"}
+SHOP = {"B32-1310": "DigiKey", "MFW030A": "Mouser", "C3225X7R1H106KT000E": "LCSC"}
+# Утверждённые номера заказа вместо номера BOM (пользователь, 31 декабря 2026): та же деталь TDK
+SUBST = {"C3225X7R1H106K250AC": "C3225X7R1H106KT000E"}
 UPLOAD_MPN = {"2SK208-GR": "2SK208-GR(TE85L,F)"}
 NEW = {"1N4007RLG", "FG28X7R1H104KNT06", "CD4556BE", "FG18C0G1H270JNT00", "1-2199298-2"}
 
@@ -86,6 +88,7 @@ rows, box = [], []
 for m, r in need.items():
     q = r["need"]
     where = r["where"]
+    m = SUBST.get(m, m)
     if m in BOX:
         buy, why = BUY_ANYWAY.get(m, (0, ""))
         name, left = BOX[m]
