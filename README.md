@@ -77,7 +77,7 @@ The electronic parts for both versions come from **Mouser, DigiKey or LCSC**.
 | Front panels 3U and 1U (1.6 mm aluminium PCB) | [`panels/`](panels) | 🟡 Gerbers ready |
 | Slanted birch-plywood case | [`mechanical/case/`](mechanical/case) | 🟡 Cutting plan and parts list ready |
 | Roland-size control board 052H398-1 | [`sh101-control-orig/`](sh101-control-orig) | 🟣 In progress. **Do not order:** fit in a real SH-101 is unchecked |
-| Roland-size synth board 052H398-2 | [`sh101-synth-rb-orig/`](sh101-synth-rb-orig) | 🟣 In progress. Schematic is in git; the board file is not published yet |
+| Roland-size synth board 052H398-2 | [`sh101-synth-rb-orig/`](sh101-synth-rb-orig) | 🟣 In progress. Schematic and board are in git. DRC with the build rules: 2 errors (both the accepted +15 V clearance), 0 unconnected, 0 parity. **Do not order:** fit in a real SH-101 is unchecked |
 
 Only the Rev-A synth board has been fabricated so far.
 
