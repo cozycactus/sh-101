@@ -13,10 +13,11 @@ rd = lambda p: list(csv.DictReader(open(p)))
 need = {r["mpn"]: r for r in rd(HERE / "need.csv")}
 for r in need.values():
     r["need"], r["spare"] = int(r["need"]), int(r["spare"])
-today = {"Mouser": {}, "LCSC": {}}
+today = {"DigiKey": {}, "Mouser": {}, "LCSC": {}}
 for f, s, day in (("mouser-a.csv", "Mouser", "2026-12-16"), ("mouser-b.csv", "Mouser", "2026-12-16"), ("lcsc.csv", "LCSC", "2026-12-16"),
                   ("../order-check-2026-12-21/lcsc.csv", "LCSC", "2026-12-21"),
-                  ("../order-check-2026-12-31/mouser.csv", "Mouser", "2026-12-31"), ("../order-check-2026-12-31/lcsc.csv", "LCSC", "2026-12-31")):      # позднее чтение заменяет раннее
+                  ("../order-check-2026-12-31/mouser.csv", "Mouser", "2026-12-31"), ("../order-check-2026-12-31/lcsc.csv", "LCSC", "2026-12-31"),
+                  ("../order-check-2026-12-31/digikey.csv", "DigiKey", "2026-12-31")):      # позднее чтение заменяет раннее
     if (HERE / f).exists():
         for r in rd(HERE / f):
             if r["stock"].isdigit():
@@ -70,9 +71,12 @@ del need["MFR0W4F4702A50"]
 need["WP113IDT"]["where"] = "control D36,D37 (2); плитка D40,D41,D42,D43,D44,D45,D46 (7)"
 
 ORDER_QTY = {"47457-000LF": 110, "1N4148TR": 50, "AL-04-18-9-C": 100}
-SHOP = {"B32-1310": "DigiKey", "MFW030A": "Mouser", "C3225X7R1H106KT000E": "LCSC"}
-# Утверждённые номера заказа вместо номера BOM (пользователь, 31 декабря 2026): та же деталь TDK
-SUBST = {"C3225X7R1H106K250AC": "C3225X7R1H106KT000E"}
+SHOP = {"B32-1310": "DigiKey", "MFW030A": "Mouser", "C3225X7R1H106KT000E": "LCSC",
+        "MFR-25FBF52-100K": "Mouser", "MFR-25FBF52-1K4": "Mouser"}        # 31 декабря на DigiKey 0
+# Утверждённые номера заказа вместо номера BOM (пользователь, 31 декабря 2026): первая — та же деталь TDK, остальные — аналоги
+SUBST = {"C3225X7R1H106K250AC": "C3225X7R1H106KT000E", "1N5819-TP": "1N5819RLG",
+         "MFR-25FBF52-240R": "RNMF14FTC240R", "EEU-FC1V101": "EEU-FR1V101"}
+MAKER = {"1N5819RLG": "onsemi", "RNMF14FTC240R": "Stackpole"}
 UPLOAD_MPN = {"2SK208-GR": "2SK208-GR(TE85L,F)"}
 NEW = {"1N4007RLG", "FG28X7R1H104KNT06", "CD4556BE", "FG18C0G1H270JNT00", "1-2199298-2"}
 
@@ -103,7 +107,7 @@ for m, r in need.items():
     t = today.get(shop, {}).get(m)
     est = ""
     if t:
-        stock, date, price, pn = int(t["stock"]), t["read"], float(t["unit_price_usd"] or 0) or None, t.get("mouser_pn") or t.get("lcsc_pn")
+        stock, date, price, pn = int(t["stock"]), t["read"], float(t["unit_price_usd"] or 0) or None, t.get("digikey_pn") or t.get("mouser_pn") or t.get("lcsc_pn")
     else:
         stock, date, price, pn = old[m].get(shop, (None, "", None, ""))
         est = ""
@@ -119,7 +123,7 @@ for m, r in need.items():
     if shop == "LCSC" and t and t["min"]:
         mn = int(t["min"])
         qty = max(qty, mn)
-    rows.append(dict(shop=shop, mpn=m, maker=r["maker"], need=q, order=qty, pn=pn, stock=stock, read=date, price=price, price_from=est,
+    rows.append(dict(shop=shop, mpn=m, maker=MAKER.get(m, r["maker"]), need=q, order=qty, pn=pn, stock=stock, read=date, price=price, price_from=est,
                      total=round(price * qty, 2) if price else None, backup=backup(m, shop, qty), where=where))
 rows.sort(key=lambda r: ("DigiKey", "Mouser", "LCSC").index(r["shop"]))
 with open(HERE / "order.csv", "w", newline="") as f:
